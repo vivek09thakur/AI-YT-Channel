@@ -1,0 +1,751 @@
+{
+ "fps": 30,
+ "duration": 54.48,
+ "total_frames": 1634,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "How does a mighty bird outsmart",
+   "t0": 0.8,
+   "t1": 2.485,
+   "f0": 24,
+   "f1": 75,
+   "words": [
+    {
+     "w": "How",
+     "f": 24
+    },
+    {
+     "w": "does",
+     "f": 30
+    },
+    {
+     "w": "a",
+     "f": 38
+    },
+    {
+     "w": "mighty",
+     "f": 40
+    },
+    {
+     "w": "bird",
+     "f": 51
+    },
+    {
+     "w": "outsmart",
+     "f": 59
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the entire kingdom of heaven...",
+   "t0": 2.485,
+   "t1": 4.04,
+   "f0": 75,
+   "f1": 121,
+   "words": [
+    {
+     "w": "the",
+     "f": 75
+    },
+    {
+     "w": "entire",
+     "f": 80
+    },
+    {
+     "w": "kingdom",
+     "f": 92
+    },
+    {
+     "w": "of",
+     "f": 106
+    },
+    {
+     "w": "heaven...",
+     "f": 110
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Vinata sits in chains, enslaved by her cruel sister.",
+   "t0": 5.49,
+   "t1": 9.07,
+   "f0": 165,
+   "f1": 272,
+   "words": [
+    {
+     "w": "Vinata",
+     "f": 165
+    },
+    {
+     "w": "sits",
+     "f": 180
+    },
+    {
+     "w": "in",
+     "f": 190
+    },
+    {
+     "w": "chains,",
+     "f": 195
+    },
+    {
+     "w": "enslaved",
+     "f": 211
+    },
+    {
+     "w": "by",
+     "f": 231
+    },
+    {
+     "w": "her",
+     "f": 236
+    },
+    {
+     "w": "cruel",
+     "f": 244
+    },
+    {
+     "w": "sister.",
+     "f": 257
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "To free his mother,",
+   "t0": 9.62,
+   "t1": 10.71,
+   "f0": 289,
+   "f1": 321,
+   "words": [
+    {
+     "w": "To",
+     "f": 289
+    },
+    {
+     "w": "free",
+     "f": 293
+    },
+    {
+     "w": "his",
+     "f": 302
+    },
+    {
+     "w": "mother,",
+     "f": 308
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "her fierce son Garuda must pay an impossible ransom:",
+   "t0": 10.71,
+   "t1": 13.836,
+   "f0": 321,
+   "f1": 415,
+   "words": [
+    {
+     "w": "her",
+     "f": 321
+    },
+    {
+     "w": "fierce",
+     "f": 328
+    },
+    {
+     "w": "son",
+     "f": 341
+    },
+    {
+     "w": "Garuda",
+     "f": 347
+    },
+    {
+     "w": "must",
+     "f": 361
+    },
+    {
+     "w": "pay",
+     "f": 369
+    },
+    {
+     "w": "an",
+     "f": 376
+    },
+    {
+     "w": "impossible",
+     "f": 380
+    },
+    {
+     "w": "ransom:",
+     "f": 402
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "the pot of immortal nectar, the Amrita.",
+   "t0": 13.836,
+   "t1": 16.09,
+   "f0": 415,
+   "f1": 483,
+   "words": [
+    {
+     "w": "the",
+     "f": 415
+    },
+    {
+     "w": "pot",
+     "f": 422
+    },
+    {
+     "w": "of",
+     "f": 428
+    },
+    {
+     "w": "immortal",
+     "f": 433
+    },
+    {
+     "w": "nectar,",
+     "f": 450
+    },
+    {
+     "w": "the",
+     "f": 463
+    },
+    {
+     "w": "Amrita.",
+     "f": 470
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "He charges into the heavens like a blazing sun.",
+   "t0": 17.19,
+   "t1": 19.93,
+   "f0": 516,
+   "f1": 598,
+   "words": [
+    {
+     "w": "He",
+     "f": 516
+    },
+    {
+     "w": "charges",
+     "f": 520
+    },
+    {
+     "w": "into",
+     "f": 535
+    },
+    {
+     "w": "the",
+     "f": 544
+    },
+    {
+     "w": "heavens",
+     "f": 550
+    },
+    {
+     "w": "like",
+     "f": 565
+    },
+    {
+     "w": "a",
+     "f": 574
+    },
+    {
+     "w": "blazing",
+     "f": 576
+    },
+    {
+     "w": "sun.",
+     "f": 591
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "Indra and the gods hurl their weapons,",
+   "t0": 20.48,
+   "t1": 22.524,
+   "f0": 614,
+   "f1": 676,
+   "words": [
+    {
+     "w": "Indra",
+     "f": 614
+    },
+    {
+     "w": "and",
+     "f": 624
+    },
+    {
+     "w": "the",
+     "f": 630
+    },
+    {
+     "w": "gods",
+     "f": 636
+    },
+    {
+     "w": "hurl",
+     "f": 644
+    },
+    {
+     "w": "their",
+     "f": 652
+    },
+    {
+     "w": "weapons,",
+     "f": 662
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "but Garuda cuts through them",
+   "t0": 22.524,
+   "t1": 24.107,
+   "f0": 676,
+   "f1": 723,
+   "words": [
+    {
+     "w": "but",
+     "f": 676
+    },
+    {
+     "w": "Garuda",
+     "f": 682
+    },
+    {
+     "w": "cuts",
+     "f": 694
+    },
+    {
+     "w": "through",
+     "f": 701
+    },
+    {
+     "w": "them",
+     "f": 715
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "with winds of pure fire.",
+   "t0": 24.107,
+   "t1": 25.36,
+   "f0": 723,
+   "f1": 761,
+   "words": [
+    {
+     "w": "with",
+     "f": 723
+    },
+    {
+     "w": "winds",
+     "f": 731
+    },
+    {
+     "w": "of",
+     "f": 741
+    },
+    {
+     "w": "pure",
+     "f": 745
+    },
+    {
+     "w": "fire.",
+     "f": 753
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "He passes the spinning wheel of sharp blades.",
+   "t0": 26.46,
+   "t1": 29.07,
+   "f0": 794,
+   "f1": 872,
+   "words": [
+    {
+     "w": "He",
+     "f": 794
+    },
+    {
+     "w": "passes",
+     "f": 798
+    },
+    {
+     "w": "the",
+     "f": 811
+    },
+    {
+     "w": "spinning",
+     "f": 817
+    },
+    {
+     "w": "wheel",
+     "f": 834
+    },
+    {
+     "w": "of",
+     "f": 845
+    },
+    {
+     "w": "sharp",
+     "f": 849
+    },
+    {
+     "w": "blades.",
+     "f": 859
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "He slips past",
+   "t0": 29.62,
+   "t1": 30.34,
+   "f0": 889,
+   "f1": 910,
+   "words": [
+    {
+     "w": "He",
+     "f": 889
+    },
+    {
+     "w": "slips",
+     "f": 893
+    },
+    {
+     "w": "past",
+     "f": 902
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "the twin serpents guarding the glowing chalice.",
+   "t0": 30.34,
+   "t1": 32.96,
+   "f0": 910,
+   "f1": 989,
+   "words": [
+    {
+     "w": "the",
+     "f": 910
+    },
+    {
+     "w": "twin",
+     "f": 916
+    },
+    {
+     "w": "serpents",
+     "f": 924
+    },
+    {
+     "w": "guarding",
+     "f": 940
+    },
+    {
+     "w": "the",
+     "f": 955
+    },
+    {
+     "w": "glowing",
+     "f": 961
+    },
+    {
+     "w": "chalice.",
+     "f": 975
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "With the Amrita secured in his beak,",
+   "t0": 34.06,
+   "t1": 36.357,
+   "f0": 1022,
+   "f1": 1091,
+   "words": [
+    {
+     "w": "With",
+     "f": 1022
+    },
+    {
+     "w": "the",
+     "f": 1031
+    },
+    {
+     "w": "Amrita",
+     "f": 1038
+    },
+    {
+     "w": "secured",
+     "f": 1053
+    },
+    {
+     "w": "in",
+     "f": 1069
+    },
+    {
+     "w": "his",
+     "f": 1074
+    },
+    {
+     "w": "beak,",
+     "f": 1081
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 7,
+   "text": "he flies so fast even the wind falls behind.",
+   "t0": 36.357,
+   "t1": 39.13,
+   "f0": 1091,
+   "f1": 1174,
+   "words": [
+    {
+     "w": "he",
+     "f": 1091
+    },
+    {
+     "w": "flies",
+     "f": 1095
+    },
+    {
+     "w": "so",
+     "f": 1107
+    },
+    {
+     "w": "fast",
+     "f": 1112
+    },
+    {
+     "w": "even",
+     "f": 1122
+    },
+    {
+     "w": "the",
+     "f": 1131
+    },
+    {
+     "w": "wind",
+     "f": 1138
+    },
+    {
+     "w": "falls",
+     "f": 1148
+    },
+    {
+     "w": "behind.",
+     "f": 1160
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 8,
+   "text": "Vishnu watches from the clouds,",
+   "t0": 39.68,
+   "t1": 41.475,
+   "f0": 1190,
+   "f1": 1244,
+   "words": [
+    {
+     "w": "Vishnu",
+     "f": 1190
+    },
+    {
+     "w": "watches",
+     "f": 1203
+    },
+    {
+     "w": "from",
+     "f": 1217
+    },
+    {
+     "w": "the",
+     "f": 1226
+    },
+    {
+     "w": "clouds,",
+     "f": 1232
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 8,
+   "text": "deeply impressed by such fierce filial love,",
+   "t0": 41.475,
+   "t1": 44.03,
+   "f0": 1244,
+   "f1": 1321,
+   "words": [
+    {
+     "w": "deeply",
+     "f": 1244
+    },
+    {
+     "w": "impressed",
+     "f": 1257
+    },
+    {
+     "w": "by",
+     "f": 1275
+    },
+    {
+     "w": "such",
+     "f": 1279
+    },
+    {
+     "w": "fierce",
+     "f": 1288
+    },
+    {
+     "w": "filial",
+     "f": 1300
+    },
+    {
+     "w": "love,",
+     "f": 1313
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 9,
+   "text": "and grants",
+   "t0": 44.25,
+   "t1": 44.848,
+   "f0": 1328,
+   "f1": 1345,
+   "words": [
+    {
+     "w": "and",
+     "f": 1328
+    },
+    {
+     "w": "grants",
+     "f": 1333
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 9,
+   "text": "the bird eternal life without drinking a single drop.",
+   "t0": 44.848,
+   "t1": 47.77,
+   "f0": 1345,
+   "f1": 1433,
+   "words": [
+    {
+     "w": "the",
+     "f": 1345
+    },
+    {
+     "w": "bird",
+     "f": 1351
+    },
+    {
+     "w": "eternal",
+     "f": 1359
+    },
+    {
+     "w": "life",
+     "f": 1373
+    },
+    {
+     "w": "without",
+     "f": 1381
+    },
+    {
+     "w": "drinking",
+     "f": 1395
+    },
+    {
+     "w": "a",
+     "f": 1411
+    },
+    {
+     "w": "single",
+     "f": 1413
+    },
+    {
+     "w": "drop.",
+     "f": 1425
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 10,
+   "text": "A son's devotion can conquer even the gods.",
+   "t0": 48.87,
+   "t1": 51.48,
+   "f0": 1466,
+   "f1": 1544,
+   "words": [
+    {
+     "w": "A",
+     "f": 1466
+    },
+    {
+     "w": "son's",
+     "f": 1468
+    },
+    {
+     "w": "devotion",
+     "f": 1478
+    },
+    {
+     "w": "can",
+     "f": 1496
+    },
+    {
+     "w": "conquer",
+     "f": 1503
+    },
+    {
+     "w": "even",
+     "f": 1519
+    },
+    {
+     "w": "the",
+     "f": 1528
+    },
+    {
+     "w": "gods.",
+     "f": 1535
+    }
+   ]
+  }
+ ]
+}
