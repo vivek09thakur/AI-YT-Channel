@@ -115,7 +115,7 @@ Free. Takes about 10 minutes. Everything below is on developers.facebook.com unl
 
 Skip sections 3 (webhooks) and 4 (App Review). Tester accounts can post without review.
 
-Private repo note: Instagram must fetch the video from a public URL, so the file is parked 1 hour on tmpfiles.org. Public repo: the videos branch raw URL is used directly.
+Private repo note: Instagram must fetch the video from a public URL, so the file is parked 1 hour on tmpfiles.org. Public repo: the videos branch raw URL is used directly, and a run whose publish step failed skips Instagram rather than posting from a temporary host (Instagram failed on every tmpfiles file on 27 Nov).
 
 ---
 
@@ -258,7 +258,10 @@ A grey **Cancelled** run is not an error: the pipeline stopped itself for an exp
 | quota exhausted (run Cancelled) | wait for the reset time printed in the log |
 | daily Video Overview quota reached (RateLimitError on CREATE_ARTIFACT) (run Cancelled) | the free account only gets a few videos per day; wait for the daily reset (about 1:30 pm IST) or use another throwaway account. The schedule already makes 2 videos per day, extra manual runs eat into this |
 | research imported no sources | re-run, or pick another topic |
-| no public URL for the video | tmpfiles.org down, re-run |
+| no public URL for the video | private repo and tmpfiles.org down, re-run |
+| Instagram upload skipped; not posting from a temporary host (warning) | the publish step failed or was skipped, so the video is not on the videos branch; fix the publish failure, the YouTube upload was not affected |
+| Instagram rejected the video or the request - not retrying | the container ended in ERROR (e.g. `2207085`) or a 4xx; check the account in the Instagram app (restricted / suspended accounts fail like this) and the video URL |
+| cannot tell how many videos went out today (guard warning, slot skipped) | GitHub's API did not answer; the next 30-minute slot retries, nothing to do |
 | YouTube video is private | `yt_privacy` input or `YT_USERn_PRIVACY` secret set to private, or the channel's default upload visibility |
 | account incomplete - skipped | one of the numbered secrets is missing |
 | No upload account for workflow group (run Cancelled at Precheck) | no complete YouTube or Instagram account whose `*_FOR` includes that group (or is unset). Add the secrets from Section 2 / 3, or set `upload=off` for an artifact-only test |

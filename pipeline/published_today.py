@@ -1,18 +1,41 @@
 #!/usr/bin/env python3
-"""How many videos of this kind were published today, and is there room for another one? Used by the scheduled
-slots: each slot does work only while fewer than the current target exist for today (UTC), so a dropped or failed
-slot is picked up by the next one and nothing is produced beyond the daily target.
+"""How many videos of this kind went out today, and is there room for another one? Used by the scheduled slots:
+each slot does work only while fewer than the current target exist for today (UTC), so a dropped or failed slot is
+picked up by the next one and nothing is produced beyond the daily target.
+
+Two sources are read and the HIGHER count wins:
+  1. the index on the videos branch (nlm.json / videos.json / stickman.json): entries dated today;
+  2. this workflow's runs created today (Actions API): every other run whose "video made" job (--made-job) succeeded
+     or is still running counts as a video, whether or not it ever reached the index.
+Source 2 is the failsafe. On 27 Nov one publish step hung and cron runs never published at all, so the index stayed
+at 1/2 and every following slot made one more video (six Shorts in one day). Any read error now stops the slot
+(go=false) instead of assuming "nothing published yet"; the next 30-minute slot simply tries again. Only a 404 on
+the index (first ever run) counts as empty.
 
 The target is --max, or with --due the number of due times that have already passed today (at least 1, never more
 than --max): with --due "03:37 09:37" a slot before 09:37 UTC makes at most 1 video, later slots at most 2, so
 30-minute retry slots never make the second video ahead of its time.
 
 usage: published_today.py --repo owner/name --index nlm.json|videos.json [--branch videos] [--max 2] [--due "HH:MM HH:MM"]
-env: GITHUB_TOKEN (to read a private repo), GITHUB_OUTPUT (gets go=true|false, count=N and target=N)
+                          [--workflow notebooklm-short.yml] [--made-job REGEX] [--today YYYY-MM-DD]
+env: GITHUB_TOKEN (reads the index and the run list), GITHUB_WORKFLOW_REF (default for --workflow),
+     GITHUB_RUN_ID (the current run is never counted), GITHUB_OUTPUT (gets go=true|false, count=N and target=N)
 
-Prints the decision; exit code is always 0 (a missing index means nothing published yet -> go=true).
+Prints the decision; exit code is always 0.
 """
-import argparse, datetime, json, os, sys, urllib.error, urllib.request
+import argparse, datetime, json, os, re, sys, urllib.error, urllib.parse, urllib.request
+
+# the job that produces the video in each workflow (name as shown in the Actions UI)
+MADE_JOBS = r'^(Research \+ Video Overview|Voice \+ scene code|Fact \+ voice \+ scene code)$'
+API = 'https://api.github.com'
+
+
+class NotFound(Exception):
+    pass
+
+
+class Unreadable(Exception):
+    pass
 
 
 def due_times(spec):
@@ -33,42 +56,118 @@ def current_target(max_per_day, due, now_hhmm):
     return max(1, min(max_per_day, passed))
 
 
+def api(url, token, raw=False):
+    req = urllib.request.Request(url, headers={
+        'Accept': 'application/vnd.github.raw' if raw else 'application/vnd.github+json',
+        'User-Agent': 'published-today', 'X-GitHub-Api-Version': '2022-11-28'})
+    if token:
+        req.add_header('Authorization', f'Bearer {token}')
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode('utf-8'))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            raise NotFound(url)
+        raise Unreadable(f'HTTP {e.code} from {url}')
+    except (urllib.error.URLError, OSError, json.JSONDecodeError) as e:
+        raise Unreadable(f'{e} from {url}')
+
+
+def index_today(repo, index, branch, token, today):
+    try:
+        entries = api(f'{API}/repos/{repo}/contents/{index}?ref={branch}', token, raw=True)
+    except NotFound:
+        print(f'{index} is not on branch {branch} yet - nothing published')
+        return []
+    if not isinstance(entries, list):
+        raise Unreadable(f'{index} is not a JSON list')
+    return [e for e in entries if isinstance(e, dict) and e.get('date') == today]
+
+
+def runs_today(repo, workflow, made_job, token, today, self_id):
+    """Today's other runs of this workflow in which the video-making job succeeded (done) or is still going (running)."""
+    q = urllib.parse.urlencode({'created': f'>={today}', 'per_page': 100})
+    try:
+        runs = api(f'{API}/repos/{repo}/actions/workflows/{workflow}/runs?{q}', token).get('workflow_runs', [])
+    except NotFound:
+        raise Unreadable(f'workflow {workflow} not found in {repo}')
+    done, running = [], []
+    for r in runs:
+        if str(r.get('id')) == str(self_id) or not str(r.get('created_at', '')).startswith(today):
+            continue
+        try:
+            jobs = api(f"{API}/repos/{repo}/actions/runs/{r['id']}/jobs?per_page=100", token).get('jobs', [])
+        except NotFound:
+            continue
+        for j in jobs:
+            if not re.search(made_job, j.get('name') or ''):
+                continue
+            if j.get('conclusion') == 'success':
+                done.append(f"#{r.get('run_number')}")
+            elif j.get('status') in ('queued', 'in_progress'):
+                running.append(f"#{r.get('run_number')}")
+            break
+    return done, running
+
+
+def workflow_from_env():
+    ref = os.environ.get('GITHUB_WORKFLOW_REF', '')   # owner/repo/.github/workflows/file.yml@refs/heads/main
+    return ref.split('@', 1)[0].rsplit('/', 1)[-1] if '/' in ref else ''
+
+
+def write_output(go, count, target):
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+            f.write(f'go={"true" if go else "false"}\ncount={count}\ntarget={target}\n')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo', required=True)
     ap.add_argument('--index', required=True)
     ap.add_argument('--branch', default='videos')
-    ap.add_argument('--max', type=int, default=1, help='daily target; go while fewer than this were published today')
+    ap.add_argument('--max', type=int, default=1, help='daily target; go while fewer than this went out today')
     ap.add_argument('--due', type=due_times, default=[],
                     help='UTC times "HH:MM HH:MM" when the 1st, 2nd, ... video of the day is due; the target becomes the number of these already passed')
+    ap.add_argument('--workflow', default=workflow_from_env(),
+                    help='workflow file whose runs are cross-checked (default: the running workflow, from GITHUB_WORKFLOW_REF)')
+    ap.add_argument('--made-job', default=MADE_JOBS, help='regex of the job that produces the video (default covers all three workflows)')
+    ap.add_argument('--today', default='', help='UTC date to evaluate instead of now (testing)')
     a = ap.parse_args()
 
     now = datetime.datetime.now(datetime.timezone.utc)
-    today = now.strftime('%Y-%m-%d')
-    target = current_target(a.max, a.due, now.strftime('%H:%M'))
-    url = f'https://api.github.com/repos/{a.repo}/contents/{a.index}?ref={a.branch}'
-    req = urllib.request.Request(url, headers={'Accept': 'application/vnd.github.raw', 'User-Agent': 'published-today'})
-    if os.environ.get('GITHUB_TOKEN'):
-        req.add_header('Authorization', f"Bearer {os.environ['GITHUB_TOKEN']}")
-    entries = []
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            entries = json.loads(r.read().decode('utf-8'))
-    except urllib.error.HTTPError as e:
-        print(f'{a.index} not readable ({e.code}) - treating as nothing published yet')
-    except (urllib.error.URLError, json.JSONDecodeError) as e:
-        print(f'{a.index} not readable ({e}) - treating as nothing published yet')
-
-    done = [e for e in entries if isinstance(e, dict) and e.get('date') == today]
-    go = len(done) < target
-    titles = '; '.join(str(e.get('title') or e.get('slug')) for e in done) or '-'
+    today = a.today or now.strftime('%Y-%m-%d')
+    target = current_target(a.max, a.due, '23:59' if a.today else now.strftime('%H:%M'))
+    token = os.environ.get('GITHUB_TOKEN', '')
     if a.due:
         print(f'{target} of {a.max} due by {now:%H:%M} UTC (due at {", ".join(a.due)} UTC)')
-    print(f'{len(done)}/{target} published today ({today}) in {a.index}: {titles}')
-    print('go' if go else ('daily target reached - skip' if target >= a.max else 'nothing due yet - skip'))
-    if os.environ.get('GITHUB_OUTPUT'):
-        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
-            f.write(f'go={"true" if go else "false"}\ncount={len(done)}\ntarget={target}\n')
+
+    try:
+        in_index = index_today(a.repo, a.index, a.branch, token, today)
+        made = runs_today(a.repo, a.workflow, a.made_job, token, today, os.environ.get('GITHUB_RUN_ID', '')) if a.workflow else None
+    except Unreadable as e:
+        print(f'::warning::cannot tell how many videos went out today ({e}) - skipping this slot rather than risking an extra video; the next slot retries')
+        print('skip')
+        write_output(False, -1, target)
+        return
+
+    titles = '; '.join(str(e.get('title') or e.get('slug')) for e in in_index) or '-'
+    print(f'{len(in_index)} published today ({today}) in {a.index}: {titles}')
+    if made is None:
+        print('no workflow to cross-check (not running in Actions and no --workflow) - index only')
+        count = len(in_index)
+    else:
+        done, running = made
+        print(f'{len(done)} other run(s) of {a.workflow} made a video today: {", ".join(done) or "-"}')
+        if running:
+            print(f'{len(running)} run(s) still making one: {", ".join(running)} - counted as made')
+        count = max(len(in_index), len(done) + len(running))
+        if len(done) > len(in_index):
+            print(f'::warning::{len(done)} finished run(s) made a video today but {a.index} lists {len(in_index)} - a publish step failed or was skipped; counting {len(done)}')
+
+    go = count < target
+    print(f'{count}/{target} -> ' + ('go' if go else ('daily target reached - skip' if target >= a.max else 'nothing due yet - skip')))
+    write_output(go, count, target)
 
 
 if __name__ == '__main__':

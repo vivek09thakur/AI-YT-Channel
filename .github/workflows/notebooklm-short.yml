@@ -119,6 +119,8 @@ jobs:
   # Daily target: a scheduled slot only does work while a video that is due by now (DUE_UTC, at most DAILY_TARGET a
   # day) is still missing, so a dropped or failed slot is picked up by the next 30-minute retry. Runs dispatched by the
   # external trigger (input auto=true, see dashboard /api/trigger) are treated like scheduled slots. Manual runs always go.
+  # "Missing" is judged from the videos-branch index AND today's runs of this workflow whose make job succeeded (the
+  # higher count wins), so a video that was made but never indexed still counts; an unreadable API skips the slot.
   guard:
     name: Daily target reached?
     runs-on: ubuntu-latest

@@ -10,6 +10,10 @@ env: IG_USER_ID       Instagram professional (Business / Creator) account id
 
 The API downloads the video itself, so --video-url MUST be publicly reachable. Flow: create REELS container -> poll
 until FINISHED -> media_publish -> read permalink. Writes {"id", "permalink"} to --out.
+
+Exit codes: 0 published; 2 transient trouble (network, 5xx, Instagram's documented "try again" subcodes) - the caller
+may retry; 3 Instagram rejected the request or could not process this video - retrying with the same file and URL
+only adds more failed attempts to the account (which is what Instagram's spam detection looks at), so do not.
 """
 import argparse, json, os, sys, time
 import urllib.error, urllib.parse, urllib.request
@@ -18,6 +22,14 @@ from pathlib import Path
 API_VERSION = 'v21.0'
 POLL_SECONDS = 10
 POLL_TIMEOUT = 15 * 60
+TRANSIENT, PERMANENT = 2, 3
+# https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/error-codes
+TRANSIENT_SUBCODES = {2207001, 2207003, 2207008, 2207027, 2207032, 2207053}
+
+
+def fail(code, msg):
+    print(f'::error::{msg}', file=sys.stderr)
+    sys.exit(code)
 
 
 def call(host, path, params, method='GET'):
@@ -35,8 +47,11 @@ def call(host, path, params, method='GET'):
             err = json.loads(body).get('error', {})
             msg = f"{err.get('message')} (code {err.get('code')}, subcode {err.get('error_subcode')}) {err.get('error_user_msg') or ''}"
         except json.JSONDecodeError:
-            msg = body[:500]
-        sys.exit(f'::error::Instagram API {e.code} on {path}: {msg}')
+            err, msg = {}, body[:500]
+        transient = e.code >= 500 or err.get('is_transient') is True or err.get('error_subcode') in TRANSIENT_SUBCODES
+        fail(TRANSIENT if transient else PERMANENT, f'Instagram API {e.code} on {path}: {msg}')
+    except (urllib.error.URLError, OSError) as e:
+        fail(TRANSIENT, f'Instagram API unreachable on {path}: {e}')
 
 
 def main():
@@ -50,7 +65,7 @@ def main():
     token = os.environ.get('IG_ACCESS_TOKEN', '').strip()
     host = os.environ.get('IG_GRAPH_HOST', '').strip() or 'graph.facebook.com'
     if not user or not token:
-        sys.exit('::error::missing env IG_USER_ID / IG_ACCESS_TOKEN')
+        fail(PERMANENT, 'missing env IG_USER_ID / IG_ACCESS_TOKEN')
 
     meta = json.loads(Path(a.meta).read_text(encoding='utf-8'))
     caption = (meta.get('caption_instagram') or meta.get('description') or meta.get('title') or '')[:2200]
@@ -61,7 +76,7 @@ def main():
         'access_token': token}, method='POST')
     cid = container.get('id')
     if not cid:
-        sys.exit(f'::error::no container id in response: {container}')
+        fail(TRANSIENT, f'no container id in response: {container}')
 
     deadline = time.time() + POLL_TIMEOUT
     while True:
@@ -71,15 +86,15 @@ def main():
         if code == 'FINISHED':
             break
         if code in ('ERROR', 'EXPIRED'):
-            sys.exit(f'::error::Instagram could not process the video: {st}')
+            fail(PERMANENT, f'Instagram could not process the video: {st}')
         if time.time() > deadline:
-            sys.exit('::error::timed out waiting for Instagram to process the video')
+            fail(TRANSIENT, 'timed out waiting for Instagram to process the video')
         time.sleep(POLL_SECONDS)
 
     pub = call(host, f'{user}/media_publish', {'creation_id': cid, 'access_token': token}, method='POST')
     mid = pub.get('id')
     if not mid:
-        sys.exit(f'::error::publish returned no media id: {pub}')
+        fail(TRANSIENT, f'publish returned no media id: {pub}')
     info = call(host, mid, {'fields': 'permalink', 'access_token': token})
     link = info.get('permalink', '')
     print(f'published: {link or mid}')

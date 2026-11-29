@@ -328,25 +328,40 @@ jobs:
         if: steps.t.outputs.platform == 'instagram'
         env:
           IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST || 'graph.facebook.com' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           . "$RUNNER_TEMP/creds.sh"
-          # The Graph API needs a PUBLIC video URL. Use the videos-branch raw URL when the repo is public,
-          # otherwise park the file for ~1 h on tmpfiles.org (the reel is about to be public anyway).
+          # The Graph API needs a PUBLIC video URL: the videos-branch raw URL. Instagram failed on every file it had to
+          # fetch from tmpfiles.org (27 Nov, status "2207085"), so that fallback is now only for a private repo, where
+          # the raw URL cannot work. On a public repo a run whose publish step failed or was skipped does not post to
+          # Instagram at all (YouTube and the artifact are unaffected) instead of hammering the account with attempts.
           url=""
           if [ -n "$FOLDER" ]; then
             raw="https://github.com/${{ github.repository }}/raw/videos/${FOLDER#/}/$VIDEO"
             curl -fsSLI -o /dev/null "$raw" && url="$raw" && echo "using repo raw URL"
           fi
           if [ -z "$url" ]; then
-            url=$(curl -fsS -F "file=@final/$VIDEO" https://tmpfiles.org/api/v1/upload | python -c "import json,sys;u=json.load(sys.stdin)['data']['url'];print(u.replace('tmpfiles.org/','tmpfiles.org/dl/',1))")
-            echo "using temporary public host"
+            private=$(gh api "repos/${{ github.repository }}" --jq .private 2>/dev/null || echo unknown)
+            if [ "$private" = "true" ]; then
+              url=$(curl -fsS -F "file=@final/$VIDEO" https://tmpfiles.org/api/v1/upload | python -c "import json,sys;u=json.load(sys.stdin)['data']['url'];print(u.replace('tmpfiles.org/','tmpfiles.org/dl/',1))")
+              echo "using temporary public host (private repo)"
+            else
+              echo "::warning::video is not on the videos branch (publish skipped or failed, folder='$FOLDER') - Instagram upload skipped; not posting from a temporary host"
+              echo "url=" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
           fi
           test -n "$url" || { echo "::error::no public URL for the video"; exit 1; }
+          # exit 3 = Instagram rejected the request or could not process this video: the same file and URL fail the
+          # same way, and repeated failed attempts are what gets an account flagged, so stop after one. Up to 3 tries
+          # only for transient trouble (exit 2: network, 5xx, "try again" subcodes).
           for i in 1 2 3; do
             python pipeline/notebooklm/upload_instagram.py --video-url "$url" --meta final/meta.json --out ig.json && break
+            rc=$?
             [ -f ig.json ] && break
+            [ "$rc" = 3 ] && { echo "::error::Instagram rejected the video or the request - not retrying"; exit 1; }
             [ "$i" = 3 ] && { echo "::error::Instagram upload failed 3 times"; exit 1; }
-            echo "attempt $i failed, retrying in 90s"; sleep 90
+            echo "attempt $i failed (exit $rc), retrying in 90s"; sleep 90
           done
           echo "url=$(python -c "import json;print(json.load(open('ig.json')).get('permalink',''))")" >> "$GITHUB_OUTPUT"
 
