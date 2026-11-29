@@ -487,7 +487,7 @@ jobs:
           git commit -m "fact reel: ${{ needs.author.outputs.slug }} (run ${{ github.run_number }})"
           ok=0
           for i in 1 2 3; do
-            if git push origin videos; then ok=1; break; fi
+            if timeout 120 git push origin videos; then ok=1; break; fi
             git pull --rebase origin videos || true; sleep 5
           done
           test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }

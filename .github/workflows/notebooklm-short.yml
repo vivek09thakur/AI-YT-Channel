@@ -441,7 +441,9 @@ jobs:
   publish:
     name: Publish to videos branch
     needs: make
-    if: ${{ inputs.publish != false }}
+    # On a cron run inputs.* are null and GitHub compares null == false as 0 == 0, so a bare `inputs.publish != false`
+    # skipped publishing for every scheduled video; the index then never saw them and the next slot made one more.
+    if: ${{ github.event_name == 'schedule' || inputs.publish != false }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -465,7 +467,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "notebooklm short: ${{ needs.make.outputs.slug }} (run ${{ github.run_number }})"
-          for i in 1 2 3; do git push origin videos && break || { git pull --rebase origin videos; sleep 5; }; done
+          # another workflow may have published to the videos branch meanwhile; a push that stalls is killed after 2 min
+          # and retried instead of hanging the job (run 32 sat in git push until it was cancelled and was never indexed)
+          ok=0
+          for i in 1 2 3; do
+            if timeout 120 git push origin videos; then ok=1; break; fi
+            git pull --rebase origin videos || true; sleep 5
+          done
+          test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
       - name: Summary
         run: |
           slug="${{ needs.make.outputs.slug }}"; dir="nlm/${slug}-${{ github.run_number }}"
