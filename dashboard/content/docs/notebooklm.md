@@ -155,7 +155,7 @@ Second channel: run the script again logged in as that channel, add `YT_USER2_RE
 
 Known limits:
 
-- Consent screen left in Testing: refresh token dies after 7 days. Set it to In production (your own test users keep working without verification), then mint the tokens again.
+- Consent screen left in Testing: refresh token dies after 7 days. Set it to In production (your own test users keep working without verification), then mint the tokens again. If **Publish app** stays greyed out with "complete your configuration on the Branding page" although name and emails are saved, that is a Google console defect open since Oct 2026 (no logo must be set either); the only way through is a support case, otherwise mint both tokens again every week. The precheck cancels the run with a clear message as soon as a token is dead.
 - Default quota: 100 `videos.insert` calls per day per Google Cloud project (reset midnight Pacific), shared by every channel on that project.
 - Unverified app: per the current API docs uploads are not forced to private. If a video lands private, check `yt_privacy` / `YT_USERn_PRIVACY` and the channel's default upload settings.
 
@@ -265,5 +265,7 @@ A grey **Cancelled** run is not an error: the pipeline stopped itself for an exp
 | YouTube video is private | `yt_privacy` input or `YT_USERn_PRIVACY` secret set to private, or the channel's default upload visibility |
 | account incomplete - skipped | one of the numbered secrets is missing |
 | No upload account for workflow group (run Cancelled at Precheck) | no complete YouTube or Instagram account whose `*_FOR` includes that group (or is unset). Add the secrets from Section 2 / 3, or set `upload=off` for an artifact-only test |
+| credentials rejected / Every upload account ... is rejected by its platform (run Cancelled at Precheck) | the precheck tries each account's token before any video is made. YouTube `invalid_grant` = refresh token expired or revoked (7-day tokens while the consent screen is in Testing; happened 29 Nov to both channels): mint a new one with `yt_get_refresh_token.py` and update `YT_USERn_REFRESH_TOKEN`. Instagram code 190 = access token expired: generate a new long-lived token for `IG_USERn_TOKEN`. When at least one account still works the run continues and only that account's upload fails |
+| could not verify the credentials (warning) | Google / Meta did not answer the probe; the run goes ahead and the upload job finds out |
 | Upload job shows "Waiting for pending jobs" and the run fails, or "Upload targets sanity" fails | a multi-line secret (usually NOTEBOOKLM_MASTER_TOKEN_JSON) made GitHub drop the upload matrix. Re-save it as one line (Section 1), then use the upload workflow above for that video |
 | reel.mp4 not found on the videos branch | wrong folder name, copy it from `nlm/README.md` on the `videos` branch |

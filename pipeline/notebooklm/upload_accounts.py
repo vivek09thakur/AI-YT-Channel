@@ -18,8 +18,11 @@ of groups, e.g. "story" or "nlm,story". Unset or "all" = every workflow. `list -
   list   --upload auto|off [--group G] [--platforms youtube,instagram]
                                     print {"matrix": ["platform/key", ...], "count": N, "summary": [...]}
   require [--group G]               stop the run (cancelled, reason in the job summary - see pipeline/stop_run.py) when no
-                                    YouTube or Instagram account is configured for the group; the daily workflows run this
-                                    in precheck so no video is made that cannot be uploaded
+                                    YouTube or Instagram account is configured for the group, or when every configured one
+                                    is rejected by its platform (expired / revoked token: a YouTube refresh token minted
+                                    while the OAuth consent screen is in Testing dies after 7 days). Each account's
+                                    credential is tried live (token refresh / Graph API self-lookup); the daily workflows
+                                    run this in precheck so no video is made that cannot be uploaded
   select --platform P --name N --env-file FILE
                                     write shell exports for that one account and print ::add-mask:: lines
 
@@ -35,6 +38,9 @@ import os
 import re
 import shlex
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -177,16 +183,80 @@ def cmd_list(a):
         print("upload accounts: " + ", ".join(matrix), file=sys.stderr)
 
 
+def _http(req):
+    """-> (status, parsed json or {}) ; network trouble -> (0, {'error': text})."""
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status, json.loads(r.read().decode("utf-8", "replace") or "{}")
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read().decode("utf-8", "replace") or "{}")
+        except ValueError:
+            return e.code, {}
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        return 0, {"error": str(e)[:120]}
+
+
+def probe_youtube(x):
+    """Exchange the refresh token for an access token, the first thing the upload does. -> (state, detail)"""
+    data = urllib.parse.urlencode({"client_id": x["client_id"], "client_secret": x["client_secret"],
+                                   "refresh_token": x["refresh_token"], "grant_type": "refresh_token"}).encode()
+    status, body = _http(urllib.request.Request("https://oauth2.googleapis.com/token", data=data))
+    if status == 200 and body.get("access_token"):
+        return "ok", ""
+    err = str(body.get("error", "")) if isinstance(body, dict) else ""
+    if status in (400, 401) and err in ("invalid_grant", "invalid_client", "unauthorized_client"):
+        return "dead", f"{err}: {body.get('error_description', '')}".strip(": ")
+    return "unknown", f"HTTP {status} {err}".strip()
+
+
+def probe_instagram(x):
+    """Look the account up with its own token. Code 190 = invalid / expired token. -> (state, detail)"""
+    url = f"https://graph.facebook.com/v21.0/{urllib.parse.quote(x['user_id'])}?" + \
+          urllib.parse.urlencode({"fields": "id", "access_token": x["access_token"]})
+    status, body = _http(urllib.request.Request(url))
+    if status == 200 and body.get("id"):
+        return "ok", ""
+    err = body.get("error", {}) if isinstance(body, dict) else {}
+    err = err if isinstance(err, dict) else {}
+    if status in (400, 401) and err.get("code") in (190, 102):
+        return "dead", f"code {err.get('code')}: {err.get('message', '')}"
+    return "unknown", f"HTTP {status} code {err.get('code', '')}".strip()
+
+
+PROBE = {"youtube": probe_youtube, "instagram": probe_instagram}
+FIX = {
+    "youtube": "mint a new token on your PC with pipeline/notebooklm/yt_get_refresh_token.py (logged in as that channel) and "
+               "update YT_USERn_REFRESH_TOKEN; a consent screen left in Testing gives 7-day tokens",
+    "instagram": "generate a new long-lived access token for that account and update IG_USERn_TOKEN",
+}
+
+
 def cmd_require(a):
     acc = accounts()
-    ok = [f"{p}/{x['name']}" for p in ("youtube", "instagram") for x in acc[p] if allowed(x, a.group)]
     group = a.group or "all"
-    if ok:
-        print(f"upload accounts for group '{group}': " + ", ".join(ok))
-        return
-    stop_run.stop(f"No upload account for workflow group '{group}'. Add a YouTube account (YT_CLIENT_ID + YT_CLIENT_SECRET + "
-                  f"YT_USERn_REFRESH_TOKEN) or an Instagram account (IG_USERn_ID + IG_USERn_TOKEN); when YT_USERn_FOR / IG_USERn_FOR "
-                  f"is set it must include '{group}'. Stopped before making a video that could not be uploaded.")
+    wanted = [(p, x) for p in ("youtube", "instagram") for x in acc[p] if allowed(x, a.group)]
+    if not wanted:
+        stop_run.stop(f"No upload account for workflow group '{group}'. Add a YouTube account (YT_CLIENT_ID + YT_CLIENT_SECRET + "
+                      f"YT_USERn_REFRESH_TOKEN) or an Instagram account (IG_USERn_ID + IG_USERn_TOKEN); when YT_USERn_FOR / IG_USERn_FOR "
+                      f"is set it must include '{group}'. Stopped before making a video that could not be uploaded.")
+    alive, dead = [], []
+    for p, x in wanted:
+        key = f"{p}/{x['name']}"
+        state, detail = ("ok", "") if a.no_probe else PROBE[p](x)
+        if state == "dead":
+            dead.append(key)
+            print(f"::error title=upload account {key}::credentials rejected ({detail}) - {FIX[p]}", file=sys.stderr)
+        else:
+            alive.append(key)
+            if state == "unknown":
+                warn(f"{key}: could not verify the credentials ({detail}); the upload job will find out")
+    if not alive:
+        stop_run.stop(f"Every upload account for workflow group '{group}' is rejected by its platform: {', '.join(dead)}. "
+                      + " ".join(f"{p.capitalize()}: {FIX[p]}." for p in ("youtube", "instagram") if any(k.startswith(p) for k in dead))
+                      + " Stopped before making a video that could not be uploaded.")
+    print(f"upload accounts for group '{group}': " + ", ".join(alive)
+          + (f" (rejected, will fail: {', '.join(dead)})" if dead else ""))
 
 
 def cmd_select(a):
@@ -223,6 +293,7 @@ def main():
     l.set_defaults(fn=cmd_list)
     r = sub.add_parser("require")
     r.add_argument("--group", default="")
+    r.add_argument("--no-probe", action="store_true", help="only check that accounts are configured, do not try the credentials")
     r.set_defaults(fn=cmd_require)
     s = sub.add_parser("select")
     s.add_argument("--platform", required=True, choices=list(REQ))
