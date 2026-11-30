@@ -1,0 +1,77 @@
+{
+ "voice": "en-GB-RyanNeural",
+ "engine": "edge",
+ "duration": 62.59,
+ "lines": [
+  {
+   "i": 0,
+   "text": "What drives a demoness to walk straight into the camp of her deadliest enemies?",
+   "t0": 0.8,
+   "t1": 4.97,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "In the deep forests of Dandaka, the giantess Shurpanakha spots Rama, the exiled prince of Ayodhya.",
+   "t0": 6.07,
+   "t1": 12.37,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "Struck by his unmatched beauty, her heart betrays her fierce demonic lineage.",
+   "t0": 12.92,
+   "t1": 17.64,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "She transforms into a breathtaking maiden and boldly demands that Rama choose her as his bride.",
+   "t0": 18.74,
+   "t1": 24.18,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "Rama simply smiles, gently pointing her toward his younger brother, Lakshmana.",
+   "t0": 24.73,
+   "t1": 29.7,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "Lakshmana laughs, sending her right back to Rama in a cruel game of emotional ping-pong.",
+   "t0": 30.8,
+   "t1": 35.81,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "The mockery cuts deeper than any blade.",
+   "t0": 36.36,
+   "t1": 38.53,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "Enraged by the humiliation, Shurpanakha drops her disguise, lunging in fury at Sita to destroy her rival once and for all.",
+   "t0": 39.63,
+   "t1": 47.06,
+   "para": true
+  },
+  {
+   "i": 8,
+   "text": "Lightning-fast, Lakshmana draws his sword and slashes off her nose and ears, marking her forever.",
+   "t0": 48.16,
+   "t1": 54.28,
+   "para": true
+  },
+  {
+   "i": 9,
+   "text": "This single drop of blood triggers a war that burns down an entire empire.",
+   "t0": 55.38,
+   "t1": 59.59,
+   "para": true
+  }
+ ]
+}

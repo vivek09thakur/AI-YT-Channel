@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-11-30 | **Why Shurpanakha's Nose Was Cut Off** | Why Shurpanakha's nose was cut off | 1:02 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-shurpanakha-s-nose-was-cut-off-75/shorts.mp4) (6 MB) | [#75](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46397845909) |
 | 2026-11-30 | **Why Kartikeya Lost the Race to Ganesha** | Why Kartikeya Lost the Race to Ganesha | 0:56 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-kartikeya-lost-the-race-to-ganesha-74/shorts.mp4) (8 MB) | [#74](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46339457310) |
 | 2026-11-29 | **Why Narasimha Could Not Kill Hiranyakashipu by Day** | Why Narasimha Could Not Kill Hiranyakashipu by Day | 1:18 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-narasimha-could-not-kill-hiranyakash-70/shorts.mp4) (10 MB) | [#70](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46251183772) |
 | 2026-11-29 | **Why Garuda Stole the Amrita from the Gods** | Why Garuda Stole the Amrita from the Gods | 0:54 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-garuda-stole-the-amrita-from-the-god-69/shorts.mp4) (6 MB) | [#69](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46219311113) |
