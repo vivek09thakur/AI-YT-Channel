@@ -4,6 +4,7 @@ Newest first. Auto-researched 9:16 Video Overviews. Open `nlm/index.html` for th
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-11-30 | physics | **How Do Airplane Wings Deflect Air to Fly?** | 1:07 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-airplanes-stay-in-the-air-52/reel.mp4) (6 MB) | [#52](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46336490195) |
 | 2026-11-29 | science | **Why Do Chilis Feel Hot When They Aren't?** | 1:24 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-chili-peppers-feel-hot-even-though-t-47/reel.mp4) (6 MB) | [#47](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46249933591) |
 | 2026-11-29 | technology | **How Do Fiber Optic Cables Trap Light?** | 1:11 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-fiber-optic-cables-transmit-data-usi-45/reel.mp4) (5 MB) | [#45](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46212433553) |
 | 2026-11-28 | space | **Why Is a Day on Venus Longer Than Its Year?** | 1:24 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-day-on-venus-is-longer-than-a-year-40/reel.mp4) (7 MB) | [#40](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46132884177) |
