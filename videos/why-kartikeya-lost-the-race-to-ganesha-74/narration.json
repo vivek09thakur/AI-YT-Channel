@@ -1,0 +1,63 @@
+{
+ "voice": "en-GB-RyanNeural",
+ "engine": "edge",
+ "duration": 56.56,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Two divine brothers stand ready to race across the entire universe for a single, magical mango.",
+   "t0": 0.8,
+   "t1": 6.35,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "Kartikeya mounts his blazing peacock and streaks through the starry cosmos at impossible speed, visiting every sacred shrine.",
+   "t0": 7.45,
+   "t1": 14.77,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "He expects to easily win the divine prize left by sage Narada.",
+   "t0": 15.87,
+   "t1": 19.93,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "Back on Mount Kailash, Ganesha simply smiles at the immense task.",
+   "t0": 21.03,
+   "t1": 25.26,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "He steps forward and walks slowly three times around his seated parents, Lord Shiva and Goddess Parvati.",
+   "t0": 26.36,
+   "t1": 32.41,
+   "para": true
+  },
+  {
+   "i": 5,
+   "text": "A bewildered Shiva asks his younger son why he performs this strange, circular walk.",
+   "t0": 33.51,
+   "t1": 38.65,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "Ganesha calmly replies that his entire world, the cosmos itself, begins and ends with his mother and father.",
+   "t0": 39.75,
+   "t1": 46.1,
+   "para": true
+  },
+  {
+   "i": 7,
+   "text": "Kartikeya returns exhausted from the stars, only to find the golden fruit already awarded to wisdom over speed.",
+   "t0": 47.2,
+   "t1": 53.56,
+   "para": true
+  }
+ ]
+}
