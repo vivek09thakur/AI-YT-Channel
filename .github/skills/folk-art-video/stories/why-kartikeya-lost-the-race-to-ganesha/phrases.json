@@ -1,0 +1,745 @@
+{
+ "fps": 30,
+ "duration": 56.56,
+ "total_frames": 1697,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Two divine brothers stand ready to race across",
+   "t0": 0.8,
+   "t1": 3.575,
+   "f0": 24,
+   "f1": 107,
+   "words": [
+    {
+     "w": "Two",
+     "f": 24
+    },
+    {
+     "w": "divine",
+     "f": 30
+    },
+    {
+     "w": "brothers",
+     "f": 43
+    },
+    {
+     "w": "stand",
+     "f": 60
+    },
+    {
+     "w": "ready",
+     "f": 71
+    },
+    {
+     "w": "to",
+     "f": 82
+    },
+    {
+     "w": "race",
+     "f": 86
+    },
+    {
+     "w": "across",
+     "f": 94
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the entire universe for a single,",
+   "t0": 3.575,
+   "t1": 5.496,
+   "f0": 107,
+   "f1": 165,
+   "words": [
+    {
+     "w": "the",
+     "f": 107
+    },
+    {
+     "w": "entire",
+     "f": 114
+    },
+    {
+     "w": "universe",
+     "f": 126
+    },
+    {
+     "w": "for",
+     "f": 144
+    },
+    {
+     "w": "a",
+     "f": 150
+    },
+    {
+     "w": "single,",
+     "f": 152
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 0,
+   "text": "magical mango.",
+   "t0": 5.496,
+   "t1": 6.35,
+   "f0": 165,
+   "f1": 190,
+   "words": [
+    {
+     "w": "magical",
+     "f": 165
+    },
+    {
+     "w": "mango.",
+     "f": 180
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "Kartikeya mounts his blazing peacock and streaks through",
+   "t0": 7.45,
+   "t1": 10.834,
+   "f0": 224,
+   "f1": 325,
+   "words": [
+    {
+     "w": "Kartikeya",
+     "f": 224
+    },
+    {
+     "w": "mounts",
+     "f": 242
+    },
+    {
+     "w": "his",
+     "f": 255
+    },
+    {
+     "w": "blazing",
+     "f": 261
+    },
+    {
+     "w": "peacock",
+     "f": 275
+    },
+    {
+     "w": "and",
+     "f": 290
+    },
+    {
+     "w": "streaks",
+     "f": 296
+    },
+    {
+     "w": "through",
+     "f": 311
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 1,
+   "text": "the starry cosmos at impossible speed,",
+   "t0": 10.834,
+   "t1": 13.044,
+   "f0": 325,
+   "f1": 391,
+   "words": [
+    {
+     "w": "the",
+     "f": 325
+    },
+    {
+     "w": "starry",
+     "f": 331
+    },
+    {
+     "w": "cosmos",
+     "f": 344
+    },
+    {
+     "w": "at",
+     "f": 356
+    },
+    {
+     "w": "impossible",
+     "f": 360
+    },
+    {
+     "w": "speed,",
+     "f": 381
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 1,
+   "text": "visiting every sacred shrine.",
+   "t0": 13.044,
+   "t1": 14.77,
+   "f0": 391,
+   "f1": 443,
+   "words": [
+    {
+     "w": "visiting",
+     "f": 391
+    },
+    {
+     "w": "every",
+     "f": 408
+    },
+    {
+     "w": "sacred",
+     "f": 418
+    },
+    {
+     "w": "shrine.",
+     "f": 431
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 2,
+   "text": "He expects to easily win",
+   "t0": 15.87,
+   "t1": 17.494,
+   "f0": 476,
+   "f1": 525,
+   "words": [
+    {
+     "w": "He",
+     "f": 476
+    },
+    {
+     "w": "expects",
+     "f": 481
+    },
+    {
+     "w": "to",
+     "f": 498
+    },
+    {
+     "w": "easily",
+     "f": 503
+    },
+    {
+     "w": "win",
+     "f": 518
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 2,
+   "text": "the divine prize left by sage Narada.",
+   "t0": 17.494,
+   "t1": 19.93,
+   "f0": 525,
+   "f1": 598,
+   "words": [
+    {
+     "w": "the",
+     "f": 525
+    },
+    {
+     "w": "divine",
+     "f": 532
+    },
+    {
+     "w": "prize",
+     "f": 547
+    },
+    {
+     "w": "left",
+     "f": 559
+    },
+    {
+     "w": "by",
+     "f": 569
+    },
+    {
+     "w": "sage",
+     "f": 574
+    },
+    {
+     "w": "Narada.",
+     "f": 583
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 3,
+   "text": "Back on Mount Kailash,",
+   "t0": 21.03,
+   "t1": 22.467,
+   "f0": 631,
+   "f1": 674,
+   "words": [
+    {
+     "w": "Back",
+     "f": 631
+    },
+    {
+     "w": "on",
+     "f": 640
+    },
+    {
+     "w": "Mount",
+     "f": 645
+    },
+    {
+     "w": "Kailash,",
+     "f": 657
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 3,
+   "text": "Ganesha simply smiles at the immense task.",
+   "t0": 22.467,
+   "t1": 25.26,
+   "f0": 674,
+   "f1": 758,
+   "words": [
+    {
+     "w": "Ganesha",
+     "f": 674
+    },
+    {
+     "w": "simply",
+     "f": 691
+    },
+    {
+     "w": "smiles",
+     "f": 705
+    },
+    {
+     "w": "at",
+     "f": 719
+    },
+    {
+     "w": "the",
+     "f": 724
+    },
+    {
+     "w": "immense",
+     "f": 731
+    },
+    {
+     "w": "task.",
+     "f": 748
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 4,
+   "text": "He steps forward",
+   "t0": 26.36,
+   "t1": 27.345,
+   "f0": 791,
+   "f1": 820,
+   "words": [
+    {
+     "w": "He",
+     "f": 791
+    },
+    {
+     "w": "steps",
+     "f": 795
+    },
+    {
+     "w": "forward",
+     "f": 806
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 4,
+   "text": "and walks slowly three times around his seated parents,",
+   "t0": 27.345,
+   "t1": 30.581,
+   "f0": 820,
+   "f1": 917,
+   "words": [
+    {
+     "w": "and",
+     "f": 820
+    },
+    {
+     "w": "walks",
+     "f": 827
+    },
+    {
+     "w": "slowly",
+     "f": 837
+    },
+    {
+     "w": "three",
+     "f": 850
+    },
+    {
+     "w": "times",
+     "f": 860
+    },
+    {
+     "w": "around",
+     "f": 871
+    },
+    {
+     "w": "his",
+     "f": 884
+    },
+    {
+     "w": "seated",
+     "f": 890
+    },
+    {
+     "w": "parents,",
+     "f": 903
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 4,
+   "text": "Lord Shiva and Goddess Parvati.",
+   "t0": 30.581,
+   "t1": 32.41,
+   "f0": 917,
+   "f1": 972,
+   "words": [
+    {
+     "w": "Lord",
+     "f": 917
+    },
+    {
+     "w": "Shiva",
+     "f": 926
+    },
+    {
+     "w": "and",
+     "f": 936
+    },
+    {
+     "w": "Goddess",
+     "f": 943
+    },
+    {
+     "w": "Parvati.",
+     "f": 958
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 5,
+   "text": "A bewildered Shiva asks",
+   "t0": 33.51,
+   "t1": 35.0,
+   "f0": 1005,
+   "f1": 1050,
+   "words": [
+    {
+     "w": "A",
+     "f": 1005
+    },
+    {
+     "w": "bewildered",
+     "f": 1008
+    },
+    {
+     "w": "Shiva",
+     "f": 1030
+    },
+    {
+     "w": "asks",
+     "f": 1041
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 5,
+   "text": "his younger son why he performs this strange,",
+   "t0": 35.0,
+   "t1": 37.756,
+   "f0": 1050,
+   "f1": 1133,
+   "words": [
+    {
+     "w": "his",
+     "f": 1050
+    },
+    {
+     "w": "younger",
+     "f": 1057
+    },
+    {
+     "w": "son",
+     "f": 1072
+    },
+    {
+     "w": "why",
+     "f": 1079
+    },
+    {
+     "w": "he",
+     "f": 1086
+    },
+    {
+     "w": "performs",
+     "f": 1090
+    },
+    {
+     "w": "this",
+     "f": 1108
+    },
+    {
+     "w": "strange,",
+     "f": 1117
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 5,
+   "text": "circular walk.",
+   "t0": 37.756,
+   "t1": 38.65,
+   "f0": 1133,
+   "f1": 1160,
+   "words": [
+    {
+     "w": "circular",
+     "f": 1133
+    },
+    {
+     "w": "walk.",
+     "f": 1151
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 6,
+   "text": "Ganesha calmly replies that his entire world,",
+   "t0": 39.75,
+   "t1": 42.492,
+   "f0": 1192,
+   "f1": 1275,
+   "words": [
+    {
+     "w": "Ganesha",
+     "f": 1192
+    },
+    {
+     "w": "calmly",
+     "f": 1208
+    },
+    {
+     "w": "replies",
+     "f": 1221
+    },
+    {
+     "w": "that",
+     "f": 1236
+    },
+    {
+     "w": "his",
+     "f": 1244
+    },
+    {
+     "w": "entire",
+     "f": 1251
+    },
+    {
+     "w": "world,",
+     "f": 1264
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 6,
+   "text": "the cosmos itself,",
+   "t0": 42.492,
+   "t1": 43.574,
+   "f0": 1275,
+   "f1": 1307,
+   "words": [
+    {
+     "w": "the",
+     "f": 1275
+    },
+    {
+     "w": "cosmos",
+     "f": 1281
+    },
+    {
+     "w": "itself,",
+     "f": 1294
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 6,
+   "text": "begins and ends with his mother and father.",
+   "t0": 43.574,
+   "t1": 46.1,
+   "f0": 1307,
+   "f1": 1383,
+   "words": [
+    {
+     "w": "begins",
+     "f": 1307
+    },
+    {
+     "w": "and",
+     "f": 1320
+    },
+    {
+     "w": "ends",
+     "f": 1327
+    },
+    {
+     "w": "with",
+     "f": 1335
+    },
+    {
+     "w": "his",
+     "f": 1344
+    },
+    {
+     "w": "mother",
+     "f": 1351
+    },
+    {
+     "w": "and",
+     "f": 1364
+    },
+    {
+     "w": "father.",
+     "f": 1370
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 7,
+   "text": "Kartikeya returns exhausted from the stars,",
+   "t0": 47.2,
+   "t1": 49.758,
+   "f0": 1416,
+   "f1": 1493,
+   "words": [
+    {
+     "w": "Kartikeya",
+     "f": 1416
+    },
+    {
+     "w": "returns",
+     "f": 1435
+    },
+    {
+     "w": "exhausted",
+     "f": 1449
+    },
+    {
+     "w": "from",
+     "f": 1468
+    },
+    {
+     "w": "the",
+     "f": 1476
+    },
+    {
+     "w": "stars,",
+     "f": 1482
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 7,
+   "text": "only to find the golden fruit already awarded",
+   "t0": 49.758,
+   "t1": 52.385,
+   "f0": 1493,
+   "f1": 1572,
+   "words": [
+    {
+     "w": "only",
+     "f": 1493
+    },
+    {
+     "w": "to",
+     "f": 1501
+    },
+    {
+     "w": "find",
+     "f": 1505
+    },
+    {
+     "w": "the",
+     "f": 1513
+    },
+    {
+     "w": "golden",
+     "f": 1520
+    },
+    {
+     "w": "fruit",
+     "f": 1532
+    },
+    {
+     "w": "already",
+     "f": 1543
+    },
+    {
+     "w": "awarded",
+     "f": 1557
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 7,
+   "text": "to wisdom over speed.",
+   "t0": 52.385,
+   "t1": 53.56,
+   "f0": 1572,
+   "f1": 1607,
+   "words": [
+    {
+     "w": "to",
+     "f": 1572
+    },
+    {
+     "w": "wisdom",
+     "f": 1576
+    },
+    {
+     "w": "over",
+     "f": 1588
+    },
+    {
+     "w": "speed.",
+     "f": 1596
+    }
+   ]
+  }
+ ]
+}
