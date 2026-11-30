@@ -1,0 +1,835 @@
+{
+ "fps": 30,
+ "duration": 62.59,
+ "total_frames": 1878,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "What drives a demoness to walk straight into",
+   "t0": 0.8,
+   "t1": 3.174,
+   "f0": 24,
+   "f1": 95,
+   "words": [
+    {
+     "w": "What",
+     "f": 24
+    },
+    {
+     "w": "drives",
+     "f": 32
+    },
+    {
+     "w": "a",
+     "f": 43
+    },
+    {
+     "w": "demoness",
+     "f": 45
+    },
+    {
+     "w": "to",
+     "f": 61
+    },
+    {
+     "w": "walk",
+     "f": 64
+    },
+    {
+     "w": "straight",
+     "f": 72
+    },
+    {
+     "w": "into",
+     "f": 88
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the camp of her deadliest enemies?",
+   "t0": 3.174,
+   "t1": 4.97,
+   "f0": 95,
+   "f1": 149,
+   "words": [
+    {
+     "w": "the",
+     "f": 95
+    },
+    {
+     "w": "camp",
+     "f": 101
+    },
+    {
+     "w": "of",
+     "f": 109
+    },
+    {
+     "w": "her",
+     "f": 113
+    },
+    {
+     "w": "deadliest",
+     "f": 118
+    },
+    {
+     "w": "enemies?",
+     "f": 136
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "In the deep forests of Dandaka,",
+   "t0": 6.07,
+   "t1": 8.039,
+   "f0": 182,
+   "f1": 241,
+   "words": [
+    {
+     "w": "In",
+     "f": 182
+    },
+    {
+     "w": "the",
+     "f": 187
+    },
+    {
+     "w": "deep",
+     "f": 194
+    },
+    {
+     "w": "forests",
+     "f": 203
+    },
+    {
+     "w": "of",
+     "f": 220
+    },
+    {
+     "w": "Dandaka,",
+     "f": 225
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "the giantess Shurpanakha spots Rama,",
+   "t0": 8.039,
+   "t1": 10.48,
+   "f0": 241,
+   "f1": 314,
+   "words": [
+    {
+     "w": "the",
+     "f": 241
+    },
+    {
+     "w": "giantess",
+     "f": 248
+    },
+    {
+     "w": "Shurpanakha",
+     "f": 267
+    },
+    {
+     "w": "spots",
+     "f": 293
+    },
+    {
+     "w": "Rama,",
+     "f": 305
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 1,
+   "text": "the exiled prince of Ayodhya.",
+   "t0": 10.48,
+   "t1": 12.37,
+   "f0": 314,
+   "f1": 371,
+   "words": [
+    {
+     "w": "the",
+     "f": 314
+    },
+    {
+     "w": "exiled",
+     "f": 321
+    },
+    {
+     "w": "prince",
+     "f": 336
+    },
+    {
+     "w": "of",
+     "f": 350
+    },
+    {
+     "w": "Ayodhya.",
+     "f": 355
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "Struck by his unmatched beauty,",
+   "t0": 12.92,
+   "t1": 14.838,
+   "f0": 388,
+   "f1": 445,
+   "words": [
+    {
+     "w": "Struck",
+     "f": 388
+    },
+    {
+     "w": "by",
+     "f": 401
+    },
+    {
+     "w": "his",
+     "f": 405
+    },
+    {
+     "w": "unmatched",
+     "f": 412
+    },
+    {
+     "w": "beauty,",
+     "f": 432
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 2,
+   "text": "her heart betrays her fierce demonic lineage.",
+   "t0": 14.838,
+   "t1": 17.64,
+   "f0": 445,
+   "f1": 529,
+   "words": [
+    {
+     "w": "her",
+     "f": 445
+    },
+    {
+     "w": "heart",
+     "f": 452
+    },
+    {
+     "w": "betrays",
+     "f": 463
+    },
+    {
+     "w": "her",
+     "f": 478
+    },
+    {
+     "w": "fierce",
+     "f": 485
+    },
+    {
+     "w": "demonic",
+     "f": 498
+    },
+    {
+     "w": "lineage.",
+     "f": 514
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "She transforms into a breathtaking maiden",
+   "t0": 18.74,
+   "t1": 21.219,
+   "f0": 562,
+   "f1": 637,
+   "words": [
+    {
+     "w": "She",
+     "f": 562
+    },
+    {
+     "w": "transforms",
+     "f": 568
+    },
+    {
+     "w": "into",
+     "f": 589
+    },
+    {
+     "w": "a",
+     "f": 597
+    },
+    {
+     "w": "breathtaking",
+     "f": 599
+    },
+    {
+     "w": "maiden",
+     "f": 624
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 3,
+   "text": "and boldly demands that Rama choose",
+   "t0": 21.219,
+   "t1": 23.285,
+   "f0": 637,
+   "f1": 699,
+   "words": [
+    {
+     "w": "and",
+     "f": 637
+    },
+    {
+     "w": "boldly",
+     "f": 643
+    },
+    {
+     "w": "demands",
+     "f": 655
+    },
+    {
+     "w": "that",
+     "f": 670
+    },
+    {
+     "w": "Rama",
+     "f": 678
+    },
+    {
+     "w": "choose",
+     "f": 686
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 3,
+   "text": "her as his bride.",
+   "t0": 23.285,
+   "t1": 24.18,
+   "f0": 699,
+   "f1": 725,
+   "words": [
+    {
+     "w": "her",
+     "f": 699
+    },
+    {
+     "w": "as",
+     "f": 705
+    },
+    {
+     "w": "his",
+     "f": 709
+    },
+    {
+     "w": "bride.",
+     "f": 715
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 4,
+   "text": "Rama simply smiles,",
+   "t0": 24.73,
+   "t1": 25.953,
+   "f0": 742,
+   "f1": 779,
+   "words": [
+    {
+     "w": "Rama",
+     "f": 742
+    },
+    {
+     "w": "simply",
+     "f": 751
+    },
+    {
+     "w": "smiles,",
+     "f": 765
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 4,
+   "text": "gently pointing her toward his younger brother, Lakshmana.",
+   "t0": 25.953,
+   "t1": 29.7,
+   "f0": 779,
+   "f1": 891,
+   "words": [
+    {
+     "w": "gently",
+     "f": 779
+    },
+    {
+     "w": "pointing",
+     "f": 792
+    },
+    {
+     "w": "her",
+     "f": 811
+    },
+    {
+     "w": "toward",
+     "f": 818
+    },
+    {
+     "w": "his",
+     "f": 831
+    },
+    {
+     "w": "younger",
+     "f": 838
+    },
+    {
+     "w": "brother,",
+     "f": 854
+    },
+    {
+     "w": "Lakshmana.",
+     "f": 870
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 5,
+   "text": "Lakshmana laughs,",
+   "t0": 30.8,
+   "t1": 31.858,
+   "f0": 924,
+   "f1": 956,
+   "words": [
+    {
+     "w": "Lakshmana",
+     "f": 924
+    },
+    {
+     "w": "laughs,",
+     "f": 943
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 5,
+   "text": "sending her right back to Rama",
+   "t0": 31.858,
+   "t1": 33.623,
+   "f0": 956,
+   "f1": 1009,
+   "words": [
+    {
+     "w": "sending",
+     "f": 956
+    },
+    {
+     "w": "her",
+     "f": 971
+    },
+    {
+     "w": "right",
+     "f": 977
+    },
+    {
+     "w": "back",
+     "f": 988
+    },
+    {
+     "w": "to",
+     "f": 996
+    },
+    {
+     "w": "Rama",
+     "f": 1000
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 5,
+   "text": "in a cruel game of emotional ping-pong.",
+   "t0": 33.623,
+   "t1": 35.81,
+   "f0": 1009,
+   "f1": 1074,
+   "words": [
+    {
+     "w": "in",
+     "f": 1009
+    },
+    {
+     "w": "a",
+     "f": 1013
+    },
+    {
+     "w": "cruel",
+     "f": 1015
+    },
+    {
+     "w": "game",
+     "f": 1026
+    },
+    {
+     "w": "of",
+     "f": 1034
+    },
+    {
+     "w": "emotional",
+     "f": 1038
+    },
+    {
+     "w": "ping-pong.",
+     "f": 1057
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 6,
+   "text": "The mockery cuts deeper than any blade.",
+   "t0": 36.36,
+   "t1": 38.53,
+   "f0": 1091,
+   "f1": 1156,
+   "words": [
+    {
+     "w": "The",
+     "f": 1091
+    },
+    {
+     "w": "mockery",
+     "f": 1097
+    },
+    {
+     "w": "cuts",
+     "f": 1111
+    },
+    {
+     "w": "deeper",
+     "f": 1119
+    },
+    {
+     "w": "than",
+     "f": 1131
+    },
+    {
+     "w": "any",
+     "f": 1140
+    },
+    {
+     "w": "blade.",
+     "f": 1146
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 7,
+   "text": "Enraged by the humiliation, Shurpanakha drops her disguise,",
+   "t0": 39.63,
+   "t1": 43.383,
+   "f0": 1189,
+   "f1": 1301,
+   "words": [
+    {
+     "w": "Enraged",
+     "f": 1189
+    },
+    {
+     "w": "by",
+     "f": 1205
+    },
+    {
+     "w": "the",
+     "f": 1209
+    },
+    {
+     "w": "humiliation,",
+     "f": 1216
+    },
+    {
+     "w": "Shurpanakha",
+     "f": 1241
+    },
+    {
+     "w": "drops",
+     "f": 1265
+    },
+    {
+     "w": "her",
+     "f": 1277
+    },
+    {
+     "w": "disguise,",
+     "f": 1283
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 7,
+   "text": "lunging in fury at Sita",
+   "t0": 43.383,
+   "t1": 44.808,
+   "f0": 1301,
+   "f1": 1344,
+   "words": [
+    {
+     "w": "lunging",
+     "f": 1301
+    },
+    {
+     "w": "in",
+     "f": 1317
+    },
+    {
+     "w": "fury",
+     "f": 1322
+    },
+    {
+     "w": "at",
+     "f": 1331
+    },
+    {
+     "w": "Sita",
+     "f": 1335
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 7,
+   "text": "to destroy her rival once and for all.",
+   "t0": 44.808,
+   "t1": 47.06,
+   "f0": 1344,
+   "f1": 1412,
+   "words": [
+    {
+     "w": "to",
+     "f": 1344
+    },
+    {
+     "w": "destroy",
+     "f": 1349
+    },
+    {
+     "w": "her",
+     "f": 1365
+    },
+    {
+     "w": "rival",
+     "f": 1371
+    },
+    {
+     "w": "once",
+     "f": 1383
+    },
+    {
+     "w": "and",
+     "f": 1392
+    },
+    {
+     "w": "for",
+     "f": 1398
+    },
+    {
+     "w": "all.",
+     "f": 1405
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 8,
+   "text": "Lightning-fast, Lakshmana draws his sword",
+   "t0": 48.16,
+   "t1": 50.871,
+   "f0": 1445,
+   "f1": 1526,
+   "words": [
+    {
+     "w": "Lightning-fast,",
+     "f": 1445
+    },
+    {
+     "w": "Lakshmana",
+     "f": 1475
+    },
+    {
+     "w": "draws",
+     "f": 1496
+    },
+    {
+     "w": "his",
+     "f": 1508
+    },
+    {
+     "w": "sword",
+     "f": 1515
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 8,
+   "text": "and slashes off her nose and ears,",
+   "t0": 50.871,
+   "t1": 52.963,
+   "f0": 1526,
+   "f1": 1589,
+   "words": [
+    {
+     "w": "and",
+     "f": 1526
+    },
+    {
+     "w": "slashes",
+     "f": 1533
+    },
+    {
+     "w": "off",
+     "f": 1549
+    },
+    {
+     "w": "her",
+     "f": 1556
+    },
+    {
+     "w": "nose",
+     "f": 1563
+    },
+    {
+     "w": "and",
+     "f": 1573
+    },
+    {
+     "w": "ears,",
+     "f": 1580
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 8,
+   "text": "marking her forever.",
+   "t0": 52.963,
+   "t1": 54.28,
+   "f0": 1589,
+   "f1": 1628,
+   "words": [
+    {
+     "w": "marking",
+     "f": 1589
+    },
+    {
+     "w": "her",
+     "f": 1605
+    },
+    {
+     "w": "forever.",
+     "f": 1612
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 9,
+   "text": "This single drop of blood triggers",
+   "t0": 55.38,
+   "t1": 57.415,
+   "f0": 1661,
+   "f1": 1722,
+   "words": [
+    {
+     "w": "This",
+     "f": 1661
+    },
+    {
+     "w": "single",
+     "f": 1670
+    },
+    {
+     "w": "drop",
+     "f": 1682
+    },
+    {
+     "w": "of",
+     "f": 1691
+    },
+    {
+     "w": "blood",
+     "f": 1695
+    },
+    {
+     "w": "triggers",
+     "f": 1706
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 9,
+   "text": "a war that burns down an entire empire.",
+   "t0": 57.415,
+   "t1": 59.59,
+   "f0": 1722,
+   "f1": 1788,
+   "words": [
+    {
+     "w": "a",
+     "f": 1722
+    },
+    {
+     "w": "war",
+     "f": 1725
+    },
+    {
+     "w": "that",
+     "f": 1731
+    },
+    {
+     "w": "burns",
+     "f": 1739
+    },
+    {
+     "w": "down",
+     "f": 1750
+    },
+    {
+     "w": "an",
+     "f": 1758
+    },
+    {
+     "w": "entire",
+     "f": 1762
+    },
+    {
+     "w": "empire.",
+     "f": 1775
+    }
+   ]
+  }
+ ]
+}
