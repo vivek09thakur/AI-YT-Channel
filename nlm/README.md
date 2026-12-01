@@ -4,6 +4,7 @@ Newest first. Auto-researched 9:16 Video Overviews. Open `nlm/index.html` for th
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-01 | space | **Why Is Space Black If the Sun Is Shining?** | 1:10 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-the-sky-is-black-in-space-even-thoug-58/reel.mp4) (10 MB) | [#58](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46619225180) |
 | 2026-12-01 | science | **Why Do Onions Make You Cry When You Cut Them?** | 1:12 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-onions-make-you-cry-when-you-cut-the-57/reel.mp4) (7 MB) | [#57](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46544067090) |
 | 2026-11-30 | ai | **How Does AI Know What You'll Type Next?** | 1:04 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-ai-predicts-the-next-word-you-type-53/reel.mp4) (6 MB) | [#53](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46393117603) |
 | 2026-11-30 | physics | **How Do Airplane Wings Deflect Air to Fly?** | 1:07 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-airplanes-stay-in-the-air-52/reel.mp4) (6 MB) | [#52](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46336490195) |
