@@ -1,0 +1,917 @@
+{
+ "fps": 30,
+ "duration": 69.47,
+ "total_frames": 2084,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Imagine holding an entire mountain on",
+   "t0": 0.8,
+   "t1": 2.897,
+   "f0": 24,
+   "f1": 87,
+   "words": [
+    {
+     "w": "Imagine",
+     "f": 24
+    },
+    {
+     "w": "holding",
+     "f": 38
+    },
+    {
+     "w": "an",
+     "f": 52
+    },
+    {
+     "w": "entire",
+     "f": 55
+    },
+    {
+     "w": "mountain",
+     "f": 67
+    },
+    {
+     "w": "on",
+     "f": 83
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the tip of your pinky finger for seven days...",
+   "t0": 2.897,
+   "t1": 5.19,
+   "f0": 87,
+   "f1": 156,
+   "words": [
+    {
+     "w": "the",
+     "f": 87
+    },
+    {
+     "w": "tip",
+     "f": 93
+    },
+    {
+     "w": "of",
+     "f": 99
+    },
+    {
+     "w": "your",
+     "f": 103
+    },
+    {
+     "w": "pinky",
+     "f": 110
+    },
+    {
+     "w": "finger",
+     "f": 120
+    },
+    {
+     "w": "for",
+     "f": 132
+    },
+    {
+     "w": "seven",
+     "f": 138
+    },
+    {
+     "w": "days...",
+     "f": 148
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "without a single break.",
+   "t0": 6.09,
+   "t1": 7.45,
+   "f0": 183,
+   "f1": 224,
+   "words": [
+    {
+     "w": "without",
+     "f": 183
+    },
+    {
+     "w": "a",
+     "f": 198
+    },
+    {
+     "w": "single",
+     "f": 200
+    },
+    {
+     "w": "break.",
+     "f": 213
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "The villagers of Brindavan prepare",
+   "t0": 8.55,
+   "t1": 10.506,
+   "f0": 256,
+   "f1": 315,
+   "words": [
+    {
+     "w": "The",
+     "f": 256
+    },
+    {
+     "w": "villagers",
+     "f": 262
+    },
+    {
+     "w": "of",
+     "f": 280
+    },
+    {
+     "w": "Brindavan",
+     "f": 284
+    },
+    {
+     "w": "prepare",
+     "f": 301
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "a grand feast for Indra,",
+   "t0": 10.506,
+   "t1": 11.745,
+   "f0": 315,
+   "f1": 352,
+   "words": [
+    {
+     "w": "a",
+     "f": 315
+    },
+    {
+     "w": "grand",
+     "f": 317
+    },
+    {
+     "w": "feast",
+     "f": 327
+    },
+    {
+     "w": "for",
+     "f": 337
+    },
+    {
+     "w": "Indra,",
+     "f": 343
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "the mighty god of rain and thunder.",
+   "t0": 11.745,
+   "t1": 13.57,
+   "f0": 352,
+   "f1": 407,
+   "words": [
+    {
+     "w": "the",
+     "f": 352
+    },
+    {
+     "w": "mighty",
+     "f": 358
+    },
+    {
+     "w": "god",
+     "f": 370
+    },
+    {
+     "w": "of",
+     "f": 376
+    },
+    {
+     "w": "rain",
+     "f": 380
+    },
+    {
+     "w": "and",
+     "f": 388
+    },
+    {
+     "w": "thunder.",
+     "f": 393
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "But young Krishna challenges them.",
+   "t0": 14.12,
+   "t1": 15.87,
+   "f0": 424,
+   "f1": 476,
+   "words": [
+    {
+     "w": "But",
+     "f": 424
+    },
+    {
+     "w": "young",
+     "f": 429
+    },
+    {
+     "w": "Krishna",
+     "f": 438
+    },
+    {
+     "w": "challenges",
+     "f": 451
+    },
+    {
+     "w": "them.",
+     "f": 469
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "He tells them to worship nature",
+   "t0": 16.42,
+   "t1": 18.204,
+   "f0": 493,
+   "f1": 546,
+   "words": [
+    {
+     "w": "He",
+     "f": 493
+    },
+    {
+     "w": "tells",
+     "f": 497
+    },
+    {
+     "w": "them",
+     "f": 507
+    },
+    {
+     "w": "to",
+     "f": 515
+    },
+    {
+     "w": "worship",
+     "f": 519
+    },
+    {
+     "w": "nature",
+     "f": 534
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "and their life-sustaining mountain,",
+   "t0": 18.204,
+   "t1": 20.262,
+   "f0": 546,
+   "f1": 608,
+   "words": [
+    {
+     "w": "and",
+     "f": 546
+    },
+    {
+     "w": "their",
+     "f": 552
+    },
+    {
+     "w": "life-sustaining",
+     "f": 563
+    },
+    {
+     "w": "mountain,",
+     "f": 591
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "Govardhan, instead.",
+   "t0": 20.262,
+   "t1": 21.36,
+   "f0": 608,
+   "f1": 641,
+   "words": [
+    {
+     "w": "Govardhan,",
+     "f": 608
+    },
+    {
+     "w": "instead.",
+     "f": 626
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "Infuriated by the insult,",
+   "t0": 22.46,
+   "t1": 24.21,
+   "f0": 674,
+   "f1": 726,
+   "words": [
+    {
+     "w": "Infuriated",
+     "f": 674
+    },
+    {
+     "w": "by",
+     "f": 699
+    },
+    {
+     "w": "the",
+     "f": 704
+    },
+    {
+     "w": "insult,",
+     "f": 711
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "Lord Indra unleashes his ultimate fury.",
+   "t0": 24.21,
+   "t1": 26.96,
+   "f0": 726,
+   "f1": 809,
+   "words": [
+    {
+     "w": "Lord",
+     "f": 726
+    },
+    {
+     "w": "Indra",
+     "f": 736
+    },
+    {
+     "w": "unleashes",
+     "f": 749
+    },
+    {
+     "w": "his",
+     "f": 771
+    },
+    {
+     "w": "ultimate",
+     "f": 779
+    },
+    {
+     "w": "fury.",
+     "f": 799
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "Torrential rain, violent lightning,",
+   "t0": 27.51,
+   "t1": 29.543,
+   "f0": 825,
+   "f1": 886,
+   "words": [
+    {
+     "w": "Torrential",
+     "f": 825
+    },
+    {
+     "w": "rain,",
+     "f": 846
+    },
+    {
+     "w": "violent",
+     "f": 854
+    },
+    {
+     "w": "lightning,",
+     "f": 868
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "text": "and punishing hailstorms slam into the helpless village,",
+   "t0": 29.543,
+   "t1": 32.795,
+   "f0": 886,
+   "f1": 984,
+   "words": [
+    {
+     "w": "and",
+     "f": 886
+    },
+    {
+     "w": "punishing",
+     "f": 892
+    },
+    {
+     "w": "hailstorms",
+     "f": 911
+    },
+    {
+     "w": "slam",
+     "f": 931
+    },
+    {
+     "w": "into",
+     "f": 939
+    },
+    {
+     "w": "the",
+     "f": 947
+    },
+    {
+     "w": "helpless",
+     "f": 953
+    },
+    {
+     "w": "village,",
+     "f": 970
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 6,
+   "text": "threatening to wash everyone away.",
+   "t0": 32.795,
+   "t1": 34.76,
+   "f0": 984,
+   "f1": 1043,
+   "words": [
+    {
+     "w": "threatening",
+     "f": 984
+    },
+    {
+     "w": "to",
+     "f": 1006
+    },
+    {
+     "w": "wash",
+     "f": 1010
+    },
+    {
+     "w": "everyone",
+     "f": 1018
+    },
+    {
+     "w": "away.",
+     "f": 1035
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 7,
+   "text": "With a calm smile, Krishna steps forward.",
+   "t0": 35.86,
+   "t1": 38.58,
+   "f0": 1076,
+   "f1": 1157,
+   "words": [
+    {
+     "w": "With",
+     "f": 1076
+    },
+    {
+     "w": "a",
+     "f": 1086
+    },
+    {
+     "w": "calm",
+     "f": 1088
+    },
+    {
+     "w": "smile,",
+     "f": 1098
+    },
+    {
+     "w": "Krishna",
+     "f": 1110
+    },
+    {
+     "w": "steps",
+     "f": 1128
+    },
+    {
+     "w": "forward.",
+     "f": 1140
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 8,
+   "text": "Effortlessly, he scoops up the massive Govardhan Hill",
+   "t0": 39.13,
+   "t1": 41.83,
+   "f0": 1174,
+   "f1": 1255,
+   "words": [
+    {
+     "w": "Effortlessly,",
+     "f": 1174
+    },
+    {
+     "w": "he",
+     "f": 1196
+    },
+    {
+     "w": "scoops",
+     "f": 1199
+    },
+    {
+     "w": "up",
+     "f": 1210
+    },
+    {
+     "w": "the",
+     "f": 1214
+    },
+    {
+     "w": "massive",
+     "f": 1219
+    },
+    {
+     "w": "Govardhan",
+     "f": 1232
+    },
+    {
+     "w": "Hill",
+     "f": 1248
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 8,
+   "text": "and hovers it above",
+   "t0": 41.83,
+   "t1": 42.79,
+   "f0": 1255,
+   "f1": 1284,
+   "words": [
+    {
+     "w": "and",
+     "f": 1255
+    },
+    {
+     "w": "hovers",
+     "f": 1260
+    },
+    {
+     "w": "it",
+     "f": 1271
+    },
+    {
+     "w": "above",
+     "f": 1275
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 8,
+   "text": "the earth like an enormous umbrella.",
+   "t0": 42.79,
+   "t1": 44.59,
+   "f0": 1284,
+   "f1": 1338,
+   "words": [
+    {
+     "w": "the",
+     "f": 1284
+    },
+    {
+     "w": "earth",
+     "f": 1289
+    },
+    {
+     "w": "like",
+     "f": 1298
+    },
+    {
+     "w": "an",
+     "f": 1305
+    },
+    {
+     "w": "enormous",
+     "f": 1309
+    },
+    {
+     "w": "umbrella.",
+     "f": 1323
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 9,
+   "text": "Beneath the rocky canopy,",
+   "t0": 45.69,
+   "t1": 47.087,
+   "f0": 1371,
+   "f1": 1413,
+   "words": [
+    {
+     "w": "Beneath",
+     "f": 1371
+    },
+    {
+     "w": "the",
+     "f": 1385
+    },
+    {
+     "w": "rocky",
+     "f": 1391
+    },
+    {
+     "w": "canopy,",
+     "f": 1401
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 9,
+   "text": "the villagers huddle together in safety.",
+   "t0": 47.087,
+   "t1": 49.35,
+   "f0": 1413,
+   "f1": 1480,
+   "words": [
+    {
+     "w": "the",
+     "f": 1413
+    },
+    {
+     "w": "villagers",
+     "f": 1419
+    },
+    {
+     "w": "huddle",
+     "f": 1437
+    },
+    {
+     "w": "together",
+     "f": 1449
+    },
+    {
+     "w": "in",
+     "f": 1465
+    },
+    {
+     "w": "safety.",
+     "f": 1469
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 10,
+   "text": "For seven days and nights, Krishna stands unwavering,",
+   "t0": 49.9,
+   "t1": 53.016,
+   "f0": 1497,
+   "f1": 1590,
+   "words": [
+    {
+     "w": "For",
+     "f": 1497
+    },
+    {
+     "w": "seven",
+     "f": 1503
+    },
+    {
+     "w": "days",
+     "f": 1514
+    },
+    {
+     "w": "and",
+     "f": 1522
+    },
+    {
+     "w": "nights,",
+     "f": 1529
+    },
+    {
+     "w": "Krishna",
+     "f": 1542
+    },
+    {
+     "w": "stands",
+     "f": 1556
+    },
+    {
+     "w": "unwavering,",
+     "f": 1569
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 10,
+   "text": "shielding his people from the heavens themselves.",
+   "t0": 53.016,
+   "t1": 55.99,
+   "f0": 1590,
+   "f1": 1680,
+   "words": [
+    {
+     "w": "shielding",
+     "f": 1590
+    },
+    {
+     "w": "his",
+     "f": 1610
+    },
+    {
+     "w": "people",
+     "f": 1616
+    },
+    {
+     "w": "from",
+     "f": 1629
+    },
+    {
+     "w": "the",
+     "f": 1637
+    },
+    {
+     "w": "heavens",
+     "f": 1644
+    },
+    {
+     "w": "themselves.",
+     "f": 1658
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 11,
+   "text": "Indra's pride is finally shattered as he realizes",
+   "t0": 57.09,
+   "t1": 59.901,
+   "f0": 1713,
+   "f1": 1797,
+   "words": [
+    {
+     "w": "Indra's",
+     "f": 1713
+    },
+    {
+     "w": "pride",
+     "f": 1725
+    },
+    {
+     "w": "is",
+     "f": 1735
+    },
+    {
+     "w": "finally",
+     "f": 1739
+    },
+    {
+     "w": "shattered",
+     "f": 1754
+    },
+    {
+     "w": "as",
+     "f": 1772
+    },
+    {
+     "w": "he",
+     "f": 1776
+    },
+    {
+     "w": "realizes",
+     "f": 1781
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 11,
+   "text": "the cowherd boy is none other than Vishnu incarnate.",
+   "t0": 59.901,
+   "t1": 62.85,
+   "f0": 1797,
+   "f1": 1886,
+   "words": [
+    {
+     "w": "the",
+     "f": 1797
+    },
+    {
+     "w": "cowherd",
+     "f": 1803
+    },
+    {
+     "w": "boy",
+     "f": 1818
+    },
+    {
+     "w": "is",
+     "f": 1824
+    },
+    {
+     "w": "none",
+     "f": 1828
+    },
+    {
+     "w": "other",
+     "f": 1836
+    },
+    {
+     "w": "than",
+     "f": 1846
+    },
+    {
+     "w": "Vishnu",
+     "f": 1855
+    },
+    {
+     "w": "incarnate.",
+     "f": 1867
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 12,
+   "text": "Even the strongest gods must bow before true devotion.",
+   "t0": 63.4,
+   "t1": 66.47,
+   "f0": 1902,
+   "f1": 1994,
+   "words": [
+    {
+     "w": "Even",
+     "f": 1902
+    },
+    {
+     "w": "the",
+     "f": 1910
+    },
+    {
+     "w": "strongest",
+     "f": 1916
+    },
+    {
+     "w": "gods",
+     "f": 1935
+    },
+    {
+     "w": "must",
+     "f": 1943
+    },
+    {
+     "w": "bow",
+     "f": 1951
+    },
+    {
+     "w": "before",
+     "f": 1957
+    },
+    {
+     "w": "true",
+     "f": 1970
+    },
+    {
+     "w": "devotion.",
+     "f": 1978
+    }
+   ]
+  }
+ ]
+}
