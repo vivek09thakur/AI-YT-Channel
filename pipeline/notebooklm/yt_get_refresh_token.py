@@ -39,7 +39,8 @@ def main():
                          'token_uri': 'https://oauth2.googleapis.com/token',
                          'redirect_uris': ['http://localhost']}}
     flow = InstalledAppFlow.from_client_config(cfg, SCOPES)
-    creds = flow.run_local_server(port=0, access_type='offline', prompt='consent')
+    # select_account: always show the account chooser, so a second channel can be picked without an incognito window
+    creds = flow.run_local_server(port=0, access_type='offline', prompt='consent select_account')
     print('\nrefresh token =', creds.refresh_token)
     print('add it as repository secret YT_USER1_REFRESH_TOKEN (USER2, USER3 ... for more channels; same client id/secret),')
     print('optionally YT_USER1_FOR = nlm | story to limit which workflow posts there (Settings -> Secrets and variables -> Actions)')
