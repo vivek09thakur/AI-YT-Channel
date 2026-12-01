@@ -373,6 +373,9 @@ def draw_char(c, x, y, s=1.0, o="karna", p=None, flip=False, par=1.0):
     g = _prep(c, x, y, s, o, p, flip, par)
     v = (g['p'].get('view') or VIEW)
     if v == "auto": v = "front" if g['fem'] else "side"
+    if hasattr(c, 'mark_face'):                                                                                                           # keep-out box for screen titles: head + crown/halo, wider for multi-headed figures
+        hw = 76 + 40 * (int(g['o'].get('heads', 1)) // 2); b = -g['p']['bob']                                                             # bob removed so the title does not breathe with the head
+        c.mark_face([g['U'](-hw, -540 + b), g['U'](hw, -540 + b), g['U'](hw, -330 + b), g['U'](-hw, -330 + b)], par)
     (_draw_front if v == "front" else _draw_side)(c, g, par)
 
 PLANTED = ("trident", "staff", "spear", "bow", "bow_tall")                                                                                # tall props a seated figure rests on the ground and grips instead of waving about

@@ -21,7 +21,7 @@
 
 ## Text
 - Devanagari subtitles at the top of the frame, a short phrase at a time, synced to the voice.
-- Key words (names, numbers, the payoff word) get a scale-pop with ease-out.
+- Key words (names, numbers, the payoff word) get a scale-pop with ease-out. Pop titles never sit on a face: the engine slides them above or below any head in frame.
 - Counters, clocks and bead rings are built from shape layers and fill up in sync with the narration when math or counting is part of the story.
 
 ## Sound

@@ -151,6 +151,7 @@ class Canvas:
         # cached gradient instead of filling a black canvas and pasting over it (Image.new with a colour is a slow per-pixel fill)
         self._img = None; self._d = None; self._abox = None
         self.cam = dict(x=W / 2, y=H / 2, zoom=1.0, roll=0.0)
+        self.faces = []                                                           # screen-px keep-out boxes round character heads (see mark_face / text)
     def _set_img(self, im):
         self._img = im; self._d = ImageDraw.Draw(im, "RGBA")
     @property
@@ -343,7 +344,36 @@ class Canvas:
         k = self.Z(par)
         px, py = self.T(x, y, par)
         ol, olw = resolve_ol(None, ol, olw)          # text keeps a dark edge for legibility, just thinner
-        self._blit_text(str(s), px, py, size * k * SS, fill, ol, olw * k * SS, scale, alpha, bold, glow)
+        kd = 1.0
+        if par == 0 and self.faces and size >= 48: py, kd = self._dodge_faces(str(s), px, py, size * k * SS, bold)
+        self._blit_text(str(s), px, py, size * k * SS * kd, fill, ol, olw * k * SS * kd, scale, alpha, bold, glow)
+    def mark_face(self, pts, par=1.0):
+        """record a keep-out box (world points -> screen px) round a character's head; screen-glued titles (par == 0) move off it"""
+        xs, ys = zip(*[self.T(qx, qy, par) for qx, qy in pts])
+        self.faces.append((min(xs), min(ys), max(xs), max(ys)))
+    def _dodge_faces(self, s, px, py, size_px, bold):
+        """keep a screen-space title off every marked face: nearest clear spot up (sky) or down, a modest shrink counting as extra travel; returns (py, size factor)"""
+        f = font(size_px, bold); w = f.getlength(s) + size_px * 0.5; h = size_px * 1.3
+        if ASPECT == "landscape": top, bot = 70 * SS, (OH - 240) * SS            # title band: clear of the bottom caption plate
+        else: top, bot = self.T(W / 2, 420, 0)[1], self.T(W / 2, H - 190, 0)[1]  # below the top caption plate, above the bottom safe zone
+        def hit(y, kk):
+            x0, y0, x1, y1 = px - w * kk / 2, y - h * kk / 2, px + w * kk / 2, y + h * kk / 2
+            return sum(max(0.0, min(x1, b[2]) - max(x0, b[0])) * max(0.0, min(y1, b[3]) - max(y0, b[1])) for b in self.faces)
+        if hit(py, 1.0) <= 0: return py, 1.0
+        step = 6 * SS * UZ; best = None; least = (hit(py, 1.0), py, 1.0)
+        for kk in (1.0, 0.86, 0.74):
+            for sgn in (-1, 1):
+                y = py
+                while True:
+                    y += sgn * step
+                    if y - h * kk / 2 < top or y + h * kk / 2 > bot: break
+                    a = hit(y, kk)
+                    if a <= 0:
+                        cost = abs(y - py) * (1.0 if sgn < 0 else 1.15) + (1 - kk) * 900 * SS * UZ
+                        if best is None or cost < best[0]: best = (cost, y, kk)
+                        break
+                    if a < least[0]: least = (a, y, kk)
+        return (best[1], best[2]) if best else (least[1], least[2])
     def wrap(self, s, size, maxw):
         """wrap s into lines no wider than maxw (same units as size)"""
         f = font(size * SS); words = str(s).split(); lines, cur = [], ""
