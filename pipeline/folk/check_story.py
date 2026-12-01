@@ -54,9 +54,9 @@ def scrubbed_env(extra):
     return env
 
 
-def dynamic_check(story, phrases, kit, aspect, step, sheet):
+def dynamic_check(story, phrases, kit, aspect, step, sheet, topic=''):
     engine = str(Path(kit) / 'engine')
-    env = scrubbed_env({'FOLK_ASPECT': aspect, 'FOLK_SS': '1', 'FOLK_PHRASES': str(phrases), 'PYTHONPATH': engine, 'PYTHONIOENCODING': 'utf-8', 'FOLK_STRICT': '1'})
+    env = scrubbed_env({'FOLK_ASPECT': aspect, 'FOLK_SS': '1', 'FOLK_PHRASES': str(phrases), 'FOLK_TOPIC': str(topic or ''), 'PYTHONPATH': engine, 'PYTHONIOENCODING': 'utf-8', 'FOLK_STRICT': '1'})
     cmd = [sys.executable, str(HERE / '_probe.py'), '--story', str(story), '--step', str(step)] + (['--sheet', str(sheet)] if sheet else [])
     try:
         r = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=1500)
@@ -71,13 +71,13 @@ def dynamic_check(story, phrases, kit, aspect, step, sheet):
     return {'problems': [f'[{aspect}] probe crashed (exit {r.returncode}):\n' + '\n'.join(tail)], 'warnings': [], 'frames': 0}
 
 
-def check(story, phrases, kit, step=15, sheet=None, aspects=('shorts', 'landscape')):
+def check(story, phrases, kit, step=15, sheet=None, aspects=('shorts', 'landscape'), topic=''):
     story = Path(story).resolve(); src = story.read_text(encoding='utf-8')
     problems = static_check(src)
     if problems: return {'problems': problems, 'warnings': [], 'frames': 0}
     warnings = []; frames = 0
     for aspect in aspects:
-        res = dynamic_check(story, Path(phrases).resolve(), Path(kit).resolve(), aspect, step, sheet if aspect == 'shorts' else None)
+        res = dynamic_check(story, Path(phrases).resolve(), Path(kit).resolve(), aspect, step, sheet if aspect == 'shorts' else None, topic)
         problems += [p for p in res.get('problems', []) if p not in problems]
         warnings += [w for w in res.get('warnings', []) if w not in warnings]
         frames += res.get('frames', 0)
@@ -89,10 +89,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--story', required=True); ap.add_argument('--phrases', required=True); ap.add_argument('--kit', required=True)
     ap.add_argument('--sheet', default=None); ap.add_argument('--json', default=None); ap.add_argument('--step', type=int, default=15)
-    ap.add_argument('--aspects', default='shorts,landscape')
+    ap.add_argument('--aspects', default='shorts,landscape'); ap.add_argument('--topic', default='', help='video title/topic; named characters must be drawn with their own outfit')
     a = ap.parse_args()
     t = time.time()
-    res = check(a.story, a.phrases, a.kit, a.step, a.sheet, tuple(x for x in a.aspects.split(',') if x))
+    res = check(a.story, a.phrases, a.kit, a.step, a.sheet, tuple(x for x in a.aspects.split(',') if x), a.topic)
     res['seconds'] = round(time.time() - t, 1)
     if a.json: Path(a.json).write_text(json.dumps(res, indent=1), encoding='utf-8')
     for w in res['warnings']: print('  warning:', w)

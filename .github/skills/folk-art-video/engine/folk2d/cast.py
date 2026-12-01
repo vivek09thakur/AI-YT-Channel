@@ -11,7 +11,8 @@ def warn(msg):
 def O(**k):
     base = dict(skin=(226, 170, 122), hair=(40, 26, 30), top=None, top2=GOLD, bottom=(250, 244, 230), bottom2=SAFFRON, sash=None, crown="none",
                 crownc=GOLD, beard=None, mous=False, tilak="none", jewel=GOLD, kundal=False, armor=False, halo=None, aura=None, build=1.0, eye=(255, 252, 240),
-                female=False, heads=1, monkey=False, fangs=False, old=False, belt=None, bead=None, moon=False, dhoti=None, longhair=False, veil=None, guards=False, talwar=False)
+                female=False, heads=1, monkey=False, fangs=False, old=False, belt=None, bead=None, moon=False, dhoti=None, longhair=False, veil=None, guards=False, talwar=False,
+                head=None, headcol=None, wings=False, horns=False, ekadanta=False)                                                        # head: lion / elephant / eagle / boar replaces the human face; headcol defaults to skin
     base.update(k); return base
 
 OUTFITS = {
@@ -31,7 +32,7 @@ OUTFITS = {
     "shiva":    O(longhair=True, skin=(172, 98, 162), hair=(74, 32, 96), crown="jata", top=None, sash=(214, 184, 88), bottom=(214, 184, 88), bottom2=(86, 198, 206), tilak="three", halo=(255, 230, 160), aura=(190, 170, 230), kundal=False, moon=True, build=1.06),
     "parvati":  O(skin=(236, 190, 150), hair=(30, 20, 26), crown="mukut", crownc=GOLD, top=(200, 60, 100), top2=GOLD, bottom=(60, 150, 110), bottom2=GOLD, tilak="dot", sash=(255, 220, 110), female=True, halo=(255, 230, 160), build=0.96),
     "durga":    O(skin=(236, 184, 140), hair=(30, 20, 26), crown="mukut", crownc=GOLD, top=(220, 30, 60), top2=GOLD, bottom=(255, 150, 50), bottom2=GOLD, tilak="dot", sash=(255, 220, 110), female=True, halo=(255, 220, 120), aura=(255, 150, 60), build=1.0),
-    "ganesha":  O(dhoti="short", skin=(240, 160, 110), hair=(120, 60, 40), crown="mukut", crownc=GOLD, top=None, bottom=(255, 200, 70), bottom2=CRIMSON, tilak="u", halo=(255, 230, 140), build=1.0),
+    "ganesha":  O(dhoti="short", head="elephant", ekadanta=True, skin=(240, 160, 110), headcol=(244, 176, 128), hair=(120, 60, 40), crown="mukut", crownc=GOLD, top=None, bottom=(255, 200, 70), bottom2=CRIMSON, tilak="u", halo=(255, 230, 140), build=1.0),
     "vishnu":   O(dhoti="short", skin=(80, 120, 220), hair=(30, 22, 50), crown="mukut", crownc=GOLD, top=None, bottom=(255, 200, 70), bottom2=CRIMSON, tilak="u", kundal=True, halo=(255, 230, 140), aura=(170, 190, 255), build=1.06),
     "lakshmi":  O(skin=(240, 196, 150), hair=(30, 20, 26), crown="mukut", crownc=GOLD, top=(220, 60, 90), top2=GOLD, bottom=(255, 120, 80), bottom2=GOLD, tilak="dot", female=True, halo=(255, 230, 140), build=0.96),
     "sage":     O(skin=(200, 150, 110), hair=(230, 226, 220), crown="jata", beard=(230, 226, 220), mous=True, top=None, bottom=(255, 150, 60), bottom2=(190, 90, 40), tilak="three", old=True, build=0.94),
@@ -47,12 +48,174 @@ OUTFITS = {
     "duryodhana": O(skin=(190, 140, 110), hair=(30, 20, 26), crown="mukut", crownc=(220, 160, 60), top=(60, 30, 70), top2=GOLD, bottom=(120, 30, 60), bottom2=GOLD, mous=True, tilak="u", kundal=True, build=1.1),
     "kali":     O(longhair=True, skin=(40, 40, 90), hair=(10, 8, 16), crown="mukut", crownc=GOLD, top=(20, 16, 40), top2=CRIMSON, bottom=(180, 30, 50), bottom2=GOLD, tilak="dot", female=True, fangs=True, aura=(200, 40, 80), halo=(255, 200, 100), build=1.05),
     "bhairava": O(longhair=True, skin=(60, 60, 110), hair=(10, 8, 16), crown="jata", top=None, bottom=(40, 20, 50), bottom2=GOLD, beard=(10, 8, 16), mous=True, tilak="three", fangs=True, aura=(255, 140, 60), halo=(255, 170, 70), build=1.1),
+    # ---- Vishnu's avatars and the Prahlad cycle (each has its own look: never stand in a look-alike, the checker rejects it)
+    "narasimha": O(dhoti="short", head="lion", skin=(236, 172, 84), hair=(196, 92, 34), crown="mukut", crownc=GOLD, top=None, bottom=(255, 200, 70), bottom2=CRIMSON, tilak="u", kundal=True, halo=(255, 230, 140), aura=(255, 150, 50), build=1.3),
+    "hiranyakashipu": O(skin=(124, 112, 84), hair=(18, 14, 20), crown="mukut", crownc=(255, 170, 40), top=(60, 28, 44), top2=GOLD, bottom=(140, 30, 44), bottom2=GOLD, mous=True, beard=(18, 14, 20), fangs=True, tilak="three", kundal=True, aura=(140, 40, 40), build=1.25),
+    "prahlad":  O(skin=(226, 176, 130), hair=(18, 14, 20), crown="none", top=None, bottom=(255, 200, 70), bottom2=CRIMSON, tilak="u", jewel=BEAD, halo=(255, 236, 170), build=0.7),
+    "varaha":   O(dhoti="short", head="boar", headcol=(82, 62, 68), skin=(80, 120, 220), hair=(60, 40, 50), crown="mukut", crownc=GOLD, top=None, bottom=(255, 200, 70), bottom2=CRIMSON, kundal=True, halo=(255, 230, 140), aura=(170, 190, 255), build=1.25),
+    "vamana":   O(skin=(214, 164, 118), hair=(18, 14, 20), crown="none", top=None, bottom=(250, 244, 230), bottom2=(238, 118, 58), tilak="u", jewel=BEAD, halo=(255, 230, 140), build=0.78),
+    "parashurama": O(skin=(200, 140, 100), hair=(64, 34, 22), crown="jata", beard=(64, 34, 22), mous=True, top=None, bottom=(238, 118, 58), bottom2=(126, 74, 44), tilak="three", aura=(255, 150, 60), build=1.15),
+    "balarama": O(dhoti="short", skin=(246, 234, 220), hair=(18, 14, 20), crown="mukut", crownc=GOLD, top=None, bottom=(60, 90, 200), bottom2=GOLD, tilak="u", kundal=True, sash=(255, 150, 60), build=1.15),
+    "radha":    O(skin=(236, 192, 152), hair=(18, 14, 20), crown="none", top=(60, 120, 180), top2=GOLD, bottom=(255, 214, 70), bottom2=(200, 50, 90), tilak="dot", veil=(255, 224, 130, 92), female=True, build=0.95),
+    "garuda":   O(dhoti="short", head="eagle", wings=True, skin=(232, 176, 76), hair=(112, 62, 30), crown="mukut", crownc=GOLD, top=None, bottom=(60, 150, 110), bottom2=GOLD, tilak="u", kundal=True, aura=(255, 200, 90), build=1.15),
+    # ---- Shaiva / Shakta family
+    "kartikeya": O(dhoti="short", skin=(232, 154, 100), hair=(18, 14, 20), crown="mukut", crownc=GOLD, top=None, bottom=(220, 40, 50), bottom2=GOLD, tilak="three", kundal=True, halo=(255, 230, 160), sash=(255, 220, 110), build=1.0),
+    "sati":     O(skin=(236, 190, 150), hair=(18, 14, 20), crown="none", top=(220, 30, 60), top2=GOLD, bottom=(255, 214, 70), bottom2=CRIMSON, tilak="dot", veil=(255, 110, 90, 96), female=True, halo=(255, 230, 160), build=0.96),
+    "daksha":   O(skin=(214, 160, 114), hair=(236, 232, 226), crown="mukut", crownc=(220, 160, 60), beard=(236, 232, 226), mous=True, top=(150, 40, 90), top2=GOLD, bottom=(250, 240, 220), bottom2=GOLD, tilak="three", kundal=True, old=True, build=1.06),
+    "mahishasura": O(skin=(66, 76, 62), hair=(18, 22, 20), crown="band", horns=True, top=None, bottom=(90, 40, 60), bottom2=GOLD, mous=True, beard=(18, 22, 20), fangs=True, tilak="none", aura=(90, 40, 60), build=1.45),
+    # ---- Trimurti / Vedic devas
+    "brahma":   O(skin=(236, 190, 140), hair=(236, 232, 226), crown="mukut", crownc=GOLD, beard=(236, 232, 226), mous=True, top=None, bottom=(250, 240, 220), bottom2=(238, 118, 58), tilak="three", heads=4, halo=(255, 230, 160), old=True, build=1.0),
+    "saraswati": O(skin=(246, 230, 210), hair=(18, 14, 20), crown="mukut", crownc=GOLD, top=(250, 246, 236), top2=GOLD, bottom=(250, 246, 236), bottom2=(120, 160, 220), tilak="dot", female=True, halo=(255, 240, 200), build=0.96),
+    "ganga":    O(skin=(214, 228, 242), hair=(30, 34, 64), crown="mukut", crownc=(200, 220, 240), top=(250, 250, 255), top2=(120, 180, 230), bottom=(120, 180, 230), bottom2=(250, 250, 255), tilak="dot", female=True, halo=(210, 234, 255), aura=(150, 200, 255), build=0.98),
+    "yama":     O(skin=(52, 82, 72), hair=(18, 14, 20), crown="mukut", crownc=(255, 170, 40), top=(40, 24, 40), top2=GOLD, bottom=(120, 20, 50), bottom2=GOLD, mous=True, beard=(18, 14, 20), tilak="three", kundal=True, aura=(120, 30, 60), build=1.2),
+    "agni":     O(skin=(255, 124, 44), hair=(255, 200, 60), crown="jata", beard=(255, 180, 60), mous=True, top=None, bottom=(220, 40, 50), bottom2=GOLD, tilak="three", heads=2, aura=(255, 150, 60), halo=(255, 230, 120), build=1.05),
+    "vayu":     O(dhoti="short", skin=(204, 220, 236), hair=(120, 130, 150), crown="mukut", crownc=(200, 210, 230), top=None, bottom=(120, 180, 230), bottom2=GOLD, tilak="u", aura=(200, 220, 255), build=1.05),
+    "varuna":   O(skin=(84, 150, 200), hair=(18, 14, 20), crown="mukut", crownc=GOLD, top=None, bottom=(250, 250, 255), bottom2=(60, 90, 200), tilak="u", kundal=True, aura=(150, 200, 255), build=1.05),
+    "chandra":  O(skin=(240, 244, 250), hair=(226, 232, 244), crown="mukut", crownc=(220, 230, 240), top=None, bottom=(250, 250, 255), bottom2=(120, 180, 230), tilak="dot", halo=(230, 240, 255), aura=(200, 220, 255), build=1.0),
+    "kubera":   O(skin=(226, 176, 130), hair=(40, 26, 30), crown="mukut", crownc=GOLD, top=(255, 200, 70), top2=GOLD, bottom=(200, 50, 90), bottom2=GOLD, mous=True, tilak="u", kundal=True, build=1.35),
+    "kamadeva": O(dhoti="short", skin=(230, 170, 130), hair=(18, 14, 20), crown="mukut", crownc=GOLD, top=None, bottom=(60, 150, 110), bottom2=(255, 150, 60), tilak="u", kundal=True, halo=(255, 230, 160), build=1.0),
+    "narada":   O(skin=(230, 190, 150), hair=(236, 232, 226), crown="none", top=None, bottom=(255, 214, 70), bottom2=CRIMSON, tilak="u", halo=(255, 230, 160), build=0.96),
+    # ---- Ramayana extras
+    "bharata":  O(skin=(190, 140, 100), hair=(18, 14, 20), crown="none", top=None, bottom=(126, 84, 44), bottom2=(238, 118, 58), tilak="u", jewel=BEAD, sash=(238, 118, 58), build=1.02),
+    "shatrughna": O(skin=(160, 110, 70), hair=(18, 14, 20), crown="none", top=None, bottom=(60, 150, 110), bottom2=(168, 86, 40), tilak="none", jewel=BEAD, sash=(60, 150, 110), guards=True, build=1.0),
+    "sugriva":  O(dhoti="short", skin=(230, 150, 90), hair=(170, 80, 40), crown="mukut", crownc=GOLD, top=None, bottom=(255, 200, 70), bottom2=CRIMSON, tilak="dot", monkey=True, build=1.1),
+    "vali":     O(dhoti="short", skin=(200, 120, 70), hair=(120, 60, 30), crown="mukut", crownc=(255, 170, 40), top=None, bottom=(120, 20, 50), bottom2=GOLD, tilak="dot", monkey=True, build=1.2),
+    "jambavan": O(dhoti="short", skin=(110, 72, 44), hair=(60, 40, 30), crown="none", top=None, bottom=(126, 84, 44), bottom2=GOLD, beard=(60, 40, 30), monkey=True, build=1.25),
+    "kumbhakarna": O(skin=(92, 62, 62), hair=(18, 14, 20), crown="band", top=None, bottom=(120, 20, 50), bottom2=GOLD, mous=True, beard=(18, 14, 20), fangs=True, tilak="none", build=1.45),
+    "vibhishana": O(skin=(122, 102, 150), hair=(18, 14, 20), crown="mukut", crownc=GOLD, top=(250, 244, 230), top2=GOLD, bottom=(250, 244, 230), bottom2=(60, 90, 200), mous=True, tilak="u", kundal=True, build=1.05),
+    "indrajit": O(skin=(100, 80, 130), hair=(18, 14, 20), crown="mukut", crownc=(255, 170, 40), armor=True, top=(40, 24, 60), bottom=(120, 20, 50), bottom2=GOLD, mous=True, tilak="three", kundal=True, build=1.1),
+    "mandodari": O(skin=(190, 170, 200), hair=(18, 14, 20), crown="mukut", crownc=GOLD, top=(60, 30, 70), top2=GOLD, bottom=(120, 20, 50), bottom2=GOLD, tilak="dot", female=True, build=0.96),
+    "shurpanakha": O(longhair=True, skin=(110, 120, 90), hair=(20, 30, 30), crown="none", top=(50, 30, 40), top2=CRIMSON, bottom=(90, 40, 60), bottom2=(200, 120, 40), tilak="none", fangs=True, female=True, build=1.0),
+    "shabari":  O(skin=(150, 100, 70), hair=(236, 232, 226), crown="none", top=(250, 244, 230), top2=(190, 120, 60), bottom=(250, 244, 230), bottom2=(190, 120, 60), tilak="dot", veil=(247, 243, 215, 92), female=True, old=True, build=0.9),
+    "ahalya":   O(skin=(236, 200, 170), hair=(18, 14, 20), crown="none", top=(200, 190, 180), top2=GOLD, bottom=(200, 190, 180), bottom2=(160, 140, 120), tilak="dot", female=True, build=0.95),
+    "tyrant":   O(skin=(150, 110, 120), hair=(18, 14, 20), crown="mukut", crownc=(255, 170, 40), top=(40, 24, 60), top2=GOLD, bottom=(120, 20, 50), bottom2=GOLD, mous=True, beard=(18, 14, 20), tilak="none", kundal=True, build=1.15),
+    # ---- Mahabharata extras
+    "yudhishthira": O(skin=(214, 164, 118), hair=(18, 14, 20), crown="mukut", crownc=GOLD, top=(250, 244, 230), top2=GOLD, bottom=(250, 244, 230), bottom2=GOLD, mous=True, tilak="u", kundal=True, build=1.05),
+    "draupadi": O(longhair=True, skin=(150, 100, 70), hair=(18, 14, 20), crown="mukut", crownc=GOLD, top=(200, 50, 90), top2=GOLD, bottom=(255, 150, 50), bottom2=GOLD, tilak="dot", female=True, build=0.96),
+    "bhishma":  O(skin=(210, 160, 120), hair=(236, 232, 226), crown="band", beard=(236, 232, 226), mous=True, armor=True, top=(200, 200, 210), bottom=(250, 244, 230), bottom2=GOLD, tilak="u", old=True, build=1.12),
+    "drona":    O(skin=(200, 150, 110), hair=(200, 196, 190), crown="band", beard=(200, 196, 190), mous=True, top=None, bottom=(250, 244, 230), bottom2=(190, 120, 60), tilak="three", build=1.0),
+    "ekalavya": O(dhoti="short", skin=(130, 80, 50), hair=(18, 14, 20), crown="band", top=None, bottom=(120, 80, 40), bottom2=(60, 150, 110), tilak="none", jewel=BEAD, build=1.0),
+    "kunti":    O(skin=(220, 170, 128), hair=(18, 14, 20), crown="none", top=(250, 244, 230), top2=GOLD, bottom=(250, 244, 230), bottom2=(190, 120, 60), tilak="dot", veil=(247, 243, 215, 92), female=True, build=0.95),
+    "shakuni":  O(skin=(200, 150, 110), hair=(200, 196, 190), crown="mukut", crownc=(220, 160, 60), beard=(200, 196, 190), mous=True, top=(60, 30, 70), top2=GOLD, bottom=(120, 30, 60), bottom2=GOLD, tilak="none", kundal=True, old=True, build=1.0),
+    "abhimanyu": O(dhoti="short", skin=(214, 164, 118), hair=(18, 14, 20), crown="mukut", crownc=GOLD, armor=True, top=None, bottom=(60, 90, 200), bottom2=GOLD, tilak="u", kundal=True, build=0.98),
+    "ashwatthama": O(skin=(200, 150, 108), hair=(40, 26, 30), crown="band", armor=True, top=(90, 60, 50), bottom=(250, 244, 230), bottom2=GOLD, mous=True, tilak="three", build=1.08),
 }
 OUTFIT_ALIASES = {"ram": "rama", "laxman": "lakshmana", "lakshman": "lakshmana", "hanumaan": "hanuman", "raavan": "ravana", "rakshasa": "demon", "asura": "demon",
                   "mahadev": "shiva", "shankar": "shiva", "gauri": "parvati", "ganesh": "ganesha", "ganapati": "ganesha", "narayan": "vishnu", "rishi": "sage",
                   "muni": "sage", "guru": "sage", "priest": "brahmin", "soldier": "warrior", "man": "villager", "farmer": "villager", "boy": "child", "daughter": "girl", "young girl": "girl",
                   "prince": "king", "princess": "queen", "god": "vishnu", "goddess": "lakshmi", "kaal bhairav": "bhairava", "kala bhairava": "bhairava", "arjun": "arjuna",
-                  "bheem": "bhima", "dasharatha": "king", "dashrath": "king", "kaikeyi": "queen", "kausalya": "queen", "sugriva": "hanuman", "vali": "hanuman", "vanara": "hanuman"}
+                  "bheem": "bhima", "dasharatha": "king", "dashrath": "king", "kaikeyi": "queen", "kausalya": "queen", "vanara": "hanuman",
+                  # Vishnu's avatars, Prahlad cycle
+                  "narasingha": "narasimha", "nrisimha": "narasimha", "nrsimha": "narasimha", "narsingh": "narasimha", "narsimha": "narasimha", "narasimhadeva": "narasimha", "man-lion": "narasimha", "man lion": "narasimha",
+                  "hiranyakashyap": "hiranyakashipu", "hiranyakasipu": "hiranyakashipu", "hiranyakshipu": "hiranyakashipu", "hiranyakashyapu": "hiranyakashipu", "hiranyaksha": "hiranyakashipu",
+                  "prahlada": "prahlad", "prahalad": "prahlad", "dhruva": "prahlad", "dhruv": "prahlad", "nachiketa": "prahlad", "markandeya": "prahlad", "luv": "child", "lava": "child", "kush": "child", "kusha": "child",
+                  "varah": "varaha", "vaman": "vamana", "parshuram": "parashurama", "parashuram": "parashurama", "parasurama": "parashurama", "bhargava": "parashurama",
+                  "balram": "balarama", "balaram": "balarama", "baladeva": "balarama", "radhe": "radha", "radhika": "radha", "rukmini": "lakshmi", "mohini": "lakshmi",
+                  "gopi": "woman", "gopis": "woman", "yashoda": "woman", "devaki": "queen", "nanda": "villager", "vasudeva": "king", "garud": "garuda", "jatayu": "garuda", "sampati": "garuda",
+                  "hari": "vishnu", "padmanabha": "vishnu", "madhava": "vishnu", "janardana": "vishnu", "govinda": "krishna", "gopal": "krishna", "gopala": "krishna", "kanha": "krishna", "kanhaiya": "krishna",
+                  "keshava": "krishna", "madhusudana": "krishna", "vasudev": "krishna", "shyam": "krishna", "murari": "krishna", "laxmi": "lakshmi", "shri": "lakshmi", "padma": "lakshmi", "bhudevi": "lakshmi",
+                  # Shaiva / Shakta
+                  "murugan": "kartikeya", "skanda": "kartikeya", "subramanya": "kartikeya", "subrahmanya": "kartikeya", "shanmukha": "kartikeya", "kumara": "kartikeya", "karthikeya": "kartikeya", "kartik": "kartikeya",
+                  "dakshayani": "sati", "daksh": "daksha", "mahishasur": "mahishasura", "mahisha": "mahishasura", "vinayaka": "ganesha", "vighnaharta": "ganesha", "lambodara": "ganesha", "ekadanta": "ganesha",
+                  "rudra": "shiva", "nataraja": "shiva", "mahakal": "shiva", "neelkanth": "shiva", "bholenath": "shiva", "shambhu": "shiva", "shankara": "shiva",
+                  "uma": "parvati", "annapurna": "parvati", "shakti": "durga", "devi": "durga", "ambika": "durga", "bhavani": "durga", "chandi": "durga", "mahadevi": "durga", "adi shakti": "durga", "adishakti": "durga",
+                  "chamunda": "kali", "mahakali": "kali",
+                  # Trimurti / Vedic devas
+                  "brahmaji": "brahma", "brahmadeva": "brahma", "sarasvati": "saraswati", "sharada": "saraswati", "vani": "saraswati", "ganga maa": "ganga", "ganga mata": "ganga", "bhagirathi": "ganga",
+                  "yamraj": "yama", "yamaraj": "yama", "yamaraja": "yama", "dharmaraj": "yama", "agnidev": "agni", "agni dev": "agni", "vayudev": "vayu", "pavan": "vayu", "pawan": "vayu", "marut": "vayu",
+                  "varun": "varuna", "varundev": "varuna", "soma": "chandra", "chandradev": "chandra", "chandrama": "chandra", "kuber": "kubera", "kamdev": "kamadeva", "manmatha": "kamadeva", "madan": "kamadeva",
+                  "narad": "narada", "narad muni": "narada", "narada muni": "narada", "indradev": "indra", "devraj": "indra", "devendra": "indra", "sachi": "queen", "shachi": "queen",
+                  "surya dev": "surya", "suryadev": "surya", "aditya": "surya", "ravi": "surya",
+                  # Ramayana
+                  "bharat": "bharata", "shatrughan": "shatrughna", "sugreev": "sugriva", "angada": "sugriva", "angad": "sugriva", "kesari": "sugriva", "bali": "vali", "jambavant": "jambavan", "jambavantha": "jambavan",
+                  "kumbhakaran": "kumbhakarna", "kumbhkaran": "kumbhakarna", "vibhishan": "vibhishana", "vibheeshana": "vibhishana", "meghnad": "indrajit", "meghanada": "indrajit", "meghnath": "indrajit",
+                  "surpanakha": "shurpanakha", "soorpanakha": "shurpanakha", "tataka": "shurpanakha", "taraka": "shurpanakha", "putana": "shurpanakha", "holika": "shurpanakha", "demoness": "shurpanakha", "rakshasi": "shurpanakha",
+                  "sabari": "shabari", "ahilya": "ahalya", "anjani": "woman", "urmila": "queen", "sumitra": "queen", "trijata": "woman", "anasuya": "woman", "janaka": "king", "mahabali": "king",
+                  "vishwamitra": "sage", "vashishtha": "sage", "vasishtha": "sage", "valmiki": "sage", "agastya": "sage", "durvasa": "sage", "bhrigu": "sage", "kashyapa": "sage", "atri": "sage", "gautama": "sage",
+                  "maricha": "demon", "subahu": "demon", "khara": "demon", "dushana": "demon", "kabandha": "demon", "vritra": "demon", "bhasmasura": "demon", "tarakasura": "demon", "andhaka": "demon",
+                  "shumbha": "demon", "nishumbha": "demon", "raktabija": "demon", "madhu": "demon", "kaitabha": "demon", "bakasura": "demon", "aghasura": "demon",
+                  # Mahabharata
+                  "yudhisthira": "yudhishthira", "yudhishthir": "yudhishthira", "yudhisthir": "yudhishthira", "dharmaraja": "yudhishthira", "panchali": "draupadi", "bheeshma": "bhishma", "bhishm": "bhishma", "devavrata": "bhishma",
+                  "dronacharya": "drona", "eklavya": "ekalavya", "ashwathama": "ashwatthama", "aswatthama": "ashwatthama", "nakula": "arjuna", "nakul": "arjuna", "sahadeva": "arjuna", "sahadev": "arjuna", "pandava": "arjuna",
+                  "kaurava": "duryodhana", "dushasana": "duryodhana", "dusshasana": "duryodhana", "dushashan": "duryodhana", "kansa": "tyrant", "kamsa": "tyrant", "jarasandha": "tyrant", "shishupala": "tyrant", "sisupala": "tyrant",
+                  "gandhari": "queen", "madri": "queen", "satyavati": "queen", "subhadra": "queen", "uttara": "girl", "hidimba": "woman", "hidimbi": "woman", "pandu": "king", "dhritarashtra": "king", "drupada": "king",
+                  "shantanu": "king", "virata": "king", "parikshit": "king", "janamejaya": "king", "vyasa": "sage", "ved vyasa": "sage", "veda vyasa": "sage", "kripa": "sage", "kripacharya": "sage", "vidura": "brahmin",
+                  "sandipani": "sage", "shukracharya": "sage", "brihaspati": "sage", "kapila": "sage",
+                  # other tales
+                  "harishchandra": "king", "nala": "king", "dushyanta": "king", "bhagiratha": "king", "sagara": "king", "vikramaditya": "king", "damayanti": "queen", "shakuntala": "woman", "savitri": "woman",
+                  "satyavan": "villager", "meera": "woman", "mirabai": "woman", "tulsidas": "devotee", "kabir": "devotee"}
+def outfit_key(o):
+    """roster key an outfit name resolves to (aliases, case), or None when unknown"""
+    if not isinstance(o, str): return None
+    k = OUTFIT_ALIASES.get(o.strip().lower(), o.strip().lower())
+    return k if k in OUTFITS else None
+
+# ---- canon: proper names the narration may use for a roster character. The checker refuses a story that names one of these but never draws
+# it with its own outfit (a look-alike stand-in - bhairava for Narasimha, warrior for Garuda - is the commonest "wrong face" bug).
+# STRICT names have an unmistakable body (animal head, tail, many heads): one mention anywhere is enough. Others must be in the title or in
+# two or more phrases, so a passing reference ("chanting Vishnu's name") does not force a cameo.
+CANON = {
+    "narasimha": r"narasi(?:m|ng)ha|nrisimha|narsing?ha?", "ganesha": r"ganesh(?:a|ji)?|ganapati|vinayaka|lambodara|ekadanta|vighnaharta",
+    "hanuman": r"hanuman|anjaneya|maruti|bajrang(?:bali)?|pavanputra", "garuda": r"garuda?", "varaha": r"varaha?", "ravana": r"ra+van(?:a)?|dashanan|lankesh",
+    "brahma": r"brahma(?:ji|deva)?", "mahishasura": r"mahishasura?(?!\s*mardini)|mahisha",
+    "rama": r"rama?|ramachandra|raghava|raghunath", "sita": r"sita|see?tha|seeta|janaki|vaidehi|maithili", "lakshmana": r"lakshmana?|laxmana?",
+    "krishna": r"krishna|kanha|govinda|gopala?|kanhaiya|keshava|murari", "shiva": r"shiva?|mahadeva?|shankara?|bholenath|neelkanth|rudra|nataraja|mahakal",
+    "parvati": r"parvati|gauri|uma|girija|annapurna", "durga": r"durga|ambika|bhavani|chandi", "kali": r"kali(?!\s*yug)|mahakali|chamunda",
+    "vishnu": r"vishnu|narayana?|padmanabha", "lakshmi": r"lakshmi|laxmi", "indra": r"indra|devraj|devendra", "surya": r"surya(?:dev)?",
+    "karna": r"karna|radheya|vasusena", "arjuna": r"arjuna?|partha|dhananjaya", "bhima": r"bh(?:i|ee)ma?|vrikodara", "duryodhana": r"duryodhana?",
+    "yudhishthira": r"yudhish?thira?|dharmaraja", "draupadi": r"draupadi|panchali", "bhishma": r"bh(?:i|ee)sh?ma?|devavrata", "drona": r"drona(?:charya)?",
+    "ekalavya": r"eka?lavya", "kunti": r"kunti", "shakuni": r"shakuni", "abhimanyu": r"abhimanyu", "ashwatthama": r"as[hw]+at+hama",
+    "kartikeya": r"kart(?:h)?ikeya|murugan|skanda|subrah?manya|shanmukha", "sati": r"sati|dakshayani", "daksha": r"daksha?",
+    "hiranyakashipu": r"hiranyakash?(?:i|ya)pu|hiranyakasipu|hiranyakshipu|hiranyaksha", "prahlad": r"prahl?ada?|prahalad", "vamana": r"vamana?",
+    "parashurama": r"parash?urama?|bhargava", "balarama": r"balarama?|baladeva", "radha": r"radha|radhika|radhe", "saraswati": r"saras[wv]ati|sharada",
+    "ganga": r"ganga\s*(?:devi|maa|mata|maiya)|mother\s+ganga|goddess\s+ganga", "yama": r"yama?|yamaraja?|yamraj", "agni": r"agni(?:dev)?(?!\s*pariksh)", "vayu": r"vayu(?:dev)?|pavan(?:dev)?|pawan",
+    "varuna": r"varuna?(?:dev)?", "chandra": r"chandra(?:dev|ma)?", "kubera": r"kubera?", "kamadeva": r"kamadeva?|kamdev|manmatha|madana?", "narada": r"narada?",
+    "shatrughna": r"shatrughna?", "sugriva": r"sugriva?|sugreev", "vali": r"vali", "jambavan": r"jambavan(?:t|tha)?", "kumbhakarna": r"kumbhak?a?rana?",
+    "vibhishana": r"vibh(?:i|ee)shana?", "indrajit": r"indrajit|meghnad(?:a)?|meghanada", "mandodari": r"mandodari", "shurpanakha": r"s(?:h)?(?:u|oo)rpanakha",
+    "shabari": r"sh?abari", "ahalya": r"ah(?:a|i)lya",
+}
+STRICT = ("narasimha", "ganesha", "garuda", "varaha", "ravana", "mahishasura")
+LOOSE = ("surya", "chandra", "agni", "vayu", "varuna", "kubera", "kamadeva")                                                              # element gods: count only when the title names them
+# what the checker tells the writer the real look is, for characters that are often cast as a human stand-in
+LOOK = {"narasimha": "lion face, mane, fangs", "ganesha": "elephant head, trunk, one tusk", "garuda": "eagle head and beak, feathered wings", "varaha": "boar head and tusks",
+        "hanuman": "monkey face and tail", "ravana": "ten heads", "brahma": "four heads, white beard", "mahishasura": "buffalo horns", "agni": "two heads, flame hair"}
+# drawing any outfit on the right satisfies a mention of the key: avatars stand for Vishnu, the goddess's forms for each other, Bhairava for Shiva
+SATISFIES = {"vishnu": ("vishnu", "narasimha", "varaha", "vamana", "parashurama", "rama", "krishna"), "rama": ("rama", "vishnu"), "krishna": ("krishna", "vishnu"),
+             "parvati": ("parvati", "durga", "kali", "sati"), "durga": ("durga", "kali", "parvati"), "kali": ("kali", "durga"), "sati": ("sati", "parvati"),
+             "shiva": ("shiva", "bhairava"), "lakshmi": ("lakshmi", "sita", "radha"), "sita": ("sita", "lakshmi"), "sugriva": ("sugriva", "hanuman"), "vali": ("vali", "hanuman"),
+             "yama": ("yama",), "hanuman": ("hanuman",)}
+# a far-shot animal that also counts for the mention (Garuda / Varaha flying or charging as a creature)
+SATISFIES_ANIMAL = {"garuda": ("eagle",), "varaha": ("boar",)}
+
+def canon_mentions(texts, strict_only=False):
+    """{key: count of texts that name the character} for the canon names found in an iterable of strings"""
+    import re
+    out = {}
+    for k, pat in CANON.items():
+        if strict_only and k not in STRICT: continue
+        rx = re.compile(r"(?<![a-z])(?:" + pat + r")(?![a-z])", re.I)
+        n = sum(1 for t in texts if t and rx.search(str(t)))
+        if n: out[k] = n
+    return out
+
+def canon_required(title, texts):
+    """roster keys the story must draw, given the title and narration phrases: STRICT on any mention, LOOSE only from the title, others when titled or named in 2+ phrases"""
+    tt = canon_mentions([title]) if title else {}; ph = canon_mentions(texts)
+    need = []
+    for k in CANON:
+        if k in LOOSE: ok = k in tt
+        elif k in STRICT: ok = k in tt or k in ph
+        else: ok = k in tt or ph.get(k, 0) >= 2
+        if ok: need.append(k)
+    return need
+
+def canon_missing(title, texts, drawn, animals_drawn=()):
+    """[(key, hint)] for required characters that no drawn outfit (or far-shot animal) stands for"""
+    drawn = set(drawn); animals_drawn = set(animals_drawn); out = []
+    for k in canon_required(title, texts):
+        if any(x in drawn for x in SATISFIES.get(k, (k,))) or any(x in animals_drawn for x in SATISFIES_ANIMAL.get(k, ())): continue
+        out.append((k, LOOK.get(k, "")))
+    return out
 def outfit(o):
     """outfit dict for a name (tolerant: aliases, case; unknown -> villager + warning)"""
     if not isinstance(o, str): return o if isinstance(o, dict) else OUTFITS["villager"]
@@ -356,6 +519,7 @@ def _draw_front(c, g, par):
     top = o['top']
     c.shadow(*Wd(0, 4), 80 * s, 12 * s, 0.3, par=par)
     _halo_aura(c, g, par, 0)
+    if o.get('wings'): _wings(c, g, par, False)
     if o.get('veil'):
         poly(smooth([(0, -456), (-32, -448), (-46, -410), (-54, -350), (-54, -300), (-50, -262, 'k'), (50, -262, 'k'), (54, -300), (54, -350), (46, -410), (32, -448)]), o['veil'])   # dupatta behind
     elif fem or o.get('longhair'):
@@ -448,6 +612,7 @@ def _Hd_fn(g, hs=HS, lift=0, rot=0):
 
 def _head_front(c, g, par):
     o, p, s, sx, U, poly, ell, dot, hexa, sk, skd, hair, bead, jew, cr, fem = (g[k] for k in ("o", "p", "s", "sx", "U", "poly", "ell", "dot", "hexa", "sk", "skd", "hair", "bead", "jew", "cr", "fem"))
+    if o.get('head') in BEAST: return _beast_head(c, g, par, False)
     Hd = _Hd_fn(g, HSF if fem else HS)
     if not fem: poly([(-9, -372), (9, -372), (10, -332), (-10, -332)], skd, U)                                                               # long thin neck
     if fem: face = smooth([(-41.9, -407.6), (-34.6, -436.7), (0, -442.1), (34.6, -436.7), (41.9, -407.6), (29.1, -383), (0, -363, 'k'), (-29.1, -383)])   # broad heart face tapering to a small V chin
@@ -491,6 +656,7 @@ def _head_front(c, g, par):
     else: _mouth(c, g, par, Hd, 0, -373 if not fem else -374, 1)
     if o['beard']: poly([(-24, -380), (-21, -368), (0, -365), (21, -368), (24, -380), (22, -362), (0, -340), (-22, -362)], o['beard'], Hd)
     if not (fem and o.get('veil')): _tilak(c, g, par, Hd, 0, -420)
+    if o.get('horns'): _horns(c, g, par, Hd, False)
 
 def _eye(c, g, par, Hd, cx, ey, sd, eo, w):
     """big almond eye with a large black pupil; sd = direction of the outer corner (lash wedge sweeps that way)"""
@@ -580,6 +746,7 @@ def _draw_side(c, g, par):
     if hk in POLE_HELD and not plant and not far_active(*p['armR']): p = dict(p, armR=(26, -26))                                          # standing with an upright pole: hold it at arm's length ahead so the shaft and prongs clear the face
     c.shadow(*Wd(4, 4), 70 * s, 12 * s, 0.3, par=par)
     _halo_aura(c, g, par, -4, -448)
+    if o.get('wings'): _wings(c, g, par, True)
     rlimb, rband = g['rlimb'], g['rband']
     if fem or o.get('longhair'):
         poly(smooth([(-30, -440), (-10, -450), (-26, -380), (-34, -330), (-40 + sw, -260), (-20 + sw * 1.6, -230, 'k'), (-10 + sw, -270), (-16, -330), (-22, -380)]), hair)
@@ -690,6 +857,7 @@ def _head_side(c, g, par):
     wedge eye whose upper rim is the thick brow, big half-disc pupil tucked in the front corner; black hair cap with an angular
     sideburn hook and a teardrop bun angled off the back of the skull."""
     o, p, s, sx, U, poly, ell, dot, hexa, sk, skd, hair, bead, jew, cr, fem = (g[k] for k in ("o", "p", "s", "sx", "U", "poly", "ell", "dot", "hexa", "sk", "skd", "hair", "bead", "jew", "cr", "fem"))
+    if o.get('head') in BEAST: return _beast_head(c, g, par, True)
     cdot = g["cdot"]
     Hd = _Hd_fn(g, 1.0, SIDE_LIFT, SIDE_ROT)
     cream = o['eye']
@@ -722,6 +890,149 @@ def _head_side(c, g, par):
     _mouth_side(c, g, par, Hd, cream)
     if o['beard']: poly(smooth([(-16, -388), (8, -384), (32, -387, 'k'), (24, -370), (8, -352, 'k'), (-8, -356), (-22, -376)]), o['beard'], Hd)
     if cr not in ("mukut", "turban"): _tilak(c, g, par, Hd, 10.5, -445)
+    if o.get('horns'): _horns(c, g, par, Hd, True)
+
+# ============================================================ animal heads, wings, horns ============================================================
+BEAST = ("lion", "elephant", "eagle", "boar")
+BONE = (250, 246, 230); BEAK = (236, 170, 40); NOSE = (70, 30, 40); TONGUE = (200, 70, 90)
+
+def _strip(cl):
+    """outline polygon of a tapering tube: cl = [(x, y, width), ...] centreline"""
+    L, R = [], []
+    for i, (x, y, w) in enumerate(cl):
+        p0, p1 = cl[max(i - 1, 0)], cl[min(i + 1, len(cl) - 1)]
+        n = _perp(_vnorm((p1[0] - p0[0], p1[1] - p0[1])))
+        L.append((x + n[0] * w / 2, y + n[1] * w / 2)); R.append((x - n[0] * w / 2, y - n[1] * w / 2))
+    return L + R[::-1]
+
+def _star(cx, cy, r0, r1, n=18, ky=1.0):
+    return [(cx + (r0 if i % 2 == 0 else r1) * math.cos(i * math.pi / (n / 2)), cy + (r0 if i % 2 == 0 else r1) * math.sin(i * math.pi / (n / 2)) * ky) for i in range(n)]
+
+def _wings(c, g, par, side):
+    """two feathered wings behind the torso (Garuda); a slow flap rides on the pose bob"""
+    o, p, poly = g['o'], g['p'], g['poly']
+    col = o['hair']; fl = math.sin(p['bob'] * 1.1) * 0.07                                                                                   # flap: radians, strongest on the upright feathers
+    def wing(sd, rx, ry, k, n=9):
+        """fan of long tapered primaries from the shoulder blade: nearly upright at the back, nearly level at the tip; alternating shades read as separate feathers"""
+        for i in range(n):
+            t = i / (n - 1); a = math.radians(-84 + 76 * t) - fl * (1 - t)
+            L = 128 + 72 * math.sin(math.pi * (0.25 + 0.75 * t)); w0, w1 = 24 - 6 * t, 9
+            ux, uy = sd * math.cos(a), math.sin(a); nx, ny = -uy * sd, ux * sd
+            tx, ty = rx + ux * L, ry + uy * L
+            poly([(rx + nx * w0 / 2, ry + ny * w0 / 2), (tx + nx * w1 / 2, ty + ny * w1 / 2), (tx + ux * 14, ty + uy * 14), (tx - nx * w1 / 2, ty - ny * w1 / 2), (rx - nx * w0 / 2, ry - ny * w0 / 2)],
+                 shade(col, (1.0 if i % 2 == 0 else 1.28) * k))
+        cov = [(rx + sd * 62 * math.cos(math.radians(-100 + 110 * j / 7)), ry + 62 * math.sin(math.radians(-100 + 110 * j / 7))) for j in range(8)]
+        poly([(rx - sd * 6, ry + 30)] + cov + [(rx + sd * 10, ry + 36)], shade(col, 0.72 * k))                                              # covert panel over the quills
+        poly([(rx - sd * 2, ry + 18)] + [(rx + sd * 40 * math.cos(math.radians(-96 + 100 * j / 6)), ry + 40 * math.sin(math.radians(-96 + 100 * j / 6))) for j in range(7)], shade(col, 1.12 * k))
+    if side:
+        wing(-1, -44, -352, 0.68); wing(-1, -30, -344, 1.0)                                                                                  # far wing darker and set back, near wing on top; both sweep back (-x)
+    else:
+        wing(-1, -44, -340, 1.0); wing(1, 44, -340, 1.0)
+
+def _horns(c, g, par, Hd, side):
+    col = (168, 138, 108); poly = g['poly']
+    if side:
+        for dx, cc in ((-8, shade(col, 0.8)), (0, col)): poly(smooth([(-12 + dx, -446), (4 + dx, -452), (-10 + dx, -478, 'k'), (-38 + dx, -496), (-30 + dx, -478, 'k'), (-20 + dx, -456)]), cc, Hd)
+    else:
+        for sd in (-1, 1): poly(smooth([(sd * 14, -432), (sd * 26, -436), (sd * 40, -458, 'k'), (sd * 44, -486), (sd * 32, -468, 'k'), (sd * 20, -446)]), col, Hd)
+
+def _beast_head(c, g, par, side):
+    """lion (Narasimha), elephant (Ganesha), eagle (Garuda), boar (Varaha) heads on the human rig, frontal and profile (facing +x)."""
+    o, p, s, U, poly, ell, dot, cdot, sk = (g[k] for k in ("o", "p", "s", "U", "poly", "ell", "dot", "cdot", "sk"))
+    kind = o['head']; hc = o.get('headcol') or sk; hd = shade(hc, 0.82); hl = shade(hc, 1.14); mane = o['hair']; cream = o['eye']
+    Hd = _Hd_fn(g, 1.0, SIDE_LIFT, -8) if side else _Hd_fn(g, 0.92)
+    poly([(-14, -376), (14, -376), (15, -330), (-15, -330)], shade(sk, 0.84), U)                                                            # thick neck
+    eo = {"closed": 0.0, "shock": 1.3, "sad": 0.8, "stern": 0.9, "smile": 0.85}.get(p['expr'], 1.0)
+    if p['blink']: eo = 0.0
+    m = max(p['mouth'], 0.0); roar = max(m, 0.5 if p['expr'] in ('shock', 'stern') else 0.15)
+    gx = p['gaze'] * 2
+    def eye(cx, ey, w, h, sd=1):
+        """small fierce eye: cream leaf, big pupil, heavy stern brow"""
+        if eo < 0.12: poly([(cx - w, ey), (cx + w, ey - 1), (cx + w, ey + 2), (cx - w, ey + 3)], INK, Hd); return
+        sc = smooth([(cx - w, ey, 'k'), (cx, ey - h * eo), (cx + w, ey - 1, 'k'), (cx, ey + h * 0.8 * eo)])
+        poly(sc, cream, Hd); cdot(sc, cx + gx + sd * 1.5, ey, min(h * 0.75, 3 + 2.4 * eo), PUPIL, Hd)
+        poly(smooth([(cx - w - 2, ey - h * 0.3 - 2, 'k'), (cx, ey - h - 4), (cx + w + 3, ey - h * 0.6 - 6 + (3 if p['expr'] == 'stern' else 0), 'k'), (cx, ey - h - 1)]), INK, Hd)
+    if not side:
+        if kind == "lion":
+            poly(_star(0, -402, 68, 52, 18, 1.05), mane, Hd); poly(_star(0, -402, 56, 46, 18, 1.05), shade(mane, 1.18), Hd)                  # spiky mane, lighter inner ring
+            for sd in (-1, 1): dot(sd * 33, -440, 10, hc, Hd); dot(sd * 33, -440, 5, hd, Hd)                                                   # round ears
+            ell(0, -400, 40, 44, hc, Hd); ell(0, -376, 23, 16, hl, Hd)                                                                       # face, muzzle
+            op = 6 + 12 * roar
+            poly([(-17, -372), (17, -372), (12, -372 + op), (0, -368 + op), (-12, -372 + op)], PUPIL, Hd)                                     # open roaring jaw
+            poly([(-6, -368 + op * 0.55), (6, -368 + op * 0.55), (3, -364 + op), (-3, -364 + op)], TONGUE, Hd)
+            for sd in (-1, 1): poly([(sd * 12, -372), (sd * 7, -372), (sd * 9.5, -361)], BONE, Hd)                                           # fangs
+            poly([(-9, -388), (9, -388), (0, -378)], NOSE, Hd)
+            for sd in (-1, 1):
+                for dy in (-4, 0, 4): c.line([Hd(sd * 18, -378 + dy), Hd(sd * 46, -382 + dy * 2.4)], shade(hc, 0.7), 1.4 * s, par)            # whiskers
+            for sd in (-1, 1): eye(sd * 17, -408, 11, 7, sd)
+            _tilak(c, g, par, Hd, 0, -430); _crown(c, g, par, Hd, 0, -26, False)
+        elif kind == "elephant":
+            for sd in (-1, 1): ell(sd * 50, -398, 28, 38, hd, Hd); ell(sd * 50, -398, 20, 29, hl, Hd)                                        # ear fans
+            ell(0, -402, 42, 44, hc, Hd)
+            poly(smooth([(-16, -374), (-26, -366), (-34, -352, 'k'), (-24, -356), (-14, -366)]), BONE, Hd)                                    # tusk
+            if o.get('ekadanta'): poly([(14, -372), (24, -368), (22, -362), (12, -366)], BONE, Hd)                                             # Ganesha's broken right tusk
+            else: poly(smooth([(16, -374), (26, -366), (34, -352, 'k'), (24, -356), (14, -366)]), BONE, Hd)
+            cl = [(0, -386, 16), (3, -368, 15), (2, -350, 14), (-4, -334, 13), (-12, -320, 12), (-18, -306, 11), (-16, -294, 10), (-6, -288, 9), (6, -290, 7)]
+            poly(_strip([(x, y, w + 5) for x, y, w in cl]), hd, Hd); poly(_strip(cl), hc, Hd)                                                # trunk curling to the right, dark rim so it reads against the chest
+            for x, y, w in cl[1:7:2]: c.line([Hd(x - w / 2 + 1, y), Hd(x + w / 2 - 1, y)], hd, 1.6 * s, par)                                  # trunk folds
+            for sd in (-1, 1): eye(sd * 19, -410, 8, 5.5, sd)
+            _tilak(c, g, par, Hd, 0, -432); _crown(c, g, par, Hd, 0, -28, False)
+        elif kind == "eagle":
+            for i, (dx, h) in enumerate(((-26, 30), (-13, 42), (0, 48), (13, 42), (26, 30))):
+                poly([(dx - 7, -430), (dx + 7, -430), (dx * 1.3, -430 - h)], mane if i % 2 == 0 else shade(mane, 1.25), Hd)                  # feather crest
+            ell(0, -402, 34, 40, hc, Hd)
+            poly([(-12, -400), (12, -400), (15, -388), (5, -370), (0, -360), (-5, -370), (-15, -388)], BEAK, Hd)
+            poly([(5, -370), (0, -360), (-5, -370), (0, -374)], shade(BEAK, 0.7), Hd)                                                        # hooked tip
+            for sd in (-1, 1): dot(sd * 5, -392, 1.6, shade(BEAK, 0.55), Hd)
+            for sd in (-1, 1): eye(sd * 17, -410, 11, 7, sd)
+            _tilak(c, g, par, Hd, 0, -428); _crown(c, g, par, Hd, 0, -22, False)
+        else:                                                                                                                               # boar
+            for sd in (-1, 1): poly([(sd * 22, -436), (sd * 40, -466), (sd * 42, -430)], hd, Hd)                                             # pointed ears
+            ell(0, -402, 38, 42, hc, Hd)
+            poly(smooth([(-16, -392), (16, -392), (20, -368), (14, -350, 'k'), (-14, -350, 'k'), (-20, -368)]), hd, Hd)                         # snout
+            ell(0, -354, 14, 9, hl, Hd); dot(-5, -354, 2.6, PUPIL, Hd); dot(5, -354, 2.6, PUPIL, Hd)
+            for sd in (-1, 1): poly(smooth([(sd * 14, -362), (sd * 24, -372), (sd * 28, -388, 'k'), (sd * 22, -378), (sd * 12, -368)]), BONE, Hd)   # tusks curving up
+            for sd in (-1, 1): eye(sd * 16, -412, 8, 5.5, sd)
+            _crown(c, g, par, Hd, 0, -28, False)
+        return
+    # ---- profile, facing +x
+    if kind == "lion":
+        poly(_star(-10, -404, 66, 50, 18, 1.0), mane, Hd); poly(_star(-10, -404, 54, 44, 18, 1.0), shade(mane, 1.18), Hd)
+        dot(-14, -448, 10, hc, Hd); dot(-14, -448, 5, hd, Hd)
+        poly(smooth([(-32, -440), (-10, -454), (14, -450), (34, -434), (50, -414), (60, -400), (58, -388, 'k'), (42, -380), (30, -362), (2, -356), (-26, -370), (-38, -402)]), hc, Hd)
+        poly(smooth([(26, -392), (54, -398), (60, -386), (50, -372, 'k'), (28, -374)]), hl, Hd)                                               # muzzle
+        op = 5 + 12 * roar
+        poly([(50, -380), (24, -378), (30, -366 + op * 0.6), (46, -362 + op)], PUPIL, Hd)                                                     # open jaw
+        poly([(30, -368 + op * 0.5), (42, -366 + op * 0.5), (40, -362 + op), (32, -362 + op)], TONGUE, Hd)
+        poly([(44, -380), (39, -380), (41.5, -369)], BONE, Hd); poly([(33, -379), (28, -379), (30.5, -369)], BONE, Hd)                         # fangs
+        poly([(52, -404), (62, -398), (54, -390)], NOSE, Hd)
+        for dy in (-8, 0, 8): c.line([Hd(44, -386), Hd(74, -390 + dy * 1.4)], shade(hc, 0.7), 1.4 * s, par)
+        eye(24, -420, 12, 7)
+        _tilak(c, g, par, Hd, 26, -442); _crown(c, g, par, Hd, -8, -36, True)
+    elif kind == "elephant":
+        ell(-26, -404, 24, 36, hd, Hd); ell(-26, -404, 17, 27, hl, Hd)                                                                       # ear fan behind
+        poly(smooth([(-34, -440), (-10, -456), (18, -452), (40, -432), (48, -410), (46, -392), (34, -380), (8, -372), (-20, -376), (-38, -406)]), hc, Hd)
+        poly(smooth([(34, -380), (46, -374), (60, -362, 'k'), (50, -360), (36, -368)]), BONE, Hd)                                             # tusk
+        cl = [(42, -392, 16), (60, -382, 15), (74, -366, 14), (80, -346, 13), (78, -326, 12), (70, -310, 11), (60, -300, 10), (56, -290, 9), (64, -282, 7)]
+        poly(_strip([(x, y, w + 5) for x, y, w in cl]), hd, Hd); poly(_strip(cl), hc, Hd)                                                    # trunk hangs forward of the chest, tip curling back
+        for x, y, w in cl[1:7:2]: c.line([Hd(x - w / 2 + 1, y), Hd(x + w / 2 - 1, y)], hd, 1.6 * s, par)
+        eye(24, -418, 8, 5.5)
+        _tilak(c, g, par, Hd, 30, -440); _crown(c, g, par, Hd, -8, -36, True)
+    elif kind == "eagle":
+        for pts, cc in (([(-12, -438), (0, -450), (-44, -488)], mane), ([(-14, -434), (-4, -446), (-54, -468)], shade(mane, 1.25)), ([(-18, -430), (-8, -442), (-58, -446)], mane)):
+            poly(pts, cc, Hd)                                                                                                               # crest sweeping back
+        ell(-2, -412, 32, 38, hc, Hd)
+        poly([(22, -422), (56, -406), (60, -396), (48, -384), (40, -392), (24, -398)], BEAK, Hd); poly([(24, -398), (40, -392), (34, -386)], shade(BEAK, 0.75), Hd)
+        dot(34, -412, 1.6, shade(BEAK, 0.55), Hd)
+        eye(12, -424, 9, 6)
+        _tilak(c, g, par, Hd, 8, -444); _crown(c, g, par, Hd, -10, -38, True)
+    else:                                                                                                                                   # boar
+        poly([(-16, -446), (-4, -474), (6, -440)], hd, Hd)
+        poly(smooth([(-34, -438), (-10, -454), (16, -448), (36, -430), (56, -406), (72, -388), (74, -374), (62, -364), (38, -362), (10, -366), (-22, -374), (-38, -404)]), hc, Hd)
+        ell(66, -378, 9, 10, hl, Hd); dot(68, -380, 2.4, PUPIL, Hd); dot(68, -374, 2.4, PUPIL, Hd)                                           # snout disc
+        poly(smooth([(48, -366), (58, -372), (62, -388, 'k'), (56, -378), (46, -370)]), BONE, Hd)                                             # tusk
+        eye(28, -418, 8, 5.5)
+        _crown(c, g, par, Hd, -8, -36, True)
 
 def _mouth_side(c, g, par, Hd, cream):
     """white triangular wedge cut into the profile edge (stylised smile); dark open wedge when speaking"""

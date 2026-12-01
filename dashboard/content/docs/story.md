@@ -30,7 +30,10 @@ stories/<slug>/     generated: story.py meta.json phrases.json narration.json sh
    runs `check_story.py` and feeds the problems back (3 attempts, provider fallback via `generate_story.call_with_fallback`).
 3. `check_story.py`: AST whitelist (only math/random/folk2d, no files/env/subprocess), then a subprocess with API keys scrubbed
    renders ~600 sampled frames in both aspects: shots join 0..total, every shot draws a character, no exceptions, no blank
-   frames, unknown outfit/pose/prop/animal/cue names, CUES/MUSIC sanity, `stories/<slug>/sheet.jpg`.
+   frames, unknown outfit/pose/prop/animal/cue names, CUES/MUSIC sanity, `stories/<slug>/sheet.jpg`. It also enforces the
+   cast canon: a character the title or narration names (`--topic`, `FOLK_TOPIC`) must be drawn with its own outfit
+   (`narasimha` not `bhairava`, `garuda` not `warrior`), so animal-headed gods get their real faces; the rules live in
+   `engine/folk2d/cast.py` (`CANON`, `STRICT`, `SATISFIES`).
 4. `render_folk.py --aspect shorts|landscape`: all frames on all cores -> stems -> mix -> `-14 LUFS` -> H.264 mp4 -> QA.
 5. `captions.py` adds `description`, `hashtags`, `caption_youtube`, `caption_instagram` to `meta.json` (LLM, falls back to the story
    description). The workflow then publishes to the `videos` branch and calls `upload-video.yml` with group `story`:
@@ -50,7 +53,7 @@ until the story is published, the second story is never made before its time and
 $env:PYTHONPATH = ".github/skills/folk-art-video/engine"
 python pipeline/tts.py --script my_script.txt --voice en-GB-RyanNeural --out work   # past scripts: videos branch, scripts/
 python pipeline/folk/phrases.py --narration work/narration.json --out work/phrases.json
-python pipeline/folk/check_story.py --story stories/x/story.py --phrases work/phrases.json --kit .github/skills/folk-art-video --sheet work/sheet.jpg
+python pipeline/folk/check_story.py --story stories/x/story.py --phrases work/phrases.json --kit .github/skills/folk-art-video --sheet work/sheet.jpg --topic "video title"
 python pipeline/folk/render_folk.py --story .github/skills/folk-art-video/stories/x --voice work/voice.wav --aspect shorts --out out
 ```
 

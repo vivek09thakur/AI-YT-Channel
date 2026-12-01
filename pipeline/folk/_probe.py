@@ -83,16 +83,35 @@ M = getattr(S, 'MUSIC', None)
 if not isinstance(M, dict): problems.append('MUSIC must be a dict(stop=, back=, sa=, mood=, tempo=)')
 elif str(M.get('mood', 'bright')).lower() not in ('bright', 'dark', 'calm'): problems.append(f'MUSIC mood {M.get("mood")!r} must be bright, dark or calm')
 
-# ---- count characters per frame by wrapping the drawing functions the story sees
-COUNT = {'n': 0}
+# ---- count characters per frame by wrapping the drawing functions the story sees; remember which outfits / animals were actually drawn
+COUNT = {'n': 0}; DRAWN, BEASTS = set(), set()
 real_char, real_animal = cast.draw_char, animals.draw_animal
 def wrap_char(*args, **kw):
-    COUNT['n'] += 1; return real_char(*args, **kw)
+    COUNT['n'] += 1
+    o = kw.get('o', args[4] if len(args) > 4 else None)
+    DRAWN.add(cast.outfit_key(o) or ('<custom>' if isinstance(o, dict) else f'?{o}'))
+    return real_char(*args, **kw)
 def wrap_animal(*args, **kw):
-    COUNT['n'] += 1; return real_animal(*args, **kw)
+    COUNT['n'] += 1
+    k = kw.get('kind', args[1] if len(args) > 1 else None)
+    if isinstance(k, str): k = k.strip().lower(); BEASTS.add(animals.ALIASES.get(k, k))
+    return real_animal(*args, **kw)
 for mod in (S, cast, animals, folk2d):
     if getattr(mod, 'draw_char', None) is real_char: mod.draw_char = wrap_char
     if getattr(mod, 'draw_animal', None) is real_animal: mod.draw_animal = wrap_animal
+try:                                                                                        # literal outfit names in draw_char(...)/draw_animal(...) calls, for frames the sampler skips
+    import ast
+    for node in ast.walk(ast.parse(open(a.story, encoding='utf-8').read())):
+        if not isinstance(node, ast.Call): continue
+        fn = getattr(node.func, 'id', None) or getattr(node.func, 'attr', None)
+        if fn == 'draw_char':
+            v = next((k.value for k in node.keywords if k.arg == 'o'), node.args[4] if len(node.args) > 4 else None)
+            if isinstance(v, ast.Constant) and cast.outfit_key(v.value): DRAWN.add(cast.outfit_key(v.value))
+        elif fn == 'draw_animal':
+            v = next((k.value for k in node.keywords if k.arg == 'kind'), node.args[1] if len(node.args) > 1 else None)
+            if isinstance(v, ast.Constant) and isinstance(v.value, str): BEASTS.add(animals.ALIASES.get(v.value.lower(), v.value.lower()))
+except Exception:
+    pass
 
 # ---- sample frames
 sample = []
@@ -146,6 +165,18 @@ if cast.WARNINGS:
     for w in cast.WARNINGS:
         if w not in seen: seen.append(w)
     problems += [f'{w}' for w in seen[:12]]
+
+# ---- canon: a character the title or narration names must be drawn with its own outfit, not a look-alike (bhairava for Narasimha, warrior for Garuda)
+if '<custom>' not in DRAWN:
+    try:
+        miss = cast.canon_missing(os.environ.get('FOLK_TOPIC', ''), [p.get('text', '') for p in T.ph], DRAWN, BEASTS)
+    except Exception as e:
+        miss = []; warnings.append(f'canon check skipped: {e}')
+    used = ', '.join(sorted(k for k in DRAWN if not k.startswith('?'))) or 'nothing'
+    for k, look in miss:
+        alt = ' or '.join(x for x in cast.SATISFIES.get(k, ()) if x != k)
+        problems.append(f"the title/narration names {k.title()} but story.py never draws outfit '{k}'{' (or ' + alt + ')' if alt else ''}; it drew: {used}. "
+                        f"Every named character must use its own outfit so the look matches the name{' (' + look + ')' if look else ''}.")
 
 # ---- contact sheet of shot midpoints
 if a.sheet and mids:

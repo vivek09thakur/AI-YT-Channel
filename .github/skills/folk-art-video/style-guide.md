@@ -39,11 +39,12 @@
 ## Character design: each role must look different
 Do not use one generic puppet for every character. Design from role and story:
 - Hanuman/vanara: unmistakable vanara features and tail; gada only when appropriate; distinct face and silhouette.
+- Animal-headed gods keep their iconography: Narasimha = lion face with spiky mane, open roaring jaw, fangs; Ganesha = elephant head, trunk, one broken tusk, fan ears; Garuda = eagle head, hooked beak, crest, two feathered wings behind the torso; Varaha = boar head and upturned tusks. Mahishasura has buffalo horns, Brahma four heads and a white beard, Agni two heads. Never substitute a human face for these.
 - Devas: individual crowns, ornaments, skin palettes, garments and symbolic attributes; not identical royal puppets.
 - Sages: age cues, jata/beard, simple robes and staff; no warrior armour.
 - Kings/warriors: differentiated armour, weapons, headwear and body builds.
 - Ordinary people: regional garments, practical accessories, varied ages and proportions.
-Build a named character sheet before scene design. Keep each design consistent across the whole film.
+Build a named character sheet before scene design. Keep each design consistent across the whole film; a named character is drawn with its own outfit in every shot, never a generic stand-in (`king` for Hiranyakashipu, `bhairava` for Narasimha).
 
 ## Head and face language (graphic-novel flat vector)
 - Men are drawn in profile, head tilted ~25 deg skyward: full round cranium, one straight diagonal from hairline through brow to a sharp upturned nose tip, a white triangular smile wedge cut into the profile edge, a chin that juts forward over open space with a straight jaw underside; the neck front meets the jaw halfway back beneath the ear. Only the nose tip, chin point, sideburn hook and mouth wedge are sharp; everything else is a smooth curve.

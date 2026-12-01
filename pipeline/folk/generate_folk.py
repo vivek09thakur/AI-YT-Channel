@@ -68,7 +68,7 @@ def main():
         if not errs:
             meta, meta_errs = check_meta(files['meta.json'])
             (sdir / 'story.py').write_text(files['story.py'], encoding='utf-8')
-            res = check_story.check(sdir / 'story.py', sdir / 'phrases.json', kit, a.step, sdir / 'sheet.jpg')
+            res = check_story.check(sdir / 'story.py', sdir / 'phrases.json', kit, a.step, sdir / 'sheet.jpg', topic=a.topic)
             for w in res['warnings']: print('    warning:', w, flush=True)
             errs += res['problems']
             if meta_errs and not errs:
