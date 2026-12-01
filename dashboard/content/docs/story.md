@@ -41,7 +41,10 @@ stories/<slug>/     generated: story.py meta.json phrases.json narration.json sh
    `YT_USERn_FOR` / `IG_USERn_FOR` secret contains `story` (today: YT_USER1 IExplainHinduism, IG_USER2 Pauranik Katha;
    see [NotebookLM short, section 4](/docs/notebooklm#4-more-accounts)). The run page shows one `youtube / userN` / `instagram / userN` job per target.
 
-Schedule: stories are due at 7:30 am and 3:30 pm IST. GitHub delays or drops cron slots on the hour / half hour, so every
+Schedule: stories are due at 7:30 am and 3:30 pm IST. The morning story is the 16:9 `landscape.mp4` (YouTube video), the
+afternoon one the 9:16 `shorts.mp4` (YouTube Short + Instagram Reel): the guard job counts what went out today, nothing yet =
+landscape, one already = shorts, so a dropped morning slot still makes the landscape first. Manual runs pick with the
+`formats` input (`shorts`, `landscape`, `both`). GitHub delays or drops cron slots on the hour / half hour, so every
 slot sits on :17 / :47 and the workflow is tried every 30 minutes from 7:47 to 10:47 am and from 3:47 to 5:47 pm (the
 dashboard's `/api/trigger` tries every 15 minutes in the same hours); a slot only runs while a story that is due by then is
 missing (`DUE_UTC`, at most `DAILY_TARGET` = 2 a day, from `videos.json` on the `videos` branch), so the retries keep going

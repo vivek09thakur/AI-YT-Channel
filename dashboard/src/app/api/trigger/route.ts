@@ -16,7 +16,8 @@ import { fmtClock } from "@/lib/time";
 //   Authorization: Bearer <secret>   (or header x-trigger-key, or ?key=)
 //   ?dry=1          report what would be started, start nothing
 //   ?workflow=nlm   only this workflow (nlm | story | stickman)
-//   ?formats=both   story only: shorts | landscape | both (the workflow's own default, shorts, applies when omitted)
+//   ?formats=both   story only: render both formats this time (the slot normally decides: morning = landscape, afternoon = shorts;
+//                   shorts | landscape are accepted but the slot rule wins on auto runs)
 
 export const maxDuration = 30;
 

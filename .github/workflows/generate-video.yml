@@ -3,12 +3,13 @@ name: Generate story video
 # Daily: an LLM looks at the stories already on the videos branch, picks the next one (a self-contained episode from a
 # tradition not covered lately; never a saga continuation, never a repeat), writes the 60-80 s narration, then renders,
 # publishes and uploads it (group "story"). A subject that is already on the channel stops the run before rendering.
-# Scheduled and auto-triggered runs render shorts (9:16) only; pick formats=landscape or both by hand when you want
-# the 16:9 video. By hand: same, or give your own topic / script.
+# Scheduled and auto-triggered runs: the morning story (1st of the day) is a landscape 16:9 video, the afternoon story
+# (2nd) is a 9:16 Short (guard job decides from how many went out today). By hand: pick formats yourself, or give
+# your own topic / script.
 
 on:
   schedule:
-    # 2 stories a day, due 7:30 am and 3:30 pm IST. GitHub delays or drops cron slots that sit on the hour / half
+    # 2 stories a day, due 7:30 am (landscape 16:9) and 3:30 pm IST (9:16 Short). GitHub delays or drops cron slots that sit on the hour / half
     # hour, so every slot is on :17 / :47 and the workflow is tried every 30 minutes from 7:47 to 10:47 am and from
     # 3:47 to 5:47 pm. The guard job lets a slot work only while a story that is due by then is still missing
     # (DUE_UTC below), so the retries keep going until the story is published, never make a third story, and never
@@ -35,7 +36,7 @@ on:
         required: false
         type: string
       formats:
-        description: 'Which video(s) to render: shorts = 9:16 only (the daily default), landscape = 16:9 only, both (adds ~35 render minutes)'
+        description: 'Manual runs: which video(s) to render: shorts = 9:16 only, landscape = 16:9 only, both (adds ~35 render minutes). Scheduled slots ignore this (morning = landscape, afternoon = shorts)'
         required: true
         type: choice
         default: shorts
@@ -97,8 +98,8 @@ env:
   DUE_UTC: '02:00 10:00'   # when the 1st and 2nd story of the day are due (7:30 am and 3:30 pm IST); guard job
   KIT: .github/skills/folk-art-video
   PYTHONUNBUFFERED: '1'
-  # scheduled runs have no inputs: these are the defaults used then (shorts only; landscape is a manual choice)
-  FORMATS: ${{ inputs.formats || 'shorts' }}
+  # scheduled runs have no inputs: these are the defaults used then. The format is NOT here: the guard job picks it per
+  # slot (FORMATS job env below = needs.guard.outputs.formats passed down the chain)
   VOICE: ${{ inputs.voice || 'en-GB-RyanNeural' }}
   PROVIDER: ${{ inputs.provider || 'auto' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
@@ -117,6 +118,7 @@ jobs:
     timeout-minutes: 3
     outputs:
       go: ${{ steps.g.outputs.go }}
+      formats: ${{ steps.f.outputs.formats }}
     steps:
       - uses: actions/checkout@v4
       - id: g
@@ -125,6 +127,17 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "manual run - go"; exit 0; fi
           python pipeline/published_today.py --repo "${{ github.repository }}" --index videos.json --max "${DAILY_TARGET:-2}" --due "$DUE_UTC"
+      - id: f
+        name: Format for this slot
+        run: |
+          # scheduled / auto: the 1st story of the day (nothing made yet) is the morning landscape video, the 2nd the
+          # afternoon Short; a dropped morning slot still makes the landscape first. ?formats=both from the external
+          # trigger adds the other format. Manual runs use the formats input.
+          if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then f="${{ inputs.formats || 'shorts' }}"
+          elif [ "${{ inputs.formats }}" = both ]; then f=both
+          elif [ "${{ steps.g.outputs.count }}" = "0" ]; then f=landscape
+          else f=shorts; fi
+          echo "formats=$f" >> "$GITHUB_OUTPUT"; echo "formats: $f (made today: ${{ steps.g.outputs.count || 'n/a' }})"
 
   precheck:
     name: Pre-run check (upload accounts, AI, runner, TTS quota)
@@ -132,9 +145,12 @@ jobs:
     if: needs.guard.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      FORMATS: ${{ needs.guard.outputs.formats }}
     outputs:
       provider: ${{ steps.check.outputs.provider }}
       model: ${{ steps.check.outputs.model }}
+      formats: ${{ needs.guard.outputs.formats }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -239,10 +255,13 @@ jobs:
     needs: precheck
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      FORMATS: ${{ needs.precheck.outputs.formats }}
     outputs:
       slug: ${{ steps.slug.outputs.slug }}
       topic: ${{ steps.topic.outputs.topic }}
       matrix: ${{ steps.formats.outputs.matrix }}
+      formats: ${{ needs.precheck.outputs.formats }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -303,7 +322,7 @@ jobs:
         env:
           SLUG: ${{ steps.slug.outputs.slug }}
           TOPIC: ${{ steps.topic.outputs.topic }}
-      - name: Render matrix from formats input
+      - name: Render matrix from the slot / formats input
         id: formats
         run: |
           # flat list of strings: GitHub drops a job output that contains a masked value, and every LINE of a
@@ -311,7 +330,8 @@ jobs:
           case "$FORMATS" in
             shorts)    m='["shorts"]' ;;
             landscape) m='["landscape"]' ;;
-            *)         m='["landscape", "shorts"]' ;;
+            both)      m='["landscape", "shorts"]' ;;
+            *)         echo "::error::no format decided for this run (FORMATS='$FORMATS')"; exit 1 ;;
           esac
           echo "matrix=$m" >> "$GITHUB_OUTPUT"
           echo "rendering: $m"
@@ -376,6 +396,8 @@ jobs:
     needs: author
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      FORMATS: ${{ needs.author.outputs.formats }}
     strategy:
       fail-fast: false
       matrix:
@@ -508,12 +530,13 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Uploads go to accounts allowed for group "story" (YT_USERn_FOR / IG_USERn_FOR secrets). Shorts -> YouTube + Instagram,
-  # landscape -> YouTube only (only rendered when formats is landscape or both; scheduled runs have no inputs = shorts).
+  # landscape -> YouTube only. Which one runs follows the format decided by the guard job (scheduled: morning =
+  # landscape, afternoon = shorts; manual: the formats input).
   # Re-run by hand with the "Upload video" workflow and folder videos/<slug>-<run>.
   upload_shorts:
     name: Upload shorts
     needs: [author, publish]
-    if: ${{ inputs.formats != 'landscape' && inputs.upload != 'off' }}
+    if: ${{ needs.author.outputs.formats != 'landscape' && inputs.upload != 'off' }}
     uses: ./.github/workflows/upload-video.yml
     secrets: inherit
     with:
@@ -529,7 +552,7 @@ jobs:
   upload_landscape:
     name: Upload landscape
     needs: [author, publish]
-    if: ${{ (inputs.formats == 'landscape' || inputs.formats == 'both') && inputs.upload != 'off' }}
+    if: ${{ needs.author.outputs.formats != 'shorts' && inputs.upload != 'off' }}
     uses: ./.github/workflows/upload-video.yml
     secrets: inherit
     with:
