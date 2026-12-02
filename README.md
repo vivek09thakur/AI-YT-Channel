@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-02 | **Why Rahu's Head Never Dies** | Why Amrit Turned Into Poison for Rahu | 1:02 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-amrit-turned-into-poison-for-rahu-90/shorts.mp4) (4 MB) | [#90](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46858830405) |
 | 2026-12-02 | **Why Kamadeva Was Reduced to Ash by Shiva's Third Eye** | Why Kamadeva Was Reduced to Ash by Shiva's Third Eye | 1:00 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-kamadeva-was-reduced-to-ash-by-shiva-89/landscape.mp4) (5 MB) | - | [#89](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46793300829) |
 | 2026-12-01 | **Why Krishna Lifted Govardhan Hill on One Finger** | Why Krishna Lifted Govardhan Hill on One Finger | 1:09 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-krishna-lifted-govardhan-hill-on-one-86/shorts.mp4) (7 MB) | [#86](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46629297295) |
 | 2026-12-01 | **Why Shiva Drank Poison to Save the Cosmos** | Why Shiva Drank Poison to Save the Cosmos | 1:03 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-shiva-drank-poison-to-save-the-cosmo-85/shorts.mp4) (5 MB) | [#85](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46624281218) |
