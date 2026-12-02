@@ -1,0 +1,845 @@
+{
+ "fps": 30,
+ "duration": 62.75,
+ "total_frames": 1882,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Who sits among the immortal gods",
+   "t0": 0.8,
+   "t1": 2.485,
+   "f0": 24,
+   "f1": 75,
+   "words": [
+    {
+     "w": "Who",
+     "f": 24
+    },
+    {
+     "w": "sits",
+     "f": 30
+    },
+    {
+     "w": "among",
+     "f": 37
+    },
+    {
+     "w": "the",
+     "f": 46
+    },
+    {
+     "w": "immortal",
+     "f": 52
+    },
+    {
+     "w": "gods",
+     "f": 67
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "with the head of a demon...",
+   "t0": 2.485,
+   "t1": 3.67,
+   "f0": 75,
+   "f1": 110,
+   "words": [
+    {
+     "w": "with",
+     "f": 75
+    },
+    {
+     "w": "the",
+     "f": 82
+    },
+    {
+     "w": "head",
+     "f": 88
+    },
+    {
+     "w": "of",
+     "f": 95
+    },
+    {
+     "w": "a",
+     "f": 99
+    },
+    {
+     "w": "demon...",
+     "f": 101
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "and the throat of a corpse?",
+   "t0": 4.57,
+   "t1": 6.0,
+   "f0": 137,
+   "f1": 180,
+   "words": [
+    {
+     "w": "and",
+     "f": 137
+    },
+    {
+     "w": "the",
+     "f": 143
+    },
+    {
+     "w": "throat",
+     "f": 149
+    },
+    {
+     "w": "of",
+     "f": 162
+    },
+    {
+     "w": "a",
+     "f": 166
+    },
+    {
+     "w": "corpse?",
+     "f": 168
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "During the great churning of the cosmic ocean,",
+   "t0": 7.1,
+   "t1": 9.765,
+   "f0": 213,
+   "f1": 293,
+   "words": [
+    {
+     "w": "During",
+     "f": 213
+    },
+    {
+     "w": "the",
+     "f": 226
+    },
+    {
+     "w": "great",
+     "f": 232
+    },
+    {
+     "w": "churning",
+     "f": 242
+    },
+    {
+     "w": "of",
+     "f": 259
+    },
+    {
+     "w": "the",
+     "f": 264
+    },
+    {
+     "w": "cosmic",
+     "f": 270
+    },
+    {
+     "w": "ocean,",
+     "f": 282
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "the nectar of immortality finally rises.",
+   "t0": 9.765,
+   "t1": 12.15,
+   "f0": 293,
+   "f1": 364,
+   "words": [
+    {
+     "w": "the",
+     "f": 293
+    },
+    {
+     "w": "nectar",
+     "f": 299
+    },
+    {
+     "w": "of",
+     "f": 312
+    },
+    {
+     "w": "immortality",
+     "f": 316
+    },
+    {
+     "w": "finally",
+     "f": 339
+    },
+    {
+     "w": "rises.",
+     "f": 354
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "The gods and demons are ready",
+   "t0": 12.7,
+   "t1": 14.354,
+   "f0": 381,
+   "f1": 431,
+   "words": [
+    {
+     "w": "The",
+     "f": 381
+    },
+    {
+     "w": "gods",
+     "f": 387
+    },
+    {
+     "w": "and",
+     "f": 395
+    },
+    {
+     "w": "demons",
+     "f": 402
+    },
+    {
+     "w": "are",
+     "f": 414
+    },
+    {
+     "w": "ready",
+     "f": 420
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "for war over who gets to drink it first.",
+   "t0": 14.354,
+   "t1": 16.49,
+   "f0": 431,
+   "f1": 495,
+   "words": [
+    {
+     "w": "for",
+     "f": 431
+    },
+    {
+     "w": "war",
+     "f": 437
+    },
+    {
+     "w": "over",
+     "f": 443
+    },
+    {
+     "w": "who",
+     "f": 451
+    },
+    {
+     "w": "gets",
+     "f": 457
+    },
+    {
+     "w": "to",
+     "f": 466
+    },
+    {
+     "w": "drink",
+     "f": 470
+    },
+    {
+     "w": "it",
+     "f": 480
+    },
+    {
+     "w": "first.",
+     "f": 484
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "Vishnu transforms into Mohini,",
+   "t0": 17.04,
+   "t1": 18.812,
+   "f0": 511,
+   "f1": 564,
+   "words": [
+    {
+     "w": "Vishnu",
+     "f": 511
+    },
+    {
+     "w": "transforms",
+     "f": 523
+    },
+    {
+     "w": "into",
+     "f": 544
+    },
+    {
+     "w": "Mohini,",
+     "f": 552
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "the most bewitching enchantress the universe has ever seen.",
+   "t0": 18.812,
+   "t1": 22.22,
+   "f0": 564,
+   "f1": 667,
+   "words": [
+    {
+     "w": "the",
+     "f": 564
+    },
+    {
+     "w": "most",
+     "f": 570
+    },
+    {
+     "w": "bewitching",
+     "f": 579
+    },
+    {
+     "w": "enchantress",
+     "f": 599
+    },
+    {
+     "w": "the",
+     "f": 622
+    },
+    {
+     "w": "universe",
+     "f": 628
+    },
+    {
+     "w": "has",
+     "f": 644
+    },
+    {
+     "w": "ever",
+     "f": 650
+    },
+    {
+     "w": "seen.",
+     "f": 658
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "She seats the gods in a neat row",
+   "t0": 23.32,
+   "t1": 25.034,
+   "f0": 700,
+   "f1": 751,
+   "words": [
+    {
+     "w": "She",
+     "f": 700
+    },
+    {
+     "w": "seats",
+     "f": 706
+    },
+    {
+     "w": "the",
+     "f": 716
+    },
+    {
+     "w": "gods",
+     "f": 722
+    },
+    {
+     "w": "in",
+     "f": 730
+    },
+    {
+     "w": "a",
+     "f": 735
+    },
+    {
+     "w": "neat",
+     "f": 737
+    },
+    {
+     "w": "row",
+     "f": 745
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "and begins serving the glowing amrit.",
+   "t0": 25.034,
+   "t1": 27.16,
+   "f0": 751,
+   "f1": 815,
+   "words": [
+    {
+     "w": "and",
+     "f": 751
+    },
+    {
+     "w": "begins",
+     "f": 757
+    },
+    {
+     "w": "serving",
+     "f": 770
+    },
+    {
+     "w": "the",
+     "f": 784
+    },
+    {
+     "w": "glowing",
+     "f": 790
+    },
+    {
+     "w": "amrit.",
+     "f": 805
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "But Rahu, a cunning demon, smells the trick.",
+   "t0": 27.71,
+   "t1": 30.88,
+   "f0": 831,
+   "f1": 926,
+   "words": [
+    {
+     "w": "But",
+     "f": 831
+    },
+    {
+     "w": "Rahu,",
+     "f": 840
+    },
+    {
+     "w": "a",
+     "f": 851
+    },
+    {
+     "w": "cunning",
+     "f": 854
+    },
+    {
+     "w": "demon,",
+     "f": 873
+    },
+    {
+     "w": "smells",
+     "f": 887
+    },
+    {
+     "w": "the",
+     "f": 904
+    },
+    {
+     "w": "trick.",
+     "f": 912
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 7,
+   "text": "He shapeshifts, slips past the sun and the moon,",
+   "t0": 31.43,
+   "t1": 34.234,
+   "f0": 943,
+   "f1": 1027,
+   "words": [
+    {
+     "w": "He",
+     "f": 943
+    },
+    {
+     "w": "shapeshifts,",
+     "f": 947
+    },
+    {
+     "w": "slips",
+     "f": 972
+    },
+    {
+     "w": "past",
+     "f": 983
+    },
+    {
+     "w": "the",
+     "f": 992
+    },
+    {
+     "w": "sun",
+     "f": 998
+    },
+    {
+     "w": "and",
+     "f": 1005
+    },
+    {
+     "w": "the",
+     "f": 1012
+    },
+    {
+     "w": "moon,",
+     "f": 1018
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "and sits quietly between them to steal a sip.",
+   "t0": 34.234,
+   "t1": 36.89,
+   "f0": 1027,
+   "f1": 1107,
+   "words": [
+    {
+     "w": "and",
+     "f": 1027
+    },
+    {
+     "w": "sits",
+     "f": 1034
+    },
+    {
+     "w": "quietly",
+     "f": 1043
+    },
+    {
+     "w": "between",
+     "f": 1058
+    },
+    {
+     "w": "them",
+     "f": 1073
+    },
+    {
+     "w": "to",
+     "f": 1082
+    },
+    {
+     "w": "steal",
+     "f": 1087
+    },
+    {
+     "w": "a",
+     "f": 1098
+    },
+    {
+     "w": "sip.",
+     "f": 1100
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 8,
+   "text": "The golden nectar touches his tongue.",
+   "t0": 37.99,
+   "t1": 39.99,
+   "f0": 1140,
+   "f1": 1200,
+   "words": [
+    {
+     "w": "The",
+     "f": 1140
+    },
+    {
+     "w": "golden",
+     "f": 1146
+    },
+    {
+     "w": "nectar",
+     "f": 1157
+    },
+    {
+     "w": "touches",
+     "f": 1169
+    },
+    {
+     "w": "his",
+     "f": 1182
+    },
+    {
+     "w": "tongue.",
+     "f": 1188
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 9,
+   "text": "Immortality is his...",
+   "t0": 40.54,
+   "t1": 42.07,
+   "f0": 1216,
+   "f1": 1262,
+   "words": [
+    {
+     "w": "Immortality",
+     "f": 1216
+    },
+    {
+     "w": "is",
+     "f": 1248
+    },
+    {
+     "w": "his...",
+     "f": 1253
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 10,
+   "text": "Suddenly, the sun and moon scream betrayal!",
+   "t0": 43.52,
+   "t1": 46.35,
+   "f0": 1306,
+   "f1": 1390,
+   "words": [
+    {
+     "w": "Suddenly,",
+     "f": 1306
+    },
+    {
+     "w": "the",
+     "f": 1325
+    },
+    {
+     "w": "sun",
+     "f": 1332
+    },
+    {
+     "w": "and",
+     "f": 1340
+    },
+    {
+     "w": "moon",
+     "f": 1347
+    },
+    {
+     "w": "scream",
+     "f": 1357
+    },
+    {
+     "w": "betrayal!",
+     "f": 1371
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 11,
+   "text": "Sudarshana Chakra spins through the cosmos at",
+   "t0": 46.9,
+   "t1": 49.422,
+   "f0": 1407,
+   "f1": 1483,
+   "words": [
+    {
+     "w": "Sudarshana",
+     "f": 1407
+    },
+    {
+     "w": "Chakra",
+     "f": 1426
+    },
+    {
+     "w": "spins",
+     "f": 1438
+    },
+    {
+     "w": "through",
+     "f": 1448
+    },
+    {
+     "w": "the",
+     "f": 1461
+    },
+    {
+     "w": "cosmos",
+     "f": 1467
+    },
+    {
+     "w": "at",
+     "f": 1479
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 11,
+   "text": "the exact second the amrit reaches his throat.",
+   "t0": 49.422,
+   "t1": 51.88,
+   "f0": 1483,
+   "f1": 1556,
+   "words": [
+    {
+     "w": "the",
+     "f": 1483
+    },
+    {
+     "w": "exact",
+     "f": 1488
+    },
+    {
+     "w": "second",
+     "f": 1498
+    },
+    {
+     "w": "the",
+     "f": 1510
+    },
+    {
+     "w": "amrit",
+     "f": 1516
+    },
+    {
+     "w": "reaches",
+     "f": 1525
+    },
+    {
+     "w": "his",
+     "f": 1539
+    },
+    {
+     "w": "throat.",
+     "f": 1545
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 12,
+   "text": "His head flies off,",
+   "t0": 52.98,
+   "t1": 54.218,
+   "f0": 1589,
+   "f1": 1627,
+   "words": [
+    {
+     "w": "His",
+     "f": 1589
+    },
+    {
+     "w": "head",
+     "f": 1597
+    },
+    {
+     "w": "flies",
+     "f": 1607
+    },
+    {
+     "w": "off,",
+     "f": 1619
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 12,
+   "text": "glowing forever in the sky as Rahu...",
+   "t0": 54.218,
+   "t1": 56.53,
+   "f0": 1627,
+   "f1": 1696,
+   "words": [
+    {
+     "w": "glowing",
+     "f": 1627
+    },
+    {
+     "w": "forever",
+     "f": 1644
+    },
+    {
+     "w": "in",
+     "f": 1661
+    },
+    {
+     "w": "the",
+     "f": 1666
+    },
+    {
+     "w": "sky",
+     "f": 1674
+    },
+    {
+     "w": "as",
+     "f": 1681
+    },
+    {
+     "w": "Rahu...",
+     "f": 1686
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 13,
+   "text": "while his severed body falls dead below.",
+   "t0": 57.43,
+   "t1": 59.75,
+   "f0": 1723,
+   "f1": 1792,
+   "words": [
+    {
+     "w": "while",
+     "f": 1723
+    },
+    {
+     "w": "his",
+     "f": 1733
+    },
+    {
+     "w": "severed",
+     "f": 1740
+    },
+    {
+     "w": "body",
+     "f": 1755
+    },
+    {
+     "w": "falls",
+     "f": 1763
+    },
+    {
+     "w": "dead",
+     "f": 1774
+    },
+    {
+     "w": "below.",
+     "f": 1782
+    }
+   ]
+  }
+ ]
+}

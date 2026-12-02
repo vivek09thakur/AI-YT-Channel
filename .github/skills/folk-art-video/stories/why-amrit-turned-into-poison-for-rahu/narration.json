@@ -1,0 +1,105 @@
+{
+ "voice": "en-GB-RyanNeural",
+ "engine": "edge",
+ "duration": 62.75,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Who sits among the immortal gods with the head of a demon...",
+   "t0": 0.8,
+   "t1": 3.67,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "and the throat of a corpse?",
+   "t0": 4.57,
+   "t1": 6.0,
+   "para": false
+  },
+  {
+   "i": 2,
+   "text": "During the great churning of the cosmic ocean, the nectar of immortality finally rises.",
+   "t0": 7.1,
+   "t1": 12.15,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "The gods and demons are ready for war over who gets to drink it first.",
+   "t0": 12.7,
+   "t1": 16.49,
+   "para": false
+  },
+  {
+   "i": 4,
+   "text": "Vishnu transforms into Mohini, the most bewitching enchantress the universe has ever seen.",
+   "t0": 17.04,
+   "t1": 22.22,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "She seats the gods in a neat row and begins serving the glowing amrit.",
+   "t0": 23.32,
+   "t1": 27.16,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "But Rahu, a cunning demon, smells the trick.",
+   "t0": 27.71,
+   "t1": 30.88,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "He shapeshifts, slips past the sun and the moon, and sits quietly between them to steal a sip.",
+   "t0": 31.43,
+   "t1": 36.89,
+   "para": false
+  },
+  {
+   "i": 8,
+   "text": "The golden nectar touches his tongue.",
+   "t0": 37.99,
+   "t1": 39.99,
+   "para": true
+  },
+  {
+   "i": 9,
+   "text": "Immortality is his...",
+   "t0": 40.54,
+   "t1": 42.07,
+   "para": false
+  },
+  {
+   "i": 10,
+   "text": "Suddenly, the sun and moon scream betrayal!",
+   "t0": 43.52,
+   "t1": 46.35,
+   "para": true
+  },
+  {
+   "i": 11,
+   "text": "Sudarshana Chakra spins through the cosmos at the exact second the amrit reaches his throat.",
+   "t0": 46.9,
+   "t1": 51.88,
+   "para": false
+  },
+  {
+   "i": 12,
+   "text": "His head flies off, glowing forever in the sky as Rahu...",
+   "t0": 52.98,
+   "t1": 56.53,
+   "para": true
+  },
+  {
+   "i": 13,
+   "text": "while his severed body falls dead below.",
+   "t0": 57.43,
+   "t1": 59.75,
+   "para": false
+  }
+ ]
+}
