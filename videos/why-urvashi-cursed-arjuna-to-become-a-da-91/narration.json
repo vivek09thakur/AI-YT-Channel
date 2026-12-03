@@ -1,0 +1,105 @@
+{
+ "voice": "en-GB-RyanNeural",
+ "engine": "edge",
+ "duration": 69.55,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Imagine standing before the most beautiful celestial dancer in the universe...",
+   "t0": 0.8,
+   "t1": 5.18,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "and rejecting her.",
+   "t0": 6.08,
+   "t1": 7.23,
+   "para": false
+  },
+  {
+   "i": 2,
+   "text": "During his exile, Arjuna visits his divine father Indra in heaven.",
+   "t0": 8.33,
+   "t1": 12.47,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "There, Urvashi the apsara falls deeply in love with the mortal archer.",
+   "t0": 13.02,
+   "t1": 16.98,
+   "para": false
+  },
+  {
+   "i": 4,
+   "text": "She approaches his chambers under the moonlight, offering her heart and heavenly grace.",
+   "t0": 18.08,
+   "t1": 22.92,
+   "para": true
+  },
+  {
+   "i": 5,
+   "text": "But Arjuna freezes.",
+   "t0": 23.47,
+   "t1": 24.92,
+   "para": false
+  },
+  {
+   "i": 6,
+   "text": "He looks at her not with desire, but with absolute reverence.",
+   "t0": 25.47,
+   "t1": 28.7,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "He calls her mother, explaining that she was once revered by his royal ancestors.",
+   "t0": 29.8,
+   "t1": 34.48,
+   "para": true
+  },
+  {
+   "i": 8,
+   "text": "Urvashi's heart shatters into a million pieces of humiliation.",
+   "t0": 35.03,
+   "t1": 38.64,
+   "para": false
+  },
+  {
+   "i": 9,
+   "text": "Blinded by fury, the celestial beauty lays a harsh curse upon the hero.",
+   "t0": 39.74,
+   "t1": 44.3,
+   "para": true
+  },
+  {
+   "i": 10,
+   "text": "She condemns him to live among common mortals as a eunuch dancer, stripped of his heroic pride.",
+   "t0": 44.85,
+   "t1": 50.13,
+   "para": false
+  },
+  {
+   "i": 11,
+   "text": "Yet, a curse often becomes a blessing in disguise.",
+   "t0": 51.23,
+   "t1": 54.4,
+   "para": true
+  },
+  {
+   "i": 12,
+   "text": "Years later, during their final year of secret exile, this exact curse saves Arjuna and his brothers from being discovered.",
+   "t0": 54.95,
+   "t1": 62.32,
+   "para": false
+  },
+  {
+   "i": 13,
+   "text": "Fate has strange ways of protecting its chosen ones.",
+   "t0": 63.42,
+   "t1": 66.55,
+   "para": true
+  }
+ ]
+}
