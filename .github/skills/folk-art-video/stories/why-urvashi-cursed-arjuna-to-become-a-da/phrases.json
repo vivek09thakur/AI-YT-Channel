@@ -1,0 +1,924 @@
+{
+ "fps": 30,
+ "duration": 69.55,
+ "total_frames": 2086,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Imagine standing before",
+   "t0": 0.8,
+   "t1": 2.215,
+   "f0": 24,
+   "f1": 66,
+   "words": [
+    {
+     "w": "Imagine",
+     "f": 24
+    },
+    {
+     "w": "standing",
+     "f": 38
+    },
+    {
+     "w": "before",
+     "f": 54
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the most beautiful celestial dancer in the universe...",
+   "t0": 2.215,
+   "t1": 5.18,
+   "f0": 66,
+   "f1": 155,
+   "words": [
+    {
+     "w": "the",
+     "f": 66
+    },
+    {
+     "w": "most",
+     "f": 73
+    },
+    {
+     "w": "beautiful",
+     "f": 81
+    },
+    {
+     "w": "celestial",
+     "f": 99
+    },
+    {
+     "w": "dancer",
+     "f": 117
+    },
+    {
+     "w": "in",
+     "f": 129
+    },
+    {
+     "w": "the",
+     "f": 133
+    },
+    {
+     "w": "universe...",
+     "f": 139
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "and rejecting her.",
+   "t0": 6.08,
+   "t1": 7.23,
+   "f0": 182,
+   "f1": 217,
+   "words": [
+    {
+     "w": "and",
+     "f": 182
+    },
+    {
+     "w": "rejecting",
+     "f": 189
+    },
+    {
+     "w": "her.",
+     "f": 210
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "During his exile,",
+   "t0": 8.33,
+   "t1": 9.403,
+   "f0": 250,
+   "f1": 282,
+   "words": [
+    {
+     "w": "During",
+     "f": 250
+    },
+    {
+     "w": "his",
+     "f": 264
+    },
+    {
+     "w": "exile,",
+     "f": 271
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "Arjuna visits his divine father Indra in heaven.",
+   "t0": 9.403,
+   "t1": 12.47,
+   "f0": 282,
+   "f1": 374,
+   "words": [
+    {
+     "w": "Arjuna",
+     "f": 282
+    },
+    {
+     "w": "visits",
+     "f": 296
+    },
+    {
+     "w": "his",
+     "f": 310
+    },
+    {
+     "w": "divine",
+     "f": 317
+    },
+    {
+     "w": "father",
+     "f": 330
+    },
+    {
+     "w": "Indra",
+     "f": 344
+    },
+    {
+     "w": "in",
+     "f": 356
+    },
+    {
+     "w": "heaven.",
+     "f": 360
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "There, Urvashi the apsara falls deeply",
+   "t0": 13.02,
+   "t1": 15.243,
+   "f0": 391,
+   "f1": 457,
+   "words": [
+    {
+     "w": "There,",
+     "f": 391
+    },
+    {
+     "w": "Urvashi",
+     "f": 401
+    },
+    {
+     "w": "the",
+     "f": 416
+    },
+    {
+     "w": "apsara",
+     "f": 422
+    },
+    {
+     "w": "falls",
+     "f": 434
+    },
+    {
+     "w": "deeply",
+     "f": 445
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "in love with the mortal archer.",
+   "t0": 15.243,
+   "t1": 16.98,
+   "f0": 457,
+   "f1": 509,
+   "words": [
+    {
+     "w": "in",
+     "f": 457
+    },
+    {
+     "w": "love",
+     "f": 461
+    },
+    {
+     "w": "with",
+     "f": 470
+    },
+    {
+     "w": "the",
+     "f": 478
+    },
+    {
+     "w": "mortal",
+     "f": 484
+    },
+    {
+     "w": "archer.",
+     "f": 497
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "She approaches his chambers under the moonlight,",
+   "t0": 18.08,
+   "t1": 20.798,
+   "f0": 542,
+   "f1": 624,
+   "words": [
+    {
+     "w": "She",
+     "f": 542
+    },
+    {
+     "w": "approaches",
+     "f": 548
+    },
+    {
+     "w": "his",
+     "f": 568
+    },
+    {
+     "w": "chambers",
+     "f": 574
+    },
+    {
+     "w": "under",
+     "f": 590
+    },
+    {
+     "w": "the",
+     "f": 600
+    },
+    {
+     "w": "moonlight,",
+     "f": 606
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "offering her heart and heavenly grace.",
+   "t0": 20.798,
+   "t1": 22.92,
+   "f0": 624,
+   "f1": 688,
+   "words": [
+    {
+     "w": "offering",
+     "f": 624
+    },
+    {
+     "w": "her",
+     "f": 640
+    },
+    {
+     "w": "heart",
+     "f": 646
+    },
+    {
+     "w": "and",
+     "f": 656
+    },
+    {
+     "w": "heavenly",
+     "f": 662
+    },
+    {
+     "w": "grace.",
+     "f": 678
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "But Arjuna freezes.",
+   "t0": 23.47,
+   "t1": 24.92,
+   "f0": 704,
+   "f1": 748,
+   "words": [
+    {
+     "w": "But",
+     "f": 704
+    },
+    {
+     "w": "Arjuna",
+     "f": 712
+    },
+    {
+     "w": "freezes.",
+     "f": 729
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 6,
+   "text": "He looks at her not with desire,",
+   "t0": 25.47,
+   "t1": 27.118,
+   "f0": 764,
+   "f1": 814,
+   "words": [
+    {
+     "w": "He",
+     "f": 764
+    },
+    {
+     "w": "looks",
+     "f": 768
+    },
+    {
+     "w": "at",
+     "f": 778
+    },
+    {
+     "w": "her",
+     "f": 782
+    },
+    {
+     "w": "not",
+     "f": 788
+    },
+    {
+     "w": "with",
+     "f": 794
+    },
+    {
+     "w": "desire,",
+     "f": 802
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "but with absolute reverence.",
+   "t0": 27.118,
+   "t1": 28.7,
+   "f0": 814,
+   "f1": 861,
+   "words": [
+    {
+     "w": "but",
+     "f": 814
+    },
+    {
+     "w": "with",
+     "f": 819
+    },
+    {
+     "w": "absolute",
+     "f": 827
+    },
+    {
+     "w": "reverence.",
+     "f": 843
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 7,
+   "text": "He calls her mother,",
+   "t0": 29.8,
+   "t1": 30.935,
+   "f0": 894,
+   "f1": 928,
+   "words": [
+    {
+     "w": "He",
+     "f": 894
+    },
+    {
+     "w": "calls",
+     "f": 898
+    },
+    {
+     "w": "her",
+     "f": 909
+    },
+    {
+     "w": "mother,",
+     "f": 915
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "explaining that she was once revered",
+   "t0": 30.935,
+   "t1": 33.133,
+   "f0": 928,
+   "f1": 994,
+   "words": [
+    {
+     "w": "explaining",
+     "f": 928
+    },
+    {
+     "w": "that",
+     "f": 949
+    },
+    {
+     "w": "she",
+     "f": 958
+    },
+    {
+     "w": "was",
+     "f": 964
+    },
+    {
+     "w": "once",
+     "f": 971
+    },
+    {
+     "w": "revered",
+     "f": 979
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 7,
+   "text": "by his royal ancestors.",
+   "t0": 33.133,
+   "t1": 34.48,
+   "f0": 994,
+   "f1": 1034,
+   "words": [
+    {
+     "w": "by",
+     "f": 994
+    },
+    {
+     "w": "his",
+     "f": 998
+    },
+    {
+     "w": "royal",
+     "f": 1005
+    },
+    {
+     "w": "ancestors.",
+     "f": 1015
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 8,
+   "text": "Urvashi's heart shatters into a million pieces of humiliation.",
+   "t0": 35.03,
+   "t1": 38.64,
+   "f0": 1051,
+   "f1": 1159,
+   "words": [
+    {
+     "w": "Urvashi's",
+     "f": 1051
+    },
+    {
+     "w": "heart",
+     "f": 1068
+    },
+    {
+     "w": "shatters",
+     "f": 1078
+    },
+    {
+     "w": "into",
+     "f": 1095
+    },
+    {
+     "w": "a",
+     "f": 1103
+    },
+    {
+     "w": "million",
+     "f": 1105
+    },
+    {
+     "w": "pieces",
+     "f": 1120
+    },
+    {
+     "w": "of",
+     "f": 1132
+    },
+    {
+     "w": "humiliation.",
+     "f": 1136
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 9,
+   "text": "Blinded by fury,",
+   "t0": 39.74,
+   "t1": 40.78,
+   "f0": 1192,
+   "f1": 1223,
+   "words": [
+    {
+     "w": "Blinded",
+     "f": 1192
+    },
+    {
+     "w": "by",
+     "f": 1209
+    },
+    {
+     "w": "fury,",
+     "f": 1214
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 9,
+   "text": "the celestial beauty lays",
+   "t0": 40.78,
+   "t1": 42.54,
+   "f0": 1223,
+   "f1": 1276,
+   "words": [
+    {
+     "w": "the",
+     "f": 1223
+    },
+    {
+     "w": "celestial",
+     "f": 1231
+    },
+    {
+     "w": "beauty",
+     "f": 1252
+    },
+    {
+     "w": "lays",
+     "f": 1267
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 9,
+   "text": "a harsh curse upon the hero.",
+   "t0": 42.54,
+   "t1": 44.3,
+   "f0": 1276,
+   "f1": 1329,
+   "words": [
+    {
+     "w": "a",
+     "f": 1276
+    },
+    {
+     "w": "harsh",
+     "f": 1279
+    },
+    {
+     "w": "curse",
+     "f": 1291
+    },
+    {
+     "w": "upon",
+     "f": 1303
+    },
+    {
+     "w": "the",
+     "f": 1312
+    },
+    {
+     "w": "hero.",
+     "f": 1319
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 10,
+   "text": "She condemns him to live among common mortals",
+   "t0": 44.85,
+   "t1": 47.456,
+   "f0": 1346,
+   "f1": 1424,
+   "words": [
+    {
+     "w": "She",
+     "f": 1346
+    },
+    {
+     "w": "condemns",
+     "f": 1352
+    },
+    {
+     "w": "him",
+     "f": 1368
+    },
+    {
+     "w": "to",
+     "f": 1374
+    },
+    {
+     "w": "live",
+     "f": 1378
+    },
+    {
+     "w": "among",
+     "f": 1387
+    },
+    {
+     "w": "common",
+     "f": 1397
+    },
+    {
+     "w": "mortals",
+     "f": 1409
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 10,
+   "text": "as a eunuch dancer,",
+   "t0": 47.456,
+   "t1": 48.484,
+   "f0": 1424,
+   "f1": 1455,
+   "words": [
+    {
+     "w": "as",
+     "f": 1424
+    },
+    {
+     "w": "a",
+     "f": 1428
+    },
+    {
+     "w": "eunuch",
+     "f": 1430
+    },
+    {
+     "w": "dancer,",
+     "f": 1442
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 10,
+   "text": "stripped of his heroic pride.",
+   "t0": 48.484,
+   "t1": 50.13,
+   "f0": 1455,
+   "f1": 1504,
+   "words": [
+    {
+     "w": "stripped",
+     "f": 1455
+    },
+    {
+     "w": "of",
+     "f": 1471
+    },
+    {
+     "w": "his",
+     "f": 1475
+    },
+    {
+     "w": "heroic",
+     "f": 1481
+    },
+    {
+     "w": "pride.",
+     "f": 1494
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 11,
+   "text": "Yet, a curse often becomes a blessing in disguise.",
+   "t0": 51.23,
+   "t1": 54.4,
+   "f0": 1537,
+   "f1": 1632,
+   "words": [
+    {
+     "w": "Yet,",
+     "f": 1537
+    },
+    {
+     "w": "a",
+     "f": 1544
+    },
+    {
+     "w": "curse",
+     "f": 1546
+    },
+    {
+     "w": "often",
+     "f": 1558
+    },
+    {
+     "w": "becomes",
+     "f": 1570
+    },
+    {
+     "w": "a",
+     "f": 1587
+    },
+    {
+     "w": "blessing",
+     "f": 1589
+    },
+    {
+     "w": "in",
+     "f": 1608
+    },
+    {
+     "w": "disguise.",
+     "f": 1613
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 12,
+   "text": "Years later, during their final year of secret exile,",
+   "t0": 54.95,
+   "t1": 58.088,
+   "f0": 1648,
+   "f1": 1743,
+   "words": [
+    {
+     "w": "Years",
+     "f": 1648
+    },
+    {
+     "w": "later,",
+     "f": 1659
+    },
+    {
+     "w": "during",
+     "f": 1670
+    },
+    {
+     "w": "their",
+     "f": 1684
+    },
+    {
+     "w": "final",
+     "f": 1694
+    },
+    {
+     "w": "year",
+     "f": 1705
+    },
+    {
+     "w": "of",
+     "f": 1714
+    },
+    {
+     "w": "secret",
+     "f": 1719
+    },
+    {
+     "w": "exile,",
+     "f": 1732
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 12,
+   "text": "this exact curse saves Arjuna",
+   "t0": 58.088,
+   "t1": 59.912,
+   "f0": 1743,
+   "f1": 1797,
+   "words": [
+    {
+     "w": "this",
+     "f": 1743
+    },
+    {
+     "w": "exact",
+     "f": 1751
+    },
+    {
+     "w": "curse",
+     "f": 1762
+    },
+    {
+     "w": "saves",
+     "f": 1773
+    },
+    {
+     "w": "Arjuna",
+     "f": 1784
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 12,
+   "text": "and his brothers from being discovered.",
+   "t0": 59.912,
+   "t1": 62.32,
+   "f0": 1797,
+   "f1": 1870,
+   "words": [
+    {
+     "w": "and",
+     "f": 1797
+    },
+    {
+     "w": "his",
+     "f": 1804
+    },
+    {
+     "w": "brothers",
+     "f": 1810
+    },
+    {
+     "w": "from",
+     "f": 1828
+    },
+    {
+     "w": "being",
+     "f": 1837
+    },
+    {
+     "w": "discovered.",
+     "f": 1848
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 13,
+   "text": "Fate has strange ways of protecting its chosen ones.",
+   "t0": 63.42,
+   "t1": 66.55,
+   "f0": 1903,
+   "f1": 1996,
+   "words": [
+    {
+     "w": "Fate",
+     "f": 1903
+    },
+    {
+     "w": "has",
+     "f": 1911
+    },
+    {
+     "w": "strange",
+     "f": 1918
+    },
+    {
+     "w": "ways",
+     "f": 1933
+    },
+    {
+     "w": "of",
+     "f": 1942
+    },
+    {
+     "w": "protecting",
+     "f": 1946
+    },
+    {
+     "w": "its",
+     "f": 1968
+    },
+    {
+     "w": "chosen",
+     "f": 1975
+    },
+    {
+     "w": "ones.",
+     "f": 1988
+    }
+   ]
+  }
+ ]
+}
