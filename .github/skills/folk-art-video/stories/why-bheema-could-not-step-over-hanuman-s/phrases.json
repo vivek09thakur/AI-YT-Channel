@@ -1,0 +1,968 @@
+{
+ "fps": 30,
+ "duration": 74.41,
+ "total_frames": 2232,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "What happens when the strongest mortal meets",
+   "t0": 0.8,
+   "t1": 3.103,
+   "f0": 24,
+   "f1": 93,
+   "words": [
+    {
+     "w": "What",
+     "f": 24
+    },
+    {
+     "w": "happens",
+     "f": 31
+    },
+    {
+     "w": "when",
+     "f": 44
+    },
+    {
+     "w": "the",
+     "f": 51
+    },
+    {
+     "w": "strongest",
+     "f": 57
+    },
+    {
+     "w": "mortal",
+     "f": 73
+    },
+    {
+     "w": "meets",
+     "f": 84
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "an immortal monkey in the forest?",
+   "t0": 3.103,
+   "t1": 4.74,
+   "f0": 93,
+   "f1": 142,
+   "words": [
+    {
+     "w": "an",
+     "f": 93
+    },
+    {
+     "w": "immortal",
+     "f": 97
+    },
+    {
+     "w": "monkey",
+     "f": 111
+    },
+    {
+     "w": "in",
+     "f": 122
+    },
+    {
+     "w": "the",
+     "f": 126
+    },
+    {
+     "w": "forest?",
+     "f": 131
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "During the Pandavas' exile,",
+   "t0": 5.84,
+   "t1": 7.615,
+   "f0": 175,
+   "f1": 228,
+   "words": [
+    {
+     "w": "During",
+     "f": 175
+    },
+    {
+     "w": "the",
+     "f": 190
+    },
+    {
+     "w": "Pandavas'",
+     "f": 197
+    },
+    {
+     "w": "exile,",
+     "f": 216
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "Draupadi desires a rare celestial flower.",
+   "t0": 7.615,
+   "t1": 10.44,
+   "f0": 228,
+   "f1": 313,
+   "words": [
+    {
+     "w": "Draupadi",
+     "f": 228
+    },
+    {
+     "w": "desires",
+     "f": 248
+    },
+    {
+     "w": "a",
+     "f": 265
+    },
+    {
+     "w": "rare",
+     "f": 267
+    },
+    {
+     "w": "celestial",
+     "f": 277
+    },
+    {
+     "w": "flower.",
+     "f": 299
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "Bheema strides into the dense jungle to fetch it,",
+   "t0": 10.99,
+   "t1": 13.624,
+   "f0": 330,
+   "f1": 409,
+   "words": [
+    {
+     "w": "Bheema",
+     "f": 330
+    },
+    {
+     "w": "strides",
+     "f": 342
+    },
+    {
+     "w": "into",
+     "f": 355
+    },
+    {
+     "w": "the",
+     "f": 363
+    },
+    {
+     "w": "dense",
+     "f": 369
+    },
+    {
+     "w": "jungle",
+     "f": 379
+    },
+    {
+     "w": "to",
+     "f": 391
+    },
+    {
+     "w": "fetch",
+     "f": 395
+    },
+    {
+     "w": "it,",
+     "f": 405
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "his heart filled with unmatched pride",
+   "t0": 13.624,
+   "t1": 15.732,
+   "f0": 409,
+   "f1": 472,
+   "words": [
+    {
+     "w": "his",
+     "f": 409
+    },
+    {
+     "w": "heart",
+     "f": 415
+    },
+    {
+     "w": "filled",
+     "f": 425
+    },
+    {
+     "w": "with",
+     "f": 436
+    },
+    {
+     "w": "unmatched",
+     "f": 444
+    },
+    {
+     "w": "pride",
+     "f": 462
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 2,
+   "text": "in his divine wind-born strength.",
+   "t0": 15.732,
+   "t1": 17.51,
+   "f0": 472,
+   "f1": 525,
+   "words": [
+    {
+     "w": "in",
+     "f": 472
+    },
+    {
+     "w": "his",
+     "f": 476
+    },
+    {
+     "w": "divine",
+     "f": 482
+    },
+    {
+     "w": "wind-born",
+     "f": 494
+    },
+    {
+     "w": "strength.",
+     "f": 509
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "Blocking his narrow mountain path lies an old,",
+   "t0": 18.61,
+   "t1": 21.323,
+   "f0": 558,
+   "f1": 640,
+   "words": [
+    {
+     "w": "Blocking",
+     "f": 558
+    },
+    {
+     "w": "his",
+     "f": 575
+    },
+    {
+     "w": "narrow",
+     "f": 582
+    },
+    {
+     "w": "mountain",
+     "f": 595
+    },
+    {
+     "w": "path",
+     "f": 612
+    },
+    {
+     "w": "lies",
+     "f": 620
+    },
+    {
+     "w": "an",
+     "f": 629
+    },
+    {
+     "w": "old,",
+     "f": 633
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 3,
+   "text": "frail monkey,",
+   "t0": 21.323,
+   "t1": 22.108,
+   "f0": 640,
+   "f1": 663,
+   "words": [
+    {
+     "w": "frail",
+     "f": 640
+    },
+    {
+     "w": "monkey,",
+     "f": 650
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 3,
+   "text": "fast asleep with",
+   "t0": 22.108,
+   "t1": 23.108,
+   "f0": 663,
+   "f1": 693,
+   "words": [
+    {
+     "w": "fast",
+     "f": 663
+    },
+    {
+     "w": "asleep",
+     "f": 672
+    },
+    {
+     "w": "with",
+     "f": 685
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 3,
+   "text": "a remarkably long tail lazily draped across the trail.",
+   "t0": 23.108,
+   "t1": 26.32,
+   "f0": 693,
+   "f1": 790,
+   "words": [
+    {
+     "w": "a",
+     "f": 693
+    },
+    {
+     "w": "remarkably",
+     "f": 695
+    },
+    {
+     "w": "long",
+     "f": 717
+    },
+    {
+     "w": "tail",
+     "f": 725
+    },
+    {
+     "w": "lazily",
+     "f": 734
+    },
+    {
+     "w": "draped",
+     "f": 747
+    },
+    {
+     "w": "across",
+     "f": 760
+    },
+    {
+     "w": "the",
+     "f": 772
+    },
+    {
+     "w": "trail.",
+     "f": 779
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 4,
+   "text": "Bheema shouts arrogantly,",
+   "t0": 27.42,
+   "t1": 29.201,
+   "f0": 823,
+   "f1": 876,
+   "words": [
+    {
+     "w": "Bheema",
+     "f": 823
+    },
+    {
+     "w": "shouts",
+     "f": 837
+    },
+    {
+     "w": "arrogantly,",
+     "f": 852
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 4,
+   "text": "Move your tail out of my way, old beast!",
+   "t0": 29.201,
+   "t1": 31.63,
+   "f0": 876,
+   "f1": 949,
+   "words": [
+    {
+     "w": "Move",
+     "f": 876
+    },
+    {
+     "w": "your",
+     "f": 886
+    },
+    {
+     "w": "tail",
+     "f": 895
+    },
+    {
+     "w": "out",
+     "f": 905
+    },
+    {
+     "w": "of",
+     "f": 912
+    },
+    {
+     "w": "my",
+     "f": 917
+    },
+    {
+     "w": "way,",
+     "f": 922
+    },
+    {
+     "w": "old",
+     "f": 929
+    },
+    {
+     "w": "beast!",
+     "f": 937
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 5,
+   "text": "The monkey barely flutters an eye and whispers,",
+   "t0": 32.18,
+   "t1": 34.902,
+   "f0": 965,
+   "f1": 1047,
+   "words": [
+    {
+     "w": "The",
+     "f": 965
+    },
+    {
+     "w": "monkey",
+     "f": 972
+    },
+    {
+     "w": "barely",
+     "f": 984
+    },
+    {
+     "w": "flutters",
+     "f": 997
+    },
+    {
+     "w": "an",
+     "f": 1014
+    },
+    {
+     "w": "eye",
+     "f": 1018
+    },
+    {
+     "w": "and",
+     "f": 1024
+    },
+    {
+     "w": "whispers,",
+     "f": 1030
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 5,
+   "text": "I am too old...",
+   "t0": 34.902,
+   "t1": 35.53,
+   "f0": 1047,
+   "f1": 1066,
+   "words": [
+    {
+     "w": "I",
+     "f": 1047
+    },
+    {
+     "w": "am",
+     "f": 1049
+    },
+    {
+     "w": "too",
+     "f": 1053
+    },
+    {
+     "w": "old...",
+     "f": 1060
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 6,
+   "text": "please just lift it yourself.",
+   "t0": 36.43,
+   "t1": 38.16,
+   "f0": 1093,
+   "f1": 1145,
+   "words": [
+    {
+     "w": "please",
+     "f": 1093
+    },
+    {
+     "w": "just",
+     "f": 1106
+    },
+    {
+     "w": "lift",
+     "f": 1115
+    },
+    {
+     "w": "it",
+     "f": 1123
+    },
+    {
+     "w": "yourself.",
+     "f": 1127
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 7,
+   "text": "Bheema scoffs,",
+   "t0": 39.26,
+   "t1": 40.34,
+   "f0": 1178,
+   "f1": 1210,
+   "words": [
+    {
+     "w": "Bheema",
+     "f": 1178
+    },
+    {
+     "w": "scoffs,",
+     "f": 1194
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 7,
+   "text": "grabs the tail with one hand, and pulls.",
+   "t0": 40.34,
+   "t1": 43.13,
+   "f0": 1210,
+   "f1": 1294,
+   "words": [
+    {
+     "w": "grabs",
+     "f": 1210
+    },
+    {
+     "w": "the",
+     "f": 1224
+    },
+    {
+     "w": "tail",
+     "f": 1232
+    },
+    {
+     "w": "with",
+     "f": 1243
+    },
+    {
+     "w": "one",
+     "f": 1253
+    },
+    {
+     "w": "hand,",
+     "f": 1262
+    },
+    {
+     "w": "and",
+     "f": 1272
+    },
+    {
+     "w": "pulls.",
+     "f": 1280
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 8,
+   "text": "It does not budge.",
+   "t0": 43.68,
+   "t1": 44.87,
+   "f0": 1310,
+   "f1": 1346,
+   "words": [
+    {
+     "w": "It",
+     "f": 1310
+    },
+    {
+     "w": "does",
+     "f": 1316
+    },
+    {
+     "w": "not",
+     "f": 1326
+    },
+    {
+     "w": "budge.",
+     "f": 1333
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 9,
+   "text": "He uses both hands,",
+   "t0": 45.42,
+   "t1": 46.58,
+   "f0": 1363,
+   "f1": 1397,
+   "words": [
+    {
+     "w": "He",
+     "f": 1363
+    },
+    {
+     "w": "uses",
+     "f": 1367
+    },
+    {
+     "w": "both",
+     "f": 1377
+    },
+    {
+     "w": "hands,",
+     "f": 1386
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 9,
+   "text": "straining every muscle in his colossal frame.",
+   "t0": 46.58,
+   "t1": 49.52,
+   "f0": 1397,
+   "f1": 1486,
+   "words": [
+    {
+     "w": "straining",
+     "f": 1397
+    },
+    {
+     "w": "every",
+     "f": 1418
+    },
+    {
+     "w": "muscle",
+     "f": 1430
+    },
+    {
+     "w": "in",
+     "f": 1444
+    },
+    {
+     "w": "his",
+     "f": 1448
+    },
+    {
+     "w": "colossal",
+     "f": 1455
+    },
+    {
+     "w": "frame.",
+     "f": 1474
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 10,
+   "text": "The tail remains bolted to the earth.",
+   "t0": 50.07,
+   "t1": 52.15,
+   "f0": 1502,
+   "f1": 1564,
+   "words": [
+    {
+     "w": "The",
+     "f": 1502
+    },
+    {
+     "w": "tail",
+     "f": 1508
+    },
+    {
+     "w": "remains",
+     "f": 1517
+    },
+    {
+     "w": "bolted",
+     "f": 1531
+    },
+    {
+     "w": "to",
+     "f": 1544
+    },
+    {
+     "w": "the",
+     "f": 1548
+    },
+    {
+     "w": "earth.",
+     "f": 1554
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 11,
+   "text": "Humiliated and sweating, Bheema drops to his knees.",
+   "t0": 53.25,
+   "t1": 56.61,
+   "f0": 1598,
+   "f1": 1698,
+   "words": [
+    {
+     "w": "Humiliated",
+     "f": 1598
+    },
+    {
+     "w": "and",
+     "f": 1622
+    },
+    {
+     "w": "sweating,",
+     "f": 1629
+    },
+    {
+     "w": "Bheema",
+     "f": 1648
+    },
+    {
+     "w": "drops",
+     "f": 1662
+    },
+    {
+     "w": "to",
+     "f": 1674
+    },
+    {
+     "w": "his",
+     "f": 1679
+    },
+    {
+     "w": "knees.",
+     "f": 1686
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 12,
+   "text": "He begs to know his true identity.",
+   "t0": 57.16,
+   "t1": 59.36,
+   "f0": 1715,
+   "f1": 1781,
+   "words": [
+    {
+     "w": "He",
+     "f": 1715
+    },
+    {
+     "w": "begs",
+     "f": 1720
+    },
+    {
+     "w": "to",
+     "f": 1729
+    },
+    {
+     "w": "know",
+     "f": 1734
+    },
+    {
+     "w": "his",
+     "f": 1744
+    },
+    {
+     "w": "true",
+     "f": 1751
+    },
+    {
+     "w": "identity.",
+     "f": 1761
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 13,
+   "text": "The old monkey smiles, transforms into his towering,",
+   "t0": 60.46,
+   "t1": 63.89,
+   "f0": 1814,
+   "f1": 1917,
+   "words": [
+    {
+     "w": "The",
+     "f": 1814
+    },
+    {
+     "w": "old",
+     "f": 1821
+    },
+    {
+     "w": "monkey",
+     "f": 1828
+    },
+    {
+     "w": "smiles,",
+     "f": 1843
+    },
+    {
+     "w": "transforms",
+     "f": 1857
+    },
+    {
+     "w": "into",
+     "f": 1881
+    },
+    {
+     "w": "his",
+     "f": 1890
+    },
+    {
+     "w": "towering,",
+     "f": 1898
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 13,
+   "text": "blazing celestial form, and reveals himself as Hanuman...",
+   "t0": 63.89,
+   "t1": 67.56,
+   "f0": 1917,
+   "f1": 2027,
+   "words": [
+    {
+     "w": "blazing",
+     "f": 1917
+    },
+    {
+     "w": "celestial",
+     "f": 1933
+    },
+    {
+     "w": "form,",
+     "f": 1955
+    },
+    {
+     "w": "and",
+     "f": 1965
+    },
+    {
+     "w": "reveals",
+     "f": 1972
+    },
+    {
+     "w": "himself",
+     "f": 1989
+    },
+    {
+     "w": "as",
+     "f": 2005
+    },
+    {
+     "w": "Hanuman...",
+     "f": 2010
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 14,
+   "text": "teaching the proud warrior that strength has no limits.",
+   "t0": 68.46,
+   "t1": 71.41,
+   "f0": 2054,
+   "f1": 2142,
+   "words": [
+    {
+     "w": "teaching",
+     "f": 2054
+    },
+    {
+     "w": "the",
+     "f": 2069
+    },
+    {
+     "w": "proud",
+     "f": 2075
+    },
+    {
+     "w": "warrior",
+     "f": 2085
+    },
+    {
+     "w": "that",
+     "f": 2098
+    },
+    {
+     "w": "strength",
+     "f": 2106
+    },
+    {
+     "w": "has",
+     "f": 2121
+    },
+    {
+     "w": "no",
+     "f": 2127
+    },
+    {
+     "w": "limits.",
+     "f": 2131
+    }
+   ]
+  }
+ ]
+}

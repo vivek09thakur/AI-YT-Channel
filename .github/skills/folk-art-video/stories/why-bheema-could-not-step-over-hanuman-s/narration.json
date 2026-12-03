@@ -1,0 +1,112 @@
+{
+ "voice": "en-GB-RyanNeural",
+ "engine": "edge",
+ "duration": 74.41,
+ "lines": [
+  {
+   "i": 0,
+   "text": "What happens when the strongest mortal meets an immortal monkey in the forest?",
+   "t0": 0.8,
+   "t1": 4.74,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "During the Pandavas' exile, Draupadi desires a rare celestial flower.",
+   "t0": 5.84,
+   "t1": 10.44,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "Bheema strides into the dense jungle to fetch it, his heart filled with unmatched pride in his divine wind-born strength.",
+   "t0": 10.99,
+   "t1": 17.51,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "Blocking his narrow mountain path lies an old, frail monkey, fast asleep with a remarkably long tail lazily draped across the trail.",
+   "t0": 18.61,
+   "t1": 26.32,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "Bheema shouts arrogantly, Move your tail out of my way, old beast!",
+   "t0": 27.42,
+   "t1": 31.63,
+   "para": true
+  },
+  {
+   "i": 5,
+   "text": "The monkey barely flutters an eye and whispers, I am too old...",
+   "t0": 32.18,
+   "t1": 35.53,
+   "para": false
+  },
+  {
+   "i": 6,
+   "text": "please just lift it yourself.",
+   "t0": 36.43,
+   "t1": 38.16,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "Bheema scoffs, grabs the tail with one hand, and pulls.",
+   "t0": 39.26,
+   "t1": 43.13,
+   "para": true
+  },
+  {
+   "i": 8,
+   "text": "It does not budge.",
+   "t0": 43.68,
+   "t1": 44.87,
+   "para": false
+  },
+  {
+   "i": 9,
+   "text": "He uses both hands, straining every muscle in his colossal frame.",
+   "t0": 45.42,
+   "t1": 49.52,
+   "para": false
+  },
+  {
+   "i": 10,
+   "text": "The tail remains bolted to the earth.",
+   "t0": 50.07,
+   "t1": 52.15,
+   "para": false
+  },
+  {
+   "i": 11,
+   "text": "Humiliated and sweating, Bheema drops to his knees.",
+   "t0": 53.25,
+   "t1": 56.61,
+   "para": true
+  },
+  {
+   "i": 12,
+   "text": "He begs to know his true identity.",
+   "t0": 57.16,
+   "t1": 59.36,
+   "para": false
+  },
+  {
+   "i": 13,
+   "text": "The old monkey smiles, transforms into his towering, blazing celestial form, and reveals himself as Hanuman...",
+   "t0": 60.46,
+   "t1": 67.56,
+   "para": true
+  },
+  {
+   "i": 14,
+   "text": "teaching the proud warrior that strength has no limits.",
+   "t0": 68.46,
+   "t1": 71.41,
+   "para": false
+  }
+ ]
+}
