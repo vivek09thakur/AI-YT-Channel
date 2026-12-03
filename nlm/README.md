@@ -4,6 +4,7 @@ Newest first. Auto-researched 9:16 Video Overviews. Open `nlm/index.html` for th
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-03 | technology | **How Does Wireless Charging Work Through Thin Air?** | 1:14 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-wireless-charging-transfers-power-th-65/reel.mp4) (7 MB) | [#65](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47001686480) |
 | 2026-12-02 | physics | **Why Does Ice Float on Water?** | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-ice-floats-on-water-63/reel.mp4) (8 MB) | [#63](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46853739868) |
 | 2026-12-02 | space | **Why Are Almost All Craters on the Moon Round?** | 1:02 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-the-craters-on-the-moon-are-mostly-r-62/reel.mp4) (4 MB) | [#62](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46789387451) |
 | 2026-12-01 | space | **Why Is Space Black If the Sun Is Shining?** | 1:10 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-the-sky-is-black-in-space-even-thoug-58/reel.mp4) (10 MB) | [#58](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46619225180) |
