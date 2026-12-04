@@ -1,0 +1,832 @@
+{
+ "fps": 30,
+ "duration": 67.07,
+ "total_frames": 2012,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A goddess of raw fury dances across the battlefield...",
+   "t0": 0.8,
+   "t1": 3.98,
+   "f0": 24,
+   "f1": 119,
+   "words": [
+    {
+     "w": "A",
+     "f": 24
+    },
+    {
+     "w": "goddess",
+     "f": 26
+    },
+    {
+     "w": "of",
+     "f": 42
+    },
+    {
+     "w": "raw",
+     "f": 46
+    },
+    {
+     "w": "fury",
+     "f": 53
+    },
+    {
+     "w": "dances",
+     "f": 62
+    },
+    {
+     "w": "across",
+     "f": 75
+    },
+    {
+     "w": "the",
+     "f": 88
+    },
+    {
+     "w": "battlefield...",
+     "f": 95
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "and nothing can stop her.",
+   "t0": 4.88,
+   "t1": 6.34,
+   "f0": 146,
+   "f1": 190,
+   "words": [
+    {
+     "w": "and",
+     "f": 146
+    },
+    {
+     "w": "nothing",
+     "f": 153
+    },
+    {
+     "w": "can",
+     "f": 168
+    },
+    {
+     "w": "stop",
+     "f": 175
+    },
+    {
+     "w": "her.",
+     "f": 184
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "Demons lie slaughtered.",
+   "t0": 7.44,
+   "t1": 8.79,
+   "f0": 223,
+   "f1": 264,
+   "words": [
+    {
+     "w": "Demons",
+     "f": 223
+    },
+    {
+     "w": "lie",
+     "f": 235
+    },
+    {
+     "w": "slaughtered.",
+     "f": 241
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 3,
+   "text": "But the taste of blood has unlocked a wild,",
+   "t0": 9.34,
+   "t1": 11.818,
+   "f0": 280,
+   "f1": 355,
+   "words": [
+    {
+     "w": "But",
+     "f": 280
+    },
+    {
+     "w": "the",
+     "f": 287
+    },
+    {
+     "w": "taste",
+     "f": 293
+    },
+    {
+     "w": "of",
+     "f": 304
+    },
+    {
+     "w": "blood",
+     "f": 309
+    },
+    {
+     "w": "has",
+     "f": 320
+    },
+    {
+     "w": "unlocked",
+     "f": 326
+    },
+    {
+     "w": "a",
+     "f": 344
+    },
+    {
+     "w": "wild,",
+     "f": 346
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "unstoppable rage inside Goddess Kali.",
+   "t0": 11.818,
+   "t1": 14.15,
+   "f0": 355,
+   "f1": 424,
+   "words": [
+    {
+     "w": "unstoppable",
+     "f": 355
+    },
+    {
+     "w": "rage",
+     "f": 379
+    },
+    {
+     "w": "inside",
+     "f": 387
+    },
+    {
+     "w": "Goddess",
+     "f": 400
+    },
+    {
+     "w": "Kali.",
+     "f": 416
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "Her eyes burn crimson.",
+   "t0": 15.25,
+   "t1": 16.66,
+   "f0": 458,
+   "f1": 500,
+   "words": [
+    {
+     "w": "Her",
+     "f": 458
+    },
+    {
+     "w": "eyes",
+     "f": 465
+    },
+    {
+     "w": "burn",
+     "f": 474
+    },
+    {
+     "w": "crimson.",
+     "f": 483
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "A garland of severed heads swings around her neck.",
+   "t0": 17.21,
+   "t1": 19.87,
+   "f0": 516,
+   "f1": 596,
+   "words": [
+    {
+     "w": "A",
+     "f": 516
+    },
+    {
+     "w": "garland",
+     "f": 518
+    },
+    {
+     "w": "of",
+     "f": 532
+    },
+    {
+     "w": "severed",
+     "f": 536
+    },
+    {
+     "w": "heads",
+     "f": 549
+    },
+    {
+     "w": "swings",
+     "f": 559
+    },
+    {
+     "w": "around",
+     "f": 571
+    },
+    {
+     "w": "her",
+     "f": 582
+    },
+    {
+     "w": "neck.",
+     "f": 588
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 6,
+   "text": "With every stamping footstep, the earth cracks open.",
+   "t0": 20.42,
+   "t1": 23.42,
+   "f0": 613,
+   "f1": 703,
+   "words": [
+    {
+     "w": "With",
+     "f": 613
+    },
+    {
+     "w": "every",
+     "f": 621
+    },
+    {
+     "w": "stamping",
+     "f": 631
+    },
+    {
+     "w": "footstep,",
+     "f": 648
+    },
+    {
+     "w": "the",
+     "f": 665
+    },
+    {
+     "w": "earth",
+     "f": 671
+    },
+    {
+     "w": "cracks",
+     "f": 682
+    },
+    {
+     "w": "open.",
+     "f": 694
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 7,
+   "text": "The gods tremble.",
+   "t0": 24.52,
+   "t1": 25.51,
+   "f0": 736,
+   "f1": 765,
+   "words": [
+    {
+     "w": "The",
+     "f": 736
+    },
+    {
+     "w": "gods",
+     "f": 742
+    },
+    {
+     "w": "tremble.",
+     "f": 750
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 8,
+   "text": "If Kali does not halt her cosmic war dance,",
+   "t0": 26.06,
+   "t1": 28.55,
+   "f0": 782,
+   "f1": 856,
+   "words": [
+    {
+     "w": "If",
+     "f": 782
+    },
+    {
+     "w": "Kali",
+     "f": 786
+    },
+    {
+     "w": "does",
+     "f": 795
+    },
+    {
+     "w": "not",
+     "f": 804
+    },
+    {
+     "w": "halt",
+     "f": 810
+    },
+    {
+     "w": "her",
+     "f": 819
+    },
+    {
+     "w": "cosmic",
+     "f": 826
+    },
+    {
+     "w": "war",
+     "f": 839
+    },
+    {
+     "w": "dance,",
+     "f": 846
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 8,
+   "text": "the universe itself will shatter.",
+   "t0": 28.55,
+   "t1": 30.6,
+   "f0": 856,
+   "f1": 918,
+   "words": [
+    {
+     "w": "the",
+     "f": 856
+    },
+    {
+     "w": "universe",
+     "f": 863
+    },
+    {
+     "w": "itself",
+     "f": 881
+    },
+    {
+     "w": "will",
+     "f": 894
+    },
+    {
+     "w": "shatter.",
+     "f": 903
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 9,
+   "text": "Only one being dares to step in her way.",
+   "t0": 31.7,
+   "t1": 34.19,
+   "f0": 951,
+   "f1": 1026,
+   "words": [
+    {
+     "w": "Only",
+     "f": 951
+    },
+    {
+     "w": "one",
+     "f": 961
+    },
+    {
+     "w": "being",
+     "f": 968
+    },
+    {
+     "w": "dares",
+     "f": 980
+    },
+    {
+     "w": "to",
+     "f": 992
+    },
+    {
+     "w": "step",
+     "f": 997
+    },
+    {
+     "w": "in",
+     "f": 1006
+    },
+    {
+     "w": "her",
+     "f": 1011
+    },
+    {
+     "w": "way.",
+     "f": 1018
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 10,
+   "text": "Lord Shiva walks onto the field...",
+   "t0": 34.74,
+   "t1": 36.62,
+   "f0": 1042,
+   "f1": 1099,
+   "words": [
+    {
+     "w": "Lord",
+     "f": 1042
+    },
+    {
+     "w": "Shiva",
+     "f": 1051
+    },
+    {
+     "w": "walks",
+     "f": 1062
+    },
+    {
+     "w": "onto",
+     "f": 1073
+    },
+    {
+     "w": "the",
+     "f": 1081
+    },
+    {
+     "w": "field...",
+     "f": 1088
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 11,
+   "text": "and lies down beneath her flying feet.",
+   "t0": 37.52,
+   "t1": 39.87,
+   "f0": 1126,
+   "f1": 1196,
+   "words": [
+    {
+     "w": "and",
+     "f": 1126
+    },
+    {
+     "w": "lies",
+     "f": 1132
+    },
+    {
+     "w": "down",
+     "f": 1142
+    },
+    {
+     "w": "beneath",
+     "f": 1151
+    },
+    {
+     "w": "her",
+     "f": 1167
+    },
+    {
+     "w": "flying",
+     "f": 1173
+    },
+    {
+     "w": "feet.",
+     "f": 1187
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 12,
+   "text": "Blind with frenzy, Kali brings her heel slamming down.",
+   "t0": 40.97,
+   "t1": 44.37,
+   "f0": 1229,
+   "f1": 1331,
+   "words": [
+    {
+     "w": "Blind",
+     "f": 1229
+    },
+    {
+     "w": "with",
+     "f": 1241
+    },
+    {
+     "w": "frenzy,",
+     "f": 1250
+    },
+    {
+     "w": "Kali",
+     "f": 1264
+    },
+    {
+     "w": "brings",
+     "f": 1273
+    },
+    {
+     "w": "her",
+     "f": 1287
+    },
+    {
+     "w": "heel",
+     "f": 1294
+    },
+    {
+     "w": "slamming",
+     "f": 1303
+    },
+    {
+     "w": "down.",
+     "f": 1322
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 13,
+   "text": "But beneath her sole,",
+   "t0": 44.92,
+   "t1": 46.138,
+   "f0": 1348,
+   "f1": 1384,
+   "words": [
+    {
+     "w": "But",
+     "f": 1348
+    },
+    {
+     "w": "beneath",
+     "f": 1354
+    },
+    {
+     "w": "her",
+     "f": 1369
+    },
+    {
+     "w": "sole,",
+     "f": 1376
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 13,
+   "text": "she feels the silent chest of her own husband.",
+   "t0": 46.138,
+   "t1": 48.79,
+   "f0": 1384,
+   "f1": 1464,
+   "words": [
+    {
+     "w": "she",
+     "f": 1384
+    },
+    {
+     "w": "feels",
+     "f": 1391
+    },
+    {
+     "w": "the",
+     "f": 1401
+    },
+    {
+     "w": "silent",
+     "f": 1408
+    },
+    {
+     "w": "chest",
+     "f": 1421
+    },
+    {
+     "w": "of",
+     "f": 1431
+    },
+    {
+     "w": "her",
+     "f": 1436
+    },
+    {
+     "w": "own",
+     "f": 1442
+    },
+    {
+     "w": "husband.",
+     "f": 1449
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 14,
+   "text": "Kali freezes.",
+   "t0": 49.89,
+   "t1": 51.05,
+   "f0": 1497,
+   "f1": 1532,
+   "words": [
+    {
+     "w": "Kali",
+     "f": 1497
+    },
+    {
+     "w": "freezes.",
+     "f": 1509
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 15,
+   "text": "Her eyes widen in horror.",
+   "t0": 51.6,
+   "t1": 53.15,
+   "f0": 1548,
+   "f1": 1594,
+   "words": [
+    {
+     "w": "Her",
+     "f": 1548
+    },
+    {
+     "w": "eyes",
+     "f": 1555
+    },
+    {
+     "w": "widen",
+     "f": 1564
+    },
+    {
+     "w": "in",
+     "f": 1576
+    },
+    {
+     "w": "horror.",
+     "f": 1581
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 16,
+   "text": "Her bright red tongue slips between her teeth,",
+   "t0": 53.7,
+   "t1": 56.525,
+   "f0": 1611,
+   "f1": 1696,
+   "words": [
+    {
+     "w": "Her",
+     "f": 1611
+    },
+    {
+     "w": "bright",
+     "f": 1618
+    },
+    {
+     "w": "red",
+     "f": 1631
+    },
+    {
+     "w": "tongue",
+     "f": 1638
+    },
+    {
+     "w": "slips",
+     "f": 1651
+    },
+    {
+     "w": "between",
+     "f": 1662
+    },
+    {
+     "w": "her",
+     "f": 1678
+    },
+    {
+     "w": "teeth,",
+     "f": 1685
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 16,
+   "text": "biting down in deep regret.",
+   "t0": 56.525,
+   "t1": 58.16,
+   "f0": 1696,
+   "f1": 1745,
+   "words": [
+    {
+     "w": "biting",
+     "f": 1696
+    },
+    {
+     "w": "down",
+     "f": 1709
+    },
+    {
+     "w": "in",
+     "f": 1718
+    },
+    {
+     "w": "deep",
+     "f": 1722
+    },
+    {
+     "w": "regret.",
+     "f": 1731
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 17,
+   "text": "Even the wildest fury...",
+   "t0": 59.26,
+   "t1": 60.72,
+   "f0": 1778,
+   "f1": 1822,
+   "words": [
+    {
+     "w": "Even",
+     "f": 1778
+    },
+    {
+     "w": "the",
+     "f": 1788
+    },
+    {
+     "w": "wildest",
+     "f": 1795
+    },
+    {
+     "w": "fury...",
+     "f": 1812
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 18,
+   "text": "dissolves when met with absolute stillness.",
+   "t0": 61.62,
+   "t1": 64.07,
+   "f0": 1849,
+   "f1": 1922,
+   "words": [
+    {
+     "w": "dissolves",
+     "f": 1849
+    },
+    {
+     "w": "when",
+     "f": 1866
+    },
+    {
+     "w": "met",
+     "f": 1874
+    },
+    {
+     "w": "with",
+     "f": 1880
+    },
+    {
+     "w": "absolute",
+     "f": 1888
+    },
+    {
+     "w": "stillness.",
+     "f": 1904
+    }
+   ]
+  }
+ ]
+}
