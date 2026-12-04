@@ -4,6 +4,7 @@ Newest first. Auto-researched 9:16 Video Overviews. Open `nlm/index.html` for th
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-04 | technology | **How Do GPS Satellites Find Your Exact Location?** | 1:16 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-a-gps-receiver-knows-where-you-are-68/reel.mp4) (5 MB) | [#68](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47245775779) |
 | 2026-12-03 | science | **Why Do Stones Skip Across Water?** | 1:14 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-stones-skip-across-water-67/reel.mp4) (6 MB) | [#67](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47078727849) |
 | 2026-12-03 | technology | **How Does Wireless Charging Work Through Thin Air?** | 1:14 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-wireless-charging-transfers-power-th-65/reel.mp4) (7 MB) | [#65](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47001686480) |
 | 2026-12-02 | physics | **Why Does Ice Float on Water?** | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-ice-floats-on-water-63/reel.mp4) (8 MB) | [#63](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/46853739868) |

@@ -1,0 +1,69 @@
+{
+ "title": "How Do GPS Satellites Find Your Exact Location?",
+ "topic": "How a GPS receiver knows where you are",
+ "genre": "technology",
+ "slug": "how-a-gps-receiver-knows-where-you-are",
+ "format": "short",
+ "description": "Learn how GPS receivers calculate your exact position using time-stamped radio signals broadcast from orbiting satellites. Discover how trilateration and synchronized atomic clocks turn signal travel times into precise geographic coordinates. Subscribe and follow us for more.",
+ "hashtags": [
+  "#gps",
+  "#navigation",
+  "#satellites",
+  "#technology",
+  "#science",
+  "#physics",
+  "#trilateration",
+  "#space",
+  "#tech",
+  "#location",
+  "#engineering",
+  "#clocks"
+ ],
+ "cta": "If you learned something new, support us by subscribing to the channel and following us for more.",
+ "caption_youtube": "Learn how GPS receivers calculate your exact position using time-stamped radio signals broadcast from orbiting satellites. Discover how trilateration and synchronized atomic clocks turn signal travel times into precise geographic coordinates. Subscribe and follow us for more.\n\n#gps #navigation #satellites #technology #science #physics #trilateration #space #tech #location #engineering #clocks #shorts",
+ "caption_instagram": "Learn how GPS receivers calculate your exact position using time-stamped radio signals broadcast from orbiting satellites. Discover how trilateration and synchronized atomic clocks turn signal travel times into precise geographic coordinates. Subscribe and follow us for more.\n\n#gps #navigation #satellites #technology #science #physics #trilateration #space #tech #location #engineering #clocks #reels #explore #learnsomethingnew",
+ "notebook_id": "d7c7bf81-74c9-46a2-a18d-8381e4e6e4c0",
+ "sources": [
+  {
+   "title": "GNSS ephemerides and almanacs - NovAtel eStore",
+   "url": "https://shop.novatel.com/s/contactsupport/article/GNSS-Ephemerides-and-Almanacs"
+  },
+  {
+   "title": "GPS and Telling Time | GPS.gov",
+   "url": "https://www.gps.gov/gps-and-telling-time"
+  },
+  {
+   "title": "How Do You Measure Your Location Using GPS? - NIST",
+   "url": "https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-your-location-using-gps"
+  },
+  {
+   "title": "How GPS Works Common Uses",
+   "url": "https://studynotes.adcmastuana.org/computer/GPS.pdf"
+  },
+  {
+   "title": "How GPS Works: The Physics of Satellite Navigation",
+   "url": "https://world-of-physics.com/blog/how-gps-works-physics/"
+  },
+  {
+   "title": "Introduction to GPS Receiver Design Principles - Indico",
+   "url": "https://indico.ictp.it/event/a09138/session/24/contribution/14/material/0/0.pdf"
+  },
+  {
+   "title": "Satellite Navigation - GPS - How It Works | Federal Aviation Administration",
+   "url": "https://www.faa.gov/about/office_org/headquarters_offices/ato/service_units/techops/navservices/gnss/gps/howitworks"
+  },
+  {
+   "title": "Trilateration | GPS.gov",
+   "url": "https://www.gps.gov/trilateration"
+  },
+  {
+   "title": "What is Pseudorange in GNSS?",
+   "url": "https://www.swiftnav.com/glossary/what-is-pseudorange-in-gnss"
+  },
+  {
+   "title": "https://ntrs.nasa.gov/citations/20240003498",
+   "url": "https://ntrs.nasa.gov/citations/20240003498"
+  }
+ ],
+ "generator": "notebooklm video overview"
+}
