@@ -1,0 +1,743 @@
+{
+ "fps": 30,
+ "duration": 57.54,
+ "total_frames": 1726,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "How do you conquer",
+   "t0": 0.8,
+   "t1": 1.695,
+   "f0": 24,
+   "f1": 51,
+   "words": [
+    {
+     "w": "How",
+     "f": 24
+    },
+    {
+     "w": "do",
+     "f": 29
+    },
+    {
+     "w": "you",
+     "f": 33
+    },
+    {
+     "w": "conquer",
+     "f": 38
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the three worlds without lifting a single weapon?",
+   "t0": 1.695,
+   "t1": 4.14,
+   "f0": 51,
+   "f1": 124,
+   "words": [
+    {
+     "w": "the",
+     "f": 51
+    },
+    {
+     "w": "three",
+     "f": 56
+    },
+    {
+     "w": "worlds",
+     "f": 65
+    },
+    {
+     "w": "without",
+     "f": 76
+    },
+    {
+     "w": "lifting",
+     "f": 88
+    },
+    {
+     "w": "a",
+     "f": 101
+    },
+    {
+     "w": "single",
+     "f": 103
+    },
+    {
+     "w": "weapon?",
+     "f": 113
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "King Bali rules the earth",
+   "t0": 5.24,
+   "t1": 6.609,
+   "f0": 157,
+   "f1": 198,
+   "words": [
+    {
+     "w": "King",
+     "f": 157
+    },
+    {
+     "w": "Bali",
+     "f": 165
+    },
+    {
+     "w": "rules",
+     "f": 173
+    },
+    {
+     "w": "the",
+     "f": 183
+    },
+    {
+     "w": "earth",
+     "f": 188
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "and heavens with unmatched generosity.",
+   "t0": 6.609,
+   "t1": 8.76,
+   "f0": 198,
+   "f1": 263,
+   "words": [
+    {
+     "w": "and",
+     "f": 198
+    },
+    {
+     "w": "heavens",
+     "f": 204
+    },
+    {
+     "w": "with",
+     "f": 218
+    },
+    {
+     "w": "unmatched",
+     "f": 226
+    },
+    {
+     "w": "generosity.",
+     "f": 243
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "Even the gods feel powerless against his growing might.",
+   "t0": 9.31,
+   "t1": 12.32,
+   "f0": 279,
+   "f1": 370,
+   "words": [
+    {
+     "w": "Even",
+     "f": 279
+    },
+    {
+     "w": "the",
+     "f": 287
+    },
+    {
+     "w": "gods",
+     "f": 293
+    },
+    {
+     "w": "feel",
+     "f": 301
+    },
+    {
+     "w": "powerless",
+     "f": 309
+    },
+    {
+     "w": "against",
+     "f": 326
+    },
+    {
+     "w": "his",
+     "f": 340
+    },
+    {
+     "w": "growing",
+     "f": 346
+    },
+    {
+     "w": "might.",
+     "f": 360
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "So Lord Vishnu descends in the most unexpected form.",
+   "t0": 13.42,
+   "t1": 16.42,
+   "f0": 403,
+   "f1": 493,
+   "words": [
+    {
+     "w": "So",
+     "f": 403
+    },
+    {
+     "w": "Lord",
+     "f": 407
+    },
+    {
+     "w": "Vishnu",
+     "f": 415
+    },
+    {
+     "w": "descends",
+     "f": 428
+    },
+    {
+     "w": "in",
+     "f": 444
+    },
+    {
+     "w": "the",
+     "f": 449
+    },
+    {
+     "w": "most",
+     "f": 455
+    },
+    {
+     "w": "unexpected",
+     "f": 463
+    },
+    {
+     "w": "form.",
+     "f": 484
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "He appears as Vamana, a tiny,",
+   "t0": 16.97,
+   "t1": 18.659,
+   "f0": 509,
+   "f1": 560,
+   "words": [
+    {
+     "w": "He",
+     "f": 509
+    },
+    {
+     "w": "appears",
+     "f": 514
+    },
+    {
+     "w": "as",
+     "f": 530
+    },
+    {
+     "w": "Vamana,",
+     "f": 534
+    },
+    {
+     "w": "a",
+     "f": 548
+    },
+    {
+     "w": "tiny,",
+     "f": 551
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "humble brahmin student carrying a wooden umbrella.",
+   "t0": 18.659,
+   "t1": 21.96,
+   "f0": 560,
+   "f1": 659,
+   "words": [
+    {
+     "w": "humble",
+     "f": 560
+    },
+    {
+     "w": "brahmin",
+     "f": 574
+    },
+    {
+     "w": "student",
+     "f": 590
+    },
+    {
+     "w": "carrying",
+     "f": 606
+    },
+    {
+     "w": "a",
+     "f": 624
+    },
+    {
+     "w": "wooden",
+     "f": 627
+    },
+    {
+     "w": "umbrella.",
+     "f": 640
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 5,
+   "text": "Bali smiles at the little visitor",
+   "t0": 23.06,
+   "t1": 25.03,
+   "f0": 692,
+   "f1": 751,
+   "words": [
+    {
+     "w": "Bali",
+     "f": 692
+    },
+    {
+     "w": "smiles",
+     "f": 700
+    },
+    {
+     "w": "at",
+     "f": 713
+    },
+    {
+     "w": "the",
+     "f": 717
+    },
+    {
+     "w": "little",
+     "f": 723
+    },
+    {
+     "w": "visitor",
+     "f": 736
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "and offers him any gift he desires.",
+   "t0": 25.03,
+   "t1": 27.0,
+   "f0": 751,
+   "f1": 810,
+   "words": [
+    {
+     "w": "and",
+     "f": 751
+    },
+    {
+     "w": "offers",
+     "f": 757
+    },
+    {
+     "w": "him",
+     "f": 770
+    },
+    {
+     "w": "any",
+     "f": 776
+    },
+    {
+     "w": "gift",
+     "f": 783
+    },
+    {
+     "w": "he",
+     "f": 791
+    },
+    {
+     "w": "desires.",
+     "f": 795
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 6,
+   "text": "Vamana asks only for",
+   "t0": 27.55,
+   "t1": 28.852,
+   "f0": 826,
+   "f1": 866,
+   "words": [
+    {
+     "w": "Vamana",
+     "f": 826
+    },
+    {
+     "w": "asks",
+     "f": 840
+    },
+    {
+     "w": "only",
+     "f": 849
+    },
+    {
+     "w": "for",
+     "f": 859
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "the land he can cover in just three paces.",
+   "t0": 28.852,
+   "t1": 31.38,
+   "f0": 866,
+   "f1": 941,
+   "words": [
+    {
+     "w": "the",
+     "f": 866
+    },
+    {
+     "w": "land",
+     "f": 872
+    },
+    {
+     "w": "he",
+     "f": 882
+    },
+    {
+     "w": "can",
+     "f": 886
+    },
+    {
+     "w": "cover",
+     "f": 893
+    },
+    {
+     "w": "in",
+     "f": 905
+    },
+    {
+     "w": "just",
+     "f": 909
+    },
+    {
+     "w": "three",
+     "f": 918
+    },
+    {
+     "w": "paces.",
+     "f": 930
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 7,
+   "text": "Suddenly, the tiny monk grows.",
+   "t0": 32.48,
+   "t1": 34.72,
+   "f0": 974,
+   "f1": 1042,
+   "words": [
+    {
+     "w": "Suddenly,",
+     "f": 974
+    },
+    {
+     "w": "the",
+     "f": 997
+    },
+    {
+     "w": "tiny",
+     "f": 1005
+    },
+    {
+     "w": "monk",
+     "f": 1016
+    },
+    {
+     "w": "grows.",
+     "f": 1028
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 8,
+   "text": "His first step swallows the entire earth.",
+   "t0": 35.27,
+   "t1": 37.77,
+   "f0": 1058,
+   "f1": 1133,
+   "words": [
+    {
+     "w": "His",
+     "f": 1058
+    },
+    {
+     "w": "first",
+     "f": 1065
+    },
+    {
+     "w": "step",
+     "f": 1076
+    },
+    {
+     "w": "swallows",
+     "f": 1085
+    },
+    {
+     "w": "the",
+     "f": 1102
+    },
+    {
+     "w": "entire",
+     "f": 1109
+    },
+    {
+     "w": "earth.",
+     "f": 1122
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 9,
+   "text": "His second step claims the skies.",
+   "t0": 38.32,
+   "t1": 40.44,
+   "f0": 1150,
+   "f1": 1213,
+   "words": [
+    {
+     "w": "His",
+     "f": 1150
+    },
+    {
+     "w": "second",
+     "f": 1157
+    },
+    {
+     "w": "step",
+     "f": 1171
+    },
+    {
+     "w": "claims",
+     "f": 1180
+    },
+    {
+     "w": "the",
+     "f": 1194
+    },
+    {
+     "w": "skies.",
+     "f": 1201
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 10,
+   "text": "With nowhere left to place the final step,",
+   "t0": 41.54,
+   "t1": 44.04,
+   "f0": 1246,
+   "f1": 1321,
+   "words": [
+    {
+     "w": "With",
+     "f": 1246
+    },
+    {
+     "w": "nowhere",
+     "f": 1255
+    },
+    {
+     "w": "left",
+     "f": 1270
+    },
+    {
+     "w": "to",
+     "f": 1279
+    },
+    {
+     "w": "place",
+     "f": 1284
+    },
+    {
+     "w": "the",
+     "f": 1295
+    },
+    {
+     "w": "final",
+     "f": 1301
+    },
+    {
+     "w": "step,",
+     "f": 1312
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 10,
+   "text": "Bali offers his own head.",
+   "t0": 44.04,
+   "t1": 45.51,
+   "f0": 1321,
+   "f1": 1365,
+   "words": [
+    {
+     "w": "Bali",
+     "f": 1321
+    },
+    {
+     "w": "offers",
+     "f": 1330
+    },
+    {
+     "w": "his",
+     "f": 1343
+    },
+    {
+     "w": "own",
+     "f": 1350
+    },
+    {
+     "w": "head.",
+     "f": 1356
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 11,
+   "text": "A giant foot presses down,",
+   "t0": 46.06,
+   "t1": 47.541,
+   "f0": 1382,
+   "f1": 1426,
+   "words": [
+    {
+     "w": "A",
+     "f": 1382
+    },
+    {
+     "w": "giant",
+     "f": 1384
+    },
+    {
+     "w": "foot",
+     "f": 1394
+    },
+    {
+     "w": "presses",
+     "f": 1403
+    },
+    {
+     "w": "down,",
+     "f": 1418
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 11,
+   "text": "pushing the king deep into the underworld.",
+   "t0": 47.541,
+   "t1": 50.01,
+   "f0": 1426,
+   "f1": 1500,
+   "words": [
+    {
+     "w": "pushing",
+     "f": 1426
+    },
+    {
+     "w": "the",
+     "f": 1441
+    },
+    {
+     "w": "king",
+     "f": 1447
+    },
+    {
+     "w": "deep",
+     "f": 1456
+    },
+    {
+     "w": "into",
+     "f": 1464
+    },
+    {
+     "w": "the",
+     "f": 1473
+    },
+    {
+     "w": "underworld.",
+     "f": 1479
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 12,
+   "text": "Generosity brings ultimate glory, even in defeat.",
+   "t0": 51.11,
+   "t1": 54.54,
+   "f0": 1533,
+   "f1": 1636,
+   "words": [
+    {
+     "w": "Generosity",
+     "f": 1533
+    },
+    {
+     "w": "brings",
+     "f": 1558
+    },
+    {
+     "w": "ultimate",
+     "f": 1573
+    },
+    {
+     "w": "glory,",
+     "f": 1594
+    },
+    {
+     "w": "even",
+     "f": 1606
+    },
+    {
+     "w": "in",
+     "f": 1616
+    },
+    {
+     "w": "defeat.",
+     "f": 1621
+    }
+   ]
+  }
+ ]
+}
