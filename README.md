@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-04 | **Kali and Shiva: The Dance of Stillness** | Why Kali Stepped on Shiva's Chest | 1:07 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-kali-stepped-on-shiva-s-chest-97/shorts.mp4) (5 MB) | [#97](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47313757171) |
 | 2026-12-04 | **How a Dwarf Conquered the Three Worlds \| Vamana and Bali** | Why Bali Was Sent to the Underworld by a Dwarf | 0:57 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-bali-was-sent-to-the-underworld-by-a-94/landscape.mp4) (7 MB) | - | [#94](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47249802665) |
 | 2026-12-03 | **Why Bheema Could Not Step Over Hanuman's Tail** | Why Bheema Could Not Step Over Hanuman's Tail | 1:14 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-bheema-could-not-step-over-hanuman-s-93/shorts.mp4) (7 MB) | [#93](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47083759304) |
 | 2026-12-03 | **Why Urvashi Cursed Arjuna to Become a Dancer** | Why Urvashi Cursed Arjuna to Become a Dancer | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-urvashi-cursed-arjuna-to-become-a-da-91/landscape.mp4) (7 MB) | - | [#91](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47005031429) |
