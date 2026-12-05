@@ -1,0 +1,986 @@
+{
+ "fps": 30,
+ "duration": 72.61,
+ "total_frames": 2178,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A single strand of cotton once saved",
+   "t0": 0.8,
+   "t1": 2.884,
+   "f0": 24,
+   "f1": 87,
+   "words": [
+    {
+     "w": "A",
+     "f": 24
+    },
+    {
+     "w": "single",
+     "f": 26
+    },
+    {
+     "w": "strand",
+     "f": 39
+    },
+    {
+     "w": "of",
+     "f": 51
+    },
+    {
+     "w": "cotton",
+     "f": 55
+    },
+    {
+     "w": "once",
+     "f": 68
+    },
+    {
+     "w": "saved",
+     "f": 76
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "a queen from supreme humiliation.",
+   "t0": 2.884,
+   "t1": 4.83,
+   "f0": 87,
+   "f1": 145,
+   "words": [
+    {
+     "w": "a",
+     "f": 87
+    },
+    {
+     "w": "queen",
+     "f": 89
+    },
+    {
+     "w": "from",
+     "f": 99
+    },
+    {
+     "w": "supreme",
+     "f": 107
+    },
+    {
+     "w": "humiliation.",
+     "f": 122
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "During a royal ceremony,",
+   "t0": 5.93,
+   "t1": 7.41,
+   "f0": 178,
+   "f1": 222,
+   "words": [
+    {
+     "w": "During",
+     "f": 178
+    },
+    {
+     "w": "a",
+     "f": 191
+    },
+    {
+     "w": "royal",
+     "f": 193
+    },
+    {
+     "w": "ceremony,",
+     "f": 205
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "Krishna hurls his razor-sharp Sudarshana Chakra,",
+   "t0": 7.41,
+   "t1": 10.445,
+   "f0": 222,
+   "f1": 313,
+   "words": [
+    {
+     "w": "Krishna",
+     "f": 222
+    },
+    {
+     "w": "hurls",
+     "f": 238
+    },
+    {
+     "w": "his",
+     "f": 249
+    },
+    {
+     "w": "razor-sharp",
+     "f": 256
+    },
+    {
+     "w": "Sudarshana",
+     "f": 278
+    },
+    {
+     "w": "Chakra,",
+     "f": 300
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 1,
+   "text": "decapitating the tyrant Shishupala.",
+   "t0": 10.445,
+   "t1": 12.74,
+   "f0": 313,
+   "f1": 382,
+   "words": [
+    {
+     "w": "decapitating",
+     "f": 313
+    },
+    {
+     "w": "the",
+     "f": 340
+    },
+    {
+     "w": "tyrant",
+     "f": 347
+    },
+    {
+     "w": "Shishupala.",
+     "f": 360
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "But as the cosmic blade returns,",
+   "t0": 13.29,
+   "t1": 15.209,
+   "f0": 399,
+   "f1": 456,
+   "words": [
+    {
+     "w": "But",
+     "f": 399
+    },
+    {
+     "w": "as",
+     "f": 405
+    },
+    {
+     "w": "the",
+     "f": 410
+    },
+    {
+     "w": "cosmic",
+     "f": 416
+    },
+    {
+     "w": "blade",
+     "f": 430
+    },
+    {
+     "w": "returns,",
+     "f": 441
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 2,
+   "text": "it clips Krishna's own index finger.",
+   "t0": 15.209,
+   "t1": 17.35,
+   "f0": 456,
+   "f1": 520,
+   "words": [
+    {
+     "w": "it",
+     "f": 456
+    },
+    {
+     "w": "clips",
+     "f": 461
+    },
+    {
+     "w": "Krishna's",
+     "f": 472
+    },
+    {
+     "w": "own",
+     "f": 489
+    },
+    {
+     "w": "index",
+     "f": 496
+    },
+    {
+     "w": "finger.",
+     "f": 507
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "Divine blood begins to spill.",
+   "t0": 17.9,
+   "t1": 19.67,
+   "f0": 537,
+   "f1": 590,
+   "words": [
+    {
+     "w": "Divine",
+     "f": 537
+    },
+    {
+     "w": "blood",
+     "f": 550
+    },
+    {
+     "w": "begins",
+     "f": 561
+    },
+    {
+     "w": "to",
+     "f": 575
+    },
+    {
+     "w": "spill.",
+     "f": 579
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "Queens and courtiers freeze in shock.",
+   "t0": 20.77,
+   "t1": 22.95,
+   "f0": 623,
+   "f1": 688,
+   "words": [
+    {
+     "w": "Queens",
+     "f": 623
+    },
+    {
+     "w": "and",
+     "f": 636
+    },
+    {
+     "w": "courtiers",
+     "f": 642
+    },
+    {
+     "w": "freeze",
+     "f": 661
+    },
+    {
+     "w": "in",
+     "f": 674
+    },
+    {
+     "w": "shock.",
+     "f": 678
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "Maidens rush to fetch golden bowls,",
+   "t0": 23.5,
+   "t1": 25.896,
+   "f0": 705,
+   "f1": 777,
+   "words": [
+    {
+     "w": "Maidens",
+     "f": 705
+    },
+    {
+     "w": "rush",
+     "f": 722
+    },
+    {
+     "w": "to",
+     "f": 732
+    },
+    {
+     "w": "fetch",
+     "f": 737
+    },
+    {
+     "w": "golden",
+     "f": 750
+    },
+    {
+     "w": "bowls,",
+     "f": 764
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "rare ointments, and silk bandages.",
+   "t0": 25.896,
+   "t1": 28.21,
+   "f0": 777,
+   "f1": 846,
+   "words": [
+    {
+     "w": "rare",
+     "f": 777
+    },
+    {
+     "w": "ointments,",
+     "f": 787
+    },
+    {
+     "w": "and",
+     "f": 809
+    },
+    {
+     "w": "silk",
+     "f": 817
+    },
+    {
+     "w": "bandages.",
+     "f": 826
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "Only Draupadi does not hesitate.",
+   "t0": 29.31,
+   "t1": 31.41,
+   "f0": 879,
+   "f1": 942,
+   "words": [
+    {
+     "w": "Only",
+     "f": 879
+    },
+    {
+     "w": "Draupadi",
+     "f": 889
+    },
+    {
+     "w": "does",
+     "f": 907
+    },
+    {
+     "w": "not",
+     "f": 917
+    },
+    {
+     "w": "hesitate.",
+     "f": 924
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 7,
+   "text": "Without thinking twice,",
+   "t0": 31.96,
+   "t1": 33.295,
+   "f0": 959,
+   "f1": 999,
+   "words": [
+    {
+     "w": "Without",
+     "f": 959
+    },
+    {
+     "w": "thinking",
+     "f": 973
+    },
+    {
+     "w": "twice,",
+     "f": 989
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "she tears a piece of fine fabric straight from",
+   "t0": 33.295,
+   "t1": 35.831,
+   "f0": 999,
+   "f1": 1075,
+   "words": [
+    {
+     "w": "she",
+     "f": 999
+    },
+    {
+     "w": "tears",
+     "f": 1005
+    },
+    {
+     "w": "a",
+     "f": 1015
+    },
+    {
+     "w": "piece",
+     "f": 1017
+    },
+    {
+     "w": "of",
+     "f": 1027
+    },
+    {
+     "w": "fine",
+     "f": 1031
+    },
+    {
+     "w": "fabric",
+     "f": 1039
+    },
+    {
+     "w": "straight",
+     "f": 1051
+    },
+    {
+     "w": "from",
+     "f": 1067
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 7,
+   "text": "the hem of her own beloved royal saree.",
+   "t0": 35.831,
+   "t1": 37.9,
+   "f0": 1075,
+   "f1": 1137,
+   "words": [
+    {
+     "w": "the",
+     "f": 1075
+    },
+    {
+     "w": "hem",
+     "f": 1081
+    },
+    {
+     "w": "of",
+     "f": 1087
+    },
+    {
+     "w": "her",
+     "f": 1091
+    },
+    {
+     "w": "own",
+     "f": 1097
+    },
+    {
+     "w": "beloved",
+     "f": 1103
+    },
+    {
+     "w": "royal",
+     "f": 1117
+    },
+    {
+     "w": "saree.",
+     "f": 1127
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 8,
+   "text": "She runs forward and tightly wraps",
+   "t0": 38.45,
+   "t1": 40.33,
+   "f0": 1154,
+   "f1": 1210,
+   "words": [
+    {
+     "w": "She",
+     "f": 1154
+    },
+    {
+     "w": "runs",
+     "f": 1159
+    },
+    {
+     "w": "forward",
+     "f": 1167
+    },
+    {
+     "w": "and",
+     "f": 1181
+    },
+    {
+     "w": "tightly",
+     "f": 1187
+    },
+    {
+     "w": "wraps",
+     "f": 1200
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 8,
+   "text": "the frayed cloth around his bleeding hand.",
+   "t0": 40.33,
+   "t1": 42.6,
+   "f0": 1210,
+   "f1": 1278,
+   "words": [
+    {
+     "w": "the",
+     "f": 1210
+    },
+    {
+     "w": "frayed",
+     "f": 1216
+    },
+    {
+     "w": "cloth",
+     "f": 1227
+    },
+    {
+     "w": "around",
+     "f": 1237
+    },
+    {
+     "w": "his",
+     "f": 1249
+    },
+    {
+     "w": "bleeding",
+     "f": 1255
+    },
+    {
+     "w": "hand.",
+     "f": 1270
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 9,
+   "text": "Krishna looks down at",
+   "t0": 43.7,
+   "t1": 44.975,
+   "f0": 1311,
+   "f1": 1349,
+   "words": [
+    {
+     "w": "Krishna",
+     "f": 1311
+    },
+    {
+     "w": "looks",
+     "f": 1326
+    },
+    {
+     "w": "down",
+     "f": 1337
+    },
+    {
+     "w": "at",
+     "f": 1345
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 9,
+   "text": "her bandaged hand and smiles gently.",
+   "t0": 44.975,
+   "t1": 47.1,
+   "f0": 1349,
+   "f1": 1413,
+   "words": [
+    {
+     "w": "her",
+     "f": 1349
+    },
+    {
+     "w": "bandaged",
+     "f": 1356
+    },
+    {
+     "w": "hand",
+     "f": 1373
+    },
+    {
+     "w": "and",
+     "f": 1381
+    },
+    {
+     "w": "smiles",
+     "f": 1388
+    },
+    {
+     "w": "gently.",
+     "f": 1400
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 10,
+   "text": "\"You have paid a debt of cloth, sister.",
+   "t0": 47.65,
+   "t1": 49.79,
+   "f0": 1430,
+   "f1": 1494,
+   "words": [
+    {
+     "w": "\"You",
+     "f": 1430
+    },
+    {
+     "w": "have",
+     "f": 1436
+    },
+    {
+     "w": "paid",
+     "f": 1445
+    },
+    {
+     "w": "a",
+     "f": 1454
+    },
+    {
+     "w": "debt",
+     "f": 1456
+    },
+    {
+     "w": "of",
+     "f": 1465
+    },
+    {
+     "w": "cloth,",
+     "f": 1469
+    },
+    {
+     "w": "sister.",
+     "f": 1480
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 11,
+   "text": "And I will return it...",
+   "t0": 50.34,
+   "t1": 51.48,
+   "f0": 1510,
+   "f1": 1544,
+   "words": [
+    {
+     "w": "And",
+     "f": 1510
+    },
+    {
+     "w": "I",
+     "f": 1517
+    },
+    {
+     "w": "will",
+     "f": 1519
+    },
+    {
+     "w": "return",
+     "f": 1527
+    },
+    {
+     "w": "it...",
+     "f": 1540
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 12,
+   "text": "thread by thread.\"",
+   "t0": 52.38,
+   "t1": 53.46,
+   "f0": 1571,
+   "f1": 1604,
+   "words": [
+    {
+     "w": "thread",
+     "f": 1571
+    },
+    {
+     "w": "by",
+     "f": 1585
+    },
+    {
+     "w": "thread.\"",
+     "f": 1590
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 13,
+   "text": "Years later,",
+   "t0": 53.68,
+   "t1": 54.389,
+   "f0": 1610,
+   "f1": 1632,
+   "words": [
+    {
+     "w": "Years",
+     "f": 1610
+    },
+    {
+     "w": "later,",
+     "f": 1621
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 13,
+   "text": "when Draupadi is dragged into the Kuru court",
+   "t0": 54.389,
+   "t1": 57.011,
+   "f0": 1632,
+   "f1": 1710,
+   "words": [
+    {
+     "w": "when",
+     "f": 1632
+    },
+    {
+     "w": "Draupadi",
+     "f": 1640
+    },
+    {
+     "w": "is",
+     "f": 1657
+    },
+    {
+     "w": "dragged",
+     "f": 1661
+    },
+    {
+     "w": "into",
+     "f": 1676
+    },
+    {
+     "w": "the",
+     "f": 1685
+    },
+    {
+     "w": "Kuru",
+     "f": 1691
+    },
+    {
+     "w": "court",
+     "f": 1700
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 13,
+   "text": "to be stripped bare before silent elders,",
+   "t0": 57.011,
+   "t1": 59.421,
+   "f0": 1710,
+   "f1": 1783,
+   "words": [
+    {
+     "w": "to",
+     "f": 1710
+    },
+    {
+     "w": "be",
+     "f": 1715
+    },
+    {
+     "w": "stripped",
+     "f": 1719
+    },
+    {
+     "w": "bare",
+     "f": 1736
+    },
+    {
+     "w": "before",
+     "f": 1744
+    },
+    {
+     "w": "silent",
+     "f": 1757
+    },
+    {
+     "w": "elders,",
+     "f": 1770
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 13,
+   "text": "she screams Krishna's name.",
+   "t0": 59.421,
+   "t1": 60.98,
+   "f0": 1783,
+   "f1": 1829,
+   "words": [
+    {
+     "w": "she",
+     "f": 1783
+    },
+    {
+     "w": "screams",
+     "f": 1789
+    },
+    {
+     "w": "Krishna's",
+     "f": 1804
+    },
+    {
+     "w": "name.",
+     "f": 1821
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 14,
+   "text": "And from that single selfless scrap of torn cotton...",
+   "t0": 62.08,
+   "t1": 64.76,
+   "f0": 1862,
+   "f1": 1943,
+   "words": [
+    {
+     "w": "And",
+     "f": 1862
+    },
+    {
+     "w": "from",
+     "f": 1868
+    },
+    {
+     "w": "that",
+     "f": 1876
+    },
+    {
+     "w": "single",
+     "f": 1883
+    },
+    {
+     "w": "selfless",
+     "f": 1895
+    },
+    {
+     "w": "scrap",
+     "f": 1910
+    },
+    {
+     "w": "of",
+     "f": 1920
+    },
+    {
+     "w": "torn",
+     "f": 1924
+    },
+    {
+     "w": "cotton...",
+     "f": 1931
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "line": 15,
+   "text": "an endless,",
+   "t0": 65.66,
+   "t1": 66.295,
+   "f0": 1970,
+   "f1": 1989,
+   "words": [
+    {
+     "w": "an",
+     "f": 1970
+    },
+    {
+     "w": "endless,",
+     "f": 1974
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "line": 15,
+   "text": "unbreakable river of fabric flows to protect her honour.",
+   "t0": 66.295,
+   "t1": 69.61,
+   "f0": 1989,
+   "f1": 2088,
+   "words": [
+    {
+     "w": "unbreakable",
+     "f": 1989
+    },
+    {
+     "w": "river",
+     "f": 2012
+    },
+    {
+     "w": "of",
+     "f": 2023
+    },
+    {
+     "w": "fabric",
+     "f": 2027
+    },
+    {
+     "w": "flows",
+     "f": 2040
+    },
+    {
+     "w": "to",
+     "f": 2050
+    },
+    {
+     "w": "protect",
+     "f": 2054
+    },
+    {
+     "w": "her",
+     "f": 2069
+    },
+    {
+     "w": "honour.",
+     "f": 2076
+    }
+   ]
+  }
+ ]
+}
