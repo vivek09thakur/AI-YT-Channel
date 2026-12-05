@@ -1,0 +1,875 @@
+{
+ "fps": 30,
+ "duration": 66.51,
+ "total_frames": 1995,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A god who never misses hides behind",
+   "t0": 0.8,
+   "t1": 2.856,
+   "f0": 24,
+   "f1": 86,
+   "words": [
+    {
+     "w": "A",
+     "f": 24
+    },
+    {
+     "w": "god",
+     "f": 26
+    },
+    {
+     "w": "who",
+     "f": 33
+    },
+    {
+     "w": "never",
+     "f": 39
+    },
+    {
+     "w": "misses",
+     "f": 50
+    },
+    {
+     "w": "hides",
+     "f": 62
+    },
+    {
+     "w": "behind",
+     "f": 73
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "a tree to kill a king.",
+   "t0": 2.856,
+   "t1": 3.99,
+   "f0": 86,
+   "f1": 120,
+   "words": [
+    {
+     "w": "a",
+     "f": 86
+    },
+    {
+     "w": "tree",
+     "f": 88
+    },
+    {
+     "w": "to",
+     "f": 96
+    },
+    {
+     "w": "kill",
+     "f": 101
+    },
+    {
+     "w": "a",
+     "f": 109
+    },
+    {
+     "w": "king.",
+     "f": 111
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Sugriva screams a challenge.",
+   "t0": 5.09,
+   "t1": 6.93,
+   "f0": 153,
+   "f1": 208,
+   "words": [
+    {
+     "w": "Sugriva",
+     "f": 153
+    },
+    {
+     "w": "screams",
+     "f": 169
+    },
+    {
+     "w": "a",
+     "f": 185
+    },
+    {
+     "w": "challenge.",
+     "f": 187
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "His brother Vali emerges...",
+   "t0": 7.48,
+   "t1": 9.0,
+   "f0": 224,
+   "f1": 270,
+   "words": [
+    {
+     "w": "His",
+     "f": 224
+    },
+    {
+     "w": "brother",
+     "f": 231
+    },
+    {
+     "w": "Vali",
+     "f": 246
+    },
+    {
+     "w": "emerges...",
+     "f": 255
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "a golden warrior burning with unearthly light.",
+   "t0": 9.9,
+   "t1": 12.47,
+   "f0": 297,
+   "f1": 374,
+   "words": [
+    {
+     "w": "a",
+     "f": 297
+    },
+    {
+     "w": "golden",
+     "f": 299
+    },
+    {
+     "w": "warrior",
+     "f": 311
+    },
+    {
+     "w": "burning",
+     "f": 325
+    },
+    {
+     "w": "with",
+     "f": 339
+    },
+    {
+     "w": "unearthly",
+     "f": 346
+    },
+    {
+     "w": "light.",
+     "f": 364
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "Long ago, Indra granted Vali a terrifying boon.",
+   "t0": 13.02,
+   "t1": 16.29,
+   "f0": 391,
+   "f1": 489,
+   "words": [
+    {
+     "w": "Long",
+     "f": 391
+    },
+    {
+     "w": "ago,",
+     "f": 401
+    },
+    {
+     "w": "Indra",
+     "f": 409
+    },
+    {
+     "w": "granted",
+     "f": 422
+    },
+    {
+     "w": "Vali",
+     "f": 440
+    },
+    {
+     "w": "a",
+     "f": 450
+    },
+    {
+     "w": "terrifying",
+     "f": 453
+    },
+    {
+     "w": "boon.",
+     "f": 478
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "Half the strength of anyone facing him",
+   "t0": 16.84,
+   "t1": 19.122,
+   "f0": 505,
+   "f1": 574,
+   "words": [
+    {
+     "w": "Half",
+     "f": 505
+    },
+    {
+     "w": "the",
+     "f": 514
+    },
+    {
+     "w": "strength",
+     "f": 520
+    },
+    {
+     "w": "of",
+     "f": 537
+    },
+    {
+     "w": "anyone",
+     "f": 542
+    },
+    {
+     "w": "facing",
+     "f": 554
+    },
+    {
+     "w": "him",
+     "f": 567
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "in open battle drains instantly into Vali's own veins.",
+   "t0": 19.122,
+   "t1": 22.26,
+   "f0": 574,
+   "f1": 668,
+   "words": [
+    {
+     "w": "in",
+     "f": 574
+    },
+    {
+     "w": "open",
+     "f": 578
+    },
+    {
+     "w": "battle",
+     "f": 586
+    },
+    {
+     "w": "drains",
+     "f": 599
+    },
+    {
+     "w": "instantly",
+     "f": 612
+    },
+    {
+     "w": "into",
+     "f": 631
+    },
+    {
+     "w": "Vali's",
+     "f": 640
+    },
+    {
+     "w": "own",
+     "f": 651
+    },
+    {
+     "w": "veins.",
+     "f": 657
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 6,
+   "text": "To stand before Vali is",
+   "t0": 23.36,
+   "t1": 24.687,
+   "f0": 701,
+   "f1": 741,
+   "words": [
+    {
+     "w": "To",
+     "f": 701
+    },
+    {
+     "w": "stand",
+     "f": 705
+    },
+    {
+     "w": "before",
+     "f": 715
+    },
+    {
+     "w": "Vali",
+     "f": 728
+    },
+    {
+     "w": "is",
+     "f": 736
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 6,
+   "text": "to lose half your life",
+   "t0": 24.687,
+   "t1": 25.944,
+   "f0": 741,
+   "f1": 778,
+   "words": [
+    {
+     "w": "to",
+     "f": 741
+    },
+    {
+     "w": "lose",
+     "f": 745
+    },
+    {
+     "w": "half",
+     "f": 753
+    },
+    {
+     "w": "your",
+     "f": 762
+    },
+    {
+     "w": "life",
+     "f": 770
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 6,
+   "text": "before you strike a blow.",
+   "t0": 25.944,
+   "t1": 27.34,
+   "f0": 778,
+   "f1": 820,
+   "words": [
+    {
+     "w": "before",
+     "f": 778
+    },
+    {
+     "w": "you",
+     "f": 791
+    },
+    {
+     "w": "strike",
+     "f": 797
+    },
+    {
+     "w": "a",
+     "f": 810
+    },
+    {
+     "w": "blow.",
+     "f": 812
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 7,
+   "text": "Sugriva is beaten bloody under a rain of punches.",
+   "t0": 28.44,
+   "t1": 31.68,
+   "f0": 853,
+   "f1": 950,
+   "words": [
+    {
+     "w": "Sugriva",
+     "f": 853
+    },
+    {
+     "w": "is",
+     "f": 870
+    },
+    {
+     "w": "beaten",
+     "f": 875
+    },
+    {
+     "w": "bloody",
+     "f": 890
+    },
+    {
+     "w": "under",
+     "f": 904
+    },
+    {
+     "w": "a",
+     "f": 916
+    },
+    {
+     "w": "rain",
+     "f": 919
+    },
+    {
+     "w": "of",
+     "f": 929
+    },
+    {
+     "w": "punches.",
+     "f": 933
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 8,
+   "text": "Rama watches from the shadows, bow drawn taut.",
+   "t0": 32.23,
+   "t1": 35.14,
+   "f0": 967,
+   "f1": 1054,
+   "words": [
+    {
+     "w": "Rama",
+     "f": 967
+    },
+    {
+     "w": "watches",
+     "f": 976
+    },
+    {
+     "w": "from",
+     "f": 993
+    },
+    {
+     "w": "the",
+     "f": 1002
+    },
+    {
+     "w": "shadows,",
+     "f": 1009
+    },
+    {
+     "w": "bow",
+     "f": 1026
+    },
+    {
+     "w": "drawn",
+     "f": 1033
+    },
+    {
+     "w": "taut.",
+     "f": 1045
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 9,
+   "text": "He cannot step into the sunlight...",
+   "t0": 35.69,
+   "t1": 37.52,
+   "f0": 1071,
+   "f1": 1126,
+   "words": [
+    {
+     "w": "He",
+     "f": 1071
+    },
+    {
+     "w": "cannot",
+     "f": 1075
+    },
+    {
+     "w": "step",
+     "f": 1087
+    },
+    {
+     "w": "into",
+     "f": 1095
+    },
+    {
+     "w": "the",
+     "f": 1103
+    },
+    {
+     "w": "sunlight...",
+     "f": 1109
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 10,
+   "text": "facing Vali would only double the tyrant's terrifying power.",
+   "t0": 38.42,
+   "t1": 41.97,
+   "f0": 1153,
+   "f1": 1259,
+   "words": [
+    {
+     "w": "facing",
+     "f": 1153
+    },
+    {
+     "w": "Vali",
+     "f": 1165
+    },
+    {
+     "w": "would",
+     "f": 1174
+    },
+    {
+     "w": "only",
+     "f": 1185
+    },
+    {
+     "w": "double",
+     "f": 1193
+    },
+    {
+     "w": "the",
+     "f": 1206
+    },
+    {
+     "w": "tyrant's",
+     "f": 1212
+    },
+    {
+     "w": "terrifying",
+     "f": 1227
+    },
+    {
+     "w": "power.",
+     "f": 1248
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 11,
+   "text": "The string snaps.",
+   "t0": 43.07,
+   "t1": 44.26,
+   "f0": 1292,
+   "f1": 1328,
+   "words": [
+    {
+     "w": "The",
+     "f": 1292
+    },
+    {
+     "w": "string",
+     "f": 1300
+    },
+    {
+     "w": "snaps.",
+     "f": 1315
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 12,
+   "text": "The golden arrow whispers through the branches,",
+   "t0": 44.81,
+   "t1": 47.329,
+   "f0": 1344,
+   "f1": 1420,
+   "words": [
+    {
+     "w": "The",
+     "f": 1344
+    },
+    {
+     "w": "golden",
+     "f": 1350
+    },
+    {
+     "w": "arrow",
+     "f": 1361
+    },
+    {
+     "w": "whispers",
+     "f": 1371
+    },
+    {
+     "w": "through",
+     "f": 1386
+    },
+    {
+     "w": "the",
+     "f": 1399
+    },
+    {
+     "w": "branches,",
+     "f": 1405
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 12,
+   "text": "piercing Vali through the chest.",
+   "t0": 47.329,
+   "t1": 49.03,
+   "f0": 1420,
+   "f1": 1471,
+   "words": [
+    {
+     "w": "piercing",
+     "f": 1420
+    },
+    {
+     "w": "Vali",
+     "f": 1435
+    },
+    {
+     "w": "through",
+     "f": 1443
+    },
+    {
+     "w": "the",
+     "f": 1456
+    },
+    {
+     "w": "chest.",
+     "f": 1461
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 13,
+   "text": "As Vali falls,",
+   "t0": 50.13,
+   "t1": 51.045,
+   "f0": 1504,
+   "f1": 1531,
+   "words": [
+    {
+     "w": "As",
+     "f": 1504
+    },
+    {
+     "w": "Vali",
+     "f": 1509
+    },
+    {
+     "w": "falls,",
+     "f": 1519
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 13,
+   "text": "he gasps at the righteous prince: is this dharma?",
+   "t0": 51.045,
+   "t1": 54.29,
+   "f0": 1531,
+   "f1": 1629,
+   "words": [
+    {
+     "w": "he",
+     "f": 1531
+    },
+    {
+     "w": "gasps",
+     "f": 1536
+    },
+    {
+     "w": "at",
+     "f": 1549
+    },
+    {
+     "w": "the",
+     "f": 1554
+    },
+    {
+     "w": "righteous",
+     "f": 1561
+    },
+    {
+     "w": "prince:",
+     "f": 1584
+    },
+    {
+     "w": "is",
+     "f": 1599
+    },
+    {
+     "w": "this",
+     "f": 1604
+    },
+    {
+     "w": "dharma?",
+     "f": 1614
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 14,
+   "text": "Rama kneels beside him and answers...",
+   "t0": 54.84,
+   "t1": 57.08,
+   "f0": 1645,
+   "f1": 1712,
+   "words": [
+    {
+     "w": "Rama",
+     "f": 1645
+    },
+    {
+     "w": "kneels",
+     "f": 1654
+    },
+    {
+     "w": "beside",
+     "f": 1668
+    },
+    {
+     "w": "him",
+     "f": 1682
+    },
+    {
+     "w": "and",
+     "f": 1689
+    },
+    {
+     "w": "answers...",
+     "f": 1696
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 15,
+   "text": "Vali stole his younger brother's wife,",
+   "t0": 57.98,
+   "t1": 60.071,
+   "f0": 1739,
+   "f1": 1802,
+   "words": [
+    {
+     "w": "Vali",
+     "f": 1739
+    },
+    {
+     "w": "stole",
+     "f": 1747
+    },
+    {
+     "w": "his",
+     "f": 1758
+    },
+    {
+     "w": "younger",
+     "f": 1764
+    },
+    {
+     "w": "brother's",
+     "f": 1778
+    },
+    {
+     "w": "wife,",
+     "f": 1794
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 15,
+   "text": "and a beast who breaks family honor must",
+   "t0": 60.071,
+   "t1": 62.296,
+   "f0": 1802,
+   "f1": 1869,
+   "words": [
+    {
+     "w": "and",
+     "f": 1802
+    },
+    {
+     "w": "a",
+     "f": 1808
+    },
+    {
+     "w": "beast",
+     "f": 1810
+    },
+    {
+     "w": "who",
+     "f": 1820
+    },
+    {
+     "w": "breaks",
+     "f": 1826
+    },
+    {
+     "w": "family",
+     "f": 1839
+    },
+    {
+     "w": "honor",
+     "f": 1851
+    },
+    {
+     "w": "must",
+     "f": 1861
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 15,
+   "text": "be hunted like a beast.",
+   "t0": 62.296,
+   "t1": 63.51,
+   "f0": 1869,
+   "f1": 1905,
+   "words": [
+    {
+     "w": "be",
+     "f": 1869
+    },
+    {
+     "w": "hunted",
+     "f": 1873
+    },
+    {
+     "w": "like",
+     "f": 1885
+    },
+    {
+     "w": "a",
+     "f": 1893
+    },
+    {
+     "w": "beast.",
+     "f": 1895
+    }
+   ]
+  }
+ ]
+}
