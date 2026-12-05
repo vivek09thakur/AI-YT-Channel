@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-05 | **Why Krishna Tied Draupadi's Bleeding Finger** | Why Krishna Tied Draupadi's Bleeding Finger | 1:12 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-krishna-tied-draupadi-s-bleeding-fin-101/shorts.mp4) (10 MB) | [#101](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47508190976) |
 | 2026-12-05 | **Why Rama Hid Behind a Tree to Kill Vali** | Why Rama Could Not Shoot Vali in the Open | 1:06 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-rama-could-not-shoot-vali-in-the-ope-100/landscape.mp4) (6 MB) | - | [#100](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47466142570) |
 | 2026-12-04 | **Kali and Shiva: The Dance of Stillness** | Why Kali Stepped on Shiva's Chest | 1:07 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-kali-stepped-on-shiva-s-chest-97/shorts.mp4) (5 MB) | [#97](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47313757171) |
 | 2026-12-04 | **How a Dwarf Conquered the Three Worlds \| Vamana and Bali** | Why Bali Was Sent to the Underworld by a Dwarf | 0:57 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-bali-was-sent-to-the-underworld-by-a-94/landscape.mp4) (7 MB) | - | [#94](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47249802665) |
