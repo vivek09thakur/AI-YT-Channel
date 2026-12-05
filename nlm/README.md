@@ -4,6 +4,7 @@ Newest first. Auto-researched 9:16 Video Overviews. Open `nlm/index.html` for th
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-05 | space | **Why Do Spacecraft Need an Exact Re-Entry Angle?** | 1:10 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-spacecraft-must-enter-the-atmosphere-77/reel.mp4) (4 MB) | [#77](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47505646599) |
 | 2026-12-05 | physics | **Why Does Lightning Strike From the Ground Up?** | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-lightning-strikes-from-the-ground-up-76/reel.mp4) (6 MB) | [#76](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47463089901) |
 | 2026-12-04 | science | **Why Does Metal Feel Colder Than Wood?** | 1:12 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-metals-feel-colder-than-wood-at-room-72/reel.mp4) (7 MB) | [#72](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47309061842) |
 | 2026-12-04 | technology | **How Do GPS Satellites Find Your Exact Location?** | 1:16 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-a-gps-receiver-knows-where-you-are-68/reel.mp4) (5 MB) | [#68](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47245775779) |
