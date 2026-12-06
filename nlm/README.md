@@ -4,6 +4,7 @@ Newest first. Auto-researched 9:16 Video Overviews. Open `nlm/index.html` for th
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-06 | technology | **How Does a Quartz Watch Keep Accurate Time?** | 1:22 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-a-quartz-watch-keeps-accurate-time-84/reel.mp4) (6 MB) | [#84](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47635856560) |
 | 2026-12-06 | ai | **How Do Neural Networks Read Handwritten Numbers?** | 1:22 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-neural-networks-recognize-handwritte-82/reel.mp4) (8 MB) | [#82](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47594482570) |
 | 2026-12-05 | space | **Why Do Spacecraft Need an Exact Re-Entry Angle?** | 1:10 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-spacecraft-must-enter-the-atmosphere-77/reel.mp4) (4 MB) | [#77](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47505646599) |
 | 2026-12-05 | physics | **Why Does Lightning Strike From the Ground Up?** | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-lightning-strikes-from-the-ground-up-76/reel.mp4) (6 MB) | [#76](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47463089901) |

@@ -1,0 +1,69 @@
+{
+ "title": "How Does a Quartz Watch Keep Accurate Time?",
+ "topic": "How a quartz watch keeps accurate time",
+ "genre": "technology",
+ "slug": "how-a-quartz-watch-keeps-accurate-time",
+ "format": "short",
+ "description": "Discover how a tiny quartz crystal vibrates 32,768 times per second using the piezoelectric effect [1-3]. Learn how an integrated circuit divides these oscillations into precise one-second pulses to drive the watch hands [4-6]. Subscribe and follow us for more.",
+ "hashtags": [
+  "#quartz",
+  "#watch",
+  "#horology",
+  "#watches",
+  "#science",
+  "#physics",
+  "#piezoelectric",
+  "#crystal",
+  "#timekeeping",
+  "#technology",
+  "#engineering",
+  "#clock"
+ ],
+ "cta": "If you learned something new, support us by subscribing to the channel and following us for more.",
+ "caption_youtube": "Discover how a tiny quartz crystal vibrates 32,768 times per second using the piezoelectric effect [1-3]. Learn how an integrated circuit divides these oscillations into precise one-second pulses to drive the watch hands [4-6]. Subscribe and follow us for more.\n\n#quartz #watch #horology #watches #science #physics #piezoelectric #crystal #timekeeping #technology #engineering #clock #shorts",
+ "caption_instagram": "Discover how a tiny quartz crystal vibrates 32,768 times per second using the piezoelectric effect [1-3]. Learn how an integrated circuit divides these oscillations into precise one-second pulses to drive the watch hands [4-6]. Subscribe and follow us for more.\n\n#quartz #watch #horology #watches #science #physics #piezoelectric #crystal #timekeeping #technology #engineering #clock #reels #explore #learnsomethingnew",
+ "notebook_id": "c006bdce-4826-4919-bd64-5a2d2709e27a",
+ "sources": [
+  {
+   "title": "Aging Performance in Crystals - Connor-Winfield",
+   "url": "https://www.conwin.com/pdfs/aging_perf_crystals.pdf"
+  },
+  {
+   "title": "High-Accuracy Quartz Watches | Annual Rate vs Sweep – WATCHDIVES",
+   "url": "https://watchdives.com/blogs/watch/high-accuracy-quartz-watches-guide"
+  },
+  {
+   "title": "How Does a Quartz Watch Movement Work? - Sofly Part",
+   "url": "https://www.soflypart.com/how-does-a-quartz-watch-movement-work/"
+  },
+  {
+   "title": "How a Quartz Watch Keeps Perfect Time - YouTube",
+   "url": "https://www.youtube.com/shorts/CXtOJYvaX-s"
+  },
+  {
+   "title": "How quartz watches and clocks work - Explain that Stuff",
+   "url": "https://www.explainthatstuff.com/quartzclockwatch.html"
+  },
+  {
+   "title": "Quartz Watches: A Brief History, How they Work and More - Nixon",
+   "url": "https://www.nixon.com/blogs/stories/how-quartz-watches-work"
+  },
+  {
+   "title": "What It Means When We Say a Watch Is 'Quartz' - Reis-Nichols Jewelers",
+   "url": "https://www.reisnichols.com/blogs/news/what-it-means-when-we-say-a-watch-is-quartz"
+  },
+  {
+   "title": "Why 32,768 Hz? Quartz Watch & RTC Crystal Guide | FCom",
+   "url": "https://www.fujicrystal.com/blogs/why-32768-hz-rtc-crystal/"
+  },
+  {
+   "title": "Why Do Tuning Fork Crystals Always Have A Frequency of 32.768 kHz? - Jauch",
+   "url": "https://www.jauch.com/blog/en/tuning-fork-crystal-frequency-32768-khz/"
+  },
+  {
+   "title": "https://journals.co.za/doi/pdf/10.10520/EJC184689",
+   "url": "https://journals.co.za/doi/pdf/10.10520/EJC184689"
+  }
+ ],
+ "generator": "notebooklm video overview"
+}
