@@ -1,0 +1,898 @@
+{
+ "fps": 30,
+ "duration": 70.7,
+ "total_frames": 2121,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A single line drawn in the dust...",
+   "t0": 0.8,
+   "t1": 2.6,
+   "f0": 24,
+   "f1": 78,
+   "words": [
+    {
+     "w": "A",
+     "f": 24
+    },
+    {
+     "w": "single",
+     "f": 26
+    },
+    {
+     "w": "line",
+     "f": 39
+    },
+    {
+     "w": "drawn",
+     "f": 48
+    },
+    {
+     "w": "in",
+     "f": 59
+    },
+    {
+     "w": "the",
+     "f": 63
+    },
+    {
+     "w": "dust...",
+     "f": 69
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "holds back the ten-headed king of Lanka.",
+   "t0": 3.5,
+   "t1": 5.7,
+   "f0": 105,
+   "f1": 171,
+   "words": [
+    {
+     "w": "holds",
+     "f": 105
+    },
+    {
+     "w": "back",
+     "f": 115
+    },
+    {
+     "w": "the",
+     "f": 124
+    },
+    {
+     "w": "ten-headed",
+     "f": 130
+    },
+    {
+     "w": "king",
+     "f": 148
+    },
+    {
+     "w": "of",
+     "f": 157
+    },
+    {
+     "w": "Lanka.",
+     "f": 161
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "Lakshmana leaves Sita alone in the forest hut.",
+   "t0": 6.8,
+   "t1": 9.55,
+   "f0": 204,
+   "f1": 286,
+   "words": [
+    {
+     "w": "Lakshmana",
+     "f": 204
+    },
+    {
+     "w": "leaves",
+     "f": 224
+    },
+    {
+     "w": "Sita",
+     "f": 237
+    },
+    {
+     "w": "alone",
+     "f": 245
+    },
+    {
+     "w": "in",
+     "f": 256
+    },
+    {
+     "w": "the",
+     "f": 260
+    },
+    {
+     "w": "forest",
+     "f": 267
+    },
+    {
+     "w": "hut.",
+     "f": 280
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 3,
+   "text": "Before stepping away,",
+   "t0": 10.1,
+   "t1": 11.444,
+   "f0": 303,
+   "f1": 343,
+   "words": [
+    {
+     "w": "Before",
+     "f": 303
+    },
+    {
+     "w": "stepping",
+     "f": 316
+    },
+    {
+     "w": "away,",
+     "f": 334
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "he drags the tip of",
+   "t0": 11.444,
+   "t1": 12.563,
+   "f0": 343,
+   "f1": 377,
+   "words": [
+    {
+     "w": "he",
+     "f": 343
+    },
+    {
+     "w": "drags",
+     "f": 348
+    },
+    {
+     "w": "the",
+     "f": 359
+    },
+    {
+     "w": "tip",
+     "f": 366
+    },
+    {
+     "w": "of",
+     "f": 372
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "his bow across the dry earth.",
+   "t0": 12.563,
+   "t1": 14.28,
+   "f0": 377,
+   "f1": 428,
+   "words": [
+    {
+     "w": "his",
+     "f": 377
+    },
+    {
+     "w": "bow",
+     "f": 384
+    },
+    {
+     "w": "across",
+     "f": 390
+    },
+    {
+     "w": "the",
+     "f": 404
+    },
+    {
+     "w": "dry",
+     "f": 410
+    },
+    {
+     "w": "earth.",
+     "f": 417
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "He chants a sacred mantra.",
+   "t0": 14.83,
+   "t1": 16.54,
+   "f0": 445,
+   "f1": 496,
+   "words": [
+    {
+     "w": "He",
+     "f": 445
+    },
+    {
+     "w": "chants",
+     "f": 450
+    },
+    {
+     "w": "a",
+     "f": 464
+    },
+    {
+     "w": "sacred",
+     "f": 467
+    },
+    {
+     "w": "mantra.",
+     "f": 482
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "Nothing evil can cross this boundary...",
+   "t0": 17.09,
+   "t1": 19.31,
+   "f0": 513,
+   "f1": 579,
+   "words": [
+    {
+     "w": "Nothing",
+     "f": 513
+    },
+    {
+     "w": "evil",
+     "f": 528
+    },
+    {
+     "w": "can",
+     "f": 536
+    },
+    {
+     "w": "cross",
+     "f": 543
+    },
+    {
+     "w": "this",
+     "f": 554
+    },
+    {
+     "w": "boundary...",
+     "f": 562
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 6,
+   "text": "unless invited from within.",
+   "t0": 20.21,
+   "t1": 21.88,
+   "f0": 606,
+   "f1": 656,
+   "words": [
+    {
+     "w": "unless",
+     "f": 606
+    },
+    {
+     "w": "invited",
+     "f": 619
+    },
+    {
+     "w": "from",
+     "f": 635
+    },
+    {
+     "w": "within.",
+     "f": 643
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 7,
+   "text": "Ravana arrives disguised as a starving wandering sage,",
+   "t0": 22.98,
+   "t1": 26.365,
+   "f0": 689,
+   "f1": 791,
+   "words": [
+    {
+     "w": "Ravana",
+     "f": 689
+    },
+    {
+     "w": "arrives",
+     "f": 703
+    },
+    {
+     "w": "disguised",
+     "f": 718
+    },
+    {
+     "w": "as",
+     "f": 738
+    },
+    {
+     "w": "a",
+     "f": 742
+    },
+    {
+     "w": "starving",
+     "f": 745
+    },
+    {
+     "w": "wandering",
+     "f": 762
+    },
+    {
+     "w": "sage,",
+     "f": 782
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 7,
+   "text": "wrapped in saffron robes.",
+   "t0": 26.365,
+   "t1": 27.91,
+   "f0": 791,
+   "f1": 837,
+   "words": [
+    {
+     "w": "wrapped",
+     "f": 791
+    },
+    {
+     "w": "in",
+     "f": 806
+    },
+    {
+     "w": "saffron",
+     "f": 811
+    },
+    {
+     "w": "robes.",
+     "f": 826
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 8,
+   "text": "He demands alms.",
+   "t0": 28.46,
+   "t1": 29.72,
+   "f0": 854,
+   "f1": 892,
+   "words": [
+    {
+     "w": "He",
+     "f": 854
+    },
+    {
+     "w": "demands",
+     "f": 860
+    },
+    {
+     "w": "alms.",
+     "f": 880
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 9,
+   "text": "But when his foot touches the line...",
+   "t0": 30.27,
+   "t1": 31.98,
+   "f0": 908,
+   "f1": 959,
+   "words": [
+    {
+     "w": "But",
+     "f": 908
+    },
+    {
+     "w": "when",
+     "f": 914
+    },
+    {
+     "w": "his",
+     "f": 921
+    },
+    {
+     "w": "foot",
+     "f": 926
+    },
+    {
+     "w": "touches",
+     "f": 934
+    },
+    {
+     "w": "the",
+     "f": 947
+    },
+    {
+     "w": "line...",
+     "f": 952
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 10,
+   "text": "searing flames erupt from the earth, scorching his skin.",
+   "t0": 32.88,
+   "t1": 36.18,
+   "f0": 986,
+   "f1": 1085,
+   "words": [
+    {
+     "w": "searing",
+     "f": 986
+    },
+    {
+     "w": "flames",
+     "f": 1001
+    },
+    {
+     "w": "erupt",
+     "f": 1014
+    },
+    {
+     "w": "from",
+     "f": 1025
+    },
+    {
+     "w": "the",
+     "f": 1034
+    },
+    {
+     "w": "earth,",
+     "f": 1040
+    },
+    {
+     "w": "scorching",
+     "f": 1051
+    },
+    {
+     "w": "his",
+     "f": 1070
+    },
+    {
+     "w": "skin.",
+     "f": 1077
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 11,
+   "text": "The lord of demons cannot overpower the brother's vow.",
+   "t0": 37.28,
+   "t1": 40.18,
+   "f0": 1118,
+   "f1": 1205,
+   "words": [
+    {
+     "w": "The",
+     "f": 1118
+    },
+    {
+     "w": "lord",
+     "f": 1124
+    },
+    {
+     "w": "of",
+     "f": 1132
+    },
+    {
+     "w": "demons",
+     "f": 1136
+    },
+    {
+     "w": "cannot",
+     "f": 1148
+    },
+    {
+     "w": "overpower",
+     "f": 1160
+    },
+    {
+     "w": "the",
+     "f": 1178
+    },
+    {
+     "w": "brother's",
+     "f": 1184
+    },
+    {
+     "w": "vow.",
+     "f": 1199
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 12,
+   "text": "Force will never break the Lakshman Rekha.",
+   "t0": 40.73,
+   "t1": 43.11,
+   "f0": 1222,
+   "f1": 1293,
+   "words": [
+    {
+     "w": "Force",
+     "f": 1222
+    },
+    {
+     "w": "will",
+     "f": 1232
+    },
+    {
+     "w": "never",
+     "f": 1240
+    },
+    {
+     "w": "break",
+     "f": 1250
+    },
+    {
+     "w": "the",
+     "f": 1261
+    },
+    {
+     "w": "Lakshman",
+     "f": 1267
+    },
+    {
+     "w": "Rekha.",
+     "f": 1283
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 13,
+   "text": "So Ravana plays on Sita's compassion.",
+   "t0": 44.21,
+   "t1": 46.64,
+   "f0": 1326,
+   "f1": 1399,
+   "words": [
+    {
+     "w": "So",
+     "f": 1326
+    },
+    {
+     "w": "Ravana",
+     "f": 1331
+    },
+    {
+     "w": "plays",
+     "f": 1346
+    },
+    {
+     "w": "on",
+     "f": 1358
+    },
+    {
+     "w": "Sita's",
+     "f": 1363
+    },
+    {
+     "w": "compassion.",
+     "f": 1375
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 14,
+   "text": "\"Step outside and feed me,\" he sneers,",
+   "t0": 47.19,
+   "t1": 49.733,
+   "f0": 1416,
+   "f1": 1492,
+   "words": [
+    {
+     "w": "\"Step",
+     "f": 1416
+    },
+    {
+     "w": "outside",
+     "f": 1427
+    },
+    {
+     "w": "and",
+     "f": 1446
+    },
+    {
+     "w": "feed",
+     "f": 1454
+    },
+    {
+     "w": "me,\"",
+     "f": 1465
+    },
+    {
+     "w": "he",
+     "f": 1470
+    },
+    {
+     "w": "sneers,",
+     "f": 1476
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 14,
+   "text": "\"or a sage's curse will destroy your house!\"",
+   "t0": 49.733,
+   "t1": 52.73,
+   "f0": 1492,
+   "f1": 1582,
+   "words": [
+    {
+     "w": "\"or",
+     "f": 1492
+    },
+    {
+     "w": "a",
+     "f": 1497
+    },
+    {
+     "w": "sage's",
+     "f": 1500
+    },
+    {
+     "w": "curse",
+     "f": 1514
+    },
+    {
+     "w": "will",
+     "f": 1527
+    },
+    {
+     "w": "destroy",
+     "f": 1538
+    },
+    {
+     "w": "your",
+     "f": 1557
+    },
+    {
+     "w": "house!\"",
+     "f": 1568
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 15,
+   "text": "To save a beggar from hunger,",
+   "t0": 52.95,
+   "t1": 54.654,
+   "f0": 1588,
+   "f1": 1640,
+   "words": [
+    {
+     "w": "To",
+     "f": 1588
+    },
+    {
+     "w": "save",
+     "f": 1593
+    },
+    {
+     "w": "a",
+     "f": 1602
+    },
+    {
+     "w": "beggar",
+     "f": 1604
+    },
+    {
+     "w": "from",
+     "f": 1617
+    },
+    {
+     "w": "hunger,",
+     "f": 1626
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 15,
+   "text": "Sita steps over the sacred line.",
+   "t0": 54.654,
+   "t1": 56.58,
+   "f0": 1640,
+   "f1": 1697,
+   "words": [
+    {
+     "w": "Sita",
+     "f": 1640
+    },
+    {
+     "w": "steps",
+     "f": 1649
+    },
+    {
+     "w": "over",
+     "f": 1660
+    },
+    {
+     "w": "the",
+     "f": 1669
+    },
+    {
+     "w": "sacred",
+     "f": 1675
+    },
+    {
+     "w": "line.",
+     "f": 1689
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 16,
+   "text": "And in that single second...",
+   "t0": 57.13,
+   "t1": 58.57,
+   "f0": 1714,
+   "f1": 1757,
+   "words": [
+    {
+     "w": "And",
+     "f": 1714
+    },
+    {
+     "w": "in",
+     "f": 1720
+    },
+    {
+     "w": "that",
+     "f": 1724
+    },
+    {
+     "w": "single",
+     "f": 1732
+    },
+    {
+     "w": "second...",
+     "f": 1745
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 17,
+   "text": "the golden deer's trap snaps shut.",
+   "t0": 59.47,
+   "t1": 61.71,
+   "f0": 1784,
+   "f1": 1851,
+   "words": [
+    {
+     "w": "the",
+     "f": 1784
+    },
+    {
+     "w": "golden",
+     "f": 1792
+    },
+    {
+     "w": "deer's",
+     "f": 1806
+    },
+    {
+     "w": "trap",
+     "f": 1819
+    },
+    {
+     "w": "snaps",
+     "f": 1829
+    },
+    {
+     "w": "shut.",
+     "f": 1841
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 18,
+   "text": "The strongest magic cannot protect us...",
+   "t0": 62.81,
+   "t1": 65.03,
+   "f0": 1884,
+   "f1": 1951,
+   "words": [
+    {
+     "w": "The",
+     "f": 1884
+    },
+    {
+     "w": "strongest",
+     "f": 1891
+    },
+    {
+     "w": "magic",
+     "f": 1909
+    },
+    {
+     "w": "cannot",
+     "f": 1920
+    },
+    {
+     "w": "protect",
+     "f": 1932
+    },
+    {
+     "w": "us...",
+     "f": 1947
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 19,
+   "text": "when pity blinds us to deceit.",
+   "t0": 65.93,
+   "t1": 67.7,
+   "f0": 1978,
+   "f1": 2031,
+   "words": [
+    {
+     "w": "when",
+     "f": 1978
+    },
+    {
+     "w": "pity",
+     "f": 1987
+    },
+    {
+     "w": "blinds",
+     "f": 1996
+    },
+    {
+     "w": "us",
+     "f": 2009
+    },
+    {
+     "w": "to",
+     "f": 2013
+    },
+    {
+     "w": "deceit.",
+     "f": 2018
+    }
+   ]
+  }
+ ]
+}
