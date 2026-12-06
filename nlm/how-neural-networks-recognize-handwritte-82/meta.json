@@ -1,0 +1,69 @@
+{
+ "title": "How Do Neural Networks Read Handwritten Numbers?",
+ "topic": "How neural networks recognize handwritten numbers",
+ "genre": "ai",
+ "slug": "how-neural-networks-recognize-handwritte",
+ "format": "short",
+ "description": "Discover how neural networks process handwritten digits by converting pixel grids into patterns of lines, curves, and shapes [1]. Learn how layers of digital neurons use weights, biases, and activation functions to accurately classify handwritten numbers [2, 3]. Subscribe and follow us for more.",
+ "hashtags": [
+  "#ai",
+  "#deeplearning",
+  "#machinelearning",
+  "#neuralnetworks",
+  "#mnist",
+  "#computervision",
+  "#python",
+  "#coding",
+  "#technology",
+  "#data",
+  "#algorithm",
+  "#stem"
+ ],
+ "cta": "If you learned something new, support us by subscribing to the channel and following us for more.",
+ "caption_youtube": "Discover how neural networks process handwritten digits by converting pixel grids into patterns of lines, curves, and shapes [1]. Learn how layers of digital neurons use weights, biases, and activation functions to accurately classify handwritten numbers [2, 3]. Subscribe and follow us for more.\n\n#ai #deeplearning #machinelearning #neuralnetworks #mnist #computervision #python #coding #technology #data #algorithm #stem #shorts",
+ "caption_instagram": "Discover how neural networks process handwritten digits by converting pixel grids into patterns of lines, curves, and shapes [1]. Learn how layers of digital neurons use weights, biases, and activation functions to accurately classify handwritten numbers [2, 3]. Subscribe and follow us for more.\n\n#ai #deeplearning #machinelearning #neuralnetworks #mnist #computervision #python #coding #technology #data #algorithm #stem #reels #explore #learnsomethingnew",
+ "notebook_id": "4d3728d1-5221-4588-9f0a-1a34ad090630",
+ "sources": [
+  {
+   "title": "Activation Function Explained - Datature",
+   "url": "https://datature.io/glossary/activation-function"
+  },
+  {
+   "title": "Building a Neural Network for Handwritten Digit Recognition: A Step-by-Step Guide",
+   "url": "https://www.youtube.com/watch?v=MCfpA58KvTk"
+  },
+  {
+   "title": "Deep Big Multilayer Perceptrons for Digit Recognition - Gwern.net",
+   "url": "https://gwern.net/doc/ai/nn/fully-connected/2012-ciresan.pdf"
+  },
+  {
+   "title": "How Neural Networks Recognize Handwritten Numbers - YouTube",
+   "url": "https://www.youtube.com/watch?v=723gK5-SZxI"
+  },
+  {
+   "title": "Implementing handwritten text recognition using deep learning with TensorFlow: An MNIST dataset approach - World Journal of Advanced Engineering Technology and Sciences",
+   "url": "https://wjaets.com/sites/default/files/fulltext_pdf/WJAETS-2024-0320.pdf"
+  },
+  {
+   "title": "MNIST database - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/MNIST_database"
+  },
+  {
+   "title": "MNIST | AI History - StrataHub",
+   "url": "https://www.strata-hub.co.uk/history/mnist"
+  },
+  {
+   "title": "Newbie's Deep Learning Project to Recognize Handwritten Digit - Analytics Vidhya",
+   "url": "https://www.analyticsvidhya.com/blog/2021/11/newbies-deep-learning-project-to-recognize-handwritten-digit/"
+  },
+  {
+   "title": "Visual Guide to Applied Convolution Neural Networks - Pinecone",
+   "url": "https://www.pinecone.io/learn/series/image-search/cnn/"
+  },
+  {
+   "title": "Weights and Bias in Neural Networks - GeeksforGeeks",
+   "url": "https://www.geeksforgeeks.org/deep-learning/the-role-of-weights-and-bias-in-neural-networks/"
+  }
+ ],
+ "generator": "notebooklm video overview"
+}
