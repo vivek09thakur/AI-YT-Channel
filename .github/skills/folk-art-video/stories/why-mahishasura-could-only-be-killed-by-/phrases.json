@@ -1,0 +1,996 @@
+{
+ "fps": 30,
+ "duration": 81.61,
+ "total_frames": 2448,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A demon conquers the three worlds...",
+   "t0": 0.8,
+   "t1": 2.76,
+   "f0": 24,
+   "f1": 83,
+   "words": [
+    {
+     "w": "A",
+     "f": 24
+    },
+    {
+     "w": "demon",
+     "f": 26
+    },
+    {
+     "w": "conquers",
+     "f": 37
+    },
+    {
+     "w": "the",
+     "f": 53
+    },
+    {
+     "w": "three",
+     "f": 60
+    },
+    {
+     "w": "worlds...",
+     "f": 70
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "because he made one fatal calculation.",
+   "t0": 3.66,
+   "t1": 5.93,
+   "f0": 110,
+   "f1": 178,
+   "words": [
+    {
+     "w": "because",
+     "f": 110
+    },
+    {
+     "w": "he",
+     "f": 125
+    },
+    {
+     "w": "made",
+     "f": 129
+    },
+    {
+     "w": "one",
+     "f": 137
+    },
+    {
+     "w": "fatal",
+     "f": 144
+    },
+    {
+     "w": "calculation.",
+     "f": 154
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "Mahishasura spends centuries in blistering penance.",
+   "t0": 7.03,
+   "t1": 10.18,
+   "f0": 211,
+   "f1": 305,
+   "words": [
+    {
+     "w": "Mahishasura",
+     "f": 211
+    },
+    {
+     "w": "spends",
+     "f": 234
+    },
+    {
+     "w": "centuries",
+     "f": 247
+    },
+    {
+     "w": "in",
+     "f": 266
+    },
+    {
+     "w": "blistering",
+     "f": 270
+    },
+    {
+     "w": "penance.",
+     "f": 291
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 3,
+   "text": "When Brahma appears to grant a boon,",
+   "t0": 10.73,
+   "t1": 12.827,
+   "f0": 322,
+   "f1": 385,
+   "words": [
+    {
+     "w": "When",
+     "f": 322
+    },
+    {
+     "w": "Brahma",
+     "f": 331
+    },
+    {
+     "w": "appears",
+     "f": 344
+    },
+    {
+     "w": "to",
+     "f": 359
+    },
+    {
+     "w": "grant",
+     "f": 363
+    },
+    {
+     "w": "a",
+     "f": 374
+    },
+    {
+     "w": "boon,",
+     "f": 376
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "the buffalo king asks for absolute immortality.",
+   "t0": 12.827,
+   "t1": 15.72,
+   "f0": 385,
+   "f1": 472,
+   "words": [
+    {
+     "w": "the",
+     "f": 385
+    },
+    {
+     "w": "buffalo",
+     "f": 391
+    },
+    {
+     "w": "king",
+     "f": 407
+    },
+    {
+     "w": "asks",
+     "f": 415
+    },
+    {
+     "w": "for",
+     "f": 424
+    },
+    {
+     "w": "absolute",
+     "f": 430
+    },
+    {
+     "w": "immortality.",
+     "f": 448
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "Brahma refuses.",
+   "t0": 16.27,
+   "t1": 17.63,
+   "f0": 488,
+   "f1": 529,
+   "words": [
+    {
+     "w": "Brahma",
+     "f": 488
+    },
+    {
+     "w": "refuses.",
+     "f": 507
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "All that is born must die.",
+   "t0": 18.18,
+   "t1": 19.84,
+   "f0": 545,
+   "f1": 595,
+   "words": [
+    {
+     "w": "All",
+     "f": 545
+    },
+    {
+     "w": "that",
+     "f": 553
+    },
+    {
+     "w": "is",
+     "f": 563
+    },
+    {
+     "w": "born",
+     "f": 568
+    },
+    {
+     "w": "must",
+     "f": 578
+    },
+    {
+     "w": "die.",
+     "f": 588
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 6,
+   "text": "Mahishasura laughs.",
+   "t0": 20.94,
+   "t1": 22.47,
+   "f0": 628,
+   "f1": 674,
+   "words": [
+    {
+     "w": "Mahishasura",
+     "f": 628
+    },
+    {
+     "w": "laughs.",
+     "f": 658
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 7,
+   "text": "He considers himself invincible against all men,",
+   "t0": 23.02,
+   "t1": 26.323,
+   "f0": 691,
+   "f1": 790,
+   "words": [
+    {
+     "w": "He",
+     "f": 691
+    },
+    {
+     "w": "considers",
+     "f": 695
+    },
+    {
+     "w": "himself",
+     "f": 717
+    },
+    {
+     "w": "invincible",
+     "f": 734
+    },
+    {
+     "w": "against",
+     "f": 758
+    },
+    {
+     "w": "all",
+     "f": 775
+    },
+    {
+     "w": "men,",
+     "f": 782
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 7,
+   "text": "gods, and beasts.",
+   "t0": 26.323,
+   "t1": 27.37,
+   "f0": 790,
+   "f1": 821,
+   "words": [
+    {
+     "w": "gods,",
+     "f": 790
+    },
+    {
+     "w": "and",
+     "f": 799
+    },
+    {
+     "w": "beasts.",
+     "f": 807
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 8,
+   "text": "So he asks: no man, no god,",
+   "t0": 27.92,
+   "t1": 29.964,
+   "f0": 838,
+   "f1": 899,
+   "words": [
+    {
+     "w": "So",
+     "f": 838
+    },
+    {
+     "w": "he",
+     "f": 844
+    },
+    {
+     "w": "asks:",
+     "f": 851
+    },
+    {
+     "w": "no",
+     "f": 865
+    },
+    {
+     "w": "man,",
+     "f": 872
+    },
+    {
+     "w": "no",
+     "f": 882
+    },
+    {
+     "w": "god,",
+     "f": 889
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 8,
+   "text": "and no demon may ever slay him.",
+   "t0": 29.964,
+   "t1": 32.69,
+   "f0": 899,
+   "f1": 981,
+   "words": [
+    {
+     "w": "and",
+     "f": 899
+    },
+    {
+     "w": "no",
+     "f": 909
+    },
+    {
+     "w": "demon",
+     "f": 916
+    },
+    {
+     "w": "may",
+     "f": 933
+    },
+    {
+     "w": "ever",
+     "f": 943
+    },
+    {
+     "w": "slay",
+     "f": 957
+    },
+    {
+     "w": "him.",
+     "f": 970
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 9,
+   "text": "To a warrior of his pride,",
+   "t0": 33.24,
+   "t1": 35.018,
+   "f0": 997,
+   "f1": 1051,
+   "words": [
+    {
+     "w": "To",
+     "f": 997
+    },
+    {
+     "w": "a",
+     "f": 1003
+    },
+    {
+     "w": "warrior",
+     "f": 1005
+    },
+    {
+     "w": "of",
+     "f": 1024
+    },
+    {
+     "w": "his",
+     "f": 1029
+    },
+    {
+     "w": "pride,",
+     "f": 1037
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 9,
+   "text": "women are frail, soft, and utterly harmless.",
+   "t0": 35.018,
+   "t1": 38.13,
+   "f0": 1051,
+   "f1": 1144,
+   "words": [
+    {
+     "w": "women",
+     "f": 1051
+    },
+    {
+     "w": "are",
+     "f": 1064
+    },
+    {
+     "w": "frail,",
+     "f": 1072
+    },
+    {
+     "w": "soft,",
+     "f": 1085
+    },
+    {
+     "w": "and",
+     "f": 1096
+    },
+    {
+     "w": "utterly",
+     "f": 1104
+    },
+    {
+     "w": "harmless.",
+     "f": 1123
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 10,
+   "text": "Brahma grants it.",
+   "t0": 39.23,
+   "t1": 40.33,
+   "f0": 1177,
+   "f1": 1210,
+   "words": [
+    {
+     "w": "Brahma",
+     "f": 1177
+    },
+    {
+     "w": "grants",
+     "f": 1191
+    },
+    {
+     "w": "it.",
+     "f": 1205
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 11,
+   "text": "And Mahishasura unleashes terror across the cosmos.",
+   "t0": 40.88,
+   "t1": 44.17,
+   "f0": 1226,
+   "f1": 1325,
+   "words": [
+    {
+     "w": "And",
+     "f": 1226
+    },
+    {
+     "w": "Mahishasura",
+     "f": 1233
+    },
+    {
+     "w": "unleashes",
+     "f": 1258
+    },
+    {
+     "w": "terror",
+     "f": 1278
+    },
+    {
+     "w": "across",
+     "f": 1291
+    },
+    {
+     "w": "the",
+     "f": 1305
+    },
+    {
+     "w": "cosmos.",
+     "f": 1312
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 12,
+   "text": "He dethrones Indra.",
+   "t0": 44.72,
+   "t1": 45.94,
+   "f0": 1342,
+   "f1": 1378,
+   "words": [
+    {
+     "w": "He",
+     "f": 1342
+    },
+    {
+     "w": "dethrones",
+     "f": 1346
+    },
+    {
+     "w": "Indra.",
+     "f": 1367
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 13,
+   "text": "He scatters the gods.",
+   "t0": 46.49,
+   "t1": 47.9,
+   "f0": 1395,
+   "f1": 1437,
+   "words": [
+    {
+     "w": "He",
+     "f": 1395
+    },
+    {
+     "w": "scatters",
+     "f": 1400
+    },
+    {
+     "w": "the",
+     "f": 1420
+    },
+    {
+     "w": "gods.",
+     "f": 1427
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 14,
+   "text": "The heavens fall.",
+   "t0": 48.45,
+   "t1": 49.49,
+   "f0": 1454,
+   "f1": 1485,
+   "words": [
+    {
+     "w": "The",
+     "f": 1454
+    },
+    {
+     "w": "heavens",
+     "f": 1460
+    },
+    {
+     "w": "fall.",
+     "f": 1476
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 15,
+   "text": "In despair,",
+   "t0": 50.59,
+   "t1": 51.206,
+   "f0": 1518,
+   "f1": 1536,
+   "words": [
+    {
+     "w": "In",
+     "f": 1518
+    },
+    {
+     "w": "despair,",
+     "f": 1522
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 15,
+   "text": "the gods gather",
+   "t0": 51.206,
+   "t1": 52.097,
+   "f0": 1536,
+   "f1": 1563,
+   "words": [
+    {
+     "w": "the",
+     "f": 1536
+    },
+    {
+     "w": "gods",
+     "f": 1542
+    },
+    {
+     "w": "gather",
+     "f": 1551
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 15,
+   "text": "their blazing energies into a single blinding light.",
+   "t0": 52.097,
+   "t1": 55.11,
+   "f0": 1563,
+   "f1": 1653,
+   "words": [
+    {
+     "w": "their",
+     "f": 1563
+    },
+    {
+     "w": "blazing",
+     "f": 1573
+    },
+    {
+     "w": "energies",
+     "f": 1588
+    },
+    {
+     "w": "into",
+     "f": 1604
+    },
+    {
+     "w": "a",
+     "f": 1612
+    },
+    {
+     "w": "single",
+     "f": 1614
+    },
+    {
+     "w": "blinding",
+     "f": 1627
+    },
+    {
+     "w": "light.",
+     "f": 1643
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 16,
+   "text": "Out steps Durga...",
+   "t0": 55.66,
+   "t1": 56.81,
+   "f0": 1670,
+   "f1": 1704,
+   "words": [
+    {
+     "w": "Out",
+     "f": 1670
+    },
+    {
+     "w": "steps",
+     "f": 1678
+    },
+    {
+     "w": "Durga...",
+     "f": 1691
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 17,
+   "text": "riding a golden lion, armed with ten divine weapons.",
+   "t0": 57.71,
+   "t1": 61.19,
+   "f0": 1731,
+   "f1": 1836,
+   "words": [
+    {
+     "w": "riding",
+     "f": 1731
+    },
+    {
+     "w": "a",
+     "f": 1746
+    },
+    {
+     "w": "golden",
+     "f": 1749
+    },
+    {
+     "w": "lion,",
+     "f": 1764
+    },
+    {
+     "w": "armed",
+     "f": 1774
+    },
+    {
+     "w": "with",
+     "f": 1786
+    },
+    {
+     "w": "ten",
+     "f": 1796
+    },
+    {
+     "w": "divine",
+     "f": 1803
+    },
+    {
+     "w": "weapons.",
+     "f": 1818
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 18,
+   "text": "Mahishasura sneers at her beauty,",
+   "t0": 62.29,
+   "t1": 64.445,
+   "f0": 1869,
+   "f1": 1933,
+   "words": [
+    {
+     "w": "Mahishasura",
+     "f": 1869
+    },
+    {
+     "w": "sneers",
+     "f": 1894
+    },
+    {
+     "w": "at",
+     "f": 1908
+    },
+    {
+     "w": "her",
+     "f": 1913
+    },
+    {
+     "w": "beauty,",
+     "f": 1919
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 18,
+   "text": "offering her his hand in marriage.",
+   "t0": 64.445,
+   "t1": 66.6,
+   "f0": 1933,
+   "f1": 1998,
+   "words": [
+    {
+     "w": "offering",
+     "f": 1933
+    },
+    {
+     "w": "her",
+     "f": 1952
+    },
+    {
+     "w": "his",
+     "f": 1959
+    },
+    {
+     "w": "hand",
+     "f": 1966
+    },
+    {
+     "w": "in",
+     "f": 1975
+    },
+    {
+     "w": "marriage.",
+     "f": 1980
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 19,
+   "text": "Durga offers him battle.",
+   "t0": 67.15,
+   "t1": 68.54,
+   "f0": 2015,
+   "f1": 2056,
+   "words": [
+    {
+     "w": "Durga",
+     "f": 2015
+    },
+    {
+     "w": "offers",
+     "f": 2025
+    },
+    {
+     "w": "him",
+     "f": 2037
+    },
+    {
+     "w": "battle.",
+     "f": 2044
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "line": 20,
+   "text": "His mighty buffalo hide cannot stop her trident.",
+   "t0": 69.64,
+   "t1": 72.61,
+   "f0": 2089,
+   "f1": 2178,
+   "words": [
+    {
+     "w": "His",
+     "f": 2089
+    },
+    {
+     "w": "mighty",
+     "f": 2096
+    },
+    {
+     "w": "buffalo",
+     "f": 2109
+    },
+    {
+     "w": "hide",
+     "f": 2125
+    },
+    {
+     "w": "cannot",
+     "f": 2134
+    },
+    {
+     "w": "stop",
+     "f": 2147
+    },
+    {
+     "w": "her",
+     "f": 2156
+    },
+    {
+     "w": "trident.",
+     "f": 2163
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "line": 21,
+   "text": "The king of demons falls...",
+   "t0": 73.16,
+   "t1": 74.56,
+   "f0": 2195,
+   "f1": 2237,
+   "words": [
+    {
+     "w": "The",
+     "f": 2195
+    },
+    {
+     "w": "king",
+     "f": 2201
+    },
+    {
+     "w": "of",
+     "f": 2210
+    },
+    {
+     "w": "demons",
+     "f": 2214
+    },
+    {
+     "w": "falls...",
+     "f": 2226
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "line": 22,
+   "text": "undone by the very thing",
+   "t0": 75.46,
+   "t1": 76.83,
+   "f0": 2264,
+   "f1": 2305,
+   "words": [
+    {
+     "w": "undone",
+     "f": 2264
+    },
+    {
+     "w": "by",
+     "f": 2276
+    },
+    {
+     "w": "the",
+     "f": 2280
+    },
+    {
+     "w": "very",
+     "f": 2286
+    },
+    {
+     "w": "thing",
+     "f": 2295
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "line": 22,
+   "text": "his pride dismissed as nothing.",
+   "t0": 76.83,
+   "t1": 78.61,
+   "f0": 2305,
+   "f1": 2358,
+   "words": [
+    {
+     "w": "his",
+     "f": 2305
+    },
+    {
+     "w": "pride",
+     "f": 2311
+    },
+    {
+     "w": "dismissed",
+     "f": 2321
+    },
+    {
+     "w": "as",
+     "f": 2340
+    },
+    {
+     "w": "nothing.",
+     "f": 2344
+    }
+   ]
+  }
+ ]
+}
