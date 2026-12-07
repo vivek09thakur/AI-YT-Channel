@@ -1,0 +1,746 @@
+{
+ "fps": 30,
+ "duration": 55.75,
+ "total_frames": 1672,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "What drives a supreme creator to lie...",
+   "t0": 0.8,
+   "t1": 3.15,
+   "f0": 24,
+   "f1": 94,
+   "words": [
+    {
+     "w": "What",
+     "f": 24
+    },
+    {
+     "w": "drives",
+     "f": 33
+    },
+    {
+     "w": "a",
+     "f": 48
+    },
+    {
+     "w": "supreme",
+     "f": 50
+    },
+    {
+     "w": "creator",
+     "f": 66
+    },
+    {
+     "w": "to",
+     "f": 83
+    },
+    {
+     "w": "lie...",
+     "f": 87
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "and a supreme destroyer to strike?",
+   "t0": 4.05,
+   "t1": 6.11,
+   "f0": 122,
+   "f1": 183,
+   "words": [
+    {
+     "w": "and",
+     "f": 122
+    },
+    {
+     "w": "a",
+     "f": 128
+    },
+    {
+     "w": "supreme",
+     "f": 130
+    },
+    {
+     "w": "destroyer",
+     "f": 146
+    },
+    {
+     "w": "to",
+     "f": 166
+    },
+    {
+     "w": "strike?",
+     "f": 170
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "In the beginning,",
+   "t0": 7.21,
+   "t1": 8.237,
+   "f0": 216,
+   "f1": 247,
+   "words": [
+    {
+     "w": "In",
+     "f": 216
+    },
+    {
+     "w": "the",
+     "f": 221
+    },
+    {
+     "w": "beginning,",
+     "f": 227
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Brahma and Vishnu argue over who holds ultimate supremacy.",
+   "t0": 8.237,
+   "t1": 11.83,
+   "f0": 247,
+   "f1": 355,
+   "words": [
+    {
+     "w": "Brahma",
+     "f": 247
+    },
+    {
+     "w": "and",
+     "f": 260
+    },
+    {
+     "w": "Vishnu",
+     "f": 267
+    },
+    {
+     "w": "argue",
+     "f": 280
+    },
+    {
+     "w": "over",
+     "f": 291
+    },
+    {
+     "w": "who",
+     "f": 300
+    },
+    {
+     "w": "holds",
+     "f": 306
+    },
+    {
+     "w": "ultimate",
+     "f": 318
+    },
+    {
+     "w": "supremacy.",
+     "f": 335
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "Suddenly, a blazing pillar",
+   "t0": 12.38,
+   "t1": 13.841,
+   "f0": 371,
+   "f1": 415,
+   "words": [
+    {
+     "w": "Suddenly,",
+     "f": 371
+    },
+    {
+     "w": "a",
+     "f": 387
+    },
+    {
+     "w": "blazing",
+     "f": 389
+    },
+    {
+     "w": "pillar",
+     "f": 403
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "of infinite light pierces the cosmos,",
+   "t0": 13.841,
+   "t1": 15.9,
+   "f0": 415,
+   "f1": 477,
+   "words": [
+    {
+     "w": "of",
+     "f": 415
+    },
+    {
+     "w": "infinite",
+     "f": 419
+    },
+    {
+     "w": "light",
+     "f": 435
+    },
+    {
+     "w": "pierces",
+     "f": 445
+    },
+    {
+     "w": "the",
+     "f": 459
+    },
+    {
+     "w": "cosmos,",
+     "f": 465
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "challenging them to find its beginning and end.",
+   "t0": 15.9,
+   "t1": 18.49,
+   "f0": 477,
+   "f1": 555,
+   "words": [
+    {
+     "w": "challenging",
+     "f": 477
+    },
+    {
+     "w": "them",
+     "f": 499
+    },
+    {
+     "w": "to",
+     "f": 507
+    },
+    {
+     "w": "find",
+     "f": 511
+    },
+    {
+     "w": "its",
+     "f": 519
+    },
+    {
+     "w": "beginning",
+     "f": 525
+    },
+    {
+     "w": "and",
+     "f": 543
+    },
+    {
+     "w": "end.",
+     "f": 549
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "Brahma flies upward as a swan for ages,",
+   "t0": 19.59,
+   "t1": 21.973,
+   "f0": 588,
+   "f1": 659,
+   "words": [
+    {
+     "w": "Brahma",
+     "f": 588
+    },
+    {
+     "w": "flies",
+     "f": 602
+    },
+    {
+     "w": "upward",
+     "f": 613
+    },
+    {
+     "w": "as",
+     "f": 627
+    },
+    {
+     "w": "a",
+     "f": 632
+    },
+    {
+     "w": "swan",
+     "f": 634
+    },
+    {
+     "w": "for",
+     "f": 643
+    },
+    {
+     "w": "ages,",
+     "f": 650
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "failing to reach the top.",
+   "t0": 21.973,
+   "t1": 23.51,
+   "f0": 659,
+   "f1": 705,
+   "words": [
+    {
+     "w": "failing",
+     "f": 659
+    },
+    {
+     "w": "to",
+     "f": 675
+    },
+    {
+     "w": "reach",
+     "f": 680
+    },
+    {
+     "w": "the",
+     "f": 691
+    },
+    {
+     "w": "top.",
+     "f": 698
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "Desperate for victory,",
+   "t0": 24.06,
+   "t1": 25.35,
+   "f0": 722,
+   "f1": 760,
+   "words": [
+    {
+     "w": "Desperate",
+     "f": 722
+    },
+    {
+     "w": "for",
+     "f": 740
+    },
+    {
+     "w": "victory,",
+     "f": 746
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "he spots a falling Ketaki flower",
+   "t0": 25.35,
+   "t1": 27.183,
+   "f0": 760,
+   "f1": 815,
+   "words": [
+    {
+     "w": "he",
+     "f": 760
+    },
+    {
+     "w": "spots",
+     "f": 765
+    },
+    {
+     "w": "a",
+     "f": 775
+    },
+    {
+     "w": "falling",
+     "f": 777
+    },
+    {
+     "w": "Ketaki",
+     "f": 791
+    },
+    {
+     "w": "flower",
+     "f": 803
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "and convinces it to bear false witness,",
+   "t0": 27.183,
+   "t1": 29.355,
+   "f0": 815,
+   "f1": 881,
+   "words": [
+    {
+     "w": "and",
+     "f": 815
+    },
+    {
+     "w": "convinces",
+     "f": 822
+    },
+    {
+     "w": "it",
+     "f": 840
+    },
+    {
+     "w": "to",
+     "f": 844
+    },
+    {
+     "w": "bear",
+     "f": 848
+    },
+    {
+     "w": "false",
+     "f": 856
+    },
+    {
+     "w": "witness,",
+     "f": 866
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 5,
+   "text": "claiming they found the summit.",
+   "t0": 29.355,
+   "t1": 31.12,
+   "f0": 881,
+   "f1": 934,
+   "words": [
+    {
+     "w": "claiming",
+     "f": 881
+    },
+    {
+     "w": "they",
+     "f": 897
+    },
+    {
+     "w": "found",
+     "f": 905
+    },
+    {
+     "w": "the",
+     "f": 915
+    },
+    {
+     "w": "summit.",
+     "f": 921
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "text": "Shiva emerges from the fiery pillar,",
+   "t0": 32.22,
+   "t1": 34.189,
+   "f0": 967,
+   "f1": 1026,
+   "words": [
+    {
+     "w": "Shiva",
+     "f": 967
+    },
+    {
+     "w": "emerges",
+     "f": 976
+    },
+    {
+     "w": "from",
+     "f": 990
+    },
+    {
+     "w": "the",
+     "f": 998
+    },
+    {
+     "w": "fiery",
+     "f": 1004
+    },
+    {
+     "w": "pillar,",
+     "f": 1014
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 6,
+   "text": "instantly seeing through the deception.",
+   "t0": 34.189,
+   "t1": 36.42,
+   "f0": 1026,
+   "f1": 1093,
+   "words": [
+    {
+     "w": "instantly",
+     "f": 1026
+    },
+    {
+     "w": "seeing",
+     "f": 1043
+    },
+    {
+     "w": "through",
+     "f": 1055
+    },
+    {
+     "w": "the",
+     "f": 1069
+    },
+    {
+     "w": "deception.",
+     "f": 1075
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 7,
+   "text": "Enraged by the creator's arrogance and falsehood,",
+   "t0": 36.97,
+   "t1": 39.878,
+   "f0": 1109,
+   "f1": 1196,
+   "words": [
+    {
+     "w": "Enraged",
+     "f": 1109
+    },
+    {
+     "w": "by",
+     "f": 1124
+    },
+    {
+     "w": "the",
+     "f": 1128
+    },
+    {
+     "w": "creator's",
+     "f": 1135
+    },
+    {
+     "w": "arrogance",
+     "f": 1152
+    },
+    {
+     "w": "and",
+     "f": 1171
+    },
+    {
+     "w": "falsehood,",
+     "f": 1177
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 7,
+   "text": "his wrath manifests in a terrifying form.",
+   "t0": 39.878,
+   "t1": 42.29,
+   "f0": 1196,
+   "f1": 1269,
+   "words": [
+    {
+     "w": "his",
+     "f": 1196
+    },
+    {
+     "w": "wrath",
+     "f": 1203
+    },
+    {
+     "w": "manifests",
+     "f": 1213
+    },
+    {
+     "w": "in",
+     "f": 1233
+    },
+    {
+     "w": "a",
+     "f": 1237
+    },
+    {
+     "w": "terrifying",
+     "f": 1239
+    },
+    {
+     "w": "form.",
+     "f": 1260
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 8,
+   "text": "With a single swift stroke,",
+   "t0": 43.39,
+   "t1": 44.955,
+   "f0": 1302,
+   "f1": 1349,
+   "words": [
+    {
+     "w": "With",
+     "f": 1302
+    },
+    {
+     "w": "a",
+     "f": 1310
+    },
+    {
+     "w": "single",
+     "f": 1312
+    },
+    {
+     "w": "swift",
+     "f": 1325
+    },
+    {
+     "w": "stroke,",
+     "f": 1336
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 8,
+   "text": "Shiva's fierce aspect severs Brahma's fifth head.",
+   "t0": 44.955,
+   "t1": 47.8,
+   "f0": 1349,
+   "f1": 1434,
+   "words": [
+    {
+     "w": "Shiva's",
+     "f": 1349
+    },
+    {
+     "w": "fierce",
+     "f": 1361
+    },
+    {
+     "w": "aspect",
+     "f": 1374
+    },
+    {
+     "w": "severs",
+     "f": 1387
+    },
+    {
+     "w": "Brahma's",
+     "f": 1400
+    },
+    {
+     "w": "fifth",
+     "f": 1415
+    },
+    {
+     "w": "head.",
+     "f": 1425
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 9,
+   "text": "The liar is punished, and from that day,",
+   "t0": 48.35,
+   "t1": 50.702,
+   "f0": 1450,
+   "f1": 1521,
+   "words": [
+    {
+     "w": "The",
+     "f": 1450
+    },
+    {
+     "w": "liar",
+     "f": 1457
+    },
+    {
+     "w": "is",
+     "f": 1466
+    },
+    {
+     "w": "punished,",
+     "f": 1471
+    },
+    {
+     "w": "and",
+     "f": 1489
+    },
+    {
+     "w": "from",
+     "f": 1496
+    },
+    {
+     "w": "that",
+     "f": 1505
+    },
+    {
+     "w": "day,",
+     "f": 1514
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 9,
+   "text": "Brahma's pride is broken forever.",
+   "t0": 50.702,
+   "t1": 52.75,
+   "f0": 1521,
+   "f1": 1582,
+   "words": [
+    {
+     "w": "Brahma's",
+     "f": 1521
+    },
+    {
+     "w": "pride",
+     "f": 1537
+    },
+    {
+     "w": "is",
+     "f": 1548
+    },
+    {
+     "w": "broken",
+     "f": 1553
+    },
+    {
+     "w": "forever.",
+     "f": 1567
+    }
+   ]
+  }
+ ]
+}
