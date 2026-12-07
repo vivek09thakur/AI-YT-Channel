@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-07 | **Why Shiva Cut Off Brahma's Fifth Head** | Why Shiva Cut Off Brahma's Fifth Head | 0:55 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-shiva-cut-off-brahma-s-fifth-head-110/landscape.mp4) (5 MB) | - | [#110](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47734043767) |
 | 2026-12-06 | **Why Mahishasura Could Only Be Killed by a Woman** | Why Mahishasura Could Only Be Killed by a Woman | 1:21 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-mahishasura-could-only-be-killed-by--106/shorts.mp4) (10 MB) | [#106](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47637217325) |
 | 2026-12-06 | **Why Ravana Could Not Cross Lakshmana's Line** | Why Ravana Could Not Cross Lakshmana's Line | 1:10 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-ravana-could-not-cross-lakshmana-s-l-105/landscape.mp4) (6 MB) | - | [#105](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47597034152) |
 | 2026-12-05 | **Why Krishna Tied Draupadi's Bleeding Finger** | Why Krishna Tied Draupadi's Bleeding Finger | 1:12 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-krishna-tied-draupadi-s-bleeding-fin-101/shorts.mp4) (10 MB) | [#101](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47508190976) |
