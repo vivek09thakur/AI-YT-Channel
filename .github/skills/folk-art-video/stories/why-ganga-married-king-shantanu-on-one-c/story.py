@@ -7,21 +7,25 @@ T = Timeline()
 GY = 1560
 
 SHOT_DEFS = [
-    ("intro", "Would you marry someone"),
-    ("meeting", "King Shantanu falls hopelessly"),
-    ("ultimatum", "She agrees to be his queen"),
-    ("marriage", "The king agrees"),
-    ("river1", "Yet his heart shatters"),
-    ("silence", "He stays silent"),
-    ("eighth", "When she lifts their eighth son"),
-    ("reveal", "She smiles, holding"),
-    ("truth", "These weren't murders"),
-    ("departure", "She vanishes into the mist")
+    ("intro", "What would you do if the love"),
+    ("meeting", "King Shantanu falls for"),
+    ("condition", "She agrees to marry him under one dark condition"),
+    ("marriage", "He agrees blindly."),
+    ("first_born", "Soon, a child is born."),
+    ("river_act", "To his horror,"),
+    ("agony", "Shantanu watches in silent agony."),
+    ("seven_sons", "One by one,"),
+    ("eighth_son", "When the eighth son is born,"),
+    ("reveal", "She reveals her true identity as the goddess Ganga."),
+    ("curse", "She explains the curse that forced her"),
+    ("depart", "But the promise is broken,"),
+    ("heir", "leaving behind a baby who will shape"),
+    ("moral", "Silence can cost you everything."),
 ]
 
 _starts = [0] + [T.start(s) for _, s in SHOT_DEFS[1:]]
 SHOTS = [(n, _starts[i], _starts[i + 1] if i + 1 < len(_starts) else T.total) for i, (n, _) in enumerate(SHOT_DEFS)]
-FLASH_SHOTS = {"ultimatum", "river1", "eighth", "reveal", "departure"}
+FLASH_SHOTS = {"river_act", "reveal", "depart"}
 
 def shot_at(f):
     for n, a, b in SHOTS:
@@ -42,76 +46,92 @@ def title(c, s, f, f0, y=700, size=118, col=GOLD, hold=None):
     a = 1.0 if hold is None else clamp(1 - (f - f0 - hold) / 12)
     if a > 0: c.text(s, W / 2, y, size, col, INK, 9, scale=max(0.01, pop(f, f0)), alpha=a)
 def talk(f, a, b): return 0.5 * abs(math.sin(f * 0.6)) if a <= f < b else 0.0
-
 def sub(c, f):
     s, t = T.sub(f)
     if s: c.subtitle(s, t)
 
 def s_intro(c, f, lf, n):
-    cam(c, lf, n, (1.0, 1.1), y=(1060, 1130)); sky(c, "night"); stars(c, f, 60); moon(c, 200, 400, 70)
-    hills(c, 1480, 110, (50, 40, 90), 3, 0.5); ground(c, GY, (70, 50, 70))
-    draw_char(c, W / 2, GY, 1.5, "king", act(f, "meditate", 1, expr="sad"))
-    title(c, "ONE CONDITION", f, T.start("Would you marry someone"), 560, 100, (255, 180, 180))
+    cam(c, lf, n, (1.0, 1.1), y=(1100, 1130)); sky(c, "dusk"); stars(c, f, 50)
+    hills(c, 1440, 120, (60, 40, 90), 3, 0.5); ground(c, GY, (80, 50, 70))
+    draw_char(c, W / 2, GY, 1.5, "king", act(f, "think", 1, expr="sad"))
+    title(c, "SILENCE?", f, _starts[0], 560, 110, GOLD, hold=30)
 
 def s_meeting(c, f, lf, n):
-    cam(c, lf, n, (1.0, 1.15), x=(W / 2, 600)); sky(c, "dusk"); sun(c, 800, 500, 100, f, True, 0.25)
-    river(c, 1400, 200, f); ground(c, GY, (140, 100, 70))
+    cam(c, lf, n, (1.0, 1.15)); sky(c, "day"); sun(c, 850, 450, 100, f, True, 0.25)
+    river(c, GY, 200, f, 0.5); ground(c, GY, (150, 110, 70))
     draw_char(c, 360, GY, 1.4, "king", act(f, "stand", 1, expr="smile"))
-    draw_char(c, 720, GY, 1.4, "queen", act(f, "stand", 2, expr="smile"), flip=True)
-    title(c, "THE RIVERBANK", f, T.start("King Shantanu falls hopelessly"), 560, 110, GOLD)
+    draw_char(c, 720, GY, 1.4, "ganga", act(f, "bless", 2, expr="smile"), flip=True)
+    title(c, "GANGA", f, T.start("King Shantanu falls for"), 560, 130, (150, 220, 255), hold=40)
 
-def s_ultimatum(c, f, lf, n):
-    cam(c, lf, n, (1.05, 1.2), y=(1100, 1130)); sky(c, "heaven"); river(c, 1400, 200, f); ground(c, GY, (100, 120, 150))
-    draw_char(c, 360, GY, 1.4, "king", act(f, "kneel", 1, expr="shock"))
-    draw_char(c, 720, GY, 1.4, "queen", act(f, "point", 2, expr="stern"), flip=True)
-    title(c, "THE ULTIMATUM", f, T.start("She agrees to be his queen"), 560, 110, (255, 120, 120))
+def s_condition(c, f, lf, n):
+    cam(c, lf, n, (1.1, 1.2), x=(W / 2, 600)); sky(c, "dusk")
+    river(c, GY, 200, f, 0.5); ground(c, GY, (120, 80, 70))
+    draw_char(c, 380, GY, 1.4, "king", act(f, "plead", 1, expr="shock"))
+    draw_char(c, 700, GY, 1.4, "ganga", act(f, "raise", 2, expr="stern"), flip=True)
+    title(c, "ONE CONDITION", f, _starts[2], 520, 110, CRIMSON, hold=50)
 
 def s_marriage(c, f, lf, n):
-    cam(c, lf, n, (1.0, 1.05)); sky(c, "day"); sun(c, 200, 400, 90, f, True, 0.2); palace(c, 540, 1340, 0.8, 0.5); ground(c, GY, (160, 120, 70))
-    draw_char(c, 400, GY, 1.4, "king", act(f, "stand", 1, expr="smile"))
-    draw_char(c, 680, GY, 1.4, "queen", act(f, "stand", 2, expr="smile"), flip=True)
-    title(c, "BOUND BY LOVE", f, T.start("The king agrees"), 560, 110, GOLD)
+    cam(c, lf, n, (1.0, 1.05)); sky(c, "day"); palace(c, 540, 1350, 0.8, 0.5); ground(c, GY, (160, 120, 80))
+    draw_char(c, 400, GY, 1.4, "king", act(f, "namaste", 1, expr="smile"))
+    draw_char(c, 680, GY, 1.4, "ganga", act(f, "namaste", 2, expr="smile"), flip=True)
 
-def s_river1(c, f, lf, n):
-    cam(c, lf, n, (1.1, 1.2), x=(500, 600)); sky(c, "storm"); river(c, 1400, 220, f); ground(c, GY, (60, 70, 90))
-    draw_char(c, 300, GY, 1.3, "king", act(f, "stand", 1, expr="sad"))
-    draw_char(c, 700, GY, 1.3, "queen", act(f, "walk", 2, hold="newborn", expr="neutral"), flip=True)
-    title(c, "SILENT GRIEF", f, T.start("Yet his heart shatters"), 560, 110, (255, 150, 150))
+def s_first_born(c, f, lf, n):
+    cam(c, lf, n, (1.0, 1.1)); sky(c, "day"); palace(c, 540, 1350, 0.8, 0.5); ground(c, GY, (160, 120, 80))
+    draw_char(c, 440, GY, 1.4, "queen", act(f, "cradle", 1, expr="smile", hold="newborn"))
+    draw_char(c, 640, GY, 1.4, "king", act(f, "bless", 2, expr="smile"), flip=True)
+    title(c, "A CHILD", f, _starts[4], 560, 120, GOLD, hold=30)
 
-def s_silence(c, f, lf, n):
-    cam(c, lf, n, (1.0, 1.05)); sky(c, "night"); stars(c, f, 40); river(c, 1400, 200, f); ground(c, GY, (50, 60, 80))
-    draw_char(c, 400, GY, 1.4, "king", act(f, "stand", 1, expr="sad"))
-    draw_char(c, 680, GY, 1.4, "queen", act(f, "walk", 2, hold="newborn", expr="neutral"), flip=True)
-    title(c, "SEVEN TIMES", f, T.start("He stays silent"), 560, 110, (200, 200, 220))
+def s_river_act(c, f, lf, n):
+    cam(c, lf, n, (1.1, 1.25), kicks=[(10, 8)]); sky(c, "storm"); river(c, GY, 250, f, 0.7); ground(c, GY, (70, 50, 60))
+    draw_char(c, 300, GY, 1.3, "king", act(f, "shout", 1, expr="shock"))
+    draw_char(c, 700, GY, 1.4, "ganga", act(f, "give", 2, expr="stern", hold="newborn"), flip=True)
+    title(c, "HORROR", f, _starts[5], 520, 120, CRIMSON, hold=40)
 
-def s_eighth(c, f, lf, n):
-    cam(c, lf, n, (1.1, 1.25), y=(1130, 1100), kicks=[(T.start("When she lifts their eighth son") - _starts[6], 12)]); sky(c, "dusk"); river(c, 1400, 200, f); ground(c, GY, (100, 80, 70))
+def s_agony(c, f, lf, n):
+    cam(c, lf, n, (1.2, 1.2)); sky(c, "night"); river(c, GY, 250, f, 0.6); ground(c, GY, (50, 40, 50))
+    draw_char(c, 540, GY, 1.5, "king", act(f, "kneel", 1, expr="sad"))
+    title(c, "SILENT AGONY", f, _starts[6], 560, 110, (180, 180, 220), hold=40)
+
+def s_seven_sons(c, f, lf, n):
+    cam(c, lf, n, (1.0, 1.1)); sky(c, "storm"); river(c, GY, 250, f, 0.8); ground(c, GY, (60, 40, 50))
+    draw_char(c, 540, GY, 1.4, "ganga", act(f, "strike", 1, expr="stern"))
+    title(c, "SEVEN SONS", f, _starts[7], 520, 130, CRIMSON, hold=50)
+
+def s_eighth_son(c, f, lf, n):
+    cam(c, lf, n, (1.1, 1.3), kicks=[(15, 12)]); sky(c, "storm"); river(c, GY, 250, f, 0.9); ground(c, GY, (60, 40, 50))
     draw_char(c, 320, GY, 1.4, "king", act(f, "shout", 1, expr="shock"))
-    draw_char(c, 720, GY, 1.4, "queen", act(f, "raise", 2, hold="newborn", expr="smile"), flip=True)
-    title(c, "THE EIGHTH SON", f, T.start("When she lifts their eighth son"), 560, 110, GOLD)
+    draw_char(c, 720, GY, 1.4, "ganga", act(f, "raise", 2, expr="stern", hold="newborn"), flip=True)
+    title(c, "THE EIGHTH", f, _starts[8], 520, 120, GOLD, hold=50)
 
 def s_reveal(c, f, lf, n):
-    cam(c, lf, n, (1.0, 1.15)); sky(c, "heaven"); sun(c, W / 2, 500, 120, f, True, 0.25); ground(c, GY, (120, 140, 180))
-    draw_char(c, 540, GY, 1.5, "queen", act(f, "cradle", 1, hold="newborn", expr="smile"))
-    rays_burst(c, 540, 1150, f, 80, None, 18, (255, 240, 170, 50), 0.9, 0.6)
-    title(c, "THE REVELATION", f, T.start("She smiles, holding"), 560, 110, GOLD)
+    cam(c, lf, n, (1.0, 1.2)); sky(c, "heaven"); river(c, GY, 250, f, 0.8); ground(c, GY, (90, 70, 110))
+    rays_burst(c, 540, 1150, f, 90, None, 18, (255, 240, 180, 60), 0.9, 0.6)
+    draw_char(c, 540, GY, 1.6, "durga", act(f, "bless", 1, expr="smile"))
+    title(c, "GANGA REVEALED", f, _starts[9], 520, 130, (150, 220, 255), hold=60)
 
-def s_truth(c, f, lf, n):
-    cam(c, lf, n, (1.05, 1.15)); sky(c, "dusk"); hills(c, 1440, 120, (90, 60, 110), 4, 0.5); ground(c, GY, (110, 80, 90))
-    draw_char(c, 400, GY, 1.4, "king", act(f, "stand", 1, expr="sad"))
-    draw_char(c, 680, GY, 1.4, "queen", act(f, "bless", 2, hold="newborn", expr="smile"), flip=True)
-    title(c, "MERCIFUL RELEASE", f, T.start("These weren't murders"), 560, 110, (220, 200, 255))
+def s_curse(c, f, lf, n):
+    cam(c, lf, n, (1.1, 1.1)); sky(c, "heaven"); ground(c, GY, (90, 70, 110))
+    draw_char(c, 540, GY, 1.5, "durga", act(f, "give", 1, expr="neutral"))
+    title(c, "THE CURSE", f, _starts[10], 560, 110, GOLD, hold=40)
 
-def s_departure(c, f, lf, n):
-    cam(c, lf, n, (1.1, 1.2)); sky(c, "heaven"); river(c, 1400, 200, f); ground(c, GY, (90, 110, 140))
-    draw_char(c, 400, GY, 1.4, "king", act(f, "kneel", 1, expr="sad"))
-    draw_char(c, 750, GY, 1.4, "queen", act(f, "fly", 2, expr="smile"), flip=True)
-    c.glow(750, 1150, 180, (200, 230, 255), 0.6, 1.0)
-    title(c, "LEGACY", f, T.start("She vanishes into the mist"), 560, 120, GOLD, hold=None)
-    if f >= T.start("a child destined to shape the Mahabharata"):
-        follow_button(c, W / 2, 1750, prog(f, T.start("a child destined to shape the Mahabharata"), T.total - 10))
+def s_depart(c, f, lf, n):
+    cam(c, lf, n, (1.1, 1.2)); sky(c, "dusk"); river(c, GY, 250, f, 0.8); ground(c, GY, (80, 60, 80))
+    q = prog(f, _starts[11], _starts[11] + 50)
+    draw_char(c, lerp(540, 800, q), GY, max(0.01, 1.5 * (1 - q * 0.5)), "durga", act(f, "fly", 1, expr="sad"))
+    title(c, "VANISHED", f, _starts[11], 520, 120, CRIMSON, hold=40)
 
-FN = dict(intro=s_intro, meeting=s_meeting, ultimatum=s_ultimatum, marriage=s_marriage, river1=s_river1, silence=s_silence, eighth=s_eighth, reveal=s_reveal, truth=s_truth, departure=s_departure)
+def s_heir(c, f, lf, n):
+    cam(c, lf, n, (1.0, 1.1)); sky(c, "day"); river(c, GY, 200, f, 0.5); ground(c, GY, (150, 110, 70))
+    draw_char(c, 400, GY, 1.4, "king", act(f, "sad", 1, expr="sad"))
+    draw_char(c, 680, GY, 0.8, "child", act(f, "stand", 2, expr="smile"), flip=True)
+    title(c, "BHISHMA", f, _starts[12], 560, 130, GOLD, hold=50)
+
+def s_moral(c, f, lf, n):
+    cam(c, lf, n, (1.0, 1.0)); sky(c, "night"); stars(c, f, 60); ground(c, GY, (50, 40, 60))
+    draw_char(c, 540, GY, 1.5, "king", act(f, "think", 1, expr="sad"))
+    title(c, "SILENCE COSTS ALL", f, _starts[13], 560, 100, (255, 120, 120), hold=None)
+
+FN = dict(intro=s_intro, meeting=s_meeting, condition=s_condition, marriage=s_marriage, first_born=s_first_born, river_act=s_river_act, agony=s_agony, seven_sons=s_seven_sons, eighth_son=s_eighth_son, reveal=s_reveal, curse=s_curse, depart=s_depart, heir=s_heir, moral=s_moral)
 
 def render_frame(f):
     c = Canvas(); name, a, b = shot_at(f); lf = f - a; n = b - a
@@ -122,12 +142,12 @@ def render_frame(f):
     return c.finish()
 
 def _cues():
-    C = [(0, "swell", 0.8), (T.start("King Shantanu falls hopelessly"), "chime", 0.7), (T.start("but drops a chilling ultimatum:"), "thunk", 0.9),
-         (T.start("or she will vanish forever."), "whoosh", 0.7), (T.start("Yet his heart shatters into pieces when"), "heart", 0.9),
-         (T.start("and drowns their first newborn child."), "drip", 0.8), (T.start("as she repeats this unthinkable act seven more times."), "riser", 0.7),
-         (T.start("When she lifts their eighth son toward the water,"), "dhol", 1.0), (T.start("his vow and screams why."), "slice", 0.9),
-         (T.start("and reveals the shocking truth."), "sparkle", 0.9), (T.start("a heavy curse for celestial beings."), "chime", 0.8),
-         (T.start("She vanishes into the mist,"), "whoosh", 0.8), (T.start("a child destined to shape the Mahabharata."), "swell", 1.0)]
+    C = [(0, "swell", 0.8), (T.start("King Shantanu falls for"), "chime", 0.7), (T.start("She agrees to marry him under one dark condition"), "whoosh", 0.7),
+         (T.start("Soon, a child is born."), "sparkle", 0.8), (T.start("To his horror,"), "rumble", 0.9), (T.start("and calmly drops the newborn in."), "splash", 0.9),
+         (T.start("Shantanu watches in silent agony."), "heart", 0.8), (T.start("seven sons meet this exact watery fate."), "dhol", 0.9),
+         (T.start("When the eighth son is born,"), "riser", 0.8), (T.start("the king finally snaps."), "thunk", 1.0),
+         (T.start("She reveals her true identity as the goddess Ganga."), "swell", 1.0), (T.start("But the promise is broken,"), "heart", 0.8),
+         (T.start("and she vanishes into the waves,"), "whoosh", 0.8), (T.start("Silence can cost you everything."), "chime", 1.0)]
     return sorted(C)
 CUES = _cues()
-MUSIC = dict(stop=T.start("Yet his heart shatters into pieces when"), back=T.start("She smiles, holding the crying baby alive,"), sa=146.83, mood="calm", tempo=72)
+MUSIC = dict(stop=T.start("She reveals her true identity as the goddess Ganga."), back=T.start("But the promise is broken,"), sa=146.83, mood="calm", tempo=72)

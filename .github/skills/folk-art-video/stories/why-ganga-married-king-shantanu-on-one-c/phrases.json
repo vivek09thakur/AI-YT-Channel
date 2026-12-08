@@ -1,958 +1,894 @@
 {
  "fps": 30,
- "duration": 67.68,
- "total_frames": 2030,
+ "duration": 61.19,
+ "total_frames": 1836,
  "phrases": [
   {
    "i": 0,
    "line": 0,
-   "text": "Would you marry someone who begs you never",
+   "text": "What would you do if the love",
    "t0": 0.8,
-   "t1": 2.654,
+   "t1": 2.267,
    "f0": 24,
-   "f1": 80,
+   "f1": 68,
    "words": [
     {
-     "w": "Would",
+     "w": "What",
      "f": 24
     },
     {
-     "w": "you",
+     "w": "would",
      "f": 32
     },
     {
-     "w": "marry",
-     "f": 37
-    },
-    {
-     "w": "someone",
-     "f": 45
-    },
-    {
-     "w": "who",
-     "f": 56
-    },
-    {
-     "w": "begs",
-     "f": 61
-    },
-    {
      "w": "you",
-     "f": 67
+     "f": 41
     },
     {
-     "w": "never",
-     "f": 72
+     "w": "do",
+     "f": 47
+    },
+    {
+     "w": "if",
+     "f": 51
+    },
+    {
+     "w": "the",
+     "f": 55
+    },
+    {
+     "w": "love",
+     "f": 60
     }
    ]
   },
   {
    "i": 1,
    "line": 0,
-   "text": "to question their actions...",
-   "t0": 2.654,
-   "t1": 3.82,
-   "f0": 80,
-   "f1": 115,
+   "text": "of your life asked you never",
+   "t0": 2.267,
+   "t1": 3.734,
+   "f0": 68,
+   "f1": 112,
    "words": [
     {
-     "w": "to",
-     "f": 80
+     "w": "of",
+     "f": 68
     },
     {
-     "w": "question",
-     "f": 83
+     "w": "your",
+     "f": 72
     },
     {
-     "w": "their",
-     "f": 96
+     "w": "life",
+     "f": 79
     },
     {
-     "w": "actions...",
-     "f": 103
+     "w": "asked",
+     "f": 87
+    },
+    {
+     "w": "you",
+     "f": 97
+    },
+    {
+     "w": "never",
+     "f": 102
     }
    ]
   },
   {
    "i": 2,
-   "line": 1,
-   "text": "no matter how cruel they seem?",
-   "t0": 4.72,
-   "t1": 6.53,
-   "f0": 142,
-   "f1": 196,
+   "line": 0,
+   "text": "to question her actions,",
+   "t0": 3.734,
+   "t1": 5.01,
+   "f0": 112,
+   "f1": 150,
    "words": [
     {
-     "w": "no",
-     "f": 142
+     "w": "to",
+     "f": 112
     },
     {
-     "w": "matter",
-     "f": 146
+     "w": "question",
+     "f": 116
     },
     {
-     "w": "how",
-     "f": 160
+     "w": "her",
+     "f": 131
     },
     {
-     "w": "cruel",
-     "f": 166
-    },
-    {
-     "w": "they",
-     "f": 178
-    },
-    {
-     "w": "seem?",
-     "f": 187
+     "w": "actions,",
+     "f": 137
     }
    ]
   },
   {
    "i": 3,
-   "line": 2,
-   "text": "King Shantanu falls hopelessly in love with",
-   "t0": 7.63,
-   "t1": 9.973,
-   "f0": 229,
-   "f1": 299,
+   "line": 0,
+   "text": "no matter how cruel?",
+   "t0": 5.01,
+   "t1": 6.03,
+   "f0": 150,
+   "f1": 181,
    "words": [
     {
-     "w": "King",
-     "f": 229
+     "w": "no",
+     "f": 150
     },
     {
-     "w": "Shantanu",
-     "f": 236
+     "w": "matter",
+     "f": 154
     },
     {
-     "w": "falls",
-     "f": 252
+     "w": "how",
+     "f": 166
     },
     {
-     "w": "hopelessly",
-     "f": 261
-    },
-    {
-     "w": "in",
-     "f": 280
-    },
-    {
-     "w": "love",
-     "f": 284
-    },
-    {
-     "w": "with",
-     "f": 292
+     "w": "cruel?",
+     "f": 171
     }
    ]
   },
   {
    "i": 4,
-   "line": 2,
-   "text": "a breathtaking celestial woman by the riverbank.",
-   "t0": 9.973,
-   "t1": 12.57,
-   "f0": 299,
-   "f1": 377,
+   "line": 1,
+   "text": "King Shantanu falls for",
+   "t0": 7.13,
+   "t1": 8.444,
+   "f0": 214,
+   "f1": 253,
    "words": [
     {
-     "w": "a",
-     "f": 299
+     "w": "King",
+     "f": 214
     },
     {
-     "w": "breathtaking",
-     "f": 301
+     "w": "Shantanu",
+     "f": 222
     },
     {
-     "w": "celestial",
-     "f": 324
+     "w": "falls",
+     "f": 238
     },
     {
-     "w": "woman",
-     "f": 341
-    },
-    {
-     "w": "by",
-     "f": 350
-    },
-    {
-     "w": "the",
-     "f": 354
-    },
-    {
-     "w": "riverbank.",
-     "f": 360
+     "w": "for",
+     "f": 247
     }
    ]
   },
   {
    "i": 5,
-   "line": 3,
-   "text": "She agrees to be his queen,",
-   "t0": 13.12,
-   "t1": 14.687,
-   "f0": 394,
-   "f1": 441,
+   "line": 1,
+   "text": "a stunning woman by the river.",
+   "t0": 8.444,
+   "t1": 10.02,
+   "f0": 253,
+   "f1": 301,
    "words": [
     {
-     "w": "She",
-     "f": 394
+     "w": "a",
+     "f": 253
     },
     {
-     "w": "agrees",
-     "f": 400
+     "w": "stunning",
+     "f": 255
     },
     {
-     "w": "to",
-     "f": 414
+     "w": "woman",
+     "f": 271
     },
     {
-     "w": "be",
-     "f": 418
+     "w": "by",
+     "f": 281
     },
     {
-     "w": "his",
-     "f": 423
+     "w": "the",
+     "f": 285
     },
     {
-     "w": "queen,",
-     "f": 429
+     "w": "river.",
+     "f": 291
     }
    ]
   },
   {
    "i": 6,
-   "line": 3,
-   "text": "but drops a chilling ultimatum:",
-   "t0": 14.687,
-   "t1": 16.628,
-   "f0": 441,
-   "f1": 499,
+   "line": 2,
+   "text": "She agrees to marry him under one dark condition...",
+   "t0": 10.57,
+   "t1": 13.32,
+   "f0": 317,
+   "f1": 400,
    "words": [
     {
-     "w": "but",
-     "f": 441
+     "w": "She",
+     "f": 317
     },
     {
-     "w": "drops",
-     "f": 447
+     "w": "agrees",
+     "f": 323
     },
     {
-     "w": "a",
-     "f": 459
+     "w": "to",
+     "f": 336
     },
     {
-     "w": "chilling",
-     "f": 461
+     "w": "marry",
+     "f": 340
     },
     {
-     "w": "ultimatum:",
-     "f": 479
+     "w": "him",
+     "f": 350
+    },
+    {
+     "w": "under",
+     "f": 356
+    },
+    {
+     "w": "one",
+     "f": 367
+    },
+    {
+     "w": "dark",
+     "f": 373
+    },
+    {
+     "w": "condition...",
+     "f": 381
     }
    ]
   },
   {
    "i": 7,
    "line": 3,
-   "text": "he must never ask why",
-   "t0": 16.628,
-   "t1": 17.897,
-   "f0": 499,
-   "f1": 537,
+   "text": "you must never question me, or I leave forever.",
+   "t0": 14.22,
+   "t1": 17.0,
+   "f0": 427,
+   "f1": 510,
    "words": [
     {
-     "w": "he",
-     "f": 499
+     "w": "you",
+     "f": 427
     },
     {
      "w": "must",
-     "f": 503
+     "f": 433
     },
     {
      "w": "never",
-     "f": 512
+     "f": 442
     },
     {
-     "w": "ask",
-     "f": 523
+     "w": "question",
+     "f": 454
     },
     {
-     "w": "why",
-     "f": 530
+     "w": "me,",
+     "f": 472
+    },
+    {
+     "w": "or",
+     "f": 476
+    },
+    {
+     "w": "I",
+     "f": 481
+    },
+    {
+     "w": "leave",
+     "f": 483
+    },
+    {
+     "w": "forever.",
+     "f": 494
     }
    ]
   },
   {
    "i": 8,
-   "line": 3,
-   "text": "she does what she does,",
-   "t0": 17.897,
-   "t1": 19.24,
-   "f0": 537,
-   "f1": 577,
+   "line": 4,
+   "text": "He agrees blindly.",
+   "t0": 17.55,
+   "t1": 18.79,
+   "f0": 526,
+   "f1": 564,
    "words": [
     {
-     "w": "she",
-     "f": 537
+     "w": "He",
+     "f": 526
     },
     {
-     "w": "does",
-     "f": 544
+     "w": "agrees",
+     "f": 531
     },
     {
-     "w": "what",
-     "f": 553
-    },
-    {
-     "w": "she",
-     "f": 562
-    },
-    {
-     "w": "does,",
-     "f": 568
+     "w": "blindly.",
+     "f": 546
     }
    ]
   },
   {
    "i": 9,
-   "line": 4,
-   "text": "or she will vanish forever.",
-   "t0": 19.46,
-   "t1": 20.97,
-   "f0": 584,
-   "f1": 629,
+   "line": 5,
+   "text": "Soon, a child is born.",
+   "t0": 19.89,
+   "t1": 21.78,
+   "f0": 597,
+   "f1": 653,
    "words": [
     {
-     "w": "or",
-     "f": 584
+     "w": "Soon,",
+     "f": 597
     },
     {
-     "w": "she",
-     "f": 588
+     "w": "a",
+     "f": 611
     },
     {
-     "w": "will",
-     "f": 594
+     "w": "child",
+     "f": 614
     },
     {
-     "w": "vanish",
-     "f": 602
+     "w": "is",
+     "f": 632
     },
     {
-     "w": "forever.",
-     "f": 615
+     "w": "born.",
+     "f": 639
     }
    ]
   },
   {
    "i": 10,
-   "line": 5,
-   "text": "The king agrees, blinded by desire.",
-   "t0": 22.07,
-   "t1": 24.5,
-   "f0": 662,
-   "f1": 735,
+   "line": 6,
+   "text": "To his horror,",
+   "t0": 22.33,
+   "t1": 23.084,
+   "f0": 670,
+   "f1": 693,
    "words": [
     {
-     "w": "The",
-     "f": 662
-    },
-    {
-     "w": "king",
+     "w": "To",
      "f": 670
     },
     {
-     "w": "agrees,",
+     "w": "his",
+     "f": 674
+    },
+    {
+     "w": "horror,",
      "f": 680
-    },
-    {
-     "w": "blinded",
-     "f": 696
-    },
-    {
-     "w": "by",
-     "f": 714
-    },
-    {
-     "w": "desire.",
-     "f": 719
     }
    ]
   },
   {
    "i": 11,
    "line": 6,
-   "text": "Yet his heart shatters into pieces when",
-   "t0": 25.05,
-   "t1": 27.219,
-   "f0": 752,
-   "f1": 817,
+   "text": "she walks to the river",
+   "t0": 23.084,
+   "t1": 24.318,
+   "f0": 693,
+   "f1": 730,
    "words": [
     {
-     "w": "Yet",
-     "f": 752
+     "w": "she",
+     "f": 693
     },
     {
-     "w": "his",
-     "f": 757
+     "w": "walks",
+     "f": 699
     },
     {
-     "w": "heart",
-     "f": 763
+     "w": "to",
+     "f": 709
     },
     {
-     "w": "shatters",
-     "f": 773
+     "w": "the",
+     "f": 713
     },
     {
-     "w": "into",
-     "f": 789
-    },
-    {
-     "w": "pieces",
-     "f": 797
-    },
-    {
-     "w": "when",
-     "f": 809
+     "w": "river",
+     "f": 719
     }
    ]
   },
   {
    "i": 12,
    "line": 6,
-   "text": "his divine bride calmly walks to the rushing river...",
-   "t0": 27.219,
-   "t1": 29.98,
-   "f0": 817,
-   "f1": 899,
+   "text": "and calmly drops the newborn in.",
+   "t0": 24.318,
+   "t1": 26.1,
+   "f0": 730,
+   "f1": 783,
    "words": [
     {
-     "w": "his",
-     "f": 817
-    },
-    {
-     "w": "divine",
-     "f": 822
-    },
-    {
-     "w": "bride",
-     "f": 834
+     "w": "and",
+     "f": 730
     },
     {
      "w": "calmly",
-     "f": 844
+     "f": 736
     },
     {
-     "w": "walks",
-     "f": 856
-    },
-    {
-     "w": "to",
-     "f": 866
+     "w": "drops",
+     "f": 748
     },
     {
      "w": "the",
-     "f": 870
+     "f": 758
     },
     {
-     "w": "rushing",
-     "f": 876
+     "w": "newborn",
+     "f": 764
     },
     {
-     "w": "river...",
-     "f": 890
+     "w": "in.",
+     "f": 779
     }
    ]
   },
   {
    "i": 13,
    "line": 7,
-   "text": "and drowns their first newborn child.",
-   "t0": 30.88,
-   "t1": 33.13,
-   "f0": 926,
-   "f1": 994,
+   "text": "Shantanu watches in silent agony.",
+   "t0": 26.65,
+   "t1": 28.79,
+   "f0": 800,
+   "f1": 864,
    "words": [
     {
-     "w": "and",
-     "f": 926
+     "w": "Shantanu",
+     "f": 800
     },
     {
-     "w": "drowns",
-     "f": 933
+     "w": "watches",
+     "f": 818
     },
     {
-     "w": "their",
-     "f": 946
+     "w": "in",
+     "f": 834
     },
     {
-     "w": "first",
-     "f": 957
+     "w": "silent",
+     "f": 838
     },
     {
-     "w": "newborn",
-     "f": 968
-    },
-    {
-     "w": "child.",
-     "f": 983
+     "w": "agony.",
+     "f": 852
     }
    ]
   },
   {
    "i": 14,
    "line": 8,
-   "text": "He stays silent, bound by his promise,",
-   "t0": 34.23,
-   "t1": 36.585,
-   "f0": 1027,
-   "f1": 1098,
+   "text": "One by one,",
+   "t0": 29.34,
+   "t1": 30.048,
+   "f0": 880,
+   "f1": 901,
    "words": [
     {
-     "w": "He",
-     "f": 1027
-    },
-    {
-     "w": "stays",
-     "f": 1032
-    },
-    {
-     "w": "silent,",
-     "f": 1043
-    },
-    {
-     "w": "bound",
-     "f": 1058
+     "w": "One",
+     "f": 880
     },
     {
      "w": "by",
-     "f": 1069
+     "f": 888
     },
     {
-     "w": "his",
-     "f": 1074
-    },
-    {
-     "w": "promise,",
-     "f": 1081
+     "w": "one,",
+     "f": 893
     }
    ]
   },
   {
    "i": 15,
    "line": 8,
-   "text": "as she repeats this unthinkable act seven more times.",
-   "t0": 36.585,
-   "t1": 40.04,
-   "f0": 1098,
-   "f1": 1201,
+   "text": "seven sons meet this exact watery fate.",
+   "t0": 30.048,
+   "t1": 32.88,
+   "f0": 901,
+   "f1": 986,
    "words": [
     {
-     "w": "as",
-     "f": 1098
+     "w": "seven",
+     "f": 901
     },
     {
-     "w": "she",
-     "f": 1102
+     "w": "sons",
+     "f": 915
     },
     {
-     "w": "repeats",
-     "f": 1109
+     "w": "meet",
+     "f": 925
     },
     {
      "w": "this",
-     "f": 1126
+     "f": 936
     },
     {
-     "w": "unthinkable",
-     "f": 1135
+     "w": "exact",
+     "f": 947
     },
     {
-     "w": "act",
-     "f": 1161
+     "w": "watery",
+     "f": 960
     },
     {
-     "w": "seven",
-     "f": 1168
-    },
-    {
-     "w": "more",
-     "f": 1180
-    },
-    {
-     "w": "times.",
-     "f": 1189
+     "w": "fate.",
+     "f": 976
     }
    ]
   },
   {
    "i": 16,
    "line": 9,
-   "text": "When she lifts their eighth son toward the water,",
-   "t0": 41.14,
-   "t1": 43.83,
-   "f0": 1234,
-   "f1": 1315,
+   "text": "When the eighth son is born,",
+   "t0": 33.98,
+   "t1": 35.708,
+   "f0": 1019,
+   "f1": 1071,
    "words": [
     {
      "w": "When",
-     "f": 1234
-    },
-    {
-     "w": "she",
-     "f": 1242
-    },
-    {
-     "w": "lifts",
-     "f": 1248
-    },
-    {
-     "w": "their",
-     "f": 1258
-    },
-    {
-     "w": "eighth",
-     "f": 1268
-    },
-    {
-     "w": "son",
-     "f": 1281
-    },
-    {
-     "w": "toward",
-     "f": 1287
+     "f": 1019
     },
     {
      "w": "the",
-     "f": 1299
+     "f": 1029
     },
     {
-     "w": "water,",
-     "f": 1305
+     "w": "eighth",
+     "f": 1036
+    },
+    {
+     "w": "son",
+     "f": 1050
+    },
+    {
+     "w": "is",
+     "f": 1057
+    },
+    {
+     "w": "born,",
+     "f": 1062
     }
    ]
   },
   {
    "i": 17,
    "line": 9,
-   "text": "the broken father finally breaks",
-   "t0": 43.83,
-   "t1": 45.712,
-   "f0": 1315,
-   "f1": 1371,
+   "text": "the king finally snaps.",
+   "t0": 35.708,
+   "t1": 37.2,
+   "f0": 1071,
+   "f1": 1116,
    "words": [
     {
      "w": "the",
-     "f": 1315
+     "f": 1071
     },
     {
-     "w": "broken",
-     "f": 1321
-    },
-    {
-     "w": "father",
-     "f": 1333
+     "w": "king",
+     "f": 1078
     },
     {
      "w": "finally",
-     "f": 1345
+     "f": 1088
     },
     {
-     "w": "breaks",
-     "f": 1359
+     "w": "snaps.",
+     "f": 1104
     }
    ]
   },
   {
    "i": 18,
-   "line": 9,
-   "text": "his vow and screams why.",
-   "t0": 45.712,
-   "t1": 46.99,
-   "f0": 1371,
-   "f1": 1410,
+   "line": 10,
+   "text": "The woman stops...",
+   "t0": 37.75,
+   "t1": 38.87,
+   "f0": 1132,
+   "f1": 1166,
    "words": [
     {
-     "w": "his",
-     "f": 1371
+     "w": "The",
+     "f": 1132
     },
     {
-     "w": "vow",
-     "f": 1377
+     "w": "woman",
+     "f": 1140
     },
     {
-     "w": "and",
-     "f": 1383
-    },
-    {
-     "w": "screams",
-     "f": 1390
-    },
-    {
-     "w": "why.",
-     "f": 1404
+     "w": "stops...",
+     "f": 1153
     }
    ]
   },
   {
    "i": 19,
-   "line": 10,
-   "text": "She smiles, holding the crying baby alive,",
-   "t0": 48.09,
-   "t1": 50.725,
-   "f0": 1443,
-   "f1": 1522,
+   "line": 11,
+   "text": "She reveals her true identity as the goddess Ganga.",
+   "t0": 40.32,
+   "t1": 43.55,
+   "f0": 1210,
+   "f1": 1306,
    "words": [
     {
      "w": "She",
-     "f": 1443
+     "f": 1210
     },
     {
-     "w": "smiles,",
-     "f": 1450
+     "w": "reveals",
+     "f": 1217
     },
     {
-     "w": "holding",
-     "f": 1464
+     "w": "her",
+     "f": 1233
+    },
+    {
+     "w": "true",
+     "f": 1240
+    },
+    {
+     "w": "identity",
+     "f": 1249
+    },
+    {
+     "w": "as",
+     "f": 1267
     },
     {
      "w": "the",
-     "f": 1480
+     "f": 1272
     },
     {
-     "w": "crying",
-     "f": 1487
+     "w": "goddess",
+     "f": 1279
     },
     {
-     "w": "baby",
-     "f": 1501
-    },
-    {
-     "w": "alive,",
-     "f": 1510
+     "w": "Ganga.",
+     "f": 1295
     }
    ]
   },
   {
    "i": 20,
-   "line": 10,
-   "text": "and reveals the shocking truth.",
-   "t0": 50.725,
-   "t1": 52.74,
-   "f0": 1522,
-   "f1": 1582,
+   "line": 12,
+   "text": "She explains the curse that forced her",
+   "t0": 44.1,
+   "t1": 46.122,
+   "f0": 1323,
+   "f1": 1384,
    "words": [
     {
-     "w": "and",
-     "f": 1522
+     "w": "She",
+     "f": 1323
     },
     {
-     "w": "reveals",
-     "f": 1529
+     "w": "explains",
+     "f": 1329
     },
     {
      "w": "the",
-     "f": 1545
+     "f": 1344
     },
     {
-     "w": "shocking",
-     "f": 1552
+     "w": "curse",
+     "f": 1350
     },
     {
-     "w": "truth.",
-     "f": 1571
+     "w": "that",
+     "f": 1359
+    },
+    {
+     "w": "forced",
+     "f": 1367
+    },
+    {
+     "w": "her",
+     "f": 1378
     }
    ]
   },
   {
    "i": 21,
-   "line": 11,
-   "text": "These weren't murders,",
-   "t0": 53.29,
-   "t1": 54.54,
-   "f0": 1599,
-   "f1": 1636,
+   "line": 12,
+   "text": "to free celestial beings from mortal suffering.",
+   "t0": 46.122,
+   "t1": 48.65,
+   "f0": 1384,
+   "f1": 1460,
    "words": [
     {
-     "w": "These",
-     "f": 1599
+     "w": "to",
+     "f": 1384
     },
     {
-     "w": "weren't",
-     "f": 1609
+     "w": "free",
+     "f": 1387
     },
     {
-     "w": "murders,",
-     "f": 1622
+     "w": "celestial",
+     "f": 1395
+    },
+    {
+     "w": "beings",
+     "f": 1412
+    },
+    {
+     "w": "from",
+     "f": 1423
+    },
+    {
+     "w": "mortal",
+     "f": 1431
+    },
+    {
+     "w": "suffering.",
+     "f": 1442
     }
    ]
   },
   {
    "i": 22,
-   "line": 11,
-   "text": "but a merciful release from",
-   "t0": 54.54,
-   "t1": 56.137,
-   "f0": 1636,
-   "f1": 1684,
+   "line": 13,
+   "text": "But the promise is broken,",
+   "t0": 49.2,
+   "t1": 50.668,
+   "f0": 1476,
+   "f1": 1520,
    "words": [
     {
-     "w": "but",
-     "f": 1636
+     "w": "But",
+     "f": 1476
     },
     {
-     "w": "a",
-     "f": 1642
+     "w": "the",
+     "f": 1482
     },
     {
-     "w": "merciful",
-     "f": 1645
+     "w": "promise",
+     "f": 1489
     },
     {
-     "w": "release",
-     "f": 1661
+     "w": "is",
+     "f": 1503
     },
     {
-     "w": "from",
-     "f": 1676
+     "w": "broken,",
+     "f": 1507
     }
    ]
   },
   {
    "i": 23,
-   "line": 11,
-   "text": "a heavy curse for celestial beings.",
-   "t0": 56.137,
-   "t1": 58.15,
-   "f0": 1684,
-   "f1": 1744,
+   "line": 13,
+   "text": "and she vanishes into the waves,",
+   "t0": 50.668,
+   "t1": 52.485,
+   "f0": 1520,
+   "f1": 1575,
    "words": [
     {
-     "w": "a",
-     "f": 1684
+     "w": "and",
+     "f": 1520
     },
     {
-     "w": "heavy",
-     "f": 1686
+     "w": "she",
+     "f": 1526
     },
     {
-     "w": "curse",
-     "f": 1697
+     "w": "vanishes",
+     "f": 1533
     },
     {
-     "w": "for",
-     "f": 1707
+     "w": "into",
+     "f": 1549
     },
     {
-     "w": "celestial",
-     "f": 1713
+     "w": "the",
+     "f": 1558
     },
     {
-     "w": "beings.",
-     "f": 1732
+     "w": "waves,",
+     "f": 1564
     }
    ]
   },
   {
    "i": 24,
-   "line": 12,
-   "text": "She vanishes into the mist,",
-   "t0": 59.25,
-   "t1": 60.743,
-   "f0": 1778,
-   "f1": 1822,
+   "line": 13,
+   "text": "leaving behind a baby who will shape",
+   "t0": 52.485,
+   "t1": 54.581,
+   "f0": 1575,
+   "f1": 1637,
    "words": [
     {
-     "w": "She",
-     "f": 1778
+     "w": "leaving",
+     "f": 1575
     },
     {
-     "w": "vanishes",
-     "f": 1784
+     "w": "behind",
+     "f": 1589
     },
     {
-     "w": "into",
-     "f": 1800
+     "w": "a",
+     "f": 1602
     },
     {
-     "w": "the",
-     "f": 1808
+     "w": "baby",
+     "f": 1604
     },
     {
-     "w": "mist,",
-     "f": 1814
+     "w": "who",
+     "f": 1612
+    },
+    {
+     "w": "will",
+     "f": 1619
+    },
+    {
+     "w": "shape",
+     "f": 1627
     }
    ]
   },
   {
    "i": 25,
-   "line": 12,
-   "text": "leaving a grieving king and",
-   "t0": 60.743,
-   "t1": 62.304,
-   "f0": 1822,
-   "f1": 1869,
+   "line": 13,
+   "text": "a massive war.",
+   "t0": 54.581,
+   "t1": 55.35,
+   "f0": 1637,
+   "f1": 1660,
    "words": [
     {
-     "w": "leaving",
-     "f": 1822
-    },
-    {
      "w": "a",
-     "f": 1837
+     "f": 1637
     },
     {
-     "w": "grieving",
-     "f": 1839
+     "w": "massive",
+     "f": 1640
     },
     {
-     "w": "king",
-     "f": 1855
-    },
-    {
-     "w": "and",
-     "f": 1863
+     "w": "war.",
+     "f": 1654
     }
    ]
   },
   {
    "i": 26,
-   "line": 12,
-   "text": "a child destined to shape the Mahabharata.",
-   "t0": 62.304,
-   "t1": 64.68,
-   "f0": 1869,
-   "f1": 1940,
+   "line": 14,
+   "text": "Silence can cost you everything.",
+   "t0": 56.45,
+   "t1": 58.19,
+   "f0": 1694,
+   "f1": 1746,
    "words": [
     {
-     "w": "a",
-     "f": 1869
+     "w": "Silence",
+     "f": 1694
     },
     {
-     "w": "child",
-     "f": 1871
+     "w": "can",
+     "f": 1707
     },
     {
-     "w": "destined",
-     "f": 1881
+     "w": "cost",
+     "f": 1713
     },
     {
-     "w": "to",
-     "f": 1898
+     "w": "you",
+     "f": 1721
     },
     {
-     "w": "shape",
-     "f": 1902
-    },
-    {
-     "w": "the",
-     "f": 1912
-    },
-    {
-     "w": "Mahabharata.",
-     "f": 1918
+     "w": "everything.",
+     "f": 1726
     }
    ]
   }
