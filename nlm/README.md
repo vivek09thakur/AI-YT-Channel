@@ -4,6 +4,7 @@ Newest first. Auto-researched 9:16 Video Overviews. Open `nlm/index.html` for th
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-08 | space | **Why Is There High Tide on Both Sides of Earth?** | 1:07 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-high-tide-happens-on-both-sides-of-e-94/reel.mp4) (6 MB) | [#94](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47956383696) |
 | 2026-12-07 | physics | **Why Don't Spinning Tops Fall Over?** | 1:15 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-spinning-tops-don-t-fall-over-90/reel.mp4) (7 MB) | [#90](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47792742637) |
 | 2026-12-07 | science | **Why Do Popcorn Kernels Actually Explode?** | 1:02 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-popcorn-kernels-explode-89/reel.mp4) (4 MB) | [#89](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47730783487) |
 | 2026-12-06 | technology | **How Does a Quartz Watch Keep Accurate Time?** | 1:22 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-a-quartz-watch-keeps-accurate-time-84/reel.mp4) (6 MB) | [#84](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47635856560) |
