@@ -1,0 +1,968 @@
+{
+ "fps": 30,
+ "duration": 75.56,
+ "total_frames": 2267,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A grieving woman destroys a royal kingdom...",
+   "t0": 0.8,
+   "t1": 3.19,
+   "f0": 24,
+   "f1": 96,
+   "words": [
+    {
+     "w": "A",
+     "f": 24
+    },
+    {
+     "w": "grieving",
+     "f": 26
+    },
+    {
+     "w": "woman",
+     "f": 42
+    },
+    {
+     "w": "destroys",
+     "f": 53
+    },
+    {
+     "w": "a",
+     "f": 69
+    },
+    {
+     "w": "royal",
+     "f": 71
+    },
+    {
+     "w": "kingdom...",
+     "f": 81
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "with nothing in her hands but a single ruby.",
+   "t0": 4.09,
+   "t1": 6.69,
+   "f0": 123,
+   "f1": 201,
+   "words": [
+    {
+     "w": "with",
+     "f": 123
+    },
+    {
+     "w": "nothing",
+     "f": 132
+    },
+    {
+     "w": "in",
+     "f": 147
+    },
+    {
+     "w": "her",
+     "f": 152
+    },
+    {
+     "w": "hands",
+     "f": 158
+    },
+    {
+     "w": "but",
+     "f": 170
+    },
+    {
+     "w": "a",
+     "f": 176
+    },
+    {
+     "w": "single",
+     "f": 178
+    },
+    {
+     "w": "ruby.",
+     "f": 192
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "In ancient Madurai,",
+   "t0": 7.79,
+   "t1": 8.968,
+   "f0": 234,
+   "f1": 269,
+   "words": [
+    {
+     "w": "In",
+     "f": 234
+    },
+    {
+     "w": "ancient",
+     "f": 238
+    },
+    {
+     "w": "Madurai,",
+     "f": 254
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "a poor merchant named Kovalan tries to sell",
+   "t0": 8.968,
+   "t1": 11.62,
+   "f0": 269,
+   "f1": 349,
+   "words": [
+    {
+     "w": "a",
+     "f": 269
+    },
+    {
+     "w": "poor",
+     "f": 271
+    },
+    {
+     "w": "merchant",
+     "f": 280
+    },
+    {
+     "w": "named",
+     "f": 298
+    },
+    {
+     "w": "Kovalan",
+     "f": 309
+    },
+    {
+     "w": "tries",
+     "f": 324
+    },
+    {
+     "w": "to",
+     "f": 335
+    },
+    {
+     "w": "sell",
+     "f": 340
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "his wife's gold anklet to clear his debts.",
+   "t0": 11.62,
+   "t1": 14.05,
+   "f0": 349,
+   "f1": 422,
+   "words": [
+    {
+     "w": "his",
+     "f": 349
+    },
+    {
+     "w": "wife's",
+     "f": 355
+    },
+    {
+     "w": "gold",
+     "f": 366
+    },
+    {
+     "w": "anklet",
+     "f": 375
+    },
+    {
+     "w": "to",
+     "f": 388
+    },
+    {
+     "w": "clear",
+     "f": 393
+    },
+    {
+     "w": "his",
+     "f": 404
+    },
+    {
+     "w": "debts.",
+     "f": 410
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "But the royal goldsmith frames him,",
+   "t0": 14.6,
+   "t1": 16.643,
+   "f0": 438,
+   "f1": 499,
+   "words": [
+    {
+     "w": "But",
+     "f": 438
+    },
+    {
+     "w": "the",
+     "f": 444
+    },
+    {
+     "w": "royal",
+     "f": 451
+    },
+    {
+     "w": "goldsmith",
+     "f": 461
+    },
+    {
+     "w": "frames",
+     "f": 480
+    },
+    {
+     "w": "him,",
+     "f": 493
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "claiming he stole the Queen's identical jewel.",
+   "t0": 16.643,
+   "t1": 19.32,
+   "f0": 499,
+   "f1": 580,
+   "words": [
+    {
+     "w": "claiming",
+     "f": 499
+    },
+    {
+     "w": "he",
+     "f": 516
+    },
+    {
+     "w": "stole",
+     "f": 520
+    },
+    {
+     "w": "the",
+     "f": 531
+    },
+    {
+     "w": "Queen's",
+     "f": 537
+    },
+    {
+     "w": "identical",
+     "f": 550
+    },
+    {
+     "w": "jewel.",
+     "f": 569
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "Without a trial,",
+   "t0": 19.87,
+   "t1": 20.862,
+   "f0": 596,
+   "f1": 626,
+   "words": [
+    {
+     "w": "Without",
+     "f": 596
+    },
+    {
+     "w": "a",
+     "f": 612
+    },
+    {
+     "w": "trial,",
+     "f": 614
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "the Pandyan King orders Kovalan's execution on the spot.",
+   "t0": 20.862,
+   "t1": 24.37,
+   "f0": 626,
+   "f1": 731,
+   "words": [
+    {
+     "w": "the",
+     "f": 626
+    },
+    {
+     "w": "Pandyan",
+     "f": 633
+    },
+    {
+     "w": "King",
+     "f": 649
+    },
+    {
+     "w": "orders",
+     "f": 658
+    },
+    {
+     "w": "Kovalan's",
+     "f": 672
+    },
+    {
+     "w": "execution",
+     "f": 690
+    },
+    {
+     "w": "on",
+     "f": 711
+    },
+    {
+     "w": "the",
+     "f": 715
+    },
+    {
+     "w": "spot.",
+     "f": 722
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "When the news reaches his wife,",
+   "t0": 25.47,
+   "t1": 27.675,
+   "f0": 764,
+   "f1": 830,
+   "words": [
+    {
+     "w": "When",
+     "f": 764
+    },
+    {
+     "w": "the",
+     "f": 775
+    },
+    {
+     "w": "news",
+     "f": 783
+    },
+    {
+     "w": "reaches",
+     "f": 793
+    },
+    {
+     "w": "his",
+     "f": 812
+    },
+    {
+     "w": "wife,",
+     "f": 820
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "Kannagi, grief turns into fury.",
+   "t0": 27.675,
+   "t1": 29.88,
+   "f0": 830,
+   "f1": 896,
+   "words": [
+    {
+     "w": "Kannagi,",
+     "f": 830
+    },
+    {
+     "w": "grief",
+     "f": 849
+    },
+    {
+     "w": "turns",
+     "f": 862
+    },
+    {
+     "w": "into",
+     "f": 875
+    },
+    {
+     "w": "fury.",
+     "f": 886
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "She marches straight into the royal court,",
+   "t0": 30.43,
+   "t1": 33.074,
+   "f0": 913,
+   "f1": 992,
+   "words": [
+    {
+     "w": "She",
+     "f": 913
+    },
+    {
+     "w": "marches",
+     "f": 920
+    },
+    {
+     "w": "straight",
+     "f": 936
+    },
+    {
+     "w": "into",
+     "f": 954
+    },
+    {
+     "w": "the",
+     "f": 963
+    },
+    {
+     "w": "royal",
+     "f": 970
+    },
+    {
+     "w": "court,",
+     "f": 981
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "tears streaking her face, demanding justice.",
+   "t0": 33.074,
+   "t1": 35.87,
+   "f0": 992,
+   "f1": 1076,
+   "words": [
+    {
+     "w": "tears",
+     "f": 992
+    },
+    {
+     "w": "streaking",
+     "f": 1004
+    },
+    {
+     "w": "her",
+     "f": 1024
+    },
+    {
+     "w": "face,",
+     "f": 1031
+    },
+    {
+     "w": "demanding",
+     "f": 1040
+    },
+    {
+     "w": "justice.",
+     "f": 1060
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "Before the assembly, she shatters her remaining anklet.",
+   "t0": 36.97,
+   "t1": 40.13,
+   "f0": 1109,
+   "f1": 1204,
+   "words": [
+    {
+     "w": "Before",
+     "f": 1109
+    },
+    {
+     "w": "the",
+     "f": 1121
+    },
+    {
+     "w": "assembly,",
+     "f": 1128
+    },
+    {
+     "w": "she",
+     "f": 1144
+    },
+    {
+     "w": "shatters",
+     "f": 1150
+    },
+    {
+     "w": "her",
+     "f": 1167
+    },
+    {
+     "w": "remaining",
+     "f": 1173
+    },
+    {
+     "w": "anklet.",
+     "f": 1192
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 8,
+   "text": "Out spill fiery red rubies.",
+   "t0": 40.68,
+   "t1": 42.74,
+   "f0": 1220,
+   "f1": 1282,
+   "words": [
+    {
+     "w": "Out",
+     "f": 1220
+    },
+    {
+     "w": "spill",
+     "f": 1229
+    },
+    {
+     "w": "fiery",
+     "f": 1243
+    },
+    {
+     "w": "red",
+     "f": 1257
+    },
+    {
+     "w": "rubies.",
+     "f": 1265
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 9,
+   "text": "The King turns pale...",
+   "t0": 43.29,
+   "t1": 44.58,
+   "f0": 1299,
+   "f1": 1337,
+   "words": [
+    {
+     "w": "The",
+     "f": 1299
+    },
+    {
+     "w": "King",
+     "f": 1306
+    },
+    {
+     "w": "turns",
+     "f": 1316
+    },
+    {
+     "w": "pale...",
+     "f": 1328
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 10,
+   "text": "the Queenâs stolen anklet was filled with pearls.",
+   "t0": 45.48,
+   "t1": 48.46,
+   "f0": 1364,
+   "f1": 1454,
+   "words": [
+    {
+     "w": "the",
+     "f": 1364
+    },
+    {
+     "w": "Queenâs",
+     "f": 1371
+    },
+    {
+     "w": "stolen",
+     "f": 1386
+    },
+    {
+     "w": "anklet",
+     "f": 1399
+    },
+    {
+     "w": "was",
+     "f": 1412
+    },
+    {
+     "w": "filled",
+     "f": 1419
+    },
+    {
+     "w": "with",
+     "f": 1432
+    },
+    {
+     "w": "pearls.",
+     "f": 1441
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 11,
+   "text": "Realizing he murdered an innocent man for a lie,",
+   "t0": 49.56,
+   "t1": 52.162,
+   "f0": 1487,
+   "f1": 1565,
+   "words": [
+    {
+     "w": "Realizing",
+     "f": 1487
+    },
+    {
+     "w": "he",
+     "f": 1505
+    },
+    {
+     "w": "murdered",
+     "f": 1509
+    },
+    {
+     "w": "an",
+     "f": 1525
+    },
+    {
+     "w": "innocent",
+     "f": 1529
+    },
+    {
+     "w": "man",
+     "f": 1545
+    },
+    {
+     "w": "for",
+     "f": 1551
+    },
+    {
+     "w": "a",
+     "f": 1557
+    },
+    {
+     "w": "lie,",
+     "f": 1559
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 11,
+   "text": "the King collapses from",
+   "t0": 52.162,
+   "t1": 53.496,
+   "f0": 1565,
+   "f1": 1605,
+   "words": [
+    {
+     "w": "the",
+     "f": 1565
+    },
+    {
+     "w": "King",
+     "f": 1571
+    },
+    {
+     "w": "collapses",
+     "f": 1579
+    },
+    {
+     "w": "from",
+     "f": 1597
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 11,
+   "text": "his throne and dies of shame.",
+   "t0": 53.496,
+   "t1": 55.03,
+   "f0": 1605,
+   "f1": 1651,
+   "words": [
+    {
+     "w": "his",
+     "f": 1605
+    },
+    {
+     "w": "throne",
+     "f": 1611
+    },
+    {
+     "w": "and",
+     "f": 1623
+    },
+    {
+     "w": "dies",
+     "f": 1629
+    },
+    {
+     "w": "of",
+     "f": 1637
+    },
+    {
+     "w": "shame.",
+     "f": 1641
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 12,
+   "text": "The Queen perishes by his side.",
+   "t0": 55.58,
+   "t1": 57.62,
+   "f0": 1667,
+   "f1": 1729,
+   "words": [
+    {
+     "w": "The",
+     "f": 1667
+    },
+    {
+     "w": "Queen",
+     "f": 1675
+    },
+    {
+     "w": "perishes",
+     "f": 1687
+    },
+    {
+     "w": "by",
+     "f": 1707
+    },
+    {
+     "w": "his",
+     "f": 1711
+    },
+    {
+     "w": "side.",
+     "f": 1719
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 13,
+   "text": "Yet Kannagiâs wrath is unquenched.",
+   "t0": 58.72,
+   "t1": 61.12,
+   "f0": 1762,
+   "f1": 1834,
+   "words": [
+    {
+     "w": "Yet",
+     "f": 1762
+    },
+    {
+     "w": "Kannagiâs",
+     "f": 1769
+    },
+    {
+     "w": "wrath",
+     "f": 1791
+    },
+    {
+     "w": "is",
+     "f": 1804
+    },
+    {
+     "w": "unquenched.",
+     "f": 1809
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 14,
+   "text": "She twists off her left breast,",
+   "t0": 61.67,
+   "t1": 63.618,
+   "f0": 1850,
+   "f1": 1909,
+   "words": [
+    {
+     "w": "She",
+     "f": 1850
+    },
+    {
+     "w": "twists",
+     "f": 1857
+    },
+    {
+     "w": "off",
+     "f": 1871
+    },
+    {
+     "w": "her",
+     "f": 1878
+    },
+    {
+     "w": "left",
+     "f": 1885
+    },
+    {
+     "w": "breast,",
+     "f": 1895
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 14,
+   "text": "hurls it at the city,",
+   "t0": 63.618,
+   "t1": 64.865,
+   "f0": 1909,
+   "f1": 1946,
+   "words": [
+    {
+     "w": "hurls",
+     "f": 1909
+    },
+    {
+     "w": "it",
+     "f": 1920
+    },
+    {
+     "w": "at",
+     "f": 1925
+    },
+    {
+     "w": "the",
+     "f": 1930
+    },
+    {
+     "w": "city,",
+     "f": 1937
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 14,
+   "text": "and curses Madurai to burn.",
+   "t0": 64.865,
+   "t1": 66.58,
+   "f0": 1946,
+   "f1": 1997,
+   "words": [
+    {
+     "w": "and",
+     "f": 1946
+    },
+    {
+     "w": "curses",
+     "f": 1953
+    },
+    {
+     "w": "Madurai",
+     "f": 1967
+    },
+    {
+     "w": "to",
+     "f": 1983
+    },
+    {
+     "w": "burn.",
+     "f": 1988
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 15,
+   "text": "Power without justice...",
+   "t0": 67.68,
+   "t1": 68.99,
+   "f0": 2030,
+   "f1": 2070,
+   "words": [
+    {
+     "w": "Power",
+     "f": 2030
+    },
+    {
+     "w": "without",
+     "f": 2041
+    },
+    {
+     "w": "justice...",
+     "f": 2055
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 16,
+   "text": "turns even the innocent into a consuming fire.",
+   "t0": 69.89,
+   "t1": 72.56,
+   "f0": 2097,
+   "f1": 2177,
+   "words": [
+    {
+     "w": "turns",
+     "f": 2097
+    },
+    {
+     "w": "even",
+     "f": 2107
+    },
+    {
+     "w": "the",
+     "f": 2116
+    },
+    {
+     "w": "innocent",
+     "f": 2122
+    },
+    {
+     "w": "into",
+     "f": 2139
+    },
+    {
+     "w": "a",
+     "f": 2147
+    },
+    {
+     "w": "consuming",
+     "f": 2149
+    },
+    {
+     "w": "fire.",
+     "f": 2168
+    }
+   ]
+  }
+ ]
+}
