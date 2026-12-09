@@ -2,9 +2,11 @@ name: NotebookLM short (auto topic)
 
 # Fully automatic: an LLM looks at the shorts already on the videos branch (nlm.json) and picks a fresh topic in a genre
 # not used lately (science, technology, ai, space, physics; falls back to a random unpublished topic from
-# pipeline/notebooklm/topics.json when no LLM key is set), lets NotebookLM research it on the web, generates a 9:16
-# Video Overview and publishes it to the videos branch under nlm/. Independent of the other workflows: own scripts
-# (pipeline/notebooklm/), own index (nlm.json), own folder.
+# pipeline/notebooklm/topics.json when no LLM key is set), lets NotebookLM research it on the web, generates a
+# Video Overview and publishes it to the videos branch under nlm/. Default look: a 16:9 "brief" in a hand-drawn
+# stick-figure style (NotebookLM's own vertical "short" format cannot be styled), re-framed to 9:16 by
+# pipeline/notebooklm/reframe_vertical.py (whiteboard panel + the hook question above it). Independent of the other
+# workflows: own scripts (pipeline/notebooklm/), own index (nlm.json), own folder.
 # Jobs: precheck (token present + works, quota, leftover notebooks) -> make -> publish -> upload (reusable workflow
 # upload-video.yml: YouTube Short / Instagram Reel for every account whose secrets are set; it can also be run by
 # hand for an already-published video; see dashboard/content/docs/notebooklm.md).
@@ -44,17 +46,26 @@ on:
         default: fast
         options: [fast, deep]
       format:
-        description: 'Video Overview format: short = ~60 s vertical 9:16; explainer / cinematic = 16:9'
+        description: 'Video Overview format: brief (~1 min) / explainer (~2 min) = 16:9, re-framed to 9:16 below; short = NotebookLM''s own ~60 s vertical, fixed style; cinematic = 16:9 Veo footage'
         required: true
         type: choice
-        default: short
-        options: [short, explainer, cinematic]
+        default: brief
+        options: [brief, explainer, short, cinematic]
       style:
-        description: 'Visual style (explainer only; ignored for short / cinematic)'
+        description: 'Visual style (brief / explainer only; custom = the style_prompt below, stick figures by default; ignored for short / cinematic)'
         required: true
         type: choice
-        default: auto
-        options: [auto, classic, whiteboard, kawaii, anime, watercolor, retro-print, heritage, paper-craft]
+        default: custom
+        options: [custom, auto, classic, whiteboard, kawaii, anime, watercolor, retro-print, heritage, paper-craft]
+      style_prompt:
+        description: 'Custom style text for style = custom (empty = the stick-figure default, STICK_STYLE below)'
+        required: false
+        type: string
+      reframe:
+        description: 'Re-frame a 16:9 video to 9:16 (whiteboard panel + hook question); off = keep it 16:9'
+        required: true
+        type: boolean
+        default: true
       publish:
         description: 'Publish to the videos branch (off = artifact only)'
         required: true
@@ -106,8 +117,12 @@ env:
   # at all the pick falls back to a random unpublished topic from topics.json. Set a provider name to force one.
   PROVIDER: auto
   RESEARCH_MODE: ${{ inputs.research_mode || 'fast' }}
-  FORMAT: ${{ inputs.format || 'short' }}
-  STYLE: ${{ inputs.style || 'auto' }}
+  FORMAT: ${{ inputs.format || 'brief' }}
+  STYLE: ${{ inputs.style || 'custom' }}
+  STYLE_PROMPT: ${{ inputs.style_prompt || '' }}
+  # Default custom style (style = custom with an empty style_prompt): the stick-figure whiteboard look.
+  STICK_STYLE: "Hand-drawn stick figure animation: simple black-outline stick figures with round heads and expressive poses acting out every idea on a clean white background, thick marker strokes, a few bold flat accent colours (blue, red, yellow) for key objects, doodle arrows and labels, playful whiteboard-explainer energy."
+  REFRAME: ${{ inputs.reframe == false && '' || '1' }}
   KEEP_NOTEBOOK: ${{ inputs.keep_notebook == true && '1' || '' }}
   TRIM_OUTRO: ${{ inputs.trim_outro == false && '' || '1' }}
   # Seconds cut from the end when the end card cannot be detected (0 = leave the video as is).
@@ -298,9 +313,9 @@ jobs:
         with: { python-version: '3.12' }
       - name: ffmpeg (preinstalled on ubuntu-latest, apt fallback)
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
-      - name: Install notebooklm-py (+ requests for the LLM topic pick)
+      - name: Install notebooklm-py (+ requests for the LLM topic pick, pillow for the 9:16 re-frame)
         run: |
-          pip install -q "notebooklm-py[headless]" requests
+          pip install -q "notebooklm-py[headless]" requests pillow
           notebooklm --version
 
       - name: Authenticate (master token -> session)
@@ -363,9 +378,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          prompt="Make this for a general YouTube Shorts audience about the topic: ${{ steps.pick.outputs.topic }}. Follow this exact three-part structure. PART 1 - HOOK (first 3 seconds): open by asking the audience one short, intriguing question about the topic, for example 'Have you ever wondered...' or 'What if...'. Do not start with a statement or a title. PART 2 - EXPLANATION: answer that question clearly and step by step in simple everyday language, one idea at a time, with a concrete example or comparison, so a beginner fully understands it. PART 3 - CLOSING (last few seconds): give a one-line takeaway, then end by speaking this call to action word for word: '$CTA_LINE'. Keep the whole thing conversational and energetic."
+          prompt="Make this for a general YouTube Shorts audience about the topic: ${{ steps.pick.outputs.topic }}. Follow this exact three-part structure. PART 1 - HOOK (first 3 seconds): open by asking the audience one short, intriguing question about the topic, for example 'Have you ever wondered...' or 'What if...'. Do not start with a statement or a title. PART 2 - EXPLANATION: answer that question clearly and step by step in simple everyday language, one idea at a time, with a concrete example or comparison, so a beginner fully understands it. PART 3 - CLOSING (last few seconds): give a one-line takeaway, then end by speaking this call to action word for word: '$CTA_LINE'. Keep the whole thing conversational and energetic, about 60 to 90 seconds."
           args=(--format "$FORMAT" --wait --timeout 2400 --retry 3 --json)
-          if [ "$FORMAT" = "explainer" ]; then args+=(--style "$STYLE"); fi
+          # short and cinematic have a fixed look; brief / explainer take a style, custom = free text
+          case "$FORMAT" in
+            brief|explainer)
+              args+=(--style "$STYLE")
+              if [ "$STYLE" = custom ]; then args+=(--style-prompt "${STYLE_PROMPT:-$STICK_STYLE}"); fi ;;
+          esac
+          echo "format $FORMAT, style ${STYLE} ${STYLE_PROMPT:+(custom prompt)}"
           set -o pipefail
           # RateLimitError on CREATE_ARTIFACT = the account's daily Video Overview quota is used up; retrying for minutes cannot help,
           # and it is not a fault: the run cancels itself (reason in the summary) and the next 30-minute slot tries again
@@ -411,6 +432,31 @@ jobs:
               print(f"- {r['input_duration']} s -> {r['output_duration']} s (removed {r['removed']} s at {r['cut_at']} s)")
           PY
 
+      - name: Title + description (ask NotebookLM)
+        run: |
+          notebooklm ask --json "Return ONLY a JSON object with keys title (catchy YouTube Shorts title phrased as a question, max 60 characters, sentence case: capitalise only the first word and proper nouns), description (2 sentences explaining what the viewer will learn, followed by this exact sentence: 'Subscribe and follow us for more.') and hashtags (array of 12 lowercase single-word tags without #, most relevant first)." > ask.json \
+            || echo '{}' > ask.json
+
+      - name: Re-frame 16:9 to 9:16 (whiteboard panel + hook question)
+        env:
+          TOPIC: ${{ steps.pick.outputs.topic }}
+        run: |
+          IFS=, read -r w h < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 final/reel.mp4); h=${h%$'\r'}
+          if [ -z "$REFRAME" ] || [ "$w" -le "$h" ]; then echo "kept ${w}x${h} (reframe ${REFRAME:-off})"; exit 0; fi
+          # hook line above the video: the asked title (a question) when it is usable, else the topic
+          title=$(python - <<'PY'
+          import os, re, sys
+          sys.path.insert(0, 'pipeline/notebooklm')
+          from make_meta import load, find_text, parse_answer
+          t = str(parse_answer(find_text(load('ask.json') or {})).get('title') or '')
+          t = re.sub(r'#\w+', '', t).strip(' "\'\u201c\u201d')
+          print(t if 8 <= len(t) <= 70 else os.environ['TOPIC'])
+          PY
+          )
+          python pipeline/notebooklm/reframe_vertical.py --in final/reel.mp4 --out work/vertical.mp4 --title "$title"
+          mv work/vertical.mp4 final/reel.mp4
+          echo "- re-framed ${w}x${h} -> 1080x1920, hook: $title" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Thumbnail + metadata
         id: probe
         run: |
@@ -418,8 +464,6 @@ jobs:
           echo "duration=$dur" >> "$GITHUB_OUTPUT"
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 final/reel.mp4
           ffmpeg -v error -y -ss 1 -i final/reel.mp4 -frames:v 1 -q:v 3 final/thumb.jpg
-          notebooklm ask --json "Return ONLY a JSON object with keys title (catchy YouTube Shorts title phrased as a question, max 60 characters), description (2 sentences explaining what the viewer will learn, followed by this exact sentence: 'Subscribe and follow us for more.') and hashtags (array of 12 lowercase single-word tags without #, most relevant first)." > ask.json \
-            || echo '{}' > ask.json
           python pipeline/notebooklm/make_meta.py --topic "${{ steps.pick.outputs.topic }}" --genre "${{ steps.pick.outputs.genre }}" \
             --slug "${{ steps.pick.outputs.slug }}" --format "$FORMAT" --ask ask.json --sources sources.json --notebook "${{ steps.nb.outputs.id }}" \
             --cta "$CTA_LINE" --out final/meta.json
@@ -487,7 +531,7 @@ jobs:
             echo
             echo "- Genre: ${{ needs.make.outputs.genre }}"
             echo "- Topic: ${{ needs.make.outputs.topic }} (picked by ${{ needs.make.outputs.picked }})"
-            echo "- Length: ${{ needs.make.outputs.duration }} s, format: $FORMAT"
+            echo "- Length: ${{ needs.make.outputs.duration }} s, format: $FORMAT, style: $STYLE"
             echo
             echo "| Download | Link |"; echo "|---|---|"
             echo "| Video | [$dir/reel.mp4]($raw/reel.mp4) |"

@@ -5,8 +5,10 @@ Twice a day (due 7:00 am and 3:00 pm IST, tried every 15 to 30 minutes until pub
 - asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`) and rotating the genres
   (science, technology, ai, space, physics); with no LLM key it picks a random unused topic from `topics.json`
 - lets NotebookLM research it on the web
-- makes a 60 s vertical video: question hook, clear explanation, "subscribe and follow us" line
+- makes a ~1 min video in a hand-drawn stick-figure whiteboard style: question hook, clear explanation, "subscribe and follow us" line
 - cuts the NotebookLM end card
+- re-frames it to 9:16: NotebookLM styles only its 16:9 formats, so the video is laid into a vertical whiteboard
+  canvas with the title question above it (`pipeline/notebooklm/reframe_vertical.py`)
 - writes a title, description and hashtags
 - saves everything to the `videos` branch under `nlm/`
 - uploads to every YouTube and Instagram account you configured (optional)
@@ -206,8 +208,10 @@ Actions tab > NotebookLM short > Run workflow.
 | genre | auto | science, technology, ai, space, physics (auto = the LLM rotates them) |
 | topic | empty | exact topic instead of the LLM pick |
 | research_mode | fast | fast, deep |
-| format | short | short (9:16), explainer, cinematic (16:9) |
-| style | auto | explainer only |
+| format | brief | brief (~1 min) and explainer (~2 min) are 16:9 and get re-framed to 9:16; short = NotebookLM's own ~60 s vertical (fixed style, no re-frame); cinematic = 16:9 Veo footage |
+| style | custom | brief / explainer only; custom = `style_prompt` (empty = the stick-figure default `STICK_STYLE` in the workflow file); or auto, classic, whiteboard, kawaii, anime, watercolor, retro-print, heritage, paper-craft |
+| style_prompt | empty | free text describing the look, used with style = custom |
+| reframe | true | false = keep a 16:9 video as it is (uploads as a landscape video) |
 | publish | true | false = skip the videos branch; uploads still run unless upload = off (artifact-only test: publish false AND upload off) |
 | keep_notebook | false | true = keep notebook in NotebookLM |
 | upload | auto | off = skip all uploads |
@@ -217,6 +221,7 @@ Actions tab > NotebookLM short > Run workflow.
 Change the wording:
 
 - Closing line: `CTA_LINE` in `.github/workflows/notebooklm-short.yml`
+- Stick-figure look: `STICK_STYLE` in the same file (or pass `style_prompt` for one run); the 9:16 canvas (paper tone, marker font Kalam, highlighter colour, panel position) lives in `pipeline/notebooklm/reframe_vertical.py`
 - End card trim fallback seconds: `OUTRO_TRIM` in the same file
 - Topic picker: `PROVIDER` in the same file; genres and the topic prompt in `pick_topic.py`; fallback list `topics.json`
 
@@ -228,7 +233,7 @@ Change the wording:
 |---|---|
 | Guard | scheduled runs only: skips everything unless a short that is due by now (`DUE_UTC`: 7:00 am / 3:00 pm IST, counted per UTC day) is still missing, so the 30-minute slots keep trying until the short is published and do nothing afterwards |
 | Precheck | at least one upload account (YouTube or Instagram) eligible for group `nlm`, otherwise the run cancels itself here, grey **Cancelled** with the reason in the summary (skipped for manual `upload=off` runs); token present and valid, NotebookLM quota (exhausted = same cancel, not a failure), deletes leftover notebooks whose title is a `topics.json` topic (the make job deletes its own notebook even when it fails, so leftovers are rare; one left by a killed run with an LLM topic is listed as KEEP and can be deleted by hand) |
-| Make | topic (LLM, checked against `nlm.json` for repeats; `topics.json` without a key), research, video (daily Video Overview quota reached = run cancels itself, reason in the summary), trim, thumbnail, captions |
+| Make | topic (LLM, checked against `nlm.json` for repeats; `topics.json` without a key), research, video (daily Video Overview quota reached = run cancels itself, reason in the summary), trim, title/description, 9:16 re-frame, thumbnail, captions |
 | Publish | copies to `videos` branch, updates `nlm.json` |
 | Upload | calls `upload-video.yml` with group `nlm`: detects accounts, one job per account (`instagram / user1` ...); each upload is tried 3 times |
 | Report | on failure opens (or comments on) one issue labelled `pipeline-failure` with the run link; the next good run closes it. Not run for a cancelled run: the expected stops above are not failures |
