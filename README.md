@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-09 | **Why Narasimha Tore Hiranyakashipu on a Doorstep** | Why Narasimha Tore Hiranyakashipu on a Doorstep | 1:12 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-narasimha-tore-hiranyakashipu-on-a-d-129/landscape.mp4) (7 MB) | - | [#129](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48234264116) |
 | 2026-12-08 | **Why Ganga Married King Shantanu on One Condition** | Why Ganga Married King Shantanu on One Condition | 1:01 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-ganga-married-king-shantanu-on-one-c-115/landscape.mp4) (4 MB) | - | [#115](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47968944862) |
 | 2026-12-07 | **Why King Harishchandra Sold His Own Son** | Why King Harishchandra Sold His Own Son | 0:58 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-king-harishchandra-sold-his-own-son-111/shorts.mp4) (6 MB) | [#111](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47797826231) |
 | 2026-12-07 | **Why Shiva Cut Off Brahma's Fifth Head** | Why Shiva Cut Off Brahma's Fifth Head | 0:55 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-shiva-cut-off-brahma-s-fifth-head-110/landscape.mp4) (5 MB) | - | [#110](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/47734043767) |
