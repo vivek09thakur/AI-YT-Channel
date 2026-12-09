@@ -1,5 +1,18 @@
 [
  {
+  "dir": "nlm/why-scars-never-grow-hair-or-sweat-100",
+  "slug": "why-scars-never-grow-hair-or-sweat",
+  "run": "100",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48273554943",
+  "title": "Why Don't Scars Ever Grow Hair or Sweat?",
+  "topic": "Why scars never grow hair or sweat",
+  "genre": "science",
+  "format": "short",
+  "duration": 88.0,
+  "date": "2026-12-09",
+  "reel_bytes": 8045246
+ },
+ {
   "dir": "nlm/how-facial-recognition-maps-your-face-99",
   "slug": "how-facial-recognition-maps-your-face",
   "run": "99",
