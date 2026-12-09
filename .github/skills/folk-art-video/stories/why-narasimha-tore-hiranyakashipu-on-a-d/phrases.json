@@ -1,0 +1,823 @@
+{
+ "fps": 30,
+ "duration": 72.87,
+ "total_frames": 2186,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A demon emperor asked for immortality...",
+   "t0": 0.8,
+   "t1": 3.1,
+   "f0": 24,
+   "f1": 93,
+   "words": [
+    {
+     "w": "A",
+     "f": 24
+    },
+    {
+     "w": "demon",
+     "f": 26
+    },
+    {
+     "w": "emperor",
+     "f": 37
+    },
+    {
+     "w": "asked",
+     "f": 52
+    },
+    {
+     "w": "for",
+     "f": 63
+    },
+    {
+     "w": "immortality...",
+     "f": 69
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "and thought he outsmarted death itself.",
+   "t0": 4.0,
+   "t1": 6.24,
+   "f0": 120,
+   "f1": 187,
+   "words": [
+    {
+     "w": "and",
+     "f": 120
+    },
+    {
+     "w": "thought",
+     "f": 126
+    },
+    {
+     "w": "he",
+     "f": 140
+    },
+    {
+     "w": "outsmarted",
+     "f": 144
+    },
+    {
+     "w": "death",
+     "f": 165
+    },
+    {
+     "w": "itself.",
+     "f": 175
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "Hiranyakashipu demanded a boon: no god,",
+   "t0": 7.34,
+   "t1": 10.315,
+   "f0": 220,
+   "f1": 309,
+   "words": [
+    {
+     "w": "Hiranyakashipu",
+     "f": 220
+    },
+    {
+     "w": "demanded",
+     "f": 259
+    },
+    {
+     "w": "a",
+     "f": 282
+    },
+    {
+     "w": "boon:",
+     "f": 284
+    },
+    {
+     "w": "no",
+     "f": 296
+    },
+    {
+     "w": "god,",
+     "f": 301
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "man, or beast could kill him.",
+   "t0": 10.315,
+   "t1": 12.36,
+   "f0": 309,
+   "f1": 371,
+   "words": [
+    {
+     "w": "man,",
+     "f": 309
+    },
+    {
+     "w": "or",
+     "f": 318
+    },
+    {
+     "w": "beast",
+     "f": 323
+    },
+    {
+     "w": "could",
+     "f": 337
+    },
+    {
+     "w": "kill",
+     "f": 351
+    },
+    {
+     "w": "him.",
+     "f": 362
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "Not inside his palace, nor outside.",
+   "t0": 12.91,
+   "t1": 15.65,
+   "f0": 387,
+   "f1": 470,
+   "words": [
+    {
+     "w": "Not",
+     "f": 387
+    },
+    {
+     "w": "inside",
+     "f": 396
+    },
+    {
+     "w": "his",
+     "f": 414
+    },
+    {
+     "w": "palace,",
+     "f": 423
+    },
+    {
+     "w": "nor",
+     "f": 440
+    },
+    {
+     "w": "outside.",
+     "f": 449
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "Not by day, nor by night.",
+   "t0": 16.2,
+   "t1": 18.46,
+   "f0": 486,
+   "f1": 554,
+   "words": [
+    {
+     "w": "Not",
+     "f": 486
+    },
+    {
+     "w": "by",
+     "f": 497
+    },
+    {
+     "w": "day,",
+     "f": 505
+    },
+    {
+     "w": "nor",
+     "f": 516
+    },
+    {
+     "w": "by",
+     "f": 527
+    },
+    {
+     "w": "night.",
+     "f": 535
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "Not on the earth, nor in the sky.",
+   "t0": 19.01,
+   "t1": 21.21,
+   "f0": 570,
+   "f1": 636,
+   "words": [
+    {
+     "w": "Not",
+     "f": 570
+    },
+    {
+     "w": "on",
+     "f": 579
+    },
+    {
+     "w": "the",
+     "f": 584
+    },
+    {
+     "w": "earth,",
+     "f": 592
+    },
+    {
+     "w": "nor",
+     "f": 606
+    },
+    {
+     "w": "in",
+     "f": 614
+    },
+    {
+     "w": "the",
+     "f": 620
+    },
+    {
+     "w": "sky.",
+     "f": 628
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 6,
+   "text": "Not with a weapon forged by hands.",
+   "t0": 21.76,
+   "t1": 23.94,
+   "f0": 653,
+   "f1": 718,
+   "words": [
+    {
+     "w": "Not",
+     "f": 653
+    },
+    {
+     "w": "with",
+     "f": 660
+    },
+    {
+     "w": "a",
+     "f": 670
+    },
+    {
+     "w": "weapon",
+     "f": 672
+    },
+    {
+     "w": "forged",
+     "f": 687
+    },
+    {
+     "w": "by",
+     "f": 701
+    },
+    {
+     "w": "hands.",
+     "f": 706
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 7,
+   "text": "He thought every doorway of fate was shut.",
+   "t0": 25.04,
+   "t1": 27.26,
+   "f0": 751,
+   "f1": 818,
+   "words": [
+    {
+     "w": "He",
+     "f": 751
+    },
+    {
+     "w": "thought",
+     "f": 755
+    },
+    {
+     "w": "every",
+     "f": 769
+    },
+    {
+     "w": "doorway",
+     "f": 779
+    },
+    {
+     "w": "of",
+     "f": 792
+    },
+    {
+     "w": "fate",
+     "f": 796
+    },
+    {
+     "w": "was",
+     "f": 804
+    },
+    {
+     "w": "shut.",
+     "f": 810
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 8,
+   "text": "Until twilight bleeds across the sky...",
+   "t0": 28.36,
+   "t1": 30.61,
+   "f0": 851,
+   "f1": 918,
+   "words": [
+    {
+     "w": "Until",
+     "f": 851
+    },
+    {
+     "w": "twilight",
+     "f": 862
+    },
+    {
+     "w": "bleeds",
+     "f": 879
+    },
+    {
+     "w": "across",
+     "f": 892
+    },
+    {
+     "w": "the",
+     "f": 905
+    },
+    {
+     "w": "sky...",
+     "f": 912
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 9,
+   "text": "neither day nor night.",
+   "t0": 31.51,
+   "t1": 32.97,
+   "f0": 945,
+   "f1": 989,
+   "words": [
+    {
+     "w": "neither",
+     "f": 945
+    },
+    {
+     "w": "day",
+     "f": 962
+    },
+    {
+     "w": "nor",
+     "f": 970
+    },
+    {
+     "w": "night.",
+     "f": 977
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 10,
+   "text": "A pillar bursts into splinters.",
+   "t0": 34.07,
+   "t1": 36.04,
+   "f0": 1022,
+   "f1": 1081,
+   "words": [
+    {
+     "w": "A",
+     "f": 1022
+    },
+    {
+     "w": "pillar",
+     "f": 1024
+    },
+    {
+     "w": "bursts",
+     "f": 1038
+    },
+    {
+     "w": "into",
+     "f": 1052
+    },
+    {
+     "w": "splinters.",
+     "f": 1061
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 11,
+   "text": "Out steps a nightmare of divine fury: Narasimha.",
+   "t0": 36.59,
+   "t1": 40.02,
+   "f0": 1098,
+   "f1": 1201,
+   "words": [
+    {
+     "w": "Out",
+     "f": 1098
+    },
+    {
+     "w": "steps",
+     "f": 1106
+    },
+    {
+     "w": "a",
+     "f": 1119
+    },
+    {
+     "w": "nightmare",
+     "f": 1121
+    },
+    {
+     "w": "of",
+     "f": 1145
+    },
+    {
+     "w": "divine",
+     "f": 1150
+    },
+    {
+     "w": "fury:",
+     "f": 1166
+    },
+    {
+     "w": "Narasimha.",
+     "f": 1177
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 12,
+   "text": "Half-man, half-lion...",
+   "t0": 40.57,
+   "t1": 42.27,
+   "f0": 1217,
+   "f1": 1268,
+   "words": [
+    {
+     "w": "Half-man,",
+     "f": 1217
+    },
+    {
+     "w": "half-lion...",
+     "f": 1241
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 13,
+   "text": "beast nor human.",
+   "t0": 43.17,
+   "t1": 44.39,
+   "f0": 1295,
+   "f1": 1332,
+   "words": [
+    {
+     "w": "beast",
+     "f": 1295
+    },
+    {
+     "w": "nor",
+     "f": 1309
+    },
+    {
+     "w": "human.",
+     "f": 1318
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 14,
+   "text": "He drags the tyrant to the threshold...",
+   "t0": 45.49,
+   "t1": 47.5,
+   "f0": 1365,
+   "f1": 1425,
+   "words": [
+    {
+     "w": "He",
+     "f": 1365
+    },
+    {
+     "w": "drags",
+     "f": 1369
+    },
+    {
+     "w": "the",
+     "f": 1379
+    },
+    {
+     "w": "tyrant",
+     "f": 1385
+    },
+    {
+     "w": "to",
+     "f": 1397
+    },
+    {
+     "w": "the",
+     "f": 1401
+    },
+    {
+     "w": "threshold...",
+     "f": 1407
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 15,
+   "text": "neither inside the hall nor outside in the yard.",
+   "t0": 48.4,
+   "t1": 51.37,
+   "f0": 1452,
+   "f1": 1541,
+   "words": [
+    {
+     "w": "neither",
+     "f": 1452
+    },
+    {
+     "w": "inside",
+     "f": 1468
+    },
+    {
+     "w": "the",
+     "f": 1482
+    },
+    {
+     "w": "hall",
+     "f": 1489
+    },
+    {
+     "w": "nor",
+     "f": 1498
+    },
+    {
+     "w": "outside",
+     "f": 1505
+    },
+    {
+     "w": "in",
+     "f": 1521
+    },
+    {
+     "w": "the",
+     "f": 1525
+    },
+    {
+     "w": "yard.",
+     "f": 1532
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 16,
+   "text": "He heaves him onto his lap...",
+   "t0": 52.47,
+   "t1": 53.9,
+   "f0": 1574,
+   "f1": 1617,
+   "words": [
+    {
+     "w": "He",
+     "f": 1574
+    },
+    {
+     "w": "heaves",
+     "f": 1578
+    },
+    {
+     "w": "him",
+     "f": 1590
+    },
+    {
+     "w": "onto",
+     "f": 1597
+    },
+    {
+     "w": "his",
+     "f": 1605
+    },
+    {
+     "w": "lap...",
+     "f": 1611
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 17,
+   "text": "neither earth nor sky.",
+   "t0": 54.8,
+   "t1": 56.41,
+   "f0": 1644,
+   "f1": 1692,
+   "words": [
+    {
+     "w": "neither",
+     "f": 1644
+    },
+    {
+     "w": "earth",
+     "f": 1663
+    },
+    {
+     "w": "nor",
+     "f": 1676
+    },
+    {
+     "w": "sky.",
+     "f": 1684
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 18,
+   "text": "No blades.",
+   "t0": 56.96,
+   "t1": 57.98,
+   "f0": 1709,
+   "f1": 1739,
+   "words": [
+    {
+     "w": "No",
+     "f": 1709
+    },
+    {
+     "w": "blades.",
+     "f": 1716
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 19,
+   "text": "No bows.",
+   "t0": 58.53,
+   "t1": 59.51,
+   "f0": 1756,
+   "f1": 1785,
+   "words": [
+    {
+     "w": "No",
+     "f": 1756
+    },
+    {
+     "w": "bows.",
+     "f": 1766
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 20,
+   "text": "Just razor-sharp claws, ripping the arrogant chest wide open.",
+   "t0": 60.06,
+   "t1": 63.84,
+   "f0": 1802,
+   "f1": 1915,
+   "words": [
+    {
+     "w": "Just",
+     "f": 1802
+    },
+    {
+     "w": "razor-sharp",
+     "f": 1811
+    },
+    {
+     "w": "claws,",
+     "f": 1834
+    },
+    {
+     "w": "ripping",
+     "f": 1845
+    },
+    {
+     "w": "the",
+     "f": 1861
+    },
+    {
+     "w": "arrogant",
+     "f": 1868
+    },
+    {
+     "w": "chest",
+     "f": 1886
+    },
+    {
+     "w": "wide",
+     "f": 1897
+    },
+    {
+     "w": "open.",
+     "f": 1906
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 21,
+   "text": "Man builds walls against truth...",
+   "t0": 64.94,
+   "t1": 66.74,
+   "f0": 1948,
+   "f1": 2002,
+   "words": [
+    {
+     "w": "Man",
+     "f": 1948
+    },
+    {
+     "w": "builds",
+     "f": 1954
+    },
+    {
+     "w": "walls",
+     "f": 1967
+    },
+    {
+     "w": "against",
+     "f": 1977
+    },
+    {
+     "w": "truth...",
+     "f": 1992
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 22,
+   "text": "but the divine always finds the crack.",
+   "t0": 67.64,
+   "t1": 69.87,
+   "f0": 2029,
+   "f1": 2096,
+   "words": [
+    {
+     "w": "but",
+     "f": 2029
+    },
+    {
+     "w": "the",
+     "f": 2036
+    },
+    {
+     "w": "divine",
+     "f": 2042
+    },
+    {
+     "w": "always",
+     "f": 2055
+    },
+    {
+     "w": "finds",
+     "f": 2068
+    },
+    {
+     "w": "the",
+     "f": 2079
+    },
+    {
+     "w": "crack.",
+     "f": 2085
+    }
+   ]
+  }
+ ]
+}
