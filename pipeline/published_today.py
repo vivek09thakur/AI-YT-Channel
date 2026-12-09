@@ -4,7 +4,7 @@ each slot does work only while fewer than the current target exist for today (UT
 picked up by the next one and nothing is produced beyond the daily target.
 
 Two sources are read and the HIGHER count wins:
-  1. the index on the videos branch (nlm.json / videos.json / stickman.json / stock.json): entries dated today;
+  1. the index on the videos branch (nlm.json / videos.json / stickman.json): entries dated today;
   2. this workflow's runs created today (Actions API): every other run whose "video made" job (--made-job) succeeded
      or is still running counts as a video, whether or not it ever reached the index.
 Source 2 is the failsafe. On 27 Nov one publish step hung and cron runs never published at all, so the index stayed
@@ -26,7 +26,7 @@ Prints the decision; exit code is always 0.
 import argparse, datetime, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
 # the job that produces the video in each workflow (name as shown in the Actions UI)
-MADE_JOBS = r'^(Research \+ Video Overview|Voice \+ scene code|Fact \+ voice \+ scene code|Script \+ stock footage reel)$'
+MADE_JOBS = r'^(Research \+ Video Overview|Voice \+ scene code|Fact \+ voice \+ scene code)$'
 API = 'https://api.github.com'
 
 
@@ -131,7 +131,7 @@ def main():
                     help='UTC times "HH:MM HH:MM" when the 1st, 2nd, ... video of the day is due; the target becomes the number of these already passed')
     ap.add_argument('--workflow', default=workflow_from_env(),
                     help='workflow file whose runs are cross-checked (default: the running workflow, from GITHUB_WORKFLOW_REF)')
-    ap.add_argument('--made-job', default=MADE_JOBS, help='regex of the job that produces the video (default covers all four workflows)')
+    ap.add_argument('--made-job', default=MADE_JOBS, help='regex of the job that produces the video (default covers all three workflows)')
     ap.add_argument('--today', default='', help='UTC date to evaluate instead of now (testing)')
     a = ap.parse_args()
 

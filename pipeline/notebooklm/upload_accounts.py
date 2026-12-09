@@ -13,7 +13,7 @@ such a workflow as potentially malicious and its scheduled runs never start.
   YT_ACCOUNTS_JSON / IG_ACCOUNTS_JSON                    -> JSON lists, see dashboard/content/docs/overview.md. "enabled": false skips an entry.
 
 Which workflow may use an account (optional): IG_USERn_FOR / YT_USERn_FOR / IG_FOR / YT_FOR / JSON "for" = comma list
-of groups (nlm, story, stickman, facts), e.g. "story" or "nlm,story". Unset or "all" = every workflow. `list --group story` keeps only matching accounts.
+of groups, e.g. "story" or "nlm,story". Unset or "all" = every workflow. `list --group story` keeps only matching accounts.
 
   list   --upload auto|off [--group G] [--platforms youtube,instagram]
                                     print {"matrix": ["platform/key", ...], "count": N, "summary": [...]}

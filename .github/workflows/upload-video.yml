@@ -1,21 +1,20 @@
 name: Upload video (YouTube / Instagram)
 
 # Uploads an already-made video to every configured account (IG_USERn_* / YT_USERn_* secrets) that is allowed
-# for the given group (IG_USERn_FOR / YT_USERn_FOR = "nlm", "story", "stickman", "facts" or a comma list; unset = all workflows).
-# Costs no NotebookLM / LLM quota. Five ways in:
+# for the given group (IG_USERn_FOR / YT_USERn_FOR = "nlm", "story", "stickman" or a comma list; unset = all workflows).
+# Costs no NotebookLM / LLM quota. Four ways in:
 #   - called by notebooklm-short.yml right after a short is made (group nlm, artifact of the same run)
 #   - called by generate-video.yml after a folk-art story is published (group story, shorts.mp4 + landscape.mp4)
 #   - called by generate-stickman-reel.yml after a fact reel is published (group stickman, reel.mp4)
-#   - called by stock-reel.yml after a stock-footage fact reel is published (group facts, reel.mp4)
 #   - run manually (Actions > this workflow > Run workflow) with the folder name on the videos branch,
-#     e.g. nlm/how-do-ai-detectors-spot-deepfake-seams-5, videos/the-birth-of-sati-12, stickman/which-planet-spins-backwards-3
-#     or stock/why-ice-floats-on-water-4 - useful when a previous run made the video but the upload failed or was skipped.
+#     e.g. nlm/how-do-ai-detectors-spot-deepfake-seams-5, videos/the-birth-of-sati-12 or stickman/which-planet-spins-backwards-3 -
+#     useful when a previous run made the video but the upload failed or was skipped.
 
 on:
   workflow_call:
     inputs:
       folder:
-        description: 'Folder on the videos branch (nlm/<slug>-<run>, videos/<slug>-<run>, stickman/<slug>-<run> or stock/<slug>-<run>) holding the video + meta.json'
+        description: 'Folder on the videos branch (nlm/<slug>-<run>, videos/<slug>-<run> or stickman/<slug>-<run>) holding the video + meta.json'
         type: string
         default: ''
       artifact:
@@ -27,7 +26,7 @@ on:
         type: string
         default: reel.mp4
       group:
-        description: 'Which accounts: nlm, story, stickman, facts (accounts whose *_FOR secret does not list it are skipped); empty = all'
+        description: 'Which accounts: nlm, story, stickman (accounts whose *_FOR secret does not list it are skipped); empty = all'
         type: string
         default: ''
       platforms:
@@ -48,7 +47,7 @@ on:
   workflow_dispatch:
     inputs:
       folder:
-        description: 'Folder on the videos branch, e.g. nlm/how-do-ai-detectors-spot-deepfake-seams-5, videos/the-birth-of-sati-12, stickman/which-planet-spins-backwards-3 or stock/why-ice-floats-on-water-4 (see README.md on that branch)'
+        description: 'Folder on the videos branch, e.g. nlm/how-do-ai-detectors-spot-deepfake-seams-5, videos/the-birth-of-sati-12 or stickman/which-planet-spins-backwards-3 (see README.md on that branch)'
         required: true
         type: string
       video:
@@ -58,11 +57,11 @@ on:
         default: reel.mp4
         options: [reel.mp4, shorts.mp4, landscape.mp4]
       group:
-        description: 'Accounts to use: nlm / story / stickman / facts = only accounts whose YT_USERn_FOR / IG_USERn_FOR secret lists that group; all = every account. The run summary shows each account as usern (YT_USERn_NAME / IG_USERn_NAME).'
+        description: 'Accounts to use: nlm / story / stickman = only accounts whose YT_USERn_FOR / IG_USERn_FOR secret lists that group; all = every account. The run summary shows each account as usern (YT_USERn_NAME / IG_USERn_NAME).'
         required: true
         type: choice
         default: all
-        options: [all, nlm, story, stickman, facts]
+        options: [all, nlm, story, stickman]
       platforms:
         description: 'Where to upload'
         required: true

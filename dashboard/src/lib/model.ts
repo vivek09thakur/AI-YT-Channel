@@ -1,5 +1,5 @@
 
-export type Group = "nlm" | "story" | "stickman" | "facts";
+export type Group = "nlm" | "story" | "stickman";
 export type Platform = "youtube" | "instagram";
 
 export type WorkflowDef = {
@@ -31,7 +31,7 @@ function every30(from: string, to: string): string[] {
   return out;
 }
 
-// Two videos a day per workflow: one in the morning (7 to 11 am IST), one in the afternoon (3 to 6 pm IST). The
+// Two videos a day per workflow: one in the morning (7 to 11 am IST), one in the afternoon (3 to 6 pm IST). The three
 // workflows are due 30 minutes apart so their runs and their pushes to the videos branch do not pile up.
 export const WORKFLOWS: WorkflowDef[] = [
   {
@@ -77,23 +77,6 @@ export const WORKFLOWS: WorkflowDef[] = [
     needs: "one LLM key",
     // No upload account for this group yet (YT_USER3 / IG_USER3), so every run cancelled itself. The pause lifts on its
     // own once one is configured; the cron in .github/workflows/generate-stickman-reel.yml still has to be uncommented.
-    pausedUntilAccount: true,
-  },
-  {
-    id: "facts",
-    title: "Fact reel",
-    lane: "Fact",
-    subtitle: "Stock-footage explainer",
-    file: "stock-reel.yml",
-    index: "stock.json",
-    dueIST: ["08:30", "16:30"],
-    slotsIST: [...every30("08:42", "11:12"), ...every30("16:42", "18:12")],
-    windowsIST: [["08:30", "11:30"], ["16:30", "18:30"]],
-    target: 2,
-    video: "reel.mp4",
-    needs: "PIXABAY_API_KEY + one LLM key",
-    // Runs only once an account's *_FOR secret lists `facts` (the Crocodile Explains channel + Instagram account were
-    // tagged `nlm` before); until then every slot would cancel itself, so the trigger and the totals leave it out.
     pausedUntilAccount: true,
   },
 ];
@@ -171,8 +154,6 @@ export const CATALOGUE: { section: string; items: CatalogueItem[] }[] = [
     section: "Generation",
     items: [
       { name: "NOTEBOOKLM_MASTER_TOKEN_JSON", type: "secret", required: "Fact short", what: "NotebookLM login, one line" },
-      { name: "PIXABAY_API_KEY", type: "secret", required: "Fact reel", what: "Pixabay stock footage, free", link: "https://pixabay.com/api/docs/" },
-      { name: "PEXELS_API_KEY", type: "secret", required: "optional", what: "Pexels footage instead of Pixabay (FOOTAGE in stock-reel.yml)", link: "https://www.pexels.com/api/" },
       { name: "GEMINI_API_KEY", type: "secret", required: "one LLM key", what: "Google AI Studio, free", link: "https://aistudio.google.com/apikey" },
       { name: "MISTRAL_API_KEY", type: "secret", required: "one LLM key", what: "Mistral", link: "https://console.mistral.ai/api-keys" },
       { name: "CEREBRAS_API_KEY", type: "secret", required: "one LLM key", what: "Cerebras, free tier", link: "https://cloud.cerebras.ai" },

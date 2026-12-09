@@ -7,8 +7,7 @@ GitHub Actions that make short videos by themselves. Finished files land on the 
 | Workflow | Output | How it runs | Needs |
 |---|---|---|---|
 | NotebookLM short | 60 s vertical explainer on a fresh topic an LLM picks from what was published before (science, technology, ai, space, physics), auto upload to YouTube and Instagram | Daily, due 7:00 am and 3:00 pm IST (tried every 15 to 30 min until published, until 11:00 am / 6:00 pm), 2 a day, or by hand | NOTEBOOKLM_MASTER_TOKEN_JSON + at least one upload account for group `nlm` (LLM key optional: without one topics come from topics.json) |
-| Fact reel (stock footage) | 50-70 s vertical explainer on a fresh topic (same picker as the NotebookLM short, never repeats a topic from either index), narration by Edge TTS, Pixabay stock clips matched by an LLM, word-by-word captions, music; rendered on the runner by [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo), no NotebookLM quota (see [Fact reel](/docs/stock)) | **Paused** until an upload account's `*_FOR` lists `facts`. When resumed: daily, due 8:30 am and 4:30 pm IST (tried every 30 min until published, until 11:30 am / 6:30 pm), 2 a day, or by hand (own topic optional) | PIXABAY_API_KEY + one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `facts` |
-| Upload video | Uploads an already made video from the `videos` branch to every account of a group (no NotebookLM quota) | By hand, or called by the four generation workflows | at least one complete IG_USERn_* or YT_* account |
+| Upload video | Uploads an already made video from the `videos` branch to every account of a group (no NotebookLM quota) | By hand, or called by the three generation workflows | at least one complete IG_USERn_* or YT_* account |
 | Generate story video | 60-80 s standalone folk art story picked from what was published before (never a repeat or a saga continuation), script, 16:9 in the morning and 9:16 in the afternoon (by hand: `formats=shorts`, `landscape` or `both`), captions, auto upload (shorts to YouTube + Instagram, landscape to YouTube) | Daily, due 7:30 am (landscape) and 3:30 pm IST (Short) (tried every 15 to 30 min until published, until 11:00 am / 6:00 pm), 2 a day, or by hand (own topic/script optional) | one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `story` |
 | Generate stickman fact reel | 35 s vertical "did you know" fact with animated stick figures, hook question + answer + why, auto upload | **Paused** until an upload account for group `stickman` exists (see [Stickman fact reel](/docs/stickman#schedule-and-guard)). By hand (own fact/script optional). When resumed: daily, due 8:00 am and 4:00 pm IST, 2 a day | one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `stickman` |
 | Pre-run check only | Probes LLM keys and the TTS voice, checks remaining Actions minutes when BILLING_TOKEN is set | By hand | one LLM key to pass |
@@ -16,9 +15,9 @@ GitHub Actions that make short videos by themselves. Finished files land on the 
 | Cleanup old videos | Deletes videos older than 7 days | Weekly | nothing |
 | Deploy dashboard | Uploads `dashboard/` to Vercel (production) with the Vercel CLI; Vercel's own Git integration is not connected, so bot pushes never reach it | When a push to `main` changes `dashboard/`, or by hand | VERCEL_TOKEN |
 
-A scheduled slot only runs while fewer than 2 videos for today (UTC) exist for that workflow; otherwise the guard job skips it. It counts two ways and takes the higher number: entries in the workflow's index on the `videos` branch (`nlm.json`, `videos.json`, `stickman.json`, `stock.json`) and today's runs of that workflow whose make job succeeded (a video that was made but never reached the index still counts; on 27 Nov one lost publish step let six fact Shorts out in a day). If GitHub's API cannot be read the slot is skipped and the next one retries. Manual runs ignore the guard, except runs started with the `auto` input on (that is how the dashboard's external trigger starts them, see below). A story rendered in both formats counts as one entry. Even when you give your own script, the story and stickman workflows still need an LLM key: the model writes the scene code. The stock-footage fact reel always needs one: the model writes the narration and the footage search terms.
+A scheduled slot only runs while fewer than 2 videos for today (UTC) exist for that workflow; otherwise the guard job skips it. It counts two ways and takes the higher number: entries in the workflow's index on the `videos` branch (`nlm.json`, `videos.json`, `stickman.json`) and today's runs of that workflow whose make job succeeded (a video that was made but never reached the index still counts; on 27 Nov one lost publish step let six fact Shorts out in a day). If GitHub's API cannot be read the slot is skipped and the next one retries. Manual runs ignore the guard, except runs started with the `auto` input on (that is how the dashboard's external trigger starts them, see below). A story rendered in both formats counts as one entry. Even when you give your own script, the story and stickman workflows still need an LLM key: the model writes the scene code.
 
-**If GitHub's cron never fires** (it happens: scheduled runs are simply not created, nothing in the UI says why) the dashboard in `dashboard/` has an endpoint, `/api/trigger`, that Vercel's own scheduler calls every 15 minutes from 7 to 11 am and 3 to 6 pm IST (any other scheduler, such as cron-job.org, can call it too). It reads the same indexes, works out which of the workflows is due right now (same due times as the cron) and starts it through the GitHub API with `auto=true`, so the guard job above still applies. Setup is on the [Dashboard](/docs/dashboard) page.
+**If GitHub's cron never fires** (it happens: scheduled runs are simply not created, nothing in the UI says why) the dashboard in `dashboard/` has an endpoint, `/api/trigger`, that Vercel's own scheduler calls every 15 minutes from 7 to 11 am and 3 to 6 pm IST (any other scheduler, such as cron-job.org, can call it too). It reads the same indexes, works out which of the three workflows is due right now (same due times as the cron) and starts it through the GitHub API with `auto=true`, so the guard job above still applies. Setup is on the [Dashboard](/docs/dashboard) page.
 
 ## Setup
 
@@ -55,7 +54,7 @@ Without upload accounts the workflows still make the videos and publish them to 
 
 ## Which account gets which video
 
-Every workflow uploads with a **group** name: `nlm`, `story`, `stickman` or `facts`. An account is eligible when its `*_FOR` secret lists that group, is unset, or is `all`; a comma list such as `nlm,story` joins several groups. One run makes one video and the same file goes unchanged to every eligible account on that platform. The story workflow makes `landscape.mp4` for the morning story (goes only to eligible YouTube accounts) and `shorts.mp4` for the afternoon one (goes to eligible YouTube and Instagram accounts); by hand, pick `formats=shorts`, `landscape` or `both`.
+Every workflow uploads with a **group** name: `nlm`, `story` or `stickman`. An account is eligible when its `*_FOR` secret lists that group, is unset, or is `all`; a comma list such as `nlm,story` joins several groups. One run makes one video and the same file goes unchanged to every eligible account on that platform. The story workflow makes `landscape.mp4` for the morning story (goes only to eligible YouTube accounts) and `shorts.mp4` for the afternoon one (goes to eligible YouTube and Instagram accounts); by hand, pick `formats=shorts`, `landscape` or `both`.
 
 Each generation workflow checks this in its first job (Pre-run check / Precheck): when the group has no eligible YouTube **and** no eligible Instagram account the run cancels itself there, before any video is made. It shows as grey **Cancelled** (not a red failure, no `pipeline-failure` issue) and the run's summary names the missing secrets under "Run stopped". One account on either platform is enough. The check is skipped only for a manual run with `upload=off` (artifact-only test).
 
@@ -66,15 +65,14 @@ The same applies to the other expected stops: NotebookLM daily video quota used 
 | NotebookLM short | `nlm` | `reel.mp4` | every eligible YT / IG account (`_FOR` lists `nlm`, or unset / `all`) |
 | Generate story video | `story` | `landscape.mp4` (YT video, morning story) or `shorts.mp4` (YT Short + IG Reel, afternoon story); both with manual `formats=both` | every eligible YT / IG account; landscape only to YouTube |
 | Generate stickman fact reel | `stickman` | `reel.mp4` | every eligible YT / IG account (`_FOR` lists `stickman`, or unset / `all`) |
-| Fact reel (stock footage) | `facts` | `reel.mp4` | every eligible YT / IG account (`_FOR` lists `facts`, or unset / `all`) |
 
 Current mapping, as the `*_FOR` secrets. The dashboard's Board draws the live version of this map, with a green dot on each account whose secrets are all set and a red dot where one is still missing (see `TODO.md`):
 
 ```
 YT_USER1_FOR = story      # IExplainHinduism (YouTube)
-YT_USER2_FOR = facts      # crocodile.explains (YouTube); was nlm, use nlm,facts to keep both
+YT_USER2_FOR = nlm        # crocodile.explains (YouTube)
 YT_USER3_FOR = stickman   # third channel (planned)
-IG_USER1_FOR = facts      # crocodile.explains (Instagram); was nlm
+IG_USER1_FOR = nlm        # crocodile.explains (Instagram)
 IG_USER2_FOR = story      # Pauranik Katha (Instagram, planned)
 IG_USER3_FOR = stickman   # facts channel (Instagram, planned)
 ```
@@ -87,9 +85,9 @@ Actions > **Upload video** > Run workflow re-posts a video that is already on th
 
 | Input | Default | What to enter |
 |---|---|---|
-| folder | required | folder on the `videos` branch: `nlm/<slug>-<run>`, `videos/<slug>-<run>`, `stickman/<slug>-<run>` or `stock/<slug>-<run>` (see README.md on that branch); must contain the video and `meta.json` |
+| folder | required | folder on the `videos` branch: `nlm/<slug>-<run>`, `videos/<slug>-<run>` or `stickman/<slug>-<run>` (see README.md on that branch); must contain the video and `meta.json` |
 | video | `reel.mp4` | `reel.mp4`, `shorts.mp4` or `landscape.mp4` |
-| group | `all` | `nlm`, `story`, `stickman`, `facts` filter accounts through `*_FOR`; `all` = every account |
+| group | `all` | `nlm`, `story`, `stickman` filter accounts through `*_FOR`; `all` = every account |
 | platforms | `youtube,instagram` | or `youtube` / `instagram` (landscape: `youtube`) |
 | yt_kind | `short` | `short` adds #Shorts; `video` for landscape |
 | yt_privacy | `public` | `public`, `unlisted`, `private`; a channel's `YT_USERn_PRIVACY` secret (or `privacy` in `YT_ACCOUNTS_JSON`) overrides this |
@@ -109,7 +107,6 @@ Repo > Settings > Secrets and variables > Actions. Rows marked **Secret** go in 
 | Name | Type | Required? | What / how to get it |
 |---|---|---|---|
 | NOTEBOOKLM_MASTER_TOKEN_JSON | Secret | NotebookLM short | `master_token.json` as one line, see [Setup](#notebooklm-short-3-steps) |
-| PIXABAY_API_KEY | Secret | Fact reel (stock footage) | free: log in at pixabay.com, the key is shown on [pixabay.com/api/docs](https://pixabay.com/api/docs/#api_search_images) in the `key (required)` row. `PEXELS_API_KEY` works instead with `FOOTAGE: pexels` in `stock-reel.yml` |
 | GEMINI_API_KEY | Secret | one of | free: [aistudio.google.com/apikey](https://aistudio.google.com/apikey) > Create API key (default model `gemini-3.8-flash`) |
 | MISTRAL_API_KEY | Secret | one of | [console.mistral.ai/api-keys](https://console.mistral.ai/api-keys) |
 | CEREBRAS_API_KEY | Secret | one of | [cloud.cerebras.ai](https://cloud.cerebras.ai) > API Keys (free tier) |
@@ -133,7 +130,7 @@ Repo > Settings > Secrets and variables > Actions. Rows marked **Secret** go in 
 | YT_USERn_REFRESH_TOKEN | Secret | per YouTube channel | `python pipeline/notebooklm/yt_get_refresh_token.py --client-id ID --client-secret SECRET` on your PC, logged in as that channel ([section 3](/docs/notebooklm#3-youtube-upload-optional)) |
 | YT_USERn_CLIENT_ID, YT_USERn_CLIENT_SECRET | Secret | optional | only when channel n uses its own Google Cloud project instead of the shared client |
 | YT_USERn_PRIVACY | Secret | optional | `public`, `unlisted` or `private` for that channel; overrides the workflow's `yt_privacy` input (default `public`) |
-| IG_USERn_FOR, YT_USERn_FOR | Secret | optional | `nlm`, `story`, `stickman`, `facts` or a comma list = which workflow may post there (unset / `all` = every workflow). See [above](#which-account-gets-which-video) |
+| IG_USERn_FOR, YT_USERn_FOR | Secret | optional | `nlm`, `story`, `stickman` or a comma list = which workflow may post there (unset / `all` = every workflow). See [above](#which-account-gets-which-video) |
 | IG_USERn_NAME, YT_USERn_NAME | Secret | optional | channel / page name shown in the upload job summary next to `usern` |
 | IG_USER_ID, IG_ACCESS_TOKEN, YT_REFRESH_TOKEN, IG_FOR, YT_FOR | Secret | legacy | old single-account names, still work as account `default` (`*_FOR` restricts them) |
 | IG_ACCOUNTS_JSON, YT_ACCOUNTS_JSON | Secret | alternative | one-line JSON list instead of numbered secrets, e.g. `[{"user_id":"...","access_token":"...","name":"Facts","for":"stickman"}]` / `[{"client_id":"...","client_secret":"...","refresh_token":"...","name":"Facts","for":"stickman","privacy":"private"}]`; `"enabled":false` skips an entry. JSON YouTube entries do not inherit the shared client |
@@ -155,10 +152,9 @@ Numbered, legacy and JSON accounts are all combined, so define each real account
 | `pipeline/stop_run.py` | shared helper: cancels the current run for an expected stop (reason in the run summary) instead of failing it |
 | `.github/skills/folk-art-video/` | story video engine |
 | `.github/skills/stickman-reel/` | stickman fact reel engine (`pipeline/stick/` scripts) |
-| `pipeline/stock/` | stock-footage fact reel: LLM script + search terms writer, `mpt` render wrapper, publisher |
 | `dashboard/` | read-only monitoring board (Next.js, Vercel) plus the `/api/trigger` endpoint; deployed by `deploy-dashboard.yml`, root `.vercelignore` limits the upload to this folder |
 | `dashboard/content/docs/` | these pages, as Markdown; the dashboard serves them at `/docs` without sign-in. Each folder's `README.md` is a one-paragraph stub that links here |
-| `videos` branch | finished videos, `nlm.json` + `videos.json` + `stickman.json` + `stock.json` indexes (also drive the 2-a-day guard) |
+| `videos` branch | finished videos, `nlm.json` + `videos.json` + `stickman.json` indexes (also drive the 2-a-day guard) |
 
 ## Costs
 
@@ -173,7 +169,7 @@ GitHub Actions minutes: unlimited on a **public** repo; a **private** repo gets 
 | NotebookLM short | ~25 (mostly waiting on NotebookLM) |
 | Guard job on a skipped cron slot | ~1 (36 slots a day, about 30 of them skipped) |
 
-At 2 a day for the three running workflows that is roughly 350 min/day (the stock-footage reel adds about 15-20 min a run), about 10,500 min/month, so a private repo on the free plan stops after about a week. Options: make the repo public, run fewer videos a day (`DAILY_TARGET` and `DUE_UTC` at the top of each workflow file, and shorten the cron range), story with one format, or a self-hosted runner. `BILLING_TOKEN` makes the story / stickman precheck stop before a run that would not fit (the run cancels itself, grey, reason in the summary); it warns instead when `ACTIONS_ALLOW_OVERAGE=1` or the account already uses paid minutes, and it is not fail-closed: without the token, or when the billing API call fails, the check is skipped and the run continues. On a **public** repo the precheck reports the runner row as "free" and does not count minutes at all (the billing API still lists them, but standard hosted runners are not billed there, so counting them would cancel runs that cost nothing).
+At 2 a day for all three workflows that is roughly 350 min/day, about 10,500 min/month, so a private repo on the free plan stops after about a week. Options: make the repo public, run fewer videos a day (`DAILY_TARGET` and `DUE_UTC` at the top of each workflow file, and shorten the cron range), story with one format, or a self-hosted runner. `BILLING_TOKEN` makes the story / stickman precheck stop before a run that would not fit (the run cancels itself, grey, reason in the summary); it warns instead when `ACTIONS_ALLOW_OVERAGE=1` or the account already uses paid minutes, and it is not fail-closed: without the token, or when the billing API call fails, the check is skipped and the run continues. On a **public** repo the precheck reports the runner row as "free" and does not count minutes at all (the billing API still lists them, but standard hosted runners are not billed there, so counting them would cancel runs that cost nothing).
 
 ### Known limits
 
