@@ -13,6 +13,7 @@ export const PAGES: DocPage[] = [
   { slug: "notebooklm", file: "notebooklm.md", title: "NotebookLM short", blurb: "NotebookLM token, Instagram and YouTube upload with screenshots, more accounts, run options, jobs, errors." },
   { slug: "story", file: "story.md", title: "Story video", blurb: "The folk-art animation engine behind the story video and how to use it locally." },
   { slug: "stickman", file: "stickman.md", title: "Stickman fact reel", blurb: "The stickman reel action: schedule, manual runs, pipeline, local checks." },
+  { slug: "stock", file: "stock.md", title: "Fact reel (stock footage)", blurb: "MoneyPrinterTurbo reel: Pixabay key, account group facts, schedule, manual runs, pipeline, local checks." },
   { slug: "dashboard", file: "dashboard.md", title: "Dashboard", blurb: "Environment variables, running locally, deploying on Vercel, the external trigger, how accounts map to secrets." },
 ];
 
