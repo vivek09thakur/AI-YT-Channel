@@ -5,10 +5,11 @@ Twice a day (due 7:00 am and 3:00 pm IST, tried every 15 to 30 minutes until pub
 - asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`) and rotating the genres
   (science, technology, ai, space, physics); with no LLM key it picks a random unused topic from `topics.json`
 - lets NotebookLM research it on the web
-- makes a ~1 min video in a hand-drawn stick-figure whiteboard style: question hook, clear explanation, "subscribe and follow us" line
+- makes a ~1 min 16:9 video in a hand-drawn stick-figure whiteboard style: question hook, clear explanation, "subscribe and follow us" line
 - cuts the NotebookLM end card
-- re-frames it to 9:16: NotebookLM styles only its 16:9 formats, so the video is laid into a vertical whiteboard
-  canvas with the title question above it (`pipeline/notebooklm/reframe_vertical.py`)
+- keeps it 16:9 and uploads it as a normal YouTube video + Instagram reel; the `reframe` option instead lays it into a
+  vertical whiteboard canvas with the title question above it (`pipeline/notebooklm/reframe_vertical.py`) and
+  uploads it as a YouTube Short (NotebookLM styles only its 16:9 formats, so this is the way to a styled 9:16)
 - writes a title, description and hashtags
 - saves everything to the `videos` branch under `nlm/`
 - uploads to every YouTube and Instagram account you configured (optional)
@@ -176,7 +177,7 @@ Each workflow uploads with a **group** name:
 
 | Workflow | Group | What is uploaded |
 |---|---|---|
-| NotebookLM short | `nlm` | `reel.mp4` as YouTube Short + Instagram Reel |
+| NotebookLM short | `nlm` | `reel.mp4` as YouTube video (16:9, the default) or Short (when portrait: `reframe` on or `format=short`) + Instagram Reel |
 | Generate story video | `story` | `shorts.mp4` as YouTube Short + Instagram Reel, `landscape.mp4` as YouTube video |
 | Generate stickman fact reel | `stickman` | `reel.mp4` as YouTube Short + Instagram Reel (2 a day) |
 
@@ -208,10 +209,10 @@ Actions tab > NotebookLM short > Run workflow.
 | genre | auto | science, technology, ai, space, physics (auto = the LLM rotates them) |
 | topic | empty | exact topic instead of the LLM pick |
 | research_mode | fast | fast, deep |
-| format | brief | brief (~1 min) and explainer (~2 min) are 16:9 and get re-framed to 9:16; short = NotebookLM's own ~60 s vertical (fixed style, no re-frame); cinematic = 16:9 Veo footage |
+| format | brief | brief (~1 min) and explainer (~2 min) are 16:9, uploaded as they are (YouTube video); short = NotebookLM's own ~60 s vertical (fixed style, YouTube Short); cinematic = 16:9 Veo footage |
 | style | custom | brief / explainer only; custom = `style_prompt` (empty = the stick-figure default `STICK_STYLE` in the workflow file); or auto, classic, whiteboard, kawaii, anime, watercolor, retro-print, heritage, paper-craft |
 | style_prompt | empty | free text describing the look, used with style = custom |
-| reframe | true | false = keep a 16:9 video as it is (uploads as a landscape video) |
+| reframe | false | true = lay a 16:9 video into a 9:16 whiteboard canvas with the hook question above it and upload it as a YouTube Short |
 | publish | true | false = skip the videos branch; uploads still run unless upload = off (artifact-only test: publish false AND upload off) |
 | keep_notebook | false | true = keep notebook in NotebookLM |
 | upload | auto | off = skip all uploads |
@@ -221,7 +222,7 @@ Actions tab > NotebookLM short > Run workflow.
 Change the wording:
 
 - Closing line: `CTA_LINE` in `.github/workflows/notebooklm-short.yml`
-- Stick-figure look: `STICK_STYLE` in the same file (or pass `style_prompt` for one run); the 9:16 canvas (paper tone, marker font Kalam, highlighter colour, panel position) lives in `pipeline/notebooklm/reframe_vertical.py`, which also takes `--panel-width`, `--zoom` and `--aspect` to show the drawing larger at the cost of cropping its edges (two-panel scenes lose captions beyond about zoom 1.06)
+- Stick-figure look: `STICK_STYLE` in the same file (or pass `style_prompt` for one run); the optional 9:16 canvas (`reframe` on: paper tone, marker font Kalam, highlighter colour, panel position) lives in `pipeline/notebooklm/reframe_vertical.py`, which also takes `--panel-width`, `--zoom` and `--aspect` to show the drawing larger at the cost of cropping its edges (two-panel scenes lose captions beyond about zoom 1.06)
 - End card trim fallback seconds: `OUTRO_TRIM` in the same file
 - Topic picker: `PROVIDER` in the same file; genres and the topic prompt in `pick_topic.py`; fallback list `topics.json`
 
@@ -233,7 +234,7 @@ Change the wording:
 |---|---|
 | Guard | scheduled runs only: skips everything unless a short that is due by now (`DUE_UTC`: 7:00 am / 3:00 pm IST, counted per UTC day) is still missing, so the 30-minute slots keep trying until the short is published and do nothing afterwards |
 | Precheck | at least one upload account (YouTube or Instagram) eligible for group `nlm`, otherwise the run cancels itself here, grey **Cancelled** with the reason in the summary (skipped for manual `upload=off` runs); token present and valid, NotebookLM quota (exhausted = same cancel, not a failure), deletes leftover notebooks whose title is a `topics.json` topic (the make job deletes its own notebook even when it fails, so leftovers are rare; one left by a killed run with an LLM topic is listed as KEEP and can be deleted by hand) |
-| Make | topic (LLM, checked against `nlm.json` for repeats; `topics.json` without a key), research, video (daily Video Overview quota reached = run cancels itself, reason in the summary), trim, title/description, 9:16 re-frame, thumbnail, captions |
+| Make | topic (LLM, checked against `nlm.json` for repeats; `topics.json` without a key), research, video (daily Video Overview quota reached = run cancels itself, reason in the summary), trim, title/description, optional 9:16 re-frame, thumbnail, captions |
 | Publish | copies to `videos` branch, updates `nlm.json` |
 | Upload | calls `upload-video.yml` with group `nlm`: detects accounts, one job per account (`instagram / user1` ...); each upload is tried 3 times |
 | Report | on failure opens (or comments on) one issue labelled `pipeline-failure` with the run link; the next good run closes it. Not run for a cancelled run: the expected stops above are not failures |

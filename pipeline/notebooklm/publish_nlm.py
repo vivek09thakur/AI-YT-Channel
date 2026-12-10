@@ -40,7 +40,7 @@ PAGE = '''<!doctype html>
   footer{text-align:center;color:var(--mute);padding:0 20px 40px;font-size:13px}
 </style></head>
 <body>
-<header><h1>NotebookLM shorts</h1><p>Auto-researched 9:16 Video Overviews. Newest first.</p></header>
+<header><h1>NotebookLM shorts</h1><p>Auto-researched Video Overviews (16:9 stick-figure briefs, 9:16 when re-framed). Newest first.</p></header>
 <main>
 %CARDS%
 </main>
@@ -97,7 +97,7 @@ def main():
         or ['<p class="empty">No shorts yet.</p>']
     (root / 'nlm').mkdir(exist_ok=True)
     (root / 'nlm' / 'index.html').write_text(PAGE.replace('%CARDS%', '\n'.join(cards)), encoding='utf-8')
-    md = ['# NotebookLM shorts', '', 'Newest first. Auto-researched 9:16 Video Overviews. Open `nlm/index.html` for the overview page.', '',
+    md = ['# NotebookLM shorts', '', 'Newest first. Auto-researched Video Overviews (16:9 stick-figure briefs, 9:16 when re-framed). Open `nlm/index.html` for the overview page.', '',
           '| Date | Genre | Title | Length | Video | Run |', '|---|---|---|---|---|---|']
     for e in entries:
         t = e['title'].replace('|', '\\|')

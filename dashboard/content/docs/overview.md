@@ -6,7 +6,7 @@ GitHub Actions that make short videos by themselves. Finished files land on the 
 
 | Workflow | Output | How it runs | Needs |
 |---|---|---|---|
-| NotebookLM short | ~1 min vertical stick-figure explainer (NotebookLM brief, re-framed to 9:16) on a fresh topic an LLM picks from what was published before (science, technology, ai, space, physics), auto upload to YouTube and Instagram | Daily, due 7:00 am and 3:00 pm IST (tried every 15 to 30 min until published, until 11:00 am / 6:00 pm), 2 a day, or by hand | NOTEBOOKLM_MASTER_TOKEN_JSON + at least one upload account for group `nlm` (LLM key optional: without one topics come from topics.json) |
+| NotebookLM short | ~1 min 16:9 stick-figure explainer (NotebookLM brief, uploaded as it is; `reframe` lays it into 9:16) on a fresh topic an LLM picks from what was published before (science, technology, ai, space, physics), auto upload to YouTube and Instagram | Daily, due 7:00 am and 3:00 pm IST (tried every 15 to 30 min until published, until 11:00 am / 6:00 pm), 2 a day, or by hand | NOTEBOOKLM_MASTER_TOKEN_JSON + at least one upload account for group `nlm` (LLM key optional: without one topics come from topics.json) |
 | Upload video | Uploads an already made video from the `videos` branch to every account of a group (no NotebookLM quota) | By hand, or called by the three generation workflows | at least one complete IG_USERn_* or YT_* account |
 | Generate story video | 60-80 s standalone folk art story picked from what was published before (never a repeat or a saga continuation), script, 16:9 in the morning and 9:16 in the afternoon (by hand: `formats=shorts`, `landscape` or `both`), captions, auto upload (shorts to YouTube + Instagram, landscape to YouTube) | Daily, due 7:30 am (landscape) and 3:30 pm IST (Short) (tried every 15 to 30 min until published, until 11:00 am / 6:00 pm), 2 a day, or by hand (own topic/script optional) | one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `story` |
 | Generate stickman fact reel | 35 s vertical "did you know" fact with animated stick figures, hook question + answer + why, auto upload | **Paused** until an upload account for group `stickman` exists (see [Stickman fact reel](/docs/stickman#schedule-and-guard)). By hand (own fact/script optional). When resumed: daily, due 8:00 am and 4:00 pm IST, 2 a day | one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `stickman` |
@@ -62,7 +62,7 @@ The same applies to the other expected stops: NotebookLM daily video quota used 
 
 | Workflow | Group | File(s) | Goes to |
 |---|---|---|---|
-| NotebookLM short | `nlm` | `reel.mp4` | every eligible YT / IG account (`_FOR` lists `nlm`, or unset / `all`) |
+| NotebookLM short | `nlm` | `reel.mp4` (16:9 = YT video, portrait = YT Short; IG Reel either way) | every eligible YT / IG account (`_FOR` lists `nlm`, or unset / `all`) |
 | Generate story video | `story` | `landscape.mp4` (YT video, morning story) or `shorts.mp4` (YT Short + IG Reel, afternoon story); both with manual `formats=both` | every eligible YT / IG account; landscape only to YouTube |
 | Generate stickman fact reel | `stickman` | `reel.mp4` | every eligible YT / IG account (`_FOR` lists `stickman`, or unset / `all`) |
 
@@ -89,7 +89,7 @@ Actions > **Upload video** > Run workflow re-posts a video that is already on th
 | video | `reel.mp4` | `reel.mp4`, `shorts.mp4` or `landscape.mp4` |
 | group | `all` | `nlm`, `story`, `stickman` filter accounts through `*_FOR`; `all` = every account |
 | platforms | `youtube,instagram` | or `youtube` / `instagram` (landscape: `youtube`) |
-| yt_kind | `short` | `short` adds #Shorts; `video` for landscape |
+| yt_kind | `auto` | `auto` decides by the video's orientation (portrait = Short); `short` adds #Shorts; `video` for landscape |
 | yt_privacy | `public` | `public`, `unlisted`, `private`; a channel's `YT_USERn_PRIVACY` secret (or `privacy` in `YT_ACCOUNTS_JSON`) overrides this |
 
 So "stickman + youtube" = every eligible YouTube channel: the one whose `YT_USERn_FOR` lists `stickman`, plus any channel with `_FOR` unset or `all`. For an artifact-only NotebookLM test set both `publish=false` and `upload=off`; `publish=false` alone still uploads.

@@ -34,9 +34,9 @@ on:
         type: string
         default: youtube,instagram
       yt_kind:
-        description: 'short (adds #Shorts) or video (normal landscape upload)'
+        description: 'short (adds #Shorts), video (normal landscape upload) or auto (by the video''s orientation)'
         type: string
-        default: short
+        default: auto
       upload:
         description: 'auto = every account whose secrets are set, off = skip'
         type: string
@@ -69,11 +69,11 @@ on:
         default: youtube,instagram
         options: ['youtube,instagram', youtube, instagram]
       yt_kind:
-        description: 'YouTube: short (9:16, adds #Shorts) or video (16:9 landscape)'
+        description: 'YouTube: auto = by the video''s orientation (portrait = Short), short (9:16, adds #Shorts) or video (16:9 landscape)'
         required: true
         type: choice
-        default: short
-        options: [short, video]
+        default: auto
+        options: [auto, short, video]
       yt_privacy:
         description: 'YouTube privacy for the upload'
         required: true
@@ -206,7 +206,7 @@ jobs:
     env:
       FOLDER: ${{ inputs.folder }}
       VIDEO: ${{ inputs.video || 'reel.mp4' }}
-      YT_KIND: ${{ inputs.yt_kind || 'short' }}
+      YT_KIND: ${{ inputs.yt_kind || 'auto' }}
       YT_PRIVACY: ${{ inputs.yt_privacy || 'public' }}
     steps:
       - name: Split target into platform / account key
@@ -314,9 +314,15 @@ jobs:
         run: |
           pip install -q google-api-python-client google-auth
           . "$RUNNER_TEMP/creds.sh"
+          kind="$YT_KIND"
+          if [ "$kind" = auto ]; then
+            IFS=, read -r w h < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "final/$VIDEO")
+            kind=video; [ "${h:-0}" -gt "${w:-0}" ] && kind=short
+            echo "${w}x${h} -> YouTube $kind"
+          fi
           # 3 attempts: the API has transient 5xx / network blips; a finished upload writes yt.json so it is never repeated
           for i in 1 2 3; do
-            python pipeline/notebooklm/upload_youtube.py --video "final/$VIDEO" --meta final/meta.json --kind "$YT_KIND" --privacy "${YT_ACCOUNT_PRIVACY:-$YT_PRIVACY}" --out yt.json && break
+            python pipeline/notebooklm/upload_youtube.py --video "final/$VIDEO" --meta final/meta.json --kind "$kind" --privacy "${YT_ACCOUNT_PRIVACY:-$YT_PRIVACY}" --out yt.json && break
             [ -f yt.json ] && break
             [ "$i" = 3 ] && { echo "::error::YouTube upload failed 3 times"; exit 1; }
             echo "attempt $i failed, retrying in 90s"; sleep 90
