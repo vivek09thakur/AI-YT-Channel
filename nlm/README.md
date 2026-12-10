@@ -1,9 +1,10 @@
 # NotebookLM shorts
 
-Newest first. Auto-researched 9:16 Video Overviews. Open `nlm/index.html` for the overview page.
+Newest first. Auto-researched Video Overviews (16:9 stick-figure briefs, 9:16 when re-framed). Open `nlm/index.html` for the overview page.
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-10 | physics | **Why does a whip make a cracking sound?** | 1:00 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-whip-makes-a-cracking-sound-106/reel.mp4) (3 MB) | [#106](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48517362882) |
 | 2026-12-10 | technology | **How does an e-ink screen hold images without power?** | 1:20 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-an-e-ink-screen-holds-an-image-witho-105/reel.mp4) (4 MB) | [#105](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48450624257) |
 | 2026-12-09 | science | **Why Don't Scars Ever Grow Hair or Sweat?** | 1:28 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-scars-never-grow-hair-or-sweat-100/reel.mp4) (8 MB) | [#100](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48273554943) |
 | 2026-12-09 | ai | **How Does Facial Recognition Map Your Face?** | 1:15 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-facial-recognition-maps-your-face-99/reel.mp4) (8 MB) | [#99](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48207136115) |
