@@ -1,0 +1,878 @@
+{
+ "fps": 30,
+ "duration": 67.05,
+ "total_frames": 2012,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "What kind of archer gives away his own thumb",
+   "t0": 0.8,
+   "t1": 3.44,
+   "f0": 24,
+   "f1": 103,
+   "words": [
+    {
+     "w": "What",
+     "f": 24
+    },
+    {
+     "w": "kind",
+     "f": 33
+    },
+    {
+     "w": "of",
+     "f": 42
+    },
+    {
+     "w": "archer",
+     "f": 46
+    },
+    {
+     "w": "gives",
+     "f": 59
+    },
+    {
+     "w": "away",
+     "f": 70
+    },
+    {
+     "w": "his",
+     "f": 79
+    },
+    {
+     "w": "own",
+     "f": 86
+    },
+    {
+     "w": "thumb",
+     "f": 92
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "to a guru who refused to teach him...",
+   "t0": 3.44,
+   "t1": 5.42,
+   "f0": 103,
+   "f1": 163,
+   "words": [
+    {
+     "w": "to",
+     "f": 103
+    },
+    {
+     "w": "a",
+     "f": 108
+    },
+    {
+     "w": "guru",
+     "f": 110
+    },
+    {
+     "w": "who",
+     "f": 119
+    },
+    {
+     "w": "refused",
+     "f": 125
+    },
+    {
+     "w": "to",
+     "f": 141
+    },
+    {
+     "w": "teach",
+     "f": 145
+    },
+    {
+     "w": "him...",
+     "f": 156
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Ekalavya is no prince.",
+   "t0": 6.87,
+   "t1": 8.58,
+   "f0": 206,
+   "f1": 257,
+   "words": [
+    {
+     "w": "Ekalavya",
+     "f": 206
+    },
+    {
+     "w": "is",
+     "f": 229
+    },
+    {
+     "w": "no",
+     "f": 235
+    },
+    {
+     "w": "prince.",
+     "f": 240
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "He is an outsider,",
+   "t0": 9.13,
+   "t1": 10.255,
+   "f0": 274,
+   "f1": 308,
+   "words": [
+    {
+     "w": "He",
+     "f": 274
+    },
+    {
+     "w": "is",
+     "f": 279
+    },
+    {
+     "w": "an",
+     "f": 284
+    },
+    {
+     "w": "outsider,",
+     "f": 288
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "a forest boy rejected by Dronacharya for his birth.",
+   "t0": 10.255,
+   "t1": 13.63,
+   "f0": 308,
+   "f1": 409,
+   "words": [
+    {
+     "w": "a",
+     "f": 308
+    },
+    {
+     "w": "forest",
+     "f": 310
+    },
+    {
+     "w": "boy",
+     "f": 325
+    },
+    {
+     "w": "rejected",
+     "f": 332
+    },
+    {
+     "w": "by",
+     "f": 351
+    },
+    {
+     "w": "Dronacharya",
+     "f": 356
+    },
+    {
+     "w": "for",
+     "f": 382
+    },
+    {
+     "w": "his",
+     "f": 390
+    },
+    {
+     "w": "birth.",
+     "f": 397
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "Yet, in the shadows of the woods,",
+   "t0": 14.73,
+   "t1": 16.696,
+   "f0": 442,
+   "f1": 501,
+   "words": [
+    {
+     "w": "Yet,",
+     "f": 442
+    },
+    {
+     "w": "in",
+     "f": 449
+    },
+    {
+     "w": "the",
+     "f": 454
+    },
+    {
+     "w": "shadows",
+     "f": 461
+    },
+    {
+     "w": "of",
+     "f": 477
+    },
+    {
+     "w": "the",
+     "f": 482
+    },
+    {
+     "w": "woods,",
+     "f": 489
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "he molds an earthen statue of the master.",
+   "t0": 16.696,
+   "t1": 19.29,
+   "f0": 501,
+   "f1": 579,
+   "words": [
+    {
+     "w": "he",
+     "f": 501
+    },
+    {
+     "w": "molds",
+     "f": 506
+    },
+    {
+     "w": "an",
+     "f": 517
+    },
+    {
+     "w": "earthen",
+     "f": 522
+    },
+    {
+     "w": "statue",
+     "f": 539
+    },
+    {
+     "w": "of",
+     "f": 553
+    },
+    {
+     "w": "the",
+     "f": 557
+    },
+    {
+     "w": "master.",
+     "f": 565
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "He practices day and night,",
+   "t0": 19.84,
+   "t1": 21.439,
+   "f0": 595,
+   "f1": 643,
+   "words": [
+    {
+     "w": "He",
+     "f": 595
+    },
+    {
+     "w": "practices",
+     "f": 600
+    },
+    {
+     "w": "day",
+     "f": 619
+    },
+    {
+     "w": "and",
+     "f": 626
+    },
+    {
+     "w": "night,",
+     "f": 632
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "whispering his devotion to the clay.",
+   "t0": 21.439,
+   "t1": 23.62,
+   "f0": 643,
+   "f1": 709,
+   "words": [
+    {
+     "w": "whispering",
+     "f": 643
+    },
+    {
+     "w": "his",
+     "f": 665
+    },
+    {
+     "w": "devotion",
+     "f": 672
+    },
+    {
+     "w": "to",
+     "f": 689
+    },
+    {
+     "w": "the",
+     "f": 693
+    },
+    {
+     "w": "clay.",
+     "f": 700
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "Soon, his bow outshoots every noble student in Hastinapura.",
+   "t0": 24.72,
+   "t1": 28.64,
+   "f0": 742,
+   "f1": 859,
+   "words": [
+    {
+     "w": "Soon,",
+     "f": 742
+    },
+    {
+     "w": "his",
+     "f": 751
+    },
+    {
+     "w": "bow",
+     "f": 758
+    },
+    {
+     "w": "outshoots",
+     "f": 766
+    },
+    {
+     "w": "every",
+     "f": 787
+    },
+    {
+     "w": "noble",
+     "f": 799
+    },
+    {
+     "w": "student",
+     "f": 811
+    },
+    {
+     "w": "in",
+     "f": 828
+    },
+    {
+     "w": "Hastinapura.",
+     "f": 833
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 6,
+   "text": "Even Arjuna's jaw drops when a stray dog's barking",
+   "t0": 29.19,
+   "t1": 32.403,
+   "f0": 876,
+   "f1": 972,
+   "words": [
+    {
+     "w": "Even",
+     "f": 876
+    },
+    {
+     "w": "Arjuna's",
+     "f": 885
+    },
+    {
+     "w": "jaw",
+     "f": 902
+    },
+    {
+     "w": "drops",
+     "f": 909
+    },
+    {
+     "w": "when",
+     "f": 921
+    },
+    {
+     "w": "a",
+     "f": 931
+    },
+    {
+     "w": "stray",
+     "f": 934
+    },
+    {
+     "w": "dog's",
+     "f": 946
+    },
+    {
+     "w": "barking",
+     "f": 955
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "is silenced by a wall of flying arrows,",
+   "t0": 32.403,
+   "t1": 34.894,
+   "f0": 972,
+   "f1": 1047,
+   "words": [
+    {
+     "w": "is",
+     "f": 972
+    },
+    {
+     "w": "silenced",
+     "f": 977
+    },
+    {
+     "w": "by",
+     "f": 996
+    },
+    {
+     "w": "a",
+     "f": 1001
+    },
+    {
+     "w": "wall",
+     "f": 1003
+    },
+    {
+     "w": "of",
+     "f": 1013
+    },
+    {
+     "w": "flying",
+     "f": 1018
+    },
+    {
+     "w": "arrows,",
+     "f": 1032
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "completely unharmed.",
+   "t0": 34.894,
+   "t1": 36.34,
+   "f0": 1047,
+   "f1": 1090,
+   "words": [
+    {
+     "w": "completely",
+     "f": 1047
+    },
+    {
+     "w": "unharmed.",
+     "f": 1071
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "Drona tracks down the mysterious prodigy.",
+   "t0": 37.44,
+   "t1": 39.93,
+   "f0": 1123,
+   "f1": 1198,
+   "words": [
+    {
+     "w": "Drona",
+     "f": 1123
+    },
+    {
+     "w": "tracks",
+     "f": 1134
+    },
+    {
+     "w": "down",
+     "f": 1147
+    },
+    {
+     "w": "the",
+     "f": 1155
+    },
+    {
+     "w": "mysterious",
+     "f": 1162
+    },
+    {
+     "w": "prodigy.",
+     "f": 1183
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 8,
+   "text": "And instead of pride, he feels cold dread.",
+   "t0": 40.48,
+   "t1": 43.3,
+   "f0": 1214,
+   "f1": 1299,
+   "words": [
+    {
+     "w": "And",
+     "f": 1214
+    },
+    {
+     "w": "instead",
+     "f": 1222
+    },
+    {
+     "w": "of",
+     "f": 1240
+    },
+    {
+     "w": "pride,",
+     "f": 1245
+    },
+    {
+     "w": "he",
+     "f": 1258
+    },
+    {
+     "w": "feels",
+     "f": 1263
+    },
+    {
+     "w": "cold",
+     "f": 1276
+    },
+    {
+     "w": "dread.",
+     "f": 1286
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 9,
+   "text": "He promised Arjuna he would",
+   "t0": 43.85,
+   "t1": 45.509,
+   "f0": 1316,
+   "f1": 1365,
+   "words": [
+    {
+     "w": "He",
+     "f": 1316
+    },
+    {
+     "w": "promised",
+     "f": 1320
+    },
+    {
+     "w": "Arjuna",
+     "f": 1337
+    },
+    {
+     "w": "he",
+     "f": 1350
+    },
+    {
+     "w": "would",
+     "f": 1354
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 9,
+   "text": "be the greatest archer alive.",
+   "t0": 45.509,
+   "t1": 47.24,
+   "f0": 1365,
+   "f1": 1417,
+   "words": [
+    {
+     "w": "be",
+     "f": 1365
+    },
+    {
+     "w": "the",
+     "f": 1370
+    },
+    {
+     "w": "greatest",
+     "f": 1376
+    },
+    {
+     "w": "archer",
+     "f": 1393
+    },
+    {
+     "w": "alive.",
+     "f": 1406
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 10,
+   "text": "So Drona asks for the ultimate fee.",
+   "t0": 48.34,
+   "t1": 50.67,
+   "f0": 1450,
+   "f1": 1520,
+   "words": [
+    {
+     "w": "So",
+     "f": 1450
+    },
+    {
+     "w": "Drona",
+     "f": 1455
+    },
+    {
+     "w": "asks",
+     "f": 1468
+    },
+    {
+     "w": "for",
+     "f": 1478
+    },
+    {
+     "w": "the",
+     "f": 1485
+    },
+    {
+     "w": "ultimate",
+     "f": 1493
+    },
+    {
+     "w": "fee.",
+     "f": 1513
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 11,
+   "text": "Not gold.",
+   "t0": 51.22,
+   "t1": 52.11,
+   "f0": 1537,
+   "f1": 1563,
+   "words": [
+    {
+     "w": "Not",
+     "f": 1537
+    },
+    {
+     "w": "gold.",
+     "f": 1548
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 12,
+   "text": "Not cattle.",
+   "t0": 52.66,
+   "t1": 53.52,
+   "f0": 1580,
+   "f1": 1606,
+   "words": [
+    {
+     "w": "Not",
+     "f": 1580
+    },
+    {
+     "w": "cattle.",
+     "f": 1588
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 13,
+   "text": "Ekalavya's right thumb.",
+   "t0": 54.07,
+   "t1": 55.57,
+   "f0": 1622,
+   "f1": 1667,
+   "words": [
+    {
+     "w": "Ekalavya's",
+     "f": 1622
+    },
+    {
+     "w": "right",
+     "f": 1643
+    },
+    {
+     "w": "thumb.",
+     "f": 1655
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 14,
+   "text": "Without a flicker of doubt,",
+   "t0": 56.67,
+   "t1": 58.414,
+   "f0": 1700,
+   "f1": 1752,
+   "words": [
+    {
+     "w": "Without",
+     "f": 1700
+    },
+    {
+     "w": "a",
+     "f": 1717
+    },
+    {
+     "w": "flicker",
+     "f": 1719
+    },
+    {
+     "w": "of",
+     "f": 1736
+    },
+    {
+     "w": "doubt,",
+     "f": 1741
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 14,
+   "text": "the boy draws his blade.",
+   "t0": 58.414,
+   "t1": 59.92,
+   "f0": 1752,
+   "f1": 1798,
+   "words": [
+    {
+     "w": "the",
+     "f": 1752
+    },
+    {
+     "w": "boy",
+     "f": 1760
+    },
+    {
+     "w": "draws",
+     "f": 1767
+    },
+    {
+     "w": "his",
+     "f": 1779
+    },
+    {
+     "w": "blade.",
+     "f": 1786
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 15,
+   "text": "A tragic price for",
+   "t0": 60.47,
+   "t1": 61.544,
+   "f0": 1814,
+   "f1": 1846,
+   "words": [
+    {
+     "w": "A",
+     "f": 1814
+    },
+    {
+     "w": "tragic",
+     "f": 1816
+    },
+    {
+     "w": "price",
+     "f": 1829
+    },
+    {
+     "w": "for",
+     "f": 1840
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 15,
+   "text": "a master who never taught him a single word.",
+   "t0": 61.544,
+   "t1": 64.05,
+   "f0": 1846,
+   "f1": 1922,
+   "words": [
+    {
+     "w": "a",
+     "f": 1846
+    },
+    {
+     "w": "master",
+     "f": 1848
+    },
+    {
+     "w": "who",
+     "f": 1861
+    },
+    {
+     "w": "never",
+     "f": 1868
+    },
+    {
+     "w": "taught",
+     "f": 1879
+    },
+    {
+     "w": "him",
+     "f": 1891
+    },
+    {
+     "w": "a",
+     "f": 1898
+    },
+    {
+     "w": "single",
+     "f": 1900
+    },
+    {
+     "w": "word.",
+     "f": 1913
+    }
+   ]
+  }
+ ]
+}
