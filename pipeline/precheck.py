@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""precheck.py --need-minutes N [--prefer auto --model X --voice en-US-AndrewNeural] [--no-cancel]
+"""precheck.py --need-minutes N [--prefer auto --model X --voice en-US-ChristopherNeural] [--no-cancel]
 
 Pre-run gate for the video workflows. Checks, in order:
   1. AI quota      - every LLM provider key is probed with a 1-token request (check_keys.check_llm); picks the provider.
@@ -135,7 +135,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--need-minutes', type=int, required=True, help='estimated Actions minutes this run will consume')
     ap.add_argument('--prefer', default='auto'); ap.add_argument('--model', default='')
-    ap.add_argument('--voice', default='en-US-AndrewNeural')
+    ap.add_argument('--voice', default='en-US-ChristopherNeural')
     ap.add_argument('--no-cancel', action='store_true',
                     help='report-only mode: out of Actions minutes fails the job instead of cancelling the run')
     a = ap.parse_args()

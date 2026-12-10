@@ -95,7 +95,8 @@ async def edge_line(text, voice, rate, path):
 
 
 FALLBACK_VOICES = {
-    'en': ['en-US-AndrewNeural', 'en-US-GuyNeural', 'en-GB-RyanNeural', 'en-US-ChristopherNeural'],
+    # deep male voices first so a fallback stays close to the default narrator
+    'en': ['en-US-ChristopherNeural', 'en-US-EricNeural', 'en-GB-ThomasNeural', 'en-US-AndrewNeural', 'en-GB-RyanNeural', 'en-US-GuyNeural'],
     'hi': ['hi-IN-MadhurNeural', 'hi-IN-SwaraNeural'],
 }
 
@@ -222,7 +223,7 @@ def azure_line(text, voice, rate, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--script', required=True)
-    ap.add_argument('--voice', default='en-US-AndrewNeural')
+    ap.add_argument('--voice', default='en-US-ChristopherNeural')
     ap.add_argument('--rate', default='-6%', help='speaking rate, e.g. -6%% for a cinematic pace')
     ap.add_argument('--out', default='work')
     ap.add_argument('--mode', default='auto', choices=['auto', 'whole', 'lines'],

@@ -2,7 +2,7 @@
 
 Autonomous GitHub Action (`.github/workflows/generate-stickman-reel.yml`) that produces a 30-45 s vertical "did you know" fact reel (1080x1920, 30 fps) twice a day with no human input: the LLM picks a surprising fact, writes the narration, the scene code is generated against the Remotion stickman kit in `template/`, checked, rendered, published to the `videos` branch and uploaded to every account tagged for group **`stickman`**.
 
-Look: black-outline stick figures with coloured shirts and guaranteed motion, flat colourful backgrounds, simple props (planets, clocks, bars, cards, stamps), caption card at the bottom, subscribe/follow CTA at the end. Voice `en-GB-RyanNeural`.
+Look: black-outline stick figures with coloured shirts and guaranteed motion, flat colourful backgrounds, simple props (planets, clocks, bars, cards, stamps), caption card at the bottom, subscribe/follow CTA at the end. Voice `en-US-ChristopherNeural` (deep male; the `voice` input offers others).
 
 It is fully separate from the story and NotebookLM pipelines:
 

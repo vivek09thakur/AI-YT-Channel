@@ -54,7 +54,7 @@ until the story is published, the second story is never made before its time and
 
 ```powershell
 $env:PYTHONPATH = ".github/skills/folk-art-video/engine"
-python pipeline/tts.py --script my_script.txt --voice en-GB-RyanNeural --out work   # past scripts: videos branch, scripts/
+python pipeline/tts.py --script my_script.txt --voice en-US-ChristopherNeural --out work   # past scripts: videos branch, scripts/
 python pipeline/folk/phrases.py --narration work/narration.json --out work/phrases.json
 python pipeline/folk/check_story.py --story stories/x/story.py --phrases work/phrases.json --kit .github/skills/folk-art-video --sheet work/sheet.jpg --topic "video title"
 python pipeline/folk/render_folk.py --story .github/skills/folk-art-video/stories/x --voice work/voice.wav --aspect shorts --out out

@@ -42,11 +42,11 @@ on:
         required: false
         type: string
       voice:
-        description: 'Neural voice'
+        description: 'Neural voice (Christopher = deep male default, Eric / Thomas also deep)'
         required: true
         type: choice
-        default: en-GB-RyanNeural
-        options: [en-GB-RyanNeural, en-GB-SoniaNeural, en-US-AndrewNeural, en-US-GuyNeural, en-US-AvaNeural, en-IN-PrabhatNeural, en-IN-NeerjaNeural]
+        default: en-US-ChristopherNeural
+        options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-GB-SoniaNeural, en-US-AndrewNeural, en-US-GuyNeural, en-US-AvaNeural, en-IN-PrabhatNeural, en-IN-NeerjaNeural]
       page_name:
         description: 'Page / channel name shown as a small pill at the top (empty = no watermark)'
         required: false
@@ -104,7 +104,7 @@ env:
   PROJECT: work/reel
   PYTHONUNBUFFERED: '1'
   # scheduled runs have no inputs: these are the defaults used then
-  VOICE: ${{ inputs.voice || 'en-GB-RyanNeural' }}
+  VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   PROVIDER: ${{ inputs.provider || 'auto' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
   YT_PRIVACY: ${{ inputs.yt_privacy || 'public' }}
