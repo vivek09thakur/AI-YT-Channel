@@ -221,7 +221,7 @@ Actions tab > NotebookLM short > Run workflow.
 Change the wording:
 
 - Closing line: `CTA_LINE` in `.github/workflows/notebooklm-short.yml`
-- Stick-figure look: `STICK_STYLE` in the same file (or pass `style_prompt` for one run); the 9:16 canvas (paper tone, marker font Kalam, highlighter colour, panel position) lives in `pipeline/notebooklm/reframe_vertical.py`
+- Stick-figure look: `STICK_STYLE` in the same file (or pass `style_prompt` for one run); the 9:16 canvas (paper tone, marker font Kalam, highlighter colour, panel position) lives in `pipeline/notebooklm/reframe_vertical.py`, which also takes `--panel-width`, `--zoom` and `--aspect` to show the drawing larger at the cost of cropping its edges (two-panel scenes lose captions beyond about zoom 1.06)
 - End card trim fallback seconds: `OUTRO_TRIM` in the same file
 - Topic picker: `PROVIDER` in the same file; genres and the topic prompt in `pick_topic.py`; fallback list `topics.json`
 
