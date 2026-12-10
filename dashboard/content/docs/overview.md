@@ -111,7 +111,7 @@ Repo > Settings > Secrets and variables > Actions. Rows marked **Secret** go in 
 | MISTRAL_API_KEY | Secret | one of | [console.mistral.ai/api-keys](https://console.mistral.ai/api-keys) |
 | CEREBRAS_API_KEY | Secret | one of | [cloud.cerebras.ai](https://cloud.cerebras.ai) > API Keys (free tier) |
 | META_AI_API | Secret | one of | Meta Model API key from [dev.meta.ai](https://dev.meta.ai) (paid). Not an Instagram token |
-| OPENROUTER_API_KEY | Secret | one of | [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) (default model needs credits) |
+| OPENROUTER_API_KEY | Secret | one of | [openrouter.ai/settings/keys](https://openrouter.ai/settings/keys) (default model is a `:free` one, works with a $0 balance) |
 | OPENAI_API_KEY | Secret | one of | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) (API credits, not ChatGPT Plus) |
 | ANTHROPIC_API_KEY | Secret | one of | [console.anthropic.com](https://console.anthropic.com) > API Keys (API credits) |
 | AZURE_SPEECH_KEY | Secret | optional | Azure portal > create a **Speech** resource > Keys and Endpoint. Without it narration uses free edge-tts (same voice names, default `en-US-ChristopherNeural`, a deep male voice; the NotebookLM short keeps NotebookLM's own narrator) |

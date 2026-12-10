@@ -14,7 +14,7 @@ DEFAULT_MODEL = {
     'mistral': 'mistral-large-latest',
     'cerebras': 'qwen-3-coder-480b',
     'meta': 'muse-spark-1.3',
-    'openrouter': 'anthropic/claude-sonnet-4',
+    'openrouter': 'google/gemma-4-31b-it:free',
     'openai': 'gpt-4.1',
     'anthropic': 'claude-sonnet-4-20250514',
 }
@@ -36,9 +36,12 @@ FALLBACK_MODELS = {
     'gemini': ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'],
     'cerebras': ['qwen-3-coder-480b', 'qwen-3-235b-a22b-instruct-2507', 'gpt-oss-120b', 'llama-3.3-70b'],
     'meta': ['muse-spark-1.3', 'muse-wonder-1.0', 'muse-ember-1.0'],
+    # :free models work with a $0 balance (about 50 requests a day); paid ids 404 or 402 without credits
+    'openrouter': ['google/gemma-4-31b-it:free', 'nvidia/nemotron-3.5-lightning:free', 'meta/muse-ember-1.1:free',
+                   'nvidia/nemotron-3-ultra-550b-a55b:free'],
 }
 # Reasoning models: thinking tokens count against max_tokens and temperature is not a supported knob.
-REASONING_BODY = {'meta': {'reasoning_effort': 'low'}}
+REASONING_BODY = {'meta': {'reasoning_effort': 'low'}, 'openrouter': {'reasoning': {'effort': 'low'}}}
 KEY_ENV = {p: OPENAI_COMPAT[p][1] for p in OPENAI_COMPAT} | {'anthropic': 'ANTHROPIC_API_KEY'}
 RETRY_WAITS = (15, 30, 45)  # per model; a 503 storm then costs 1.5 min before the next fallback model is tried
 # seconds to wait for the model's reply (per request); small text jobs set LLM_TIMEOUT=120 so a stalled stream fails fast
@@ -155,6 +158,8 @@ def candidates(provider, model):
     for p in PRIORITY:
         if p != provider:
             add(p, DEFAULT_MODEL[p])
+            for m in FALLBACK_MODELS.get(p, []):
+                add(p, m)
     return out
 
 

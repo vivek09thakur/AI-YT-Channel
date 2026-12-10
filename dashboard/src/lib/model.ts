@@ -158,7 +158,7 @@ export const CATALOGUE: { section: string; items: CatalogueItem[] }[] = [
       { name: "MISTRAL_API_KEY", type: "secret", required: "one LLM key", what: "Mistral", link: "https://console.mistral.ai/api-keys" },
       { name: "CEREBRAS_API_KEY", type: "secret", required: "one LLM key", what: "Cerebras, free tier", link: "https://cloud.cerebras.ai" },
       { name: "META_AI_API", type: "secret", required: "one LLM key", what: "Meta Model API, paid", link: "https://dev.meta.ai" },
-      { name: "OPENROUTER_API_KEY", type: "secret", required: "one LLM key", what: "OpenRouter, needs credits", link: "https://openrouter.ai/settings/keys" },
+      { name: "OPENROUTER_API_KEY", type: "secret", required: "one LLM key", what: "OpenRouter, free default model", link: "https://openrouter.ai/settings/keys" },
       { name: "OPENAI_API_KEY", type: "secret", required: "one LLM key", what: "OpenAI, needs credits", link: "https://platform.openai.com/api-keys" },
       { name: "ANTHROPIC_API_KEY", type: "secret", required: "one LLM key", what: "Anthropic, needs credits", link: "https://console.anthropic.com" },
       { name: "AZURE_SPEECH_KEY", type: "secret", required: "optional", what: "Azure voice, else free edge-tts" },
