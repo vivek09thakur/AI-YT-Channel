@@ -1,0 +1,126 @@
+{
+ "voice": "en-GB-RyanNeural",
+ "engine": "edge",
+ "duration": 72.17,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A warrior born with armor fused to his flesh cannot be killed.",
+   "t0": 0.8,
+   "t1": 4.32,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "Karna knows this...",
+   "t0": 4.87,
+   "t1": 6.01,
+   "para": false
+  },
+  {
+   "i": 2,
+   "text": "yet he draws a blade across his own chest.",
+   "t0": 6.91,
+   "t1": 9.39,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "Every dawn, the prince of Anga stands in the river, offering gold to anyone who asks.",
+   "t0": 10.49,
+   "t1": 15.52,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "He has sworn never to say no before the sun reaches its peak.",
+   "t0": 16.07,
+   "t1": 19.42,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "On the eve of the Kurukshetra war, Indra disguises himself as a frail, trembling Brahmin.",
+   "t0": 20.52,
+   "t1": 26.09,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "He does not ask for gold or cattle.",
+   "t0": 26.64,
+   "t1": 28.59,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "He demands the radiant earrings and golden armor Karna was born wearing.",
+   "t0": 29.14,
+   "t1": 33.31,
+   "para": false
+  },
+  {
+   "i": 8,
+   "text": "Karna sees through the disguise instantly.",
+   "t0": 34.41,
+   "t1": 36.72,
+   "para": true
+  },
+  {
+   "i": 9,
+   "text": "This is the king of gods, shielding his own son Arjuna by stripping Karna of his immortality.",
+   "t0": 37.27,
+   "t1": 42.66,
+   "para": false
+  },
+  {
+   "i": 10,
+   "text": "Surya, the sun god, has already warned him.",
+   "t0": 43.76,
+   "t1": 46.73,
+   "para": true
+  },
+  {
+   "i": 11,
+   "text": "Refuse, or you will die in battle.",
+   "t0": 47.28,
+   "t1": 49.71,
+   "para": false
+  },
+  {
+   "i": 12,
+   "text": "Karna looks at the trembling beggar...",
+   "t0": 50.81,
+   "t1": 52.7,
+   "para": true
+  },
+  {
+   "i": 13,
+   "text": "and smiles.",
+   "t0": 53.6,
+   "t1": 54.58,
+   "para": false
+  },
+  {
+   "i": 14,
+   "text": "A warrior's glory lies in his generosity, not his survival.",
+   "t0": 55.13,
+   "t1": 58.99,
+   "para": false
+  },
+  {
+   "i": 15,
+   "text": "Without hesitation, he takes a curved knife and slices the divine armor from his bleeding flesh, handing Indra the victory...",
+   "t0": 60.09,
+   "t1": 67.1,
+   "para": true
+  },
+  {
+   "i": 16,
+   "text": "and his own death.",
+   "t0": 68.0,
+   "t1": 69.17,
+   "para": false
+  }
+ ]
+}
