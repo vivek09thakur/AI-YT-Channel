@@ -4,6 +4,7 @@ Newest first. Auto-researched 9:16 Video Overviews. Open `nlm/index.html` for th
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-10 | technology | **How does an e-ink screen hold images without power?** | 1:20 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-an-e-ink-screen-holds-an-image-witho-105/reel.mp4) (4 MB) | [#105](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48450624257) |
 | 2026-12-09 | science | **Why Don't Scars Ever Grow Hair or Sweat?** | 1:28 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-scars-never-grow-hair-or-sweat-100/reel.mp4) (8 MB) | [#100](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48273554943) |
 | 2026-12-09 | ai | **How Does Facial Recognition Map Your Face?** | 1:15 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-facial-recognition-maps-your-face-99/reel.mp4) (8 MB) | [#99](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48207136115) |
 | 2026-12-08 | space | **Where Did Saturn's Rings Come From?** | 0:58 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-saturn-has-rings-95/reel.mp4) (5 MB) | [#95](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48032191945) |
