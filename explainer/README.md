@@ -4,4 +4,5 @@ Newest first. Kurzgesagt-style animated explainers (video-skill + Meta AI), 1920
 
 | Date | Title | Format | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-11 | **Why does your brain dream every night?** | short | 1:06 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-your-brain-make-you-dream-every-night-short-3/final.mp4) (7 MB) | [#3](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48797186498) |
 | 2026-12-11 | **Why do you see lightning before you hear thunder?** | short | 1:07 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-do-we-see-lightning-before-we-hear-thunder-short-1/final.mp4) (6 MB) | [#1](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48760893671) |
