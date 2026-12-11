@@ -679,7 +679,8 @@ def render_scene(out: Path, i, s):
 
 def assemble(plan, out: Path, clips, voice):
     lst = out / 'clips' / 'list.txt'
-    lst.write_text(''.join(f"file '{c.as_posix()}'\n" for c in clips), encoding='utf-8')
+    # absolute paths: ffmpeg resolves list entries relative to the list file, so "work/clips/s1.mp4" would double up
+    lst.write_text(''.join(f"file '{c.resolve().as_posix()}'\n" for c in clips), encoding='utf-8')
     final = out / 'final.mp4'
     sh('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', final)
     # thumbnail: the scene with the light source if any, else the middle one, a few seconds in
