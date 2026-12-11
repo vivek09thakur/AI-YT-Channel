@@ -173,7 +173,7 @@ jobs:
 
       - name: Install (edge-tts, playwright chromium, metaai-sdk, agent-browser)
         run: |
-          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt playwright
+          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt playwright "Pillow>=10"
           playwright install --with-deps chromium
           npm install -g --silent agent-browser@0.45.0
           agent-browser install --with-deps

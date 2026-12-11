@@ -23,7 +23,9 @@ from PIL import Image, ImageFilter
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / 'pipeline' / 'metaai'))
+sys.path.insert(0, str(REPO / 'pipeline'))
 import server as metaai  # noqa: E402
+import thumbnail  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 FONT = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
@@ -279,6 +281,7 @@ Story to tell: {topic}
 Write the complete plan for this short as one JSON object with exactly this shape:
 {{
  "title": "YouTube title, max 60 characters, a curiosity hook, sentence case",
+ "hook": "thumbnail text: 2 to 4 words, max 20 characters, the emotional core of the story, Title Case, no punctuation",
  "summary": "two sentences for the video description",
  "cast": {{"Name": "fixed look in 20 to 30 words: skin colour, hair, crown or headgear, clothes and their colours, one signature object"}},
  "scenes": [
@@ -368,6 +371,7 @@ def normalise(plan):
         except (TypeError, ValueError):
             return d
     plan['cast'] = {n: no_glow(look) for n, look in plan['cast'].items()}
+    plan['hook'] = ' '.join(str(plan.get('hook') or '').split()).strip(' .!?,')[:28]
     for s in plan['scenes']:
         s['caption'] = ' '.join(str(s['caption']).split())[:40]
         s['narration'] = ' '.join(str(s['narration']).split())
@@ -681,15 +685,45 @@ def render_scene(out: Path, i, s):
     return clip
 
 
+def title_words(text):
+    return ' '.join(w[:1].upper() + w[1:] for w in text.split())
+
+
+def make_thumb(plan, out: Path, clips):
+    """Poster thumbnail from the rig: the protagonist's biggest cutout on its scene's plate with the divine rays and the
+    plan's hook (or that scene's caption). Falls back to a frame grab if anything about the rig is missing."""
+    rig = out / 'rig'
+    hero = next(iter(plan['cast']), None)
+    best, best_s = None, -1
+    for s in plan['scenes']:
+        for l in s['layers']:
+            cut = rig / 'cut' / f"{s['id']}_{l['id']}.png"
+            if not cut.is_file() or not (rig / f"{s['id']}_bg.png").is_file():
+                continue
+            score = l['w'] + (0.2 if hero in (l.get('cast') or []) else 0) + (0.1 if s.get('rays') else 0)
+            if score > best_s:
+                best, best_s = (s, cut), score
+    try:
+        if not best:
+            raise FileNotFoundError('no cutout with its background plate in the rig')
+        s, cut = best
+        rays = rig / 'rays.png'
+        thumbnail.story_poster(rig / f"{s['id']}_bg.png", cut, title_words(plan.get('hook') or s['caption']), out / 'thumb.jpg',
+                               rays=rays if rays.is_file() else None, light=tuple(s['rays']) if s.get('rays') else None)
+        print(f"  thumbnail: {cut.stem} / \"{plan.get('hook') or s['caption']}\"", flush=True)
+    except Exception as e:  # a thumbnail must never fail the run
+        print(f'::warning::poster thumbnail failed ({e}); using a frame grab', flush=True)
+        pick = next((i for i, s in enumerate(plan['scenes']) if s.get('rays')), len(clips) // 2)
+        sh('ffmpeg', '-y', '-v', 'error', '-ss', '4', '-i', clips[pick], '-frames:v', '1', '-q:v', '3', out / 'thumb.jpg')
+
+
 def assemble(plan, out: Path, clips, voice):
     lst = out / 'clips' / 'list.txt'
     # absolute paths: ffmpeg resolves list entries relative to the list file, so "work/clips/s1.mp4" would double up
     lst.write_text(''.join(f"file '{c.resolve().as_posix()}'\n" for c in clips), encoding='utf-8')
     final = out / 'final.mp4'
     sh('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', final)
-    # thumbnail: the scene with the light source if any, else the middle one, a few seconds in
-    pick = next((i for i, s in enumerate(plan['scenes']) if s.get('rays')), len(clips) // 2)
-    sh('ffmpeg', '-y', '-v', 'error', '-ss', '4', '-i', clips[pick], '-frames:v', '1', '-q:v', '3', out / 'thumb.jpg')
+    make_thumb(plan, out, clips)
     dur = probe_duration(final)
     names = ['#' + re.sub(r'[^a-z0-9]', '', n.lower()) for n in plan['cast']]
     tags = ['#shorts', '#hinduism', '#mythology', '#indianmythology', '#animation', '#storytelling'] + [t for t in names if len(t) > 3][:5]

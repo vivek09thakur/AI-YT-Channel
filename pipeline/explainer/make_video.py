@@ -552,6 +552,33 @@ def caption_chunks(text, voice_start, voice_dur, scene_start):
     return res
 
 
+def make_thumb(browser, scene, title, palette, out):
+    """Poster thumbnail: the hook drawing fully entered, without its labels or caption, shot at 2x on a second page and
+    re-fitted under the question by pipeline/thumbnail.py. Falls back to the plain screenshot if that fails."""
+    page = browser.new_page(viewport={'width': W, 'height': H}, device_scale_factor=2)
+    try:
+        page.goto((out / 'stage.html').resolve().as_uri())
+        page.evaluate("() => document.fonts.load('700 52px Poppins').then(() => document.fonts.ready)")
+        page.evaluate('setScene', scene['svg'])
+        groups = {gid: {'o': 0 if gid.startswith('label') else 1, 't': ''} for gid, *_ in scene['groups']}
+        page.evaluate('apply', {'groups': groups, 'caption': '', 'veil': '0'})
+        page.wait_for_timeout(150)
+        png = page.screenshot(type='png')
+    finally:
+        page.close()
+    try:
+        import io
+        sys.path.insert(0, str(REPO / 'pipeline'))
+        import thumbnail
+        from PIL import Image
+        thumbnail.facts_poster(Image.open(io.BytesIO(png)), title, out / 'thumb.jpg', palette, W, H)
+    except Exception as e:  # a thumbnail must never fail the run
+        print(f'::warning::poster thumbnail failed ({e}); using the hook frame', flush=True)
+        (out / 'thumb.png').write_bytes(png)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(out / 'thumb.png'), '-vf', f'scale={W}:{H}', '-q:v', '2', str(out / 'thumb.jpg')], check=True)
+        (out / 'thumb.png').unlink(missing_ok=True)
+
+
 def render(script, sb, timing, out, fps):
     from playwright.sync_api import sync_playwright
     design = json.loads((out / 'phase3_design.json').read_text(encoding='utf-8'))
@@ -597,8 +624,7 @@ def render(script, sb, timing, out, fps):
             jpg = page.screenshot(type='jpeg', quality=92)
             ff.stdin.write(jpg)
             if not thumb_done and si == 0 and tl >= min(s['dur'] - 0.5, 0.75 * s['dur'] + 0.6):
-                page.evaluate('apply', {'groups': group_states(s['groups'], tl, s['dur']), 'caption': '', 'veil': '0'})
-                (out / 'thumb.jpg').write_bytes(page.screenshot(type='jpeg', quality=94)); thumb_done = True
+                make_thumb(browser, s, script['title'], design['palette'], out); thumb_done = True
             if f % (fps * 5) == 0:
                 print(f'  frame {f}/{total_frames} ({t:.0f}s) scene {s["id"]}  {time.time() - t_start:.0f}s elapsed', flush=True)
         browser.close()
