@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-11 | **Why Bhasmasura Put His Hand on His Own Head** | Why Bhasmasura Put His Hand on His Own Head | 1:18 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-bhasmasura-put-his-hand-on-his-own-h-138/landscape.mp4) (8 MB) | - | [#138](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48696332261) |
 | 2026-12-10 | **Why Ekalavya Cut Off His Own Thumb** | Why Ekalavya Cut Off His Own Thumb | 1:07 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-ekalavya-cut-off-his-own-thumb-135/shorts.mp4) (6 MB) | [#135](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48527840816) |
 | 2026-12-10 | **Why Karna Cut Away His Own Skin for a Beggar** | Why Karna Cut Away His Own Skin for a Beggar | 1:12 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-karna-cut-away-his-own-skin-for-a-be-133/landscape.mp4) (9 MB) | - | [#133](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48454638155) |
 | 2026-12-09 | **Why Kannagi Burned Madurai to the Ground** | Why Kannagi Burned the Entire City of Madurai | 1:15 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-kannagi-burned-the-entire-city-of-ma-130/shorts.mp4) (8 MB) | [#130](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48278761508) |
