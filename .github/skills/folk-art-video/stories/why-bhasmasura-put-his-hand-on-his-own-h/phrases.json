@@ -1,0 +1,912 @@
+{
+ "fps": 30,
+ "duration": 78.24,
+ "total_frames": 2347,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "He asks for the power to turn anyone",
+   "t0": 0.8,
+   "t1": 2.946,
+   "f0": 24,
+   "f1": 88,
+   "words": [
+    {
+     "w": "He",
+     "f": 24
+    },
+    {
+     "w": "asks",
+     "f": 28
+    },
+    {
+     "w": "for",
+     "f": 37
+    },
+    {
+     "w": "the",
+     "f": 44
+    },
+    {
+     "w": "power",
+     "f": 51
+    },
+    {
+     "w": "to",
+     "f": 62
+    },
+    {
+     "w": "turn",
+     "f": 66
+    },
+    {
+     "w": "anyone",
+     "f": 75
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "to ash with a single touch...",
+   "t0": 2.946,
+   "t1": 4.5,
+   "f0": 88,
+   "f1": 135,
+   "words": [
+    {
+     "w": "to",
+     "f": 88
+    },
+    {
+     "w": "ash",
+     "f": 93
+    },
+    {
+     "w": "with",
+     "f": 99
+    },
+    {
+     "w": "a",
+     "f": 108
+    },
+    {
+     "w": "single",
+     "f": 111
+    },
+    {
+     "w": "touch...",
+     "f": 124
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "and Shiva grants it.",
+   "t0": 5.4,
+   "t1": 6.74,
+   "f0": 162,
+   "f1": 202,
+   "words": [
+    {
+     "w": "and",
+     "f": 162
+    },
+    {
+     "w": "Shiva",
+     "f": 170
+    },
+    {
+     "w": "grants",
+     "f": 182
+    },
+    {
+     "w": "it.",
+     "f": 197
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "The demon Bhasmasura spends decades in blistering penance.",
+   "t0": 7.84,
+   "t1": 11.43,
+   "f0": 235,
+   "f1": 343,
+   "words": [
+    {
+     "w": "The",
+     "f": 235
+    },
+    {
+     "w": "demon",
+     "f": 242
+    },
+    {
+     "w": "Bhasmasura",
+     "f": 252
+    },
+    {
+     "w": "spends",
+     "f": 274
+    },
+    {
+     "w": "decades",
+     "f": 287
+    },
+    {
+     "w": "in",
+     "f": 302
+    },
+    {
+     "w": "blistering",
+     "f": 306
+    },
+    {
+     "w": "penance.",
+     "f": 328
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "When Shiva appears,",
+   "t0": 11.98,
+   "t1": 13.244,
+   "f0": 359,
+   "f1": 397,
+   "words": [
+    {
+     "w": "When",
+     "f": 359
+    },
+    {
+     "w": "Shiva",
+     "f": 369
+    },
+    {
+     "w": "appears,",
+     "f": 381
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "the demon demands absolute death at his fingertips.",
+   "t0": 13.244,
+   "t1": 16.64,
+   "f0": 397,
+   "f1": 499,
+   "words": [
+    {
+     "w": "the",
+     "f": 397
+    },
+    {
+     "w": "demon",
+     "f": 404
+    },
+    {
+     "w": "demands",
+     "f": 416
+    },
+    {
+     "w": "absolute",
+     "f": 433
+    },
+    {
+     "w": "death",
+     "f": 452
+    },
+    {
+     "w": "at",
+     "f": 464
+    },
+    {
+     "w": "his",
+     "f": 468
+    },
+    {
+     "w": "fingertips.",
+     "f": 476
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "Whatever head he touches must burn to dust.",
+   "t0": 17.19,
+   "t1": 19.8,
+   "f0": 516,
+   "f1": 594,
+   "words": [
+    {
+     "w": "Whatever",
+     "f": 516
+    },
+    {
+     "w": "head",
+     "f": 534
+    },
+    {
+     "w": "he",
+     "f": 543
+    },
+    {
+     "w": "touches",
+     "f": 547
+    },
+    {
+     "w": "must",
+     "f": 563
+    },
+    {
+     "w": "burn",
+     "f": 572
+    },
+    {
+     "w": "to",
+     "f": 581
+    },
+    {
+     "w": "dust.",
+     "f": 585
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "Shiva nods.",
+   "t0": 20.9,
+   "t1": 22.06,
+   "f0": 627,
+   "f1": 662,
+   "words": [
+    {
+     "w": "Shiva",
+     "f": 627
+    },
+    {
+     "w": "nods.",
+     "f": 646
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 6,
+   "text": "The boon is given.",
+   "t0": 22.61,
+   "t1": 23.78,
+   "f0": 678,
+   "f1": 713,
+   "words": [
+    {
+     "w": "The",
+     "f": 678
+    },
+    {
+     "w": "boon",
+     "f": 686
+    },
+    {
+     "w": "is",
+     "f": 696
+    },
+    {
+     "w": "given.",
+     "f": 701
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 7,
+   "text": "Instantly, the demon laughs and lunges at Shiva himself.",
+   "t0": 24.88,
+   "t1": 28.63,
+   "f0": 746,
+   "f1": 859,
+   "words": [
+    {
+     "w": "Instantly,",
+     "f": 746
+    },
+    {
+     "w": "the",
+     "f": 768
+    },
+    {
+     "w": "demon",
+     "f": 776
+    },
+    {
+     "w": "laughs",
+     "f": 788
+    },
+    {
+     "w": "and",
+     "f": 803
+    },
+    {
+     "w": "lunges",
+     "f": 810
+    },
+    {
+     "w": "at",
+     "f": 825
+    },
+    {
+     "w": "Shiva",
+     "f": 830
+    },
+    {
+     "w": "himself.",
+     "f": 842
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 8,
+   "text": "Shiva flees,",
+   "t0": 29.18,
+   "t1": 29.934,
+   "f0": 875,
+   "f1": 898,
+   "words": [
+    {
+     "w": "Shiva",
+     "f": 875
+    },
+    {
+     "w": "flees,",
+     "f": 887
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 8,
+   "text": "pursued through mountains and skies by",
+   "t0": 29.934,
+   "t1": 32.423,
+   "f0": 898,
+   "f1": 973,
+   "words": [
+    {
+     "w": "pursued",
+     "f": 898
+    },
+    {
+     "w": "through",
+     "f": 914
+    },
+    {
+     "w": "mountains",
+     "f": 930
+    },
+    {
+     "w": "and",
+     "f": 950
+    },
+    {
+     "w": "skies",
+     "f": 957
+    },
+    {
+     "w": "by",
+     "f": 968
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 8,
+   "text": "the terror of his own generosity.",
+   "t0": 32.423,
+   "t1": 34.46,
+   "f0": 973,
+   "f1": 1034,
+   "words": [
+    {
+     "w": "the",
+     "f": 973
+    },
+    {
+     "w": "terror",
+     "f": 979
+    },
+    {
+     "w": "of",
+     "f": 993
+    },
+    {
+     "w": "his",
+     "f": 998
+    },
+    {
+     "w": "own",
+     "f": 1004
+    },
+    {
+     "w": "generosity.",
+     "f": 1011
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 9,
+   "text": "Then, a woman steps into the path.",
+   "t0": 35.56,
+   "t1": 38.01,
+   "f0": 1067,
+   "f1": 1140,
+   "words": [
+    {
+     "w": "Then,",
+     "f": 1067
+    },
+    {
+     "w": "a",
+     "f": 1078
+    },
+    {
+     "w": "woman",
+     "f": 1081
+    },
+    {
+     "w": "steps",
+     "f": 1095
+    },
+    {
+     "w": "into",
+     "f": 1109
+    },
+    {
+     "w": "the",
+     "f": 1121
+    },
+    {
+     "w": "path.",
+     "f": 1129
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 10,
+   "text": "Her name is Mohini...",
+   "t0": 39.11,
+   "t1": 40.37,
+   "f0": 1173,
+   "f1": 1211,
+   "words": [
+    {
+     "w": "Her",
+     "f": 1173
+    },
+    {
+     "w": "name",
+     "f": 1181
+    },
+    {
+     "w": "is",
+     "f": 1191
+    },
+    {
+     "w": "Mohini...",
+     "f": 1196
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 11,
+   "text": "Vishnu in disguise, radiant and smiling.",
+   "t0": 41.27,
+   "t1": 44.23,
+   "f0": 1238,
+   "f1": 1327,
+   "words": [
+    {
+     "w": "Vishnu",
+     "f": 1238
+    },
+    {
+     "w": "in",
+     "f": 1254
+    },
+    {
+     "w": "disguise,",
+     "f": 1260
+    },
+    {
+     "w": "radiant",
+     "f": 1281
+    },
+    {
+     "w": "and",
+     "f": 1300
+    },
+    {
+     "w": "smiling.",
+     "f": 1308
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 12,
+   "text": "She does not fight.",
+   "t0": 44.78,
+   "t1": 45.98,
+   "f0": 1343,
+   "f1": 1379,
+   "words": [
+    {
+     "w": "She",
+     "f": 1343
+    },
+    {
+     "w": "does",
+     "f": 1351
+    },
+    {
+     "w": "not",
+     "f": 1360
+    },
+    {
+     "w": "fight.",
+     "f": 1367
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 13,
+   "text": "She dances, moving with hypnotic, fluid grace.",
+   "t0": 46.53,
+   "t1": 50.16,
+   "f0": 1396,
+   "f1": 1505,
+   "words": [
+    {
+     "w": "She",
+     "f": 1396
+    },
+    {
+     "w": "dances,",
+     "f": 1405
+    },
+    {
+     "w": "moving",
+     "f": 1422
+    },
+    {
+     "w": "with",
+     "f": 1440
+    },
+    {
+     "w": "hypnotic,",
+     "f": 1452
+    },
+    {
+     "w": "fluid",
+     "f": 1475
+    },
+    {
+     "w": "grace.",
+     "f": 1490
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 14,
+   "text": "Mesmerized, Bhasmasura matches her every step,",
+   "t0": 50.71,
+   "t1": 54.09,
+   "f0": 1521,
+   "f1": 1623,
+   "words": [
+    {
+     "w": "Mesmerized,",
+     "f": 1521
+    },
+    {
+     "w": "Bhasmasura",
+     "f": 1547
+    },
+    {
+     "w": "matches",
+     "f": 1573
+    },
+    {
+     "w": "her",
+     "f": 1592
+    },
+    {
+     "w": "every",
+     "f": 1599
+    },
+    {
+     "w": "step,",
+     "f": 1612
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 14,
+   "text": "lost in rhythm and desire.",
+   "t0": 54.09,
+   "t1": 55.91,
+   "f0": 1623,
+   "f1": 1677,
+   "words": [
+    {
+     "w": "lost",
+     "f": 1623
+    },
+    {
+     "w": "in",
+     "f": 1633
+    },
+    {
+     "w": "rhythm",
+     "f": 1638
+    },
+    {
+     "w": "and",
+     "f": 1654
+    },
+    {
+     "w": "desire.",
+     "f": 1662
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 15,
+   "text": "Faster they spin, mirror to mirror...",
+   "t0": 57.01,
+   "t1": 59.37,
+   "f0": 1710,
+   "f1": 1781,
+   "words": [
+    {
+     "w": "Faster",
+     "f": 1710
+    },
+    {
+     "w": "they",
+     "f": 1725
+    },
+    {
+     "w": "spin,",
+     "f": 1736
+    },
+    {
+     "w": "mirror",
+     "f": 1746
+    },
+    {
+     "w": "to",
+     "f": 1761
+    },
+    {
+     "w": "mirror...",
+     "f": 1766
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 16,
+   "text": "until Mohini rests",
+   "t0": 60.27,
+   "t1": 61.443,
+   "f0": 1808,
+   "f1": 1843,
+   "words": [
+    {
+     "w": "until",
+     "f": 1808
+    },
+    {
+     "w": "Mohini",
+     "f": 1819
+    },
+    {
+     "w": "rests",
+     "f": 1832
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 16,
+   "text": "her hand delicately upon her own crown.",
+   "t0": 61.443,
+   "t1": 63.79,
+   "f0": 1843,
+   "f1": 1914,
+   "words": [
+    {
+     "w": "her",
+     "f": 1843
+    },
+    {
+     "w": "hand",
+     "f": 1850
+    },
+    {
+     "w": "delicately",
+     "f": 1859
+    },
+    {
+     "w": "upon",
+     "f": 1881
+    },
+    {
+     "w": "her",
+     "f": 1890
+    },
+    {
+     "w": "own",
+     "f": 1896
+    },
+    {
+     "w": "crown.",
+     "f": 1903
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 17,
+   "text": "Without thinking, the demon copies her.",
+   "t0": 64.89,
+   "t1": 67.4,
+   "f0": 1947,
+   "f1": 2022,
+   "words": [
+    {
+     "w": "Without",
+     "f": 1947
+    },
+    {
+     "w": "thinking,",
+     "f": 1963
+    },
+    {
+     "w": "the",
+     "f": 1982
+    },
+    {
+     "w": "demon",
+     "f": 1989
+    },
+    {
+     "w": "copies",
+     "f": 2001
+    },
+    {
+     "w": "her.",
+     "f": 2015
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 18,
+   "text": "A flash of blinding flame...",
+   "t0": 67.95,
+   "t1": 69.82,
+   "f0": 2038,
+   "f1": 2095,
+   "words": [
+    {
+     "w": "A",
+     "f": 2038
+    },
+    {
+     "w": "flash",
+     "f": 2041
+    },
+    {
+     "w": "of",
+     "f": 2055
+    },
+    {
+     "w": "blinding",
+     "f": 2060
+    },
+    {
+     "w": "flame...",
+     "f": 2081
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 19,
+   "text": "and only ash remains.",
+   "t0": 70.72,
+   "t1": 72.37,
+   "f0": 2122,
+   "f1": 2171,
+   "words": [
+    {
+     "w": "and",
+     "f": 2122
+    },
+    {
+     "w": "only",
+     "f": 2130
+    },
+    {
+     "w": "ash",
+     "f": 2142
+    },
+    {
+     "w": "remains.",
+     "f": 2151
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 20,
+   "text": "Greed always burns the hand that holds it.",
+   "t0": 72.92,
+   "t1": 75.24,
+   "f0": 2188,
+   "f1": 2257,
+   "words": [
+    {
+     "w": "Greed",
+     "f": 2188
+    },
+    {
+     "w": "always",
+     "f": 2198
+    },
+    {
+     "w": "burns",
+     "f": 2210
+    },
+    {
+     "w": "the",
+     "f": 2220
+    },
+    {
+     "w": "hand",
+     "f": 2226
+    },
+    {
+     "w": "that",
+     "f": 2235
+    },
+    {
+     "w": "holds",
+     "f": 2243
+    },
+    {
+     "w": "it.",
+     "f": 2253
+    }
+   ]
+  }
+ ]
+}
