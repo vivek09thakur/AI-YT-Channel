@@ -1,0 +1,69 @@
+{
+ "title": "How does AI clone your voice?",
+ "topic": "How AI voice cloning copies someone's voice",
+ "genre": "ai",
+ "slug": "how-ai-voice-cloning-copies-someone-s-vo",
+ "format": "brief",
+ "description": "Discover how artificial intelligence analyzes short audio samples to create realistic replicas of human speech. Learn about the underlying technology that extracts vocal traits and speech patterns to duplicate voices. Subscribe and follow us for more.",
+ "hashtags": [
+  "#voice",
+  "#cloning",
+  "#ai",
+  "#deepfake",
+  "#audio",
+  "#speech",
+  "#technology",
+  "#synthesis",
+  "#tech",
+  "#cybersecurity",
+  "#ethics",
+  "#software"
+ ],
+ "cta": "If you learned something new, support us by subscribing to the channel and following us for more.",
+ "caption_youtube": "Discover how artificial intelligence analyzes short audio samples to create realistic replicas of human speech. Learn about the underlying technology that extracts vocal traits and speech patterns to duplicate voices. Subscribe and follow us for more.\n\n#voice #cloning #ai #deepfake #audio #speech #technology #synthesis #tech #cybersecurity #ethics #software #shorts",
+ "caption_instagram": "Discover how artificial intelligence analyzes short audio samples to create realistic replicas of human speech. Learn about the underlying technology that extracts vocal traits and speech patterns to duplicate voices. Subscribe and follow us for more.\n\n#voice #cloning #ai #deepfake #audio #speech #technology #synthesis #tech #cybersecurity #ethics #software #reels #explore #learnsomethingnew",
+ "notebook_id": "5ce767b9-5ecd-43ea-9679-91d6d431cc8d",
+ "sources": [
+  {
+   "title": "Audio Deepfake Detection: What Has Been Achieved and What Lies Ahead - PMC - NIH",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991371/"
+  },
+  {
+   "title": "How AI Voice Cloning and Deepfake Technology Actually Works - SoftwareSeni",
+   "url": "https://www.softwareseni.com/how-ai-voice-cloning-and-deepfake-technology-actually-works/"
+  },
+  {
+   "title": "How Voice Cloning Works — The Technology Explained Simply | CloneMyVoice.ai",
+   "url": "https://clonemyvoice.ai/guides/how-voice-cloning-works/"
+  },
+  {
+   "title": "Understanding Voice Cloning: The Technology Behind It - DEV Community",
+   "url": "https://dev.to/voice_developer/understanding-voice-cloning-the-technology-behind-it-4lp9"
+  },
+  {
+   "title": "Voice Cloning | AI Building Blocks - Codesota",
+   "url": "https://www.codesota.com/building-blocks/voice-cloning"
+  },
+  {
+   "title": "Voice cloning - coqui-tts 0.28.0 documentation",
+   "url": "https://coqui-tts.readthedocs.io/en/latest/cloning.html"
+  },
+  {
+   "title": "What Is Voice Cloning? A Guide to the Tech & Ethics - RWS",
+   "url": "https://www.rws.com/blog/what-is-voice-cloning/"
+  },
+  {
+   "title": "What is voice cloning? How AI voice cloning works and how it's used | AssemblyAI",
+   "url": "https://www.assemblyai.com/blog/what-is-voice-cloning"
+  },
+  {
+   "title": "https://ijsrem.com/download/ai-voice-cloning-using-deep-learning/fulltext.pdf",
+   "url": "https://ijsrem.com/download/ai-voice-cloning-using-deep-learning/fulltext.pdf"
+  },
+  {
+   "title": "https://www.forbes.com/sites/technology/article/how-to-tell-if-a-voice-is-ai/",
+   "url": "https://www.forbes.com/sites/technology/article/how-to-tell-if-a-voice-is-ai/"
+  }
+ ],
+ "generator": "notebooklm video overview"
+}
