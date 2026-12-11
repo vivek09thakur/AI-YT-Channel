@@ -381,7 +381,11 @@ def phase_review(script, sb, design, out):
     user = (f"Review this design package.\nScript: {json.dumps(script, ensure_ascii=False)}\nStoryboard: {json.dumps(sb, ensure_ascii=False)[:9000]}\n"
             f"Palette: {design['palette']}.\nReturn a JSON object {{\"pass\": true|false, \"issues\": [\"...\"], \"strengths\": [\"...\"]}} with at most 6 issues, "
             "each one concrete and about the content (clarity, pacing, one focus per scene, colour consistency).")
-    rev = ask_json(system, user, lambda o: None if isinstance(o.get('issues'), list) else 'issues must be a list', 'review')
+    try:
+        rev = ask_json(system, user, lambda o: None if isinstance(o.get('issues'), list) else 'issues must be a list', 'review')
+    except SystemExit as e:   # the review only goes into PROGRESS.md; a refused or malformed answer must not stop the video
+        print(f'::warning::design review skipped: {e}', flush=True)
+        rev = {'pass': None, 'issues': [], 'strengths': [], 'skipped': str(e)}
     cache.write_text(json.dumps(rev, indent=1, ensure_ascii=False), encoding='utf-8')
     return rev
 
@@ -392,7 +396,7 @@ def write_progress(out, topic, script, design, rev, timing):
     extra = ['', '## Run log (automated, Meta AI via local endpoint)', '', f'- Topic: {topic}', f"- Title: {script['title']}",
              f"- Palette: {design['palette']}", f"- Scenes: {len(script['scenes'])}, narration {sum(len(s['narration'].split()) for s in script['scenes'])} words",
              f"- Timing: {timing['total']:.1f} s total; " + ', '.join(f"{t['id']} {t['dur']:.1f}s" for t in timing['scenes']),
-             f"- Review: {'pass' if rev.get('pass') else 'issues noted'}"] + [f'  - {i}' for i in rev.get('issues', [])]
+             f"- Review: {'skipped (' + rev['skipped'] + ')' if rev.get('skipped') else 'pass' if rev.get('pass') else 'issues noted'}"] + [f'  - {i}' for i in rev.get('issues', [])]
     (out / 'PROGRESS.md').write_text(done + '\n'.join(extra) + '\n', encoding='utf-8')
 
 
