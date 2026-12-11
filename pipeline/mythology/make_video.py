@@ -475,7 +475,7 @@ def make_shadow(cut: Path, dst: Path):
     im.save(dst)
 
 
-def make_rays(path: Path, size=2400, n=14):
+def make_rays(path: Path, size=1200, n=14):
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
     dx, dy = xx - size / 2, yy - size / 2
     r = np.sqrt(dx ** 2 + dy ** 2) / (size / 2)
@@ -643,10 +643,10 @@ def render_scene(out: Path, i, s):
     fc.append(bg + '[v0]')
     cur = 'v0'
     if s.get('rays'):
-        # the rays turn 5 degrees a second, so rotating the 2400 px texture at 10 fps (overlay repeats the last frame) looks
-        # the same and costs a third of the time
-        k = src(rig / 'rays.png', 10)
-        fc.append(f"[{k}:v]format=rgba,rotate=a='0.09*t':c=black@0[rays]")
+        # the rays are soft, so a half-size texture turned every frame and blown up 2x looks the same as the full one
+        # and costs a third of the time (rotating 2400 px per frame was the slowest filter of the scene)
+        k = src(rig / 'rays.png')
+        fc.append(f"[{k}:v]format=rgba,rotate=a='0.09*t':c=black@0,scale=2400:2400:flags=bilinear[rays]")
         rx, ry = s['rays'][0] * W - 1200, s['rays'][1] * H - 1200
         fc.append(f'[{cur}][rays]overlay=x={rx:.0f}:y={ry:.0f}:format=auto[vr]')
         cur = 'vr'
@@ -660,10 +660,14 @@ def render_scene(out: Path, i, s):
         fc.append(f"[{cur}][h{k}]overlay=x='{x}+8':y='{y}+14':format=auto[vh{k}]")
         fc.append(f"[vh{k}][l{k}]overlay=x='{x}':y='{y}':format=auto[v{k}]")
         cur = f'v{k}'
-    zoom = f"(1+{0.08 if s['cam'] == 'push' else 0.03}*t/{d:.3f})"
+    # camera zoom as a sub-pixel perspective warp: scale=eval=frame can only grow in whole even pixels, so a 3-8 % zoom
+    # over 15 s jumped 2 px every 10-28 frames and the video looked like it was stuttering
+    z = f"(1+{0.08 if s['cam'] == 'push' else 0.03}*(in-1)/{FPS * d:.3f})"
+    mx, my = f'(W-W/{z})/2', f'(H-H/{z})/2'
     cap = clips / f'{sid}.txt'
     cap.write_text(s['caption'], encoding='utf-8')
-    fc.append(f"[{cur}]scale=w='trunc({W}*{zoom}/2)*2':h=-2:eval=frame:flags=bilinear,crop={W}:{H},"
+    fc.append(f"[{cur}]format=gbrp,perspective=x0='{mx}':y0='{my}':x1='W-{mx}':y1='{my}':x2='{mx}':y2='H-{my}':"
+              f"x3='W-{mx}':y3='H-{my}':interpolation=linear:eval=frame,"
               f'fade=t=in:d=0.6,fade=t=out:st={d - 0.6:.3f}:d=0.6,'
               f"drawtext=fontfile='{ffpath(FONT)}':textfile='{ffpath(cap)}':fontsize=58:fontcolor=white:borderw=3:"
               f'bordercolor=black@0.8:x=(w-text_w)/2:y=190:box=1:boxcolor=0x1a0a2e@0.55:boxborderw=22,format=yuv420p[v]')
