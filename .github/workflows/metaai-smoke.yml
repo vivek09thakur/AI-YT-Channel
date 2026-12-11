@@ -1,0 +1,98 @@
+name: Meta AI endpoint smoke test
+
+# Checks that the free Meta AI endpoint (pipeline/metaai/server.py: a headless Chrome logged in to meta.ai with your
+# cookies) works from a GitHub runner, before relying on it in fact-video.yml / mythology-video.yml. Uses no API key: it needs the two
+# meta.ai cookies as secrets, META_AI_DATR and META_AI_ECTO_1_SESS (plus optional META_AI_ABRA_SESS), copied from the
+# browser where you are logged in to meta.ai (same names as in MetaAI-Endpoint/.env). Cookies expire after some weeks:
+# a failure here with "logged-out page" means refresh the two secrets. ~3 minutes, 2 Meta AI prompts.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Start endpoint, ask one question
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      META_AI_DATR: ${{ secrets.META_AI_DATR }}
+      META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+      META_AI_ABRA_SESS: ${{ secrets.META_AI_ABRA_SESS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+
+      - name: Secrets present
+        run: |
+          test -n "$META_AI_DATR" || { echo "::error::secret META_AI_DATR is not set"; exit 1; }
+          test -n "$META_AI_ECTO_1_SESS" || { echo "::error::secret META_AI_ECTO_1_SESS is not set"; exit 1; }
+          echo "cookies: datr ${#META_AI_DATR} chars, ecto_1_sess ${#META_AI_ECTO_1_SESS} chars, abra_sess ${#META_AI_ABRA_SESS} chars"
+
+      - name: Install the Meta AI stack (metaai-sdk + agent-browser with its Chrome)
+        run: |
+          pip install -q -r pipeline/metaai/requirements.txt
+          npm install -g --silent agent-browser@0.45.0
+          agent-browser install --with-deps
+          agent-browser --version
+
+      - name: Direct check (server.py --check, one prompt)
+        id: check
+        run: |
+          start=$(date +%s)
+          python pipeline/metaai/server.py --check
+          echo "seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
+
+      - name: Endpoint round trip (HTTP server + chat completion, as the video pipeline uses it)
+        id: http
+        run: |
+          python pipeline/metaai/server.py --port 8011 > endpoint.log 2>&1 &
+          echo $! > endpoint.pid
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8011/healthz >/dev/null 2>&1 && break
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8011/healthz || { echo "::error::endpoint did not come up"; cat endpoint.log; exit 1; }
+          start=$(date +%s)
+          curl -sS --max-time 240 http://127.0.0.1:8011/v1/chat/completions \
+            -H 'Content-Type: application/json' \
+            -d '{"model":"meta-ai","messages":[{"role":"user","content":"Reply with exactly one word: READY"}]}' > reply.json
+          secs=$(( $(date +%s) - start ))
+          python - <<'PY'
+          import json, sys
+          r = json.load(open('reply.json'))
+          text = r['choices'][0]['message']['content'].strip()
+          print('reply:', text)
+          sys.exit(0 if 'READY' in text.upper() else 1)
+          PY
+          echo "seconds=$secs" >> "$GITHUB_OUTPUT"
+          curl -s http://127.0.0.1:8011/healthz
+
+      - name: Stop endpoint
+        if: always()
+        run: |
+          [ -f endpoint.pid ] && kill "$(cat endpoint.pid)" 2>/dev/null || true
+          agent-browser --session metaai close 2>/dev/null || true
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Meta AI endpoint from a GitHub runner"
+            echo
+            echo "- direct check: ${{ steps.check.outcome }} (${{ steps.check.outputs.seconds || '-' }} s)"
+            echo "- HTTP round trip: ${{ steps.http.outcome }} (${{ steps.http.outputs.seconds || '-' }} s)"
+            echo
+            if [ "${{ steps.http.outcome }}" = success ]; then
+              echo "Meta AI accepts the session from GitHub's IP. fact-video.yml and mythology-video.yml can use it."
+            else
+              echo "Failed. If the log says logged-out page / cookies expired: copy fresh datr + ecto_1_sess cookies from meta.ai into the secrets."
+              echo "If it is a timeout or a checkpoint page: Meta is blocking the datacenter IP; run fact-video.yml / mythology-video.yml on a self-hosted runner instead."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f endpoint.log ]; then echo "--- endpoint.log (last 40 lines)"; tail -40 endpoint.log; fi

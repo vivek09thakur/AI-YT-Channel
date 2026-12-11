@@ -1,0 +1,320 @@
+name: Generate fact video
+
+# Kurzgesagt-style animated fact explainer for the fact channel (same accounts as the NotebookLM shorts, upload group "nlm"),
+# free end to end: no LLM API key. Companion of mythology-video.yml (story channel). The prompts of the vendored video-skill
+# (.github/skills/video-skill) run through a temporary Meta AI endpoint started ON THIS RUNNER (pipeline/metaai/server.py:
+# a headless Chrome logged in to meta.ai with your cookies). Voice = edge-tts (deep male Christopher by default), render =
+# Playwright Chromium + ffmpeg (pipeline/explainer/make_video.py; published under explainer/ on the videos branch).
+#
+# Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
+# same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
+# Test them first with "Meta AI endpoint smoke test" (metaai-smoke.yml). Uploads go to accounts allowed for group
+# "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel. Manual only for now; to schedule it, uncomment the
+# cron below (the make job then picks its own fact, avoiding explainer.json on the videos branch).
+#
+# Rough timing on ubuntu-latest: endpoint + browser install 2 min, 13 Meta AI prompts 6-8 min, voice 1 min, render 5-8 min.
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Fact to explain, e.g. "Why doesn''t the Moon fall to Earth?" (empty = Meta AI picks a fresh one)'
+        required: false
+        type: string
+      format:
+        description: 'short = 1080x1920 YouTube Short + Instagram Reel (default), landscape = 1920x1080 YouTube video only'
+        required: true
+        type: choice
+        default: short
+        options: [landscape, short]
+      voice:
+        description: 'Neural voice (Christopher = deep male default, Eric / Thomas also deep)'
+        required: true
+        type: choice
+        default: en-US-ChristopherNeural
+        options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-US-AndrewNeural, en-US-GuyNeural, en-IN-PrabhatNeural]
+      upload:
+        description: 'Upload after publishing: auto = every account allowed for group "nlm", off = only publish'
+        required: true
+        type: choice
+        default: auto
+        options: [auto, off]
+      yt_privacy:
+        description: 'YouTube privacy for uploads'
+        required: true
+        type: choice
+        default: public
+        options: [public, unlisted, private]
+  # schedule:
+  #   - cron: '7 3 * * *'   # 8:37 am IST, one fact video a day; keep manual-only until the smoke test passes
+
+concurrency:
+  group: fact-video
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write   # lets a job cancel this run for an expected stop (pipeline/stop_run.py) instead of failing it
+
+env:
+  PYTHONUNBUFFERED: '1'
+  FORMAT: ${{ inputs.format || 'short' }}
+  VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
+  UPLOAD: ${{ inputs.upload || 'auto' }}
+
+jobs:
+  precheck:
+    name: Pre-run check (cookies, upload accounts)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Meta AI cookie secrets are set
+        env:
+          META_AI_DATR: ${{ secrets.META_AI_DATR }}
+          META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+        run: |
+          test -n "$META_AI_DATR" && test -n "$META_AI_ECTO_1_SESS" \
+            || { echo "::error::secrets META_AI_DATR and META_AI_ECTO_1_SESS are required (meta.ai cookies, see dashboard docs > Fact)"; exit 1; }
+      - name: At least one upload account (YouTube or Instagram) for group nlm
+        # cancels the run (reason in the summary) before any minutes are spent when nothing could be uploaded; skipped for upload=off runs
+        if: ${{ env.UPLOAD != 'off' }}
+        env:
+          # named secrets only, never the whole secrets context serialised as JSON: GitHub holds a workflow that dumps all secrets as potentially malicious
+          # (manual runs need 'Approve and run', scheduled runs are silently skipped). Up to 5 accounts per platform (user1..user5);
+          # keep this block identical in upload-video.yml (2x) and the three daily workflows.
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_ACCOUNT_PRIVACY: ${{ secrets.YT_ACCOUNT_PRIVACY }}
+          YT_FOR: ${{ secrets.YT_FOR }}
+          YT_ACCOUNTS_JSON: ${{ secrets.YT_ACCOUNTS_JSON }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FOR: ${{ secrets.IG_FOR }}
+          IG_ACCOUNTS_JSON: ${{ secrets.IG_ACCOUNTS_JSON }}
+          YT_USER1_REFRESH_TOKEN: ${{ secrets.YT_USER1_REFRESH_TOKEN }}
+          YT_USER1_CLIENT_ID: ${{ secrets.YT_USER1_CLIENT_ID }}
+          YT_USER1_CLIENT_SECRET: ${{ secrets.YT_USER1_CLIENT_SECRET }}
+          YT_USER1_PRIVACY: ${{ secrets.YT_USER1_PRIVACY }}
+          YT_USER1_FOR: ${{ secrets.YT_USER1_FOR }}
+          YT_USER1_NAME: ${{ secrets.YT_USER1_NAME }}
+          YT_USER2_REFRESH_TOKEN: ${{ secrets.YT_USER2_REFRESH_TOKEN }}
+          YT_USER2_CLIENT_ID: ${{ secrets.YT_USER2_CLIENT_ID }}
+          YT_USER2_CLIENT_SECRET: ${{ secrets.YT_USER2_CLIENT_SECRET }}
+          YT_USER2_PRIVACY: ${{ secrets.YT_USER2_PRIVACY }}
+          YT_USER2_FOR: ${{ secrets.YT_USER2_FOR }}
+          YT_USER2_NAME: ${{ secrets.YT_USER2_NAME }}
+          YT_USER3_REFRESH_TOKEN: ${{ secrets.YT_USER3_REFRESH_TOKEN }}
+          YT_USER3_CLIENT_ID: ${{ secrets.YT_USER3_CLIENT_ID }}
+          YT_USER3_CLIENT_SECRET: ${{ secrets.YT_USER3_CLIENT_SECRET }}
+          YT_USER3_PRIVACY: ${{ secrets.YT_USER3_PRIVACY }}
+          YT_USER3_FOR: ${{ secrets.YT_USER3_FOR }}
+          YT_USER3_NAME: ${{ secrets.YT_USER3_NAME }}
+          YT_USER4_REFRESH_TOKEN: ${{ secrets.YT_USER4_REFRESH_TOKEN }}
+          YT_USER4_CLIENT_ID: ${{ secrets.YT_USER4_CLIENT_ID }}
+          YT_USER4_CLIENT_SECRET: ${{ secrets.YT_USER4_CLIENT_SECRET }}
+          YT_USER4_PRIVACY: ${{ secrets.YT_USER4_PRIVACY }}
+          YT_USER4_FOR: ${{ secrets.YT_USER4_FOR }}
+          YT_USER4_NAME: ${{ secrets.YT_USER4_NAME }}
+          YT_USER5_REFRESH_TOKEN: ${{ secrets.YT_USER5_REFRESH_TOKEN }}
+          YT_USER5_CLIENT_ID: ${{ secrets.YT_USER5_CLIENT_ID }}
+          YT_USER5_CLIENT_SECRET: ${{ secrets.YT_USER5_CLIENT_SECRET }}
+          YT_USER5_PRIVACY: ${{ secrets.YT_USER5_PRIVACY }}
+          YT_USER5_FOR: ${{ secrets.YT_USER5_FOR }}
+          YT_USER5_NAME: ${{ secrets.YT_USER5_NAME }}
+          IG_USER1_ID: ${{ secrets.IG_USER1_ID }}
+          IG_USER1_TOKEN: ${{ secrets.IG_USER1_TOKEN }}
+          IG_USER1_FOR: ${{ secrets.IG_USER1_FOR }}
+          IG_USER1_NAME: ${{ secrets.IG_USER1_NAME }}
+          IG_USER2_ID: ${{ secrets.IG_USER2_ID }}
+          IG_USER2_TOKEN: ${{ secrets.IG_USER2_TOKEN }}
+          IG_USER2_FOR: ${{ secrets.IG_USER2_FOR }}
+          IG_USER2_NAME: ${{ secrets.IG_USER2_NAME }}
+          IG_USER3_ID: ${{ secrets.IG_USER3_ID }}
+          IG_USER3_TOKEN: ${{ secrets.IG_USER3_TOKEN }}
+          IG_USER3_FOR: ${{ secrets.IG_USER3_FOR }}
+          IG_USER3_NAME: ${{ secrets.IG_USER3_NAME }}
+          IG_USER4_ID: ${{ secrets.IG_USER4_ID }}
+          IG_USER4_TOKEN: ${{ secrets.IG_USER4_TOKEN }}
+          IG_USER4_FOR: ${{ secrets.IG_USER4_FOR }}
+          IG_USER4_NAME: ${{ secrets.IG_USER4_NAME }}
+          IG_USER5_ID: ${{ secrets.IG_USER5_ID }}
+          IG_USER5_TOKEN: ${{ secrets.IG_USER5_TOKEN }}
+          IG_USER5_FOR: ${{ secrets.IG_USER5_FOR }}
+          IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python pipeline/notebooklm/upload_accounts.py require --group nlm
+
+  make:
+    name: Script, storyboard, SVG scenes, voice, render
+    needs: precheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    outputs:
+      slug: ${{ steps.video.outputs.slug }}
+      title: ${{ steps.video.outputs.title }}
+      topic: ${{ steps.video.outputs.topic }}
+      duration: ${{ steps.video.outputs.duration }}
+    env:
+      META_AI_DATR: ${{ secrets.META_AI_DATR }}
+      META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+      META_AI_ABRA_SESS: ${{ secrets.META_AI_ABRA_SESS }}
+      META_AI_ENDPOINT: http://127.0.0.1:8011/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+
+      - name: Install (edge-tts, playwright chromium, metaai-sdk, agent-browser)
+        run: |
+          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt playwright
+          playwright install --with-deps chromium
+          npm install -g --silent agent-browser@0.45.0
+          agent-browser install --with-deps
+
+      - name: ffmpeg (preinstalled on ubuntu-latest, apt fallback)
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+
+      - name: Start the Meta AI endpoint on this runner
+        run: |
+          python pipeline/metaai/server.py --port 8011 > endpoint.log 2>&1 &
+          echo $! > endpoint.pid
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8011/healthz >/dev/null 2>&1 && break; sleep 1; done
+          curl -sf http://127.0.0.1:8011/healthz || { echo "::error::Meta AI endpoint did not start"; cat endpoint.log; exit 1; }
+          # first prompt also starts the browser (~1 min) and proves the cookies work from this IP before any video work
+          start=$(date +%s)
+          curl -sS --max-time 240 http://127.0.0.1:8011/v1/chat/completions -H 'Content-Type: application/json' \
+            -d '{"model":"meta-ai","messages":[{"role":"user","content":"Reply with exactly one word: READY"}]}' > ready.json \
+            || { echo "::error::Meta AI did not answer - cookies expired or meta.ai blocks this IP (see endpoint.log below)"; cat endpoint.log; exit 1; }
+          python -c "import json; r=json.load(open('ready.json')); print('meta.ai says:', r['choices'][0]['message']['content'][:80])" \
+            || { echo "::error::unexpected endpoint reply"; cat ready.json; cat endpoint.log; exit 1; }
+          echo "endpoint ready in $(( $(date +%s) - start )) s"
+
+      - name: Earlier topics (so an auto-picked topic is new)
+        run: |
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/videos/explainer.json" -o explainer.json \
+            && python -c "import json; [print(e.get('topic') or e['title']) for e in json.load(open('explainer.json'))]" > avoid.txt \
+            || : > avoid.txt
+          echo "$(wc -l < avoid.txt) earlier topics"
+
+      - name: Make the video
+        id: video
+        env:
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          python pipeline/explainer/make_video.py --topic "$TOPIC" --avoid avoid.txt --format "$FORMAT" --voice "$VOICE" --out work
+          ls -la work
+          ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/final.mp4
+
+      - name: Stop the endpoint
+        if: always()
+        run: |
+          [ -f endpoint.pid ] && kill "$(cat endpoint.pid)" 2>/dev/null || true
+          agent-browser --session metaai close 2>/dev/null || true
+          if [ -f endpoint.log ]; then echo "--- endpoint.log (last 30 lines)"; tail -30 endpoint.log; fi
+
+      - name: Upload video for the publish / upload jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: fact-final
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            work/final.mp4
+            work/thumb.jpg
+            work/meta.json
+            work/script.md
+
+      - name: Upload design package (script, storyboard, SVG scenes, phase JSON)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fact-package
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            work/*.md
+            work/*.json
+            work/scenes/
+            endpoint.log
+
+  publish:
+    name: Publish to videos branch
+    needs: make
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: fact-final, path: final }
+      - name: Checkout videos branch
+        run: |
+          git clone --depth 1 --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site 2>/dev/null \
+            || { git init site && cd site && git checkout -b videos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - name: Add video + rebuild explainer index
+        run: |
+          python main/pipeline/explainer/publish_explainer.py --root site --src final --slug "${{ needs.make.outputs.slug }}" --run "${{ github.run_number }}" \
+            --repo "${{ github.repository }}" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "explainer: ${{ needs.make.outputs.slug }} (run ${{ github.run_number }})"
+          ok=0
+          for i in 1 2 3; do
+            if timeout 120 git push origin videos; then ok=1; break; fi
+            git pull --rebase origin videos || true; sleep 5
+          done
+          test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
+      - name: Summary
+        run: |
+          slug="${{ needs.make.outputs.slug }}"; dir="explainer/${slug}-${{ github.run_number }}"
+          raw="https://github.com/${{ github.repository }}/raw/videos/$dir"
+          {
+            echo "## Fact video ready: ${{ needs.make.outputs.title }}"
+            echo
+            echo "- topic: ${{ needs.make.outputs.topic }}"
+            echo "- format: $FORMAT, ${{ needs.make.outputs.duration }} s, voice $VOICE"
+            echo "- download: [$dir/final.mp4]($raw/final.mp4)"
+            echo "- all fact videos: https://github.com/${{ github.repository }}/blob/videos/explainer/README.md"
+            echo
+            echo "Design package (script.md, storyboard.md, design-spec.md, scenes/*.svg) is the fact-package artifact of this run."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Uploads go to the fact channel: accounts allowed for group "nlm" (YT_USERn_FOR / IG_USERn_FOR secrets). A landscape video goes to
+  # YouTube only; a short also to Instagram. Re-run by hand with "Upload video" and folder explainer/<slug>-<run>.
+  upload:
+    name: Upload
+    needs: [make, publish]
+    if: ${{ inputs.upload != 'off' }}
+    uses: ./.github/workflows/upload-video.yml
+    secrets: inherit
+    with:
+      artifact: fact-final
+      folder: ${{ format('explainer/{0}-{1}', needs.make.outputs.slug, github.run_number) }}
+      video: final.mp4
+      group: nlm
+      platforms: ${{ (inputs.format || 'short') == 'short' && 'youtube,instagram' || 'youtube' }}
+      yt_kind: ${{ (inputs.format || 'short') == 'short' && 'short' || 'video' }}
+      upload: ${{ inputs.upload || 'auto' }}
+      yt_privacy: ${{ inputs.yt_privacy || 'public' }}
+
+  report:
+    name: Report
+    needs: [precheck, make, publish, upload]
+    # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/report-failure.yml
+    with:
+      workflow: Generate fact video
+      status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+      detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

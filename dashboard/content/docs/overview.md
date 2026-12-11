@@ -10,6 +10,8 @@ GitHub Actions that make short videos by themselves. Finished files land on the 
 | Upload video | Uploads an already made video from the `videos` branch to every account of a group (no NotebookLM quota) | By hand, or called by the three generation workflows | at least one complete IG_USERn_* or YT_* account |
 | Generate story video | 60-80 s standalone folk art story picked from what was published before (never a repeat or a saga continuation), script, 16:9 in the morning and 9:16 in the afternoon (by hand: `formats=shorts`, `landscape` or `both`), captions, auto upload (shorts to YouTube + Instagram, landscape to YouTube) | Daily, due 7:30 am (landscape) and 3:30 pm IST (Short) (tried every 15 to 30 min until published, until 11:00 am / 6:00 pm), 2 a day, or by hand (own topic/script optional) | one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `story` |
 | Generate stickman fact reel | 35 s vertical "did you know" fact with animated stick figures, hook question + answer + why, auto upload | **Paused** until an upload account for group `stickman` exists (see [Stickman fact reel](/docs/stickman#schedule-and-guard)). By hand (own fact/script optional). When resumed: daily, due 8:00 am and 4:00 pm IST, 2 a day | one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `stickman` |
+| Generate fact video | 60-75 s Kurzgesagt-style flat-vector explainer (9:16 by default, or 16:9) on a "why / how" fact, planned with the `video-skill` method by **Meta AI** through a temporary endpoint on the runner (no LLM API key), auto upload to the fact channel | By hand only for now (see [Fact video](/docs/fact)) | META_AI_DATR + META_AI_ECTO_1_SESS cookies + at least one upload account for group `nlm` |
+| Generate mythology video | 60-75 s 9:16 animated Hindu mythology short: **Meta AI** writes the five-scene plan and paints backgrounds and characters, ffmpeg animates the cutouts (no LLM API key, no video model), auto upload to the story channel | By hand only for now (see [Mythology video](/docs/mythology)) | META_AI_DATR + META_AI_ECTO_1_SESS cookies + at least one upload account for group `story` |
 | Pre-run check only | Probes LLM keys and the TTS voice, checks remaining Actions minutes when BILLING_TOKEN is set | By hand | one LLM key to pass |
 | Report failure | Opens / updates one `pipeline-failure` issue when a daily run fails, closes it on the next success. Expected stops (no upload account, NotebookLM quota used up, not enough Actions minutes) are not failures: the run cancels itself (grey **Cancelled**) and the reason is in the run's summary | Called by the daily workflows | nothing |
 | Cleanup old videos | Deletes videos older than 7 days | Weekly | nothing |
@@ -54,7 +56,7 @@ Without upload accounts the workflows still make the videos and publish them to 
 
 ## Which account gets which video
 
-Every workflow uploads with a **group** name: `nlm`, `story` or `stickman`. An account is eligible when its `*_FOR` secret lists that group, is unset, or is `all`; a comma list such as `nlm,story` joins several groups. One run makes one video and the same file goes unchanged to every eligible account on that platform. The story workflow makes `landscape.mp4` for the morning story (goes only to eligible YouTube accounts) and `shorts.mp4` for the afternoon one (goes to eligible YouTube and Instagram accounts); by hand, pick `formats=shorts`, `landscape` or `both`.
+Every workflow uploads with a **group** name: `nlm`, `story` or `stickman` (the fact video uses `nlm`, the mythology video `story`, so they post to the same channels as the NotebookLM short and the story video). An account is eligible when its `*_FOR` secret lists that group, is unset, or is `all`; a comma list such as `nlm,story` joins several groups. One run makes one video and the same file goes unchanged to every eligible account on that platform. The story workflow makes `landscape.mp4` for the morning story (goes only to eligible YouTube accounts) and `shorts.mp4` for the afternoon one (goes to eligible YouTube and Instagram accounts); by hand, pick `formats=shorts`, `landscape` or `both`.
 
 Each generation workflow checks this in its first job (Pre-run check / Precheck): when the group has no eligible YouTube **and** no eligible Instagram account the run cancels itself there, before any video is made. It shows as grey **Cancelled** (not a red failure, no `pipeline-failure` issue) and the run's summary names the missing secrets under "Run stopped". One account on either platform is enough. The check is skipped only for a manual run with `upload=off` (artifact-only test).
 
@@ -65,6 +67,8 @@ The same applies to the other expected stops: NotebookLM daily video quota used 
 | NotebookLM short | `nlm` | `reel.mp4` (16:9 = YT video, portrait = YT Short; IG Reel either way) | every eligible YT / IG account (`_FOR` lists `nlm`, or unset / `all`) |
 | Generate story video | `story` | `landscape.mp4` (YT video, morning story) or `shorts.mp4` (YT Short + IG Reel, afternoon story); both with manual `formats=both` | every eligible YT / IG account; landscape only to YouTube |
 | Generate stickman fact reel | `stickman` | `reel.mp4` | every eligible YT / IG account (`_FOR` lists `stickman`, or unset / `all`) |
+| Generate fact video | `nlm` | `final.mp4` (9:16 = YT Short + IG Reel; 16:9 = YT video only) | every eligible YT / IG account (`_FOR` lists `nlm`, or unset / `all`) |
+| Generate mythology video | `story` | `final.mp4` (YT Short + IG Reel) | every eligible YT / IG account (`_FOR` lists `story`, or unset / `all`) |
 
 Current mapping, as the `*_FOR` secrets. The dashboard's Board draws the live version of this map, with a green dot on each account whose secrets are all set and a red dot where one is still missing (see `TODO.md`):
 
@@ -85,8 +89,8 @@ Actions > **Upload video** > Run workflow re-posts a video that is already on th
 
 | Input | Default | What to enter |
 |---|---|---|
-| folder | required | folder on the `videos` branch: `nlm/<slug>-<run>`, `videos/<slug>-<run>` or `stickman/<slug>-<run>` (see README.md on that branch); must contain the video and `meta.json` |
-| video | `reel.mp4` | `reel.mp4`, `shorts.mp4` or `landscape.mp4` |
+| folder | required | folder on the `videos` branch: `nlm/<slug>-<run>`, `videos/<slug>-<run>`, `stickman/<slug>-<run>`, `explainer/<slug>-<run>` (fact) or `mythology/<slug>-<run>` (see README.md on that branch); must contain the video and `meta.json` |
+| video | `reel.mp4` | `reel.mp4`, `shorts.mp4`, `landscape.mp4`; type `final.mp4` for a fact or mythology video |
 | group | `all` | `nlm`, `story`, `stickman` filter accounts through `*_FOR`; `all` = every account |
 | platforms | `youtube,instagram` | or `youtube` / `instagram` (landscape: `youtube`) |
 | yt_kind | `auto` | `auto` decides by the video's orientation (portrait = Short); `short` adds #Shorts; `video` for landscape |
@@ -119,6 +123,8 @@ Repo > Settings > Secrets and variables > Actions. Rows marked **Secret** go in 
 | BILLING_TOKEN | Secret | optional | GitHub > Settings > Developer settings > [Fine-grained tokens](https://github.com/settings/personal-access-tokens) > Account permissions > **Plan: Read-only**. Lets Pre-run check stop a story / stickman run when the month's Actions minutes would run out (NotebookLM does not use it) |
 | ACTIONS_INCLUDED_MINUTES | Variable | optional | your plan's included private-repo minutes, default `2000` (only an estimate input for the guard) |
 | ACTIONS_ALLOW_OVERAGE | Variable | optional | `1` = keep running on paid minutes when included minutes are used up (your GitHub spending limit must allow it) |
+| META_AI_DATR, META_AI_ECTO_1_SESS | Secret | fact + mythology video | the `datr` and `ecto_1_sess` cookies of a logged-in [meta.ai](https://www.meta.ai) session (browser DevTools > Application > Cookies). Only these two workflows use them; see [Fact video](/docs/fact#secrets) |
+| META_AI_ABRA_SESS | Secret | optional | the `abra_sess` cookie of the same session, when present |
 
 ### Upload accounts
 
@@ -152,9 +158,11 @@ Numbered, legacy and JSON accounts are all combined, so define each real account
 | `pipeline/stop_run.py` | shared helper: cancels the current run for an expected stop (reason in the run summary) instead of failing it |
 | `.github/skills/folk-art-video/` | story video engine |
 | `.github/skills/stickman-reel/` | stickman fact reel engine (`pipeline/stick/` scripts) |
+| `.github/skills/video-skill/` | fact video planning method (vendored `pronovahq/video-skill`, MIT); `pipeline/explainer/` scripts, `pipeline/metaai/server.py` temporary Meta AI endpoint |
+| `pipeline/mythology/` | mythology video: Meta AI plan + paintings, PIL chroma key, ffmpeg cutout rig |
 | `dashboard/` | read-only monitoring board (Next.js, Vercel) plus the `/api/trigger` endpoint; deployed by `deploy-dashboard.yml`, root `.vercelignore` limits the upload to this folder |
 | `dashboard/content/docs/` | these pages, as Markdown; the dashboard serves them at `/docs` without sign-in. Each folder's `README.md` is a one-paragraph stub that links here |
-| `videos` branch | finished videos, `nlm.json` + `videos.json` + `stickman.json` indexes (also drive the 2-a-day guard) |
+| `videos` branch | finished videos, `nlm.json` + `videos.json` + `stickman.json` + `explainer.json` + `mythology.json` indexes (the first three also drive the 2-a-day guard) |
 
 ## Costs
 
@@ -167,6 +175,8 @@ GitHub Actions minutes: unlimited on a **public** repo; a **private** repo gets 
 | Story video, one format (`landscape` in the morning, `shorts` in the afternoon) | ~55 (`both` formats ~90) |
 | Stickman fact reel | ~35 |
 | NotebookLM short | ~25 (mostly waiting on NotebookLM) |
+| Fact video (by hand) | ~20 (about 15 Meta AI replies at 20-30 s each, then a 6-8 min render) |
+| Mythology video (by hand) | ~18 (one plan reply, 10-15 paintings at 25-45 s each, then a 2-4 min render) |
 | Guard job on a skipped cron slot | ~1 (36 slots a day, about 30 of them skipped) |
 
 At 2 a day for all three workflows that is roughly 350 min/day, about 10,500 min/month, so a private repo on the free plan stops after about a week. Options: make the repo public, run fewer videos a day (`DAILY_TARGET` and `DUE_UTC` at the top of each workflow file, and shorten the cron range), story with one format, or a self-hosted runner. `BILLING_TOKEN` makes the story / stickman precheck stop before a run that would not fit (the run cancels itself, grey, reason in the summary); it warns instead when `ACTIONS_ALLOW_OVERAGE=1` or the account already uses paid minutes, and it is not fail-closed: without the token, or when the billing API call fails, the check is skipped and the run continues. On a **public** repo the precheck reports the runner row as "free" and does not count minutes at all (the billing API still lists them, but standard hosted runners are not billed there, so counting them would cancel runs that cost nothing).

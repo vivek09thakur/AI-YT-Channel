@@ -1,0 +1,76 @@
+# Fact video
+
+GitHub Action (`.github/workflows/fact-video.yml`) that makes a 60-75 s Kurzgesagt-style flat-vector explainer on a "why / how" fact, 1080x1920 by default (or 1920x1080), and uploads it to the **fact channel**: every account tagged for group **`nlm`**, the same accounts the NotebookLM short posts to. Its sibling for the story channel is the [Mythology video](/docs/mythology); both run on the same Meta AI session and neither touches the existing daily workflows. It needs no LLM API key: the planning prompts of the vendored [video-skill](https://github.com/pronovahq/video-skill) (`.github/skills/video-skill/`, MIT) are answered by **Meta AI** through a temporary OpenAI-compatible endpoint that the run starts on its own runner (`pipeline/metaai/server.py`: a headless Chrome logged in to meta.ai with your session cookies). Voice is free edge-tts (`en-US-ChristopherNeural`, deep male, by default), frames are rendered by Playwright Chromium and muxed by ffmpeg.
+
+Look: dark gradient backgrounds (space, warm, ocean or nature palette chosen per topic), one flat SVG illustration per scene with a few bold Poppins labels, white captions in a dark pill at the bottom, every scene animated (ease-in reveals, drift, orbit, pulse), subscribe CTA at the end.
+
+| | NotebookLM short | Fact video | Mythology video |
+|---|---|---|---|
+| Workflow | `notebooklm-short.yml` | `fact-video.yml` | `mythology-video.yml` |
+| Scripts | `pipeline/notebooklm/*.py` | `pipeline/explainer/*.py`, `pipeline/metaai/server.py` | `pipeline/mythology/*.py`, `pipeline/metaai/server.py` |
+| Model | NotebookLM | Meta AI session cookies, no key | Meta AI session cookies, no key |
+| Output on `videos` branch | `nlm/`, `nlm.json` | `explainer/`, `explainer.json`, `explainer/README.md` | `mythology/`, `mythology.json`, `mythology/README.md` |
+| Upload group (channel) | `nlm` (fact) | `nlm` (fact) | `story` (story) |
+
+Shared, read-only: `pipeline/upload_accounts.py`, `upload-video.yml`, `report-failure.yml`, the Poppins font from `.github/skills/folk-art-video/fonts/`.
+
+## Secrets
+
+Secret | Where it comes from
+---|---
+`META_AI_DATR` | log in at [meta.ai](https://www.meta.ai) in a desktop browser, open DevTools > Application > Cookies > `https://www.meta.ai`, copy the value of `datr`
+`META_AI_ECTO_1_SESS` | same place, cookie `ecto_1_sess`
+`META_AI_ABRA_SESS` | optional, cookie `abra_sess` when it exists
+
+These are the same names as `.env` of the local MetaAI-Endpoint project, so the values can be copied from there. They are session cookies: they stop working when you log out of meta.ai in that browser or after some weeks. When a run says `logged-out page` or the smoke test fails with the login diagnosis, copy fresh values into the two secrets and rerun. Whitespace or quotes around a pasted value are stripped.
+
+Meta AI is unofficial automation of the meta.ai website: there is no SLA, the page can change, and Meta may rate-limit or sign out the session. Keep it for this low-volume workflow and keep an LLM key for the daily workflows.
+
+## Smoke test first
+
+Actions > **Meta AI endpoint smoke test** > Run workflow (about 3 min). It installs the endpoint on a runner, checks the cookies (`server.py --check`), starts the endpoint, sends one chat completion through the HTTP API and prints the reply and timing in the run summary. Run it after adding or refreshing the cookie secrets and before the first fact or mythology run; it costs no quota and uploads nothing.
+
+If it fails, the summary says which stage: cookies rejected (copy them again), logged-out page (session expired), browser could not start (runner image problem, rerun), or no reply in time (meta.ai slow or blocking the runner's IP; rerun once, then try later).
+
+## Run it by hand
+
+Actions > **Generate fact video** > Run workflow:
+
+- `topic` - a question such as "Why doesn't the Moon fall to Earth?"; empty = Meta AI picks a fresh beginner-friendly "why / how" question that is not already in `explainer.json`
+- `format` - `short` (1080x1920, YouTube Short + Instagram Reel, default) or `landscape` (1920x1080, YouTube video only)
+- `voice` - Christopher by default; Eric, Thomas, Ryan, Andrew, Guy, Prabhat
+- `upload` - `auto` = every account allowed for group `nlm`; `off` = publish to the `videos` branch only
+- `yt_privacy` - `public`, `unlisted`, `private`
+
+The workflow is manual only for now. To schedule it, uncomment the `schedule:` block at the top of `fact-video.yml` (one run a day; it then picks its own fact). There is no 2-a-day guard for this workflow, and it does not count against the NotebookLM short's guard.
+
+## Pipeline
+
+1. **precheck** - the two cookie secrets exist; at least one upload account for group `nlm` (`upload_accounts.py require`; the run cancels itself, grey, with the reason in the summary when there is none; skipped for `upload=off`).
+2. **make** (about 20 min)
+   - installs `pipeline/requirements.txt`, `metaai-sdk`, Playwright Chromium and `agent-browser` (the headless browser the SDK drives), plus ffmpeg
+   - `server.py --check` proves the cookies, then the endpoint starts on `127.0.0.1:8011` and must answer `READY` before anything else runs
+   - `make_video.py` follows the skill's phases through Meta AI JSON mode with validation and retries: topic pick (when empty), 1.5 word-for-word script (7-9 scenes, 150-185 words, hook question, outro ends with the subscribe line), 2 storyboard (one idea per scene, labels, motion), 3 design (palette + one SVG per scene), 4 review. Each phase is cached as `phaseN_*.json`, so a rerun on the same folder does not ask again
+   - edge-tts narrates each scene; scene lengths come from the recorded audio (`timing.json`)
+   - Playwright Chromium renders `stage.html` frame by frame at 30 fps, ffmpeg muxes with the voice, `thumb.jpg` is the hook frame, `meta.json` carries title, description, hashtags (`#shorts` for 9:16) and category for the uploader
+   - artifacts: `fact-final` (`final.mp4`, `thumb.jpg`, `meta.json`, `script.md`) and `fact-package` (storyboard, design spec, SVGs, `PROGRESS.md`, endpoint log for debugging)
+   - the endpoint is stopped even when a step fails
+3. **publish** - `publish_explainer.py` copies the files to `explainer/<slug>-<run>/` on the `videos` branch and rebuilds `explainer.json` and `explainer/README.md` (3 push retries).
+4. **upload** - `upload-video.yml` with group `nlm` (the fact channel): `short` goes to YouTube and Instagram, `landscape` to YouTube only. To re-post by hand use **Upload video** with folder `explainer/<slug>-<run>`, video `final.mp4` (type it; the dropdown lists the older names), group `nlm`.
+5. **report** - failure opens or comments the `pipeline-failure` issue, success closes it.
+
+## Run or re-render locally
+
+```bash
+pip install -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt playwright
+playwright install chromium
+npm install -g agent-browser@0.45.0 && agent-browser install --with-deps   # Linux; Windows needs no --with-deps
+export META_AI_DATR=... META_AI_ECTO_1_SESS=...                             # never commit these
+python pipeline/metaai/server.py --check                                    # cookies ok?
+python pipeline/metaai/server.py --port 8011 &                              # endpoint
+python pipeline/explainer/make_video.py --topic "Why is the sky blue?" --format short --out work/sky
+```
+
+Options: `--format landscape`, `--voice en-US-EricNeural`, `--no-render` (phases, audio and meta only), `--fresh` (ignore cached phases), `--avoid file.txt` (one earlier title per line, used by the topic picker). A folder that already holds `phase1_script.json` ... `phase4_review.json`, `scenes/*.svg` and `audio/s*.mp3` renders with zero Meta AI calls, which is the quickest way to test rendering changes.
+
+Behind a corporate TLS proxy (Zscaler and the like) the Linux browser cannot open meta.ai's WebSocket and every reply times out; point `AGENT_BROWSER_CA_CERT` at the proxy's root certificate before starting the endpoint (needs `certutil` from `libnss3-tools`). GitHub-hosted runners do not need this.

@@ -1,0 +1,298 @@
+name: Generate mythology video
+
+# 60-75 s animated Hindu mythology short, free end to end: no LLM API key, no video model, no GPU. Meta AI (a headless
+# Chrome logged in to meta.ai with your cookies, driven in-process by pipeline/mythology/make_video.py through
+# pipeline/metaai/server.py) writes the 5-scene plan and paints every background and character; ffmpeg animates the
+# character cutouts (breathe, sway, fly, drift, hop), pans the backgrounds, turns light rays and burns the captions in.
+# Voice = edge-tts (deep male Christopher by default). Companion of the "fact" workflow (fact-video.yml), which uses the
+# same Meta AI session for the fact channel; this one feeds the story channel (upload group "story").
+#
+# Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
+# same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
+# Test them first with "Meta AI endpoint smoke test" (metaai-smoke.yml). Uploads go to accounts allowed for group
+# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Manual only for now; to schedule it, uncomment the cron
+# below (the make job then lets Meta AI pick a story not yet in videos.json / mythology.json on the videos branch).
+#
+# Rough timing on ubuntu-latest: install 2 min, plan 1 min, 10-15 paintings 6-10 min, voice 1 min, render 2-4 min
+# (plates are pre-sized once with Pillow, so ffmpeg only rotates and overlays; 3 scenes render in parallel).
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Story to tell, e.g. "How Ganesha got his elephant head" (empty = Meta AI picks one not told yet)'
+        required: false
+        type: string
+      voice:
+        description: 'Neural voice (Christopher = deep male default, Eric / Thomas also deep)'
+        required: true
+        type: choice
+        default: en-US-ChristopherNeural
+        options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-US-AndrewNeural, en-US-GuyNeural, en-IN-PrabhatNeural]
+      upload:
+        description: 'Upload after publishing: auto = every account allowed for group "story", off = only publish'
+        required: true
+        type: choice
+        default: auto
+        options: [auto, off]
+      yt_privacy:
+        description: 'YouTube privacy for uploads'
+        required: true
+        type: choice
+        default: public
+        options: [public, unlisted, private]
+  # schedule:
+  #   - cron: '37 4 * * *'   # 10:07 am IST, one short a day; keep manual-only until a few manual runs look right
+
+concurrency:
+  group: mythology-video
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write   # lets a job cancel this run for an expected stop (pipeline/stop_run.py) instead of failing it
+
+env:
+  PYTHONUNBUFFERED: '1'
+  VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
+  UPLOAD: ${{ inputs.upload || 'auto' }}
+
+jobs:
+  precheck:
+    name: Pre-run check (cookies, upload accounts)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Meta AI cookie secrets are set
+        env:
+          META_AI_DATR: ${{ secrets.META_AI_DATR }}
+          META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+        run: |
+          test -n "$META_AI_DATR" && test -n "$META_AI_ECTO_1_SESS" \
+            || { echo "::error::secrets META_AI_DATR and META_AI_ECTO_1_SESS are required (meta.ai cookies, see dashboard docs > Mythology)"; exit 1; }
+      - name: At least one upload account (YouTube or Instagram) for group story
+        # cancels the run (reason in the summary) before any minutes are spent when nothing could be uploaded; skipped for upload=off runs
+        if: ${{ env.UPLOAD != 'off' }}
+        env:
+          # named secrets only, never the whole secrets context serialised as JSON: GitHub holds a workflow that dumps all secrets as potentially malicious
+          # (manual runs need 'Approve and run', scheduled runs are silently skipped). Up to 5 accounts per platform (user1..user5);
+          # keep this block identical in upload-video.yml (2x) and the three daily workflows.
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_ACCOUNT_PRIVACY: ${{ secrets.YT_ACCOUNT_PRIVACY }}
+          YT_FOR: ${{ secrets.YT_FOR }}
+          YT_ACCOUNTS_JSON: ${{ secrets.YT_ACCOUNTS_JSON }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FOR: ${{ secrets.IG_FOR }}
+          IG_ACCOUNTS_JSON: ${{ secrets.IG_ACCOUNTS_JSON }}
+          YT_USER1_REFRESH_TOKEN: ${{ secrets.YT_USER1_REFRESH_TOKEN }}
+          YT_USER1_CLIENT_ID: ${{ secrets.YT_USER1_CLIENT_ID }}
+          YT_USER1_CLIENT_SECRET: ${{ secrets.YT_USER1_CLIENT_SECRET }}
+          YT_USER1_PRIVACY: ${{ secrets.YT_USER1_PRIVACY }}
+          YT_USER1_FOR: ${{ secrets.YT_USER1_FOR }}
+          YT_USER1_NAME: ${{ secrets.YT_USER1_NAME }}
+          YT_USER2_REFRESH_TOKEN: ${{ secrets.YT_USER2_REFRESH_TOKEN }}
+          YT_USER2_CLIENT_ID: ${{ secrets.YT_USER2_CLIENT_ID }}
+          YT_USER2_CLIENT_SECRET: ${{ secrets.YT_USER2_CLIENT_SECRET }}
+          YT_USER2_PRIVACY: ${{ secrets.YT_USER2_PRIVACY }}
+          YT_USER2_FOR: ${{ secrets.YT_USER2_FOR }}
+          YT_USER2_NAME: ${{ secrets.YT_USER2_NAME }}
+          YT_USER3_REFRESH_TOKEN: ${{ secrets.YT_USER3_REFRESH_TOKEN }}
+          YT_USER3_CLIENT_ID: ${{ secrets.YT_USER3_CLIENT_ID }}
+          YT_USER3_CLIENT_SECRET: ${{ secrets.YT_USER3_CLIENT_SECRET }}
+          YT_USER3_PRIVACY: ${{ secrets.YT_USER3_PRIVACY }}
+          YT_USER3_FOR: ${{ secrets.YT_USER3_FOR }}
+          YT_USER3_NAME: ${{ secrets.YT_USER3_NAME }}
+          YT_USER4_REFRESH_TOKEN: ${{ secrets.YT_USER4_REFRESH_TOKEN }}
+          YT_USER4_CLIENT_ID: ${{ secrets.YT_USER4_CLIENT_ID }}
+          YT_USER4_CLIENT_SECRET: ${{ secrets.YT_USER4_CLIENT_SECRET }}
+          YT_USER4_PRIVACY: ${{ secrets.YT_USER4_PRIVACY }}
+          YT_USER4_FOR: ${{ secrets.YT_USER4_FOR }}
+          YT_USER4_NAME: ${{ secrets.YT_USER4_NAME }}
+          YT_USER5_REFRESH_TOKEN: ${{ secrets.YT_USER5_REFRESH_TOKEN }}
+          YT_USER5_CLIENT_ID: ${{ secrets.YT_USER5_CLIENT_ID }}
+          YT_USER5_CLIENT_SECRET: ${{ secrets.YT_USER5_CLIENT_SECRET }}
+          YT_USER5_PRIVACY: ${{ secrets.YT_USER5_PRIVACY }}
+          YT_USER5_FOR: ${{ secrets.YT_USER5_FOR }}
+          YT_USER5_NAME: ${{ secrets.YT_USER5_NAME }}
+          IG_USER1_ID: ${{ secrets.IG_USER1_ID }}
+          IG_USER1_TOKEN: ${{ secrets.IG_USER1_TOKEN }}
+          IG_USER1_FOR: ${{ secrets.IG_USER1_FOR }}
+          IG_USER1_NAME: ${{ secrets.IG_USER1_NAME }}
+          IG_USER2_ID: ${{ secrets.IG_USER2_ID }}
+          IG_USER2_TOKEN: ${{ secrets.IG_USER2_TOKEN }}
+          IG_USER2_FOR: ${{ secrets.IG_USER2_FOR }}
+          IG_USER2_NAME: ${{ secrets.IG_USER2_NAME }}
+          IG_USER3_ID: ${{ secrets.IG_USER3_ID }}
+          IG_USER3_TOKEN: ${{ secrets.IG_USER3_TOKEN }}
+          IG_USER3_FOR: ${{ secrets.IG_USER3_FOR }}
+          IG_USER3_NAME: ${{ secrets.IG_USER3_NAME }}
+          IG_USER4_ID: ${{ secrets.IG_USER4_ID }}
+          IG_USER4_TOKEN: ${{ secrets.IG_USER4_TOKEN }}
+          IG_USER4_FOR: ${{ secrets.IG_USER4_FOR }}
+          IG_USER4_NAME: ${{ secrets.IG_USER4_NAME }}
+          IG_USER5_ID: ${{ secrets.IG_USER5_ID }}
+          IG_USER5_TOKEN: ${{ secrets.IG_USER5_TOKEN }}
+          IG_USER5_FOR: ${{ secrets.IG_USER5_FOR }}
+          IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python pipeline/notebooklm/upload_accounts.py require --group story
+
+  make:
+    name: Plan, paintings, cutout rig, voice, render
+    needs: precheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    outputs:
+      slug: ${{ steps.video.outputs.slug }}
+      title: ${{ steps.video.outputs.title }}
+      topic: ${{ steps.video.outputs.topic }}
+      duration: ${{ steps.video.outputs.duration }}
+    env:
+      META_AI_DATR: ${{ secrets.META_AI_DATR }}
+      META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+      META_AI_ABRA_SESS: ${{ secrets.META_AI_ABRA_SESS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+
+      - name: Install (edge-tts, Pillow, numpy, metaai-sdk, agent-browser)
+        run: |
+          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt -r pipeline/mythology/requirements.txt
+          npm install -g --silent agent-browser@0.45.0
+          agent-browser install --with-deps
+
+      - name: ffmpeg (preinstalled on ubuntu-latest, apt fallback)
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
+
+      - name: Stories already told (videos.json + mythology.json on the videos branch)
+        run: |
+          : > avoid.txt
+          for f in videos.json mythology.json; do
+            curl -fsSL -o "$f" -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/$f?ref=videos" \
+              && python -c "import json; [print(e.get('topic') or e.get('title') or '') for e in json.load(open('$f'))]" >> avoid.txt \
+              || echo "no $f yet"
+          done
+          echo "$(grep -c . avoid.txt) earlier stories"
+
+      - name: Make the video
+        id: video
+        env:
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          python pipeline/mythology/make_video.py --topic "$TOPIC" --avoid avoid.txt --voice "$VOICE" --out work
+          ls -la work work/rig
+          ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/final.mp4
+
+      - name: Stop the browser
+        if: always()
+        run: agent-browser --session metaai close 2>/dev/null || true
+
+      - name: Upload video for the publish / upload jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: mythology-final
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            work/final.mp4
+            work/thumb.jpg
+            work/meta.json
+            work/plan.json
+
+      - name: Upload rig (plan, paintings, cutouts) for a look at what Meta AI made
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mythology-rig
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            work/plan.json
+            work/rig/*.png
+            work/rig/cut/*.png
+
+  publish:
+    name: Publish to videos branch
+    needs: make
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: mythology-final, path: final }
+      - name: Checkout videos branch
+        run: |
+          git clone --depth 1 --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site 2>/dev/null \
+            || { git init site && cd site && git checkout -b videos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - name: Add video + rebuild mythology index
+        run: |
+          python main/pipeline/mythology/publish_mythology.py --root site --src final --slug "${{ needs.make.outputs.slug }}" --run "${{ github.run_number }}" \
+            --repo "${{ github.repository }}" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "mythology: ${{ needs.make.outputs.slug }} (run ${{ github.run_number }})"
+          ok=0
+          for i in 1 2 3; do
+            if timeout 120 git push origin videos; then ok=1; break; fi
+            git pull --rebase origin videos || true; sleep 5
+          done
+          test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
+      - name: Summary
+        run: |
+          slug="${{ needs.make.outputs.slug }}"; dir="mythology/${slug}-${{ github.run_number }}"
+          raw="https://github.com/${{ github.repository }}/raw/videos/$dir"
+          {
+            echo "## Mythology short ready: ${{ needs.make.outputs.title }}"
+            echo
+            echo "- story: ${{ needs.make.outputs.topic }}"
+            echo "- ${{ needs.make.outputs.duration }} s, 1080x1920, voice $VOICE"
+            echo "- download: [$dir/final.mp4]($raw/final.mp4)"
+            echo "- all mythology shorts: https://github.com/${{ github.repository }}/blob/videos/mythology/README.md"
+            echo
+            echo "Meta AI's plan and every painting are in the mythology-rig artifact of this run."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Uploads go to the story channel: accounts allowed for group "story" (YT_USERn_FOR / IG_USERn_FOR secrets), as a
+  # YouTube Short and an Instagram Reel. Re-run by hand with "Upload video" and folder mythology/<slug>-<run>.
+  upload:
+    name: Upload
+    needs: [make, publish]
+    if: ${{ inputs.upload != 'off' }}
+    uses: ./.github/workflows/upload-video.yml
+    secrets: inherit
+    with:
+      artifact: mythology-final
+      folder: ${{ format('mythology/{0}-{1}', needs.make.outputs.slug, github.run_number) }}
+      video: final.mp4
+      group: story
+      platforms: youtube,instagram
+      yt_kind: short
+      upload: ${{ inputs.upload || 'auto' }}
+      yt_privacy: ${{ inputs.yt_privacy || 'public' }}
+
+  report:
+    name: Report
+    needs: [precheck, make, publish, upload]
+    # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/report-failure.yml
+    with:
+      workflow: Generate mythology video
+      status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+      detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

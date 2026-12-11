@@ -13,6 +13,8 @@ export const PAGES: DocPage[] = [
   { slug: "notebooklm", file: "notebooklm.md", title: "NotebookLM short", blurb: "NotebookLM token, Instagram and YouTube upload with screenshots, more accounts, run options, jobs, errors." },
   { slug: "story", file: "story.md", title: "Story video", blurb: "The folk-art animation engine behind the story video and how to use it locally." },
   { slug: "stickman", file: "stickman.md", title: "Stickman fact reel", blurb: "The stickman reel action: schedule, manual runs, pipeline, local checks." },
+  { slug: "fact", file: "fact.md", title: "Fact video", blurb: "Kurzgesagt-style fact explainer for the fact channel, planned by Meta AI through a temporary endpoint on the runner: cookies, smoke test, pipeline, local runs." },
+  { slug: "mythology", file: "mythology.md", title: "Mythology video", blurb: "Animated mythology short for the story channel: Meta AI writes the plan and paints the art, ffmpeg animates the cutouts." },
   { slug: "dashboard", file: "dashboard.md", title: "Dashboard", blurb: "Environment variables, running locally, deploying on Vercel, the external trigger, how accounts map to secrets." },
 ];
 

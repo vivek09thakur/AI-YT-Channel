@@ -1,0 +1,686 @@
+#!/usr/bin/env python3
+"""Mythology short: Meta AI writes the plan and paints the art, ffmpeg animates it as a 2D cutout rig.
+
+No video model, no GPU, no LLM API key: everything creative goes through the logged-in meta.ai browser session
+(pipeline/metaai/server.py MetaChat, cookies from META_AI_DATR / META_AI_ECTO_1_SESS). Per scene Meta AI paints an
+empty background plate plus every character on a flat chroma-green plate; the characters are keyed out (PIL) and
+ffmpeg moves the layers (breathe, sway, bob, hop, fly, drift), pans or pushes the plate, turns light rays and burns
+the caption in. Voice = edge-tts. Output 1080x1920, 60-75 s.
+
+  python pipeline/mythology/make_video.py --topic "How Ganesha got his elephant head" --out work
+  python pipeline/mythology/make_video.py --avoid avoid.txt --out work          # Meta AI picks a story not in avoid.txt
+
+Everything is cached in --out (plan.json, rig/, audio/, clips/): rerun to resume, --redo s2 or --redo s5:birds to repaint,
+--fresh to replan. Outputs: final.mp4, thumb.jpg, meta.json (title / description / hashtags for upload-video.yml), plan.json.
+"""
+import argparse, json, os, re, shutil, subprocess, sys, time, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+sys.path.insert(0, str(REPO / 'pipeline' / 'metaai'))
+import server as metaai  # noqa: E402
+
+W, H, FPS = 1080, 1920, 30
+FONT = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
+PLATE_NAME, PLATE_HEX, PLATE_RGB = 'bright green', '#00FF00, pure chroma-key green', (0, 255, 0)
+MOTIONS = ('breathe', 'bob', 'sway', 'hop', 'fly', 'drift')
+STYLE_BG = ('modern 2D animated feature film background art, lineless flat cel-shaded shapes with soft gouache texture '
+            'and fine speckled grain, no black outlines, warm palette of coral, peach, saffron and burnt orange with teal '
+            'and deep plum for shadows and night, soft cinematic light, edge-to-edge composition with no frame, '
+            'vertical portrait 9:16, no text, no watermark')
+STYLE_CUT = ('modern 2D animated feature film character design, lineless flat cel-shaded shapes with soft painterly '
+             'texture, no black outlines, angular stylised faces with expressive closed or almond eyes, warm palette of '
+             'coral, saffron, burnt orange and teal. No green anywhere in the figures or their clothes')
+PLATE_PROMPT = (f'isolated on a completely flat, solid, uniform {PLATE_NAME} background ({PLATE_HEX}): nothing else '
+                'behind the figure, no ground, no shadow, no border, no frame, no patterns, no text. No glow, aura, halo, '
+                'light beams, sparkles, smoke or particles around the figure: the flat green touches its edge directly. '
+                'Vertical portrait 9:16')
+NO_HALO = ('. Absolutely no glow, aura, halo, light, sparkles, smoke or particles around the figure, and no other shade '
+           'of green: the figure sits on flat green only')
+IMG_JS = ("JSON.stringify(Array.from(document.querySelectorAll('img[src]'))"
+          ".filter(i=>i.src.includes('fbcdn')&&i.naturalWidth>=900).map(i=>({w:i.naturalWidth,h:i.naturalHeight,s:i.src})))")
+TEXT_JS = 'document.body.innerText.slice(-400)'
+
+CHANNEL = ('You write and direct a YouTube Shorts channel that retells Hindu mythology as short, emotional, cinematic 2D '
+           'animated stories: 60 to 75 seconds, English narration by a deep calm male voice, respectful tone, no gore.')
+
+
+def sh(*cmd, timeout=900):
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, timeout=timeout)
+    if r.returncode != 0:
+        raise RuntimeError(f'{cmd[0]} failed: {r.stderr[-800:]}')
+    return r.stdout
+
+
+def ffpath(p):
+    return str(p).replace('\\', '/').replace(':', '\\:')
+
+
+def probe_duration(path):
+    return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path).strip())
+
+
+def load_env_file(path):
+    """Local runs: read META_AI_* from a .env (never printed). On GitHub the secrets are already in the environment."""
+    for line in Path(path).read_text(encoding='utf-8').splitlines():
+        line = line.strip()
+        if line and not line.startswith('#') and '=' in line:
+            k, v = line.split('=', 1)
+            if v.strip():
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+# ----------------------------------------------------------------------------- Meta AI (text + images, one browser)
+
+class Meta(metaai.MetaChat):
+    """MetaChat (text replies) plus image generation through the same browser tab."""
+
+    def _start(self):
+        from metaai_api import MetaAI
+        from metaai_api.browser import BrowserBackend
+        if os.environ.get('AGENT_BROWSER'):  # local runs: exact binary, nothing on PATH needed
+            BrowserBackend._find_ab = lambda self: os.environ['AGENT_BROWSER']
+        ai = MetaAI(cookies=metaai.cookies(), headed=self.headed)
+        browser = BrowserBackend(cookies=ai.cookies, headed=ai.headed, session_name=ai.session_name, user_agent=ai.user_agent)
+        native = metaai.HERE / 'node_modules' / 'agent-browser' / 'bin' / 'agent-browser-win32-x64.exe'
+        if not os.environ.get('AGENT_BROWSER') and native.is_file():
+            browser._ab = str(native)
+        browser.setup()
+        browser._switch_mode = self._before_send
+        browser._wait_for_response = self._wait
+        ai._browser = browser
+        ai.generation_api.browser = browser
+        self.ai = ai
+
+    def browser(self):
+        if self.ai is None:
+            self._start()
+        try:
+            href = self._eval('location.href') or ''
+        except Exception:
+            href = ''
+        if 'meta.ai' not in href:  # the tab sometimes ends on about:blank after a page crash
+            print('browser lost the meta.ai page, reopening', file=sys.stderr, flush=True)
+            self.ai._browser.setup()
+        return self.ai._browser
+
+    def paint(self, prompt, timeout=240):
+        b = self.browser()
+        b.new_chat()
+        if self._eval(metaai.LOGGED_OUT_JS) is True:
+            raise metaai.LoggedOut('Meta AI shows its logged-out page: the cookies have expired')
+        before = {i['s'] for i in json.loads(self._eval(IMG_JS) or '[]')}
+        snap = b._run('snapshot', '-i', json_output=True, timeout=15)
+        ref = b._find_input(snap)
+        if ref:
+            b._run('click', ref)
+        b._run('fill', '@last', 'Create an image: ' + prompt, timeout=10)
+        time.sleep(0.5)
+        b._run('press', 'Enter')
+        deadline, stable, last = time.time() + timeout, 0, None
+        while time.time() < deadline:
+            time.sleep(5)
+            try:
+                imgs = [i for i in json.loads(self._eval(IMG_JS) or '[]') if i['s'] not in before]
+            except Exception:
+                imgs = []
+            if imgs:
+                best = max(imgs, key=lambda i: i['w'] * i['h'])
+                stable = stable + 1 if best['s'] == last else 0
+                last = best['s']
+                if stable >= 1:
+                    return best
+            else:
+                text = (self._eval(TEXT_JS) or '').lower()
+                if "can't" in text and 'image' in text and 'right now' in text:
+                    raise RuntimeError('Meta AI refused: ' + text[-200:])
+        raise TimeoutError(f'no image within {timeout}s')
+
+
+def parse_json(text):
+    text = re.sub(r'^```(?:json)?\s*|\s*```$', '', text.strip(), flags=re.M)
+    a, b = text.find('{'), text.rfind('}')
+    if a < 0 or b < 0:
+        raise ValueError('no JSON object in reply')
+    return json.loads(text[a:b + 1], strict=False)
+
+
+def ask_json(meta, prompt, check, what):
+    err = None
+    for k in range(3):
+        p = prompt if not err else prompt + f'\n\nYour previous answer was rejected: {err}. Return the corrected JSON object only.'
+        t = time.time()
+        try:
+            obj = parse_json(meta.ask(p + '\n\n' + metaai.JSON_ONLY))
+            print(f'    meta-ai {time.time() - t:.0f}s', flush=True)
+            err = check(obj)
+            if not err:
+                return obj
+        except metaai.LoggedOut:
+            raise SystemExit('Meta AI cookies expired: refresh META_AI_DATR / META_AI_ECTO_1_SESS')
+        except (ValueError, KeyError, TypeError, RuntimeError) as e:
+            err = f'{type(e).__name__}: {e}'
+        print(f'    {what}: retry ({err})', file=sys.stderr, flush=True)
+    raise SystemExit(f'{what}: no usable answer from Meta AI ({err})')
+
+
+def download(url, dest: Path):
+    raw = dest.with_suffix('.bin')
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        raw.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+    except Exception:
+        sh(shutil.which('curl') or 'curl', '-sSL', '--fail', '-o', raw, url, timeout=120)
+    sh('ffmpeg', '-y', '-v', 'error', '-i', raw, dest)  # normalises avif / webp / jpg
+    raw.unlink()
+
+
+# ----------------------------------------------------------------------------- plan (story + shot list)
+
+def pick_topic(meta, avoid):
+    print('picking a story', flush=True)
+    prompt = (CHANNEL + '\nPropose ONE episode from Hindu mythology (Ramayana, Mahabharata, Puranas, stories of Shiva, Vishnu, '
+              'Devi, Ganesha, Krishna, Hanuman, Kartikeya, the rishis) that has a strong emotional core or a surprising turn and '
+              'can be told in five shots. Not already covered: ' + ('; '.join(avoid[-80:]) if avoid else 'nothing yet') + '. '
+              'Return {"topic": "the episode as a short phrase of 25 to 80 characters, e.g. How Ganesha got his elephant head", '
+              '"why": "one sentence on why it grips viewers"}.')
+    taken = {re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip() for t in avoid}
+
+    def check(o):
+        t = str(o.get('topic') or '').strip()
+        if not 15 <= len(t) <= 90:
+            return 'topic must be 15 to 90 characters'
+        if re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip() in taken:
+            return 'that story was already made, choose a different one'
+        return None
+
+    o = ask_json(meta, prompt, check, 'topic')
+    print(f"  story: {o['topic']}  ({o.get('why', '')})", flush=True)
+    return o['topic'].strip()
+
+
+PLAN_PROMPT = CHANNEL + '''
+Story to tell: {topic}
+
+Write the complete plan for this short as one JSON object with exactly this shape:
+{{
+ "title": "YouTube title, max 60 characters, a curiosity hook, sentence case",
+ "summary": "two sentences for the video description",
+ "cast": {{"Name": "fixed look in 20 to 30 words: skin colour, hair, crown or headgear, clothes and their colours, one signature object"}},
+ "scenes": [
+  {{"id": "s1", "caption": "2 to 5 word on-screen caption",
+   "narration": "22 to 34 words. Present tense, short sentences, ... for pauses",
+   "bg": "the EMPTY background of this shot in 25 to 45 words with NO people and NO animals: place, time of day, light, weather, props",
+   "cam": "push | pan_left | pan_right",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {{"id": "snake_case", "cast": ["Name"],
+     "prompt": "what this cutout shows in 15 to 35 words: ONE full-body figure, or ONE tight group as a single unit; pose, expression, props; no background",
+     "w": 0.5, "x": 0.5, "y": 0.62, "motion": "breathe", "from": null, "to": null, "enter": 0}}
+   ]}}
+ ]
+}}
+Rules:
+- exactly 5 scenes, total narration 125 to 160 words; scene 1 opens on danger, a question or wonder; scene 5 ends with the takeaway in one line.
+- cast: every character that appears in any layer, 2 to 5 entries; use the same name spelling everywhere. If a character looks different in different scenes (a boy before and a god after a transformation, a disguise, an animal form), make a separate cast entry for each look, e.g. "Ganesha (boy)" and "Ganesha", and reference the right one in each layer. Blue skin for Vishnu, Rama and Krishna, ash-grey or pale blue for Shiva, warm skin for humans; crowns and clothes in saffron, coral, orange, cream, gold or plum - never green.
+- layers: 1 to 3 per scene, listed back to front. w = width as a fraction of the frame (0.25 to 0.45 for wide shots, 0.5 to 0.8 for close emotional moments). x, y = centre of the cutout as fractions of the frame; keep y between 0.42 and 0.9 so the top quarter stays free for the caption; figures standing on the ground have y 0.6 to 0.85.
+- motion: breathe = standing still; sway = standing and rocking (y is then the feet); bob = hovering or flying in place; hop = a dancing or celebrating group; fly = one long path across the frame; drift = slow straight path (birds, clouds, boats). fly and drift need "from" and "to" = [x, y] start and end centres, which may lie outside 0 to 1 so the figure enters or leaves the frame. enter = 0, or 200 to 300 to slide in from the right at the start.
+- cast looks and layer prompts describe the body, pose, expression, clothes and props only; never a glow, aura, halo, light beams, fire around the figure or particles (the renderer adds divine light with glow and rays).
+- cam: push = slow zoom, pan_left / pan_right = the background slides. glow = true only for fire, divine light or glowing things. rays = [x, y] of a sun or divine light source (light beams will turn around it), else null.
+- the background of a scene must not contain any character that appears as a layer; it is painted separately and must read as an empty set.
+- vary the shots: at least one wide shot, one close emotional shot and one fly or drift movement across the five scenes.
+- English only, no Sanskrit verses, nothing graphic.'''
+
+
+def check_plan(o):
+    sc = o.get('scenes')
+    if not isinstance(sc, list) or not 4 <= len(sc) <= 6:
+        return 'need exactly 5 scenes'
+    cast = o.get('cast')
+    if not isinstance(cast, dict) or not cast:
+        return 'cast must be an object with at least one character'
+    if not str(o.get('title', '')).strip():
+        return 'title missing'
+    words = 0
+    for i, s in enumerate(sc):
+        s['id'] = f's{i + 1}'
+        n = len(str(s.get('narration', '')).split())
+        words += n
+        if not 14 <= n <= 42:
+            return f"scene {s['id']} narration must be 22 to 34 words (has {n})"
+        if not 1 <= len(str(s.get('caption', '')).split()) <= 7:
+            return f"scene {s['id']} caption must be 2 to 5 words"
+        if len(str(s.get('bg', '')).split()) < 10:
+            return f"scene {s['id']} bg too short"
+        ls = s.get('layers')
+        if not isinstance(ls, list) or not 1 <= len(ls) <= 3:
+            return f"scene {s['id']} needs 1 to 3 layers"
+        for l in ls:
+            if l.get('motion') not in MOTIONS:
+                return f"scene {s['id']} layer motion must be one of {', '.join(MOTIONS)}"
+            if l['motion'] in ('fly', 'drift') and not (isinstance(l.get('from'), list) and isinstance(l.get('to'), list)):
+                return f"scene {s['id']} layer {l.get('id')} with motion {l['motion']} needs from and to"
+            if len(str(l.get('prompt', '')).split()) < 6:
+                return f"scene {s['id']} layer {l.get('id')} prompt too short"
+            for name in l.get('cast') or []:
+                if name not in cast:
+                    return f'character {name} is used in a layer but missing from cast'
+    if not 100 <= words <= 185:
+        return f'total narration must be 125 to 160 words (has {words})'
+    return None
+
+
+GLOW_PHRASE = re.compile(r'\s*(?:(?:surrounded|wreathed|bathed|framed|wrapped) (?:by|in) (?:\w+ )?(?:light|glow\w*|fire|flames|rays|'
+                         r'sparkles|aura|smoke|mist)|from (?:the |a )?(?:pillar of |burst of |column of )?(?:light|glow|fire|flames|rays|smoke|mist))\b', re.I)
+GLOW_WORD = re.compile(r'\b(glow\w*|aura|halo\w*|radian\w*|shining|sparkl\w*|light beams?|rays? of light|divine light|particles)\b', re.I)
+
+
+def no_glow(text):
+    """Strip the light-around-the-figure wording from a look or pose: painted on the green plate it keys as a halo."""
+    text = GLOW_PHRASE.sub('', str(text))
+    if not GLOW_WORD.search(text):
+        return text
+    parts = [p.strip() for p in re.split(r',|\band\b|;', text)]
+    kept = [p for p in parts if p and not GLOW_WORD.search(p)]
+    return ', '.join(kept) if kept else GLOW_WORD.sub('', text)
+
+
+def normalise(plan):
+    """Clamp numbers and fill defaults so the renderer never sees a bad value."""
+    def num(v, lo, hi, d):
+        try:
+            return min(max(float(v), lo), hi)
+        except (TypeError, ValueError):
+            return d
+    plan['cast'] = {n: no_glow(look) for n, look in plan['cast'].items()}
+    for s in plan['scenes']:
+        s['caption'] = ' '.join(str(s['caption']).split())[:40]
+        s['narration'] = ' '.join(str(s['narration']).split())
+        s['cam'] = s.get('cam') if s.get('cam') in ('push', 'pan_left', 'pan_right') else 'push'
+        s['glow'] = bool(s.get('glow'))
+        r = s.get('rays')
+        s['rays'] = [num(r[0], -0.2, 1.2, 0.5), num(r[1], -0.2, 1.0, 0.15)] if isinstance(r, list) and len(r) == 2 else None
+        seen = set()
+        for k, l in enumerate(s['layers']):
+            lid = re.sub(r'[^a-z0-9]+', '_', str(l.get('id') or f'layer{k + 1}').lower()).strip('_') or f'layer{k + 1}'
+            while lid in seen:
+                lid += '2'
+            seen.add(lid)
+            l['id'] = lid
+            l['prompt'] = no_glow(l.get('prompt') or '')
+            l['cast'] = [n for n in (l.get('cast') or []) if n in plan['cast']]
+            l['w'] = num(l.get('w'), 0.18, 1.0, 0.5)
+            l['x'] = num(l.get('x'), 0.05, 0.95, 0.5)
+            l['y'] = num(l.get('y'), 0.4, 0.95, 0.65)
+            l['enter'] = int(num(l.get('enter'), 0, 400, 0))
+            l['tilt'] = num(l.get('tilt'), -15, 15, 0)
+            if l['motion'] in ('fly', 'drift'):
+                l['from'] = [num(l['from'][0], -0.6, 1.6, -0.3), num(l['from'][1], -0.3, 1.2, 0.7)]
+                l['to'] = [num(l['to'][0], -0.6, 1.6, 1.3), num(l['to'][1], -0.3, 1.2, 0.3)]
+                if abs(l['to'][0] - l['from'][0]) + abs(l['to'][1] - l['from'][1]) < 0.3:
+                    l['motion'] = 'bob'
+                    l['x'], l['y'] = l['from']
+    return plan
+
+
+def make_plan(meta, topic, out: Path):
+    p = out / 'plan.json'
+    if p.is_file():
+        return normalise(json.loads(p.read_text(encoding='utf-8')))
+    print('writing the plan', flush=True)
+    plan = normalise(ask_json(meta, PLAN_PROMPT.format(topic=topic), check_plan, 'plan'))
+    plan['topic'] = topic
+    p.write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding='utf-8')
+    return plan
+
+
+# ----------------------------------------------------------------------------- plates -> cutouts
+
+def plate_color(src: Path):
+    rgb = np.asarray(Image.open(src).convert('RGB')).astype(np.float32)
+    edge = np.concatenate([rgb[:12].reshape(-1, 3), rgb[-12:].reshape(-1, 3), rgb[:, :12].reshape(-1, 3), rgb[:, -12:].reshape(-1, 3)])
+    return np.median(edge, axis=0)
+
+
+def off_plate(src: Path):
+    return float(np.sqrt(((plate_color(src) - np.array(PLATE_RGB)) ** 2).sum()))
+
+
+def _spill(rgb):
+    """How much greener a pixel is than its other channels; the plate and any green-tinted aura score high, real figure colours do not."""
+    return rgb[..., 1] - np.maximum(rgb[..., 0], rgb[..., 2])
+
+
+def halo_ratio(src: Path):
+    """Share of the figure that is a green-tinted glow Meta painted around it (chroma key would keep it as a lime halo)."""
+    rgb = np.asarray(Image.open(src).convert('RGB')).astype(np.float32)
+    d = np.sqrt(((rgb - plate_color(src)) ** 2).sum(axis=-1))
+    fig = d > 130
+    return float(((_spill(rgb) > 40) & fig).sum() / max(int(fig.sum()), 1))
+
+
+def plate_problems(src: Path):
+    out = []
+    drift = off_plate(src)
+    if drift > 60:
+        out.append(f'plate off by {drift:.0f}')
+    halo = halo_ratio(src)
+    if halo > 0.026:  # clean plates measure 0.4-1.8 %, plates with a painted aura 3.5 % and up
+        out.append(f'green halo {halo:.0%}')
+    return out
+
+
+def key_cut(src: Path, dst: Path):
+    """Plate -> trimmed RGBA cutout. The plate colour is sampled from the border (Meta's plate drifts a little),
+    alpha is the colour distance to it times a green-difference key (so a green-tinted glow fades out instead of
+    staying as a halo), eroded so no tinted fringe survives; leftover green spill is clamped to the other channels."""
+    rgb = np.asarray(Image.open(src).convert('RGB')).astype(np.float32)
+    plate = plate_color(src)
+    d = np.sqrt(((rgb - plate) ** 2).sum(axis=-1))
+    a = np.clip((d - 70) / 60, 0, 1) * np.clip(1 - (_spill(rgb) - 30) / 60, 0, 1)
+    a = Image.fromarray((a * 255).astype(np.uint8))
+    a = a.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.6))
+    a = np.asarray(a).astype(np.float32) / 255
+    rgb[..., 1] = np.minimum(rgb[..., 1], np.maximum(rgb[..., 0], rgb[..., 2]) + 12)
+    rgb = np.where((d < 140)[..., None], rgb * 0.3, rgb)
+    ys, xs = np.where(a > 0.05)
+    if len(ys) == 0:
+        raise RuntimeError(f'{src.name}: nothing left after keying')
+    y0, y1 = max(ys.min() - 6, 0), min(ys.max() + 7, a.shape[0])
+    x0, x1 = max(xs.min() - 6, 0), min(xs.max() + 7, a.shape[1])
+    cut = np.dstack([rgb, a[..., None] * 255]).astype(np.uint8)[y0:y1, x0:x1]
+    Image.fromarray(cut, 'RGBA').save(dst)
+    return cut.shape[1], cut.shape[0]
+
+
+def make_shadow(cut: Path, dst: Path):
+    a = Image.open(cut).getchannel('A').filter(ImageFilter.GaussianBlur(16))
+    im = Image.new('RGBA', a.size, (0, 0, 0, 0))
+    im.putalpha(a.point(lambda v: int(v * 0.55)))
+    im.save(dst)
+
+
+def make_rays(path: Path, size=2400, n=14):
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    dx, dy = xx - size / 2, yy - size / 2
+    r = np.sqrt(dx ** 2 + dy ** 2) / (size / 2)
+    rays = np.clip(np.cos(np.arctan2(dy, dx) * n), 0, 1) ** 4
+    alpha = rays * np.clip(1 - r, 0, 1) ** 1.6 * np.clip(r * 6, 0, 1) * 0.30
+    img = np.zeros((size, size, 4), np.uint8)
+    img[..., :3] = (255, 236, 170)
+    img[..., 3] = (alpha * 255).astype(np.uint8)
+    Image.fromarray(img, 'RGBA').save(path)
+
+
+def layer_prompt(plan, l):
+    look = ' '.join(f"{n}: {plan['cast'][n].rstrip('.')}." for n in l['cast'])
+    count = 'Exactly one figure in the picture' if len(l['cast']) <= 1 else f"Exactly {len(l['cast'])} figures in the picture, as one group"
+    return f"{l['prompt'].rstrip('.')}. {look} {count}, nobody else. {STYLE_CUT}, {PLATE_PROMPT}"
+
+
+def make_assets(meta, plan, out: Path, redo):
+    rig, raw, cut = out / 'rig', out / 'rig' / 'raw', out / 'rig' / 'cut'
+    for p in (raw, cut):
+        p.mkdir(parents=True, exist_ok=True)
+    for key in redo or []:
+        sid, _, lid = key.partition(':')
+        for p in list(raw.glob(f"{sid}_{lid or '*'}.png")) + list(cut.glob(f"{sid}_{lid or '*'}*.png")) + \
+                ([rig / f'{sid}_bg.png'] if not lid or lid == 'bg' else []):
+            p.unlink(missing_ok=True)
+    jobs = []  # (dest, prompt, is_cut)
+    for s in plan['scenes']:
+        sid = s['id']
+        if not (rig / f'{sid}_bg.png').is_file():
+            jobs.append((rig / f'{sid}_bg.png', f"{s['bg'].rstrip('.')}, with no people and no animals. {STYLE_BG}", False))
+        for l in s['layers']:
+            if not (cut / f"{sid}_{l['id']}.png").is_file():
+                jobs.append((raw / f"{sid}_{l['id']}.png", layer_prompt(plan, l), True))
+    todo = [j for j in jobs if not j[0].is_file() or (j[2] and plate_problems(j[0]))]
+    if todo:
+        print(f'painting {len(todo)} plates', flush=True)
+        for dest, prompt, is_cut in todo:
+            fix = ''
+            for attempt in (1, 2, 3):
+                t = time.time()
+                try:
+                    img = meta.paint(prompt + fix)
+                    download(img['s'], dest)
+                    problems = plate_problems(dest) if is_cut else []
+                    print(f"  {dest.stem}: {img['w']}x{img['h']} in {time.time() - t:.0f}s" +
+                          (f" ({', '.join(problems)})" if problems else ''), flush=True)
+                    if not problems or attempt == 3:
+                        break
+                    fix = f'. The background must be exactly {PLATE_NAME} ({PLATE_HEX}), no other shade'
+                    if any(p.startswith('green halo') for p in problems):
+                        fix += NO_HALO
+                except metaai.LoggedOut:
+                    raise SystemExit('Meta AI cookies expired: refresh META_AI_DATR / META_AI_ECTO_1_SESS')
+                except Exception as e:
+                    print(f'  {dest.stem} attempt {attempt} failed: {e}', file=sys.stderr, flush=True)
+                    if attempt == 3:
+                        raise
+    for dest, _, is_cut in jobs:
+        if is_cut:
+            w, h = key_cut(dest, cut / dest.name)
+            (cut / f'{dest.stem}_sh.png').unlink(missing_ok=True)
+            print(f'  cut {dest.stem}: {w}x{h}', flush=True)
+    for c in cut.glob('*.png'):
+        if not c.stem.endswith('_sh') and not (cut / f'{c.stem}_sh.png').is_file():
+            make_shadow(c, cut / f'{c.stem}_sh.png')
+    if not (rig / 'rays.png').is_file():
+        make_rays(rig / 'rays.png')
+
+
+# ----------------------------------------------------------------------------- voice
+
+def make_voice(plan, voice, out: Path):
+    (out / 'audio').mkdir(exist_ok=True)
+    for s in plan['scenes']:
+        p = out / 'audio' / f"{s['id']}.mp3"
+        if p.is_file() and p.stat().st_size > 1000:
+            continue
+        for attempt in range(4):
+            try:
+                sh(sys.executable, '-m', 'edge_tts', '--voice', voice, '--rate=-6%', '--pitch=-2Hz', '--text', s['narration'],
+                   '--write-media', p, timeout=120)
+                probe_duration(p)
+                break
+            except Exception as e:
+                p.unlink(missing_ok=True)
+                if attempt == 3:
+                    raise
+                print(f"  tts {s['id']} retry: {e}", file=sys.stderr, flush=True)
+                time.sleep(5 * (attempt + 1))
+        print(f"  voice {s['id']}: {probe_duration(p):.1f}s", flush=True)
+
+
+# ----------------------------------------------------------------------------- render
+
+def prescaled(src: Path, w, h=None):
+    """ffmpeg re-runs scale on every frame of a looped still; resize once with PIL instead (cached next to the rig)."""
+    pre = src.parent / 'pre'
+    pre.mkdir(exist_ok=True)
+    im = Image.open(src)
+    if h is None:
+        h = max(2, int(round(im.height * w / im.width / 2)) * 2)
+    dst = pre / f'{src.stem}_{w}x{h}.png'
+    if not dst.is_file() or dst.stat().st_mtime < src.stat().st_mtime:
+        im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB').resize((w, h), Image.LANCZOS).save(dst)
+    return dst
+
+
+def layer_chain(k, l):
+    f = f'[{k}:v]format=rgba'
+    m = l['motion']
+    if m == 'sway':
+        f += ',pad=iw:2*ih:0:0:color=black@0'  # pivot at the feet
+    rot = {'sway': '2.2*PI/180*sin(2*PI*t/3.1)', 'breathe': '0.7*PI/180*sin(2*PI*t/4.3)',
+           'fly': f"({l.get('tilt', 0)}+2.5*sin(2*PI*t/1.9))*PI/180", 'drift': '3*PI/180*sin(2*PI*t/1.3)'}.get(m)
+    if rot:
+        f += f",rotate=a='{rot}':c=black@0:ow=iw*1.12:oh=ih*1.12"
+    return f + f'[l{k}]'
+
+
+def layer_pos(l, d):
+    m = l['motion']
+    if m in ('fly', 'drift'):
+        (x0, y0), (x1, y1) = l['from'], l['to']
+        p = f'((1-cos(PI*t/{d:.3f}))/2)' if m == 'fly' else f'(t/{d:.3f})'
+        bob = '22*sin(2*PI*t/1.6)' if m == 'fly' else '14*sin(2*PI*t/1.3)'
+        return (f'({x0}+({x1 - x0})*{p})*{W}-overlay_w/2', f'({y0}+({y1 - y0})*{p})*{H}-overlay_h/2+{bob}')
+    cx, cy = l['x'] * W, l['y'] * H
+    x = f'{cx:.0f}-overlay_w/2'
+    if l.get('enter'):
+        x += f"+{l['enter']}*pow(max(0\\,1-t/1.6)\\,2)"
+    y = f'{cy:.0f}-overlay_h/2'
+    if m == 'bob':
+        y += '+7*sin(2*PI*t/2.6)'
+    elif m == 'breathe':
+        y += '+4*sin(2*PI*t/4.3)'
+    elif m == 'hop':
+        y += '-30*abs(sin(2*PI*t/0.75))'
+    return x, y
+
+
+def render_scene(out: Path, i, s):
+    sid = s['id']
+    rig, clips = out / 'rig', out / 'clips'
+    clips.mkdir(exist_ok=True)
+    mp3 = out / 'audio' / f'{sid}.mp3'
+    d = probe_duration(mp3) + (1.4 if i == 0 else 0.9)
+    ins, fc, n = [], [], 0
+
+    def src(path, fps=FPS):
+        nonlocal n
+        ins.extend(['-loop', '1', '-framerate', str(fps), '-t', f'{d:.3f}', '-i', str(path)])
+        n += 1
+        return n - 1
+
+    if s['cam'].startswith('pan'):
+        p = f't/{d:.3f}' if s['cam'] == 'pan_left' else f'(1-t/{d:.3f})'
+        k = src(prescaled(rig / f'{sid}_bg.png', 1296, 2304))
+        bg = f"[{k}:v]crop={W}:{H}:x='(iw-ow)*{p}':y='(ih-oh)/2'"
+    else:
+        k = src(prescaled(rig / f'{sid}_bg.png', W, H))
+        bg = f'[{k}:v]null'
+    if s.get('glow'):
+        bg += ",eq=brightness='0.07*sin(2*PI*t/1.7)':eval=frame"
+    fc.append(bg + '[v0]')
+    cur = 'v0'
+    if s.get('rays'):
+        # the rays turn 5 degrees a second, so rotating the 2400 px texture at 10 fps (overlay repeats the last frame) looks
+        # the same and costs a third of the time
+        k = src(rig / 'rays.png', 10)
+        fc.append(f"[{k}:v]format=rgba,rotate=a='0.09*t':c=black@0[rays]")
+        rx, ry = s['rays'][0] * W - 1200, s['rays'][1] * H - 1200
+        fc.append(f'[{cur}][rays]overlay=x={rx:.0f}:y={ry:.0f}:format=auto[vr]')
+        cur = 'vr'
+    for l in s['layers']:
+        wpx = int(round(l['w'] * W / 2)) * 2
+        k = src(prescaled(rig / 'cut' / f"{sid}_{l['id']}.png", wpx))
+        ks = src(prescaled(rig / 'cut' / f"{sid}_{l['id']}_sh.png", wpx))
+        fc.append(layer_chain(k, l))
+        fc.append(f'[{ks}:v]format=rgba' + (',pad=iw:2*ih:0:0:color=black@0' if l['motion'] == 'sway' else '') + f'[h{k}]')
+        x, y = layer_pos(l, d)
+        fc.append(f"[{cur}][h{k}]overlay=x='{x}+8':y='{y}+14':format=auto[vh{k}]")
+        fc.append(f"[vh{k}][l{k}]overlay=x='{x}':y='{y}':format=auto[v{k}]")
+        cur = f'v{k}'
+    zoom = f"(1+{0.08 if s['cam'] == 'push' else 0.03}*t/{d:.3f})"
+    cap = clips / f'{sid}.txt'
+    cap.write_text(s['caption'], encoding='utf-8')
+    fc.append(f"[{cur}]scale=w='trunc({W}*{zoom}/2)*2':h=-2:eval=frame:flags=bilinear,crop={W}:{H},"
+              f'fade=t=in:d=0.6,fade=t=out:st={d - 0.6:.3f}:d=0.6,'
+              f"drawtext=fontfile='{ffpath(FONT)}':textfile='{ffpath(cap)}':fontsize=58:fontcolor=white:borderw=3:"
+              f'bordercolor=black@0.8:x=(w-text_w)/2:y=190:box=1:boxcolor=0x1a0a2e@0.55:boxborderw=22,format=yuv420p[v]')
+    fc.append(f'[{n}:a]adelay=400|400,apad=whole_dur={d:.3f},afade=t=out:st={d - 0.5:.3f}:d=0.5[a]')
+    clip = clips / f'{sid}.mp4'
+    t = time.time()
+    sh('ffmpeg', '-y', '-v', 'error', *ins, '-i', mp3, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]',
+       '-t', f'{d:.3f}', '-c:v', 'libx264', '-preset', 'fast', '-crf', '21', '-r', str(FPS),
+       '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', clip, timeout=1800)
+    print(f'  clip {sid}: {d:.1f}s rendered in {time.time() - t:.0f}s', flush=True)
+    return clip
+
+
+def assemble(plan, out: Path, clips, voice):
+    lst = out / 'clips' / 'list.txt'
+    lst.write_text(''.join(f"file '{c.as_posix()}'\n" for c in clips), encoding='utf-8')
+    final = out / 'final.mp4'
+    sh('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', final)
+    # thumbnail: the scene with the light source if any, else the middle one, a few seconds in
+    pick = next((i for i, s in enumerate(plan['scenes']) if s.get('rays')), len(clips) // 2)
+    sh('ffmpeg', '-y', '-v', 'error', '-ss', '4', '-i', clips[pick], '-frames:v', '1', '-q:v', '3', out / 'thumb.jpg')
+    dur = probe_duration(final)
+    names = ['#' + re.sub(r'[^a-z0-9]', '', n.lower()) for n in plan['cast']]
+    tags = ['#shorts', '#hinduism', '#mythology', '#indianmythology', '#animation', '#storytelling'] + [t for t in names if len(t) > 3][:5]
+    meta = {'title': plan['title'][:100], 'topic': plan['topic'], 'description': plan.get('summary', '').strip() + '\n\n' + ' '.join(tags),
+            'hashtags': tags, 'category': 'entertainment', 'format': 'short', 'duration': round(dur, 2), 'voice': voice,
+            'generator': 'mythology (Meta AI plan + paintings, ffmpeg cutout rig)',
+            'cast': plan['cast'], 'scenes': [{k: s[k] for k in ('id', 'caption', 'narration')} for s in plan['scenes']]}
+    (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
+    print(f'final: {final}  {dur:.1f}s', flush=True)
+    return meta, dur
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--topic', default='', help='the episode to tell; empty = Meta AI picks one (see --avoid)')
+    ap.add_argument('--avoid', default=None, help='text file, one earlier title/topic per line, not to be picked again')
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--voice', default='en-US-ChristopherNeural')
+    ap.add_argument('--env', default=None, help='local runs: .env with META_AI_DATR / META_AI_ECTO_1_SESS')
+    ap.add_argument('--redo', nargs='*', help='repaint: s2 (whole scene) or s5:birds / s5:bg (one plate)')
+    ap.add_argument('--scenes', nargs='*', help='render only these scenes')
+    ap.add_argument('--fresh', action='store_true', help='throw away plan.json and every painted plate')
+    ap.add_argument('--jobs', type=int, default=max(1, min(3, (os.cpu_count() or 2) // 2)), help='scenes rendered in parallel')
+    ap.add_argument('--no-render', action='store_true')
+    a = ap.parse_args()
+    if a.env:
+        load_env_file(a.env)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    if a.fresh:
+        for p in [out / 'plan.json'] + list((out / 'rig').rglob('*.png')) + list((out / 'audio').glob('*.mp3')):
+            p.unlink(missing_ok=True)
+    meta = Meta()
+    t0 = time.time()
+    try:
+        plan_p = out / 'plan.json'
+        topic = a.topic.strip() or (json.loads(plan_p.read_text(encoding='utf-8'))['topic'] if plan_p.is_file() else '')
+        if not topic:
+            avoid = [l.strip() for l in Path(a.avoid).read_text(encoding='utf-8').splitlines() if l.strip()] if a.avoid and Path(a.avoid).is_file() else []
+            topic = pick_topic(meta, avoid)
+        plan = make_plan(meta, topic, out)
+        print(f"  title: {plan['title']}  ({len(plan['scenes'])} scenes, "
+              f"{sum(len(s['narration'].split()) for s in plan['scenes'])} words, cast: {', '.join(plan['cast'])})", flush=True)
+        make_assets(meta, plan, out, a.redo)
+    finally:
+        meta.stop()
+    print(f'  Meta AI work done in {time.time() - t0:.0f}s', flush=True)
+    make_voice(plan, a.voice, out)
+    if a.no_render:
+        return
+    todo = [(i, s) for i, s in enumerate(plan['scenes']) if not a.scenes or s['id'] in a.scenes]
+    t1 = time.time()
+    with ThreadPoolExecutor(max_workers=max(1, min(a.jobs, len(todo) or 1))) as ex:
+        for f in [ex.submit(render_scene, out, i, s) for i, s in todo]:
+            f.result()
+    print(f'  rendered {len(todo)} scenes in {time.time() - t1:.0f}s', flush=True)
+    clips = [out / 'clips' / f"{s['id']}.mp4" for s in plan['scenes']]
+    if not all(c.is_file() for c in clips):
+        return
+    _, dur = assemble(plan, out, clips, a.voice)
+    slug = re.sub(r'[^a-z0-9]+', '-', plan['topic'].lower()).strip('-')[:50]
+    if gh := os.environ.get('GITHUB_OUTPUT'):
+        with open(gh, 'a', encoding='utf-8') as f:
+            f.write(f"slug={slug}\ntitle={plan['title']}\ntopic={plan['topic']}\nduration={dur:.1f}\n")
+
+
+if __name__ == '__main__':
+    main()
