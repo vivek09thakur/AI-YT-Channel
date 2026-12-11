@@ -4,4 +4,5 @@ Newest first. 2D animated cutout retellings (Meta AI plan + paintings, ffmpeg ri
 
 | Date | Title | Story | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-11 | **Why Hanuman tore open his chest for Rama** | Why Hanuman Tore Open His Chest for Rama | 1:17 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-hanuman-tore-open-his-chest-for-rama-4/final.mp4) (45 MB) | [#4](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48795101474) |
 | 2026-12-11 | **Why Krishna broke his vow and picked up a weapon** | Why Krishna Broke His Vow to Never Pick Up a Weapon | 1:11 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-krishna-broke-his-vow-to-never-pick-up-a-weapo-3/final.mp4) (26 MB) | [#3](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48758003154) |
