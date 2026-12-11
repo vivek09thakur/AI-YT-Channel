@@ -84,6 +84,7 @@ jobs:
         if: always()
         run: |
           start=$(date +%s)
+          mkdir -p debug
           python - <<'PY'
           import sys
           from pathlib import Path
