@@ -1,0 +1,10 @@
+{
+ "title": "Why Garuda Stole the Nectar of Immortality",
+ "description": "The epic tale of Garuda, the mighty divine eagle, who stormed the heavens and fought the gods to free his mother.",
+ "topic": "Why Garuda Stole the Nectar of Immortality",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 57.96,
+ "engine": "folk-art-video",
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3.5-lightning:free"
+}

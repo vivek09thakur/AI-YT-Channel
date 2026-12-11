@@ -1,0 +1,781 @@
+{
+ "fps": 30,
+ "duration": 57.96,
+ "total_frames": 1739,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "How do you free your enslaved mother from",
+   "t0": 0.8,
+   "t1": 2.967,
+   "f0": 24,
+   "f1": 89,
+   "words": [
+    {
+     "w": "How",
+     "f": 24
+    },
+    {
+     "w": "do",
+     "f": 30
+    },
+    {
+     "w": "you",
+     "f": 34
+    },
+    {
+     "w": "free",
+     "f": 39
+    },
+    {
+     "w": "your",
+     "f": 47
+    },
+    {
+     "w": "enslaved",
+     "f": 55
+    },
+    {
+     "w": "mother",
+     "f": 70
+    },
+    {
+     "w": "from",
+     "f": 81
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the grip of serpents?",
+   "t0": 2.967,
+   "t1": 4.05,
+   "f0": 89,
+   "f1": 122,
+   "words": [
+    {
+     "w": "the",
+     "f": 89
+    },
+    {
+     "w": "grip",
+     "f": 95
+    },
+    {
+     "w": "of",
+     "f": 102
+    },
+    {
+     "w": "serpents?",
+     "f": 106
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Vinata loses a foolish wager",
+   "t0": 5.15,
+   "t1": 6.956,
+   "f0": 154,
+   "f1": 209,
+   "words": [
+    {
+     "w": "Vinata",
+     "f": 154
+    },
+    {
+     "w": "loses",
+     "f": 168
+    },
+    {
+     "w": "a",
+     "f": 179
+    },
+    {
+     "w": "foolish",
+     "f": 182
+    },
+    {
+     "w": "wager",
+     "f": 197
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "and becomes a slave to her serpent sisters.",
+   "t0": 6.956,
+   "t1": 9.59,
+   "f0": 209,
+   "f1": 288,
+   "words": [
+    {
+     "w": "and",
+     "f": 209
+    },
+    {
+     "w": "becomes",
+     "f": 215
+    },
+    {
+     "w": "a",
+     "f": 231
+    },
+    {
+     "w": "slave",
+     "f": 234
+    },
+    {
+     "w": "to",
+     "f": 245
+    },
+    {
+     "w": "her",
+     "f": 249
+    },
+    {
+     "w": "serpent",
+     "f": 256
+    },
+    {
+     "w": "sisters.",
+     "f": 272
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "Her mighty son, Garuda,",
+   "t0": 10.14,
+   "t1": 11.638,
+   "f0": 304,
+   "f1": 349,
+   "words": [
+    {
+     "w": "Her",
+     "f": 304
+    },
+    {
+     "w": "mighty",
+     "f": 312
+    },
+    {
+     "w": "son,",
+     "f": 327
+    },
+    {
+     "w": "Garuda,",
+     "f": 334
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "demands a heavy ransom for her freedom.",
+   "t0": 11.638,
+   "t1": 14.3,
+   "f0": 349,
+   "f1": 429,
+   "words": [
+    {
+     "w": "demands",
+     "f": 349
+    },
+    {
+     "w": "a",
+     "f": 367
+    },
+    {
+     "w": "heavy",
+     "f": 369
+    },
+    {
+     "w": "ransom",
+     "f": 382
+    },
+    {
+     "w": "for",
+     "f": 397
+    },
+    {
+     "w": "her",
+     "f": 404
+    },
+    {
+     "w": "freedom.",
+     "f": 412
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "The serpents sneer and name the impossible price: Amrita,",
+   "t0": 15.4,
+   "t1": 19.06,
+   "f0": 462,
+   "f1": 572,
+   "words": [
+    {
+     "w": "The",
+     "f": 462
+    },
+    {
+     "w": "serpents",
+     "f": 469
+    },
+    {
+     "w": "sneer",
+     "f": 488
+    },
+    {
+     "w": "and",
+     "f": 499
+    },
+    {
+     "w": "name",
+     "f": 506
+    },
+    {
+     "w": "the",
+     "f": 516
+    },
+    {
+     "w": "impossible",
+     "f": 523
+    },
+    {
+     "w": "price:",
+     "f": 546
+    },
+    {
+     "w": "Amrita,",
+     "f": 558
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "the divine nectar of immortality,",
+   "t0": 19.06,
+   "t1": 21.24,
+   "f0": 572,
+   "f1": 637,
+   "words": [
+    {
+     "w": "the",
+     "f": 572
+    },
+    {
+     "w": "divine",
+     "f": 579
+    },
+    {
+     "w": "nectar",
+     "f": 593
+    },
+    {
+     "w": "of",
+     "f": 607
+    },
+    {
+     "w": "immortality,",
+     "f": 611
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 3,
+   "text": "guarded by the gods in the heavens.",
+   "t0": 21.24,
+   "t1": 23.42,
+   "f0": 637,
+   "f1": 703,
+   "words": [
+    {
+     "w": "guarded",
+     "f": 637
+    },
+    {
+     "w": "by",
+     "f": 654
+    },
+    {
+     "w": "the",
+     "f": 658
+    },
+    {
+     "w": "gods",
+     "f": 665
+    },
+    {
+     "w": "in",
+     "f": 675
+    },
+    {
+     "w": "the",
+     "f": 679
+    },
+    {
+     "w": "heavens.",
+     "f": 686
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "Garuda spreads his golden wings",
+   "t0": 24.52,
+   "t1": 26.492,
+   "f0": 736,
+   "f1": 795,
+   "words": [
+    {
+     "w": "Garuda",
+     "f": 736
+    },
+    {
+     "w": "spreads",
+     "f": 749
+    },
+    {
+     "w": "his",
+     "f": 764
+    },
+    {
+     "w": "golden",
+     "f": 771
+    },
+    {
+     "w": "wings",
+     "f": 784
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 4,
+   "text": "and storms the celestial realm.",
+   "t0": 26.492,
+   "t1": 28.39,
+   "f0": 795,
+   "f1": 852,
+   "words": [
+    {
+     "w": "and",
+     "f": 795
+    },
+    {
+     "w": "storms",
+     "f": 801
+    },
+    {
+     "w": "the",
+     "f": 814
+    },
+    {
+     "w": "celestial",
+     "f": 821
+    },
+    {
+     "w": "realm.",
+     "f": 841
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "He shatters spinning fire-wheels,",
+   "t0": 28.94,
+   "t1": 31.121,
+   "f0": 868,
+   "f1": 934,
+   "words": [
+    {
+     "w": "He",
+     "f": 868
+    },
+    {
+     "w": "shatters",
+     "f": 873
+    },
+    {
+     "w": "spinning",
+     "f": 892
+    },
+    {
+     "w": "fire-wheels,",
+     "f": 910
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 5,
+   "text": "defeats the entire army of Indra,",
+   "t0": 31.121,
+   "t1": 33.224,
+   "f0": 934,
+   "f1": 997,
+   "words": [
+    {
+     "w": "defeats",
+     "f": 934
+    },
+    {
+     "w": "the",
+     "f": 950
+    },
+    {
+     "w": "entire",
+     "f": 957
+    },
+    {
+     "w": "army",
+     "f": 971
+    },
+    {
+     "w": "of",
+     "f": 980
+    },
+    {
+     "w": "Indra,",
+     "f": 985
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 5,
+   "text": "and seizes the glowing jar of nectar.",
+   "t0": 33.224,
+   "t1": 35.56,
+   "f0": 997,
+   "f1": 1067,
+   "words": [
+    {
+     "w": "and",
+     "f": 997
+    },
+    {
+     "w": "seizes",
+     "f": 1004
+    },
+    {
+     "w": "the",
+     "f": 1018
+    },
+    {
+     "w": "glowing",
+     "f": 1025
+    },
+    {
+     "w": "jar",
+     "f": 1041
+    },
+    {
+     "w": "of",
+     "f": 1048
+    },
+    {
+     "w": "nectar.",
+     "f": 1053
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 6,
+   "text": "On his return,",
+   "t0": 36.66,
+   "t1": 37.507,
+   "f0": 1100,
+   "f1": 1125,
+   "words": [
+    {
+     "w": "On",
+     "f": 1100
+    },
+    {
+     "w": "his",
+     "f": 1104
+    },
+    {
+     "w": "return,",
+     "f": 1111
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 6,
+   "text": "Lord Vishnu stops him",
+   "t0": 37.507,
+   "t1": 38.894,
+   "f0": 1125,
+   "f1": 1167,
+   "words": [
+    {
+     "w": "Lord",
+     "f": 1125
+    },
+    {
+     "w": "Vishnu",
+     "f": 1134
+    },
+    {
+     "w": "stops",
+     "f": 1148
+    },
+    {
+     "w": "him",
+     "f": 1160
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 6,
+   "text": "and grants him a wondrous boon.",
+   "t0": 38.894,
+   "t1": 40.82,
+   "f0": 1167,
+   "f1": 1225,
+   "words": [
+    {
+     "w": "and",
+     "f": 1167
+    },
+    {
+     "w": "grants",
+     "f": 1174
+    },
+    {
+     "w": "him",
+     "f": 1188
+    },
+    {
+     "w": "a",
+     "f": 1195
+    },
+    {
+     "w": "wondrous",
+     "f": 1197
+    },
+    {
+     "w": "boon.",
+     "f": 1215
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 7,
+   "text": "Garuda asks for no immortality for himself,",
+   "t0": 41.37,
+   "t1": 43.991,
+   "f0": 1241,
+   "f1": 1320,
+   "words": [
+    {
+     "w": "Garuda",
+     "f": 1241
+    },
+    {
+     "w": "asks",
+     "f": 1254
+    },
+    {
+     "w": "for",
+     "f": 1263
+    },
+    {
+     "w": "no",
+     "f": 1269
+    },
+    {
+     "w": "immortality",
+     "f": 1274
+    },
+    {
+     "w": "for",
+     "f": 1298
+    },
+    {
+     "w": "himself,",
+     "f": 1304
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 7,
+   "text": "yet becomes the eternal mount of the preserver.",
+   "t0": 43.991,
+   "t1": 46.83,
+   "f0": 1320,
+   "f1": 1405,
+   "words": [
+    {
+     "w": "yet",
+     "f": 1320
+    },
+    {
+     "w": "becomes",
+     "f": 1326
+    },
+    {
+     "w": "the",
+     "f": 1342
+    },
+    {
+     "w": "eternal",
+     "f": 1348
+    },
+    {
+     "w": "mount",
+     "f": 1363
+    },
+    {
+     "w": "of",
+     "f": 1374
+    },
+    {
+     "w": "the",
+     "f": 1379
+    },
+    {
+     "w": "preserver.",
+     "f": 1385
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 8,
+   "text": "Even the gods learn a fierce lesson that day...",
+   "t0": 47.93,
+   "t1": 50.52,
+   "f0": 1438,
+   "f1": 1516,
+   "words": [
+    {
+     "w": "Even",
+     "f": 1438
+    },
+    {
+     "w": "the",
+     "f": 1447
+    },
+    {
+     "w": "gods",
+     "f": 1453
+    },
+    {
+     "w": "learn",
+     "f": 1462
+    },
+    {
+     "w": "a",
+     "f": 1472
+    },
+    {
+     "w": "fierce",
+     "f": 1475
+    },
+    {
+     "w": "lesson",
+     "f": 1488
+    },
+    {
+     "w": "that",
+     "f": 1500
+    },
+    {
+     "w": "day...",
+     "f": 1509
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 9,
+   "text": "a son's devotion is more powerful than",
+   "t0": 51.42,
+   "t1": 53.53,
+   "f0": 1543,
+   "f1": 1606,
+   "words": [
+    {
+     "w": "a",
+     "f": 1543
+    },
+    {
+     "w": "son's",
+     "f": 1545
+    },
+    {
+     "w": "devotion",
+     "f": 1553
+    },
+    {
+     "w": "is",
+     "f": 1569
+    },
+    {
+     "w": "more",
+     "f": 1573
+    },
+    {
+     "w": "powerful",
+     "f": 1581
+    },
+    {
+     "w": "than",
+     "f": 1598
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 9,
+   "text": "the nectar of the heavens.",
+   "t0": 53.53,
+   "t1": 54.96,
+   "f0": 1606,
+   "f1": 1649,
+   "words": [
+    {
+     "w": "the",
+     "f": 1606
+    },
+    {
+     "w": "nectar",
+     "f": 1612
+    },
+    {
+     "w": "of",
+     "f": 1624
+    },
+    {
+     "w": "the",
+     "f": 1628
+    },
+    {
+     "w": "heavens.",
+     "f": 1635
+    }
+   ]
+  }
+ ]
+}
