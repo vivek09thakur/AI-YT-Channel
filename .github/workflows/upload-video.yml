@@ -341,10 +341,15 @@ jobs:
           # fetch from tmpfiles.org (27 Nov, status "2207085"), so that fallback is now only for a private repo, where
           # the raw URL cannot work. On a public repo a run whose publish step failed or was skipped does not post to
           # Instagram at all (YouTube and the artifact are unaffected) instead of hammering the account with attempts.
-          url=""
+          url=""; cover=""
           if [ -n "$FOLDER" ]; then
             raw="https://github.com/${{ github.repository }}/raw/videos/${FOLDER#/}/$VIDEO"
             curl -fsSLI -o /dev/null "$raw" && url="$raw" && echo "using repo raw URL"
+            # the poster published next to the video becomes the Reel cover (otherwise Instagram picks a frame)
+            if [ -n "$url" ]; then
+              c="https://github.com/${{ github.repository }}/raw/videos/${FOLDER#/}/thumb.jpg"
+              curl -fsSLI -o /dev/null "$c" && cover="$c" && echo "cover: thumb.jpg from the videos branch"
+            fi
           fi
           if [ -z "$url" ]; then
             private=$(gh api "repos/${{ github.repository }}" --jq .private 2>/dev/null || echo unknown)
@@ -362,7 +367,7 @@ jobs:
           # same way, and repeated failed attempts are what gets an account flagged, so stop after one. Up to 3 tries
           # only for transient trouble (exit 2: network, 5xx, "try again" subcodes).
           for i in 1 2 3; do
-            python pipeline/notebooklm/upload_instagram.py --video-url "$url" --meta final/meta.json --out ig.json && break
+            python pipeline/notebooklm/upload_instagram.py --video-url "$url" ${cover:+--cover-url "$cover"} --meta final/meta.json --out ig.json && break
             rc=$?
             [ -f ig.json ] && break
             [ "$rc" = 3 ] && { echo "::error::Instagram rejected the video or the request - not retrying"; exit 1; }

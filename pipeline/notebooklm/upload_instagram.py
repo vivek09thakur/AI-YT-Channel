@@ -2,6 +2,10 @@
 """Publish a video as an Instagram Reel through the Instagram Graph API (no third-party packages).
 
 usage: upload_instagram.py --video-url https://public.host/reel.mp4 --meta final/meta.json --out ig.json
+                           [--cover-url https://public.host/thumb.jpg]
+
+--cover-url is the Reel's cover (poster) image: a publicly reachable JPEG, ideally the video's own aspect ratio.
+Without it Instagram picks a frame from the video.
 
 env: IG_USER_ID       Instagram professional (Business / Creator) account id
      IG_ACCESS_TOKEN  long-lived token with instagram_content_publish (Facebook Login) or
@@ -57,6 +61,7 @@ def call(host, path, params, method='GET'):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--video-url', required=True)
+    ap.add_argument('--cover-url', default=None, help='public JPEG used as the Reel cover; omit to let Instagram pick a frame')
     ap.add_argument('--meta', required=True)
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
@@ -70,10 +75,10 @@ def main():
     meta = json.loads(Path(a.meta).read_text(encoding='utf-8'))
     caption = (meta.get('caption_instagram') or meta.get('description') or meta.get('title') or '')[:2200]
 
-    print('creating reel container')
+    print('creating reel container' + (' with cover' if a.cover_url else ''))
     container = call(host, f'{user}/media', {
-        'media_type': 'REELS', 'video_url': a.video_url, 'caption': caption, 'share_to_feed': 'true',
-        'access_token': token}, method='POST')
+        'media_type': 'REELS', 'video_url': a.video_url, 'cover_url': a.cover_url or None, 'caption': caption,
+        'share_to_feed': 'true', 'access_token': token}, method='POST')
     cid = container.get('id')
     if not cid:
         fail(TRANSIENT, f'no container id in response: {container}')
