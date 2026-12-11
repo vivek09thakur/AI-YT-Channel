@@ -42,9 +42,16 @@ PLATE_PROMPT = (f'isolated on a completely flat, solid, uniform {PLATE_NAME} bac
                 'Vertical portrait 9:16')
 NO_HALO = ('. Absolutely no glow, aura, halo, light, sparkles, smoke or particles around the figure, and no other shade '
            'of green: the figure sits on flat green only')
-IMG_JS = ("JSON.stringify(Array.from(document.querySelectorAll('img[src]'))"
-          ".filter(i=>i.src.includes('fbcdn')&&i.naturalWidth>=900).map(i=>({w:i.naturalWidth,h:i.naturalHeight,s:i.src})))")
-TEXT_JS = 'document.body.innerText.slice(-400)'
+# generated pictures: any new image from Meta's CDN that is at least 400 px wide (avatars and icons are far smaller);
+# the srcset is kept so the largest candidate can be downloaded even when the page shows a small thumbnail
+IMG_JS = ("JSON.stringify(Array.from(document.querySelectorAll('img')).map(i=>({w:i.naturalWidth||0,h:i.naturalHeight||0,"
+          "s:i.currentSrc||i.src||'',set:i.srcset||''})).filter(i=>i.w>=400&&/fbcdn|fbsbx|meta\\.ai|facebook\\.com/.test(i.s)))")
+COMPOSER_JS = ("Array.from(document.querySelectorAll('textarea,[role=\"textbox\"],[contenteditable=\"true\"]'))"
+               ".map(e=>e.value||e.innerText||'').join(' ')")
+DIAG_JS = ("JSON.stringify({url:location.href,imgs:Array.from(document.querySelectorAll('img')).map(i=>"
+           "(i.currentSrc||i.src||'').replace(/^(https?:\\/\\/[^/]+).*$/,'$1')+' '+(i.naturalWidth||0)+'x'+(i.naturalHeight||0)),"
+           "text:document.body.innerText.slice(-600)})")
+REFUSAL = re.compile(r"(can'?t|cannot|unable|not able|isn'?t available|not available|don'?t have)", re.I)
 
 CHANNEL = ('You write and direct a YouTube Shorts channel that retells Hindu mythology as short, emotional, cinematic 2D '
            'animated stories: 60 to 75 seconds, English narration by a deep calm male voice, respectful tone, no gore.')
@@ -80,6 +87,10 @@ def load_env_file(path):
 class Meta(metaai.MetaChat):
     """MetaChat (text replies) plus image generation through the same browser tab."""
 
+    def __init__(self, headed=False, debug_dir=None):
+        super().__init__(headed)
+        self.debug_dir = Path(debug_dir) if debug_dir else None
+
     def _start(self):
         from metaai_api import MetaAI
         from metaai_api.browser import BrowserBackend
@@ -109,24 +120,59 @@ class Meta(metaai.MetaChat):
             self.ai._browser.setup()
         return self.ai._browser
 
-    def paint(self, prompt, timeout=240):
-        b = self.browser()
-        b.new_chat()
-        if self._eval(metaai.LOGGED_OUT_JS) is True:
-            raise metaai.LoggedOut('Meta AI shows its logged-out page: the cookies have expired')
-        before = {i['s'] for i in json.loads(self._eval(IMG_JS) or '[]')}
+    def _send(self, b, text):
         snap = b._run('snapshot', '-i', json_output=True, timeout=15)
         ref = b._find_input(snap)
         if ref:
             b._run('click', ref)
-        b._run('fill', '@last', 'Create an image: ' + prompt, timeout=10)
+        else:
+            try:
+                b._run('find', 'role', 'textbox', 'click', timeout=10)
+            except Exception:
+                pass
+        b._run('fill', '@last', text, timeout=10)
         time.sleep(0.5)
         b._run('press', 'Enter')
-        deadline, stable, last = time.time() + timeout, 0, None
+
+    def _js(self, js, default=None):
+        """eval that never raises: a page mid-navigation can make agent-browser hang or fail for one call."""
+        try:
+            out = self._eval(js)
+            return default if out is None else out
+        except Exception:
+            return default
+
+    def _diagnose(self, why, tag):
+        """A paint failed: log what the page showed and keep a screenshot (rig/debug, uploaded with the rig artifact)."""
+        try:
+            d = json.loads(self._js(DIAG_JS, '{}'))
+        except Exception:
+            d = {}
+        imgs = d.get('imgs') or []
+        print(f"    {why}; page {d.get('url', '?')}; {len(imgs)} images: {', '.join(imgs[-8:])}\n"
+              f"    page text: {' '.join((d.get('text') or '').split())[-400:]}", file=sys.stderr, flush=True)
+        if self.debug_dir and tag:
+            self.debug_dir.mkdir(parents=True, exist_ok=True)
+            try:
+                self.ai._browser._run('screenshot', str(self.debug_dir / f'{tag}.png'), timeout=20)
+            except Exception:
+                pass
+
+    def paint(self, prompt, timeout=240, tag=''):
+        b = self.browser()
+        b.new_chat()
+        if self._eval(metaai.LOGGED_OUT_JS) is True:
+            raise metaai.LoggedOut('Meta AI shows its logged-out page: the cookies have expired')
+        before = {i['s'] for i in json.loads(self._js(IMG_JS, '[]'))}
+        replies = self._replies().get('count', 0)
+        text = 'Create an image: ' + prompt
+        self._send(b, text)
+        t0 = time.time()
+        deadline, stable, last, resent, done_at = t0 + timeout, 0, None, False, None
         while time.time() < deadline:
             time.sleep(5)
             try:
-                imgs = [i for i in json.loads(self._eval(IMG_JS) or '[]') if i['s'] not in before]
+                imgs = [i for i in json.loads(self._js(IMG_JS, '[]')) if i['s'] not in before]
             except Exception:
                 imgs = []
             if imgs:
@@ -134,12 +180,35 @@ class Meta(metaai.MetaChat):
                 stable = stable + 1 if best['s'] == last else 0
                 last = best['s']
                 if stable >= 1:
-                    return best
-            else:
-                text = (self._eval(TEXT_JS) or '').lower()
-                if "can't" in text and 'image' in text and 'right now' in text:
-                    raise RuntimeError('Meta AI refused: ' + text[-200:])
+                    return biggest(best)
+                continue
+            state = self._replies()
+            if not resent and time.time() - t0 > 20 and state.get('count', 0) <= replies:
+                # Enter did not submit and the prompt still sits in the composer: send it once more
+                if 'create an image' in str(self._js(COMPOSER_JS, '')).lower():
+                    print('    prompt was not sent, sending it again', file=sys.stderr, flush=True)
+                    self._send(b, text)
+                    resent = True
+                    continue
+            if state.get('count', 0) > replies and state.get('done'):
+                done_at = done_at or time.time()
+                reply = ' '.join((state.get('text') or '').split())
+                refused = REFUSAL.search(reply) and re.search(r'image|picture|generat', reply, re.I)
+                if (refused and time.time() - done_at > 15) or time.time() - done_at > 90:
+                    self._diagnose('Meta AI answered with text and no image', tag)
+                    raise RuntimeError('Meta AI replied without an image: ' + reply[-200:])
+        self._diagnose(f'no image within {timeout}s', tag)
         raise TimeoutError(f'no image within {timeout}s')
+
+
+def biggest(img):
+    """The largest srcset candidate of a page image: the page may only show a reduced copy."""
+    w, s = img['w'], img['s']
+    for cand in (img.get('set') or '').split(','):
+        m = re.match(r'\s*(\S+)\s+(\d+)w', cand)
+        if m and int(m.group(2)) > w:
+            w, s = int(m.group(2)), m.group(1)
+    return {'w': w, 'h': round(img['h'] * w / max(img['w'], 1)), 's': s}
 
 
 def parse_json(text):
@@ -449,7 +518,7 @@ def make_assets(meta, plan, out: Path, redo):
             for attempt in (1, 2, 3):
                 t = time.time()
                 try:
-                    img = meta.paint(prompt + fix)
+                    img = meta.paint(prompt + fix, tag=f'{dest.stem}_{attempt}')
                     download(img['s'], dest)
                     problems = plate_problems(dest) if is_cut else []
                     print(f"  {dest.stem}: {img['w']}x{img['h']} in {time.time() - t:.0f}s" +
@@ -648,7 +717,7 @@ def main():
     if a.fresh:
         for p in [out / 'plan.json'] + list((out / 'rig').rglob('*.png')) + list((out / 'audio').glob('*.mp3')):
             p.unlink(missing_ok=True)
-    meta = Meta()
+    meta = Meta(debug_dir=out / 'rig' / 'debug')
     t0 = time.time()
     try:
         plan_p = out / 'plan.json'

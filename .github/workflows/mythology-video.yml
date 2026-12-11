@@ -221,6 +221,7 @@ jobs:
             work/plan.json
             work/rig/*.png
             work/rig/cut/*.png
+            work/rig/debug/*.png
 
   publish:
     name: Publish to videos branch

@@ -4,7 +4,7 @@ name: Meta AI endpoint smoke test
 # cookies) works from a GitHub runner, before relying on it in fact-video.yml / mythology-video.yml. Uses no API key: it needs the two
 # meta.ai cookies as secrets, META_AI_DATR and META_AI_ECTO_1_SESS (plus optional META_AI_ABRA_SESS), copied from the
 # browser where you are logged in to meta.ai (same names as in MetaAI-Endpoint/.env). Cookies expire after some weeks:
-# a failure here with "logged-out page" means refresh the two secrets. ~3 minutes, 2 Meta AI prompts.
+# a failure here with "logged-out page" means refresh the two secrets. ~5 minutes: 2 text prompts and 1 picture.
 
 on:
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
 
       - name: Install the Meta AI stack (metaai-sdk + agent-browser with its Chrome)
         run: |
-          pip install -q -r pipeline/metaai/requirements.txt
+          pip install -q -r pipeline/metaai/requirements.txt -r pipeline/mythology/requirements.txt
           npm install -g --silent agent-browser@0.45.0
           agent-browser install --with-deps
           agent-browser --version
@@ -79,6 +79,38 @@ jobs:
           [ -f endpoint.pid ] && kill "$(cat endpoint.pid)" 2>/dev/null || true
           agent-browser --session metaai close 2>/dev/null || true
 
+      - name: Paint one test image (the way mythology-video.yml asks for its plates)
+        id: paint
+        if: always()
+        run: |
+          start=$(date +%s)
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'pipeline/mythology')
+          import make_video as mv
+          m = mv.Meta(debug_dir='debug')
+          try:
+              img = m.paint('a single red apple on a wooden table, soft daylight, vertical portrait 9:16', timeout=180, tag='apple')
+              print(f"image: {img['w']}x{img['h']}")
+              mv.download(img['s'], Path('debug/apple.png'))
+          finally:
+              m.stop()
+          PY
+          echo "seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
+
+      - name: Close browser
+        if: always()
+        run: agent-browser --session metaai close 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: metaai-image-probe
+          path: debug
+          retention-days: 3
+          if-no-files-found: ignore
+
       - name: Summary
         if: always()
         run: |
@@ -87,9 +119,12 @@ jobs:
             echo
             echo "- direct check: ${{ steps.check.outcome }} (${{ steps.check.outputs.seconds || '-' }} s)"
             echo "- HTTP round trip: ${{ steps.http.outcome }} (${{ steps.http.outputs.seconds || '-' }} s)"
+            echo "- image generation: ${{ steps.paint.outcome }} (${{ steps.paint.outputs.seconds || '-' }} s; picture or failure screenshot in the metaai-image-probe artifact)"
             echo
-            if [ "${{ steps.http.outcome }}" = success ]; then
-              echo "Meta AI accepts the session from GitHub's IP. fact-video.yml and mythology-video.yml can use it."
+            if [ "${{ steps.http.outcome }}" = success ] && [ "${{ steps.paint.outcome }}" = success ]; then
+              echo "Meta AI accepts the session from GitHub's IP for text and pictures. fact-video.yml and mythology-video.yml can use it."
+            elif [ "${{ steps.http.outcome }}" = success ]; then
+              echo "Text works but no picture came back: open the screenshot in the metaai-image-probe artifact to see what meta.ai showed. fact-video.yml works, mythology-video.yml (paintings) does not."
             else
               echo "Failed. If the log says logged-out page / cookies expired: copy fresh datr + ecto_1_sess cookies from meta.ai into the secrets."
               echo "If it is a timeout or a checkpoint page: Meta is blocking the datacenter IP; run fact-video.yml / mythology-video.yml on a self-hosted runner instead."
