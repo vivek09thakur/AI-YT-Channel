@@ -1,0 +1,64 @@
+{
+ "title": "Why do you see lightning before you hear thunder?",
+ "topic": "Why do we see lightning before we hear thunder?",
+ "description": "Lightning and thunder start together, but light travels far faster than sound, so you see the flash first.\n\n#shorts #explainer #science #learning #education #animation #lightning #before #hear #thunder",
+ "hashtags": [
+  "#shorts",
+  "#explainer",
+  "#science",
+  "#learning",
+  "#education",
+  "#animation",
+  "#lightning",
+  "#before",
+  "#hear",
+  "#thunder"
+ ],
+ "category": "education",
+ "format": "short",
+ "duration": 67.087,
+ "voice": "en-US-ChristopherNeural",
+ "generator": "explainer (video-skill + Meta AI)",
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "The storm question",
+   "narration": "Have you ever watched a distant storm and wondered why the bright flash always beats the rolling thunder to you?"
+  },
+  {
+   "id": "s2",
+   "title": "Born together",
+   "narration": "Lightning and thunder are born together in the exact same strike, yet they reach your eyes and ears on completely different schedules."
+  },
+  {
+   "id": "s3",
+   "title": "Light races",
+   "narration": "Lightning is light, and light races through the air at about 300,000 kilometers every second, so it crosses the sky almost instantly."
+  },
+  {
+   "id": "s4",
+   "title": "Sound crawls",
+   "narration": "Thunder is sound, and sound crawls through the air at only about 343 meters per second, roughly one kilometer every three seconds."
+  },
+  {
+   "id": "s5",
+   "title": "Two very different journeys",
+   "narration": "That means the flash can cross your whole town in a tiny blink, while the rumble is still lumbering slowly toward you."
+  },
+  {
+   "id": "s6",
+   "title": "The waiting gap",
+   "narration": "So you see the spark instantly, then you wait in quiet suspense, and the deep sound finally catches up several seconds later."
+  },
+  {
+   "id": "s7",
+   "title": "Light wins the race",
+   "narration": "Light and sound leave the storm together, light wins the race by a huge margin, and thunder arrives late because sound simply travels much slower."
+  },
+  {
+   "id": "s8",
+   "title": "Try it next storm",
+   "narration": "Next time a storm rolls in, count the seconds between flash and bang and enjoy the physics. Subscribe and follow us for more."
+  }
+ ]
+}
