@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-12 | **Why Hanuman Tried to Swallow the Rising Sun** | Why Hanuman Tried to Swallow the Rising Sun | 1:14 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-hanuman-tried-to-swallow-the-rising--144/shorts.mp4) (8 MB) | [#144](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48961877740) |
 | 2026-12-12 | **Why Kumbhakarna Slept for Six Months** | Why Kumbhakarna Slept for Six Months at a Time | 1:13 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-kumbhakarna-slept-for-six-months-at--143/landscape.mp4) (7 MB) | - | [#143](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48917756470) |
 | 2026-12-11 | **Why Garuda Stole the Nectar of Immortality** | Why Garuda Stole the Nectar of Immortality | 0:57 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-garuda-stole-the-nectar-of-immortali-140/shorts.mp4) (7 MB) | [#140](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48766241072) |
 | 2026-12-11 | **Why Bhasmasura Put His Hand on His Own Head** | Why Bhasmasura Put His Hand on His Own Head | 1:18 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-bhasmasura-put-his-hand-on-his-own-h-138/landscape.mp4) (8 MB) | - | [#138](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48696332261) |
