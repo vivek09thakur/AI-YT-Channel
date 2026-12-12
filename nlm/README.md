@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (16:9 stick-figure briefs, 9:16 wh
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-12 | science | **Why do your fingers wrinkle in water?** | 1:00 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-your-fingers-wrinkle-in-water-115/reel.mp4) (3 MB) | [#115](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48914581817) |
 | 2026-12-11 | ai | **How does AI clone your voice?** | 1:25 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-ai-voice-cloning-copies-someone-s-vo-111/reel.mp4) (4 MB) | [#111](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48756665642) |
 | 2026-12-11 | space | **Why do we only see one side of the Moon?** | 1:17 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-the-moon-always-shows-the-same-side-110/reel.mp4) (4 MB) | [#110](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48692357697) |
 | 2026-12-10 | physics | **Why does a whip make a cracking sound?** | 1:00 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-whip-makes-a-cracking-sound-106/reel.mp4) (3 MB) | [#106](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48517362882) |
