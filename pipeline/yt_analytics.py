@@ -138,12 +138,20 @@ def analyse(acc, days, max_videos):
     end = (date.today() - timedelta(days=1)).isoformat()
     first = min((v['published'] for v in videos), default=end)
     start = max(first, (date.today() - timedelta(days=days)).isoformat()) if days else first
-    by_id = {v['id']: v for v in videos}
-    stats = {}
-    for k in range(0, len(videos), 200):
-        ids = [v['id'] for v in videos[k:k + 200]]
-        for r in query(token, start, end, dimensions='video', metrics=VIDEO_METRICS, filters='video==' + ','.join(ids), sort='-views', maxResults=200):
-            stats[r['video']] = r
+    info.update({'account': acc['name'], 'label': acc['label'], 'start': start, 'end': end, 'sources': [], 'daily': [],
+                 'generated': datetime.now(timezone.utc).isoformat(timespec='minutes')})
+    for v in videos:
+        v.update({'views': 0, 'minutes': 0, 'avg_view': 0, 'pct_viewed': 0, 'likes': 0, 'shares': 0, 'comments': 0, 'subs': 0, 'retention': None})
+    try:
+        stats = {}
+        for k in range(0, len(videos), 200):
+            ids = [v['id'] for v in videos[k:k + 200]]
+            for r in query(token, start, end, dimensions='video', metrics=VIDEO_METRICS, filters='video==' + ','.join(ids), sort='-views', maxResults=200):
+                stats[r['video']] = r
+    except ApiError as e:
+        # Analytics API disabled / no access: keep the public counts from the Data API so the report still says something
+        info['analytics_error'] = str(e)
+        return info
     for v in videos:
         r = stats.get(v['id'], {})
         v.update({'views': int(r.get('views', 0)), 'minutes': round(float(r.get('estimatedMinutesWatched', 0)), 1),
@@ -157,12 +165,35 @@ def analyse(acc, days, max_videos):
                         'share': round(100 * int(s['views']) / total, 1), 'minutes': round(float(s['estimatedMinutesWatched']), 1)} for s in sources]
     daily = query(token, start, end, dimensions='day', metrics='views,subscribersGained,subscribersLost', sort='day')
     info['daily'] = [{'day': d['day'], 'views': int(d['views']), 'subs': int(d['subscribersGained']) - int(d['subscribersLost'])} for d in daily]
-    info.update({'account': acc['name'], 'label': acc['label'], 'start': start, 'end': end, 'generated': datetime.now(timezone.utc).isoformat(timespec='minutes')})
     return info
+
+
+def public_findings(info):
+    """What the public counts alone can say (Analytics API unavailable)."""
+    vids = [v for v in info['videos'] if v['public_views'] > 0]
+    out = [f'Analytics API unavailable ({info["analytics_error"][:160]}). Public counts only: no watch time, retention or traffic sources.']
+    if not vids:
+        return out + ['No public views yet.']
+    views = sorted(v['public_views'] for v in vids)
+    out.append(f'{len(vids)} videos with views, {sum(views)} views in total, median {views[len(views) // 2]} per video, best {views[-1]}.')
+    buckets = {}
+    for v in vids:
+        buckets.setdefault('under 60 s' if v['seconds'] < 60 else '60-75 s' if v['seconds'] <= 75 else 'over 75 s', []).append(v['public_views'])
+    if len(buckets) > 1:
+        out.append('Length vs views: ' + ', '.join(f'{k} = {statistics.median(b):.0f} median ({len(b)})' for k, b in sorted(buckets.items(), key=lambda kv: statistics.median(kv[1]), reverse=True)) + '.')
+    top = sorted(vids, key=lambda v: v['public_views'], reverse=True)[:3]
+    out.append('Most viewed: ' + '; '.join(f'"{v["title"][:50]}" ({v["public_views"]}, {mmss(v["seconds"])})' for v in top) + '.')
+    liked = [v for v in vids if v['public_views'] >= 20]
+    if liked:
+        best = max(liked, key=lambda v: v['public_likes'] / v['public_views'])
+        out.append(f'Best like rate: "{best["title"][:50]}" ({best["public_likes"]} likes on {best["public_views"]} views).')
+    return out
 
 
 def findings(info):
     """Plain-language conclusions the numbers support, for the top of the report."""
+    if info.get('analytics_error'):
+        return public_findings(info)
     out = []
     vids = [v for v in info['videos'] if v['views'] > 0]
     if not vids:
@@ -207,11 +238,16 @@ def markdown(info):
     lines = [f'## {info["channel"]} ({info["label"]}) - {info["start"]} to {info["end"]}',
              f'{info["subscribers"]} subscribers, {info["total_views"]} lifetime views. Analytics lag 2-3 days; impressions and click-through rate exist only in Studio.', '']
     lines += [f'- {f}' for f in findings(info)]
+    vids = sorted(info['videos'], key=lambda v: v['published'], reverse=True)
+    if info.get('analytics_error'):
+        lines += ['', '### Videos (public counts, lifetime)', '', '| Published | Video | Length | Views | Likes | Comments |', '|---|---|---:|---:|---:|---:|']
+        lines += [f'| {v["published"]} | [{v["title"][:60]}](https://youtube.com/shorts/{v["id"]}) | {mmss(v["seconds"])} | {v["public_views"]} | {v["public_likes"]} | {v["public_comments"]} |' for v in vids]
+        return '\n'.join(lines) + '\n'
     lines += ['', '### Where the views came from', '', '| Source | Views | Share | Watch min |', '|---|---:|---:|---:|']
     lines += [f'| {s["source"]} | {s["views"]} | {s["share"]} % | {s["minutes"]} |' for s in info['sources']] or ['| (no data yet) | | | |']
     lines += ['', '### Videos', '', '| Published | Video | Length | Views | Avg view | Watched | Likes | Shares | Subs | Still at 3 s | Half gone by |',
               '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
-    for v in sorted(info['videos'], key=lambda v: v['published'], reverse=True):
+    for v in vids:
         r = v.get('retention') or {}
         lines.append(f'| {v["published"]} | [{v["title"][:60]}](https://youtube.com/shorts/{v["id"]}) | {mmss(v["seconds"])} | {v["views"]} | {mmss(v["avg_view"])} | '
                      f'{v["pct_viewed"]:.0f} % | {v["likes"]} | {v["shares"]} | {v["subs"]:+d} | '
@@ -244,6 +280,8 @@ def main():
             continue
         (out / f"{acc['name']}.json").write_text(json.dumps(info, indent=1, ensure_ascii=False), encoding='utf-8')
         md.append(markdown(info))
+        if info.get('analytics_error'):
+            print(f"::warning title=YouTube Analytics API::youtube/{acc['name']} ({acc['label']}): public counts only. {info['analytics_error'][:400]}", file=sys.stderr)
         print(f"youtube/{acc['name']}: {info['channel']}, {len(info['videos'])} videos, {sum(v['views'] for v in info['videos'])} views in the period", flush=True)
     text = '# YouTube analytics\n\n' + '\n'.join(md)
     (out / 'report.md').write_text(text, encoding='utf-8')
