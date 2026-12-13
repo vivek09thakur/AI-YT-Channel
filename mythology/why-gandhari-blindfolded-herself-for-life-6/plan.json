@@ -1,0 +1,182 @@
+{
+ "title": "She blindfolded herself for love, not pity",
+ "hook": "Love Chose Darkness",
+ "one_liner": "She chose his darkness willingly",
+ "hashtags": [
+  "#gandhari",
+  "#dhritarashtra",
+  "#mahabharata",
+  "#hindumythology",
+  "#mythologyshorts",
+  "#indianmythology",
+  "#truelove",
+  "#sacrifice",
+  "#hastinapur",
+  "#kurukshetra",
+  "#devotion",
+  "#mythology"
+ ],
+ "summary": "Gandhari learned her future husband was blind, and made a choice that stunned a kingdom. This is the story of a blindfold worn not from duty, but from love.",
+ "cast": {
+  "Gandhari": "Warm golden-brown skin, long black hair in a neat braid, gold circlet, cream and saffron saree with gold border, gentle calm face, holding a folded saffron cloth.",
+  "Dhritarashtra": "Warm tan skin, short black hair, gold crown, plum and cream royal robe with gold trim, calm noble face, sightless eyes softly closed, holding a carved wooden staff."
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "A Wedding Waits",
+   "narration": "A princess stands before a wedding. She has heard one truth... Her future husband cannot see. The palace waits. The drums fall silent. What will she do now...",
+   "bg": "A grand royal palace courtyard at dusk, warm lantern light, carved stone pillars, marigold garlands, silk banners, soft evening haze, empty stone steps leading upward.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "gandhari_waiting",
+     "cast": [
+      "Gandhari"
+     ],
+     "prompt": "One full-body young princess standing still, hands folded, calm worried face, cream and saffron saree, gold circlet, long black braid, facing forward.",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "He Never Saw Light",
+   "narration": "Dhritarashtra sits in darkness. He has never seen light. Gandhari looks at him. She sees strength, not pity. She makes a choice. A choice no one expects.",
+   "bg": "A quiet royal throne room in soft morning light, tall stone columns, carved wooden throne, brass lamps, cream curtains, warm shadows, polished marble floor, empty and still.",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "dhritarashtra_seated",
+     "cast": [
+      "Dhritarashtra"
+     ],
+     "prompt": "One full-body blind king seated on a throne, calm noble face, eyes softly closed, plum and cream robe, gold crown, hands resting, holding carved wooden staff.",
+     "w": 0.5,
+     "x": 0.38,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "gandhari_looking",
+     "cast": [
+      "Gandhari"
+     ],
+     "prompt": "One full-body young princess standing beside the throne, gentle thoughtful face, cream and saffron saree, gold circlet, hands softly clasped, looking toward the king.",
+     "w": 0.45,
+     "x": 0.72,
+     "y": 0.67,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "She Ties The Cloth",
+   "narration": "She takes soft cloth in her hands. She ties it over her eyes. She chooses his darkness. She chooses his world. Love becomes her blindfold.",
+   "bg": "A serene palace chamber at golden hour, soft window light, cream walls, brass lamp, folded silk cloth on a wooden table, marigold petals, calm warm shadows.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "gandhari_blindfold",
+     "cast": [
+      "Gandhari"
+     ],
+     "prompt": "One full-body princess tying a saffron cloth over her eyes, serene determined face, cream and saffron saree, gold circlet, long black braid, hands raised to her head.",
+     "w": 0.65,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Years Of Quiet Love",
+   "narration": "Years pass in quiet palace halls. She learns every sound. Every step. Every heart. She sees without eyes. Her husband trusts her completely.",
+   "bg": "A long palace corridor at soft midday, arched doorways, carved pillars, hanging brass lamps, cream and gold drapes, sunlit marble floor, distant garden glimpse, peaceful still air.",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "couple_walking",
+     "cast": [
+      "Dhritarashtra",
+      "Gandhari"
+     ],
+     "prompt": "One tight group of a blind king and blindfolded queen walking together, calm trusting faces, plum and cream robe, saffron saree, her hand gently guiding his arm.",
+     "w": 0.6,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "drift",
+     "from": [
+      1.1,
+      0.68
+     ],
+     "to": [
+      -0.1,
+      0.68
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Love Shares Darkness",
+   "narration": "Gandhari never removed the blindfold. Not for fame. Not for pity. For love. True love does not watch suffering. It shares it.",
+   "bg": "A peaceful palace balcony at sunset, warm orange sky, soft clouds, carved stone railing, brass lamps, marigold garlands, gentle evening breeze, calm golden light.",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "gandhari_final",
+     "cast": [
+      "Gandhari"
+     ],
+     "prompt": "One full-body queen standing calmly with saffron blindfold, peaceful loving smile, cream and saffron saree, gold circlet, long black braid, hands folded in gentle devotion.",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.67,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Gandhari Blindfolded Herself for Life"
+}
