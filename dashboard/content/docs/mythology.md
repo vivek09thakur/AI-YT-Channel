@@ -2,7 +2,7 @@
 
 GitHub Action (`.github/workflows/mythology-video.yml`) that makes a 60-75 s animated Hindu mythology short, 1080x1920, and uploads it to the **story channel**: every account tagged for group **`story`**, the same accounts the folk-art story video posts to. It needs no LLM API key, no video model and no GPU: **Meta AI** (a headless Chrome logged in to meta.ai with your session cookies, driven in-process by `pipeline/mythology/make_video.py` through `pipeline/metaai/server.py`) writes the five-scene plan and paints every picture; ffmpeg does the animation. Its sibling for the fact channel is the [Fact video](/docs/fact). Neither touches the existing daily workflows.
 
-Look: lineless flat cel-shaded 2D animation in the style of modern Indian animated features, warm coral / saffron / teal palette, speckled gouache texture. Each scene is an empty painted background with one to three painted character cutouts moving over it (breathing, swaying, flying across, drifting, hopping), a slow push or pan on the background, turning light rays behind a sun or a divine moment, English subtitles in Poppins across the top (three or four words at a time, one word in saffron) and a male Hindi voice (edge-tts `hi-IN-MadhurNeural`) underneath. The subtitle keeps step with the Hindi voice sentence by sentence, so the saffron word is close to, but not exactly, the word being spoken. With an English voice the subtitles follow the spoken words exactly, as before.
+Look: lineless flat cel-shaded 2D animation in the style of modern Indian animated features, warm coral / saffron / teal palette, speckled gouache texture. Each scene is an empty painted background with one to three painted character cutouts moving over it (breathing, swaying, flying across, drifting, hopping), a slow push or pan on the background, turning light rays behind a sun or a divine moment, English subtitles in Poppins across the top (three or four words at a time, one word in saffron) and a male Hindi voice (edge-tts `en-US-BrianMultilingualNeural`, a multilingual voice that reads Devanagari as natural Hindi) underneath. The subtitle keeps step with the Hindi voice sentence by sentence, so the saffron word is close to, but not exactly, the word being spoken. With an English voice the subtitles follow the spoken words exactly, as before.
 
 | | Story video | Mythology video | Fact video |
 |---|---|---|---|
@@ -23,7 +23,7 @@ The same two cookies as the fact video: `META_AI_DATR` and `META_AI_ECTO_1_SESS`
 Actions > **Generate mythology video** > Run workflow:
 
 - `topic` - the episode to tell, e.g. "How Ganesha got his elephant head", "Narasimha and the pillar", "How Ganga came down to Earth"; empty = Meta AI proposes one that is not yet in `videos.json` or `mythology.json` on the `videos` branch
-- `voice` - Madhur (Hindi, male) by default, or Swara (Hindi, female): Hindi narration with English subtitles. Christopher, Eric, Thomas, Ryan, Andrew, Guy, Prabhat: English narration
+- `voice` - Brian multilingual by default; Andrew or William multilingual, Madhur (Hindi, male) or Swara (Hindi, female) also give Hindi narration with English subtitles. The multilingual voices are used at their natural speed and pitch. Christopher, Eric, Thomas, Ryan, Andrew, Guy, Prabhat: English narration
 - `upload` - `auto` = every account allowed for group `story`; `off` = publish to the `videos` branch only
 - `yt_privacy` - `public`, `unlisted`, `private`
 

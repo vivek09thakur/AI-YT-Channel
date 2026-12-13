@@ -5,8 +5,8 @@ No video model, no GPU, no LLM API key: everything creative goes through the log
 (pipeline/metaai/server.py MetaChat, cookies from META_AI_DATR / META_AI_ECTO_1_SESS). Per scene Meta AI paints an
 empty background plate plus every character on a flat chroma-green plate; the characters are keyed out (PIL) and
 ffmpeg moves the layers (breathe, sway, bob, hop, fly, drift), pans or pushes the plate, turns light rays and burns
-in subtitles that follow the narration. Voice = edge-tts, Hindi by default with English subtitles (an en-* voice gives
-English narration with word-exact subtitles). Output 1080x1920, 60-75 s.
+in subtitles that follow the narration. Voice = edge-tts, Hindi by default (Brian multilingual) with English subtitles (a plain
+en-* voice gives English narration with word-exact subtitles). Output 1080x1920, 60-75 s.
 
   python pipeline/mythology/make_video.py --topic "How Ganesha got his elephant head" --out work
   python pipeline/mythology/make_video.py --avoid avoid.txt --out work          # Meta AI picks a story not in avoid.txt
@@ -32,7 +32,7 @@ W, H, FPS = 1080, 1920, 30
 FONT = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
 SUB_Y, SUB_ROW, SUB_PX, SUB_HI = 170, 124, 56, (255, 194, 77, 255)  # subtitle band in the free top quarter; saffron = spoken word
 VOICE_DELAY = 0.4  # seconds of silence before each scene's narration
-HINDI_VOICE, ENGLISH_VOICE = 'hi-IN-MadhurNeural', 'en-US-ChristopherNeural'
+HINDI_VOICE, ENGLISH_VOICE = 'en-US-BrianMultilingualNeural', 'en-US-ChristopherNeural'  # Brian reads Devanagari as natural Hindi
 VOICE_RATE = '+3%'  # brisk storytelling pace; -6% felt slow and viewers dropped off
 SCENE_TAIL, FIRST_TAIL = 0.7, 1.1  # seconds the picture holds after the narration (the first scene a little longer)
 PLATE_NAME, PLATE_HEX, PLATE_RGB = 'bright green', '#00FF00, pure chroma-key green', (0, 255, 0)
@@ -600,9 +600,19 @@ def make_assets(meta, plan, out: Path, redo):
 
 # ----------------------------------------------------------------------------- voice
 
+def speaks_hindi(voice):
+    """hi-* voices and the multilingual ones (which read Devanagari as Hindi) narrate in Hindi; other voices in English."""
+    return voice.startswith('hi-') or 'Multilingual' in voice
+
+
+def voice_style(voice):
+    """(rate, pitch): the multilingual voices sound most natural untouched; the others get the brisk, slightly deep read."""
+    return ('+0%', '+0Hz') if 'Multilingual' in voice else (VOICE_RATE, '-2Hz')
+
+
 def spoken_lang(plan, voice):
     """'hi' when the voice is Hindi and every scene has its Hindi narration, else 'en'."""
-    return 'hi' if voice.startswith('hi-') and all(speech.is_hindi(s.get('narration_hi', '')) for s in plan['scenes']) else 'en'
+    return 'hi' if speaks_hindi(voice) and all(speech.is_hindi(s.get('narration_hi', '')) for s in plan['scenes']) else 'en'
 
 
 def make_voice(plan, voice, out: Path):
@@ -619,7 +629,8 @@ def make_voice(plan, voice, out: Path):
         same = note.read_text(encoding='utf-8') == f'{voice}\n{text}' if note.is_file() else lang == 'en'
         if ready and same:
             continue
-        speech.tts(text, voice, p, rate=VOICE_RATE, pitch='-2Hz')
+        rate, pitch = voice_style(voice)
+        speech.tts(text, voice, p, rate=rate, pitch=pitch)
         note.write_text(f'{voice}\n{text}', encoding='utf-8')
         print(f"  voice {s['id']} ({lang}): {probe_duration(p):.1f}s", flush=True)
 
@@ -860,7 +871,7 @@ def main():
     ap.add_argument('--topic', default='', help='the episode to tell; empty = Meta AI picks one (see --avoid)')
     ap.add_argument('--avoid', default=None, help='text file, one earlier title/topic per line, not to be picked again')
     ap.add_argument('--out', required=True)
-    ap.add_argument('--voice', default=HINDI_VOICE, help='a hi-* voice narrates in Hindi with English subtitles; an en-* voice narrates in English')
+    ap.add_argument('--voice', default=HINDI_VOICE, help='a hi-* or *Multilingual* voice narrates in Hindi with English subtitles; any other en-* voice narrates in English')
     ap.add_argument('--env', default=None, help='local runs: .env with META_AI_DATR / META_AI_ECTO_1_SESS')
     ap.add_argument('--redo', nargs='*', help='repaint: s2 (whole scene) or s5:birds / s5:bg (one plate)')
     ap.add_argument('--scenes', nargs='*', help='render only these scenes')
@@ -883,8 +894,8 @@ def main():
         if not topic:
             avoid = [l.strip() for l in Path(a.avoid).read_text(encoding='utf-8').splitlines() if l.strip()] if a.avoid and Path(a.avoid).is_file() else []
             topic = pick_topic(meta, avoid)
-        plan = make_plan(meta, topic, out, 'hi' if a.voice.startswith('hi-') else 'en')
-        if a.voice.startswith('hi-') and spoken_lang(plan, a.voice) != 'hi':
+        plan = make_plan(meta, topic, out, 'hi' if speaks_hindi(a.voice) else 'en')
+        if speaks_hindi(a.voice) and spoken_lang(plan, a.voice) != 'hi':
             print(f'::warning::this plan has no Hindi narration (made before the Hindi voice); narrating in English with {ENGLISH_VOICE}. '
                   'Use --fresh to write it again in Hindi.', flush=True)
             a.voice = ENGLISH_VOICE
