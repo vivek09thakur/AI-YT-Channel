@@ -1,0 +1,200 @@
+{
+ "title": "Why did Krishna open his mouth for his mother?",
+ "hook": "Universe In Mouth",
+ "one_liner": "One look inside changed everything forever",
+ "hashtags": [
+  "#krishna",
+  "#yashoda",
+  "#bhagavatapurana",
+  "#vrindavan",
+  "#krishnaleela",
+  "#motherslove",
+  "#hindumythology",
+  "#lordvishnu",
+  "#gokul",
+  "#divinemother",
+  "#universe",
+  "#bhakti"
+ ],
+ "summary": "Little Krishna eats mud, and his worried mother asks him to open his mouth. What Yashoda sees inside leaves her speechless, and reminds us how vast divine love truly is.",
+ "cast": {
+  "Krishna": "Blue skin, black curly hair with small peacock feather, gold circlet, saffron and cream dhoti, bare feet, warm mischievous smile, one small wooden flute tucked at waist",
+  "Yashoda": "Warm brown skin, long black hair in low braid, cream sari with saffron border, gold earrings, red bindi, gentle worried motherly face, holding wooden ladle",
+  "Krishna (Cosmic)": "Deep blue skin, long black hair with gold crown, saffron and cream silk dhoti, gold armlets, calm divine smile, one hand raised in blessing, standing tall"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Why Open Mouth?",
+   "narration": "Why would a mother fear what is inside her son's mouth? ... In Gokul, little Krishna plays in soft dust. ... Yashoda hears he has eaten mud again. ... She hurries to him, worried and loving.",
+   "narration_hi": "एक माँ अपने बेटे के मुँह से क्यों डर जाएगी? ... गोकुल में नन्हा कृष्ण नरम मिट्टी में खेल रहा है। ... यशोदा को पता चलता है कि उसने फिर मिट्टी खा ली है। ... वह चिंता और प्यार से दौड़कर आती है।",
+   "bg": "Sunny Gokul courtyard at morning, warm golden light, clear sky, mud floor, clay pots, wooden stool, scattered marigolds, soft shadows, no people and no animals",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "yashoda_arrives",
+     "cast": [
+      "Yashoda"
+     ],
+     "prompt": "One full-body mother hurrying forward, worried loving face, one hand raised, cream sari with saffron border, gold earrings, holding wooden ladle",
+     "w": 0.55,
+     "x": 0.62,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "krishna_plays",
+     "cast": [
+      "Krishna"
+     ],
+     "prompt": "One full-body little boy sitting in dust, mischievous smile, dusty hands, saffron and cream dhoti, gold circlet, peacock feather",
+     "w": 0.45,
+     "x": 0.3,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Open Your Mouth",
+   "narration": "Open your mouth, my child, Yashoda says softly. ... Krishna looks up, eyes wide and innocent. ... He opens his mouth, small and trusting. ... Yashoda bends closer to look inside.",
+   "narration_hi": "मुँह खोलो मेरे बच्चे, यशोदा धीरे से कहती है। ... कृष्ण ऊपर देखता है, आँखें बड़ी और भोली हैं। ... वह भरोसे से अपना छोटा मुँह खोल देता है। ... यशोदा अंदर देखने के लिए और पास झुकती है।",
+   "bg": "Same courtyard closer view at mid-morning, warm sunlight, mud floor, one low wooden stool, clay water pot, marigold petals, soft breeze, no people and no animals",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "yashoda_bends",
+     "cast": [
+      "Yashoda"
+     ],
+     "prompt": "One full-body mother bending forward gently, curious worried face, hands on knees, cream sari with saffron border, gold earrings",
+     "w": 0.6,
+     "x": 0.62,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "krishna_opens",
+     "cast": [
+      "Krishna"
+     ],
+     "prompt": "One full-body little boy standing with mouth open, innocent wide eyes, hands at sides, saffron and cream dhoti, gold circlet, peacock feather",
+     "w": 0.5,
+     "x": 0.32,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Whole World Inside",
+   "narration": "Inside, there is no mud at all. ... Yashoda sees rivers, forests, and endless sky. ... She sees Gokul, the sun, and all the stars. ... Her breath stops. Her heart trembles.",
+   "narration_hi": "अंदर मिट्टी बिल्कुल नहीं है। ... यशोदा को नदियाँ, जंगल और अंतहीन आकाश दिखता है। ... उसे गोकुल, सूरज और सारे तारे दिखते हैं। ... उसकी साँस रुक जाती है। दिल काँप उठता है।",
+   "bg": "Vast cosmic space inside darkness, deep blue sky, glowing stars, distant rivers and forests below, soft golden horizon, floating clouds, no people and no animals",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.35
+   ],
+   "layers": [
+    {
+     "id": "yashoda_astonished",
+     "cast": [
+      "Yashoda"
+     ],
+     "prompt": "One full-body mother standing amazed, mouth slightly open, hands clasped near chest, wide eyes, cream sari with saffron border, gold earrings",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "He Is Everything",
+   "narration": "Then she sees herself, holding Krishna close. ... She sees time, past and future, in one breath. ... Krishna smiles, still her little boy. ... Yet he holds the whole universe within him.",
+   "narration_hi": "फिर वह खुद को देखती है, कृष्ण को गोद में लिए हुए। ... एक ही साँस में उसे भूत और भविष्य दिखता है। ... कृष्ण मुस्कुराता है, अभी भी उसका नन्हा बेटा है। ... फिर भी सारा ब्रह्मांड उसी के अंदर है।",
+   "bg": "Bright divine space, soft golden clouds, glowing sun high above, calm rivers and green hills far below, gentle light, peaceful sky, no people and no animals",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "krishna_cosmic",
+     "cast": [
+      "Krishna (Cosmic)"
+     ],
+     "prompt": "One full-body divine boy standing tall, calm divine smile, one hand raised in blessing, saffron and cream silk dhoti, gold crown and armlets",
+     "w": 0.7,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Love Hides God",
+   "narration": "Yashoda closes her eyes and holds him tighter. ... Love makes her forget the wonder she saw. ... She sees only her child again. ... A mother's love is greater than even the universe.",
+   "narration_hi": "यशोदा आँखें बंद करके उसे और कसकर पकड़ लेती है। ... प्यार उसे देखा हुआ चमत्कार भुला देता है। ... उसे फिर सिर्फ अपना बच्चा दिखता है। ... माँ का प्यार ब्रह्मांड से भी बड़ा है।",
+   "bg": "Warm Gokul courtyard at golden evening, soft orange light, mud floor, clay pots, wooden stool, marigold garlands, calm air, no people and no animals",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "yashoda_hugs_krishna",
+     "cast": [
+      "Yashoda",
+      "Krishna"
+     ],
+     "prompt": "One tight group mother hugging little boy close, eyes closed with tender smile, boy smiling against her, cream sari and saffron dhoti, gold earrings",
+     "w": 0.75,
+     "x": 0.5,
+     "y": 0.66,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Yashoda Saw the Whole Universe in Krishna's Mouth"
+}
