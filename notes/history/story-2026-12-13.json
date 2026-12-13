@@ -1,0 +1,183 @@
+{
+ "group": "story",
+ "date": "2026-12-13",
+ "source": "Meta AI",
+ "channels": [
+  "IExplainHinduism"
+ ],
+ "videos": 51,
+ "works": [
+  "Short 9:16 median 134.5 views vs 16:9 median 43 views, so keep vertical Shorts as default.",
+  "60-69s median 182 views, highest of length bands, with best 492 views in that band.",
+  "Why + action titles dominate best list, 4 of top 5 start with Why and name a single act.",
+  "1-2 uploads that day median 134.5 views vs 93.0 for 3+ uploads that day.",
+  "Folk-art story median 152.0 views vs manual 127.5 views is thin, under 30% gap, do not treat as a win."
+ ],
+ "avoid": [
+  "Three 0-view videos were all 16:9 folk-art reworkings: Karna skin, Shiva Brahma head, Rama Vali.",
+  "Same Ganga Shantanu story got 347 views as Short but only 3 views as 16:9 re-upload, do not duplicate across formats.",
+  "80s+ videos median 111.0 views and best only 239 views, longest band never broke out.",
+  "Meta-AI mythology median 494.0 views rests on only 2 videos, data is thin, do not scale on it yet."
+ ],
+ "titles": [
+  "Why Krishna broke his vow and picked up a weapon got 980 views, ask why a god broke a rule.",
+  "Why Garuda Stole the Nectar of Immortality got 1006 views, why + theft + high stakes works.",
+  "Why Karna's Chariot Wheel Got Stuck in the Mud got 529 views, focus on one vivid moment, not a life story.",
+  "Hashtag-only top video with 1206 views is an outlier at 11s, do not copy its title style."
+ ],
+ "next_topics": [
+  "Why Draupadi laughed at Duryodhana and what it cost the Kauravas",
+  "Why Ravana could not lift Shiva's bow before Sita's swayamvara",
+  "Why Bhishma lay on a bed of arrows instead of dying at once",
+  "Why Arjuna refused to fight until Krishna showed his true form",
+  "Why Parvati left home to win Shiva back after Sati's death",
+  "Why Yudhishthira gambled away his kingdom in one night of dice"
+ ],
+ "length": "Aim for 60-69 seconds, the only band with median 182 views and a 492-view best.",
+ "summary": "Make 60-69s vertical Shorts built around one Why question about a god breaking a rule or paying a price.",
+ "digest": {
+  "period": "2026-11-16 to 2026-12-11",
+  "has_retention": false,
+  "format": {
+   "16:9 landscape": {
+    "n": 19,
+    "median_views": 43,
+    "median_like_rate": 2.3
+   },
+   "Short 9:16": {
+    "n": 32,
+    "median_views": 134.5,
+    "median_like_rate": 2.8
+   }
+  },
+  "length": {
+   "45-59 s": {
+    "n": 7,
+    "median_views": 118,
+    "best": 1006,
+    "median_like_rate": 3.6
+   },
+   "60-69 s": {
+    "n": 7,
+    "median_views": 182,
+    "best": 492,
+    "median_like_rate": 3.2
+   },
+   "70-79 s": {
+    "n": 8,
+    "median_views": 109.5,
+    "best": 980,
+    "median_like_rate": 1.1
+   },
+   "80 s and longer": {
+    "n": 10,
+    "median_views": 111.0,
+    "best": 239,
+    "median_like_rate": 2.1
+   }
+  },
+  "pipeline": {
+   "Meta-AI mythology": {
+    "n": 2,
+    "median_views": 494.0,
+    "best": 980
+   },
+   "earlier / manual upload": {
+    "n": 16,
+    "median_views": 127.5,
+    "best": 529
+   },
+   "folk-art story": {
+    "n": 14,
+    "median_views": 152.0,
+    "best": 1006
+   }
+  },
+  "genre": {},
+  "uploads_per_day": {
+   "1-2 uploads that day": {
+    "n": 22,
+    "median_views": 134.5
+   },
+   "3+ uploads that day": {
+    "n": 10,
+    "median_views": 93.0
+   }
+  }
+ },
+ "top": [
+  {
+   "title": "#thesanatanilegend #historicalmyths #history #jaishreeram",
+   "views": 1206,
+   "seconds": 11
+  },
+  {
+   "title": "Why Garuda Stole the Nectar of Immortality",
+   "views": 1006,
+   "seconds": 58
+  },
+  {
+   "title": "Why Krishna broke his vow and picked up a weapon",
+   "views": 980,
+   "seconds": 72
+  },
+  {
+   "title": "Why Karna's Chariot Wheel Got Stuck in the Mud",
+   "views": 529,
+   "seconds": 58
+  },
+  {
+   "title": "Kali and Shiva: The Dance of Stillness",
+   "views": 492,
+   "seconds": 68
+  },
+  {
+   "title": "Curse of kaal bhairava part 2 #thesanatanilegend #ancient #facts #history #mythology #historyfacts",
+   "views": 457,
+   "seconds": 102
+  },
+  {
+   "title": "Why Ganga Married King Shantanu on One Condition",
+   "views": 347,
+   "seconds": 68
+  }
+ ],
+ "bottom": [
+  {
+   "title": "Why Karna Cut Away His Own Skin for a Beggar",
+   "views": 0,
+   "seconds": 73
+  },
+  {
+   "title": "Why Shiva Cut Off Brahma's Fifth Head",
+   "views": 0,
+   "seconds": 56
+  },
+  {
+   "title": "Why Rama Hid Behind a Tree to Kill Vali",
+   "views": 0,
+   "seconds": 67
+  },
+  {
+   "title": "Why Ganga Married King Shantanu on One Condition",
+   "views": 3,
+   "seconds": 62
+  },
+  {
+   "title": "Why Krishna Lifted Govardhan Hill on One Finger",
+   "views": 4,
+   "seconds": 70
+  },
+  {
+   "title": "How a Dwarf Conquered the Three Worlds | Vamana and Bali",
+   "views": 5,
+   "seconds": 58
+  },
+  {
+   "title": "Why Kartikeya Lost the Race to Ganesha",
+   "views": 5,
+   "seconds": 57
+  }
+ ],
+ "generated": "2026-12-13T14:46+00:00"
+}
