@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-13 | **Why Ganesha Circled His Parents** | Why Ganesha Circled His Parents to Win the Universe | 1:07 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-ganesha-circled-his-parents-to-win-t-148/shorts.mp4) (9 MB) | [#148](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49096930710) |
 | 2026-12-13 | **Why Krishna Stole the Butter He Already Owned** | Why Krishna Stole the Butter He Already Owned | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-krishna-stole-the-butter-he-already--147/landscape.mp4) (7 MB) | - | [#147](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49055144638) |
 | 2026-12-12 | **Why Hanuman Tried to Swallow the Rising Sun** | Why Hanuman Tried to Swallow the Rising Sun | 1:14 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-hanuman-tried-to-swallow-the-rising--144/shorts.mp4) (8 MB) | [#144](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48961877740) |
 | 2026-12-12 | **Why Kumbhakarna Slept for Six Months** | Why Kumbhakarna Slept for Six Months at a Time | 1:13 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-kumbhakarna-slept-for-six-months-at--143/landscape.mp4) (7 MB) | - | [#143](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48917756470) |
