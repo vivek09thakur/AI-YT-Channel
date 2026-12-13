@@ -31,6 +31,8 @@ W, H, FPS = 1080, 1920, 30
 FONT = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
 SUB_Y, SUB_ROW, SUB_PX, SUB_HI = 170, 124, 56, (255, 194, 77, 255)  # subtitle band in the free top quarter; saffron = spoken word
 VOICE_DELAY = 0.4  # seconds of silence before each scene's narration
+VOICE_RATE = '+3%'  # brisk storytelling pace; -6% felt slow and viewers dropped off
+SCENE_TAIL, FIRST_TAIL = 0.7, 1.1  # seconds the picture holds after the narration (the first scene a little longer)
 PLATE_NAME, PLATE_HEX, PLATE_RGB = 'bright green', '#00FF00, pure chroma-key green', (0, 255, 0)
 MOTIONS = ('breathe', 'bob', 'sway', 'hop', 'fly', 'drift')
 STYLE_BG = ('modern 2D animated feature film background art, lineless flat cel-shaded shapes with soft gouache texture '
@@ -565,7 +567,7 @@ def make_voice(plan, voice, out: Path):
         p = out / 'audio' / f"{s['id']}.mp3"
         if p.is_file() and p.stat().st_size > 1000 and speech.load_words(p):
             continue
-        speech.tts(s['narration'], voice, p, rate='-6%', pitch='-2Hz')
+        speech.tts(s['narration'], voice, p, rate=VOICE_RATE, pitch='-2Hz')
         print(f"  voice {s['id']}: {probe_duration(p):.1f}s", flush=True)
 
 
@@ -680,7 +682,7 @@ def render_scene(out: Path, i, s):
     rig, clips = out / 'rig', out / 'clips'
     clips.mkdir(exist_ok=True)
     mp3 = out / 'audio' / f'{sid}.mp3'
-    d = probe_duration(mp3) + (1.4 if i == 0 else 0.9)
+    d = probe_duration(mp3) + (FIRST_TAIL if i == 0 else SCENE_TAIL)
     ins, fc, n = [], [], 0
 
     def src(path, fps=FPS):

@@ -25,6 +25,7 @@ ENDPOINT = os.environ.get('META_AI_ENDPOINT', 'http://127.0.0.1:8011/v1').rstrip
 POPPINS = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
 SR = 48000
 CTA = 'Subscribe and follow us for more.'
+VOICE_RATE = '+4%'  # brisk explainer pace; -4% felt slow and viewers dropped off
 
 # canvas presets; the SVG prompts, the caption box and the renderer all read from FMT
 FORMATS = {
@@ -438,7 +439,7 @@ def make_voice(script, voice, out):
             return None
 
     parts, scenes, t = [], [], 0.0
-    lead = 0.6
+    lead = 0.5
     parts.append(b'\x00\x00' * int(lead * SR)); t += lead
     for i, s in enumerate(script['scenes']):
         mp3 = adir / f"{s['id']}.mp3"
@@ -448,11 +449,11 @@ def make_voice(script, voice, out):
             # missing, empty, undecodable (a clip left behind by an interrupted run) or without word timings -> again
             mp3.unlink(missing_ok=True)
             print(f"  voice {s['id']}", flush=True)
-            words = speech.tts(s['narration'], voice, mp3, rate='-4%')
+            words = speech.tts(s['narration'], voice, mp3, rate=VOICE_RATE)
             pcm = to_pcm(mp3)
         pcm, cut = trim_silence(pcm)
         vdur = len(pcm) / 2 / SR
-        pad = 1.6 if i == len(script['scenes']) - 1 else (0.9 if s['part'] == 'hook' else 0.7)
+        pad = 1.4 if i == len(script['scenes']) - 1 else (0.7 if s['part'] == 'hook' else 0.55)
         timed = [{'w': w['w'], 's': round(t + max(0.0, w['s'] - cut), 3), 'e': round(t + min(vdur, max(0.0, w['e'] - cut)), 3)} for w in words]
         scenes.append({'id': s['id'], 'start': round(t - (lead if i == 0 else 0.35), 3), 'voice_start': round(t, 3), 'voice_dur': round(vdur, 3),
                        'words': timed})

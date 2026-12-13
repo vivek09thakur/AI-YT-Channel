@@ -8,7 +8,7 @@ except ImportError:
     pass
 
 SR = 48000
-LEAD_IN, GAP, PARA_GAP, ELLIPSIS_GAP, TAIL = 0.8, 0.55, 1.1, 0.35, 3.0
+LEAD_IN, GAP, PARA_GAP, ELLIPSIS_GAP, TAIL = 0.6, 0.45, 0.9, 0.35, 3.0
 CLAUSE_GAP = 0.22
 MAX_WORDS = 22
 
@@ -224,7 +224,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--script', required=True)
     ap.add_argument('--voice', default='en-US-ChristopherNeural')
-    ap.add_argument('--rate', default='-6%', help='speaking rate, e.g. -6%% for a cinematic pace')
+    ap.add_argument('--rate', default='+2%', help='speaking rate, e.g. -6%% for a slow cinematic pace; the default is a little brisk, which holds viewers better')
     ap.add_argument('--out', default='work')
     ap.add_argument('--mode', default='auto', choices=['auto', 'whole', 'lines'],
                     help='edge engine only: whole = one request for the full script (default, avoids throttling), lines = one request per line')
