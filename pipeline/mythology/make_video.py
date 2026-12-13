@@ -307,7 +307,8 @@ Write the complete plan for this short as one JSON object with exactly this shap
  ]
 }}
 Rules:
-- exactly 5 scenes, total narration 125 to 160 words; scene 1 opens on danger, a question or wonder; scene 5 ends with the takeaway in one line.
+- exactly 5 scenes, total narration 125 to 160 words; scene 5 ends with the takeaway in one line.
+- the very first sentence of scene 1 is a question to the viewer, 6 to 12 words, ending with a question mark: it names the surprising thing in this story and makes them need the answer (e.g. "Why would a son stop his own father at the door?"). No greeting, no "Did you know", no "Have you ever wondered". The rest of the video answers it.
 - cast: every character that appears in any layer, 2 to 5 entries; use the same name spelling everywhere. If a character looks different in different scenes (a boy before and a god after a transformation, a disguise, an animal form), make a separate cast entry for each look, e.g. "Ganesha (boy)" and "Ganesha", and reference the right one in each layer. Blue skin for Vishnu, Rama and Krishna, ash-grey or pale blue for Shiva, warm skin for humans; crowns and clothes in saffron, coral, orange, cream, gold or plum - never green.
 - layers: 1 to 3 per scene, listed back to front. w = width as a fraction of the frame (0.25 to 0.45 for wide shots, 0.5 to 0.8 for close emotional moments). x, y = centre of the cutout as fractions of the frame; keep y between 0.42 and 0.9 so the top quarter stays free for the caption; figures standing on the ground have y 0.6 to 0.85.
 - motion: breathe = standing still; sway = standing and rocking (y is then the feet); bob = hovering or flying in place; hop = a dancing or celebrating group; fly = one long path across the frame; drift = slow straight path (birds, clouds, boats). fly and drift need "from" and "to" = [x, y] start and end centres, which may lie outside 0 to 1 so the figure enters or leaves the frame. enter = 0, or 200 to 300 to slide in from the right at the start.
@@ -322,7 +323,7 @@ HI_FIELD = '''
 LANG_RULE = {
     'en': '- English only, no Sanskrit verses, nothing graphic.',
     'hi': ('- narration_hi is what the Hindi voice speaks and narration is the English subtitle shown for the same words, so the two '
-           'must say the same thing sentence by sentence, with the same number of sentences. Write narration_hi the way a warm '
+           'must say the same thing sentence by sentence, with the same number of sentences; the opening question is a question in both. Write narration_hi the way a warm '
            'storyteller speaks Hindi aloud: simple everyday words, natural rhythm, not a stiff word-for-word translation. '
            'Devanagari script only in narration_hi (names of gods and places too), numbers written as Hindi words, each sentence '
            'ending with a danda or a question mark. Keep it tight: Hindi runs longer when spoken, so no more than 30 Hindi words per scene.\n'
@@ -332,6 +333,15 @@ LANG_RULE = {
 
 def plan_prompt(topic, lang):
     return PLAN_PROMPT.format(topic=topic, hi_field=HI_FIELD if lang == 'hi' else '', lang_rule=LANG_RULE[lang])
+
+
+FIRST_STOP = re.compile(r'\?|!|\u0964|(?<!\.)\.(?!\.)')
+
+
+def opens_with_question(text):
+    """True when the first sentence ends with a question mark (an ellipsis inside it is only a pause)."""
+    m = FIRST_STOP.search(str(text).replace('\u2026', '...'))
+    return bool(m) and m.group() == '?'
 
 
 def check_plan(o, lang='en'):
@@ -373,6 +383,10 @@ def check_plan(o, lang='en'):
             for name in l.get('cast') or []:
                 if name not in cast:
                     return f'character {name} is used in a layer but missing from cast'
+    if not opens_with_question(sc[0].get('narration')):
+        return 'scene s1 narration must begin with a question to the viewer: its first sentence ends with a question mark'
+    if lang == 'hi' and not opens_with_question(sc[0].get('narration_hi')):
+        return 'scene s1 narration_hi must begin with the same question, ending with a question mark'
     if not 100 <= words <= 185:
         return f'total narration must be 125 to 160 words (has {words})'
     return None
