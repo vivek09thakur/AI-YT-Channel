@@ -9,8 +9,9 @@ name: Generate - Fact video (Meta AI)
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
 # Test them first with "Check - Meta AI endpoint" (check-metaai.yml). Uploads go to accounts allowed for group
-# "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel. Manual only for now; to schedule it, uncomment the
-# cron below (the make job then picks its own fact, avoiding explainer.json on the videos branch).
+# "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel. Scheduled once a day (late morning,
+# between the two NotebookLM shorts): the make job picks its own fact, avoiding explainer.json on the videos branch and
+# guided by the audience notes the Learn workflow writes (notes/nlm.md). Target length 45-60 s.
 #
 # Rough timing on ubuntu-latest: endpoint + browser install 2 min, 13 Meta AI prompts 6-8 min, voice 1 min, render 5-8 min.
 
@@ -45,8 +46,8 @@ on:
         type: choice
         default: public
         options: [public, unlisted, private]
-  # schedule:
-  #   - cron: '7 3 * * *'   # 8:37 am IST, one fact video a day; keep manual-only until the smoke test passes
+  schedule:
+    - cron: '7 6 * * *'   # 11:37 am IST, one fact video a day (the fact channel's midday upload between the 7 am / 3 pm NotebookLM shorts)
 
 concurrency:
   group: fact-video
@@ -202,13 +203,16 @@ jobs:
             && python -c "import json; [print(e.get('topic') or e['title']) for e in json.load(open('explainer.json'))]" > avoid.txt \
             || : > avoid.txt
           echo "$(wc -l < avoid.txt) earlier topics"
+          # audience notes from the Learn workflow (what worked on this channel lately); absent until its first run
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/videos/notes/nlm.md" -o feedback.md \
+            && { echo "audience notes:"; cat feedback.md; } || echo "no audience notes yet (Learn workflow has not run)"
 
       - name: Make the video
         id: video
         env:
           TOPIC: ${{ inputs.topic }}
         run: |
-          python pipeline/explainer/make_video.py --topic "$TOPIC" --avoid avoid.txt --format "$FORMAT" --voice "$VOICE" --out work
+          python pipeline/explainer/make_video.py --topic "$TOPIC" --avoid avoid.txt --feedback feedback.md --format "$FORMAT" --voice "$VOICE" --out work
           ls -la work
           ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/final.mp4
 

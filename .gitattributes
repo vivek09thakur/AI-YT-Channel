@@ -1,0 +1,2 @@
+# shell scripts must stay LF, whatever core.autocrlf says
+*.sh text eol=lf

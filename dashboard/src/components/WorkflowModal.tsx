@@ -28,7 +28,7 @@ export function UploadChips({ post, accounts }: { post: Posted; accounts: Accoun
 export function WorkflowModal({ open, wf, accounts, onClose }: { open: boolean; wf: WorkflowInfo | null; accounts: AccountInfo[]; onClose: () => void }) {
   if (!wf) return null;
 
-  const receivers = accounts.filter((a) => a.for === null || a.for.length === 0 || a.for.includes(wf.id));
+  const receivers = accounts.filter((a) => a.for === null || a.for.length === 0 || a.for.includes(wf.group));
   const unrecorded = receivers.some((a) => a.for === null);
 
   return (
@@ -60,9 +60,13 @@ export function WorkflowModal({ open, wf, accounts, onClose }: { open: boolean; 
           <p className="text-[13px] text-ink-soft -mt-3">
             Paused until an upload account for it is set up, so nothing starts on its own. A run started by hand on GitHub still shows up here.
           </p>
-        ) : (
+        ) : wf.trigger ? (
           <p className="text-[13px] text-ink-soft -mt-3">
             Due {wf.due.map(fmtClock).join(" and ")} IST. Tried again every 15 to 30 minutes until the video is published, {wf.windows.map(([a, b]) => `${fmtClock(a)} to ${fmtClock(b)}`).join(" and ")}; a try only runs while a video due by then is still missing.
+          </p>
+        ) : (
+          <p className="text-[13px] text-ink-soft -mt-3">
+            One cron slot at {wf.due.map(fmtClock).join(" and ")} IST, no retries: if GitHub skips the slot the day has no video from it. Start it by hand on GitHub to catch up.
           </p>
         )}
 

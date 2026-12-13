@@ -14,3 +14,7 @@ __pycache__/
 **/stickman-reel/template/debug/
 
 **/stickman-reel/template/meta.json
+
+# setup.ps1 / setup.sh
+.venv/
+secrets.env

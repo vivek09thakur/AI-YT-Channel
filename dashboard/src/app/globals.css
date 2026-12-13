@@ -833,9 +833,204 @@ dialog.sheet[open] {
   height: 1px;
 }
 .react-flow__node-lane,
-.react-flow__node-junction {
+.react-flow__node-junction,
+.react-flow__node-label {
   pointer-events: none;
   cursor: default;
+}
+
+/* Wiring: inputs -> workflows -> outputs -> accounts. Thinner tiles than the Board's because there are many more of them. */
+.wire-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 12px;
+  font-size: 13px;
+  transition: opacity 160ms ease;
+}
+.wire-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 11.5px;
+  color: var(--color-slate);
+}
+.wire-flow {
+  width: 270px;
+  height: 66px;
+  padding: 10px 14px;
+  border-left-width: 3px;
+}
+.wire-flow.is-generate {
+  border-left-color: var(--color-leaf);
+}
+.wire-flow.is-upload {
+  border-left-color: var(--color-ink);
+}
+.wire-flow.is-learn {
+  border-left-color: var(--color-sindoor);
+}
+.wire-flow.is-check,
+.wire-flow.is-maintain,
+.wire-flow.is-report,
+.wire-flow.is-deploy {
+  border-left-color: var(--color-slate);
+}
+.wire-flow.is-service {
+  border-left-color: var(--color-sky);
+  border-style: dashed;
+}
+.wire-out {
+  width: 240px;
+  height: 50px;
+  background: var(--color-sunken);
+}
+.wire-channel {
+  width: 250px;
+  height: 56px;
+}
+/* A cluster is a card of secrets; the chips inside are child nodes so each one can be picked on its own. */
+.wire-cluster {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-tile);
+  border: 1px solid var(--color-line);
+  background: var(--color-inset);
+  color: var(--color-ink);
+  transition: opacity 160ms ease;
+}
+.wire-cluster-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  height: 30px;
+  padding: 6px 10px 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.react-flow__node:hover > .wire-cluster {
+  border-color: var(--color-slate);
+}
+.wire-chip {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--color-line-soft);
+  background: var(--color-card);
+  color: var(--color-ink);
+  text-align: left;
+  line-height: 14px;
+  transition: opacity 160ms ease;
+}
+.wire-chip .wire-meta {
+  font-size: 10.5px;
+  line-height: 12px;
+}
+.react-flow__node:hover > .wire-chip {
+  border-color: var(--color-slate);
+  background: var(--color-card-hover);
+}
+.react-flow__node.is-dim {
+  opacity: 0.18;
+}
+.react-flow__node.is-lit > .tile,
+.react-flow__node.is-lit > .wire-chip,
+.react-flow__node.is-lit > .wire-cluster {
+  border-color: var(--color-ink);
+}
+.react-flow__node.is-picked > .tile,
+.react-flow__node.is-picked > .wire-chip,
+.react-flow__node.is-picked > .wire-cluster {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 1px var(--color-focus);
+}
+
+.wire-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--color-line-soft);
+  background: var(--color-paper);
+  font-size: 12px;
+  color: var(--color-ink-soft);
+}
+.wire-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wire-keys li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wire-keys i {
+  display: inline-block;
+  width: 22px;
+  border-top: 2px solid;
+}
+.wire-panel {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 6;
+  width: min(360px, calc(100% - 28px));
+  overflow-y: auto;
+  padding: 16px 18px;
+  border-radius: var(--radius-tile);
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+.wire-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 6px 0;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-ink);
+  border-radius: 4px;
+}
+.wire-link:hover {
+  color: var(--color-violet);
+}
+.wire-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .wire-panel {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-height: 55%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wire-tile,
+  .wire-chip,
+  .wire-cluster {
+    transition: none;
+  }
 }
 
 /* Docs: rendered markdown from content/docs */

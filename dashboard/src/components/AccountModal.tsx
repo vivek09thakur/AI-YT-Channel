@@ -11,7 +11,7 @@ export function AccountModal({ open, account, overview, onClose }: { open: boole
   const fields: FieldDef[] = legacy ? LEGACY[platform].fields : ACCOUNT_FIELDS[platform];
   const present = new Map(account.fields.map((f) => [f.suffix, f]));
   const secretName = (suffix: string) => present.get(suffix)?.secretName ?? (legacy ? suffix : `${key}_${suffix}`);
-  const groups = account.for === null ? null : account.for.length === 0 ? WORKFLOWS : WORKFLOWS.filter((w) => account.for!.includes(w.id));
+  const groups = account.for === null ? null : account.for.length === 0 ? WORKFLOWS : WORKFLOWS.filter((w) => account.for!.includes(w.group));
 
   return (
     <Modal

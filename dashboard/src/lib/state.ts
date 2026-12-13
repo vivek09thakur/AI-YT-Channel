@@ -26,6 +26,7 @@ import {
   type Group,
   type Platform,
   type WorkflowDef,
+  type WorkflowId,
 } from "./model";
 
 export type AccountMapping = Record<string, { name?: string; owner?: string; for?: Group[]; privacy?: string }>;
@@ -97,7 +98,8 @@ export type RunStats = {
 };
 
 export type WorkflowInfo = {
-  id: Group;
+  id: WorkflowId;
+  group: Group;
   title: string;
   lane: string;
   subtitle: string;
@@ -117,6 +119,8 @@ export type WorkflowInfo = {
   slots: string[];
   windows: [string, string][];
   due: string[];
+  /** False = one plain cron slot, never started by /api/trigger. */
+  trigger: boolean;
   /** Not started by the schedule or the trigger; manual runs still show. Left out of the daily totals. */
   paused: boolean;
   state: "done" | "partial" | "waiting" | "running" | "failed" | "paused" | "idle";
@@ -140,7 +144,7 @@ export function hasUploadAccount(accounts: AccountInfo[], group: Group): boolean
 
 /** Paused while the flag is set and no upload account exists yet; lifts itself when one is added. */
 export function isPaused(def: WorkflowDef, accounts: AccountInfo[]): boolean {
-  return def.pausedUntilAccount === true && !hasUploadAccount(accounts, def.id);
+  return def.pausedUntilAccount === true && !hasUploadAccount(accounts, def.group);
 }
 
 export type Overview = {
@@ -394,9 +398,10 @@ async function workflowInfo(
   else if (todayPosted.length > 0) state = "partial";
   else if (slot) state = "waiting";
 
-  const issue = issues.find((i) => i.title.toLowerCase().includes(def.title.toLowerCase()) || i.title.toLowerCase().includes(def.id));
+  const issue = issues.find((i) => i.title.includes(`[${def.name}]`));
   return {
     id: def.id,
+    group: def.group,
     title: def.title,
     lane: def.lane,
     subtitle: def.subtitle,
@@ -415,6 +420,7 @@ async function workflowInfo(
     slots: def.slotsIST,
     windows: def.windowsIST,
     due: def.dueIST,
+    trigger: def.trigger,
     paused,
     state,
     issueUrl: issue?.html_url ?? null,
@@ -436,7 +442,7 @@ export async function loadOverview(): Promise<Overview> {
   const workflows = await Promise.all(WORKFLOWS.map((w) => workflowInfo(w, today, now, issues, isPaused(w, accounts))));
   for (const acc of accounts) {
     if (acc.forSource !== "unknown") continue;
-    const seen = workflows.filter((w) => w.observedAccounts.includes(acc.key)).map((w) => w.id);
+    const seen = [...new Set(workflows.filter((w) => w.observedAccounts.includes(acc.key)).map((w) => w.group))];
     if (seen.length) {
       acc.for = seen;
       acc.forSource = "observed";

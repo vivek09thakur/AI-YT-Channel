@@ -1,0 +1,224 @@
+// The wiring of the project as a graph: which secret or variable is read by which workflow, what each workflow writes to
+// the videos branch, what reads that back (the guard, the topic pickers, the Learn workflow, this dashboard) and where
+// the videos end up. Hand-kept; the secret -> workflow pairs come from `secrets.NAME` / `vars.NAME` in the workflow
+// files (one line per family: YT_USERn_* stands for YT_USER1_*, YT_USER2_* ...). The Wiring page overlays live data
+// from GitHub (which secrets exist, which accounts are configured) on top of it.
+
+export type WiringGroup = "nlm" | "story" | "stickman";
+
+export type InputDef = {
+  id: string;
+  /** Secret or variable name; `n` marks a numbered family. */
+  name: string;
+  type: "secret" | "variable";
+  cluster: string;
+  what: string;
+  /** Where to get it. */
+  link?: string;
+  /** At least one input of this `oneOf` set is needed by the workflows that read it. */
+  oneOf?: string;
+  optional?: boolean;
+  /** Dashboard environment on Vercel, not a repo secret: the live overlay cannot see it. */
+  env?: boolean;
+};
+
+export type WorkflowKind = "generate" | "upload" | "learn" | "report" | "check" | "maintain" | "deploy" | "service";
+
+export type WorkflowNodeDef = {
+  id: string;
+  name: string;
+  file: string;
+  kind: WorkflowKind;
+  group?: WiringGroup;
+  when: string;
+  what: string;
+};
+
+export type OutputDef = {
+  id: string;
+  name: string;
+  place: "videos branch" | "artifact" | "issue" | "vercel";
+  what: string;
+};
+
+export type EdgeKind = "reads" | "writes" | "calls" | "starts" | "posts" | "feedback" | "measures";
+
+export type WiringEdge = { from: string; to: string; kind: EdgeKind; note?: string };
+
+export const CLUSTERS = [
+  "LLM keys",
+  "NotebookLM",
+  "Meta AI session",
+  "Voice",
+  "Actions budget",
+  "YouTube",
+  "Instagram",
+  "Vercel",
+  "Dashboard env (Vercel)",
+] as const;
+
+export const INPUTS: InputDef[] = [
+  { id: "GEMINI_API_KEY", name: "GEMINI_API_KEY", type: "secret", cluster: "LLM keys", what: "Google AI Studio, free tier", link: "https://aistudio.google.com/apikey", oneOf: "llm" },
+  { id: "MISTRAL_API_KEY", name: "MISTRAL_API_KEY", type: "secret", cluster: "LLM keys", what: "Mistral", link: "https://console.mistral.ai/api-keys", oneOf: "llm" },
+  { id: "CEREBRAS_API_KEY", name: "CEREBRAS_API_KEY", type: "secret", cluster: "LLM keys", what: "Cerebras, free tier", link: "https://cloud.cerebras.ai", oneOf: "llm" },
+  { id: "META_AI_API", name: "META_AI_API", type: "secret", cluster: "LLM keys", what: "Meta Model API, paid", link: "https://dev.meta.ai", oneOf: "llm" },
+  { id: "OPENROUTER_API_KEY", name: "OPENROUTER_API_KEY", type: "secret", cluster: "LLM keys", what: "OpenRouter, free default model", link: "https://openrouter.ai/settings/keys", oneOf: "llm" },
+  { id: "OPENAI_API_KEY", name: "OPENAI_API_KEY", type: "secret", cluster: "LLM keys", what: "OpenAI, needs credits", link: "https://platform.openai.com/api-keys", oneOf: "llm" },
+  { id: "ANTHROPIC_API_KEY", name: "ANTHROPIC_API_KEY", type: "secret", cluster: "LLM keys", what: "Anthropic, needs credits", link: "https://console.anthropic.com", oneOf: "llm" },
+
+  { id: "NOTEBOOKLM_MASTER_TOKEN_JSON", name: "NOTEBOOKLM_MASTER_TOKEN_JSON", type: "secret", cluster: "NotebookLM", what: "master_token.json of a throwaway Google account, as one line" },
+
+  { id: "META_AI_DATR", name: "META_AI_DATR", type: "secret", cluster: "Meta AI session", what: "datr cookie of a logged-in meta.ai tab", link: "https://www.meta.ai" },
+  { id: "META_AI_ECTO_1_SESS", name: "META_AI_ECTO_1_SESS", type: "secret", cluster: "Meta AI session", what: "ecto_1_sess cookie of the same tab" },
+  { id: "META_AI_ABRA_SESS", name: "META_AI_ABRA_SESS", type: "secret", cluster: "Meta AI session", what: "abra_sess cookie, when the tab has one", optional: true },
+
+  { id: "AZURE_SPEECH_KEY", name: "AZURE_SPEECH_KEY", type: "secret", cluster: "Voice", what: "Azure Speech key; without it narration uses free edge-tts", optional: true },
+  { id: "AZURE_SPEECH_REGION", name: "AZURE_SPEECH_REGION", type: "variable", cluster: "Voice", what: "Region of that Speech resource", optional: true },
+
+  { id: "BILLING_TOKEN", name: "BILLING_TOKEN", type: "secret", cluster: "Actions budget", what: "Fine-grained token with Plan: read; the precheck stops a run that would not fit the month", link: "https://github.com/settings/personal-access-tokens", optional: true },
+  { id: "ACTIONS_INCLUDED_MINUTES", name: "ACTIONS_INCLUDED_MINUTES", type: "variable", cluster: "Actions budget", what: "Included private-repo minutes, default 2000", optional: true },
+  { id: "ACTIONS_ALLOW_OVERAGE", name: "ACTIONS_ALLOW_OVERAGE", type: "variable", cluster: "Actions budget", what: "1 = keep running on paid minutes", optional: true },
+
+  { id: "YT_CLIENT_ID", name: "YT_CLIENT_ID", type: "secret", cluster: "YouTube", what: "Google OAuth client (Desktop app), shared by every channel" },
+  { id: "YT_CLIENT_SECRET", name: "YT_CLIENT_SECRET", type: "secret", cluster: "YouTube", what: "Secret of that client" },
+  { id: "YT_USERn_REFRESH_TOKEN", name: "YT_USERn_REFRESH_TOKEN", type: "secret", cluster: "YouTube", what: "One per channel, minted on your PC with yt_get_refresh_token.py (upload + analytics scopes)" },
+  { id: "YT_USERn_FOR", name: "YT_USERn_FOR", type: "secret", cluster: "YouTube", what: "Which group posts there: nlm, story, stickman or a comma list; unset = every group", optional: true },
+  { id: "YT_USERn_NAME", name: "YT_USERn_NAME", type: "secret", cluster: "YouTube", what: "Channel name for the job summary and the report", optional: true },
+  { id: "YT_USERn_PRIVACY", name: "YT_USERn_PRIVACY", type: "secret", cluster: "YouTube", what: "public, unlisted or private for that channel", optional: true },
+  { id: "YT_USERn_CLIENT", name: "YT_USERn_CLIENT_ID / _SECRET", type: "secret", cluster: "YouTube", what: "Own OAuth client for channel n instead of the shared one", optional: true },
+  { id: "YT_ACCOUNTS_JSON", name: "YT_ACCOUNTS_JSON", type: "secret", cluster: "YouTube", what: "JSON channel list instead of numbered secrets", optional: true },
+
+  { id: "IG_USERn_ID", name: "IG_USERn_ID", type: "secret", cluster: "Instagram", what: "Id of the professional account" },
+  { id: "IG_USERn_TOKEN", name: "IG_USERn_TOKEN", type: "secret", cluster: "Instagram", what: "Long-lived token with instagram_business_content_publish" },
+  { id: "IG_USERn_FOR", name: "IG_USERn_FOR", type: "secret", cluster: "Instagram", what: "Which group posts there; unset = every group", optional: true },
+  { id: "IG_USERn_NAME", name: "IG_USERn_NAME", type: "secret", cluster: "Instagram", what: "Page name for the job summary", optional: true },
+  { id: "IG_GRAPH_HOST", name: "IG_GRAPH_HOST", type: "variable", cluster: "Instagram", what: "graph.facebook.com (default) or graph.instagram.com", optional: true },
+  { id: "IG_ACCOUNTS_JSON", name: "IG_ACCOUNTS_JSON", type: "secret", cluster: "Instagram", what: "JSON account list instead of numbered secrets", optional: true },
+
+  { id: "VERCEL_TOKEN", name: "VERCEL_TOKEN", type: "secret", cluster: "Vercel", what: "Vercel account token; the deploy workflow uploads dashboard/ with it", link: "https://vercel.com/account/tokens" },
+
+  { id: "env:GITHUB_TOKEN", name: "GITHUB_TOKEN", type: "variable", cluster: "Dashboard env (Vercel)", what: "Fine-grained token: Actions read and write, Secrets / Variables / Contents / Issues read", env: true },
+  { id: "env:GITHUB_REPO", name: "GITHUB_REPO", type: "variable", cluster: "Dashboard env (Vercel)", what: "owner/name of this repo", env: true },
+  { id: "env:AUTH_SECRET", name: "AUTH_SECRET", type: "variable", cluster: "Dashboard env (Vercel)", what: "Signs the login cookie", env: true },
+  { id: "env:DASHBOARD_USERS", name: "DASHBOARD_USERS", type: "variable", cluster: "Dashboard env (Vercel)", what: "Who can sign in, name:password pairs", env: true },
+  { id: "env:CRON_SECRET", name: "CRON_SECRET", type: "variable", cluster: "Dashboard env (Vercel)", what: "What Vercel's scheduler sends to /api/trigger every 15 min", env: true },
+  { id: "DASHBOARD_ACCOUNTS", name: "DASHBOARD_ACCOUNTS", type: "variable", cluster: "Dashboard env (Vercel)", what: "Repo variable: account names and groups for the Board", optional: true },
+];
+
+export const WORKFLOW_NODES: WorkflowNodeDef[] = [
+  { id: "wf:nlm", name: "Generate - NotebookLM fact short", file: "generate-notebooklm-short.yml", kind: "generate", group: "nlm", when: "7:07 am and 3:07 pm IST, retried every 30 min until posted", what: "NotebookLM video overview on a topic an LLM picks; reframed to 9:16 by default" },
+  { id: "wf:story", name: "Generate - Story video (folk art)", file: "generate-story-video.yml", kind: "generate", group: "story", when: "7:47 am and 3:47 pm IST, retried every 30 min until posted", what: "45-60 s folk-art Short: story, narration, animation, captions" },
+  { id: "wf:fact", name: "Generate - Fact video (Meta AI)", file: "generate-fact-video.yml", kind: "generate", group: "nlm", when: "11:37 am IST, one slot", what: "45-60 s flat-vector explainer planned by Meta AI through a temporary endpoint on the runner" },
+  { id: "wf:mythology", name: "Generate - Mythology video (Meta AI)", file: "generate-mythology-video.yml", kind: "generate", group: "story", when: "7:07 pm IST, one slot", what: "45-60 s animated mythology Short: Meta AI plans and paints, ffmpeg animates the cutouts" },
+  { id: "wf:stickman", name: "Generate - Stickman fact reel", file: "generate-stickman-reel.yml", kind: "generate", group: "stickman", when: "Paused until a stickman upload account exists", what: "35 s stick-figure fact reel" },
+  { id: "wf:upload", name: "Upload - YouTube / Instagram", file: "upload-video.yml", kind: "upload", when: "Called by every generator, or by hand for a re-post", what: "Posts one video to every account whose *_FOR allows the group" },
+  { id: "wf:failure", name: "Report - Failure issue", file: "report-failure.yml", kind: "report", when: "Called when a daily run fails", what: "One open pipeline-failure issue per workflow, closed by the next success" },
+  { id: "wf:learn", name: "Learn - Audience feedback", file: "learn-audience-feedback.yml", kind: "learn", when: "3:53 am IST every other day", what: "Reads what the videos did, Meta AI writes notes per channel; the generators read them" },
+  { id: "wf:analytics", name: "Report - YouTube analytics", file: "report-youtube-analytics.yml", kind: "report", when: "By hand", what: "Views, watch time, retention and traffic sources per channel in the run summary" },
+  { id: "wf:prerun", name: "Check - Pre-run", file: "check-prerun.yml", kind: "check", when: "By hand", what: "Probes the LLM keys, the voice and the remaining Actions minutes" },
+  { id: "wf:metaai", name: "Check - Meta AI endpoint", file: "check-metaai.yml", kind: "check", when: "By hand", what: "Smoke test of the Meta AI cookies on a runner" },
+  { id: "wf:cleanup", name: "Maintain - Cleanup old videos", file: "cleanup-old-videos.yml", kind: "maintain", when: "Mondays 8:00 am IST", what: "Deletes folk-art stories older than 7 days from the videos branch" },
+  { id: "wf:deploy", name: "Deploy - Dashboard", file: "deploy-dashboard.yml", kind: "deploy", when: "On a push to main that changes dashboard/", what: "Uploads dashboard/ to Vercel with the Vercel CLI" },
+  { id: "wf:dashboard", name: "Dashboard on Vercel", file: "dashboard/", kind: "service", when: "Always on; /api/trigger every 15 min, 7 to 11 am and 3 to 6 pm IST", what: "This site: Board, Runs, Secrets, Wiring, Docs. Starts a guarded generator when GitHub's cron did not" },
+];
+
+export const OUTPUTS: OutputDef[] = [
+  { id: "out:nlm", name: "nlm/ + nlm.json", place: "videos branch", what: "NotebookLM shorts and their index; the index drives the 2-a-day guard and the topic picker" },
+  { id: "out:videos", name: "videos/ + videos.json", place: "videos branch", what: "Folk-art stories and their index; guard and story picker read it" },
+  { id: "out:explainer", name: "explainer/ + explainer.json", place: "videos branch", what: "Fact videos and their index; the topic picker avoids repeats with it" },
+  { id: "out:mythology", name: "mythology/ + mythology.json", place: "videos branch", what: "Mythology videos and their index" },
+  { id: "out:stickman", name: "stickman/ + stickman.json", place: "videos branch", what: "Stickman reels and their index" },
+  { id: "out:notes-story", name: "notes/story.md", place: "videos branch", what: "Audience notes for the story channel (folk-art story + mythology)" },
+  { id: "out:notes-nlm", name: "notes/nlm.md", place: "videos branch", what: "Audience notes for the fact channel (NotebookLM short + fact video)" },
+  { id: "out:analytics", name: "analytics artifact", place: "artifact", what: "One JSON per channel: uploads with views, watch time, retention, traffic sources (30 days)" },
+  { id: "out:issue", name: "pipeline-failure issue", place: "issue", what: "The open issue for a failing daily workflow" },
+  { id: "out:site", name: "Vercel deployment", place: "vercel", what: "The production dashboard" },
+];
+
+const GENERATORS = ["wf:nlm", "wf:story", "wf:fact", "wf:mythology", "wf:stickman"];
+const LLM_READERS = ["wf:nlm", "wf:story", "wf:stickman", "wf:prerun"];
+const META_READERS = ["wf:fact", "wf:mythology", "wf:learn", "wf:metaai"];
+const YT_READERS = ["wf:upload", "wf:learn", "wf:analytics"];
+const LLM_KEYS = ["GEMINI_API_KEY", "MISTRAL_API_KEY", "CEREBRAS_API_KEY", "META_AI_API", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"];
+
+function fan(froms: string[], tos: string[], kind: EdgeKind, note?: string): WiringEdge[] {
+  return froms.flatMap((from) => tos.map((to) => ({ from, to, kind, note })));
+}
+
+export const EDGES: WiringEdge[] = [
+  ...fan(LLM_KEYS, LLM_READERS, "reads", "first usable key in order gemini, mistral, cerebras, meta, openrouter, openai, anthropic"),
+  { from: "NOTEBOOKLM_MASTER_TOKEN_JSON", to: "wf:nlm", kind: "reads" },
+  ...fan(["META_AI_DATR", "META_AI_ECTO_1_SESS", "META_AI_ABRA_SESS"], META_READERS, "reads"),
+  ...fan(["AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION"], ["wf:story", "wf:stickman", "wf:prerun"], "reads"),
+  ...fan(["BILLING_TOKEN", "ACTIONS_INCLUDED_MINUTES", "ACTIONS_ALLOW_OVERAGE"], ["wf:story", "wf:stickman", "wf:prerun"], "reads"),
+  ...fan(["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_USERn_REFRESH_TOKEN", "YT_USERn_FOR", "YT_USERn_NAME", "YT_USERn_CLIENT", "YT_ACCOUNTS_JSON"], YT_READERS, "reads"),
+  { from: "YT_USERn_PRIVACY", to: "wf:upload", kind: "reads" },
+  ...fan(["IG_USERn_ID", "IG_USERn_TOKEN", "IG_USERn_FOR", "IG_USERn_NAME", "IG_GRAPH_HOST", "IG_ACCOUNTS_JSON"], ["wf:upload"], "reads"),
+  // The generators pass the upload secrets through to the upload workflow and read *_FOR in their precheck to stop early when no account would take the video.
+  ...fan(["YT_USERn_FOR", "IG_USERn_FOR"], GENERATORS, "reads", "precheck: stop before rendering when no account takes this group"),
+  { from: "VERCEL_TOKEN", to: "wf:deploy", kind: "reads" },
+  ...fan(["env:GITHUB_TOKEN", "env:GITHUB_REPO", "env:AUTH_SECRET", "env:DASHBOARD_USERS", "env:CRON_SECRET", "DASHBOARD_ACCOUNTS"], ["wf:dashboard"], "reads"),
+
+  ...fan(GENERATORS, ["wf:upload"], "calls", "after publishing"),
+  ...fan(GENERATORS, ["wf:failure"], "calls", "on failure"),
+  ...fan(["wf:dashboard"], ["wf:nlm", "wf:story", "wf:stickman"], "starts", "/api/trigger with auto=true when a due video is missing"),
+
+  { from: "wf:nlm", to: "out:nlm", kind: "writes" },
+  { from: "wf:story", to: "out:videos", kind: "writes" },
+  { from: "wf:fact", to: "out:explainer", kind: "writes" },
+  { from: "wf:mythology", to: "out:mythology", kind: "writes" },
+  { from: "wf:stickman", to: "out:stickman", kind: "writes" },
+  { from: "wf:learn", to: "out:notes-story", kind: "writes" },
+  { from: "wf:learn", to: "out:notes-nlm", kind: "writes" },
+  { from: "wf:learn", to: "out:analytics", kind: "writes" },
+  { from: "wf:analytics", to: "out:analytics", kind: "writes" },
+  { from: "wf:failure", to: "out:issue", kind: "writes" },
+  { from: "wf:deploy", to: "out:site", kind: "writes" },
+  { from: "wf:cleanup", to: "out:videos", kind: "writes", note: "deletes story folders older than 7 days (only videos/ so far)" },
+
+  { from: "out:nlm", to: "wf:nlm", kind: "feedback", note: "guard counts today; picker avoids earlier topics" },
+  { from: "out:videos", to: "wf:story", kind: "feedback", note: "guard counts today; picker avoids earlier stories" },
+  { from: "out:explainer", to: "wf:fact", kind: "feedback", note: "picker avoids earlier topics" },
+  { from: "out:mythology", to: "wf:mythology", kind: "feedback", note: "picker avoids earlier stories" },
+  { from: "out:stickman", to: "wf:stickman", kind: "feedback", note: "guard counts today; picker avoids earlier facts" },
+  { from: "out:notes-story", to: "wf:story", kind: "feedback", note: "audience notes go into the story prompt" },
+  { from: "out:notes-story", to: "wf:mythology", kind: "feedback", note: "audience notes go into the plan prompt" },
+  { from: "out:notes-nlm", to: "wf:nlm", kind: "feedback", note: "audience notes go into the topic prompt" },
+  { from: "out:notes-nlm", to: "wf:fact", kind: "feedback", note: "audience notes go into the topic and script prompts" },
+  ...fan(["out:nlm", "out:videos", "out:explainer", "out:mythology", "out:stickman"], ["wf:learn"], "feedback", "matches uploads to the pipeline and genre that made them"),
+  ...fan(["out:nlm", "out:videos", "out:explainer", "out:mythology", "out:stickman", "out:issue"], ["wf:dashboard"], "feedback", "what posted today, open failure issues"),
+  { from: "out:notes-story", to: "wf:learn", kind: "feedback", note: "previous notes, so the new ones build on them" },
+  { from: "out:notes-nlm", to: "wf:learn", kind: "feedback", note: "previous notes, so the new ones build on them" },
+];
+
+export const EDGE_WORDS: Record<EdgeKind, string> = {
+  reads: "read by",
+  writes: "writes",
+  calls: "calls",
+  starts: "starts",
+  posts: "posts to",
+  feedback: "read back by",
+  measures: "measured by",
+};
+
+export const KIND_WORDS: Record<WorkflowKind, string> = {
+  generate: "Generation workflow",
+  upload: "Upload workflow",
+  learn: "Learning workflow",
+  report: "Report workflow",
+  check: "Check workflow",
+  maintain: "Maintenance workflow",
+  deploy: "Deploy workflow",
+  service: "Service",
+};
+
+/** Expands `YT_USERn_X` to the concrete names that exist, so the live overlay can count them. */
+export function familyMembers(def: InputDef, names: Iterable<string>): string[] {
+  if (def.id === "YT_USERn_CLIENT") {
+    const re = /^YT_USER\d+_CLIENT_(ID|SECRET)$/;
+    return [...names].filter((n) => re.test(n));
+  }
+  if (!def.name.includes("USERn_")) return [...names].filter((n) => n === def.name);
+  const re = new RegExp(`^${def.name.replace("USERn_", "USER\\d+_")}$`);
+  return [...names].filter((n) => re.test(n));
+}

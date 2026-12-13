@@ -1,9 +1,16 @@
 
+/** Upload group: the value of an account's `*_FOR` secret. Several workflows can post through the same group. */
 export type Group = "nlm" | "story" | "stickman";
+export type WorkflowId = "nlm" | "story" | "stickman" | "fact" | "mythology";
 export type Platform = "youtube" | "instagram";
 
 export type WorkflowDef = {
-  id: Group;
+  id: WorkflowId;
+  /** Which accounts receive its videos (`*_FOR`). The fact video shares `nlm` with the NotebookLM short, the mythology video `story` with the folk-art story. */
+  group: Group;
+  /** The workflow's 
+ame: in Actions (issue titles from report-failure.yml carry it in brackets). */
+  name: string;
   title: string;
   lane: string;
   subtitle: string;
@@ -17,6 +24,8 @@ export type WorkflowDef = {
   target: number;
   video: string;
   needs: string;
+  /** False = one plain cron slot, no guard job and no `auto` input, so /api/trigger never starts it (a missed slot is simply missed). */
+  trigger: boolean;
   /** Skipped by the schedule and the trigger while no configured upload account is tagged for this group; lifts itself
    * once one exists. Shown as paused on the dashboard and left out of the daily totals until then. Manual runs still work. */
   pausedUntilAccount?: boolean;
@@ -31,11 +40,14 @@ function every30(from: string, to: string): string[] {
   return out;
 }
 
-// Two videos a day per workflow: one in the morning (7 to 11 am IST), one in the afternoon (3 to 6 pm IST). The three
-// workflows are due 30 minutes apart so their runs and their pushes to the videos branch do not pile up.
+// Two videos a day per guarded workflow: one in the morning (7 to 11 am IST), one in the afternoon (3 to 6 pm IST). They are due
+// 30 minutes apart so their runs and their pushes to the videos branch do not pile up. The two Meta AI workflows add one plain cron
+// slot each (fact at 11:37 am, mythology at 7:07 pm IST): no retry slots, no guard, not started by the trigger.
 export const WORKFLOWS: WorkflowDef[] = [
   {
     id: "nlm",
+    group: "nlm",
+    name: "Generate - NotebookLM fact short",
     title: "Fact short",
     lane: "Fact",
     subtitle: "NotebookLM video overview",
@@ -47,12 +59,15 @@ export const WORKFLOWS: WorkflowDef[] = [
     target: 2,
     video: "reel.mp4",
     needs: "NOTEBOOKLM_MASTER_TOKEN_JSON",
+    trigger: true,
   },
   {
     id: "story",
+    group: "story",
+    name: "Generate - Story video (folk art)",
     title: "Mythology story",
     lane: "Mythology",
-    subtitle: "Folk-art narrated story",
+    subtitle: "Folk-art narrated Short",
     file: "generate-story-video.yml",
     index: "videos.json",
     dueIST: ["07:30", "15:30"],
@@ -61,9 +76,46 @@ export const WORKFLOWS: WorkflowDef[] = [
     target: 2,
     video: "shorts.mp4",
     needs: "one LLM key",
+    trigger: true,
+  },
+  {
+    id: "fact",
+    group: "nlm",
+    name: "Generate - Fact video (Meta AI)",
+    title: "Fact video",
+    lane: "Fact",
+    subtitle: "Meta AI flat-vector explainer",
+    file: "generate-fact-video.yml",
+    index: "explainer.json",
+    dueIST: ["11:37"],
+    slotsIST: ["11:37"],
+    windowsIST: [["11:30", "12:30"]],
+    target: 1,
+    video: "final.mp4",
+    needs: "Meta AI cookies",
+    trigger: false,
+  },
+  {
+    id: "mythology",
+    group: "story",
+    name: "Generate - Mythology video (Meta AI)",
+    title: "Mythology video",
+    lane: "Mythology",
+    subtitle: "Meta AI painted cutouts",
+    file: "generate-mythology-video.yml",
+    index: "mythology.json",
+    dueIST: ["19:07"],
+    slotsIST: ["19:07"],
+    windowsIST: [["19:00", "20:00"]],
+    target: 1,
+    video: "final.mp4",
+    needs: "Meta AI cookies",
+    trigger: false,
   },
   {
     id: "stickman",
+    group: "stickman",
+    name: "Generate - Stickman fact reel",
     title: "Stickman explainer",
     lane: "Explainer",
     subtitle: "Stick-figure fact reel",
@@ -75,13 +127,14 @@ export const WORKFLOWS: WorkflowDef[] = [
     target: 2,
     video: "reel.mp4",
     needs: "one LLM key",
+    trigger: true,
     // No upload account for this group yet (YT_USER3 / IG_USER3), so every run cancelled itself. The pause lifts on its
     // own once one is configured; the cron in .github/workflows/generate-stickman-reel.yml still has to be uncommented.
     pausedUntilAccount: true,
   },
 ];
 
-export const GROUPS = WORKFLOWS.map((w) => w.id);
+export const GROUPS: Group[] = [...new Set(WORKFLOWS.map((w) => w.group))];
 
 export const PLATFORMS: Record<Platform, { label: string; short: string; prefix: string }> = {
   youtube: { label: "YouTube", short: "YT", prefix: "YT_USER" },
@@ -154,6 +207,9 @@ export const CATALOGUE: { section: string; items: CatalogueItem[] }[] = [
     section: "Generation",
     items: [
       { name: "NOTEBOOKLM_MASTER_TOKEN_JSON", type: "secret", required: "Fact short", what: "NotebookLM login, one line" },
+      { name: "META_AI_DATR", type: "secret", required: "fact + mythology video, Learn", what: "meta.ai cookie datr (free, no tokens)", link: "https://www.meta.ai" },
+      { name: "META_AI_ECTO_1_SESS", type: "secret", required: "fact + mythology video, Learn", what: "meta.ai cookie ecto_1_sess" },
+      { name: "META_AI_ABRA_SESS", type: "secret", required: "optional", what: "meta.ai cookie abra_sess, when present" },
       { name: "GEMINI_API_KEY", type: "secret", required: "one LLM key", what: "Google AI Studio, free", link: "https://aistudio.google.com/apikey" },
       { name: "MISTRAL_API_KEY", type: "secret", required: "one LLM key", what: "Mistral", link: "https://console.mistral.ai/api-keys" },
       { name: "CEREBRAS_API_KEY", type: "secret", required: "one LLM key", what: "Cerebras, free tier", link: "https://cloud.cerebras.ai" },
@@ -177,6 +233,10 @@ export const CATALOGUE: { section: string; items: CatalogueItem[] }[] = [
       { name: "YT_ACCOUNTS_JSON", type: "secret", required: "alternative", what: "JSON channel list, not shown on the board" },
       { name: "IG_ACCOUNTS_JSON", type: "secret", required: "alternative", what: "JSON account list, not shown on the board" },
     ],
+  },
+  {
+    section: "Dashboard",
+    items: [{ name: "VERCEL_TOKEN", type: "secret", required: "Deploy dashboard", what: "Vercel account token for the deploy workflow", link: "https://vercel.com/account/tokens" }],
   },
 ];
 

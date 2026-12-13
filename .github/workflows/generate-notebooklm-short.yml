@@ -1,13 +1,14 @@
 name: Generate - NotebookLM fact short
 
-# Fully automatic: an LLM looks at the shorts already on the videos branch (nlm.json) and picks a fresh topic in a genre
-# not used lately (science, technology, ai, space, physics; falls back to a random unpublished topic from
-# pipeline/notebooklm/topics.json when no LLM key is set), lets NotebookLM research it on the web, generates a
-# Video Overview and publishes it to the videos branch under nlm/. Default look: a 16:9 "brief" in a hand-drawn
-# stick-figure style (NotebookLM's own vertical "short" format cannot be styled), uploaded as it is: a normal 16:9
-# YouTube video + Instagram reel. The reframe input instead lays it into a 9:16 whiteboard canvas with the hook
-# question above it (pipeline/notebooklm/reframe_vertical.py) and uploads it as a YouTube Short. Independent of the other
-# workflows: own scripts (pipeline/notebooklm/), own index (nlm.json), own folder.
+# Fully automatic: an LLM looks at the shorts already on the videos branch (nlm.json) and picks a fresh topic, mostly
+# physics / space / everyday science (technology and ai at most one in five: they got a fraction of the views; falls back
+# to a random unpublished topic from pipeline/notebooklm/topics.json when no LLM key is set), lets NotebookLM research
+# it on the web, generates a Video Overview and publishes it to the videos branch under nlm/. Default look: a 16:9
+# "brief" in a hand-drawn stick-figure style (NotebookLM's own vertical "short" format cannot be styled), laid into a
+# 9:16 whiteboard canvas with the hook question above it (pipeline/notebooklm/reframe_vertical.py) and uploaded as a
+# YouTube Short + Instagram reel (reframe on, the default; off uploads the 16:9 as it is, which got 2-5 views a video
+# against 60+ for Shorts). The audience notes the Learn workflow writes (notes/nlm.md on the videos branch) go into
+# the topic pick. Independent of the other workflows: own scripts (pipeline/notebooklm/), own index (nlm.json), own folder.
 # Jobs: precheck (token present + works, quota, leftover notebooks) -> make -> publish -> upload (reusable workflow
 # upload-video.yml: YouTube video or Short (by the video's orientation) / Instagram Reel for every account whose
 # secrets are set; it can also be run by hand for an already-published video; see dashboard/content/docs/notebooklm.md).
@@ -63,10 +64,10 @@ on:
         required: false
         type: string
       reframe:
-        description: 'Re-frame a 16:9 video to 9:16 (whiteboard panel + hook question, uploaded as a Short); off = upload it 16:9 as it is'
+        description: 'Re-frame a 16:9 video to 9:16 (whiteboard panel + hook question, uploaded as a Short); off = upload it 16:9 as it is. Scheduled runs always reframe: 16:9 uploads got 2-5 views each, Shorts 60+'
         required: true
         type: boolean
-        default: false
+        default: true
       publish:
         description: 'Publish to the videos branch (off = artifact only)'
         required: true
@@ -123,7 +124,8 @@ env:
   STYLE_PROMPT: ${{ inputs.style_prompt || '' }}
   # Default custom style (style = custom with an empty style_prompt): the stick-figure whiteboard look.
   STICK_STYLE: "Hand-drawn stick figure animation: simple black-outline stick figures with round heads and expressive poses acting out every idea on a clean white background, thick marker strokes, a few bold flat accent colours (blue, red, yellow) for key objects, doodle arrows and labels, playful whiteboard-explainer energy."
-  REFRAME: ${{ inputs.reframe == true && '1' || '' }}
+  # scheduled runs have no inputs: reframe on (a Short), like the input's default
+  REFRAME: ${{ (github.event_name == 'schedule' || inputs.reframe == true) && '1' || '' }}
   KEEP_NOTEBOOK: ${{ inputs.keep_notebook == true && '1' || '' }}
   TRIM_OUTRO: ${{ inputs.trim_outro == false && '' || '1' }}
   # Seconds cut from the end when the end card cannot be detected (0 = leave the video as is).
@@ -338,16 +340,19 @@ jobs:
             || { echo "::error::NotebookLM auth failed - re-mint the master token"; exit 1; }
           rm -f work_auth.json
 
-      - name: Fetch published index (to avoid repeats)
+      - name: Fetch published index (to avoid repeats) + audience notes
         run: |
           curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/videos/nlm.json" -o nlm.json \
             || { echo "no nlm.json on videos branch yet"; echo '[]' > nlm.json; }
+          # what worked on this channel lately, written every other day by the Learn workflow; absent until its first run
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/videos/notes/nlm.md" -o feedback.md \
+            && { echo "audience notes:"; cat feedback.md; } || echo "no audience notes yet (Learn workflow has not run)"
 
       - name: Pick topic (LLM looks at what was published; topics.json when no key)
         id: pick
         run: |
           python pipeline/notebooklm/pick_topic.py --topics pipeline/notebooklm/topics.json --genre "$GENRE" --used nlm.json \
-            --provider "$PROVIDER" --topic "$TOPIC_OVERRIDE"
+            --provider "$PROVIDER" --topic "$TOPIC_OVERRIDE" --feedback feedback.md
         env:
           LLM_TIMEOUT: '120'
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

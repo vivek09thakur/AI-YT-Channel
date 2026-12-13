@@ -19,7 +19,11 @@ stories/<slug>/     generated: story.py meta.json phrases.json narration.json sh
 0. `pick_story.py` (auto mode: no topic / script given, or the daily schedule) reads `videos.json` from the `videos` branch,
    asks the LLM for the next story - always a self-contained episode a first-time viewer can follow (no saga continuation, no
    part / episode numbers, no teaser ending), from a tradition not used by the last two stories, with a curiosity-hook title -
-   and writes the 120-170 word narration (60-80 s; `work/script.txt`, `work/pick.json`). `theme` input steers it. A subject
+   and writes the 95-135 word narration (45-60 s; on this channel 60-69 s Shorts kept a median 182 views and 80 s+ ones 99,
+   so shorter wins; `work/script.txt`, `work/pick.json`). `theme` input steers it. When the Learn workflow has written
+   `notes/story.md` on the `videos` branch (see [Audience feedback](/docs/feedback)) the workflow downloads it and passes
+   it as `--feedback`; the notes go into the same prompt as advice on subjects, angles and hooks, and the log says
+   `audience notes: N lines, written DATE`. A subject
    that repeats or nearly repeats a published title (`pipeline/dedupe.py`: same slug, or 60 % of the meaningful title words
    shared) is rejected and the LLM is asked again.
    The workflow runs the same check against the index right after the slug is known (before any TTS / render minutes are
@@ -41,14 +45,15 @@ stories/<slug>/     generated: story.py meta.json phrases.json narration.json sh
    `YT_USERn_FOR` / `IG_USERn_FOR` secret contains `story` (today: YT_USER1 IExplainHinduism, IG_USER2 Pauranik Katha;
    see [NotebookLM short, section 4](/docs/notebooklm#4-more-accounts)). The run page shows one `youtube / userN` / `instagram / userN` job per target.
 
-Schedule: stories are due at 7:30 am and 3:30 pm IST. The morning story is the 16:9 `landscape.mp4` (YouTube video), the
-afternoon one the 9:16 `shorts.mp4` (YouTube Short + Instagram Reel): the guard job counts what went out today, nothing yet =
-landscape, one already = shorts, so a dropped morning slot still makes the landscape first. Manual runs pick with the
-`formats` input (`shorts`, `landscape`, `both`). GitHub delays or drops cron slots on the hour / half hour, so every
+Schedule: stories are due at 7:30 am and 3:30 pm IST. Both are the 9:16 `shorts.mp4` (YouTube Short + Instagram Reel):
+on this channel the 16:9 landscape uploads got a fraction of the Shorts' views, so scheduled slots no longer render it.
+Manual runs pick with the `formats` input (`shorts` by default, `landscape`, or `both` for about 35 extra render minutes);
+`landscape.mp4` goes to YouTube only. GitHub delays or drops cron slots on the hour / half hour, so every
 slot sits on :17 / :47 and the workflow is tried every 30 minutes from 7:47 to 10:47 am and from 3:47 to 5:47 pm (the
 dashboard's `/api/trigger` tries every 15 minutes in the same hours); a slot only runs while a story that is due by then is
 missing (`DUE_UTC`, at most `DAILY_TARGET` = 2 a day, from `videos.json` on the `videos` branch), so the retries keep going
-until the story is published, the second story is never made before its time and a third is never made.
+until the story is published, the second story is never made before its time and a third is never made. The story channel's
+third upload of the day, the 7:07 pm [Mythology video](/docs/mythology), is a separate workflow and does not count here.
 
 ## Local use
 

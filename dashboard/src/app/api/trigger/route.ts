@@ -15,9 +15,8 @@ import { fmtClock } from "@/lib/time";
 // guard job applies exactly as it does for a scheduled slot.
 //   Authorization: Bearer <secret>   (or header x-trigger-key, or ?key=)
 //   ?dry=1          report what would be started, start nothing
-//   ?workflow=nlm   only this workflow (nlm | story | stickman)
-//   ?formats=both   story only: render both formats this time (the slot normally decides: morning = landscape, afternoon = shorts;
-//                   shorts | landscape are accepted but the slot rule wins on auto runs)
+//   ?workflow=nlm   only this workflow (nlm | story | stickman; fact and mythology have one plain cron slot and are never started from here)
+//   ?formats=both   story only: render both formats this time (auto runs make a Short; shorts | landscape are accepted too)
 
 export const maxDuration = 30;
 
@@ -59,7 +58,11 @@ async function handle(req: NextRequest) {
     }
     for (const def of WORKFLOWS) {
       if (only && def.id !== only) continue;
-      const uploadAccount = !def.pausedUntilAccount || hasUploadAccount(accounts, def.id);
+      if (!def.trigger) {
+        results.push({ ...decide(def, { nowIST: ist, publishedToday: 0 }), dry });
+        continue;
+      }
+      const uploadAccount = !def.pausedUntilAccount || hasUploadAccount(accounts, def.group);
       if (!uploadAccount) {
         results.push({ ...decide(def, { nowIST: ist, publishedToday: 0, uploadAccount }), dry });
         continue;

@@ -63,7 +63,7 @@ function BoardInner({ overview }: { overview: Overview }) {
     const byPlatform = (list: AccountInfo[], p: Platform) => list.filter((a) => a.platform === p).sort((a, b) => a.key.localeCompare(b.key, undefined, { numeric: true }));
 
     overview.workflows.forEach((wf) => {
-      const inLane = overview.accounts.filter((a) => a.for !== null && (a.for.length === 0 || a.for.includes(wf.id)));
+      const inLane = overview.accounts.filter((a) => a.for !== null && (a.for.length === 0 || a.for.includes(wf.group)));
       const slots: ({ acc: AccountInfo } | { ghost: Platform })[] = [];
       for (const p of Object.keys(PLATFORMS) as Platform[]) {
         const list = byPlatform(inLane, p);

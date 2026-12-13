@@ -1,6 +1,6 @@
 name: Generate - Mythology video (Meta AI)
 
-# 60-75 s animated Hindu mythology short, free end to end: no LLM API key, no video model, no GPU. Meta AI (a headless
+# 45-60 s animated Hindu mythology short, free end to end: no LLM API key, no video model, no GPU. Meta AI (a headless
 # Chrome logged in to meta.ai with your cookies, driven in-process by pipeline/mythology/make_video.py through
 # pipeline/metaai/server.py) writes the 5-scene plan and paints every background and character; ffmpeg animates the
 # character cutouts (breathe, sway, fly, drift, hop), pans the backgrounds, turns light rays and burns the captions in.
@@ -10,8 +10,9 @@ name: Generate - Mythology video (Meta AI)
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
 # Test them first with "Check - Meta AI endpoint" (check-metaai.yml). Uploads go to accounts allowed for group
-# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Manual only for now; to schedule it, uncomment the cron
-# below (the make job then lets Meta AI pick a story not yet in videos.json / mythology.json on the videos branch).
+# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Scheduled once a day (evening slot, after the two
+# folk-art stories): the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
+# branch, guided by the audience notes the Learn workflow writes (notes/story.md).
 #
 # Rough timing on ubuntu-latest: install 2 min, plan 1 min, 10-15 paintings 6-10 min, voice 1 min, render 2-4 min
 # (plates are pre-sized once with Pillow, so ffmpeg only rotates and overlays; 3 scenes render in parallel).
@@ -41,8 +42,8 @@ on:
         type: choice
         default: public
         options: [public, unlisted, private]
-  # schedule:
-  #   - cron: '37 4 * * *'   # 10:07 am IST, one short a day; keep manual-only until a few manual runs look right
+  schedule:
+    - cron: '37 13 * * *'   # 7:07 pm IST, one short a day (the story channel's 3rd upload, after the 7:30 am / 3:30 pm folk-art Shorts)
 
 concurrency:
   group: mythology-video
@@ -184,13 +185,17 @@ jobs:
               || echo "no $f yet"
           done
           echo "$(grep -c . avoid.txt) earlier stories"
+          # audience notes from the Learn workflow (what worked on this channel lately); absent until its first run
+          curl -fsSL -o feedback.md -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/notes/story.md?ref=videos" \
+            && { echo "audience notes:"; cat feedback.md; } || echo "no audience notes yet (Learn workflow has not run)"
 
       - name: Make the video
         id: video
         env:
           TOPIC: ${{ inputs.topic }}
         run: |
-          python pipeline/mythology/make_video.py --topic "$TOPIC" --avoid avoid.txt --voice "$VOICE" --out work
+          python pipeline/mythology/make_video.py --topic "$TOPIC" --avoid avoid.txt --feedback feedback.md --voice "$VOICE" --out work
           ls -la work work/rig
           ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/final.mp4
 

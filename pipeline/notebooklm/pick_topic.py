@@ -2,16 +2,18 @@
 """Pick the next topic for the NotebookLM short, looking at what was published before.
 
 usage: pick_topic.py --topics pipeline/notebooklm/topics.json [--genre auto|science|...] [--used nlm.json]
-                     [--provider auto --model X] [--topic "override"]
+                     [--provider auto --model X] [--topic "override"] [--feedback notes/nlm.md]
 
 Like pick_story.py / pick_fact.py: the published index (nlm.json from the videos branch, newest first) is shown to an
-LLM, which returns one fresh, specific explainer topic in a genre that was not used lately. The reply is checked
-(not a repeat or near-repeat of a published title, sensible length, known genre) and retried with the problems
-listed, up to --attempts times.
+LLM, which returns one fresh, specific explainer topic. Genre mix follows the channel's numbers (WEIGHT): physics,
+space and everyday science most of the time, technology / ai at most one in five and never right after one went out
+(RARE). --feedback is the audience-notes file the Learn workflow writes from YouTube analytics; it goes into the
+prompt as is. The reply is checked (not a repeat or near-repeat of a published title, sensible length, known genre,
+rare-genre rule) and retried with the problems listed, up to --attempts times.
 
-Fallback: when no LLM key is set, or every provider fails, a random unpublished topic from topics.json is used (when a
-genre is exhausted the least recently published topic of that genre is reused), so the workflow never stops on the
-topic step. --topic skips all of this.
+Fallback: when no LLM key is set, or every provider fails, a weighted-random unpublished topic from topics.json is used
+(when a genre is exhausted the least recently published topic of that genre is reused), so the workflow never stops on
+the topic step. --topic skips all of this; --genre forces one genre (also past the rare-genre rule).
 
 Writes genre / topic / slug / picked to $GITHUB_OUTPUT (when set) and prints them.
 """
@@ -22,19 +24,27 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
 GENRES = ['science', 'technology', 'ai', 'space', 'physics']
+# how often each genre should come up when the pick is automatic. From the channel's own numbers: physics / space /
+# everyday-body science Shorts (re-entry 1150 views, lightning 916, bike gears 405, soap bubbles 405) against ai /
+# technology ones (AI voice clone 3, AI typing 1, wireless charging 14, GPS 22, e-ink 26)
+WEIGHT = {'physics': 3, 'space': 3, 'science': 3, 'technology': 1, 'ai': 1}
+RARE = ('technology', 'ai')  # at most one of these in five, and never when one just went out
 STOP = {'the', 'a', 'an', 'of', 'in', 'on', 'to', 'and', 'or', 'is', 'are', 'how', 'why', 'what', 'does', 'do', 'it',
         'its', 'we', 'you', 'your', 'our', 'with', 'for', 'from', 'that', 'this', 'can', 'be'}
-SYSTEM = ('You plan topics for a faceless YouTube Shorts channel of 60-second explainers (question hook, clear answer, '
+SYSTEM = ('You plan topics for a faceless YouTube Shorts channel of 45-60-second explainers (question hook, clear answer, '
           'one takeaway). Reply with ONE JSON object only, no markdown fences.')
 PROMPT = '''Already published (newest first):
 {history}
 
 Genres to rotate through: {genres}
-{genre}Pick the NEXT topic. Rules:
+{genre}{feedback}Pick the NEXT topic. Rules:
 - Never repeat a published topic, and nothing that is only a rephrasing of one.
-- Prefer a genre that has not appeared in the last 3 entries{genre_rule}.
-- One specific, verifiable thing that a curious beginner can fully understand in 60 seconds, with a concrete core
-  (a mechanism, a number, a comparison). Evergreen, not news; no politics, medical advice or named living people.
+- Genre mix: physics, space and everyday / body science get most of the slots (they got 10-50x the views on this
+  channel); technology and ai at most one in five, and only with a visible physical mechanism (no software, apps or
+  gadget-feature topics){rare_rule}{genre_rule}.
+- One specific, verifiable thing that a curious beginner can fully understand in 45-60 seconds, with a concrete core
+  (a mechanism, a number, a comparison) and something to see: a thing moving, breaking, glowing, falling. Evergreen,
+  not news; no politics, medical advice or named living people.
 - Phrase it as a short explainer title such as "Why ice floats on water" or "How a GPS receiver knows where you are":
   under 70 characters, no quotes, no hashtags, no emojis, no trailing punctuation.
 
@@ -91,6 +101,11 @@ def near_repeat(topic, used):
     return ''
 
 
+def rare_blocked(used, n=4):
+    """True when technology / ai came up in the last n published -> not again now (unless asked for by hand)."""
+    return any(str(e.get('genre', '')).lower() in RARE for e in used[:n])
+
+
 def check(ans, used, want_genre):
     problems = []
     topic = ' '.join(str(ans.get('topic') or '').split())
@@ -111,13 +126,16 @@ def check(ans, used, want_genre):
         problems.append(f'genre must be one of {", ".join(GENRES)}')
     elif want_genre and genre != want_genre:
         problems.append(f'genre must be {want_genre}')
+    elif not want_genre and genre in RARE and rare_blocked(used):
+        problems.append('technology / ai went out recently and gets few views here: pick physics, space or science')
     return problems
 
 
-def pick_with_llm(used, want_genre, provider, model, attempts):
+def pick_with_llm(used, want_genre, provider, model, attempts, feedback_file=''):
     try:
         from generate_story import DEFAULT_MODEL, KEY_ENV, call_with_fallback
         from make_meta import parse_answer
+        import feedback
     except ImportError as e:
         print(f'LLM picker unavailable ({e}); using topics.json', file=sys.stderr)
         return None
@@ -126,9 +144,12 @@ def pick_with_llm(used, want_genre, provider, model, attempts):
         return None
     provider = 'gemini' if provider in ('', 'auto') else provider
     model = model or DEFAULT_MODEL.get(provider, '')
+    blocked = not want_genre and rare_blocked(used)
     prompt = PROMPT.format(history='\n'.join(history_lines(used)) or '- (nothing yet - this is the first short)',
                            genres=', '.join(GENRES),
                            genre=f'Requested genre for this one: {want_genre}\n' if want_genre else '',
+                           feedback=feedback.block(feedback_file, 'picking the topic'),
+                           rare_rule='; one of them went out recently, so NOT technology or ai this time' if blocked else '',
                            genre_rule=f' (overridden: use {want_genre})' if want_genre else '')
     messages = [{'role': 'user', 'content': prompt}]
     for i in range(1, attempts + 1):
@@ -155,7 +176,11 @@ def pick_from_list(topics, used, want_genre):
     used_rank = {}
     for i, e in enumerate(used):
         used_rank.setdefault(e.get('slug', ''), i)
-    genre = want_genre or random.choice(sorted(topics))
+    if want_genre:
+        genre = want_genre
+    else:
+        names = sorted(g for g in topics if not (g in RARE and rare_blocked(used)))
+        genre = random.choices(names, weights=[WEIGHT.get(g, 1) for g in names])[0]
     pool = topics[genre]
     fresh = [t for t in pool if slugify(t) not in used_rank]
     if fresh:
@@ -174,6 +199,7 @@ def main():
     ap.add_argument('--provider', default='auto')
     ap.add_argument('--model', default='')
     ap.add_argument('--topic', default='')
+    ap.add_argument('--feedback', default='', help='audience-notes file from the Learn workflow (notes/nlm.md)')
     ap.add_argument('--attempts', type=int, default=3)
     a = ap.parse_args()
 
@@ -184,7 +210,8 @@ def main():
     if a.topic.strip():
         out = {'genre': want_genre or 'custom', 'topic': a.topic.strip(), 'picked': 'override'}
     else:
-        out = pick_with_llm(used, want_genre, a.provider, a.model, a.attempts) or pick_from_list(topics, used, want_genre)
+        out = (pick_with_llm(used, want_genre, a.provider, a.model, a.attempts, a.feedback)
+               or pick_from_list(topics, used, want_genre))
 
     out['slug'] = slugify(out['topic'])
     for k in ('genre', 'topic', 'slug', 'picked'):

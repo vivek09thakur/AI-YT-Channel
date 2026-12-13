@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """make_video.py --topic "..." [--format landscape|short] [--out DIR] [--voice en-US-ChristopherNeural] [--fps 30] [--fresh]
+              [--avoid avoid.txt] [--feedback feedback.md]
 
-Kurzgesagt-style explainer video, free end to end. Runs the phases of the vendored video-skill
+Kurzgesagt-style explainer video, free end to end, 45-60 s (60-69 s Shorts on this channel got a median 108 views, 80 s+
+ones 38). Runs the phases of the vendored video-skill
 (.github/skills/video-skill: script -> storyboard -> design spec -> review) through the Meta AI endpoint
 (pipeline/metaai/server.py, OpenAI-compatible; META_AI_ENDPOINT, default http://127.0.0.1:8011/v1), writing the package
 the skill prescribes (PROGRESS.md, script.md, storyboard.md, design-spec.md). Then it does the two things the skill leaves
@@ -9,7 +11,8 @@ out: narration with edge-tts and a render (per-scene SVG from the design phase, 
 data-enter / data-at / data-loop attributes, screenshotted frame by frame with Playwright Chromium, muxed with ffmpeg).
 
 Outputs in --out: final.mp4, thumb.jpg, meta.json (title / description / hashtags for upload-video.yml) + the design package.
-Phase outputs are cached as JSON in the output folder; --fresh redoes the LLM phases.
+Phase outputs are cached as JSON in the output folder; --fresh redoes the LLM phases. --feedback is the audience-notes
+file the Learn workflow writes from YouTube analytics; it goes into the topic pick and the script prompt.
 Needs: ffmpeg, pip install -r pipeline/requirements.txt playwright && playwright install chromium.
 """
 import argparse, html, json, math, os, re, subprocess, sys, time, urllib.request
@@ -18,7 +21,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'pipeline'))
-import social, speech  # noqa: E402
+import feedback, social, speech  # noqa: E402
 
 SKILL = REPO / '.github' / 'skills' / 'video-skill'
 ENDPOINT = os.environ.get('META_AI_ENDPOINT', 'http://127.0.0.1:8011/v1').rstrip('/') + '/chat/completions'
@@ -127,7 +130,7 @@ def write_script_md(script, out):
     (out / 'script.md').write_text('\n'.join(md), encoding='utf-8')
 
 
-def phase_script(topic, out):
+def phase_script(topic, out, notes=''):
     cache = out / 'phase1_script.json'
     if cache.exists():
         script = json.loads(cache.read_text(encoding='utf-8'))
@@ -140,11 +143,11 @@ def phase_script(topic, out):
     user = f"""Phase 1 requirements (already agreed with the user, do not ask again):
 - Topic: {topic}
 - Audience: general YouTube audience, curious adults and teenagers, no prior knowledge
-- Target duration: 60 to 75 seconds of narration (150 to 185 words at a measured pace)
+- Target duration: 45 to 60 seconds of narration (115 to 145 words at a measured pace; viewers of this channel leave longer videos)
 - Tone: curious explorer; narration tone friendly and confident
 - Output format: {W}x{H} at 30 fps, Kurzgesagt-style flat geometric visuals
 - Key learning points: the 2 or 3 ideas a beginner needs to really understand the answer
-
+{notes}
 Phase 1.5: write the full word-for-word narration script as a JSON object with this exact shape:
 {{
   "title": "catchy title phrased as a question, max 60 characters, sentence case",
@@ -156,18 +159,18 @@ Phase 1.5: write the full word-for-word narration script as a JSON object with t
     {{"id": "s1", "part": "hook", "title": "short scene title", "narration": "exact spoken words", "visual_intent": "what is on screen, one or two sentences"}}
   ]
 }}
-Rules: 7 to 9 scenes in order hook, intro, content (3 to 5 scenes, one idea each), summary, outro. The hook is a single
-intriguing question. Each scene's narration is 1 to 3 sentences, 12 to 30 words. Active voice, concrete comparisons,
+Rules: 6 to 8 scenes in order hook, intro, content (2 to 4 scenes, one idea each), summary, outro. The hook is a single
+intriguing question. Each scene's narration is 1 to 3 sentences, 10 to 25 words. Active voice, concrete comparisons,
 no jargon without an immediate plain-words explanation. The outro narration ends with this exact sentence: "{CTA}"
 Return only the JSON object."""
 
     def check(o):
         sc = o.get('scenes') or []
-        if not 6 <= len(sc) <= 10:
-            return f'{len(sc)} scenes, need 7 to 9'
+        if not 5 <= len(sc) <= 9:
+            return f'{len(sc)} scenes, need 6 to 8'
         words = sum(len(s.get('narration', '').split()) for s in sc)
-        if not 120 <= words <= 215:
-            return f'{words} words of narration, need 150 to 185'
+        if not 95 <= words <= 165:
+            return f'{words} words of narration, need 115 to 145'
         if sc[0].get('part') != 'hook' or not sc[0].get('narration', '').strip().endswith('?'):
             return 'first scene must be the hook, a question'
         if CTA.lower() not in sc[-1].get('narration', '').lower():
@@ -651,15 +654,18 @@ def write_meta(out, topic, script, timing, fmt, voice):
     return meta
 
 
-def pick_topic(avoid):
+def pick_topic(avoid, notes=''):
     """Ask Meta AI for a fresh curiosity question when no --topic was given. `avoid` = titles/topics already made."""
     print('Phase 1: picking a topic', flush=True)
     system = skill_system()
-    user = ('Phase 1 requirements: the channel posts 60 to 75 second Kurzgesagt-style explainers for a general YouTube audience. '
-            'Propose ONE new topic: a "why" or "how" question about science, nature, the human body, space or everyday technology that '
-            'a curious person actually wonders about, has a clear surprising answer, and can be fully explained in 150 words with simple diagrams. '
+    user = ('Phase 1 requirements: the channel posts 45 to 60 second Kurzgesagt-style explainers for a general YouTube audience. '
+            'Propose ONE new topic: a "why" or "how" question about physics, space, nature or the human body that a curious person '
+            'actually wonders about, has a clear surprising answer with something visible happening (a thing moving, breaking, '
+            'glowing, falling), and can be fully explained in 130 words with simple diagrams. Not software, apps, AI or gadget '
+            'features: those got a fraction of the views on this channel. '
             'Not already covered: ' + ('; '.join(avoid[-60:]) if avoid else 'nothing yet') + '. '
-            'Return a JSON object {"topic": "the question, max 70 characters", "why": "one sentence on why it hooks viewers"}.')
+            + (notes + ' ' if notes else '')
+            + 'Return a JSON object {"topic": "the question, max 70 characters", "why": "one sentence on why it hooks viewers"}.')
     taken = {re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip() for t in avoid}
 
     def check(o):
@@ -679,6 +685,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--topic', default='', help='the question to explain; empty = Meta AI picks one (see --avoid)')
     ap.add_argument('--avoid', default=None, help='text file, one earlier title/topic per line, not to be picked again')
+    ap.add_argument('--feedback', default='', help='audience-notes file from the Learn workflow (notes/nlm.md)')
     ap.add_argument('--out', default=None)
     ap.add_argument('--voice', default='en-US-ChristopherNeural')
     ap.add_argument('--fps', type=int, default=30)
@@ -687,9 +694,10 @@ def main():
     ap.add_argument('--no-render', action='store_true')
     a = ap.parse_args()
     set_format(a.format)
+    notes = feedback.block(a.feedback, 'choosing the topic, its length and its hook')
     if not a.topic.strip():
         avoid = [l.strip() for l in Path(a.avoid).read_text(encoding='utf-8').splitlines() if l.strip()] if a.avoid and Path(a.avoid).is_file() else []
-        a.topic = pick_topic(avoid)
+        a.topic = pick_topic(avoid, notes)
     slug = re.sub(r'[^a-z0-9]+', '-', a.topic.lower()).strip('-')[:50] + ('-short' if a.format == 'short' else '')
     out = Path(a.out) if a.out else Path('explainer-out') / slug
     out.mkdir(parents=True, exist_ok=True)
@@ -697,7 +705,7 @@ def main():
         for p in list(out.glob('phase*.json')) + (list((out / 'scenes').glob('*.svg')) if (out / 'scenes').exists() else []):
             p.unlink()
     t0 = time.time()
-    script = phase_script(a.topic, out)
+    script = phase_script(a.topic, out, notes)
     print(f"  title: {script['title']}  ({len(script['scenes'])} scenes, {sum(len(s['narration'].split()) for s in script['scenes'])} words)")
     sb = phase_storyboard(script, out)
     design = phase_design(script, sb, out)

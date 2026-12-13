@@ -6,10 +6,12 @@ No video model, no GPU, no LLM API key: everything creative goes through the log
 empty background plate plus every character on a flat chroma-green plate; the characters are keyed out (PIL) and
 ffmpeg moves the layers (breathe, sway, bob, hop, fly, drift), pans or pushes the plate, turns light rays and burns
 in subtitles that follow the narration. Voice = edge-tts, Hindi by default (Brian multilingual) with English subtitles (a plain
-en-* voice gives English narration with word-exact subtitles). Output 1080x1920, 60-75 s.
+en-* voice gives English narration with word-exact subtitles). Output 1080x1920, 45-60 s (60-69 s Shorts on this channel
+kept a median 182 views, 80 s+ ones 99). --feedback is the audience-notes file the Learn workflow writes from YouTube
+analytics; it goes into the story pick and the plan prompt.
 
   python pipeline/mythology/make_video.py --topic "How Ganesha got his elephant head" --out work
-  python pipeline/mythology/make_video.py --avoid avoid.txt --out work          # Meta AI picks a story not in avoid.txt
+  python pipeline/mythology/make_video.py --avoid avoid.txt --feedback feedback.md --out work   # Meta AI picks a story not in avoid.txt
 
 Everything is cached in --out (plan.json, rig/, audio/, clips/): rerun to resume, --redo s2 or --redo s5:birds to repaint,
 --fresh to replan. Outputs: final.mp4, thumb.jpg, meta.json (title / description / hashtags for upload-video.yml), plan.json.
@@ -26,7 +28,7 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / 'pipeline' / 'metaai'))
 sys.path.insert(0, str(REPO / 'pipeline'))
 import server as metaai  # noqa: E402
-import bells, social, speech, thumbnail  # noqa: E402
+import bells, feedback, social, speech, thumbnail  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 FONT = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
@@ -64,7 +66,7 @@ DIAG_JS = ("JSON.stringify({url:location.href,imgs:Array.from(document.querySele
 REFUSAL = re.compile(r"(can'?t|cannot|unable|not able|isn'?t available|not available|don'?t have)", re.I)
 
 CHANNEL = ('You write and direct a YouTube Shorts channel that retells Hindu mythology as short, emotional, cinematic 2D '
-           'animated stories: 60 to 75 seconds, narrated by a deep calm male voice, respectful tone, no gore.')
+           'animated stories: 45 to 60 seconds, narrated by a deep calm male voice, respectful tone, no gore.')
 
 
 def sh(*cmd, timeout=900):
@@ -261,12 +263,13 @@ def download(url, dest: Path):
 
 # ----------------------------------------------------------------------------- plan (story + shot list)
 
-def pick_topic(meta, avoid):
+def pick_topic(meta, avoid, notes=''):
     print('picking a story', flush=True)
     prompt = (CHANNEL + '\nPropose ONE episode from Hindu mythology (Ramayana, Mahabharata, Puranas, stories of Shiva, Vishnu, '
               'Devi, Ganesha, Krishna, Hanuman, Kartikeya, the rishis) that has a strong emotional core or a surprising turn and '
               'can be told in five shots. Not already covered: ' + ('; '.join(avoid[-80:]) if avoid else 'nothing yet') + '. '
-              'Return {"topic": "the episode as a short phrase of 25 to 80 characters, e.g. How Ganesha got his elephant head", '
+              + (notes + ' ' if notes else '')
+              + 'Return {"topic": "the episode as a short phrase of 25 to 80 characters, e.g. How Ganesha got his elephant head", '
               '"why": "one sentence on why it grips viewers"}.')
     taken = {re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip() for t in avoid}
 
@@ -285,7 +288,7 @@ def pick_topic(meta, avoid):
 
 PLAN_PROMPT = CHANNEL + '''
 Story to tell: {topic}
-
+{feedback}
 Write the complete plan for this short as one JSON object with exactly this shape:
 {{
  "title": "YouTube title, max 60 characters, a curiosity hook, sentence case",
@@ -296,7 +299,7 @@ Write the complete plan for this short as one JSON object with exactly this shap
  "cast": {{"Name": "fixed look in 20 to 30 words: skin colour, hair, crown or headgear, clothes and their colours, one signature object"}},
  "scenes": [
   {{"id": "s1", "caption": "2 to 5 word on-screen caption",
-   "narration": "22 to 34 words of English. Present tense, short sentences, ... for pauses",{hi_field}
+   "narration": "18 to 28 words of English. Present tense, short sentences, ... for pauses",{hi_field}
    "tone": "calm | wonder | tense | sorrow | triumph",
    "bg": "the EMPTY background of this shot in 25 to 45 words with NO people and NO animals: place, time of day, light, weather, props",
    "cam": "push | pan_left | pan_right",
@@ -310,7 +313,7 @@ Write the complete plan for this short as one JSON object with exactly this shap
  ]
 }}
 Rules:
-- exactly 5 scenes, total narration 125 to 160 words; scene 5 ends with the takeaway in one line.
+- exactly 5 scenes, total narration 100 to 130 words (the whole short must stay under 60 seconds: viewers leave longer ones); scene 5 ends with the takeaway in one line.
 - the very first sentence of scene 1 is a question to the viewer, 6 to 12 words, ending with a question mark: it names the surprising thing in this story and makes them need the answer (e.g. "Why would a son stop his own father at the door?"). No greeting, no "Did you know", no "Have you ever wondered". The rest of the video answers it.
 - tone = how the narrator reads that scene: wonder for mystery and awe, tense for danger or a confrontation, sorrow for loss, triumph for the resolution, calm for the rest. Use at least three different tones across the five scenes; scene 1 is usually wonder.
 - cast: every character that appears in any layer, 2 to 5 entries; use the same name spelling everywhere. If a character looks different in different scenes (a boy before and a god after a transformation, a disguise, an animal form), make a separate cast entry for each look, e.g. "Ganesha (boy)" and "Ganesha", and reference the right one in each layer. Blue skin for Vishnu, Rama and Krishna, ash-grey or pale blue for Shiva, warm skin for humans; crowns and clothes in saffron, coral, orange, cream, gold or plum - never green.
@@ -330,13 +333,13 @@ LANG_RULE = {
            'must say the same thing sentence by sentence, with the same number of sentences; the opening question is a question in both. Write narration_hi the way a warm '
            'storyteller speaks Hindi aloud: simple everyday words, natural rhythm, not a stiff word-for-word translation. '
            'Devanagari script only in narration_hi (names of gods and places too), numbers written as Hindi words, each sentence '
-           'ending with a danda or a question mark. Keep it tight: Hindi runs longer when spoken, so no more than 30 Hindi words per scene.\n'
+           'ending with a danda or a question mark. Keep it tight: Hindi runs longer when spoken, so no more than 25 Hindi words per scene.\n'
            '- Everything else stays in English. No Sanskrit verses, nothing graphic.'),
 }
 
 
-def plan_prompt(topic, lang):
-    return PLAN_PROMPT.format(topic=topic, hi_field=HI_FIELD if lang == 'hi' else '', lang_rule=LANG_RULE[lang])
+def plan_prompt(topic, lang, notes=''):
+    return PLAN_PROMPT.format(topic=topic, feedback=notes, hi_field=HI_FIELD if lang == 'hi' else '', lang_rule=LANG_RULE[lang])
 
 
 FIRST_STOP = re.compile(r'\?|!|\u0964|(?<!\.)\.(?!\.)')
@@ -362,13 +365,13 @@ def check_plan(o, lang='en'):
         s['id'] = f's{i + 1}'
         n = len(str(s.get('narration', '')).split())
         words += n
-        if not 14 <= n <= 42:
-            return f"scene {s['id']} narration must be 22 to 34 words (has {n})"
+        if not 12 <= n <= 34:
+            return f"scene {s['id']} narration must be 18 to 28 words (has {n})"
         if lang == 'hi':
             hi = str(s.get('narration_hi', ''))
             if not speech.is_hindi(hi):
                 return f"scene {s['id']} needs narration_hi: the same narration in Hindi, written in Devanagari"
-            if not 12 <= len(hi.split()) <= 60:
+            if not 10 <= len(hi.split()) <= 48:
                 return f"scene {s['id']} narration_hi must say the same as narration, in about the same length (has {len(hi.split())} words)"
         if not 1 <= len(str(s.get('caption', '')).split()) <= 7:
             return f"scene {s['id']} caption must be 2 to 5 words"
@@ -391,8 +394,8 @@ def check_plan(o, lang='en'):
         return 'scene s1 narration must begin with a question to the viewer: its first sentence ends with a question mark'
     if lang == 'hi' and not opens_with_question(sc[0].get('narration_hi')):
         return 'scene s1 narration_hi must begin with the same question, ending with a question mark'
-    if not 100 <= words <= 185:
-        return f'total narration must be 125 to 160 words (has {words})'
+    if not 80 <= words <= 150:
+        return f'total narration must be 100 to 130 words (has {words})'
     return None
 
 
@@ -456,12 +459,12 @@ def normalise(plan):
     return plan
 
 
-def make_plan(meta, topic, out: Path, lang='en'):
+def make_plan(meta, topic, out: Path, lang='en', notes=''):
     p = out / 'plan.json'
     if p.is_file():
         return normalise(json.loads(p.read_text(encoding='utf-8')))
     print('writing the plan', flush=True)
-    plan = normalise(ask_json(meta, plan_prompt(topic, lang), lambda o: check_plan(o, lang), 'plan'))
+    plan = normalise(ask_json(meta, plan_prompt(topic, lang, notes), lambda o: check_plan(o, lang), 'plan'))
     plan['topic'] = topic
     p.write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding='utf-8')
     return plan
@@ -885,6 +888,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--topic', default='', help='the episode to tell; empty = Meta AI picks one (see --avoid)')
     ap.add_argument('--avoid', default=None, help='text file, one earlier title/topic per line, not to be picked again')
+    ap.add_argument('--feedback', default='', help='audience-notes file from the Learn workflow (notes/story.md)')
     ap.add_argument('--out', required=True)
     ap.add_argument('--voice', default=HINDI_VOICE, help='a hi-* or *Multilingual* voice narrates in Hindi with English subtitles; any other en-* voice narrates in English')
     ap.add_argument('--env', default=None, help='local runs: .env with META_AI_DATR / META_AI_ECTO_1_SESS')
@@ -902,14 +906,15 @@ def main():
         for p in [out / 'plan.json'] + list((out / 'rig').rglob('*.png')) + list((out / 'audio').glob('*.mp3')):
             p.unlink(missing_ok=True)
     meta = Meta(debug_dir=out / 'rig' / 'debug')
+    notes = feedback.block(a.feedback, 'choosing the story, its length and its opening')
     t0 = time.time()
     try:
         plan_p = out / 'plan.json'
         topic = a.topic.strip() or (json.loads(plan_p.read_text(encoding='utf-8'))['topic'] if plan_p.is_file() else '')
         if not topic:
             avoid = [l.strip() for l in Path(a.avoid).read_text(encoding='utf-8').splitlines() if l.strip()] if a.avoid and Path(a.avoid).is_file() else []
-            topic = pick_topic(meta, avoid)
-        plan = make_plan(meta, topic, out, 'hi' if speaks_hindi(a.voice) else 'en')
+            topic = pick_topic(meta, avoid, notes)
+        plan = make_plan(meta, topic, out, 'hi' if speaks_hindi(a.voice) else 'en', notes)
         if speaks_hindi(a.voice) and spoken_lang(plan, a.voice) != 'hi':
             print(f'::warning::this plan has no Hindi narration (made before the Hindi voice); narrating in English with {ENGLISH_VOICE}. '
                   'Use --fresh to write it again in Hindi.', flush=True)

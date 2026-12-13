@@ -1,15 +1,16 @@
 name: Generate - Story video (folk art)
 
 # Daily: an LLM looks at the stories already on the videos branch, picks the next one (a self-contained episode from a
-# tradition not covered lately; never a saga continuation, never a repeat), writes the 60-80 s narration, then renders,
+# tradition not covered lately; never a saga continuation, never a repeat), writes the 45-60 s narration, then renders,
 # publishes and uploads it (group "story"). A subject that is already on the channel stops the run before rendering.
-# Scheduled and auto-triggered runs: the morning story (1st of the day) is a landscape 16:9 video, the afternoon story
-# (2nd) is a 9:16 Short (guard job decides from how many went out today). By hand: pick formats yourself, or give
-# your own topic / script.
+# Scheduled and auto-triggered runs make a 9:16 Short in both slots (the former morning 16:9 upload got 0-43 views a
+# video against 100-1000 for the same stories as Shorts). By hand: pick formats yourself (landscape still available),
+# or give your own topic / script. The audience notes the Learn workflow writes (notes/story.md on the videos branch)
+# go into the story pick.
 
 on:
   schedule:
-    # 2 stories a day, due 7:30 am (landscape 16:9) and 3:30 pm IST (9:16 Short). GitHub delays or drops cron slots that sit on the hour / half
+    # 2 stories a day, due 7:30 am and 3:30 pm IST (both 9:16 Shorts). GitHub delays or drops cron slots that sit on the hour / half
     # hour, so every slot is on :17 / :47 and the workflow is tried every 30 minutes from 7:47 to 10:47 am and from
     # 3:47 to 5:47 pm. The guard job lets a slot work only while a story that is due by then is still missing
     # (DUE_UTC below), so the retries keep going until the story is published, never make a third story, and never
@@ -36,7 +37,7 @@ on:
         required: false
         type: string
       formats:
-        description: 'Manual runs: which video(s) to render: shorts = 9:16 only, landscape = 16:9 only, both (adds ~35 render minutes). Scheduled slots ignore this (morning = landscape, afternoon = shorts)'
+        description: 'Manual runs: which video(s) to render: shorts = 9:16 only, landscape = 16:9 only, both (adds ~35 render minutes). Scheduled slots ignore this (always shorts)'
         required: true
         type: choice
         default: shorts
@@ -130,12 +131,10 @@ jobs:
       - id: f
         name: Format for this slot
         run: |
-          # scheduled / auto: the 1st story of the day (nothing made yet) is the morning landscape video, the 2nd the
-          # afternoon Short; a dropped morning slot still makes the landscape first. ?formats=both from the external
-          # trigger adds the other format. Manual runs use the formats input.
+          # scheduled / auto: always a 9:16 Short (the morning 16:9 video got 0-43 views against 100-1000 for Shorts of the
+          # same stories). ?formats=both from the external trigger adds the landscape. Manual runs use the formats input.
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then f="${{ inputs.formats || 'shorts' }}"
           elif [ "${{ inputs.formats }}" = both ]; then f=both
-          elif [ "${{ steps.g.outputs.count }}" = "0" ]; then f=landscape
           else f=shorts; fi
           echo "formats=$f" >> "$GITHUB_OUTPUT"; echo "formats: $f (made today: ${{ steps.g.outputs.count || 'n/a' }})"
 
@@ -279,13 +278,17 @@ jobs:
             "https://api.github.com/repos/${{ github.repository }}/contents/videos.json?ref=videos" \
             && python -c "import json;d=json.load(open('site/videos.json'));print(len(d),'published');[print(' -',e.get('date',''),e.get('title','')) for e in d[:10]]" \
             || echo "no videos.json yet (first story)"
+          # audience notes from the Learn workflow (what worked on this channel lately); absent until its first run
+          curl -fsSL -o site/feedback.md -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/notes/story.md?ref=videos" \
+            && { echo "audience notes:"; cat site/feedback.md; } || echo "no audience notes yet (Learn workflow has not run)"
       - name: Pick the next story + write the narration (LLM)
         id: pick
         if: inputs.topic == '' && inputs.script == '' && inputs.script_file == ''
         run: |
           mkdir -p work
           python pipeline/folk/pick_story.py --out work --used site/videos.json --provider "${{ needs.precheck.outputs.provider }}" \
-            --model "${{ needs.precheck.outputs.model }}" --theme "$THEME" --notes "$NOTES"
+            --model "${{ needs.precheck.outputs.model }}" --theme "$THEME" --notes "$NOTES" --feedback site/feedback.md
         env:
           LLM_TIMEOUT: '120'
           THEME: ${{ inputs.theme }}
@@ -530,8 +533,8 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Uploads go to accounts allowed for group "story" (YT_USERn_FOR / IG_USERn_FOR secrets). Shorts -> YouTube + Instagram,
-  # landscape -> YouTube only. Which one runs follows the format decided by the guard job (scheduled: morning =
-  # landscape, afternoon = shorts; manual: the formats input).
+  # landscape -> YouTube only. Which one runs follows the format decided by the guard job (scheduled: always shorts;
+  # manual: the formats input).
   # Re-run by hand with the "Upload video" workflow and folder videos/<slug>-<run>.
   upload_shorts:
     name: Upload shorts

@@ -1,5 +1,7 @@
 # AI YouTube Channel
 
-GitHub Actions that make and post short videos by themselves, twice a day: a NotebookLM fact short, a folk-art story video and a stickman fact reel, uploaded to YouTube and Instagram, with a small dashboard that watches it all.
+GitHub Actions that make and post short videos by themselves: two NotebookLM fact Shorts and a Meta AI fact video a day on the fact channel, two folk-art story Shorts and a Meta AI mythology short a day on the story channel, uploaded to YouTube and Instagram. Every other day a Learn workflow reads the YouTube analytics and writes notes the next videos are planned with. A small dashboard watches it all and draws how every secret, workflow, output and channel connect.
 
 Docs: https://ai-yt-channel-dashboard.vercel.app/docs
+
+Local setup from scratch: `.\setup.ps1` (Windows) or `./setup.sh` (macOS / Linux); add `-Secrets secrets.env` / `--secrets secrets.env` to push a `NAME=value` file to the repo's Actions secrets with the gh CLI.

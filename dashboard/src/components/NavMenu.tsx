@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { FiActivity, FiBookOpen, FiGrid, FiKey, FiLogOut, FiMenu, FiX } from "react-icons/fi";
+import { FiActivity, FiBookOpen, FiGrid, FiKey, FiLogOut, FiMenu, FiShare2, FiX } from "react-icons/fi";
 import { logout } from "@/app/actions";
 import type { Session } from "@/lib/auth";
 
-export type Section = "board" | "runs" | "secrets" | "docs";
+export type Section = "board" | "runs" | "wiring" | "secrets" | "docs";
 
 const SECTIONS: { id: Section; href: string; label: string; Icon: typeof FiGrid }[] = [
   { id: "board", href: "/", label: "Board", Icon: FiGrid },
   { id: "runs", href: "/runs", label: "Runs", Icon: FiActivity },
+  { id: "wiring", href: "/wiring", label: "Wiring", Icon: FiShare2 },
   { id: "secrets", href: "/secrets", label: "Secrets", Icon: FiKey },
   { id: "docs", href: "/docs", label: "Docs", Icon: FiBookOpen },
 ];

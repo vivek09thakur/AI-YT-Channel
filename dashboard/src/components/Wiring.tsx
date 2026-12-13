@@ -1,0 +1,427 @@
+"use client";
+
+import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useNodesInitialized, useReactFlow, type Edge, type FitViewOptions } from "@xyflow/react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FiExternalLink, FiX } from "react-icons/fi";
+import type { AccountInfo } from "@/lib/state";
+import { CLUSTERS, EDGES, EDGE_WORDS, INPUTS, KIND_WORDS, OUTPUTS, WORKFLOW_NODES, familyMembers, type EdgeKind, type InputDef, type WiringEdge } from "@/lib/wiring";
+import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, OUT_H, WF_H, WF_W, wiringNodeTypes, type Presence, type WiringNode } from "./wiringNodes";
+
+export type WiringLive = { repo: string; secrets: string[]; variables: string[]; accounts: AccountInfo[] };
+
+const GAP_X = 170;
+const COL = { input: 0, flow: CL_W + GAP_X, out: CL_W + GAP_X + WF_W + GAP_X, channel: CL_W + GAP_X + WF_W + GAP_X + 240 + 150 };
+const CL_GAP = 16;
+const FIT: FitViewOptions = { padding: "3%", maxZoom: 1 };
+
+/** Workflows in canvas order: roughly next to the inputs they read, Learn and Upload in the middle where the loop closes. */
+const FLOW_ORDER = ["wf:nlm", "wf:story", "wf:stickman", "wf:prerun", "wf:fact", "wf:mythology", "wf:metaai", "wf:learn", "wf:upload", "wf:analytics", "wf:failure", "wf:cleanup", "wf:deploy", "wf:dashboard"];
+const OUT_ORDER = ["out:nlm", "out:videos", "out:stickman", "out:explainer", "out:mythology", "out:notes-nlm", "out:notes-story", "out:analytics", "out:issue", "out:site"];
+
+const EDGE_STYLE: Record<EdgeKind, { stroke: string; dash?: string; type: Edge["type"]; sourceHandle?: string; targetHandle?: string }> = {
+  reads: { stroke: "var(--color-edge)", type: "default", sourceHandle: "out", targetHandle: "in" },
+  writes: { stroke: "var(--color-leaf)", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
+  calls: { stroke: "var(--color-slate)", dash: "2 4", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
+  starts: { stroke: "var(--color-slate)", dash: "2 4", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
+  posts: { stroke: "var(--color-edge)", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
+  feedback: { stroke: "var(--color-sindoor)", dash: "6 5", type: "default", sourceHandle: "back", targetHandle: "fb" },
+  measures: { stroke: "var(--color-sky)", dash: "6 5", type: "default", sourceHandle: "back", targetHandle: "fb" },
+};
+
+const BACK_WORDS: Record<EdgeKind, string> = { reads: "reads", writes: "written by", calls: "called by", starts: "started by", posts: "receives from", feedback: "reads back", measures: "measured by" };
+
+type Focus = { kind: "node"; id: string } | { kind: "loop" } | null;
+
+const clusterId = (name: string) => `cluster:${name}`;
+
+function presenceOf(def: InputDef, secrets: Set<string>, variables: Set<string>, anyLlm: boolean): Presence {
+  if (def.env) return { state: "unknown", short: "Vercel", label: "set on Vercel, not visible from here" };
+  const names = def.type === "variable" ? variables : secrets;
+  const members = familyMembers(def, names);
+  if (def.name.includes("USERn")) {
+    const count = def.id === "YT_USERn_CLIENT" ? new Set(members.map((m) => m.replace(/_CLIENT_(ID|SECRET)$/, ""))).size : members.length;
+    if (count) return { state: "set", short: `${count} set`, label: `${count} account${count > 1 ? "s" : ""} have it` };
+    return def.optional ? { state: "unknown", short: "none", label: "no account has it (optional)" } : { state: "missing", short: "none", label: "no account has it" };
+  }
+  if (members.length) return { state: "set", short: "set", label: def.type === "variable" ? "variable is set" : "secret is set" };
+  if (def.oneOf === "llm") return anyLlm ? { state: "unknown", short: "not set", label: "not set; another LLM key is" } : { state: "missing", short: "missing", label: "no LLM key is set" };
+  return def.optional ? { state: "unknown", short: "not set", label: "not set (optional)" } : { state: "missing", short: "missing", label: "missing" };
+}
+
+function Refit({ container }: { container: React.RefObject<HTMLDivElement | null> }) {
+  const { fitView } = useReactFlow();
+  const ready = useNodesInitialized();
+  useEffect(() => {
+    if (!ready) return;
+    fitView(FIT);
+    const el = container.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => fitView(FIT));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ready, fitView, container]);
+  return null;
+}
+
+export function Wiring(props: { live: WiringLive }) {
+  return (
+    <ReactFlowProvider>
+      <WiringInner {...props} />
+    </ReactFlowProvider>
+  );
+}
+
+function WiringInner({ live }: { live: WiringLive }) {
+  const [focus, setFocus] = useState<Focus>(null);
+  const box = useRef<HTMLDivElement>(null);
+
+  // Static layout plus the live overlay. Inputs sit as chips inside one card per cluster; the card carries the edges,
+  // the chips carry the live state. `fine` keeps the per-input edges for the side panel and for highlighting.
+  const { baseNodes, fine, drawn, names, memberOf } = useMemo(() => {
+    const secrets = new Set(live.secrets);
+    const variables = new Set(live.variables);
+    const anyLlm = INPUTS.some((i) => i.oneOf === "llm" && secrets.has(i.name));
+    const nodes: WiringNode[] = [];
+    const names = new Map<string, string>();
+    const memberOf = new Map<string, string>();
+    const drawn: WiringEdge[] = [];
+
+    let y = 0;
+    for (const cluster of CLUSTERS) {
+      const items = INPUTS.filter((i) => i.cluster === cluster);
+      if (!items.length) continue;
+      const cid = clusterId(cluster);
+      const chips: WiringNode[] = [];
+      let row = 0;
+      let col = 0;
+      let set = 0;
+      let missing = 0;
+      for (const def of items) {
+        const span = def.name.length > 21 ? 2 : 1;
+        if (col + span > 3) {
+          row++;
+          col = 0;
+        }
+        const presence = presenceOf(def, secrets, variables, anyLlm);
+        if (presence.state === "set") set++;
+        if (presence.state === "missing") missing++;
+        chips.push({
+          id: def.id,
+          type: "secret",
+          parentId: cid,
+          extent: "parent",
+          position: { x: CL_PAD + col * (CHIP_W + CHIP_GAP), y: CL_HEAD + row * (CHIP_H + CHIP_GAP) },
+          style: { width: span * CHIP_W + (span - 1) * CHIP_GAP, height: CHIP_H },
+          data: { def, presence },
+          draggable: false,
+        });
+        names.set(def.id, def.name);
+        memberOf.set(def.id, cid);
+        col += span;
+        if (col >= 3) {
+          row++;
+          col = 0;
+        }
+      }
+      const rows = col === 0 ? row : row + 1;
+      const height = CL_HEAD + rows * (CHIP_H + CHIP_GAP) - CHIP_GAP + CL_PAD;
+      const env = items.every((i) => i.env);
+      const summary = env ? "set on Vercel" : missing ? `${missing} missing` : set === items.length ? "all set" : `${set} of ${items.length} set`;
+      nodes.push({ id: cid, type: "cluster", position: { x: COL.input, y }, style: { width: CL_W, height }, data: { word: cluster, summary }, draggable: false });
+      names.set(cid, cluster);
+      nodes.push(...chips);
+
+      const targets = new Map<string, number>();
+      for (const e of EDGES) if (memberOf.get(e.from) === cid) targets.set(e.to, (targets.get(e.to) ?? 0) + 1);
+      for (const [to, n] of targets) drawn.push({ from: cid, to, kind: "reads", note: n === items.length ? "all of them" : `${n} of ${items.length}` });
+
+      y += height + CL_GAP;
+    }
+    const height = y - CL_GAP;
+
+    const spread = (n: number, h: number) => {
+      const step = n > 1 ? (height - h) / (n - 1) : 0;
+      return (i: number) => (n > 1 ? Math.round(i * step) : Math.round((height - h) / 2));
+    };
+
+    const flows = FLOW_ORDER.map((id) => WORKFLOW_NODES.find((w) => w.id === id)!);
+    const fy = spread(flows.length, WF_H);
+    flows.forEach((def, i) => {
+      nodes.push({ id: def.id, type: "flow", position: { x: COL.flow, y: fy(i) }, data: { def }, draggable: false });
+      names.set(def.id, def.name);
+    });
+
+    const outs = OUT_ORDER.map((id) => OUTPUTS.find((o) => o.id === id)!);
+    const oy = spread(outs.length, OUT_H);
+    outs.forEach((def, i) => {
+      nodes.push({ id: def.id, type: "out", position: { x: COL.out, y: oy(i) }, data: { def }, draggable: false });
+      names.set(def.id, def.name);
+    });
+
+    const fine: WiringEdge[] = [...EDGES];
+    for (const e of EDGES) if (!memberOf.has(e.from)) drawn.push(e);
+
+    const accounts = [...live.accounts].sort((a, b) => (a.platform === b.platform ? a.key.localeCompare(b.key, undefined, { numeric: true }) : a.platform === "youtube" ? -1 : 1));
+    if (accounts.length) {
+      const cy = spread(accounts.length, CH_H);
+      accounts.forEach((acc, i) => {
+        const id = `ch:${acc.key}`;
+        const groups = acc.for === null ? "not linked yet" : acc.for.length === 0 ? "every group" : acc.for.join(", ");
+        nodes.push({ id, type: "channel", position: { x: COL.channel, y: cy(i) }, data: { key: acc.key, name: acc.name, platform: acc.platform, configured: acc.configured, groups }, draggable: false });
+        names.set(id, acc.name);
+        const post: WiringEdge = { from: "wf:upload", to: id, kind: "posts", note: acc.for && acc.for.length ? `videos of ${acc.for.join(", ")}` : "videos of every group" };
+        fine.push(post);
+        drawn.push(post);
+        if (acc.platform === "youtube") {
+          const m1: WiringEdge = { from: id, to: "wf:learn", kind: "measures", note: "views, watch time, retention per video" };
+          const m2: WiringEdge = { from: id, to: "wf:analytics", kind: "measures" };
+          fine.push(m1, m2);
+          drawn.push(m1, m2);
+        }
+      });
+    } else {
+      nodes.push({ id: "label:channels", type: "label", position: { x: COL.channel, y: Math.round(height / 2) - 20 }, data: { word: "No upload account yet", hint: "Add YT_USER1_* or IG_USER1_* secrets" }, draggable: false, selectable: false, focusable: false });
+    }
+
+    return { baseNodes: nodes, fine, drawn, names, memberOf };
+  }, [live]);
+
+  // What the current focus lights up: the selected node with its neighbours, or the whole feedback loop.
+  const lit = useMemo(() => {
+    if (!focus) return null;
+    const nodes = new Set<string>();
+    if (focus.kind === "node") {
+      const id = focus.id;
+      nodes.add(id);
+      const members = id.startsWith("cluster:") ? [...memberOf].filter(([, c]) => c === id).map(([m]) => m) : [id];
+      for (const m of members) {
+        nodes.add(m);
+        for (const e of fine) {
+          if (e.from === m) nodes.add(e.to);
+          if (e.to === m) nodes.add(e.from);
+        }
+      }
+      for (const n of [...nodes]) {
+        const c = memberOf.get(n);
+        if (c) nodes.add(c);
+      }
+    } else {
+      const gens = new Set(["wf:nlm", "wf:story", "wf:fact", "wf:mythology"]);
+      for (const e of fine) {
+        const inLoop =
+          (e.from === "wf:learn" && e.to.startsWith("out:notes")) ||
+          (e.from.startsWith("out:notes") && (gens.has(e.to) || e.to === "wf:learn")) ||
+          (gens.has(e.from) && e.to === "wf:upload") ||
+          (e.from === "wf:upload" && e.kind === "posts") ||
+          (e.kind === "measures" && e.to === "wf:learn") ||
+          (e.from.startsWith("META_AI_") && e.to === "wf:learn");
+        if (inLoop) {
+          nodes.add(e.from);
+          nodes.add(e.to);
+        }
+      }
+      for (const n of [...nodes]) {
+        const c = memberOf.get(n);
+        if (c) nodes.add(c);
+      }
+    }
+    const anchor = focus.kind === "node" ? (memberOf.get(focus.id) ?? focus.id) : null;
+    const edges = new Set<number>();
+    drawn.forEach((e, i) => {
+      if (!nodes.has(e.from) || !nodes.has(e.to)) return;
+      if (anchor && e.from !== anchor && e.to !== anchor) return;
+      if (!anchor && !(e.kind === "feedback" || e.kind === "measures" || e.kind === "posts" || e.kind === "calls" || (e.kind === "writes" && e.from === "wf:learn") || (e.kind === "reads" && e.to === "wf:learn"))) return;
+      edges.add(i);
+    });
+    return { nodes, edges };
+  }, [focus, fine, drawn, memberOf]);
+
+  const nodes = useMemo<WiringNode[]>(
+    () =>
+      baseNodes.map((n) => {
+        if (n.type === "label") return n;
+        const dim = lit ? (lit.nodes.has(n.id) ? "is-lit" : "is-dim") : "";
+        const picked = focus?.kind === "node" && focus.id === n.id;
+        return { ...n, className: [dim, picked ? "is-picked" : ""].filter(Boolean).join(" ") || undefined };
+      }),
+    [baseNodes, lit, focus],
+  );
+
+  const edges = useMemo<Edge[]>(
+    () =>
+      drawn.map((e, i) => {
+        const s = EDGE_STYLE[e.kind];
+        const on = lit ? lit.edges.has(i) : false;
+        const off = lit ? !on : false;
+        return {
+          id: `e${i}`,
+          source: e.from,
+          target: e.to,
+          sourceHandle: s.sourceHandle,
+          targetHandle: s.targetHandle,
+          type: s.type,
+          pathOptions: s.type === "smoothstep" ? { borderRadius: 12 } : undefined,
+          zIndex: on ? 10 : 0,
+          style: { stroke: s.stroke, strokeDasharray: s.dash, strokeWidth: on ? 2 : 1.25, opacity: off ? 0.06 : on ? 1 : e.kind === "reads" ? 0.45 : 0.7 },
+        } as Edge;
+      }),
+    [drawn, lit],
+  );
+
+  const pick = useCallback((id: string) => setFocus((f) => (f?.kind === "node" && f.id === id ? null : { kind: "node", id })), []);
+
+  const selected = focus?.kind === "node" ? focus.id : null;
+  const selNode = selected ? baseNodes.find((n) => n.id === selected) : null;
+
+  const detail = useMemo(() => {
+    if (!selected) return null;
+    const groups = new Map<string, { id: string; name: string; note?: string }[]>();
+    const add = (word: string, id: string, note?: string) => {
+      const list = groups.get(word) ?? [];
+      if (!list.some((x) => x.id === id)) list.push({ id, name: names.get(id) ?? id, note });
+      groups.set(word, list);
+    };
+    if (selected.startsWith("cluster:")) {
+      for (const [m, c] of memberOf) if (c === selected) add("contains", m);
+      for (const e of drawn) if (e.from === selected) add(EDGE_WORDS[e.kind], e.to, e.note);
+      return groups;
+    }
+    for (const e of fine) {
+      if (e.from === selected) add(EDGE_WORDS[e.kind], e.to, e.note);
+      else if (e.to === selected) add(BACK_WORDS[e.kind], e.from, e.note);
+    }
+    return groups;
+  }, [selected, fine, drawn, names, memberOf]);
+
+  const settings = `https://github.com/${live.repo}/settings/secrets/actions`;
+  const variablesUrl = `https://github.com/${live.repo}/settings/variables/actions`;
+
+  return (
+    <div className="flex-1 min-h-0 flex flex-col">
+      <div className="wire-bar" role="group" aria-label="Legend">
+        <button type="button" className={`btn ${focus?.kind === "loop" ? "btn-primary" : ""}`} aria-pressed={focus?.kind === "loop"} onClick={() => setFocus((f) => (f?.kind === "loop" ? null : { kind: "loop" }))}>
+          Show the feedback loop
+        </button>
+        <ul className="wire-keys">
+          <li>
+            <i style={{ borderColor: "var(--color-edge)" }} /> read by
+          </li>
+          <li>
+            <i style={{ borderColor: "var(--color-leaf)" }} /> writes
+          </li>
+          <li>
+            <i style={{ borderColor: "var(--color-slate)", borderStyle: "dotted" }} /> calls or starts
+          </li>
+          <li>
+            <i style={{ borderColor: "var(--color-sindoor)", borderStyle: "dashed" }} /> read back
+          </li>
+          <li>
+            <i style={{ borderColor: "var(--color-sky)", borderStyle: "dashed" }} /> measured
+          </li>
+        </ul>
+      </div>
+      <div ref={box} className="relative flex-1 min-h-[420px]">
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={wiringNodeTypes}
+          fitView
+          fitViewOptions={FIT}
+          minZoom={0.2}
+          maxZoom={1.6}
+          nodesConnectable={false}
+          nodesDraggable={false}
+          edgesFocusable={false}
+          elementsSelectable={false}
+          nodesFocusable
+          panOnScroll
+          onNodeClick={(_, node) => pick(node.id)}
+          onPaneClick={() => setFocus(null)}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            const el = (e.target as HTMLElement).closest<HTMLElement>("[data-id]");
+            if (!el) return;
+            e.preventDefault();
+            pick(el.dataset.id!);
+          }}
+        >
+          <Background variant={BackgroundVariant.Lines} gap={14} lineWidth={1} />
+          <Refit container={box} />
+        </ReactFlow>
+
+        {selNode && detail && (
+        <aside className="wire-panel" aria-label="Connections">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-[16px] leading-6 break-words">{names.get(selNode.id)}</h2>
+              <p className="text-[12px] text-slate">
+                {selNode.type === "cluster" && selNode.data.summary}
+                {selNode.type === "secret" && `${selNode.data.def.env ? "Vercel environment variable" : selNode.data.def.type === "variable" ? "repository variable" : "repository secret"}, ${selNode.data.presence.label}`}
+                {selNode.type === "flow" && KIND_WORDS[selNode.data.def.kind]}
+                {selNode.type === "out" && selNode.data.def.place}
+                {selNode.type === "channel" && `${selNode.data.platform === "youtube" ? "YouTube channel" : "Instagram account"}, ${selNode.data.configured ? "ready" : "secrets missing"}`}
+              </p>
+            </div>
+            <button type="button" className="btn btn-quiet btn-icon" aria-label="Close" onClick={() => setFocus(null)}>
+              <FiX aria-hidden />
+            </button>
+          </div>
+          <p className="text-[13px] text-ink-soft mt-2">
+            {selNode.type === "secret" && selNode.data.def.what}
+            {selNode.type === "flow" && `${selNode.data.def.what}. ${selNode.data.def.when}.`}
+            {selNode.type === "out" && selNode.data.def.what}
+            {selNode.type === "channel" && `Gets ${selNode.data.groups === "every group" ? "videos of every group" : selNode.data.groups === "not linked yet" ? "nothing recorded yet" : `the ${selNode.data.groups} videos`}.`}
+          </p>
+          <div className="flex flex-wrap gap-2 mt-3 text-[13px]">
+            {(selNode.type === "cluster" || (selNode.type === "secret" && !selNode.data.def.env)) && (
+              <a className="btn" href={selNode.type === "secret" && selNode.data.def.type === "variable" ? variablesUrl : settings} target="_blank" rel="noreferrer">
+                GitHub settings <FiExternalLink aria-hidden />
+              </a>
+            )}
+            {selNode.type === "secret" && selNode.data.def.link && (
+              <a className="btn btn-quiet" href={selNode.data.def.link} target="_blank" rel="noreferrer">
+                Where to get it <FiExternalLink aria-hidden />
+              </a>
+            )}
+            {selNode.type === "flow" && selNode.data.def.kind !== "service" && (
+              <>
+                <a className="btn" href={`https://github.com/${live.repo}/actions/workflows/${selNode.data.def.file}`} target="_blank" rel="noreferrer">
+                  Runs <FiExternalLink aria-hidden />
+                </a>
+                <a className="btn btn-quiet" href={`https://github.com/${live.repo}/blob/main/.github/workflows/${selNode.data.def.file}`} target="_blank" rel="noreferrer">
+                  Workflow file <FiExternalLink aria-hidden />
+                </a>
+              </>
+            )}
+            {selNode.type === "out" && selNode.data.def.place === "videos branch" && (
+              <a className="btn" href={`https://github.com/${live.repo}/tree/videos`} target="_blank" rel="noreferrer">
+                videos branch <FiExternalLink aria-hidden />
+              </a>
+            )}
+            {selNode.type === "channel" && (
+              <a className="btn" href={`/secrets#${selNode.data.key}`}>
+                Its secrets
+              </a>
+            )}
+          </div>
+          {[...detail.entries()].map(([word, list]) => (
+            <section key={word} className="mt-4">
+              <h3 className="text-[12px] text-slate mb-1">{word}</h3>
+              <ul className="divide-y divide-line-soft">
+                {list.map((it) => (
+                  <li key={it.id + word}>
+                    <button type="button" className="wire-link" onClick={() => setFocus({ kind: "node", id: it.id })}>
+                      <span>{it.name}</span>
+                      {it.note && <span className="text-[12px] text-slate">{it.note}</span>}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </aside>
+      )}
+      </div>
+    </div>
+  );
+}

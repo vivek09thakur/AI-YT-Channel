@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Pick the next folk-art story and write its 60-80 second narration, looking at what was published before.
+"""Pick the next folk-art story and write its 45-60 second narration, looking at what was published before.
 
 usage: pick_story.py --out work [--used site/videos.json] [--provider auto --model X] [--theme "Ramayana"] [--notes "..."]
+                     [--feedback notes/story.md]
 
 Reads the videos-branch index (title / topic / date of every published story, newest first) and asks the LLM for the next
 subject: always a self-contained episode a first-time viewer can follow (never a saga continuation or a numbered part),
-from a tradition not covered lately, told as a cinematic narration of 120-170 words (about 60-80 seconds; the channel's
-best-performing Shorts ran 70-90 s). A subject that repeats or nearly repeats a published title is rejected and the LLM is
-asked again (pipeline/dedupe.py). Writes <out>/script.txt and <out>/pick.json and puts topic / notes into $GITHUB_OUTPUT.
-Exit 1 when no LLM could produce a usable script (nothing to render then).
+from a tradition not covered lately, told as a cinematic narration of 95-135 words (about 45-60 seconds: on this channel
+60-69 s Shorts kept a median 182 views and 80 s+ ones 99, so shorter wins). --feedback is the audience-notes file the
+Learn workflow writes from YouTube analytics (what worked lately); it goes into the prompt as is. A subject that repeats
+or nearly repeats a published title is rejected and the LLM is asked again (pipeline/dedupe.py). Writes <out>/script.txt
+and <out>/pick.json and puts topic / notes into $GITHUB_OUTPUT. Exit 1 when no LLM could produce a usable script.
 """
 import argparse, json, os, re, sys
 from pathlib import Path
@@ -18,20 +20,21 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / 'notebooklm'))
 from generate_story import DEFAULT_MODEL, call_with_fallback  # noqa: E402
 from make_meta import parse_answer  # noqa: E402
+import feedback  # noqa: E402
 from dedupe import find_duplicate, load_index  # noqa: E402
 
-WORDS = (120, 170)  # 60-80 s at a cinematic pace; viewers of this channel stay ~25 s, so a shorter video keeps a bigger share
+WORDS = (95, 135)  # 45-60 s at a cinematic pace: 60-69 s Shorts kept a median 182 views on this channel, 80 s+ ones 99
 TRADITIONS = ['Ramayana', 'Mahabharata', 'Shiva Purana', 'Devi Bhagavata / Durga', 'Vishnu avatars (Dashavatara)',
               'Krishna and the Bhagavata', 'Ganesha and Kartikeya tales', 'Panchatantra and Jataka fables',
               'Regional folk tales (Bengal, Rajasthan, Kerala, Tamil, Himalayan)', 'Hanuman tales',
               'Rivers, mountains and sacred places (Ganga, Kailash, Varanasi)', 'Festivals and their origin stories']
 SYSTEM = ('You are the head writer of a faceless YouTube Shorts channel that tells Indian mythology and folk tales as '
-          '60-80 second animated folk-art films. Reply with ONE JSON object only, no markdown fences.')
+          '45-60 second animated folk-art films. Reply with ONE JSON object only, no markdown fences.')
 PROMPT = '''Already published (newest first):
 {history}
 
 Traditions to rotate through: {traditions}
-{theme}{notes}
+{theme}{notes}{feedback}
 Choose the NEXT story. Rules:
 - Every video stands alone. Shorts are shown to people who have never seen the channel, so pick ONE self-contained
   episode with a beginning, a turning point and an ending. Never continue a saga, never write a part / chapter / episode
@@ -41,7 +44,7 @@ Choose the NEXT story. Rules:
 - Prefer the moments people wonder and argue about: a mistake, a curse, a boon, a promise, a hidden reason, a little-known
   detail of a famous event. 2-4 characters, visually strong.
 - Write the narration: {lo}-{hi} words, present tense, cinematic, short sentences, dramatic pauses with "...", no
-  stage directions, no hashtags, no title inside it. Separate paragraphs (scenes) with a blank line; 4-7 paragraphs.
+  stage directions, no hashtags, no title inside it. Separate paragraphs (scenes) with a blank line; 4-6 paragraphs.
   The first line must make a stranger stay: a question, a contradiction or the stake, not a date or an introduction.
   Close with the moral or the twist.
 - Title: under 60 characters, a curiosity hook that still names the character and the event, for example
@@ -93,6 +96,7 @@ def main():
     ap.add_argument('--model', default='')
     ap.add_argument('--theme', default='', help='steer the pick toward a tradition or a subject, e.g. "Ramayana" or "Hanuman"')
     ap.add_argument('--notes', default='')
+    ap.add_argument('--feedback', default='', help='audience-notes file from the Learn workflow (notes/story.md)')
     ap.add_argument('--attempts', type=int, default=5)
     a = ap.parse_args()
 
@@ -103,7 +107,9 @@ def main():
     prompt = PROMPT.format(history='\n'.join(history) or '- (nothing yet - this is the first story)',
                            traditions=', '.join(TRADITIONS),
                            theme=f'Requested theme for this one: {a.theme}\n' if a.theme else '',
-                           notes=f'Extra notes: {a.notes}\n' if a.notes else '', lo=WORDS[0], hi=WORDS[1])
+                           notes=f'Extra notes: {a.notes}\n' if a.notes else '',
+                           feedback=feedback.block(a.feedback, 'choosing the story and writing it'),
+                           lo=WORDS[0], hi=WORDS[1])
     messages = [{'role': 'user', 'content': prompt}]
     ans = {}
     for i in range(1, a.attempts + 1):

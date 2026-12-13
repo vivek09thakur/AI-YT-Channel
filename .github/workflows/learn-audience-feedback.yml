@@ -1,0 +1,149 @@
+name: Learn - Audience feedback
+
+# Every other day: reads what the videos did on every configured YouTube channel (pipeline/yt_analytics.py), works out
+# per upload group what got views and what did not (pipeline/learn_feedback.py: format, length, pipeline, genre,
+# uploads per day, best and worst titles) and lets Meta AI (the free meta.ai browser session, no LLM tokens) write a
+# short page of notes for the writers. The notes land on the videos branch as notes/story.md (IExplainHinduism:
+# folk-art story + mythology workflows) and notes/nlm.md (Crocodile Explains: NotebookLM + fact workflows); every
+# generation workflow downloads its file and puts it into the topic / script prompt (pipeline/feedback.py). When Meta
+# AI is unavailable the notes are rule-based, so a note file is always written. Full numbers in notes/<group>.json and
+# a dated copy under notes/history/. Needs: the YouTube upload secrets (public counts; watch time / retention /
+# traffic sources once the YouTube Analytics API is enabled on the OAuth client's Google Cloud project) and the Meta AI
+# cookies (META_AI_DATR + META_AI_ECTO_1_SESS, optional META_AI_ABRA_SESS). ~6 minutes with Meta AI, 1 without.
+
+on:
+  schedule:
+    - cron: '23 22 */2 * *'   # 3:53 am IST every other day, before the day's first generation slots (7 am IST)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Analytics period in days, ending yesterday (0 = since the first upload)'
+        type: number
+        default: 28
+      videos:
+        description: 'Latest uploads to look at per channel'
+        type: number
+        default: 60
+      use_meta:
+        description: 'Let Meta AI write the notes (off = rule-based notes only, no browser, 1 minute)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: learn-feedback
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: '1'
+  USE_META: ${{ (github.event_name == 'schedule' || inputs.use_meta == true) && '1' || '' }}
+
+jobs:
+  learn:
+    name: Analytics -> audience notes
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        if: env.USE_META == '1'
+        with: { node-version: '20' }
+
+      - name: Install the Meta AI stack (metaai-sdk + agent-browser with its Chrome)
+        if: env.USE_META == '1'
+        run: |
+          pip install -q -r pipeline/metaai/requirements.txt
+          npm install -g --silent agent-browser@0.45.0
+          agent-browser install --with-deps
+          agent-browser --version
+
+      - name: Query YouTube (Data API counts + Analytics API when enabled)
+        run: python pipeline/yt_analytics.py --days "${DAYS:-28}" --videos "${VIDEOS:-60}" --out analytics
+        env:
+          DAYS: ${{ inputs.days }}
+          VIDEOS: ${{ inputs.videos }}
+          # named secrets only, never the whole secrets context (same block as upload-video.yml, YouTube part)
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_FOR: ${{ secrets.YT_FOR }}
+          YT_ACCOUNTS_JSON: ${{ secrets.YT_ACCOUNTS_JSON }}
+          YT_USER1_REFRESH_TOKEN: ${{ secrets.YT_USER1_REFRESH_TOKEN }}
+          YT_USER1_CLIENT_ID: ${{ secrets.YT_USER1_CLIENT_ID }}
+          YT_USER1_CLIENT_SECRET: ${{ secrets.YT_USER1_CLIENT_SECRET }}
+          YT_USER1_FOR: ${{ secrets.YT_USER1_FOR }}
+          YT_USER1_NAME: ${{ secrets.YT_USER1_NAME }}
+          YT_USER2_REFRESH_TOKEN: ${{ secrets.YT_USER2_REFRESH_TOKEN }}
+          YT_USER2_CLIENT_ID: ${{ secrets.YT_USER2_CLIENT_ID }}
+          YT_USER2_CLIENT_SECRET: ${{ secrets.YT_USER2_CLIENT_SECRET }}
+          YT_USER2_FOR: ${{ secrets.YT_USER2_FOR }}
+          YT_USER2_NAME: ${{ secrets.YT_USER2_NAME }}
+          YT_USER3_REFRESH_TOKEN: ${{ secrets.YT_USER3_REFRESH_TOKEN }}
+          YT_USER3_CLIENT_ID: ${{ secrets.YT_USER3_CLIENT_ID }}
+          YT_USER3_CLIENT_SECRET: ${{ secrets.YT_USER3_CLIENT_SECRET }}
+          YT_USER3_FOR: ${{ secrets.YT_USER3_FOR }}
+          YT_USER3_NAME: ${{ secrets.YT_USER3_NAME }}
+          YT_USER4_REFRESH_TOKEN: ${{ secrets.YT_USER4_REFRESH_TOKEN }}
+          YT_USER4_CLIENT_ID: ${{ secrets.YT_USER4_CLIENT_ID }}
+          YT_USER4_CLIENT_SECRET: ${{ secrets.YT_USER4_CLIENT_SECRET }}
+          YT_USER4_FOR: ${{ secrets.YT_USER4_FOR }}
+          YT_USER4_NAME: ${{ secrets.YT_USER4_NAME }}
+          YT_USER5_REFRESH_TOKEN: ${{ secrets.YT_USER5_REFRESH_TOKEN }}
+          YT_USER5_CLIENT_ID: ${{ secrets.YT_USER5_CLIENT_ID }}
+          YT_USER5_CLIENT_SECRET: ${{ secrets.YT_USER5_CLIENT_SECRET }}
+          YT_USER5_FOR: ${{ secrets.YT_USER5_FOR }}
+          YT_USER5_NAME: ${{ secrets.YT_USER5_NAME }}
+
+      - name: Checkout videos branch (indexes + the previous notes)
+        run: |
+          git clone --depth 1 --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site 2>/dev/null \
+            || { git init site && cd site && git checkout -b videos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+          ls site/*.json 2>/dev/null || echo "no indexes yet"
+          if [ -d site/notes ]; then echo "previous notes:"; ls -la site/notes; else echo "first run: no previous notes"; fi
+
+      - name: Write the audience notes
+        run: |
+          python pipeline/learn_feedback.py --analytics analytics --indexes site --previous site/notes --out notes \
+            --repo "${{ github.repository }}" $( [ "$USE_META" = 1 ] || echo --no-meta )
+        env:
+          META_AI_DATR: ${{ secrets.META_AI_DATR }}
+          META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+          META_AI_ABRA_SESS: ${{ secrets.META_AI_ABRA_SESS }}
+
+      - name: Stop the browser
+        if: always()
+        run: agent-browser --session metaai close 2>/dev/null || true
+
+      - name: Publish notes to the videos branch
+        run: |
+          ls notes/*.md >/dev/null 2>&1 || { echo "::warning::no notes written (too few videos yet); nothing to publish"; exit 0; }
+          mkdir -p site/notes/history
+          cp notes/*.md notes/*.json site/notes/ && cp notes/history/* site/notes/history/
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A notes
+          git diff --cached --quiet && { echo "notes unchanged"; exit 0; }
+          git commit -q -m "notes: audience feedback $(date -u +%F)"
+          # a generation workflow may publish to the videos branch at the same time
+          ok=0
+          for i in 1 2 3; do
+            if timeout 120 git push origin videos; then ok=1; break; fi
+            git pull --rebase origin videos || true; sleep 5
+          done
+          test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
+          echo "published: https://github.com/${{ github.repository }}/tree/videos/notes"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audience-notes
+          path: |
+            notes
+            analytics
+          retention-days: 30
+          if-no-files-found: ignore

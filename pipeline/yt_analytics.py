@@ -138,8 +138,8 @@ def analyse(acc, days, max_videos):
     end = (date.today() - timedelta(days=1)).isoformat()
     first = min((v['published'] for v in videos), default=end)
     start = max(first, (date.today() - timedelta(days=days)).isoformat()) if days else first
-    info.update({'account': acc['name'], 'label': acc['label'], 'start': start, 'end': end, 'sources': [], 'daily': [],
-                 'generated': datetime.now(timezone.utc).isoformat(timespec='minutes')})
+    info.update({'account': acc['name'], 'label': acc['label'], 'groups': sorted(acc.get('for') or []), 'start': start, 'end': end,
+                 'sources': [], 'daily': [], 'generated': datetime.now(timezone.utc).isoformat(timespec='minutes')})
     for v in videos:
         v.update({'views': 0, 'minutes': 0, 'avg_view': 0, 'pct_viewed': 0, 'likes': 0, 'shares': 0, 'comments': 0, 'subs': 0, 'retention': None})
     try:
