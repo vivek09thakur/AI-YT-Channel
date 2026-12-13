@@ -9,15 +9,17 @@
  "works": [
   "Physics everyday questions lead: median 312 views over 7 videos, best 916 views.",
   "60-69s Shorts lead: median 108.5 views vs 65.0 for 70-79s, best 405 views.",
-  "9:16 Shorts crush 16:9: median 60.0 views vs 2 views for landscape.",
-  "1-2 uploads per day beat 3+: median 72.0 views vs 43.5 views.",
-  "Space can spike: top video 1150 views, 143.8/day, 71s, space topic."
+  "9:16 Shorts beat 16:9: median 60.0 views vs 2 views for landscape.",
+  "1-2 uploads per day beat 3+: median 72.0 views vs 44.0 views.",
+  "Space can spike: top video 1150 views, 143.8/day, 71s, space topic.",
+  "NotebookLM fact pipeline carries winners: 35 videos, median 61 views, best 1150 views."
  ],
  "avoid": [
-  "16:9 landscape: 3 videos, median 2 views; all 3 worst videos include landscape.",
+  "16:9 landscape: 3 videos, median 2 views; 3 of 7 worst videos are landscape.",
   "Science genre is weak: median 37.0 views over 8 videos, best only 158.",
   "AI genre is flat: median 61 views over 5 videos, best only 75.",
-  "80s-plus videos fade: median 38.5 views over 6 videos, best 215."
+  "80s-plus videos fade: median 38.5 views over 6 videos, best 215.",
+  "Data is thin on Meta-AI explainer: only 2 videos, median 49.0 views, best 50."
  ],
  "titles": [
   "Winners ask Why Do / Why Does / How Do with a concrete puzzle.",
@@ -26,18 +28,18 @@
   "Example: Why Do Bike Gears Make Climbing Hills So Easy? got 405 views."
  ],
  "next_topics": [
-  "Why Do Bicycle Wheels Stay Upright When You Ride Fast?",
-  "Why Does a Boomerang Come Back Instead of Flying Straight?",
-  "How Do Magnets Push Without Touching Anything?",
-  "Why Does Ice Float While Most Solids Sink?",
-  "Why Do Roller Coasters Not Fall Off Upside Down?",
-  "How Does a Helicopter Stay Still in the Air?"
+  "Why Does a Spinning Coin Stand Up Before It Falls?",
+  "Why Do Hot Air Balloons Rise Without an Engine?",
+  "How Does a Thermos Keep Drinks Hot and Cold?",
+  "Why Do Bridges Not Collapse Under Heavy Traffic?",
+  "Why Does a Paper Plane Stay in the Air?",
+  "How Do Noise-Cancelling Headphones Silence Sound?"
  ],
  "length": "Aim for 60-69 seconds: median 108.5 views, higher than 65.0 for 70-79s and 38.5 for 80s-plus.",
- "summary": "Make 60-69s vertical physics puzzles with Why Do hooks, 1-2 per day, and stop posting landscape.",
+ "summary": "Lead with everyday physics puzzles in 60-69s vertical Shorts, 1-2 per day, and avoid science, AI, landscape, and 80s-plus videos.",
  "digest": {
   "period": "2026-11-21 to 2026-12-11",
-  "has_retention": false,
+  "has_retention": true,
   "format": {
    "16:9 landscape": {
     "n": 3,
@@ -73,7 +75,7 @@
   "pipeline": {
    "Meta-AI explainer": {
     "n": 2,
-    "median_views": 48.5,
+    "median_views": 49.0,
     "best": 50
    },
    "NotebookLM fact": {
@@ -121,7 +123,7 @@
    },
    "3+ uploads that day": {
     "n": 14,
-    "median_views": 43.5
+    "median_views": 44.0
    }
   }
  },
@@ -199,5 +201,5 @@
    "seconds": 86
   }
  ],
- "generated": "2026-12-13T14:46+00:00"
+ "generated": "2026-12-13T15:49+00:00"
 }
