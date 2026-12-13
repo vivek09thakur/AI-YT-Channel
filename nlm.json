@@ -1,5 +1,18 @@
 [
  {
+  "dir": "nlm/why-planets-are-spherical-instead-of-cub-121",
+  "slug": "why-planets-are-spherical-instead-of-cub",
+  "run": "121",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49094155656",
+  "title": "Why aren't any planets shaped like cubes?",
+  "topic": "Why planets are spherical instead of cubic",
+  "genre": "space",
+  "format": "brief",
+  "duration": 65.958333,
+  "date": "2026-12-13",
+  "reel_bytes": 3279137
+ },
+ {
   "dir": "nlm/how-rfid-chips-work-without-a-battery-120",
   "slug": "how-rfid-chips-work-without-a-battery",
   "run": "120",
