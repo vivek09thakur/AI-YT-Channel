@@ -1,0 +1,876 @@
+{
+ "fps": 30,
+ "duration": 67.32,
+ "total_frames": 2020,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Two divine brothers are offered",
+   "t0": 0.8,
+   "t1": 2.58,
+   "f0": 24,
+   "f1": 77,
+   "words": [
+    {
+     "w": "Two",
+     "f": 24
+    },
+    {
+     "w": "divine",
+     "f": 30
+    },
+    {
+     "w": "brothers",
+     "f": 42
+    },
+    {
+     "w": "are",
+     "f": 58
+    },
+    {
+     "w": "offered",
+     "f": 64
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "a golden fruit of supreme wisdom.",
+   "t0": 2.58,
+   "t1": 4.36,
+   "f0": 77,
+   "f1": 131,
+   "words": [
+    {
+     "w": "a",
+     "f": 77
+    },
+    {
+     "w": "golden",
+     "f": 79
+    },
+    {
+     "w": "fruit",
+     "f": 91
+    },
+    {
+     "w": "of",
+     "f": 101
+    },
+    {
+     "w": "supreme",
+     "f": 105
+    },
+    {
+     "w": "wisdom.",
+     "f": 119
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "But only the one who circles",
+   "t0": 4.91,
+   "t1": 6.459,
+   "f0": 147,
+   "f1": 194,
+   "words": [
+    {
+     "w": "But",
+     "f": 147
+    },
+    {
+     "w": "only",
+     "f": 153
+    },
+    {
+     "w": "the",
+     "f": 161
+    },
+    {
+     "w": "one",
+     "f": 168
+    },
+    {
+     "w": "who",
+     "f": 174
+    },
+    {
+     "w": "circles",
+     "f": 180
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "the universe first can taste it.",
+   "t0": 6.459,
+   "t1": 8.21,
+   "f0": 194,
+   "f1": 246,
+   "words": [
+    {
+     "w": "the",
+     "f": 194
+    },
+    {
+     "w": "universe",
+     "f": 200
+    },
+    {
+     "w": "first",
+     "f": 216
+    },
+    {
+     "w": "can",
+     "f": 226
+    },
+    {
+     "w": "taste",
+     "f": 232
+    },
+    {
+     "w": "it.",
+     "f": 242
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "Kartikeya does not hesitate.",
+   "t0": 9.31,
+   "t1": 11.07,
+   "f0": 279,
+   "f1": 332,
+   "words": [
+    {
+     "w": "Kartikeya",
+     "f": 279
+    },
+    {
+     "w": "does",
+     "f": 299
+    },
+    {
+     "w": "not",
+     "f": 308
+    },
+    {
+     "w": "hesitate.",
+     "f": 314
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "He leaps onto his swift peacock",
+   "t0": 11.62,
+   "t1": 13.613,
+   "f0": 349,
+   "f1": 408,
+   "words": [
+    {
+     "w": "He",
+     "f": 349
+    },
+    {
+     "w": "leaps",
+     "f": 353
+    },
+    {
+     "w": "onto",
+     "f": 365
+    },
+    {
+     "w": "his",
+     "f": 374
+    },
+    {
+     "w": "swift",
+     "f": 381
+    },
+    {
+     "w": "peacock",
+     "f": 392
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "and blazes across the cosmos,",
+   "t0": 13.613,
+   "t1": 15.453,
+   "f0": 408,
+   "f1": 464,
+   "words": [
+    {
+     "w": "and",
+     "f": 408
+    },
+    {
+     "w": "blazes",
+     "f": 415
+    },
+    {
+     "w": "across",
+     "f": 429
+    },
+    {
+     "w": "the",
+     "f": 443
+    },
+    {
+     "w": "cosmos,",
+     "f": 450
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "racing past stars and oceans",
+   "t0": 15.453,
+   "t1": 17.293,
+   "f0": 464,
+   "f1": 519,
+   "words": [
+    {
+     "w": "racing",
+     "f": 464
+    },
+    {
+     "w": "past",
+     "f": 477
+    },
+    {
+     "w": "stars",
+     "f": 487
+    },
+    {
+     "w": "and",
+     "f": 498
+    },
+    {
+     "w": "oceans",
+     "f": 505
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 3,
+   "text": "at the speed of thought.",
+   "t0": 17.293,
+   "t1": 18.75,
+   "f0": 519,
+   "f1": 562,
+   "words": [
+    {
+     "w": "at",
+     "f": 519
+    },
+    {
+     "w": "the",
+     "f": 523
+    },
+    {
+     "w": "speed",
+     "f": 530
+    },
+    {
+     "w": "of",
+     "f": 542
+    },
+    {
+     "w": "thought.",
+     "f": 546
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "Ganesha looks down at",
+   "t0": 19.85,
+   "t1": 21.177,
+   "f0": 596,
+   "f1": 635,
+   "words": [
+    {
+     "w": "Ganesha",
+     "f": 596
+    },
+    {
+     "w": "looks",
+     "f": 611
+    },
+    {
+     "w": "down",
+     "f": 622
+    },
+    {
+     "w": "at",
+     "f": 631
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 4,
+   "text": "his heavy belly and his tiny mount...",
+   "t0": 21.177,
+   "t1": 23.24,
+   "f0": 635,
+   "f1": 697,
+   "words": [
+    {
+     "w": "his",
+     "f": 635
+    },
+    {
+     "w": "heavy",
+     "f": 642
+    },
+    {
+     "w": "belly",
+     "f": 653
+    },
+    {
+     "w": "and",
+     "f": 664
+    },
+    {
+     "w": "his",
+     "f": 671
+    },
+    {
+     "w": "tiny",
+     "f": 677
+    },
+    {
+     "w": "mount...",
+     "f": 686
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "a humble mouse.",
+   "t0": 24.14,
+   "t1": 25.21,
+   "f0": 724,
+   "f1": 756,
+   "words": [
+    {
+     "w": "a",
+     "f": 724
+    },
+    {
+     "w": "humble",
+     "f": 727
+    },
+    {
+     "w": "mouse.",
+     "f": 743
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "A physical race across creation is impossible.",
+   "t0": 25.76,
+   "t1": 28.65,
+   "f0": 773,
+   "f1": 860,
+   "words": [
+    {
+     "w": "A",
+     "f": 773
+    },
+    {
+     "w": "physical",
+     "f": 775
+    },
+    {
+     "w": "race",
+     "f": 793
+    },
+    {
+     "w": "across",
+     "f": 802
+    },
+    {
+     "w": "creation",
+     "f": 815
+    },
+    {
+     "w": "is",
+     "f": 833
+    },
+    {
+     "w": "impossible.",
+     "f": 837
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "He cannot win with speed.",
+   "t0": 29.2,
+   "t1": 30.94,
+   "f0": 876,
+   "f1": 928,
+   "words": [
+    {
+     "w": "He",
+     "f": 876
+    },
+    {
+     "w": "cannot",
+     "f": 881
+    },
+    {
+     "w": "win",
+     "f": 897
+    },
+    {
+     "w": "with",
+     "f": 905
+    },
+    {
+     "w": "speed.",
+     "f": 915
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 8,
+   "text": "Instead, Ganesha folds his hands.",
+   "t0": 32.04,
+   "t1": 34.66,
+   "f0": 961,
+   "f1": 1040,
+   "words": [
+    {
+     "w": "Instead,",
+     "f": 961
+    },
+    {
+     "w": "Ganesha",
+     "f": 982
+    },
+    {
+     "w": "folds",
+     "f": 1002
+    },
+    {
+     "w": "his",
+     "f": 1017
+    },
+    {
+     "w": "hands.",
+     "f": 1025
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 9,
+   "text": "He bows before his parents, Shiva and Parvati,",
+   "t0": 35.21,
+   "t1": 38.276,
+   "f0": 1056,
+   "f1": 1148,
+   "words": [
+    {
+     "w": "He",
+     "f": 1056
+    },
+    {
+     "w": "bows",
+     "f": 1061
+    },
+    {
+     "w": "before",
+     "f": 1071
+    },
+    {
+     "w": "his",
+     "f": 1086
+    },
+    {
+     "w": "parents,",
+     "f": 1094
+    },
+    {
+     "w": "Shiva",
+     "f": 1111
+    },
+    {
+     "w": "and",
+     "f": 1123
+    },
+    {
+     "w": "Parvati,",
+     "f": 1131
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 9,
+   "text": "and slowly walks in",
+   "t0": 38.276,
+   "t1": 39.602,
+   "f0": 1148,
+   "f1": 1188,
+   "words": [
+    {
+     "w": "and",
+     "f": 1148
+    },
+    {
+     "w": "slowly",
+     "f": 1156
+    },
+    {
+     "w": "walks",
+     "f": 1171
+    },
+    {
+     "w": "in",
+     "f": 1183
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 9,
+   "text": "a circle around them three times.",
+   "t0": 39.602,
+   "t1": 41.84,
+   "f0": 1188,
+   "f1": 1255,
+   "words": [
+    {
+     "w": "a",
+     "f": 1188
+    },
+    {
+     "w": "circle",
+     "f": 1191
+    },
+    {
+     "w": "around",
+     "f": 1205
+    },
+    {
+     "w": "them",
+     "f": 1220
+    },
+    {
+     "w": "three",
+     "f": 1230
+    },
+    {
+     "w": "times.",
+     "f": 1243
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 10,
+   "text": "When Kartikeya returns,",
+   "t0": 42.94,
+   "t1": 44.46,
+   "f0": 1288,
+   "f1": 1334,
+   "words": [
+    {
+     "w": "When",
+     "f": 1288
+    },
+    {
+     "w": "Kartikeya",
+     "f": 1297
+    },
+    {
+     "w": "returns,",
+     "f": 1318
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 10,
+   "text": "breathless and exhausted from orbiting the galaxies,",
+   "t0": 44.46,
+   "t1": 47.879,
+   "f0": 1334,
+   "f1": 1436,
+   "words": [
+    {
+     "w": "breathless",
+     "f": 1334
+    },
+    {
+     "w": "and",
+     "f": 1357
+    },
+    {
+     "w": "exhausted",
+     "f": 1363
+    },
+    {
+     "w": "from",
+     "f": 1384
+    },
+    {
+     "w": "orbiting",
+     "f": 1393
+    },
+    {
+     "w": "the",
+     "f": 1411
+    },
+    {
+     "w": "galaxies,",
+     "f": 1418
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 10,
+   "text": "the prize is already in Ganesha's hands.",
+   "t0": 47.879,
+   "t1": 50.31,
+   "f0": 1436,
+   "f1": 1509,
+   "words": [
+    {
+     "w": "the",
+     "f": 1436
+    },
+    {
+     "w": "prize",
+     "f": 1443
+    },
+    {
+     "w": "is",
+     "f": 1455
+    },
+    {
+     "w": "already",
+     "f": 1459
+    },
+    {
+     "w": "in",
+     "f": 1475
+    },
+    {
+     "w": "Ganesha's",
+     "f": 1480
+    },
+    {
+     "w": "hands.",
+     "f": 1498
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 11,
+   "text": "Kartikeya cries foul.",
+   "t0": 51.41,
+   "t1": 52.95,
+   "f0": 1542,
+   "f1": 1588,
+   "words": [
+    {
+     "w": "Kartikeya",
+     "f": 1542
+    },
+    {
+     "w": "cries",
+     "f": 1565
+    },
+    {
+     "w": "foul.",
+     "f": 1578
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 12,
+   "text": "But the ancient scriptures hold the truth...",
+   "t0": 53.5,
+   "t1": 55.75,
+   "f0": 1605,
+   "f1": 1672,
+   "words": [
+    {
+     "w": "But",
+     "f": 1605
+    },
+    {
+     "w": "the",
+     "f": 1611
+    },
+    {
+     "w": "ancient",
+     "f": 1617
+    },
+    {
+     "w": "scriptures",
+     "f": 1630
+    },
+    {
+     "w": "hold",
+     "f": 1649
+    },
+    {
+     "w": "the",
+     "f": 1657
+    },
+    {
+     "w": "truth...",
+     "f": 1663
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 13,
+   "text": "to a child,",
+   "t0": 56.65,
+   "t1": 57.27,
+   "f0": 1700,
+   "f1": 1718,
+   "words": [
+    {
+     "w": "to",
+     "f": 1700
+    },
+    {
+     "w": "a",
+     "f": 1704
+    },
+    {
+     "w": "child,",
+     "f": 1706
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 13,
+   "text": "the parents who gave them life are",
+   "t0": 57.27,
+   "t1": 59.442,
+   "f0": 1718,
+   "f1": 1783,
+   "words": [
+    {
+     "w": "the",
+     "f": 1718
+    },
+    {
+     "w": "parents",
+     "f": 1725
+    },
+    {
+     "w": "who",
+     "f": 1741
+    },
+    {
+     "w": "gave",
+     "f": 1748
+    },
+    {
+     "w": "them",
+     "f": 1758
+    },
+    {
+     "w": "life",
+     "f": 1767
+    },
+    {
+     "w": "are",
+     "f": 1776
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 13,
+   "text": "the entire universe.",
+   "t0": 59.442,
+   "t1": 60.76,
+   "f0": 1783,
+   "f1": 1823,
+   "words": [
+    {
+     "w": "the",
+     "f": 1783
+    },
+    {
+     "w": "entire",
+     "f": 1790
+    },
+    {
+     "w": "universe.",
+     "f": 1804
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 14,
+   "text": "Wisdom will always outrun raw speed.",
+   "t0": 61.86,
+   "t1": 64.32,
+   "f0": 1856,
+   "f1": 1930,
+   "words": [
+    {
+     "w": "Wisdom",
+     "f": 1856
+    },
+    {
+     "w": "will",
+     "f": 1871
+    },
+    {
+     "w": "always",
+     "f": 1880
+    },
+    {
+     "w": "outrun",
+     "f": 1895
+    },
+    {
+     "w": "raw",
+     "f": 1910
+    },
+    {
+     "w": "speed.",
+     "f": 1917
+    }
+   ]
+  }
+ ]
+}
