@@ -1,5 +1,18 @@
 [
  {
+  "dir": "explainer/why-do-we-get-goosebumps-when-we-re-scared-short-6",
+  "slug": "why-do-we-get-goosebumps-when-we-re-scared-short",
+  "run": "6",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49100234626",
+  "title": "Why do we get goosebumps when we're scared?",
+  "topic": "Why do we get goosebumps when we're scared?",
+  "format": "short",
+  "duration": 52.237,
+  "voice": "en-US-ChristopherNeural",
+  "date": "2026-12-13",
+  "bytes": 10607586
+ },
+ {
   "dir": "explainer/why-do-onions-make-you-cry-short-5",
   "slug": "why-do-onions-make-you-cry-short",
   "run": "5",
