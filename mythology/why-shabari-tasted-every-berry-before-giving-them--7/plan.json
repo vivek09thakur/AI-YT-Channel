@@ -1,0 +1,207 @@
+{
+ "title": "Why did she taste every berry before Rama?",
+ "hook": "Love Tastes First",
+ "one_liner": "She tasted so he never would",
+ "hashtags": [
+  "#shabari",
+  "#rama",
+  "#ramayana",
+  "#lakshmana",
+  "#ber",
+  "#bhakti",
+  "#hindumythology",
+  "#devotion",
+  "#pampasarovar",
+  "#vanavasa",
+  "#seva",
+  "#divinelove"
+ ],
+ "summary": "Shabari waited years for Rama, tasting every berry so only the sweetest reached him. This is a story of devotion that puts love before ritual.",
+ "cast": {
+  "Shabari": "Warm brown skin, grey-streaked black hair in a loose braid, simple cream and saffron sari, wooden bead necklace, holding a woven leaf basket of ripe berries.",
+  "Rama": "Blue skin, long black hair tied back, gold circlet, saffron and cream dhoti with gold border, bow slung on shoulder, calm kind smile, gentle hands.",
+  "Lakshmana": "Warm brown skin, long black hair tied back, gold circlet, coral and cream dhoti with gold border, bow in hand, loyal protective stance, soft respectful expression."
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Why She Still Waited",
+   "narration": "Night falls in the forest. A wild boar charges through the trees. An old woman clutches her basket and runs. Yet every morning, she still waits. Why?",
+   "bg": "Dark forest clearing at night, tall shadowed trees, moonlit dirt path, scattered dry leaves, a woven basket tipped on the ground, cool blue shadows, still mist.",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "shabari_running",
+     "cast": [
+      "Shabari"
+     ],
+     "prompt": "One full-body old woman running forward, frightened yet determined face, cream and saffron sari flowing, clutching a woven leaf basket of berries.",
+     "w": 0.5,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Years Of Waiting",
+   "narration": "Her name is Shabari. For years, she has swept this path. She has picked the sweetest berries. Her guru promised he would come. She waits for Rama... and for Rama alone.",
+   "bg": "Quiet forest hermitage at dawn, swept earthen path, small thatched hut, stone water pot, leaf plates, warm golden morning light, soft mist, blooming shrubs.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "shabari_sweeping",
+     "cast": [
+      "Shabari"
+     ],
+     "prompt": "One full-body old woman sweeping a path with a broom, gentle hopeful smile, cream and saffron sari, wooden bead necklace, woven basket beside her.",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.66,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "At Last He Comes",
+   "narration": "At last, two princes appear on the path. Shabari falls at their feet. Her hands tremble. Her eyes fill with tears. The wait is over.",
+   "bg": "Sunlit forest path at midday, tall trees, dappled warm light, soft dust in the air, stone steps, flowering bushes, clear sky glimpsed above.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "rama_lakshmana_arriving",
+     "cast": [
+      "Rama",
+      "Lakshmana"
+     ],
+     "prompt": "One tight group of two princes walking together, calm kind faces, blue and warm skin, saffron and coral dhotis, gold circlets, bows in hand.",
+     "w": 0.7,
+     "x": 0.5,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "shabari_kneeling",
+     "cast": [
+      "Shabari"
+     ],
+     "prompt": "One full-body old woman kneeling with folded hands, tearful joyful face, cream and saffron sari, wooden bead necklace, basket of berries nearby.",
+     "w": 0.45,
+     "x": 0.5,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "She Tastes First",
+   "narration": "She offers a berry. Then she stops. She tastes one herself. Then another. Only the sweetest berries... will ever touch his lips.",
+   "bg": "Close forest clearing in warm afternoon light, flat stone seat, leaf plate piled with ripe berries, clay water pot, soft green shadows, gentle breeze.",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "shabari_tasting",
+     "cast": [
+      "Shabari"
+     ],
+     "prompt": "One full-body old woman tasting a berry, thoughtful loving face, one hand raised to her lips, cream and saffron sari, holding a woven berry basket.",
+     "w": 0.65,
+     "x": 0.32,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "rama_watching",
+     "cast": [
+      "Rama"
+     ],
+     "prompt": "One full-body prince standing with gentle patience, warm tender smile, blue skin, saffron and cream dhoti, gold circlet, bow slung on shoulder.",
+     "w": 0.6,
+     "x": 0.72,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Love Never Tastes Bitter",
+   "narration": "Rama smiles and eats them all today. Love does not ask for perfection. Love tastes first... so the beloved never tastes bitter.",
+   "bg": "Peaceful forest clearing at golden sunset, warm glowing sky, tall trees, stone seat, leaf plate of berries, clay pot, soft light, calm air.",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "rama_eating",
+     "cast": [
+      "Rama"
+     ],
+     "prompt": "One full-body prince smiling warmly while eating a berry, joyful gentle face, blue skin, saffron and cream dhoti, gold circlet, bow slung on shoulder.",
+     "w": 0.65,
+     "x": 0.5,
+     "y": 0.64,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "shabari_offering",
+     "cast": [
+      "Shabari"
+     ],
+     "prompt": "One full-body old woman offering a basket of berries with folded devotion, tearful happy smile, cream and saffron sari, wooden bead necklace.",
+     "w": 0.45,
+     "x": 0.78,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Shabari Tasted Every Berry Before Giving Them to Rama"
+}
