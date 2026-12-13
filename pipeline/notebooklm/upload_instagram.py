@@ -19,16 +19,27 @@ Exit codes: 0 published; 2 transient trouble (network, 5xx, Instagram's document
 may retry; 3 Instagram rejected the request or could not process this video - retrying with the same file and URL
 only adds more failed attempts to the account (which is what Instagram's spam detection looks at), so do not.
 """
-import argparse, json, os, sys, time
+import argparse, json, os, re, sys, time
 import urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 API_VERSION = 'v21.0'
 POLL_SECONDS = 10
 POLL_TIMEOUT = 15 * 60
+MAX_HASHTAGS = 30  # Instagram rejects a caption with more
 TRANSIENT, PERMANENT = 2, 3
 # https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/error-codes
 TRANSIENT_SUBCODES = {2207001, 2207003, 2207008, 2207027, 2207032, 2207053}
+
+
+def cap_hashtags(caption, limit=MAX_HASHTAGS):
+    """Drop hashtags past the limit (keeps the first ones, which the captions put the most specific tags in)."""
+    seen = 0
+    def keep(m):
+        nonlocal seen
+        seen += 1
+        return m.group(0) if seen <= limit else ''
+    return ' '.join(re.sub(r'#\w+', keep, caption).split(' ')).replace('  ', ' ').strip()
 
 
 def fail(code, msg):
@@ -73,7 +84,7 @@ def main():
         fail(PERMANENT, 'missing env IG_USER_ID / IG_ACCESS_TOKEN')
 
     meta = json.loads(Path(a.meta).read_text(encoding='utf-8'))
-    caption = (meta.get('caption_instagram') or meta.get('description') or meta.get('title') or '')[:2200]
+    caption = cap_hashtags(meta.get('caption_instagram') or meta.get('description') or meta.get('title') or '')[:2200]
 
     print('creating reel container' + (' with cover' if a.cover_url else ''))
     container = call(host, f'{user}/media', {

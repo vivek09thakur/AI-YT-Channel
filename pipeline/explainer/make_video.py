@@ -12,11 +12,14 @@ Outputs in --out: final.mp4, thumb.jpg, meta.json (title / description / hashtag
 Phase outputs are cached as JSON in the output folder; --fresh redoes the LLM phases.
 Needs: ffmpeg, pip install -r pipeline/requirements.txt playwright && playwright install chromium.
 """
-import argparse, asyncio, json, math, os, re, subprocess, sys, time, urllib.request
+import argparse, html, json, math, os, re, subprocess, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / 'pipeline'))
+import social, speech  # noqa: E402
+
 SKILL = REPO / '.github' / 'skills' / 'video-skill'
 ENDPOINT = os.environ.get('META_AI_ENDPOINT', 'http://127.0.0.1:8011/v1').rstrip('/') + '/chat/completions'
 POPPINS = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
@@ -144,6 +147,8 @@ def phase_script(topic, out):
 Phase 1.5: write the full word-for-word narration script as a JSON object with this exact shape:
 {{
   "title": "catchy title phrased as a question, max 60 characters, sentence case",
+  "one_liner": "the caption under the post: 5 to 6 words that tease the answer, no hashtags, no emoji",
+  "hashtags": ["10 to 12 hashtags specific to this topic, lowercase, no spaces"],
   "core_message": "one sentence",
   "narrative_strategy": "one or two sentences",
   "scenes": [
@@ -411,31 +416,20 @@ def to_pcm(p):
 
 
 def trim_silence(pcm, thr=400):
+    """Cut leading / trailing silence; returns (pcm, seconds cut from the front) so the word timings can follow."""
     import array
     a = array.array('h'); a.frombytes(pcm)
     i, j = 0, len(a)
     while i < j and abs(a[i]) < thr: i += 1
     while j > i and abs(a[j - 1]) < thr: j -= 1
     i = max(0, i - SR // 20); j = min(len(a), j + SR // 10)
-    return a[i:j].tobytes()
+    return a[i:j].tobytes(), i / SR
 
 
 def make_voice(script, voice, out):
-    """One edge-tts clip per scene; the scene timing follows the voice. Returns timing dict."""
+    """One edge-tts clip per scene; the scene timing follows the voice and the captions follow its word timings.
+    Returns timing dict with, per scene, words [{w, s, e}] in seconds of the final audio."""
     adir = out / 'audio'; adir.mkdir(exist_ok=True)
-    import edge_tts
-
-    async def synth(text, path):
-        for k in range(4):
-            try:
-                await edge_tts.Communicate(text, voice, rate='-4%').save(str(path))
-                if path.stat().st_size > 1000:
-                    return
-            except Exception as e:
-                print(f'    tts retry {k + 1}: {e}', file=sys.stderr, flush=True)
-            path.unlink(missing_ok=True)
-            await asyncio.sleep(2 + 3 * k)
-        raise SystemExit('edge-tts failed')
 
     def decode(mp3):
         try:
@@ -449,16 +443,19 @@ def make_voice(script, voice, out):
     for i, s in enumerate(script['scenes']):
         mp3 = adir / f"{s['id']}.mp3"
         pcm = decode(mp3) if mp3.exists() else None
-        if pcm is None:
-            # missing, empty or undecodable (a clip left behind by an interrupted run) -> synthesise again
+        words = speech.load_words(mp3) if pcm is not None else None
+        if pcm is None or words is None:
+            # missing, empty, undecodable (a clip left behind by an interrupted run) or without word timings -> again
             mp3.unlink(missing_ok=True)
             print(f"  voice {s['id']}", flush=True)
-            asyncio.run(synth(s['narration'], mp3))
+            words = speech.tts(s['narration'], voice, mp3, rate='-4%')
             pcm = to_pcm(mp3)
-        pcm = trim_silence(pcm)
+        pcm, cut = trim_silence(pcm)
         vdur = len(pcm) / 2 / SR
         pad = 1.6 if i == len(script['scenes']) - 1 else (0.9 if s['part'] == 'hook' else 0.7)
-        scenes.append({'id': s['id'], 'start': round(t - (lead if i == 0 else 0.35), 3), 'voice_start': round(t, 3), 'voice_dur': round(vdur, 3)})
+        timed = [{'w': w['w'], 's': round(t + max(0.0, w['s'] - cut), 3), 'e': round(t + min(vdur, max(0.0, w['e'] - cut)), 3)} for w in words]
+        scenes.append({'id': s['id'], 'start': round(t - (lead if i == 0 else 0.35), 3), 'voice_start': round(t, 3), 'voice_dur': round(vdur, 3),
+                       'words': timed})
         parts.append(pcm); t += vdur
         parts.append(b'\x00\x00' * int(pad * SR)); t += pad
     total = t
@@ -478,13 +475,14 @@ def make_voice(script, voice, out):
 PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face {{ font-family: Poppins; src: url("file:///{poppins}"); font-weight: 700; }}
 html, body {{ margin: 0; width: {w}px; height: {h}px; overflow: hidden; background: {bg}; }}
-#stage {{ position: absolute; inset: 0; }}
+#stage {{ position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }}
 #stage svg {{ width: {w}px; height: {h}px; display: block; }}
 #stage svg > g[data-enter] {{ transform-box: fill-box; transform-origin: center; will-change: transform, opacity; }}
 #cap {{ position: absolute; left: 0; right: 0; bottom: {cap_bottom}px; display: flex; justify-content: center; padding: 0 60px; pointer-events: none; }}
-#cap span {{ font: 500 {cap_px}px/1.35 "Segoe UI", "Liberation Sans", "DejaVu Sans", Arial, sans-serif; color: #fff; text-align: center; background: rgba(0,0,0,.7);
-            padding: 12px 28px; border-radius: 8px; max-width: {cap_max}; text-shadow: 2px 2px 4px rgba(0,0,0,.5); }}
+#cap span {{ font: 700 {cap_px}px/1.3 Poppins, "Segoe UI", "Liberation Sans", "DejaVu Sans", Arial, sans-serif; color: #fff; text-align: center; background: rgba(0,0,0,.7);
+            padding: 14px 30px; border-radius: 12px; max-width: {cap_max}; text-shadow: 2px 2px 4px rgba(0,0,0,.5); }}
 #cap span:empty {{ display: none; }}
+#cap b {{ font-weight: inherit; color: {hi}; }}
 #veil {{ position: absolute; inset: 0; background: {bg}; pointer-events: none; }}
 </style></head><body><div id="stage"></div><div id="cap"><span id="capt"></span></div><div id="veil"></div>
 <script>
@@ -495,7 +493,8 @@ function apply(state) {{
     const g = svg.querySelector('#' + id); if (!g) continue;
     g.style.opacity = st.o; g.style.transform = st.t;
   }}
-  document.getElementById('capt').textContent = state.caption;
+  document.getElementById('stage').style.transform = state.stage || 'none';
+  document.getElementById('capt').innerHTML = state.caption;
   document.getElementById('veil').style.opacity = state.veil;
 }}
 </script></body></html>"""
@@ -538,22 +537,12 @@ def group_states(groups, t_local, dur):
     return st
 
 
-def caption_chunks(text, voice_start, voice_dur, scene_start):
-    """Split the narration into caption lines of about 50 characters, spread over the voice by word count."""
-    words = text.split()
-    chunks, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(' '.join(cur)) >= 48 or w.endswith(('.', '!', '?')) and len(cur) >= 3:
-            chunks.append(' '.join(cur)); cur = []
-    if cur:
-        chunks.append(' '.join(cur))
-    total = sum(len(c.split()) for c in chunks) or 1
-    res, t = [], voice_start - scene_start
-    for c in chunks:
-        d = voice_dur * len(c.split()) / total
-        res.append((t, t + d, c)); t += d
-    return res
+def caption_html(phrases_, t):
+    """The caption for local time t: the phrase being spoken with the current word highlighted, '' between phrases."""
+    p, k = speech.current(phrases_, t)
+    if not p:
+        return ''
+    return ' '.join(f'<b>{html.escape(w["w"])}</b>' if j == k else html.escape(w['w']) for j, w in enumerate(p['words']))
 
 
 def make_thumb(browser, scene, title, palette, out):
@@ -587,9 +576,9 @@ def render(script, sb, timing, out, fps):
     from playwright.sync_api import sync_playwright
     design = json.loads((out / 'phase3_design.json').read_text(encoding='utf-8'))
     pal = PALETTES[design['palette']]
-    html = PAGE.format(poppins=str(POPPINS).replace('\\', '/'), w=W, h=H, bg=pal['bg'][0], cap_bottom=FMT['caption_bottom'], cap_px=FMT['caption_px'],
-                       cap_max='80%' if W > H else '92%')
-    (out / 'stage.html').write_text(html, encoding='utf-8')
+    html_ = PAGE.format(poppins=str(POPPINS).replace('\\', '/'), w=W, h=H, bg=pal['bg'][0], hi=pal['accent2'], cap_bottom=FMT['caption_bottom'],
+                        cap_px=FMT['caption_px'], cap_max='80%' if W > H else '92%')
+    (out / 'stage.html').write_text(html_, encoding='utf-8')
     ns = '{http://www.w3.org/2000/svg}'
     scenes = []
     for s, sc, tm in zip(sb['scenes'], script['scenes'], timing['scenes']):
@@ -597,7 +586,11 @@ def render(script, sb, timing, out, fps):
         root = ET.fromstring(svg)
         groups = [(g.get('id'), g.get('data-enter'), float(g.get('data-at') or 0), g.get('data-loop') or 'none')
                   for g in list(root) if g.tag in ('g', ns + 'g') and g.get('data-enter') and g.get('id')]
-        scenes.append({'svg': svg, 'groups': groups, 'caps': caption_chunks(sc['narration'], tm['voice_start'], tm['voice_dur'], tm['start']), **tm})
+        words = tm.get('words') or speech.spread(sc['narration'], tm['voice_dur'], lead=0.0)
+        if not tm.get('words'):
+            words = [{**w, 's': w['s'] + tm['voice_start'], 'e': w['e'] + tm['voice_start']} for w in words]
+        local = [{**w, 's': round(w['s'] - tm['start'], 3), 'e': round(w['e'] - tm['start'], 3)} for w in words]
+        scenes.append({'svg': svg, 'groups': groups, 'caps': speech.phrases(local, max_chars=30 if W > H else 26), **tm})
     total_frames = int(math.ceil(timing['total'] * fps))
     frames_mp4 = out / 'frames.mp4'
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(fps), '-c:v', 'mjpeg', '-i', '-',
@@ -623,8 +616,10 @@ def render(script, sb, timing, out, fps):
             fade_in = min(1.0, tl / 0.35) if si > 0 else min(1.0, tl / 0.6)
             fade_out = min(1.0, (s['end'] - t) / 0.35) if si < len(scenes) - 1 else min(1.0, (s['end'] - t) / 1.0)
             veil = 1.0 - min(fade_in, fade_out)
-            cap = next((c for a, b, c in s['caps'] if a <= tl < b), '')
-            page.evaluate('apply', {'groups': group_states(s['groups'], tl, s['dur']), 'caption': cap, 'veil': f'{max(0.0, veil):.3f}'})
+            # a slow push-in keeps a held drawing alive: nothing on screen is ever frozen for seconds
+            stage = f'scale({1 + 0.03 * min(1.0, max(0.0, tl / max(s["dur"], 0.1))):.4f})'
+            page.evaluate('apply', {'groups': group_states(s['groups'], tl, s['dur']), 'caption': caption_html(s['caps'], tl),
+                                    'veil': f'{max(0.0, veil):.3f}', 'stage': stage})
             jpg = page.screenshot(type='jpeg', quality=92)
             ff.stdin.write(jpg)
             if not thumb_done and si == 0 and tl >= min(s['dur'] - 0.5, 0.75 * s['dur'] + 0.6):
@@ -645,14 +640,10 @@ def render(script, sb, timing, out, fps):
 # ----------------------------------------------------------------------------- Main
 
 def write_meta(out, topic, script, timing, fmt, voice):
-    """meta.json in the shape pipeline/notebooklm/upload_youtube.py / upload_instagram.py read."""
-    words = re.findall(r'[a-z]{4,}', topic.lower())
-    stop = {'does', 'doesn', 'what', 'when', 'where', 'which', 'with', 'from', 'that', 'this', 'into', 'have', 'they', 'their', 'about', 'really', 'actually'}
-    tags = ['#explainer', '#science', '#learning', '#education', '#animation'] + ['#' + w for w in words if w not in stop][:4]
-    if fmt == 'short':
-        tags.insert(0, '#shorts')
-    body = script['core_message'].strip()
-    meta = {'title': script['title'][:100], 'topic': topic, 'description': body + '\n\n' + ' '.join(tags), 'hashtags': tags,
+    """meta.json in the shape pipeline/notebooklm/upload_youtube.py / upload_instagram.py read: one short line + hashtags."""
+    line = social.one_liner(script.get('one_liner'), script['title'])
+    topic_tags = social.tags(script.get('hashtags')) or social.topic_tags(topic)
+    meta = {'title': script['title'][:100], 'topic': topic, **social.captions(line, topic_tags, 'facts', kind=fmt), 'summary': script['core_message'].strip(),
             'category': 'education', 'format': fmt, 'duration': timing['total'], 'voice': voice, 'generator': 'explainer (video-skill + Meta AI)',
             'scenes': [{'id': s['id'], 'title': s['title'], 'narration': s['narration']} for s in script['scenes']]}
     (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')

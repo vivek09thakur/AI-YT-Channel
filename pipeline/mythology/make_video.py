@@ -5,7 +5,7 @@ No video model, no GPU, no LLM API key: everything creative goes through the log
 (pipeline/metaai/server.py MetaChat, cookies from META_AI_DATR / META_AI_ECTO_1_SESS). Per scene Meta AI paints an
 empty background plate plus every character on a flat chroma-green plate; the characters are keyed out (PIL) and
 ffmpeg moves the layers (breathe, sway, bob, hop, fly, drift), pans or pushes the plate, turns light rays and burns
-the caption in. Voice = edge-tts. Output 1080x1920, 60-75 s.
+in subtitles that follow the narration word by word. Voice = edge-tts. Output 1080x1920, 60-75 s.
 
   python pipeline/mythology/make_video.py --topic "How Ganesha got his elephant head" --out work
   python pipeline/mythology/make_video.py --avoid avoid.txt --out work          # Meta AI picks a story not in avoid.txt
@@ -18,17 +18,19 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / 'pipeline' / 'metaai'))
 sys.path.insert(0, str(REPO / 'pipeline'))
 import server as metaai  # noqa: E402
-import thumbnail  # noqa: E402
+import social, speech, thumbnail  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 FONT = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
+SUB_Y, SUB_ROW, SUB_PX, SUB_HI = 170, 124, 56, (255, 194, 77, 255)  # subtitle band in the free top quarter; saffron = spoken word
+VOICE_DELAY = 0.4  # seconds of silence before each scene's narration
 PLATE_NAME, PLATE_HEX, PLATE_RGB = 'bright green', '#00FF00, pure chroma-key green', (0, 255, 0)
 MOTIONS = ('breathe', 'bob', 'sway', 'hop', 'fly', 'drift')
 STYLE_BG = ('modern 2D animated feature film background art, lineless flat cel-shaded shapes with soft gouache texture '
@@ -282,6 +284,8 @@ Write the complete plan for this short as one JSON object with exactly this shap
 {{
  "title": "YouTube title, max 60 characters, a curiosity hook, sentence case",
  "hook": "thumbnail text: 2 to 4 words, max 20 characters, the emotional core of the story, Title Case, no punctuation",
+ "one_liner": "the caption under the post: 5 to 6 words that tease the story, no hashtags, no emoji",
+ "hashtags": ["10 to 12 hashtags specific to this story: its characters, places, the epic or purana it comes from, its theme; lowercase, no spaces"],
  "summary": "two sentences for the video description",
  "cast": {{"Name": "fixed look in 20 to 30 words: skin colour, hair, crown or headgear, clothes and their colours, one signature object"}},
  "scenes": [
@@ -372,6 +376,8 @@ def normalise(plan):
             return d
     plan['cast'] = {n: no_glow(look) for n, look in plan['cast'].items()}
     plan['hook'] = ' '.join(str(plan.get('hook') or '').split()).strip(' .!?,')[:28]
+    plan['one_liner'] = social.one_liner(plan.get('one_liner'))
+    plan['hashtags'] = social.tags(plan.get('hashtags'))[:12]
     for s in plan['scenes']:
         s['caption'] = ' '.join(str(s['caption']).split())[:40]
         s['narration'] = ' '.join(str(s['narration']).split())
@@ -553,27 +559,53 @@ def make_assets(meta, plan, out: Path, redo):
 # ----------------------------------------------------------------------------- voice
 
 def make_voice(plan, voice, out: Path):
+    """One edge-tts clip per scene plus its word timings (<id>.words.json), which the subtitles follow."""
     (out / 'audio').mkdir(exist_ok=True)
     for s in plan['scenes']:
         p = out / 'audio' / f"{s['id']}.mp3"
-        if p.is_file() and p.stat().st_size > 1000:
+        if p.is_file() and p.stat().st_size > 1000 and speech.load_words(p):
             continue
-        for attempt in range(4):
-            try:
-                sh(sys.executable, '-m', 'edge_tts', '--voice', voice, '--rate=-6%', '--pitch=-2Hz', '--text', s['narration'],
-                   '--write-media', p, timeout=120)
-                probe_duration(p)
-                break
-            except Exception as e:
-                p.unlink(missing_ok=True)
-                if attempt == 3:
-                    raise
-                print(f"  tts {s['id']} retry: {e}", file=sys.stderr, flush=True)
-                time.sleep(5 * (attempt + 1))
+        speech.tts(s['narration'], voice, p, rate='-6%', pitch='-2Hz')
         print(f"  voice {s['id']}: {probe_duration(p):.1f}s", flush=True)
 
 
 # ----------------------------------------------------------------------------- render
+
+def sub_strip(path: Path, phrases):
+    """Subtitles as one PNG strip: row r shows the phrase whose r-th word is being spoken, that word in saffron, row 0 is
+    blank. ffmpeg crops the row for the current time (sub_rows), so a scene costs one still input and one overlay."""
+    rows = [(p, k) for p in phrases for k in range(len(p['words']))]
+    im = Image.new('RGBA', (W, SUB_ROW * (len(rows) + 1)), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    for r, (p, k) in enumerate(rows, start=1):
+        words = [w['w'] for w in p['words']]
+        px = SUB_PX
+        font = ImageFont.truetype(str(FONT), px)
+        while font.getlength(' '.join(words)) > W - 170 and px > 34:
+            px -= 2
+            font = ImageFont.truetype(str(FONT), px)
+        widths = [font.getlength(w) for w in words]
+        space = font.getlength(' ')
+        total = sum(widths) + space * (len(words) - 1)
+        top, x = r * SUB_ROW, (W - total) / 2
+        dr.rounded_rectangle((int(x) - 26, top + 12, int(x + total) + 26, top + SUB_ROW - 12), radius=16, fill=(26, 10, 46, 150))
+        for j, (w, wd) in enumerate(zip(words, widths)):
+            dr.text((x, top + SUB_ROW / 2), w, font=font, fill=SUB_HI if j == k else (255, 255, 255, 255), anchor='lm',
+                    stroke_width=3, stroke_fill=(0, 0, 0, 200))
+            x += wd + space
+    im.save(path)
+    return rows
+
+
+def sub_rows(rows, shift):
+    """ffmpeg expression for the strip row to show at time t: word j of a phrase from its start to the next word's start."""
+    terms = []
+    for r, (p, k) in enumerate(rows, start=1):
+        a = p['words'][k]['s'] + shift
+        b = (p['words'][k + 1]['s'] if k + 1 < len(p['words']) else p['e']) + shift
+        terms.append(f'{r}*gte(t\\,{a:.3f})*lt(t\\,{b:.3f})')
+    return '+'.join(terms) or '0'
+
 
 def prescaled(src: Path, w, h=None):
     """ffmpeg re-runs scale on every frame of a looped still; resize once with PIL instead (cached next to the rig)."""
@@ -588,7 +620,41 @@ def prescaled(src: Path, w, h=None):
     return dst
 
 
-def layer_chain(k, l):
+def centre(l, d, tv):
+    """Centre of a layer in pixels as ffmpeg expressions of the time variable tv ('t' in overlay, a frame counter elsewhere)."""
+    m = l['motion']
+    if m in ('fly', 'drift'):
+        (x0, y0), (x1, y1) = l['from'], l['to']
+        p = f'((1-cos(PI*{tv}/{d:.3f}))/2)' if m == 'fly' else f'({tv}/{d:.3f})'
+        bob = f'22*sin(2*PI*{tv}/1.6)' if m == 'fly' else f'14*sin(2*PI*{tv}/1.3)'
+        return f'(({x0}+({x1 - x0})*{p})*{W})', f'(({y0}+({y1 - y0})*{p})*{H}+{bob})'
+    x, y = f'{l["x"] * W:.1f}', f'{l["y"] * H:.1f}'
+    if l.get('enter'):
+        x += f"+{l['enter']}*pow(max(0\\,1-{tv}/1.6)\\,2)"
+    if m == 'bob':
+        y += f'+7*sin(2*PI*{tv}/2.6)'
+    elif m == 'breathe':
+        y += f'+4*sin(2*PI*{tv}/4.3)'
+    elif m == 'hop':
+        y += f'-30*abs(sin(2*PI*{tv}/0.75))'
+    return f'({x})', f'({y})'
+
+
+def subpixel(fx, fy):
+    """perspective that shifts a frame by the fractions (fx, fy) of a pixel: overlay and crop only move in whole pixels,
+    so a layer bobbing at half a pixel per frame jumped every other frame and the video looked like it was stuttering."""
+    return (f"perspective=x0='{fx}':y0='{fy}':x1='W+{fx}':y1='{fy}':x2='{fx}':y2='H+{fy}':x3='W+{fx}':y3='H+{fy}':"
+            'interpolation=linear:eval=frame')
+
+
+def frac(e):
+    return f'({e}-floor({e}))'
+
+
+FRAME_T = f'((in-1)/{FPS})'  # perspective knows the frame counter, not t
+
+
+def layer_chain(k, l, d):
     f = f'[{k}:v]format=rgba'
     m = l['motion']
     if m == 'sway':
@@ -597,28 +663,16 @@ def layer_chain(k, l):
            'fly': f"({l.get('tilt', 0)}+2.5*sin(2*PI*t/1.9))*PI/180", 'drift': '3*PI/180*sin(2*PI*t/1.3)'}.get(m)
     if rot:
         f += f",rotate=a='{rot}':c=black@0:ow=iw*1.12:oh=ih*1.12"
+    cx, cy = centre(l, d, FRAME_T)
+    # the whole-pixel part of the position is the overlay's job (layer_pos); the fraction is a sub-pixel shift of the
+    # layer itself, drawn into a 1 px transparent margin
+    f += ',pad=iw+2:ih+2:1:1:color=black@0,format=gbrap,' + subpixel(f'(0-{frac(cx)})', f'(0-{frac(cy)})')
     return f + f'[l{k}]'
 
 
 def layer_pos(l, d):
-    m = l['motion']
-    if m in ('fly', 'drift'):
-        (x0, y0), (x1, y1) = l['from'], l['to']
-        p = f'((1-cos(PI*t/{d:.3f}))/2)' if m == 'fly' else f'(t/{d:.3f})'
-        bob = '22*sin(2*PI*t/1.6)' if m == 'fly' else '14*sin(2*PI*t/1.3)'
-        return (f'({x0}+({x1 - x0})*{p})*{W}-overlay_w/2', f'({y0}+({y1 - y0})*{p})*{H}-overlay_h/2+{bob}')
-    cx, cy = l['x'] * W, l['y'] * H
-    x = f'{cx:.0f}-overlay_w/2'
-    if l.get('enter'):
-        x += f"+{l['enter']}*pow(max(0\\,1-t/1.6)\\,2)"
-    y = f'{cy:.0f}-overlay_h/2'
-    if m == 'bob':
-        y += '+7*sin(2*PI*t/2.6)'
-    elif m == 'breathe':
-        y += '+4*sin(2*PI*t/4.3)'
-    elif m == 'hop':
-        y += '-30*abs(sin(2*PI*t/0.75))'
-    return x, y
+    cx, cy = centre(l, d, 't')
+    return f'floor({cx})-overlay_w/2', f'floor({cy})-overlay_h/2'
 
 
 def render_scene(out: Path, i, s):
@@ -636,14 +690,18 @@ def render_scene(out: Path, i, s):
         return n - 1
 
     if s['cam'].startswith('pan'):
-        p = f't/{d:.3f}' if s['cam'] == 'pan_left' else f'(1-t/{d:.3f})'
+        p_t, p_in = (f't/{d:.3f}', f'{FRAME_T}/{d:.3f}') if s['cam'] == 'pan_left' else (f'(1-t/{d:.3f})', f'(1-{FRAME_T}/{d:.3f})')
         k = src(prescaled(rig / f'{sid}_bg.png', 1296, 2304))
-        bg = f"[{k}:v]crop={W}:{H}:x='(iw-ow)*{p}':y='(ih-oh)/2'"
+        # whole pixels by crop, the remaining fraction as a sub-pixel shift, else a 15 s pan steps every other frame
+        bg = f"[{k}:v]crop={W}:{H}:x='floor(216*{p_t})':y='(ih-oh)/2'"
+        if s.get('glow'):
+            bg += ",eq=brightness='0.07*sin(2*PI*t/1.7)':eval=frame"
+        bg += ',format=gbrp,' + subpixel(frac(f'(216*{p_in})'), '0')
     else:
         k = src(prescaled(rig / f'{sid}_bg.png', W, H))
         bg = f'[{k}:v]null'
-    if s.get('glow'):
-        bg += ",eq=brightness='0.07*sin(2*PI*t/1.7)':eval=frame"
+        if s.get('glow'):
+            bg += ",eq=brightness='0.07*sin(2*PI*t/1.7)':eval=frame"
     fc.append(bg + '[v0]')
     cur = 'v0'
     if s.get('rays'):
@@ -658,24 +716,26 @@ def render_scene(out: Path, i, s):
         wpx = int(round(l['w'] * W / 2)) * 2
         k = src(prescaled(rig / 'cut' / f"{sid}_{l['id']}.png", wpx))
         ks = src(prescaled(rig / 'cut' / f"{sid}_{l['id']}_sh.png", wpx))
-        fc.append(layer_chain(k, l))
+        fc.append(layer_chain(k, l, d))
         fc.append(f'[{ks}:v]format=rgba' + (',pad=iw:2*ih:0:0:color=black@0' if l['motion'] == 'sway' else '') + f'[h{k}]')
         x, y = layer_pos(l, d)
-        fc.append(f"[{cur}][h{k}]overlay=x='{x}+8':y='{y}+14':format=auto[vh{k}]")
+        fc.append(f"[{cur}][h{k}]overlay=x='{x}+8':y='{y}+14':format=auto[vh{k}]")  # the soft shadow may step
         fc.append(f"[vh{k}][l{k}]overlay=x='{x}':y='{y}':format=auto[v{k}]")
         cur = f'v{k}'
+    # subtitles: the narration's words, timed by edge-tts, three or four at a time with the spoken one in saffron
+    words = speech.load_words(mp3) or speech.spread(s['narration'], probe_duration(mp3))
+    rows = sub_strip(clips / f'{sid}_sub.png', speech.phrases(words))
+    ksub = src(clips / f'{sid}_sub.png')
+    fc.append(f"[{ksub}:v]format=rgba,crop={W}:{SUB_ROW}:0:'{SUB_ROW}*({sub_rows(rows, VOICE_DELAY)})'[sub]")
     # camera zoom as a sub-pixel perspective warp: scale=eval=frame can only grow in whole even pixels, so a 3-8 % zoom
     # over 15 s jumped 2 px every 10-28 frames and the video looked like it was stuttering
     z = f"(1+{0.08 if s['cam'] == 'push' else 0.03}*(in-1)/{FPS * d:.3f})"
     mx, my = f'(W-W/{z})/2', f'(H-H/{z})/2'
-    cap = clips / f'{sid}.txt'
-    cap.write_text(s['caption'], encoding='utf-8')
     fc.append(f"[{cur}]format=gbrp,perspective=x0='{mx}':y0='{my}':x1='W-{mx}':y1='{my}':x2='{mx}':y2='H-{my}':"
               f"x3='W-{mx}':y3='H-{my}':interpolation=linear:eval=frame,"
-              f'fade=t=in:d=0.6,fade=t=out:st={d - 0.6:.3f}:d=0.6,'
-              f"drawtext=fontfile='{ffpath(FONT)}':textfile='{ffpath(cap)}':fontsize=58:fontcolor=white:borderw=3:"
-              f'bordercolor=black@0.8:x=(w-text_w)/2:y=190:box=1:boxcolor=0x1a0a2e@0.55:boxborderw=22,format=yuv420p[v]')
-    fc.append(f'[{n}:a]adelay=400|400,apad=whole_dur={d:.3f},afade=t=out:st={d - 0.5:.3f}:d=0.5[a]')
+              f'fade=t=in:d=0.6,fade=t=out:st={d - 0.6:.3f}:d=0.6[vz]')
+    fc.append(f'[vz][sub]overlay=x=0:y={SUB_Y}:format=auto,format=yuv420p[v]')
+    fc.append(f'[{n}:a]adelay={int(VOICE_DELAY * 1000)}|{int(VOICE_DELAY * 1000)},apad=whole_dur={d:.3f},afade=t=out:st={d - 0.5:.3f}:d=0.5[a]')
     clip = clips / f'{sid}.mp4'
     t = time.time()
     sh('ffmpeg', '-y', '-v', 'error', *ins, '-i', mp3, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]',
@@ -725,10 +785,11 @@ def assemble(plan, out: Path, clips, voice):
     sh('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', final)
     make_thumb(plan, out, clips)
     dur = probe_duration(final)
-    names = ['#' + re.sub(r'[^a-z0-9]', '', n.lower()) for n in plan['cast']]
-    tags = ['#shorts', '#hinduism', '#mythology', '#indianmythology', '#animation', '#storytelling'] + [t for t in names if len(t) > 3][:5]
-    meta = {'title': plan['title'][:100], 'topic': plan['topic'], 'description': plan.get('summary', '').strip() + '\n\n' + ' '.join(tags),
-            'hashtags': tags, 'category': 'entertainment', 'format': 'short', 'duration': round(dur, 2), 'voice': voice,
+    title = plan['title'][:100]
+    line = social.one_liner(plan.get('one_liner'), title if len(title.split()) <= 8 else (plan.get('hook') or title))
+    names = [n for n in plan['cast'] if len(social.tag(n)) > 3][:5]
+    meta = {'title': title, 'topic': plan['topic'], **social.captions(line, list(plan.get('hashtags') or []) + names, 'mythology'),
+            'summary': plan.get('summary', '').strip(), 'category': 'entertainment', 'format': 'short', 'duration': round(dur, 2), 'voice': voice,
             'generator': 'mythology (Meta AI plan + paintings, ffmpeg cutout rig)',
             'cast': plan['cast'], 'scenes': [{k: s[k] for k in ('id', 'caption', 'narration')} for s in plan['scenes']]}
     (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
