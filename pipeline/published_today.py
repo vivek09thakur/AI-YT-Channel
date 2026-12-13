@@ -17,7 +17,7 @@ than --max): with --due "03:37 09:37" a slot before 09:37 UTC makes at most 1 vi
 30-minute retry slots never make the second video ahead of its time.
 
 usage: published_today.py --repo owner/name --index nlm.json|videos.json [--branch videos] [--max 2] [--due "HH:MM HH:MM"]
-                          [--workflow notebooklm-short.yml] [--made-job REGEX] [--today YYYY-MM-DD]
+                          [--workflow generate-notebooklm-short.yml] [--made-job REGEX] [--today YYYY-MM-DD]
 env: GITHUB_TOKEN (reads the index and the run list), GITHUB_WORKFLOW_REF (default for --workflow),
      GITHUB_RUN_ID (the current run is never counted), GITHUB_OUTPUT (gets go=true|false, count=N and target=N)
 

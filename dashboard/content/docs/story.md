@@ -1,6 +1,6 @@
 # Story video
 
-Pure-Python 2D animation engine (`.github/skills/folk-art-video/`) used by the **Generate story video** action. Every frame is a function of the frame number,
+Pure-Python 2D animation engine (`.github/skills/folk-art-video/`) used by the **Generate - Story video (folk art)** action. Every frame is a function of the frame number,
 drawn with Pillow in a flat Indian folk-art style; an LLM writes `story.py` per narration, the pipeline validates and renders it.
 Same story code renders as a 1080x1920 Short and a 1920x1080 landscape video (`FOLK_ASPECT`).
 

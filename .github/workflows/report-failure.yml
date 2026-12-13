@@ -1,4 +1,4 @@
-name: Report failure
+name: Report - Failure issue
 
 # Called by the daily workflows when a run fails: keeps ONE open issue per workflow (label pipeline-failure) and adds a
 # comment with the run link each time, so a failure shows up as an email without anyone watching the Actions tab.

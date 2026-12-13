@@ -1,4 +1,4 @@
-name: Generate stickman fact reel
+name: Generate - Stickman fact reel
 
 # Daily: an LLM looks at the facts already on the videos branch (stickman.json), picks a fresh surprising fact, writes
 # the 30-45 s narration (hook question -> answer right away -> why -> subscribe/follow), the kit renders
@@ -533,6 +533,6 @@ jobs:
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
     uses: ./.github/workflows/report-failure.yml
     with:
-      workflow: Generate stickman fact reel
+      workflow: Generate - Stickman fact reel
       status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
       detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.author.result == 'failure' && 'author' || needs.render.result == 'failure' && 'render' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

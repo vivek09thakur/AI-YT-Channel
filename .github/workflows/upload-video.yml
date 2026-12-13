@@ -1,10 +1,10 @@
-name: Upload video (YouTube / Instagram)
+name: Upload - YouTube / Instagram
 
 # Uploads an already-made video to every configured account (IG_USERn_* / YT_USERn_* secrets) that is allowed
 # for the given group (IG_USERn_FOR / YT_USERn_FOR = "nlm", "story", "stickman" or a comma list; unset = all workflows).
 # Costs no NotebookLM / LLM quota. Four ways in:
-#   - called by notebooklm-short.yml right after a short is made (group nlm, artifact of the same run)
-#   - called by generate-video.yml after a folk-art story is published (group story, shorts.mp4 + landscape.mp4)
+#   - called by generate-notebooklm-short.yml right after a short is made (group nlm, artifact of the same run)
+#   - called by generate-story-video.yml after a folk-art story is published (group story, shorts.mp4 + landscape.mp4)
 #   - called by generate-stickman-reel.yml after a fact reel is published (group stickman, reel.mp4)
 #   - run manually (Actions > this workflow > Run workflow) with the folder name on the videos branch,
 #     e.g. nlm/how-do-ai-detectors-spot-deepfake-seams-5, videos/the-birth-of-sati-12 or stickman/which-planet-spins-backwards-3 -

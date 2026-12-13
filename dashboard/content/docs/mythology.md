@@ -1,12 +1,12 @@
 # Mythology video
 
-GitHub Action (`.github/workflows/mythology-video.yml`) that makes a 60-75 s animated Hindu mythology short, 1080x1920, and uploads it to the **story channel**: every account tagged for group **`story`**, the same accounts the folk-art story video posts to. It needs no LLM API key, no video model and no GPU: **Meta AI** (a headless Chrome logged in to meta.ai with your session cookies, driven in-process by `pipeline/mythology/make_video.py` through `pipeline/metaai/server.py`) writes the five-scene plan and paints every picture; ffmpeg does the animation. Its sibling for the fact channel is the [Fact video](/docs/fact). Neither touches the existing daily workflows.
+GitHub Action (`.github/workflows/generate-mythology-video.yml`) that makes a 60-75 s animated Hindu mythology short, 1080x1920, and uploads it to the **story channel**: every account tagged for group **`story`**, the same accounts the folk-art story video posts to. It needs no LLM API key, no video model and no GPU: **Meta AI** (a headless Chrome logged in to meta.ai with your session cookies, driven in-process by `pipeline/mythology/make_video.py` through `pipeline/metaai/server.py`) writes the five-scene plan and paints every picture; ffmpeg does the animation. Its sibling for the fact channel is the [Fact video](/docs/fact). Neither touches the existing daily workflows.
 
 Look: lineless flat cel-shaded 2D animation in the style of modern Indian animated features, warm coral / saffron / teal palette, speckled gouache texture. Each scene is an empty painted background with one to three painted character cutouts moving over it (breathing, swaying, flying across, drifting, hopping), a slow push or pan on the background, turning light rays behind a sun or a divine moment, English subtitles in Poppins across the top (three or four words at a time, one word in saffron) and a male Hindi voice (edge-tts `en-US-BrianMultilingualNeural`, a multilingual voice that reads Devanagari as natural Hindi) underneath. The subtitle keeps step with the Hindi voice sentence by sentence, so the saffron word is close to, but not exactly, the word being spoken. With an English voice the subtitles follow the spoken words exactly, as before.
 
 | | Story video | Mythology video | Fact video |
 |---|---|---|---|
-| Workflow | `generate-video.yml` | `mythology-video.yml` | `fact-video.yml` |
+| Workflow | `generate-story-video.yml` | `generate-mythology-video.yml` | `generate-fact-video.yml` |
 | Scripts | `pipeline/folk/*.py` | `pipeline/mythology/*.py`, `pipeline/metaai/server.py` | `pipeline/explainer/*.py`, `pipeline/metaai/server.py` |
 | Model | any LLM key | Meta AI session cookies, no key | Meta AI session cookies, no key |
 | Output on `videos` branch | `videos/`, `videos.json` | `mythology/`, `mythology.json`, `mythology/README.md` | `explainer/`, `explainer.json` |
@@ -16,18 +16,18 @@ Shared, read-only: `pipeline/upload_accounts.py`, `upload-video.yml`, `report-fa
 
 ## Secrets
 
-The same two cookies as the fact video: `META_AI_DATR` and `META_AI_ECTO_1_SESS` (optional `META_AI_ABRA_SESS`), see [Fact video > Secrets](/docs/fact#secrets). Test them with **Meta AI endpoint smoke test** before the first run.
+The same two cookies as the fact video: `META_AI_DATR` and `META_AI_ECTO_1_SESS` (optional `META_AI_ABRA_SESS`), see [Fact video > Secrets](/docs/fact#secrets). Test them with **Check - Meta AI endpoint** before the first run.
 
 ## Run it by hand
 
-Actions > **Generate mythology video** > Run workflow:
+Actions > **Generate - Mythology video (Meta AI)** > Run workflow:
 
 - `topic` - the episode to tell, e.g. "How Ganesha got his elephant head", "Narasimha and the pillar", "How Ganga came down to Earth"; empty = Meta AI proposes one that is not yet in `videos.json` or `mythology.json` on the `videos` branch
 - `voice` - Brian multilingual by default; Andrew or William multilingual, Madhur (Hindi, male) or Swara (Hindi, female) also give Hindi narration with English subtitles. The multilingual voices are used at their natural speed and pitch. Christopher, Eric, Thomas, Ryan, Andrew, Guy, Prabhat: English narration
 - `upload` - `auto` = every account allowed for group `story`; `off` = publish to the `videos` branch only
 - `yt_privacy` - `public`, `unlisted`, `private`
 
-Manual only for now. To schedule it, uncomment the `schedule:` block at the top of `mythology-video.yml` (one run a day). There is no 2-a-day guard and it does not count against the story video's guard.
+Manual only for now. To schedule it, uncomment the `schedule:` block at the top of `generate-mythology-video.yml` (one run a day). There is no 2-a-day guard and it does not count against the story video's guard.
 
 ## Pipeline
 
@@ -42,7 +42,7 @@ Manual only for now. To schedule it, uncomment the `schedule:` block at the top 
    - artifacts: `mythology-final` (`final.mp4`, `thumb.jpg`, `meta.json`, `plan.json`) and `mythology-rig` (the plan and every painting and cutout, to see what Meta AI made)
    - the browser session is closed even when a step fails
 3. **publish** - `publish_mythology.py` copies the files to `mythology/<slug>-<run>/` on the `videos` branch and rebuilds `mythology.json` and `mythology/README.md` (3 push retries).
-4. **upload** - `upload-video.yml` with group `story`: YouTube Short + Instagram Reel on every eligible account. To re-post by hand use **Upload video** with folder `mythology/<slug>-<run>`, video `final.mp4` (type it; the dropdown lists the older names), group `story`.
+4. **upload** - `upload-video.yml` with group `story`: YouTube Short + Instagram Reel on every eligible account. To re-post by hand use **Upload - YouTube / Instagram** with folder `mythology/<slug>-<run>`, video `final.mp4` (type it; the dropdown lists the older names), group `story`.
 5. **report** - failure opens or comments the `pipeline-failure` issue, success closes it.
 
 ## Run or re-render locally

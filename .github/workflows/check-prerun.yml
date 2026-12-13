@@ -1,4 +1,4 @@
-name: Pre-run check only
+name: Check - Pre-run
 
 # Runs just the quota gate (AI keys, Actions minutes, TTS) without generating anything. ~1 minute.
 

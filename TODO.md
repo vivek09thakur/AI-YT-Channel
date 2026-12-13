@@ -9,7 +9,7 @@ Tokens come from the account owner's login (Instagram: Meta Business account / a
 - [ ] **IG_USER2 - Pauranik Katha (`story`)**: `IG_USER2_ID`, `IG_USER2_TOKEN`, `IG_USER2_FOR=story`, `IG_USER2_NAME=Pauranik Katha`
 - [ ] **YT_USER3 - stickman channel (`stickman`)**: `YT_USER3_REFRESH_TOKEN`, `YT_USER3_FOR=stickman`, `YT_USER3_NAME=<channel name>`
 - [ ] **IG_USER3 - daily fact challenge (`stickman`)**: `IG_USER3_ID`, `IG_USER3_TOKEN`, `IG_USER3_FOR=stickman`, `IG_USER3_NAME=daily fact challenge`
-- [ ] Test each new account once with Actions > **Upload video** (group = its group, platform = its platform, `yt_privacy=private` first)
+- [ ] Test each new account once with Actions > **Upload - YouTube / Instagram** (group = its group, platform = its platform, `yt_privacy=private` first)
 
 ### Repo
 

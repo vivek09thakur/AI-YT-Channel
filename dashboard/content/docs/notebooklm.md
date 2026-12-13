@@ -45,7 +45,7 @@ Use a throwaway Google account, not your main one.
 
 Why one line: GitHub masks every line of a multi-line secret. A pretty-printed JSON gives masks like `{` and `}`, and GitHub then silently drops any job output containing them, which breaks the upload job. The Precheck warns if the secret is multi-line.
 
-Check it worked: Actions tab > NotebookLM short > Run workflow. The first job, Precheck, must be green.
+Check it worked: Actions tab > **Generate - NotebookLM fact short** > Run workflow. The first job, Precheck, must be green.
 
 ---
 
@@ -177,9 +177,9 @@ Each workflow uploads with a **group** name:
 
 | Workflow | Group | What is uploaded |
 |---|---|---|
-| NotebookLM short | `nlm` | `reel.mp4` as YouTube video (16:9, the default) or Short (when portrait: `reframe` on or `format=short`) + Instagram Reel |
-| Generate story video | `story` | `shorts.mp4` as YouTube Short + Instagram Reel, `landscape.mp4` as YouTube video |
-| Generate stickman fact reel | `stickman` | `reel.mp4` as YouTube Short + Instagram Reel (2 a day) |
+| Generate - NotebookLM fact short | `nlm` | `reel.mp4` as YouTube video (16:9, the default) or Short (when portrait: `reframe` on or `format=short`) + Instagram Reel |
+| Generate - Story video (folk art) | `story` | `shorts.mp4` as YouTube Short + Instagram Reel, `landscape.mp4` as YouTube video |
+| Generate - Stickman fact reel | `stickman` | `reel.mp4` as YouTube Short + Instagram Reel (2 a day) |
 
 An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `story`, `stickman`, or a comma list). One run = one video = the same file to every account in that group; accounts never receive different videos. Current setup:
 
@@ -202,7 +202,7 @@ How to verify: open any run > **Upload video / targets** job ("Detect upload acc
 
 ## 5. Run options
 
-Actions tab > NotebookLM short > Run workflow.
+Actions tab > **Generate - NotebookLM fact short** > Run workflow.
 
 | Input | Default | Values |
 |---|---|---|
@@ -221,7 +221,7 @@ Actions tab > NotebookLM short > Run workflow.
 
 Change the wording:
 
-- Closing line: `CTA_LINE` in `.github/workflows/notebooklm-short.yml`
+- Closing line: `CTA_LINE` in `.github/workflows/generate-notebooklm-short.yml`
 - Stick-figure look: `STICK_STYLE` in the same file (or pass `style_prompt` for one run); the optional 9:16 canvas (`reframe` on: paper tone, marker font Kalam, highlighter colour, panel position) lives in `pipeline/notebooklm/reframe_vertical.py`, which also takes `--panel-width`, `--zoom` and `--aspect` to show the drawing larger at the cost of cropping its edges (two-panel scenes lose captions beyond about zoom 1.06)
 - End card trim fallback seconds: `OUTRO_TRIM` in the same file
 - Topic picker: `PROVIDER` in the same file; genres and the topic prompt in `pick_topic.py`; fallback list `topics.json`
@@ -246,7 +246,7 @@ Schedule: shorts are due at 7:00 am and 3:00 pm IST (the second after the Notebo
 If a run made and published the video but the upload failed or was skipped, do not use "Re-run all jobs" (that remakes the video and uses quota, and it runs the OLD workflow file).
 
 - Open the `videos` branch > `nlm/README.md` and copy the folder name, e.g. `nlm/how-deepfakes-are-made-and-detected-5`
-- Actions tab > **Upload video (YouTube / Instagram)** > Run workflow > paste the folder, video `reel.mp4`, group `nlm` (or `all` = every account, ignoring `_FOR`)
+- Actions tab > **Upload - YouTube / Instagram** > Run workflow > paste the folder, video `reel.mp4`, group `nlm` (or `all` = every account, ignoring `_FOR`)
 - One upload job per allowed account runs, nothing else
 
 Same workflow for a story video: folder `videos/<slug>-<run>`, video `shorts.mp4` (group `story`, short) or `landscape.mp4` (platforms `youtube`, kind `video`).

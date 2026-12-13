@@ -1,4 +1,4 @@
-name: Cleanup old videos
+name: Maintain - Cleanup old videos
 
 # Standalone housekeeping for the `videos` branch only. Never touches main, story code or the generate workflow.
 on:

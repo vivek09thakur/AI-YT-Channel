@@ -80,7 +80,7 @@ Open <http://localhost:3000>. `npm run lint` and `npm run build` must pass befor
 
 The app lives in `dashboard/` on `main`, next to the pipeline. `vercel.json` pins the Next.js preset and the Mumbai region (`bom1`, change if you are elsewhere) and declares the schedule that calls `/api/trigger`.
 
-Vercel's Git integration is **not** connected to the repo. It would react to every push on every branch, and the workflows push to `main` (story and fact files) and to `videos` several times a day; each of those showed up as a failed or skipped deployment. Instead the **Deploy dashboard** workflow (`.github/workflows/deploy-dashboard.yml`) uploads this folder with the Vercel CLI and lets Vercel build it. It runs when a push to `main` changes something under `dashboard/`, or by hand from Actions → Deploy dashboard → Run workflow. The root `.vercelignore` limits the upload to `dashboard/` (minus `node_modules`, `.next`, `.env*`).
+Vercel's Git integration is **not** connected to the repo. It would react to every push on every branch, and the workflows push to `main` (story and fact files) and to `videos` several times a day; each of those showed up as a failed or skipped deployment. Instead the **Deploy - Dashboard** workflow (`.github/workflows/deploy-dashboard.yml`) uploads this folder with the Vercel CLI and lets Vercel build it. It runs when a push to `main` changes something under `dashboard/`, or by hand from Actions → Deploy - Dashboard → Run workflow. The root `.vercelignore` limits the upload to `dashboard/` (minus `node_modules`, `.next`, `.env*`).
 
 One-time setup:
 
@@ -88,7 +88,7 @@ One-time setup:
 2. Settings → Environment Variables: the four required ones above (and any optional ones, plus `CRON_SECRET` for the schedule), for Production.
 3. `cd dashboard && npx vercel link` on your PC, pick the project. Copy `orgId` and `projectId` from the `.vercel/project.json` it writes into the `env` block at the top of `deploy-dashboard.yml` (they are ids, not secrets).
 4. Vercel → Account settings → Tokens → Create, scoped to the team that owns the project. Add it to the repo as the `VERCEL_TOKEN` secret (Settings → Secrets and variables → Actions). The workflow stops with a clear error when it is missing.
-5. Actions → Deploy dashboard → Run workflow. The run's summary shows the deployment URL; Vercel points the project domain at it.
+5. Actions → Deploy - Dashboard → Run workflow. The run's summary shows the deployment URL; Vercel points the project domain at it.
 
 Build errors show on Vercel (the CLI prints the inspect URL in the run log), so run `npm run lint` and `npm run build` before pushing. The free Hobby plan is enough; the app makes a handful of GitHub API calls per page load (well under the 5,000/hour token limit even with the one-minute refresh).
 

@@ -1,12 +1,12 @@
 # Fact video
 
-GitHub Action (`.github/workflows/fact-video.yml`) that makes a 60-75 s Kurzgesagt-style flat-vector explainer on a "why / how" fact, 1080x1920 by default (or 1920x1080), and uploads it to the **fact channel**: every account tagged for group **`nlm`**, the same accounts the NotebookLM short posts to. Its sibling for the story channel is the [Mythology video](/docs/mythology); both run on the same Meta AI session and neither touches the existing daily workflows. It needs no LLM API key: the planning prompts of the vendored [video-skill](https://github.com/pronovahq/video-skill) (`.github/skills/video-skill/`, MIT) are answered by **Meta AI** through a temporary OpenAI-compatible endpoint that the run starts on its own runner (`pipeline/metaai/server.py`: a headless Chrome logged in to meta.ai with your session cookies). Voice is free edge-tts (`en-US-ChristopherNeural`, deep male, by default), frames are rendered by Playwright Chromium and muxed by ffmpeg.
+GitHub Action (`.github/workflows/generate-fact-video.yml`) that makes a 60-75 s Kurzgesagt-style flat-vector explainer on a "why / how" fact, 1080x1920 by default (or 1920x1080), and uploads it to the **fact channel**: every account tagged for group **`nlm`**, the same accounts the NotebookLM short posts to. Its sibling for the story channel is the [Mythology video](/docs/mythology); both run on the same Meta AI session and neither touches the existing daily workflows. It needs no LLM API key: the planning prompts of the vendored [video-skill](https://github.com/pronovahq/video-skill) (`.github/skills/video-skill/`, MIT) are answered by **Meta AI** through a temporary OpenAI-compatible endpoint that the run starts on its own runner (`pipeline/metaai/server.py`: a headless Chrome logged in to meta.ai with your session cookies). Voice is free edge-tts (`en-US-ChristopherNeural`, deep male, by default), frames are rendered by Playwright Chromium and muxed by ffmpeg.
 
 Look: dark gradient backgrounds (space, warm, ocean or nature palette chosen per topic), one flat SVG illustration per scene with a few bold Poppins labels, word-timed white captions in a dark pill at the bottom (the spoken word in the accent colour), every scene animated (ease-in reveals, drift, orbit, pulse, a slow push-in), subscribe CTA at the end.
 
 | | NotebookLM short | Fact video | Mythology video |
 |---|---|---|---|
-| Workflow | `notebooklm-short.yml` | `fact-video.yml` | `mythology-video.yml` |
+| Workflow | `generate-notebooklm-short.yml` | `generate-fact-video.yml` | `generate-mythology-video.yml` |
 | Scripts | `pipeline/notebooklm/*.py` | `pipeline/explainer/*.py`, `pipeline/metaai/server.py` | `pipeline/mythology/*.py`, `pipeline/metaai/server.py` |
 | Model | NotebookLM | Meta AI session cookies, no key | Meta AI session cookies, no key |
 | Output on `videos` branch | `nlm/`, `nlm.json` | `explainer/`, `explainer.json`, `explainer/README.md` | `mythology/`, `mythology.json`, `mythology/README.md` |
@@ -28,13 +28,13 @@ Meta AI is unofficial automation of the meta.ai website: there is no SLA, the pa
 
 ## Smoke test first
 
-Actions > **Meta AI endpoint smoke test** > Run workflow (about 3 min). It installs the endpoint on a runner, checks the cookies (`server.py --check`), starts the endpoint, sends one chat completion through the HTTP API and prints the reply and timing in the run summary. Run it after adding or refreshing the cookie secrets and before the first fact or mythology run; it costs no quota and uploads nothing.
+Actions > **Check - Meta AI endpoint** > Run workflow (about 3 min). It installs the endpoint on a runner, checks the cookies (`server.py --check`), starts the endpoint, sends one chat completion through the HTTP API and prints the reply and timing in the run summary. Run it after adding or refreshing the cookie secrets and before the first fact or mythology run; it costs no quota and uploads nothing.
 
 If it fails, the summary says which stage: cookies rejected (copy them again), logged-out page (session expired), browser could not start (runner image problem, rerun), or no reply in time (meta.ai slow or blocking the runner's IP; rerun once, then try later).
 
 ## Run it by hand
 
-Actions > **Generate fact video** > Run workflow:
+Actions > **Generate - Fact video (Meta AI)** > Run workflow:
 
 - `topic` - a question such as "Why doesn't the Moon fall to Earth?"; empty = Meta AI picks a fresh beginner-friendly "why / how" question that is not already in `explainer.json`
 - `format` - `short` (1080x1920, YouTube Short + Instagram Reel, default) or `landscape` (1920x1080, YouTube video only)
@@ -42,7 +42,7 @@ Actions > **Generate fact video** > Run workflow:
 - `upload` - `auto` = every account allowed for group `nlm`; `off` = publish to the `videos` branch only
 - `yt_privacy` - `public`, `unlisted`, `private`
 
-The workflow is manual only for now. To schedule it, uncomment the `schedule:` block at the top of `fact-video.yml` (one run a day; it then picks its own fact). There is no 2-a-day guard for this workflow, and it does not count against the NotebookLM short's guard.
+The workflow is manual only for now. To schedule it, uncomment the `schedule:` block at the top of `generate-fact-video.yml` (one run a day; it then picks its own fact). There is no 2-a-day guard for this workflow, and it does not count against the NotebookLM short's guard.
 
 ## Pipeline
 
@@ -56,7 +56,7 @@ The workflow is manual only for now. To schedule it, uncomment the `schedule:` b
    - artifacts: `fact-final` (`final.mp4`, `thumb.jpg`, `meta.json`, `script.md`) and `fact-package` (storyboard, design spec, SVGs, `PROGRESS.md`, endpoint log for debugging)
    - the endpoint is stopped even when a step fails
 3. **publish** - `publish_explainer.py` copies the files to `explainer/<slug>-<run>/` on the `videos` branch and rebuilds `explainer.json` and `explainer/README.md` (3 push retries).
-4. **upload** - `upload-video.yml` with group `nlm` (the fact channel): `short` goes to YouTube and Instagram, `landscape` to YouTube only. To re-post by hand use **Upload video** with folder `explainer/<slug>-<run>`, video `final.mp4` (type it; the dropdown lists the older names), group `nlm`.
+4. **upload** - `upload-video.yml` with group `nlm` (the fact channel): `short` goes to YouTube and Instagram, `landscape` to YouTube only. To re-post by hand use **Upload - YouTube / Instagram** with folder `explainer/<slug>-<run>`, video `final.mp4` (type it; the dropdown lists the older names), group `nlm`.
 5. **report** - failure opens or comments the `pipeline-failure` issue, success closes it.
 
 ## Run or re-render locally

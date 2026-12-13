@@ -1,4 +1,4 @@
-name: NotebookLM short (auto topic)
+name: Generate - NotebookLM fact short
 
 # Fully automatic: an LLM looks at the shorts already on the videos branch (nlm.json) and picks a fresh topic in a genre
 # not used lately (science, technology, ai, space, physics; falls back to a random unpublished topic from
@@ -570,6 +570,6 @@ jobs:
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
     uses: ./.github/workflows/report-failure.yml
     with:
-      workflow: NotebookLM short
+      workflow: Generate - NotebookLM fact short
       status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
       detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

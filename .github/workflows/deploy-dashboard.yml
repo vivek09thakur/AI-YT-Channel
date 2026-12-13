@@ -1,4 +1,4 @@
-name: Deploy dashboard
+name: Deploy - Dashboard
 
 # Deploys dashboard/ to Vercel (production). Vercel's own Git integration is NOT connected to this repo on purpose:
 # it reacts to every push on every branch, and the daily workflows push to main and videos several times a day, so

@@ -6,13 +6,13 @@ GitHub Actions that make short videos by themselves. Finished files land on the 
 
 | Workflow | Output | How it runs | Needs |
 |---|---|---|---|
-| NotebookLM short | ~1 min 16:9 stick-figure explainer (NotebookLM brief, uploaded as it is; `reframe` lays it into 9:16) on a fresh topic an LLM picks from what was published before (science, technology, ai, space, physics), auto upload to YouTube and Instagram | Daily, due 7:00 am and 3:00 pm IST (tried every 15 to 30 min until published, until 11:00 am / 6:00 pm), 2 a day, or by hand | NOTEBOOKLM_MASTER_TOKEN_JSON + at least one upload account for group `nlm` (LLM key optional: without one topics come from topics.json) |
+| Generate - NotebookLM fact short | ~1 min 16:9 stick-figure explainer (NotebookLM brief, uploaded as it is; `reframe` lays it into 9:16) on a fresh topic an LLM picks from what was published before (science, technology, ai, space, physics), auto upload to YouTube and Instagram | Daily, due 7:00 am and 3:00 pm IST (tried every 15 to 30 min until published, until 11:00 am / 6:00 pm), 2 a day, or by hand | NOTEBOOKLM_MASTER_TOKEN_JSON + at least one upload account for group `nlm` (LLM key optional: without one topics come from topics.json) |
 | Upload video | Uploads an already made video from the `videos` branch to every account of a group (no NotebookLM quota) | By hand, or called by the three generation workflows | at least one complete IG_USERn_* or YT_* account |
-| Generate story video | 60-80 s standalone folk art story picked from what was published before (never a repeat or a saga continuation), script, 16:9 in the morning and 9:16 in the afternoon (by hand: `formats=shorts`, `landscape` or `both`), captions, auto upload (shorts to YouTube + Instagram, landscape to YouTube) | Daily, due 7:30 am (landscape) and 3:30 pm IST (Short) (tried every 15 to 30 min until published, until 11:00 am / 6:00 pm), 2 a day, or by hand (own topic/script optional) | one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `story` |
-| Generate stickman fact reel | 35 s vertical "did you know" fact with animated stick figures, hook question + answer + why, auto upload | **Paused** until an upload account for group `stickman` exists (see [Stickman fact reel](/docs/stickman#schedule-and-guard)). By hand (own fact/script optional). When resumed: daily, due 8:00 am and 4:00 pm IST, 2 a day | one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `stickman` |
-| Generate fact video | 60-75 s Kurzgesagt-style flat-vector explainer (9:16 by default, or 16:9) on a "why / how" fact, planned with the `video-skill` method by **Meta AI** through a temporary endpoint on the runner (no LLM API key), auto upload to the fact channel | By hand only for now (see [Fact video](/docs/fact)) | META_AI_DATR + META_AI_ECTO_1_SESS cookies + at least one upload account for group `nlm` |
-| Generate mythology video | 60-75 s 9:16 animated Hindu mythology short: **Meta AI** writes the five-scene plan and paints backgrounds and characters, ffmpeg animates the cutouts (no LLM API key, no video model), auto upload to the story channel | By hand only for now (see [Mythology video](/docs/mythology)) | META_AI_DATR + META_AI_ECTO_1_SESS cookies + at least one upload account for group `story` |
-| Pre-run check only | Probes LLM keys and the TTS voice, checks remaining Actions minutes when BILLING_TOKEN is set | By hand | one LLM key to pass |
+| Generate - Story video (folk art) | 60-80 s standalone folk art story picked from what was published before (never a repeat or a saga continuation), script, 16:9 in the morning and 9:16 in the afternoon (by hand: `formats=shorts`, `landscape` or `both`), captions, auto upload (shorts to YouTube + Instagram, landscape to YouTube) | Daily, due 7:30 am (landscape) and 3:30 pm IST (Short) (tried every 15 to 30 min until published, until 11:00 am / 6:00 pm), 2 a day, or by hand (own topic/script optional) | one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `story` |
+| Generate - Stickman fact reel | 35 s vertical "did you know" fact with animated stick figures, hook question + answer + why, auto upload | **Paused** until an upload account for group `stickman` exists (see [Stickman fact reel](/docs/stickman#schedule-and-guard)). By hand (own fact/script optional). When resumed: daily, due 8:00 am and 4:00 pm IST, 2 a day | one LLM key, e.g. GEMINI_API_KEY + at least one upload account for group `stickman` |
+| Generate - Fact video (Meta AI) | 60-75 s Kurzgesagt-style flat-vector explainer (9:16 by default, or 16:9) on a "why / how" fact, planned with the `video-skill` method by **Meta AI** through a temporary endpoint on the runner (no LLM API key), auto upload to the fact channel | By hand only for now (see [Fact video](/docs/fact)) | META_AI_DATR + META_AI_ECTO_1_SESS cookies + at least one upload account for group `nlm` |
+| Generate - Mythology video (Meta AI) | 60-75 s 9:16 animated Hindu mythology short: **Meta AI** writes the five-scene plan and paints backgrounds and characters, ffmpeg animates the cutouts (no LLM API key, no video model), auto upload to the story channel | By hand only for now (see [Mythology video](/docs/mythology)) | META_AI_DATR + META_AI_ECTO_1_SESS cookies + at least one upload account for group `story` |
+| Check - Pre-run | Probes LLM keys and the TTS voice, checks remaining Actions minutes when BILLING_TOKEN is set | By hand | one LLM key to pass |
 | Report failure | Opens / updates one `pipeline-failure` issue when a daily run fails, closes it on the next success. Expected stops (no upload account, NotebookLM quota used up, not enough Actions minutes) are not failures: the run cancels itself (grey **Cancelled**) and the reason is in the run's summary | Called by the daily workflows | nothing |
 | Cleanup old videos | Deletes videos older than 7 days | Weekly | nothing |
 | Deploy dashboard | Uploads `dashboard/` to Vercel (production) with the Vercel CLI; Vercel's own Git integration is not connected, so bot pushes never reach it | When a push to `main` changes `dashboard/`, or by hand | VERCEL_TOKEN |
@@ -40,11 +40,11 @@ A scheduled slot only runs while fewer than 2 videos for today (UTC) exist for t
 
 2. Repo > Settings > Secrets and variables > Actions > New repository secret > `NOTEBOOKLM_MASTER_TOKEN_JSON` > paste that single line.
 
-3. Actions tab > NotebookLM short > Run workflow. Done. It now runs daily.
+3. Actions tab > **Generate - NotebookLM fact short** > Run workflow. Done. It now runs daily.
 
 ### Story video and stickman fact reel (1 step)
 
-Create a free Gemini key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and add it as secret `GEMINI_API_KEY` (any other provider from the table below works too). Then Actions > **Generate story video** or **Generate stickman fact reel** > Run workflow. No NotebookLM token needed.
+Create a free Gemini key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and add it as secret `GEMINI_API_KEY` (any other provider from the table below works too). Then Actions > **Generate - Story video (folk art)** or **Generate - Stickman fact reel** > Run workflow. No NotebookLM token needed.
 
 ### Uploads (optional)
 
@@ -64,11 +64,11 @@ The same applies to the other expected stops: NotebookLM daily video quota used 
 
 | Workflow | Group | File(s) | Goes to |
 |---|---|---|---|
-| NotebookLM short | `nlm` | `reel.mp4` (16:9 = YT video, portrait = YT Short; IG Reel either way) | every eligible YT / IG account (`_FOR` lists `nlm`, or unset / `all`) |
-| Generate story video | `story` | `landscape.mp4` (YT video, morning story) or `shorts.mp4` (YT Short + IG Reel, afternoon story); both with manual `formats=both` | every eligible YT / IG account; landscape only to YouTube |
-| Generate stickman fact reel | `stickman` | `reel.mp4` | every eligible YT / IG account (`_FOR` lists `stickman`, or unset / `all`) |
-| Generate fact video | `nlm` | `final.mp4` (9:16 = YT Short + IG Reel; 16:9 = YT video only) | every eligible YT / IG account (`_FOR` lists `nlm`, or unset / `all`) |
-| Generate mythology video | `story` | `final.mp4` (YT Short + IG Reel) | every eligible YT / IG account (`_FOR` lists `story`, or unset / `all`) |
+| Generate - NotebookLM fact short | `nlm` | `reel.mp4` (16:9 = YT video, portrait = YT Short; IG Reel either way) | every eligible YT / IG account (`_FOR` lists `nlm`, or unset / `all`) |
+| Generate - Story video (folk art) | `story` | `landscape.mp4` (YT video, morning story) or `shorts.mp4` (YT Short + IG Reel, afternoon story); both with manual `formats=both` | every eligible YT / IG account; landscape only to YouTube |
+| Generate - Stickman fact reel | `stickman` | `reel.mp4` | every eligible YT / IG account (`_FOR` lists `stickman`, or unset / `all`) |
+| Generate - Fact video (Meta AI) | `nlm` | `final.mp4` (9:16 = YT Short + IG Reel; 16:9 = YT video only) | every eligible YT / IG account (`_FOR` lists `nlm`, or unset / `all`) |
+| Generate - Mythology video (Meta AI) | `story` | `final.mp4` (YT Short + IG Reel) | every eligible YT / IG account (`_FOR` lists `story`, or unset / `all`) |
 
 Current mapping, as the `*_FOR` secrets. The dashboard's Board draws the live version of this map, with a green dot on each account whose secrets are all set and a red dot where one is still missing (see `TODO.md`):
 
@@ -85,7 +85,7 @@ To check what a run will do, open the run > **Upload video / targets** job ("Det
 
 ### Manual upload
 
-Actions > **Upload video** > Run workflow re-posts a video that is already on the `videos` branch, without generating anything (use it when an upload failed; the scheduled retry slots make new videos, they do not retry uploads).
+Actions > **Upload - YouTube / Instagram** > Run workflow re-posts a video that is already on the `videos` branch, without generating anything (use it when an upload failed; the scheduled retry slots make new videos, they do not retry uploads).
 
 | Input | Default | What to enter |
 |---|---|---|
@@ -174,7 +174,7 @@ GitHub Actions minutes: unlimited on a **public** repo; a **private** repo gets 
 |---|---|
 | Story video, one format (`landscape` in the morning, `shorts` in the afternoon) | ~55 (`both` formats ~90) |
 | Stickman fact reel | ~35 |
-| NotebookLM short | ~25 (mostly waiting on NotebookLM) |
+| Generate - NotebookLM fact short | ~25 (mostly waiting on NotebookLM) |
 | Fact video (by hand) | ~20 (about 15 Meta AI replies at 20-30 s each, then a 6-8 min render) |
 | Mythology video (by hand) | ~18 (one plan reply, 10-15 paintings at 25-45 s each, then a 2-4 min render) |
 | Guard job on a skipped cron slot | ~1 (36 slots a day, about 30 of them skipped) |
@@ -188,7 +188,7 @@ At 2 a day for all three workflows that is roughly 350 min/day, about 10,500 min
 | YouTube upload quota | default 100 `videos.insert` calls per day per Google Cloud project, reset at midnight Pacific. Channels sharing the project share it; a story in both formats is 2 calls per channel |
 | YouTube refresh tokens | OAuth consent screen left in **Testing** gives 7-day refresh tokens. Set it to **In production** (no verification needed for your own test users) and mint the tokens again. Google's console has been refusing to enable **Publish app** for personal apps since Oct 2026 ("complete your configuration on the Branding page" with nothing missing); until that is fixed the tokens have to be minted again every week. The precheck tries every token before a video is made and cancels the run when they are all dead, so an expired token costs a red run, not a video that never reaches the channel |
 | YouTube visibility | per the current API docs, uploads from unverified projects are **not** forced to private. If a video lands private, check the `yt_privacy` input / `YT_USERn_PRIVACY` and the channel's default upload settings |
-| YouTube thumbnails | the uploader sets `thumb.jpg` as the custom thumbnail. YouTube only allows that on a **phone-verified** channel; otherwise the log shows `thumbnail not set (403)` and the video keeps an auto-picked frame. Verify once at youtube.com/verify while signed in as that channel, then the next upload gets its poster (re-post an older one with **Upload video**) |
+| YouTube thumbnails | the uploader sets `thumb.jpg` as the custom thumbnail. YouTube only allows that on a **phone-verified** channel; otherwise the log shows `thumbnail not set (403)` and the video keeps an auto-picked frame. Verify once at youtube.com/verify while signed in as that channel, then the next upload gets its poster (re-post an older one with **Upload - YouTube / Instagram**) |
 | Instagram | the Graph API downloads the video from a public URL. Public repo: the `videos` branch raw URL only; if the publish step failed the Instagram upload is skipped with a warning (YouTube still goes out). Private repo: the file is parked about 1 hour on tmpfiles.org, i.e. briefly public, and that host can be down. One attempt when Instagram rejects the video, up to 3 for network trouble. The `thumb.jpg` published next to the video is sent as the Reel's cover (public repo only; otherwise Instagram picks a frame) |
 | Instagram tokens | the token from the guide (configuration template) does not expire; the account must be an app tester (no App Review) |
 | NotebookLM | free accounts get a few Video Overviews per day, reset around 1:30 pm IST. The 2-a-day schedule is a target; the precheck shows the remaining quota, and a run that hits the limit cancels itself (grey) instead of failing |

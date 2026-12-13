@@ -1,40 +1,36 @@
-name: Generate fact video
+name: Generate - Mythology video (Meta AI)
 
-# Kurzgesagt-style animated fact explainer for the fact channel (same accounts as the NotebookLM shorts, upload group "nlm"),
-# free end to end: no LLM API key. Companion of mythology-video.yml (story channel). The prompts of the vendored video-skill
-# (.github/skills/video-skill) run through a temporary Meta AI endpoint started ON THIS RUNNER (pipeline/metaai/server.py:
-# a headless Chrome logged in to meta.ai with your cookies). Voice = edge-tts (deep male Christopher by default), render =
-# Playwright Chromium + ffmpeg (pipeline/explainer/make_video.py; published under explainer/ on the videos branch).
+# 60-75 s animated Hindu mythology short, free end to end: no LLM API key, no video model, no GPU. Meta AI (a headless
+# Chrome logged in to meta.ai with your cookies, driven in-process by pipeline/mythology/make_video.py through
+# pipeline/metaai/server.py) writes the 5-scene plan and paints every background and character; ffmpeg animates the
+# character cutouts (breathe, sway, fly, drift, hop), pans the backgrounds, turns light rays and burns the captions in.
+# Voice = edge-tts: Hindi (Brian multilingual, male) with English subtitles by default; a plain en-* voice narrates in English. Companion of the "fact" workflow (generate-fact-video.yml), which uses the
+# same Meta AI session for the fact channel; this one feeds the story channel (upload group "story").
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
-# same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
-# Test them first with "Meta AI endpoint smoke test" (metaai-smoke.yml). Uploads go to accounts allowed for group
-# "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel. Manual only for now; to schedule it, uncomment the
-# cron below (the make job then picks its own fact, avoiding explainer.json on the videos branch).
+# same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
+# Test them first with "Check - Meta AI endpoint" (check-metaai.yml). Uploads go to accounts allowed for group
+# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Manual only for now; to schedule it, uncomment the cron
+# below (the make job then lets Meta AI pick a story not yet in videos.json / mythology.json on the videos branch).
 #
-# Rough timing on ubuntu-latest: endpoint + browser install 2 min, 13 Meta AI prompts 6-8 min, voice 1 min, render 5-8 min.
+# Rough timing on ubuntu-latest: install 2 min, plan 1 min, 10-15 paintings 6-10 min, voice 1 min, render 2-4 min
+# (plates are pre-sized once with Pillow, so ffmpeg only rotates and overlays; 3 scenes render in parallel).
 
 on:
   workflow_dispatch:
     inputs:
       topic:
-        description: 'Fact to explain, e.g. "Why doesn''t the Moon fall to Earth?" (empty = Meta AI picks a fresh one)'
+        description: 'Story to tell, e.g. "How Ganesha got his elephant head" (empty = Meta AI picks one not told yet)'
         required: false
         type: string
-      format:
-        description: 'short = 1080x1920 YouTube Short + Instagram Reel (default), landscape = 1920x1080 YouTube video only'
-        required: true
-        type: choice
-        default: short
-        options: [landscape, short]
       voice:
-        description: 'Neural voice (Christopher = deep male default, Eric / Thomas also deep)'
+        description: 'Neural voice. Multilingual and hi-IN voices = Hindi narration with English subtitles (default). Other en-* = English narration'
         required: true
         type: choice
-        default: en-US-ChristopherNeural
-        options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-US-AndrewNeural, en-US-GuyNeural, en-IN-PrabhatNeural]
+        default: en-US-BrianMultilingualNeural
+        options: [en-US-BrianMultilingualNeural, en-US-AndrewMultilingualNeural, en-AU-WilliamMultilingualNeural, hi-IN-MadhurNeural, hi-IN-SwaraNeural, en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-US-AndrewNeural, en-US-GuyNeural, en-IN-PrabhatNeural]
       upload:
-        description: 'Upload after publishing: auto = every account allowed for group "nlm", off = only publish'
+        description: 'Upload after publishing: auto = every account allowed for group "story", off = only publish'
         required: true
         type: choice
         default: auto
@@ -46,10 +42,10 @@ on:
         default: public
         options: [public, unlisted, private]
   # schedule:
-  #   - cron: '7 3 * * *'   # 8:37 am IST, one fact video a day; keep manual-only until the smoke test passes
+  #   - cron: '37 4 * * *'   # 10:07 am IST, one short a day; keep manual-only until a few manual runs look right
 
 concurrency:
-  group: fact-video
+  group: mythology-video
   cancel-in-progress: false
 
 permissions:
@@ -59,8 +55,7 @@ permissions:
 
 env:
   PYTHONUNBUFFERED: '1'
-  FORMAT: ${{ inputs.format || 'short' }}
-  VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
+  VOICE: ${{ inputs.voice || 'en-US-BrianMultilingualNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 
 jobs:
@@ -78,8 +73,8 @@ jobs:
           META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
         run: |
           test -n "$META_AI_DATR" && test -n "$META_AI_ECTO_1_SESS" \
-            || { echo "::error::secrets META_AI_DATR and META_AI_ECTO_1_SESS are required (meta.ai cookies, see dashboard docs > Fact)"; exit 1; }
-      - name: At least one upload account (YouTube or Instagram) for group nlm
+            || { echo "::error::secrets META_AI_DATR and META_AI_ECTO_1_SESS are required (meta.ai cookies, see dashboard docs > Mythology)"; exit 1; }
+      - name: At least one upload account (YouTube or Instagram) for group story
         # cancels the run (reason in the summary) before any minutes are spent when nothing could be uploaded; skipped for upload=off runs
         if: ${{ env.UPLOAD != 'off' }}
         env:
@@ -147,10 +142,10 @@ jobs:
           IG_USER5_FOR: ${{ secrets.IG_USER5_FOR }}
           IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python pipeline/notebooklm/upload_accounts.py require --group nlm
+        run: python pipeline/notebooklm/upload_accounts.py require --group story
 
   make:
-    name: Script, storyboard, SVG scenes, voice, render
+    name: Plan, paintings, cutout rig, voice, render
     needs: precheck
     runs-on: ubuntu-latest
     timeout-minutes: 50
@@ -163,7 +158,6 @@ jobs:
       META_AI_DATR: ${{ secrets.META_AI_DATR }}
       META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
       META_AI_ABRA_SESS: ${{ secrets.META_AI_ABRA_SESS }}
-      META_AI_ENDPOINT: http://127.0.0.1:8011/v1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -171,78 +165,63 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
 
-      - name: Install (edge-tts, playwright chromium, metaai-sdk, agent-browser)
+      - name: Install (edge-tts, Pillow, numpy, metaai-sdk, agent-browser)
         run: |
-          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt playwright "Pillow>=10"
-          playwright install --with-deps chromium
+          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt -r pipeline/mythology/requirements.txt
           npm install -g --silent agent-browser@0.45.0
           agent-browser install --with-deps
 
       - name: ffmpeg (preinstalled on ubuntu-latest, apt fallback)
-        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
 
-      - name: Start the Meta AI endpoint on this runner
+      - name: Stories already told (videos.json + mythology.json on the videos branch)
         run: |
-          python pipeline/metaai/server.py --port 8011 > endpoint.log 2>&1 &
-          echo $! > endpoint.pid
-          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8011/healthz >/dev/null 2>&1 && break; sleep 1; done
-          curl -sf http://127.0.0.1:8011/healthz || { echo "::error::Meta AI endpoint did not start"; cat endpoint.log; exit 1; }
-          # first prompt also starts the browser (~1 min) and proves the cookies work from this IP before any video work
-          start=$(date +%s)
-          curl -sS --max-time 240 http://127.0.0.1:8011/v1/chat/completions -H 'Content-Type: application/json' \
-            -d '{"model":"meta-ai","messages":[{"role":"user","content":"Reply with exactly one word: READY"}]}' > ready.json \
-            || { echo "::error::Meta AI did not answer - cookies expired or meta.ai blocks this IP (see endpoint.log below)"; cat endpoint.log; exit 1; }
-          python -c "import json; r=json.load(open('ready.json')); print('meta.ai says:', r['choices'][0]['message']['content'][:80])" \
-            || { echo "::error::unexpected endpoint reply"; cat ready.json; cat endpoint.log; exit 1; }
-          echo "endpoint ready in $(( $(date +%s) - start )) s"
-
-      - name: Earlier topics (so an auto-picked topic is new)
-        run: |
-          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/videos/explainer.json" -o explainer.json \
-            && python -c "import json; [print(e.get('topic') or e['title']) for e in json.load(open('explainer.json'))]" > avoid.txt \
-            || : > avoid.txt
-          echo "$(wc -l < avoid.txt) earlier topics"
+          : > avoid.txt
+          for f in videos.json mythology.json; do
+            curl -fsSL -o "$f" -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/$f?ref=videos" \
+              && python -c "import json; [print(e.get('topic') or e.get('title') or '') for e in json.load(open('$f'))]" >> avoid.txt \
+              || echo "no $f yet"
+          done
+          echo "$(grep -c . avoid.txt) earlier stories"
 
       - name: Make the video
         id: video
         env:
           TOPIC: ${{ inputs.topic }}
         run: |
-          python pipeline/explainer/make_video.py --topic "$TOPIC" --avoid avoid.txt --format "$FORMAT" --voice "$VOICE" --out work
-          ls -la work
+          python pipeline/mythology/make_video.py --topic "$TOPIC" --avoid avoid.txt --voice "$VOICE" --out work
+          ls -la work work/rig
           ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/final.mp4
 
-      - name: Stop the endpoint
+      - name: Stop the browser
         if: always()
-        run: |
-          [ -f endpoint.pid ] && kill "$(cat endpoint.pid)" 2>/dev/null || true
-          agent-browser --session metaai close 2>/dev/null || true
-          if [ -f endpoint.log ]; then echo "--- endpoint.log (last 30 lines)"; tail -30 endpoint.log; fi
+        run: agent-browser --session metaai close 2>/dev/null || true
 
       - name: Upload video for the publish / upload jobs
         uses: actions/upload-artifact@v4
         with:
-          name: fact-final
+          name: mythology-final
           retention-days: 7
           if-no-files-found: error
           path: |
             work/final.mp4
             work/thumb.jpg
             work/meta.json
-            work/script.md
+            work/plan.json
 
-      - name: Upload design package (script, storyboard, SVG scenes, phase JSON)
+      - name: Upload rig (plan, paintings, cutouts) for a look at what Meta AI made
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fact-package
+          name: mythology-rig
           retention-days: 7
           if-no-files-found: ignore
           path: |
-            work/*.md
-            work/*.json
-            work/scenes/
-            endpoint.log
+            work/plan.json
+            work/rig/*.png
+            work/rig/cut/*.png
+            work/rig/debug/*.png
 
   publish:
     name: Publish to videos branch
@@ -255,20 +234,20 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/download-artifact@v4
-        with: { name: fact-final, path: final }
+        with: { name: mythology-final, path: final }
       - name: Checkout videos branch
         run: |
           git clone --depth 1 --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site 2>/dev/null \
             || { git init site && cd site && git checkout -b videos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
-      - name: Add video + rebuild explainer index
+      - name: Add video + rebuild mythology index
         run: |
-          python main/pipeline/explainer/publish_explainer.py --root site --src final --slug "${{ needs.make.outputs.slug }}" --run "${{ github.run_number }}" \
+          python main/pipeline/mythology/publish_mythology.py --root site --src final --slug "${{ needs.make.outputs.slug }}" --run "${{ github.run_number }}" \
             --repo "${{ github.repository }}" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           cd site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "explainer: ${{ needs.make.outputs.slug }} (run ${{ github.run_number }})"
+          git commit -m "mythology: ${{ needs.make.outputs.slug }} (run ${{ github.run_number }})"
           ok=0
           for i in 1 2 3; do
             if timeout 120 git push origin videos; then ok=1; break; fi
@@ -277,21 +256,21 @@ jobs:
           test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
       - name: Summary
         run: |
-          slug="${{ needs.make.outputs.slug }}"; dir="explainer/${slug}-${{ github.run_number }}"
+          slug="${{ needs.make.outputs.slug }}"; dir="mythology/${slug}-${{ github.run_number }}"
           raw="https://github.com/${{ github.repository }}/raw/videos/$dir"
           {
-            echo "## Fact video ready: ${{ needs.make.outputs.title }}"
+            echo "## Mythology short ready: ${{ needs.make.outputs.title }}"
             echo
-            echo "- topic: ${{ needs.make.outputs.topic }}"
-            echo "- format: $FORMAT, ${{ needs.make.outputs.duration }} s, voice $VOICE"
+            echo "- story: ${{ needs.make.outputs.topic }}"
+            echo "- ${{ needs.make.outputs.duration }} s, 1080x1920, voice $VOICE"
             echo "- download: [$dir/final.mp4]($raw/final.mp4)"
-            echo "- all fact videos: https://github.com/${{ github.repository }}/blob/videos/explainer/README.md"
+            echo "- all mythology shorts: https://github.com/${{ github.repository }}/blob/videos/mythology/README.md"
             echo
-            echo "Design package (script.md, storyboard.md, design-spec.md, scenes/*.svg) is the fact-package artifact of this run."
+            echo "Meta AI's plan and every painting are in the mythology-rig artifact of this run."
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Uploads go to the fact channel: accounts allowed for group "nlm" (YT_USERn_FOR / IG_USERn_FOR secrets). A landscape video goes to
-  # YouTube only; a short also to Instagram. Re-run by hand with "Upload video" and folder explainer/<slug>-<run>.
+  # Uploads go to the story channel: accounts allowed for group "story" (YT_USERn_FOR / IG_USERn_FOR secrets), as a
+  # YouTube Short and an Instagram Reel. Re-run by hand with "Upload video" and folder mythology/<slug>-<run>.
   upload:
     name: Upload
     needs: [make, publish]
@@ -299,12 +278,12 @@ jobs:
     uses: ./.github/workflows/upload-video.yml
     secrets: inherit
     with:
-      artifact: fact-final
-      folder: ${{ format('explainer/{0}-{1}', needs.make.outputs.slug, github.run_number) }}
+      artifact: mythology-final
+      folder: ${{ format('mythology/{0}-{1}', needs.make.outputs.slug, github.run_number) }}
       video: final.mp4
-      group: nlm
-      platforms: ${{ (inputs.format || 'short') == 'short' && 'youtube,instagram' || 'youtube' }}
-      yt_kind: ${{ (inputs.format || 'short') == 'short' && 'short' || 'video' }}
+      group: story
+      platforms: youtube,instagram
+      yt_kind: short
       upload: ${{ inputs.upload || 'auto' }}
       yt_privacy: ${{ inputs.yt_privacy || 'public' }}
 
@@ -315,6 +294,6 @@ jobs:
     if: ${{ !cancelled() }}
     uses: ./.github/workflows/report-failure.yml
     with:
-      workflow: Generate fact video
+      workflow: Generate - Mythology video (Meta AI)
       status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
       detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

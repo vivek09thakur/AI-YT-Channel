@@ -8,7 +8,7 @@ It is fully separate from the story and NotebookLM pipelines:
 
 | | Story video | Stickman fact reel |
 |---|---|---|
-| Workflow | `generate-video.yml` | `generate-stickman-reel.yml` |
+| Workflow | `generate-story-video.yml` | `generate-stickman-reel.yml` |
 | Scripts | `pipeline/folk/*.py` | `pipeline/stick/*.py` |
 | LLM contract | `pipeline/prompt/CONTRACT.md` | `pipeline/prompt/CONTRACT_STICKMAN.md` |
 | Scene code on main | `.github/skills/shorts-story-video/...` | `.github/skills/stickman-reel/facts/<slug>/` |
@@ -26,7 +26,7 @@ When running: crons every 30 minutes on :27 / :57 from 8:27 to 10:57 am and from
 
 ## Run it by hand
 
-Actions → **Generate stickman fact reel** → Run workflow. Every input is optional:
+Actions → **Generate - Stickman fact reel** → Run workflow. Every input is optional:
 
 - `topic` / `script` / `script_file` – give your own fact; leave empty and `pick_fact.py` chooses one not published before
 - `theme` – steer the automatic pick ("space", "Indian history")

@@ -1,4 +1,4 @@
-name: Generate story video
+name: Generate - Story video (folk art)
 
 # Daily: an LLM looks at the stories already on the videos branch, picks the next one (a self-contained episode from a
 # tradition not covered lately; never a saga continuation, never a repeat), writes the 60-80 s narration, then renders,
@@ -572,6 +572,6 @@ jobs:
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
     uses: ./.github/workflows/report-failure.yml
     with:
-      workflow: Generate story video
+      workflow: Generate - Story video (folk art)
       status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
       detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.author.result == 'failure' && 'author' || needs.render.result == 'failure' && 'render' || needs.publish.result == 'failure' && 'publish' || (needs.upload_shorts.result == 'failure' || needs.upload_landscape.result == 'failure') && 'upload' || '' }}
