@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (16:9 stick-figure briefs, 9:16 wh
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-13 | technology | **How do battery-free RFID chips actually work?** | 0:59 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-rfid-chips-work-without-a-battery-120/reel.mp4) (3 MB) | [#120](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49052526547) |
 | 2026-12-12 | physics | **Why does water boil faster at high altitude? [1]** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-water-boils-faster-at-high-altitude-116/reel.mp4) (3 MB) | [#116](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48959173096) |
 | 2026-12-12 | science | **Why do your fingers wrinkle in water?** | 1:00 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-your-fingers-wrinkle-in-water-115/reel.mp4) (3 MB) | [#115](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48914581817) |
 | 2026-12-11 | ai | **How does AI clone your voice?** | 1:25 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-ai-voice-cloning-copies-someone-s-vo-111/reel.mp4) (4 MB) | [#111](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48756665642) |

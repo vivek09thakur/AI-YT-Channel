@@ -1,5 +1,18 @@
 [
  {
+  "dir": "nlm/how-rfid-chips-work-without-a-battery-120",
+  "slug": "how-rfid-chips-work-without-a-battery",
+  "run": "120",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49052526547",
+  "title": "How do battery-free RFID chips actually work?",
+  "topic": "How RFID chips work without a battery",
+  "genre": "technology",
+  "format": "brief",
+  "duration": 59.041667,
+  "date": "2026-12-13",
+  "reel_bytes": 2815366
+ },
+ {
   "dir": "nlm/why-water-boils-faster-at-high-altitude-116",
   "slug": "why-water-boils-faster-at-high-altitude",
   "run": "116",
