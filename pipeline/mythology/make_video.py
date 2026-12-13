@@ -26,15 +26,17 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / 'pipeline' / 'metaai'))
 sys.path.insert(0, str(REPO / 'pipeline'))
 import server as metaai  # noqa: E402
-import social, speech, thumbnail  # noqa: E402
+import bells, social, speech, thumbnail  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 FONT = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
 SUB_Y, SUB_ROW, SUB_PX, SUB_HI = 170, 124, 56, (255, 194, 77, 255)  # subtitle band in the free top quarter; saffron = spoken word
-VOICE_DELAY = 0.4  # seconds of silence before each scene's narration
+VOICE_DELAY = 0.3  # seconds of silence before each scene's narration
 HINDI_VOICE, ENGLISH_VOICE = 'en-US-BrianMultilingualNeural', 'en-US-ChristopherNeural'  # Brian reads Devanagari as natural Hindi
-VOICE_RATE = '+3%'  # brisk storytelling pace; -6% felt slow and viewers dropped off
-SCENE_TAIL, FIRST_TAIL = 0.7, 1.1  # seconds the picture holds after the narration (the first scene a little longer)
+VOICE_RATE = 10  # % over the voice's own pace (about 155 words/min for Brian); slower reads lost viewers
+VOICE_EXTRA = {'hi-IN-MadhurNeural': 10, 'hi-IN-SwaraNeural': 6}  # the native Hindi voices start slower, so they get more
+SCENE_TAIL, FIRST_TAIL = 0.55, 0.9  # seconds the picture holds after the narration (the first scene a little longer)
+VOICE_STYLE = 'shaped-v1'  # cache key for the voice clips: bump when the shaping in speech.tts_shaped changes
 PLATE_NAME, PLATE_HEX, PLATE_RGB = 'bright green', '#00FF00, pure chroma-key green', (0, 255, 0)
 MOTIONS = ('breathe', 'bob', 'sway', 'hop', 'fly', 'drift')
 STYLE_BG = ('modern 2D animated feature film background art, lineless flat cel-shaded shapes with soft gouache texture '
@@ -295,6 +297,7 @@ Write the complete plan for this short as one JSON object with exactly this shap
  "scenes": [
   {{"id": "s1", "caption": "2 to 5 word on-screen caption",
    "narration": "22 to 34 words of English. Present tense, short sentences, ... for pauses",{hi_field}
+   "tone": "calm | wonder | tense | sorrow | triumph",
    "bg": "the EMPTY background of this shot in 25 to 45 words with NO people and NO animals: place, time of day, light, weather, props",
    "cam": "push | pan_left | pan_right",
    "glow": false,
@@ -309,6 +312,7 @@ Write the complete plan for this short as one JSON object with exactly this shap
 Rules:
 - exactly 5 scenes, total narration 125 to 160 words; scene 5 ends with the takeaway in one line.
 - the very first sentence of scene 1 is a question to the viewer, 6 to 12 words, ending with a question mark: it names the surprising thing in this story and makes them need the answer (e.g. "Why would a son stop his own father at the door?"). No greeting, no "Did you know", no "Have you ever wondered". The rest of the video answers it.
+- tone = how the narrator reads that scene: wonder for mystery and awe, tense for danger or a confrontation, sorrow for loss, triumph for the resolution, calm for the rest. Use at least three different tones across the five scenes; scene 1 is usually wonder.
 - cast: every character that appears in any layer, 2 to 5 entries; use the same name spelling everywhere. If a character looks different in different scenes (a boy before and a god after a transformation, a disguise, an animal form), make a separate cast entry for each look, e.g. "Ganesha (boy)" and "Ganesha", and reference the right one in each layer. Blue skin for Vishnu, Rama and Krishna, ash-grey or pale blue for Shiva, warm skin for humans; crowns and clothes in saffron, coral, orange, cream, gold or plum - never green.
 - layers: 1 to 3 per scene, listed back to front. w = width as a fraction of the frame (0.25 to 0.45 for wide shots, 0.5 to 0.8 for close emotional moments). x, y = centre of the cutout as fractions of the frame; keep y between 0.42 and 0.9 so the top quarter stays free for the caption; figures standing on the ground have y 0.6 to 0.85.
 - motion: breathe = standing still; sway = standing and rocking (y is then the feet); bob = hovering or flying in place; hop = a dancing or celebrating group; fly = one long path across the frame; drift = slow straight path (birds, clouds, boats). fly and drift need "from" and "to" = [x, y] start and end centres, which may lie outside 0 to 1 so the figure enters or leaves the frame. enter = 0, or 200 to 300 to slide in from the right at the start.
@@ -418,11 +422,13 @@ def normalise(plan):
     plan['hook'] = ' '.join(str(plan.get('hook') or '').split()).strip(' .!?,')[:28]
     plan['one_liner'] = social.one_liner(plan.get('one_liner'))
     plan['hashtags'] = social.tags(plan.get('hashtags'))[:12]
-    for s in plan['scenes']:
+    for i, s in enumerate(plan['scenes']):
         s['caption'] = ' '.join(str(s['caption']).split())[:40]
         s['narration'] = ' '.join(str(s['narration']).split())
         if s.get('narration_hi'):
             s['narration_hi'] = ' '.join(str(s['narration_hi']).split())
+        tone = str(s.get('tone') or '').strip().lower()
+        s['tone'] = tone if tone in speech.TONES else ('wonder' if i == 0 else 'calm')  # plans from before the field
         s['cam'] = s.get('cam') if s.get('cam') in ('push', 'pan_left', 'pan_right') else 'push'
         s['glow'] = bool(s.get('glow'))
         r = s.get('rays')
@@ -606,8 +612,10 @@ def speaks_hindi(voice):
 
 
 def voice_style(voice):
-    """(rate, pitch): the multilingual voices sound most natural untouched; the others get the brisk, slightly deep read."""
-    return ('+0%', '+0Hz') if 'Multilingual' in voice else (VOICE_RATE, '-2Hz')
+    """(rate, pitch) base for a voice: the brisk pace for all, the native Hindi voices a little more, a slightly deeper
+    read for the plain English voices (the multilingual and hi-IN ones sound most natural at their own pitch)."""
+    rate = f'+{VOICE_RATE + VOICE_EXTRA.get(voice, 0)}%'
+    return (rate, '+0Hz') if speaks_hindi(voice) else (rate, '-2Hz')
 
 
 def spoken_lang(plan, voice):
@@ -616,23 +624,25 @@ def spoken_lang(plan, voice):
 
 
 def make_voice(plan, voice, out: Path):
-    """One edge-tts clip per scene plus its word timings (<id>.words.json), which the subtitles follow. A Hindi voice
-    speaks narration_hi; the clip remembers its text (<id>.txt) so a change of language or wording is spoken again."""
+    """One clip per scene plus its word timings (<id>.words.json), which the subtitles follow. A Hindi voice speaks
+    narration_hi. Each scene is read sentence by sentence in the scene's tone (speech.tts_shaped) and the clip remembers
+    its text, voice and style (<id>.txt) so a change of any of them is spoken again."""
     (out / 'audio').mkdir(exist_ok=True)
     lang = spoken_lang(plan, voice)
-    for s in plan['scenes']:
+    scenes = plan['scenes']
+    for i, s in enumerate(scenes):
         text = s['narration_hi'] if lang == 'hi' else s['narration']
         p = out / 'audio' / f"{s['id']}.mp3"
         note = p.with_suffix('.txt')
-        ready = p.is_file() and p.stat().st_size > 1000 and speech.load_words(p)
-        # clips made before the note existed were always English
-        same = note.read_text(encoding='utf-8') == f'{voice}\n{text}' if note.is_file() else lang == 'en'
-        if ready and same:
-            continue
         rate, pitch = voice_style(voice)
-        speech.tts(text, voice, p, rate=rate, pitch=pitch)
-        note.write_text(f'{voice}\n{text}', encoding='utf-8')
-        print(f"  voice {s['id']} ({lang}): {probe_duration(p):.1f}s", flush=True)
+        tone = s.get('tone', 'calm')
+        key = f'{voice}\n{text}\n{VOICE_STYLE} {rate} {pitch} {tone}'
+        ready = p.is_file() and p.stat().st_size > 1000 and speech.load_words(p)
+        if ready and note.is_file() and note.read_text(encoding='utf-8') == key:
+            continue
+        speech.tts_shaped(text, voice, p, rate=rate, pitch=pitch, tone=tone, takeaway=i == len(scenes) - 1)
+        note.write_text(key, encoding='utf-8')
+        print(f"  voice {s['id']} ({lang}, {tone}): {probe_duration(p):.1f}s", flush=True)
 
 
 # ----------------------------------------------------------------------------- render
@@ -849,8 +859,13 @@ def assemble(plan, out: Path, clips, voice):
     lst = out / 'clips' / 'list.txt'
     # absolute paths: ffmpeg resolves list entries relative to the list file, so "work/clips/s1.mp4" would double up
     lst.write_text(''.join(f"file '{c.resolve().as_posix()}'\n" for c in clips), encoding='utf-8')
-    final = out / 'final.mp4'
-    sh('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', final)
+    final, dry = out / 'final.mp4', out / 'clips' / 'joined.mp4'
+    sh('ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', '-movflags', '+faststart', dry)
+    try:  # temple bells in the pauses, as in the folk-art shorts; the video is complete without them
+        print(f'  bells: {bells.add(dry, final)} rings', flush=True)
+    except Exception as e:
+        print(f'::warning::bells skipped ({e})', flush=True)
+        shutil.copyfile(dry, final)
     make_thumb(plan, out, clips)
     dur = probe_duration(final)
     title = plan['title'][:100]
@@ -860,7 +875,7 @@ def assemble(plan, out: Path, clips, voice):
             'summary': plan.get('summary', '').strip(), 'category': 'entertainment', 'format': 'short', 'duration': round(dur, 2), 'voice': voice,
             'generator': 'mythology (Meta AI plan + paintings, ffmpeg cutout rig)',
             'language': spoken_lang(plan, voice), 'subtitles': 'en',
-            'cast': plan['cast'], 'scenes': [{k: s[k] for k in ('id', 'caption', 'narration', 'narration_hi') if k in s} for s in plan['scenes']]}
+            'cast': plan['cast'], 'scenes': [{k: s[k] for k in ('id', 'caption', 'narration', 'narration_hi', 'tone') if k in s} for s in plan['scenes']]}
     (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
     print(f'final: {final}  {dur:.1f}s', flush=True)
     return meta, dur
