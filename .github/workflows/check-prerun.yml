@@ -4,13 +4,6 @@ name: Check - Pre-run
 
 on:
   workflow_dispatch:
-    inputs:
-      formats:
-        description: 'Planned story formats (sets the minutes estimate)'
-        required: true
-        type: choice
-        default: both
-        options: [both, shorts, landscape]
 
 permissions:
   contents: read
@@ -26,11 +19,9 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q -r pipeline/requirements.txt
       - name: Check quotas
-        run: |
-          case "$FORMATS" in both) n=90 ;; *) n=55 ;; esac
-          python pipeline/precheck.py --need-minutes "$n" --prefer auto --voice en-US-ChristopherNeural --no-cancel
+        # 55 = a story Short run with margin (author ~15 + render ~20 + publish ~3 + uploads)
+        run: python pipeline/precheck.py --need-minutes 55 --prefer auto --voice en-US-ChristopherNeural --no-cancel
         env:
-          FORMATS: ${{ inputs.formats }}
           BILLING_TOKEN: ${{ secrets.BILLING_TOKEN }}
           ACTIONS_INCLUDED_MINUTES: ${{ vars.ACTIONS_INCLUDED_MINUTES }}
           ACTIONS_ALLOW_OVERAGE: ${{ vars.ACTIONS_ALLOW_OVERAGE }}

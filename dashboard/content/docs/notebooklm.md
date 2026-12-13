@@ -11,9 +11,9 @@ Twice a day (due 7:00 am and 3:00 pm IST, tried every 15 to 30 minutes until pub
 - makes a 45-60 s 16:9 video in a hand-drawn stick-figure whiteboard style: question hook, clear explanation, "subscribe and follow us" line
 - cuts the NotebookLM end card
 - lays it into a vertical 9:16 whiteboard canvas with the title question above it (`pipeline/notebooklm/reframe_vertical.py`)
-  and uploads it as a YouTube Short + Instagram Reel (`reframe`, on by default and always on for scheduled runs: the
-  16:9 uploads got 2-5 views each, the Shorts 60+; NotebookLM styles only its 16:9 formats, so this is the way to a
-  styled 9:16). A manual run with `reframe` off uploads the 16:9 original as a normal YouTube video + Instagram reel
+  and uploads it as a YouTube Short + Instagram Reel. Every upload is a Short: the 16:9 uploads got 2-5 views each, the
+  Shorts 60+, so there is no switch to upload the 16:9 original any more (NotebookLM styles only its 16:9 formats, so
+  the re-frame is the way to a styled 9:16)
 - writes a title, description and hashtags
 - saves everything to the `videos` branch under `nlm/`
 - uploads to every YouTube and Instagram account you configured (optional)
@@ -181,8 +181,8 @@ Each workflow uploads with a **group** name:
 
 | Workflow | Group | What is uploaded |
 |---|---|---|
-| Generate - NotebookLM fact short | `nlm` | `reel.mp4` as YouTube Short + Instagram Reel (9:16, `reframe` on, the default); as a 16:9 YouTube video + Instagram Reel only on a manual run with `reframe` off |
-| Generate - Story video (folk art) | `story` | `shorts.mp4` as YouTube Short + Instagram Reel; `landscape.mp4` as YouTube video only on a manual run with `formats=landscape` or `both` |
+| Generate - NotebookLM fact short | `nlm` | `reel.mp4` as YouTube Short + Instagram Reel (always 9:16: a 16:9 overview is re-framed before upload) |
+| Generate - Story video (folk art) | `story` | `shorts.mp4` as YouTube Short + Instagram Reel (the only format the workflow renders) |
 | Generate - Stickman fact reel | `stickman` | `reel.mp4` as YouTube Short + Instagram Reel (2 a day) |
 | Generate - Fact video (Meta AI) | `nlm` | `final.mp4` as YouTube Short + Instagram Reel (one a day, 11:37 am IST) |
 | Generate - Mythology video (Meta AI) | `story` | `final.mp4` as YouTube Short + Instagram Reel (one a day, 7:07 pm IST) |
@@ -215,10 +215,9 @@ Actions tab > **Generate - NotebookLM fact short** > Run workflow.
 | genre | auto | science, technology, ai, space, physics (auto = the LLM rotates them) |
 | topic | empty | exact topic instead of the LLM pick |
 | research_mode | fast | fast, deep |
-| format | brief | brief (~1 min) and explainer (~2 min) are 16:9, uploaded as they are (YouTube video); short = NotebookLM's own ~60 s vertical (fixed style, YouTube Short); cinematic = 16:9 Veo footage |
+| format | brief | brief (~1 min), explainer (~2 min) and cinematic (Veo footage) are made 16:9 and re-framed to a 9:16 Short; short = NotebookLM's own ~60 s vertical (fixed style, uploaded as it is) |
 | style | custom | brief / explainer only; custom = `style_prompt` (empty = the stick-figure default `STICK_STYLE` in the workflow file); or auto, classic, whiteboard, kawaii, anime, watercolor, retro-print, heritage, paper-craft |
 | style_prompt | empty | free text describing the look, used with style = custom |
-| reframe | false | true = lay a 16:9 video into a 9:16 whiteboard canvas with the hook question above it and upload it as a YouTube Short |
 | publish | true | false = skip the videos branch; uploads still run unless upload = off (artifact-only test: publish false AND upload off) |
 | keep_notebook | false | true = keep notebook in NotebookLM |
 | upload | auto | off = skip all uploads |
@@ -228,7 +227,7 @@ Actions tab > **Generate - NotebookLM fact short** > Run workflow.
 Change the wording:
 
 - Closing line: `CTA_LINE` in `.github/workflows/generate-notebooklm-short.yml`
-- Stick-figure look: `STICK_STYLE` in the same file (or pass `style_prompt` for one run); the optional 9:16 canvas (`reframe` on: paper tone, marker font Kalam, highlighter colour, panel position) lives in `pipeline/notebooklm/reframe_vertical.py`, which also takes `--panel-width`, `--zoom` and `--aspect` to show the drawing larger at the cost of cropping its edges (two-panel scenes lose captions beyond about zoom 1.06)
+- Stick-figure look: `STICK_STYLE` in the same file (or pass `style_prompt` for one run); the 9:16 canvas (paper tone, marker font Kalam, highlighter colour, panel position) lives in `pipeline/notebooklm/reframe_vertical.py`, which also takes `--panel-width`, `--zoom` and `--aspect` to show the drawing larger at the cost of cropping its edges (two-panel scenes lose captions beyond about zoom 1.06)
 - End card trim fallback seconds: `OUTRO_TRIM` in the same file
 - Topic picker: `PROVIDER` in the same file; genres and the topic prompt in `pick_topic.py`; fallback list `topics.json`
 
@@ -255,7 +254,7 @@ If a run made and published the video but the upload failed or was skipped, do n
 - Actions tab > **Upload - YouTube / Instagram** > Run workflow > paste the folder, video `reel.mp4`, group `nlm` (or `all` = every account, ignoring `_FOR`)
 - One upload job per allowed account runs, nothing else
 
-Same workflow for a story video: folder `videos/<slug>-<run>`, video `shorts.mp4` (group `story`, short) or `landscape.mp4` (platforms `youtube`, kind `video`).
+Same workflow for a story video: folder `videos/<slug>-<run>`, video `shorts.mp4`, group `story`.
 
 ---
 

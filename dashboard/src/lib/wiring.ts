@@ -106,7 +106,7 @@ export const INPUTS: InputDef[] = [
 ];
 
 export const WORKFLOW_NODES: WorkflowNodeDef[] = [
-  { id: "wf:nlm", name: "Generate - NotebookLM fact short", file: "generate-notebooklm-short.yml", kind: "generate", group: "nlm", when: "7:07 am and 3:07 pm IST, retried every 30 min until posted", what: "NotebookLM video overview on a topic an LLM picks; reframed to 9:16 by default" },
+  { id: "wf:nlm", name: "Generate - NotebookLM fact short", file: "generate-notebooklm-short.yml", kind: "generate", group: "nlm", when: "7:07 am and 3:07 pm IST, retried every 30 min until posted", what: "NotebookLM video overview on a topic an LLM picks; always re-framed to a 9:16 Short" },
   { id: "wf:story", name: "Generate - Story video (folk art)", file: "generate-story-video.yml", kind: "generate", group: "story", when: "7:47 am and 3:47 pm IST, retried every 30 min until posted", what: "45-60 s folk-art Short: story, narration, animation, captions" },
   { id: "wf:fact", name: "Generate - Fact video (Meta AI)", file: "generate-fact-video.yml", kind: "generate", group: "nlm", when: "11:37 am IST, one slot", what: "45-60 s flat-vector explainer planned by Meta AI through a temporary endpoint on the runner" },
   { id: "wf:mythology", name: "Generate - Mythology video (Meta AI)", file: "generate-mythology-video.yml", kind: "generate", group: "story", when: "7:07 pm IST, one slot", what: "45-60 s animated mythology Short: Meta AI plans and paints, ffmpeg animates the cutouts" },

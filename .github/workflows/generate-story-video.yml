@@ -3,14 +3,14 @@ name: Generate - Story video (folk art)
 # Daily: an LLM looks at the stories already on the videos branch, picks the next one (a self-contained episode from a
 # tradition not covered lately; never a saga continuation, never a repeat), writes the 45-60 s narration, then renders,
 # publishes and uploads it (group "story"). A subject that is already on the channel stops the run before rendering.
-# Scheduled and auto-triggered runs make a 9:16 Short in both slots (the former morning 16:9 upload got 0-43 views a
-# video against 100-1000 for the same stories as Shorts). By hand: pick formats yourself (landscape still available),
-# or give your own topic / script. The audience notes the Learn workflow writes (notes/story.md on the videos branch)
-# go into the story pick.
+# Every run makes one 9:16 Short, nothing else: the 16:9 uploads got 0-43 views a video against 100-1000 for the same
+# stories as Shorts, so landscape was dropped (render one locally with render_folk.py --aspect landscape if ever needed).
+# By hand you can give your own topic / script. The audience notes the Learn workflow writes (notes/story.md on the
+# videos branch) go into the story pick.
 
 on:
   schedule:
-    # 2 stories a day, due 7:30 am and 3:30 pm IST (both 9:16 Shorts). GitHub delays or drops cron slots that sit on the hour / half
+    # 2 stories a day, due 7:30 am and 3:30 pm IST (9:16 Shorts). GitHub delays or drops cron slots that sit on the hour / half
     # hour, so every slot is on :17 / :47 and the workflow is tried every 30 minutes from 7:47 to 10:47 am and from
     # 3:47 to 5:47 pm. The guard job lets a slot work only while a story that is due by then is still missing
     # (DUE_UTC below), so the retries keep going until the story is published, never make a third story, and never
@@ -36,12 +36,6 @@ on:
         description: 'Auto mode only: steer the pick, e.g. "Ramayana" or "Hanuman"'
         required: false
         type: string
-      formats:
-        description: 'Manual runs: which video(s) to render: shorts = 9:16 only, landscape = 16:9 only, both (adds ~35 render minutes). Scheduled slots ignore this (always shorts)'
-        required: true
-        type: choice
-        default: shorts
-        options: [shorts, landscape, both]
       voice:
         description: 'Narration voice (neural; Christopher = deep male default, Eric / Thomas also deep)'
         required: true
@@ -99,8 +93,7 @@ env:
   DUE_UTC: '02:00 10:00'   # when the 1st and 2nd story of the day are due (7:30 am and 3:30 pm IST); guard job
   KIT: .github/skills/folk-art-video
   PYTHONUNBUFFERED: '1'
-  # scheduled runs have no inputs: these are the defaults used then. The format is NOT here: the guard job picks it per
-  # slot (FORMATS job env below = needs.guard.outputs.formats passed down the chain)
+  # scheduled runs have no inputs: these are the defaults used then
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   PROVIDER: ${{ inputs.provider || 'auto' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
@@ -119,7 +112,6 @@ jobs:
     timeout-minutes: 3
     outputs:
       go: ${{ steps.g.outputs.go }}
-      formats: ${{ steps.f.outputs.formats }}
     steps:
       - uses: actions/checkout@v4
       - id: g
@@ -128,15 +120,6 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "manual run - go"; exit 0; fi
           python pipeline/published_today.py --repo "${{ github.repository }}" --index videos.json --max "${DAILY_TARGET:-2}" --due "$DUE_UTC"
-      - id: f
-        name: Format for this slot
-        run: |
-          # scheduled / auto: always a 9:16 Short (the morning 16:9 video got 0-43 views against 100-1000 for Shorts of the
-          # same stories). ?formats=both from the external trigger adds the landscape. Manual runs use the formats input.
-          if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then f="${{ inputs.formats || 'shorts' }}"
-          elif [ "${{ inputs.formats }}" = both ]; then f=both
-          else f=shorts; fi
-          echo "formats=$f" >> "$GITHUB_OUTPUT"; echo "formats: $f (made today: ${{ steps.g.outputs.count || 'n/a' }})"
 
   precheck:
     name: Pre-run check (upload accounts, AI, runner, TTS quota)
@@ -144,12 +127,9 @@ jobs:
     if: needs.guard.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      FORMATS: ${{ needs.guard.outputs.formats }}
     outputs:
       provider: ${{ steps.check.outputs.provider }}
       model: ${{ steps.check.outputs.model }}
-      formats: ${{ needs.guard.outputs.formats }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -227,9 +207,8 @@ jobs:
       - name: Estimate Actions minutes for this run
         id: need
         run: |
-          # author ~15 min + ~20 min per rendered format (60-80 s video) + publish ~3 min
-          case "$FORMATS" in both) n=60 ;; *) n=40 ;; esac
-          echo "minutes=$n" >> "$GITHUB_OUTPUT"
+          # author ~15 min + ~20 min for the Short render (60-80 s video) + publish ~3 min
+          echo "minutes=40" >> "$GITHUB_OUTPUT"
       - name: Check quotas
         id: check
         run: python pipeline/precheck.py --need-minutes "${{ steps.need.outputs.minutes }}" --prefer "$PROVIDER" --model "$MODEL" --voice "$VOICE"
@@ -254,13 +233,9 @@ jobs:
     needs: precheck
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      FORMATS: ${{ needs.precheck.outputs.formats }}
     outputs:
       slug: ${{ steps.slug.outputs.slug }}
       topic: ${{ steps.topic.outputs.topic }}
-      matrix: ${{ steps.formats.outputs.matrix }}
-      formats: ${{ needs.precheck.outputs.formats }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -325,19 +300,6 @@ jobs:
         env:
           SLUG: ${{ steps.slug.outputs.slug }}
           TOPIC: ${{ steps.topic.outputs.topic }}
-      - name: Render matrix from the slot / formats input
-        id: formats
-        run: |
-          # flat list of strings: GitHub drops a job output that contains a masked value, and every LINE of a
-          # multi-line secret is a mask (e.g. "{" / "}"), so no JSON objects here
-          case "$FORMATS" in
-            shorts)    m='["shorts"]' ;;
-            landscape) m='["landscape"]' ;;
-            both)      m='["landscape", "shorts"]' ;;
-            *)         echo "::error::no format decided for this run (FORMATS='$FORMATS')"; exit 1 ;;
-          esac
-          echo "matrix=$m" >> "$GITHUB_OUTPUT"
-          echo "rendering: $m"
       - name: Prepare script
         run: |
           mkdir -p work
@@ -395,16 +357,10 @@ jobs:
           git pull --rebase origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}"
 
   render:
-    name: Render ${{ matrix.format }}
+    name: Render shorts
     needs: author
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    env:
-      FORMATS: ${{ needs.author.outputs.formats }}
-    strategy:
-      fail-fast: false
-      matrix:
-        format: ${{ fromJson(needs.author.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -427,21 +383,19 @@ jobs:
           test -s "$KIT/stories/$slug/story.py" && test -s "$KIT/stories/$slug/phrases.json"
       - name: Render frames + soundtrack + encode
         run: |
-          # thumb.jpg comes from the landscape render, or from shorts when that is the only format
-          thumb=""; { [ "${{ matrix.format }}" = landscape ] || [ "$FORMATS" = shorts ]; } && thumb="--thumb"
           python pipeline/folk/render_folk.py --story "$KIT/stories/${{ needs.author.outputs.slug }}" --voice work/voice.wav \
-            --aspect "${{ matrix.format }}" --out out --kit "$KIT" $thumb
-          ffprobe -v error -show_entries format=duration -show_entries stream=codec_type,width,height -of default=nw=1 "out/${{ matrix.format }}.mp4"
+            --aspect shorts --out out --kit "$KIT" --thumb
+          ffprobe -v error -show_entries format=duration -show_entries stream=codec_type,width,height -of default=nw=1 out/shorts.mp4
         env:
           FOLK_SS: '2'
       - uses: actions/upload-artifact@v4
         with:
-          name: video-${{ matrix.format }}
+          name: video-shorts
           retention-days: 30
           path: |
-            out/${{ matrix.format }}.mp4
+            out/shorts.mp4
             out/thumb.jpg
-            out/sheet_${{ matrix.format }}.jpg
+            out/sheet_shorts.jpg
 
   publish:
     name: Publish to videos branch
@@ -456,7 +410,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: story, path: bundle }
       - uses: actions/download-artifact@v4
-        with: { pattern: 'video-*', merge-multiple: true, path: final }
+        with: { name: video-shorts, path: final }
       - name: Collect
         run: |
           slug="${{ needs.author.outputs.slug }}"
@@ -524,22 +478,19 @@ jobs:
             echo "## Video ready: $slug"
             echo
             echo "| Format | Download |"; echo "|---|---|"
-            [ -f final/landscape.mp4 ] && echo "| YouTube landscape (1920x1080) | [$dir/landscape.mp4]($raw/landscape.mp4) |"
-            [ -f final/shorts.mp4 ] && echo "| YouTube Shorts (1080x1920) | [$dir/shorts.mp4]($raw/shorts.mp4) |"
+            echo "| YouTube Shorts (1080x1920) | [$dir/shorts.mp4]($raw/shorts.mp4) |"
             echo
             echo "Overview page: https://github.com/${{ github.repository }}/blob/videos/README.md (or enable GitHub Pages on the videos branch for index.html)"
             echo
             echo "Story code committed to \`${{ env.KIT }}/stories/$slug/\` on \`${{ github.ref_name }}\` (folk-art engine); re-render any time with \`python pipeline/folk/render_folk.py --story $KIT/stories/$slug --voice voice.wav --aspect shorts\`."
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Uploads go to accounts allowed for group "story" (YT_USERn_FOR / IG_USERn_FOR secrets). Shorts -> YouTube + Instagram,
-  # landscape -> YouTube only. Which one runs follows the format decided by the guard job (scheduled: always shorts;
-  # manual: the formats input).
+  # Uploads go to accounts allowed for group "story" (YT_USERn_FOR / IG_USERn_FOR secrets): the Short to YouTube + Instagram.
   # Re-run by hand with the "Upload video" workflow and folder videos/<slug>-<run>.
-  upload_shorts:
+  upload:
     name: Upload shorts
     needs: [author, publish]
-    if: ${{ needs.author.outputs.formats != 'landscape' && inputs.upload != 'off' }}
+    if: ${{ inputs.upload != 'off' }}
     uses: ./.github/workflows/upload-video.yml
     secrets: inherit
     with:
@@ -552,29 +503,13 @@ jobs:
       upload: ${{ inputs.upload || 'auto' }}
       yt_privacy: ${{ inputs.yt_privacy || 'public' }}
 
-  upload_landscape:
-    name: Upload landscape
-    needs: [author, publish]
-    if: ${{ needs.author.outputs.formats != 'shorts' && inputs.upload != 'off' }}
-    uses: ./.github/workflows/upload-video.yml
-    secrets: inherit
-    with:
-      artifact: story-final
-      folder: ${{ format('videos/{0}-{1}', needs.author.outputs.slug, github.run_number) }}
-      video: landscape.mp4
-      group: story
-      platforms: youtube
-      yt_kind: video
-      upload: ${{ inputs.upload || 'auto' }}
-      yt_privacy: ${{ inputs.yt_privacy || 'public' }}
-
   report:
     name: Report
-    needs: [guard, precheck, author, render, publish, upload_shorts, upload_landscape]
+    needs: [guard, precheck, author, render, publish, upload]
     # not on a cancelled run: an expected stop (no account, no minutes - see pipeline/stop_run.py) is not a failure to report
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
     uses: ./.github/workflows/report-failure.yml
     with:
       workflow: Generate - Story video (folk art)
       status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
-      detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.author.result == 'failure' && 'author' || needs.render.result == 'failure' && 'render' || needs.publish.result == 'failure' && 'publish' || (needs.upload_shorts.result == 'failure' || needs.upload_landscape.result == 'failure') && 'upload' || '' }}
+      detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.author.result == 'failure' && 'author' || needs.render.result == 'failure' && 'render' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

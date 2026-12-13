@@ -22,12 +22,6 @@ on:
         description: 'Fact to explain, e.g. "Why doesn''t the Moon fall to Earth?" (empty = Meta AI picks a fresh one)'
         required: false
         type: string
-      format:
-        description: 'short = 1080x1920 YouTube Short + Instagram Reel (default), landscape = 1920x1080 YouTube video only'
-        required: true
-        type: choice
-        default: short
-        options: [landscape, short]
       voice:
         description: 'Neural voice (Christopher = deep male default, Eric / Thomas also deep)'
         required: true
@@ -60,7 +54,7 @@ permissions:
 
 env:
   PYTHONUNBUFFERED: '1'
-  FORMAT: ${{ inputs.format || 'short' }}
+  FORMAT: short   # always a 1080x1920 Short (make_video.py --format landscape still exists for local use)
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 
@@ -294,8 +288,8 @@ jobs:
             echo "Design package (script.md, storyboard.md, design-spec.md, scenes/*.svg) is the fact-package artifact of this run."
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Uploads go to the fact channel: accounts allowed for group "nlm" (YT_USERn_FOR / IG_USERn_FOR secrets). A landscape video goes to
-  # YouTube only; a short also to Instagram. Re-run by hand with "Upload video" and folder explainer/<slug>-<run>.
+  # Uploads go to the fact channel: accounts allowed for group "nlm" (YT_USERn_FOR / IG_USERn_FOR secrets), as a YouTube Short +
+  # Instagram Reel. Re-run by hand with "Upload video" and folder explainer/<slug>-<run>.
   upload:
     name: Upload
     needs: [make, publish]
@@ -307,8 +301,8 @@ jobs:
       folder: ${{ format('explainer/{0}-{1}', needs.make.outputs.slug, github.run_number) }}
       video: final.mp4
       group: nlm
-      platforms: ${{ (inputs.format || 'short') == 'short' && 'youtube,instagram' || 'youtube' }}
-      yt_kind: ${{ (inputs.format || 'short') == 'short' && 'short' || 'video' }}
+      platforms: youtube,instagram
+      yt_kind: short
       upload: ${{ inputs.upload || 'auto' }}
       yt_privacy: ${{ inputs.yt_privacy || 'public' }}
 

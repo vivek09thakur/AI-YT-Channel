@@ -42,7 +42,7 @@ Scheduled once a day at 7:07 pm IST (`37 13 * * *`), the story channel's third u
    - artifacts: `mythology-final` (`final.mp4`, `thumb.jpg`, `meta.json`, `plan.json`) and `mythology-rig` (the plan and every painting and cutout, to see what Meta AI made)
    - the browser session is closed even when a step fails
 3. **publish** - `publish_mythology.py` copies the files to `mythology/<slug>-<run>/` on the `videos` branch and rebuilds `mythology.json` and `mythology/README.md` (3 push retries).
-4. **upload** - `upload-video.yml` with group `story`: YouTube Short + Instagram Reel on every eligible account. To re-post by hand use **Upload - YouTube / Instagram** with folder `mythology/<slug>-<run>`, video `final.mp4` (type it; the dropdown lists the older names), group `story`.
+4. **upload** - `upload-video.yml` with group `story`: YouTube Short + Instagram Reel on every eligible account. To re-post by hand use **Upload - YouTube / Instagram** with folder `mythology/<slug>-<run>`, video `final.mp4`, group `story`.
 5. **report** - failure opens or comments the `pipeline-failure` issue, success closes it.
 
 ## Run or re-render locally

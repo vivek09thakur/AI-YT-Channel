@@ -16,11 +16,8 @@ import { fmtClock } from "@/lib/time";
 //   Authorization: Bearer <secret>   (or header x-trigger-key, or ?key=)
 //   ?dry=1          report what would be started, start nothing
 //   ?workflow=nlm   only this workflow (nlm | story | stickman; fact and mythology have one plain cron slot and are never started from here)
-//   ?formats=both   story only: render both formats this time (auto runs make a Short; shorts | landscape are accepted too)
 
 export const maxDuration = 30;
-
-const STORY_FORMATS = ["shorts", "landscape", "both"] as const;
 
 function authorized(req: NextRequest, expected: string[]) {
   const header = req.headers.get("authorization");
@@ -40,10 +37,6 @@ async function handle(req: NextRequest) {
 
   const dry = req.nextUrl.searchParams.get("dry") === "1";
   const only = req.nextUrl.searchParams.get("workflow");
-  const formats = req.nextUrl.searchParams.get("formats");
-  if (formats && !(STORY_FORMATS as readonly string[]).includes(formats)) {
-    return NextResponse.json({ error: `formats must be one of ${STORY_FORMATS.join(", ")}` }, { status: 400 });
-  }
   const now = new Date();
   const ist = nowIST(now);
   const today = todayUTC(now);
@@ -78,9 +71,7 @@ async function handle(req: NextRequest) {
         uploadAccount,
       });
       if (d.action === "dispatch" && !dry) {
-        const inputs: Record<string, string> = { auto: "true" };
-        if (formats && def.id === "story") inputs.formats = formats;
-        await dispatchWorkflow(def.file, inputs);
+        await dispatchWorkflow(def.file, { auto: "true" });
       }
       results.push({ ...d, dry });
     }

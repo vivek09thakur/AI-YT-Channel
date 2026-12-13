@@ -2,7 +2,7 @@
 
 Pure-Python 2D animation engine (`.github/skills/folk-art-video/`) used by the **Generate - Story video (folk art)** action. Every frame is a function of the frame number,
 drawn with Pillow in a flat Indian folk-art style; an LLM writes `story.py` per narration, the pipeline validates and renders it.
-Same story code renders as a 1080x1920 Short and a 1920x1080 landscape video (`FOLK_ASPECT`).
+The workflow renders the 1080x1920 Short; the same story code also renders a 1920x1080 landscape video locally (`FOLK_ASPECT`).
 
 ```
 engine/folk2d/      draw.py (canvas, camera, aspect, fonts)  world.py (skies, set pieces, fx)  cast.py (characters, poses, props)
@@ -38,17 +38,16 @@ stories/<slug>/     generated: story.py meta.json phrases.json narration.json sh
    cast canon: a character the title or narration names (`--topic`, `FOLK_TOPIC`) must be drawn with its own outfit
    (`narasimha` not `bhairava`, `garuda` not `warrior`), so animal-headed gods get their real faces; the rules live in
    `engine/folk2d/cast.py` (`CANON`, `STRICT`, `SATISFIES`).
-4. `render_folk.py --aspect shorts|landscape`: all frames on all cores -> stems -> mix -> `-14 LUFS` -> H.264 mp4 -> QA.
+4. `render_folk.py --aspect shorts` (the workflow; `landscape` works locally): all frames on all cores -> stems -> mix -> `-14 LUFS` -> H.264 mp4 -> QA.
 5. `captions.py` adds `description`, `hashtags`, `caption_youtube`, `caption_instagram` to `meta.json` (LLM, falls back to the story
    description). The workflow then publishes to the `videos` branch and calls `upload-video.yml` with group `story`:
-   `shorts.mp4` -> YouTube Short + Instagram Reel, `landscape.mp4` -> YouTube video, the same files to every account whose
+   `shorts.mp4` -> YouTube Short + Instagram Reel, the same file to every account whose
    `YT_USERn_FOR` / `IG_USERn_FOR` secret contains `story` (today: YT_USER1 IExplainHinduism, IG_USER2 Pauranik Katha;
    see [NotebookLM short, section 4](/docs/notebooklm#4-more-accounts)). The run page shows one `youtube / userN` / `instagram / userN` job per target.
 
-Schedule: stories are due at 7:30 am and 3:30 pm IST. Both are the 9:16 `shorts.mp4` (YouTube Short + Instagram Reel):
-on this channel the 16:9 landscape uploads got a fraction of the Shorts' views, so scheduled slots no longer render it.
-Manual runs pick with the `formats` input (`shorts` by default, `landscape`, or `both` for about 35 extra render minutes);
-`landscape.mp4` goes to YouTube only. GitHub delays or drops cron slots on the hour / half hour, so every
+Schedule: stories are due at 7:30 am and 3:30 pm IST. Every story is the 9:16 `shorts.mp4` (YouTube Short + Instagram Reel):
+on this channel the 16:9 landscape uploads got a fraction of the Shorts' views, so the workflow no longer renders or uploads
+one (manual runs included). GitHub delays or drops cron slots on the hour / half hour, so every
 slot sits on :17 / :47 and the workflow is tried every 30 minutes from 7:47 to 10:47 am and from 3:47 to 5:47 pm (the
 dashboard's `/api/trigger` tries every 15 minutes in the same hours); a slot only runs while a story that is due by then is
 missing (`DUE_UTC`, at most `DAILY_TARGET` = 2 a day, from `videos.json` on the `videos` branch), so the retries keep going

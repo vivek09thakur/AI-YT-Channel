@@ -6,8 +6,9 @@ name: Generate - NotebookLM fact short
 # it on the web, generates a Video Overview and publishes it to the videos branch under nlm/. Default look: a 16:9
 # "brief" in a hand-drawn stick-figure style (NotebookLM's own vertical "short" format cannot be styled), laid into a
 # 9:16 whiteboard canvas with the hook question above it (pipeline/notebooklm/reframe_vertical.py) and uploaded as a
-# YouTube Short + Instagram reel (reframe on, the default; off uploads the 16:9 as it is, which got 2-5 views a video
-# against 60+ for Shorts). The audience notes the Learn workflow writes (notes/nlm.md on the videos branch) go into
+# YouTube Short + Instagram reel. Every upload is a Short: a 16:9 video is always re-framed (the 16:9 uploads got 2-5
+# views a video against 60+ for Shorts, so the switch to upload them as they were is gone). The audience notes the
+# Learn workflow writes (notes/nlm.md on the videos branch) go into
 # the topic pick. Independent of the other workflows: own scripts (pipeline/notebooklm/), own index (nlm.json), own folder.
 # Jobs: precheck (token present + works, quota, leftover notebooks) -> make -> publish -> upload (reusable workflow
 # upload-video.yml: YouTube video or Short (by the video's orientation) / Instagram Reel for every account whose
@@ -48,7 +49,7 @@ on:
         default: fast
         options: [fast, deep]
       format:
-        description: 'Video Overview format: brief (~1 min) / explainer (~2 min) = 16:9, uploaded as is unless reframe is on; short = NotebookLM''s own ~60 s vertical, fixed style; cinematic = 16:9 Veo footage'
+        description: 'Video Overview format: brief (~1 min) / explainer (~2 min) / cinematic (Veo footage) are made 16:9 and re-framed to a 9:16 Short; short = NotebookLM''s own ~60 s vertical, fixed style'
         required: true
         type: choice
         default: brief
@@ -63,11 +64,6 @@ on:
         description: 'Custom style text for style = custom (empty = the stick-figure default, STICK_STYLE below)'
         required: false
         type: string
-      reframe:
-        description: 'Re-frame a 16:9 video to 9:16 (whiteboard panel + hook question, uploaded as a Short); off = upload it 16:9 as it is. Scheduled runs always reframe: 16:9 uploads got 2-5 views each, Shorts 60+'
-        required: true
-        type: boolean
-        default: true
       publish:
         description: 'Publish to the videos branch (off = artifact only)'
         required: true
@@ -124,8 +120,8 @@ env:
   STYLE_PROMPT: ${{ inputs.style_prompt || '' }}
   # Default custom style (style = custom with an empty style_prompt): the stick-figure whiteboard look.
   STICK_STYLE: "Hand-drawn stick figure animation: simple black-outline stick figures with round heads and expressive poses acting out every idea on a clean white background, thick marker strokes, a few bold flat accent colours (blue, red, yellow) for key objects, doodle arrows and labels, playful whiteboard-explainer energy."
-  # scheduled runs have no inputs: reframe on (a Short), like the input's default
-  REFRAME: ${{ (github.event_name == 'schedule' || inputs.reframe == true) && '1' || '' }}
+  # every 16:9 video is re-framed to a 9:16 Short (no switch: 16:9 uploads got 2-5 views each, Shorts 60+)
+  REFRAME: '1'
   KEEP_NOTEBOOK: ${{ inputs.keep_notebook == true && '1' || '' }}
   TRIM_OUTRO: ${{ inputs.trim_outro == false && '' || '1' }}
   # Seconds cut from the end when the end card cannot be detected (0 = leave the video as is).
