@@ -4,7 +4,7 @@ name: Generate mythology video
 # Chrome logged in to meta.ai with your cookies, driven in-process by pipeline/mythology/make_video.py through
 # pipeline/metaai/server.py) writes the 5-scene plan and paints every background and character; ffmpeg animates the
 # character cutouts (breathe, sway, fly, drift, hop), pans the backgrounds, turns light rays and burns the captions in.
-# Voice = edge-tts (deep male Christopher by default). Companion of the "fact" workflow (fact-video.yml), which uses the
+# Voice = edge-tts: Hindi (Madhur, male) with English subtitles by default; an en-* voice narrates in English. Companion of the "fact" workflow (fact-video.yml), which uses the
 # same Meta AI session for the fact channel; this one feeds the story channel (upload group "story").
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
@@ -24,11 +24,11 @@ on:
         required: false
         type: string
       voice:
-        description: 'Neural voice (Christopher = deep male default, Eric / Thomas also deep)'
+        description: 'Neural voice. hi-IN = Hindi narration with English subtitles (default). en-* = English narration'
         required: true
         type: choice
-        default: en-US-ChristopherNeural
-        options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-US-AndrewNeural, en-US-GuyNeural, en-IN-PrabhatNeural]
+        default: hi-IN-MadhurNeural
+        options: [hi-IN-MadhurNeural, hi-IN-SwaraNeural, en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-US-AndrewNeural, en-US-GuyNeural, en-IN-PrabhatNeural]
       upload:
         description: 'Upload after publishing: auto = every account allowed for group "story", off = only publish'
         required: true
@@ -55,7 +55,7 @@ permissions:
 
 env:
   PYTHONUNBUFFERED: '1'
-  VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
+  VOICE: ${{ inputs.voice || 'hi-IN-MadhurNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 
 jobs:

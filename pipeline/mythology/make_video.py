@@ -5,7 +5,8 @@ No video model, no GPU, no LLM API key: everything creative goes through the log
 (pipeline/metaai/server.py MetaChat, cookies from META_AI_DATR / META_AI_ECTO_1_SESS). Per scene Meta AI paints an
 empty background plate plus every character on a flat chroma-green plate; the characters are keyed out (PIL) and
 ffmpeg moves the layers (breathe, sway, bob, hop, fly, drift), pans or pushes the plate, turns light rays and burns
-in subtitles that follow the narration word by word. Voice = edge-tts. Output 1080x1920, 60-75 s.
+in subtitles that follow the narration. Voice = edge-tts, Hindi by default with English subtitles (an en-* voice gives
+English narration with word-exact subtitles). Output 1080x1920, 60-75 s.
 
   python pipeline/mythology/make_video.py --topic "How Ganesha got his elephant head" --out work
   python pipeline/mythology/make_video.py --avoid avoid.txt --out work          # Meta AI picks a story not in avoid.txt
@@ -31,6 +32,7 @@ W, H, FPS = 1080, 1920, 30
 FONT = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
 SUB_Y, SUB_ROW, SUB_PX, SUB_HI = 170, 124, 56, (255, 194, 77, 255)  # subtitle band in the free top quarter; saffron = spoken word
 VOICE_DELAY = 0.4  # seconds of silence before each scene's narration
+HINDI_VOICE, ENGLISH_VOICE = 'hi-IN-MadhurNeural', 'en-US-ChristopherNeural'
 VOICE_RATE = '+3%'  # brisk storytelling pace; -6% felt slow and viewers dropped off
 SCENE_TAIL, FIRST_TAIL = 0.7, 1.1  # seconds the picture holds after the narration (the first scene a little longer)
 PLATE_NAME, PLATE_HEX, PLATE_RGB = 'bright green', '#00FF00, pure chroma-key green', (0, 255, 0)
@@ -60,7 +62,7 @@ DIAG_JS = ("JSON.stringify({url:location.href,imgs:Array.from(document.querySele
 REFUSAL = re.compile(r"(can'?t|cannot|unable|not able|isn'?t available|not available|don'?t have)", re.I)
 
 CHANNEL = ('You write and direct a YouTube Shorts channel that retells Hindu mythology as short, emotional, cinematic 2D '
-           'animated stories: 60 to 75 seconds, English narration by a deep calm male voice, respectful tone, no gore.')
+           'animated stories: 60 to 75 seconds, narrated by a deep calm male voice, respectful tone, no gore.')
 
 
 def sh(*cmd, timeout=900):
@@ -292,7 +294,7 @@ Write the complete plan for this short as one JSON object with exactly this shap
  "cast": {{"Name": "fixed look in 20 to 30 words: skin colour, hair, crown or headgear, clothes and their colours, one signature object"}},
  "scenes": [
   {{"id": "s1", "caption": "2 to 5 word on-screen caption",
-   "narration": "22 to 34 words. Present tense, short sentences, ... for pauses",
+   "narration": "22 to 34 words of English. Present tense, short sentences, ... for pauses",{hi_field}
    "bg": "the EMPTY background of this shot in 25 to 45 words with NO people and NO animals: place, time of day, light, weather, props",
    "cam": "push | pan_left | pan_right",
    "glow": false,
@@ -313,10 +315,26 @@ Rules:
 - cam: push = slow zoom, pan_left / pan_right = the background slides. glow = true only for fire, divine light or glowing things. rays = [x, y] of a sun or divine light source (light beams will turn around it), else null.
 - the background of a scene must not contain any character that appears as a layer; it is painted separately and must read as an empty set.
 - vary the shots: at least one wide shot, one close emotional shot and one fly or drift movement across the five scenes.
-- English only, no Sanskrit verses, nothing graphic.'''
+{lang_rule}'''
+
+HI_FIELD = '''
+   "narration_hi": "the same narration in Hindi, written in Devanagari: one Hindi sentence for each English sentence, in the same order, with ... at the same pauses",'''
+LANG_RULE = {
+    'en': '- English only, no Sanskrit verses, nothing graphic.',
+    'hi': ('- narration_hi is what the Hindi voice speaks and narration is the English subtitle shown for the same words, so the two '
+           'must say the same thing sentence by sentence, with the same number of sentences. Write narration_hi the way a warm '
+           'storyteller speaks Hindi aloud: simple everyday words, natural rhythm, not a stiff word-for-word translation. '
+           'Devanagari script only in narration_hi (names of gods and places too), numbers written as Hindi words, each sentence '
+           'ending with a danda or a question mark. Keep it tight: Hindi runs longer when spoken, so no more than 30 Hindi words per scene.\n'
+           '- Everything else stays in English. No Sanskrit verses, nothing graphic.'),
+}
 
 
-def check_plan(o):
+def plan_prompt(topic, lang):
+    return PLAN_PROMPT.format(topic=topic, hi_field=HI_FIELD if lang == 'hi' else '', lang_rule=LANG_RULE[lang])
+
+
+def check_plan(o, lang='en'):
     sc = o.get('scenes')
     if not isinstance(sc, list) or not 4 <= len(sc) <= 6:
         return 'need exactly 5 scenes'
@@ -332,6 +350,12 @@ def check_plan(o):
         words += n
         if not 14 <= n <= 42:
             return f"scene {s['id']} narration must be 22 to 34 words (has {n})"
+        if lang == 'hi':
+            hi = str(s.get('narration_hi', ''))
+            if not speech.is_hindi(hi):
+                return f"scene {s['id']} needs narration_hi: the same narration in Hindi, written in Devanagari"
+            if not 12 <= len(hi.split()) <= 60:
+                return f"scene {s['id']} narration_hi must say the same as narration, in about the same length (has {len(hi.split())} words)"
         if not 1 <= len(str(s.get('caption', '')).split()) <= 7:
             return f"scene {s['id']} caption must be 2 to 5 words"
         if len(str(s.get('bg', '')).split()) < 10:
@@ -383,6 +407,8 @@ def normalise(plan):
     for s in plan['scenes']:
         s['caption'] = ' '.join(str(s['caption']).split())[:40]
         s['narration'] = ' '.join(str(s['narration']).split())
+        if s.get('narration_hi'):
+            s['narration_hi'] = ' '.join(str(s['narration_hi']).split())
         s['cam'] = s.get('cam') if s.get('cam') in ('push', 'pan_left', 'pan_right') else 'push'
         s['glow'] = bool(s.get('glow'))
         r = s.get('rays')
@@ -410,12 +436,12 @@ def normalise(plan):
     return plan
 
 
-def make_plan(meta, topic, out: Path):
+def make_plan(meta, topic, out: Path, lang='en'):
     p = out / 'plan.json'
     if p.is_file():
         return normalise(json.loads(p.read_text(encoding='utf-8')))
     print('writing the plan', flush=True)
-    plan = normalise(ask_json(meta, PLAN_PROMPT.format(topic=topic), check_plan, 'plan'))
+    plan = normalise(ask_json(meta, plan_prompt(topic, lang), lambda o: check_plan(o, lang), 'plan'))
     plan['topic'] = topic
     p.write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding='utf-8')
     return plan
@@ -560,15 +586,28 @@ def make_assets(meta, plan, out: Path, redo):
 
 # ----------------------------------------------------------------------------- voice
 
+def spoken_lang(plan, voice):
+    """'hi' when the voice is Hindi and every scene has its Hindi narration, else 'en'."""
+    return 'hi' if voice.startswith('hi-') and all(speech.is_hindi(s.get('narration_hi', '')) for s in plan['scenes']) else 'en'
+
+
 def make_voice(plan, voice, out: Path):
-    """One edge-tts clip per scene plus its word timings (<id>.words.json), which the subtitles follow."""
+    """One edge-tts clip per scene plus its word timings (<id>.words.json), which the subtitles follow. A Hindi voice
+    speaks narration_hi; the clip remembers its text (<id>.txt) so a change of language or wording is spoken again."""
     (out / 'audio').mkdir(exist_ok=True)
+    lang = spoken_lang(plan, voice)
     for s in plan['scenes']:
+        text = s['narration_hi'] if lang == 'hi' else s['narration']
         p = out / 'audio' / f"{s['id']}.mp3"
-        if p.is_file() and p.stat().st_size > 1000 and speech.load_words(p):
+        note = p.with_suffix('.txt')
+        ready = p.is_file() and p.stat().st_size > 1000 and speech.load_words(p)
+        # clips made before the note existed were always English
+        same = note.read_text(encoding='utf-8') == f'{voice}\n{text}' if note.is_file() else lang == 'en'
+        if ready and same:
             continue
-        speech.tts(s['narration'], voice, p, rate=VOICE_RATE, pitch='-2Hz')
-        print(f"  voice {s['id']}: {probe_duration(p):.1f}s", flush=True)
+        speech.tts(text, voice, p, rate=VOICE_RATE, pitch='-2Hz')
+        note.write_text(f'{voice}\n{text}', encoding='utf-8')
+        print(f"  voice {s['id']} ({lang}): {probe_duration(p):.1f}s", flush=True)
 
 
 # ----------------------------------------------------------------------------- render
@@ -726,6 +765,8 @@ def render_scene(out: Path, i, s):
         cur = f'v{k}'
     # subtitles: the narration's words, timed by edge-tts, three or four at a time with the spoken one in saffron
     words = speech.load_words(mp3) or speech.spread(s['narration'], probe_duration(mp3))
+    if speech.is_hindi(' '.join(w['w'] for w in words)):  # Hindi voice: the English subtitle keeps step with it sentence by sentence
+        words = speech.retime(s['narration'], words) or speech.spread(s['narration'], probe_duration(mp3))
     rows = sub_strip(clips / f'{sid}_sub.png', speech.phrases(words))
     ksub = src(clips / f'{sid}_sub.png')
     fc.append(f"[{ksub}:v]format=rgba,crop={W}:{SUB_ROW}:0:'{SUB_ROW}*({sub_rows(rows, VOICE_DELAY)})'[sub]")
@@ -793,7 +834,8 @@ def assemble(plan, out: Path, clips, voice):
     meta = {'title': title, 'topic': plan['topic'], **social.captions(line, list(plan.get('hashtags') or []) + names, 'mythology'),
             'summary': plan.get('summary', '').strip(), 'category': 'entertainment', 'format': 'short', 'duration': round(dur, 2), 'voice': voice,
             'generator': 'mythology (Meta AI plan + paintings, ffmpeg cutout rig)',
-            'cast': plan['cast'], 'scenes': [{k: s[k] for k in ('id', 'caption', 'narration')} for s in plan['scenes']]}
+            'language': spoken_lang(plan, voice), 'subtitles': 'en',
+            'cast': plan['cast'], 'scenes': [{k: s[k] for k in ('id', 'caption', 'narration', 'narration_hi') if k in s} for s in plan['scenes']]}
     (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
     print(f'final: {final}  {dur:.1f}s', flush=True)
     return meta, dur
@@ -804,7 +846,7 @@ def main():
     ap.add_argument('--topic', default='', help='the episode to tell; empty = Meta AI picks one (see --avoid)')
     ap.add_argument('--avoid', default=None, help='text file, one earlier title/topic per line, not to be picked again')
     ap.add_argument('--out', required=True)
-    ap.add_argument('--voice', default='en-US-ChristopherNeural')
+    ap.add_argument('--voice', default=HINDI_VOICE, help='a hi-* voice narrates in Hindi with English subtitles; an en-* voice narrates in English')
     ap.add_argument('--env', default=None, help='local runs: .env with META_AI_DATR / META_AI_ECTO_1_SESS')
     ap.add_argument('--redo', nargs='*', help='repaint: s2 (whole scene) or s5:birds / s5:bg (one plate)')
     ap.add_argument('--scenes', nargs='*', help='render only these scenes')
@@ -827,7 +869,11 @@ def main():
         if not topic:
             avoid = [l.strip() for l in Path(a.avoid).read_text(encoding='utf-8').splitlines() if l.strip()] if a.avoid and Path(a.avoid).is_file() else []
             topic = pick_topic(meta, avoid)
-        plan = make_plan(meta, topic, out)
+        plan = make_plan(meta, topic, out, 'hi' if a.voice.startswith('hi-') else 'en')
+        if a.voice.startswith('hi-') and spoken_lang(plan, a.voice) != 'hi':
+            print(f'::warning::this plan has no Hindi narration (made before the Hindi voice); narrating in English with {ENGLISH_VOICE}. '
+                  'Use --fresh to write it again in Hindi.', flush=True)
+            a.voice = ENGLISH_VOICE
         print(f"  title: {plan['title']}  ({len(plan['scenes'])} scenes, "
               f"{sum(len(s['narration'].split()) for s in plan['scenes'])} words, cast: {', '.join(plan['cast'])})", flush=True)
         make_assets(meta, plan, out, a.redo)

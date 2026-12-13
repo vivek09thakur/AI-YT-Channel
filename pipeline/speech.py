@@ -69,6 +69,70 @@ def spread(text, duration, lead=0.1):
     return out
 
 
+SENTENCE_END = re.compile(r'(?:[.!?\u2026\u0964\u0965]+)["\u201d\u2019)]*$')
+DEVANAGARI = re.compile(r'[\u0900-\u097F]')
+
+
+def is_hindi(text):
+    """True when the text is mostly written in Devanagari."""
+    letters = [c for c in str(text) if c.isalpha() or DEVANAGARI.match(c)]
+    return bool(letters) and sum(1 for c in letters if DEVANAGARI.match(c)) > len(letters) / 2
+
+
+def _sentences(items, word=lambda x: x):
+    out, cur = [], []
+    for it in items:
+        cur.append(it)
+        if SENTENCE_END.search(word(it)):
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+def _fit(tokens, spoken):
+    """Timings for `tokens` laid over `spoken` (timed words of the same sentence in another language): a token that sits
+    at 40 % of the written sentence is shown when the voice is 40 % through the spoken one, so pauses carry over."""
+    size = [max(1, len(re.sub(r'\W', '', w['w']))) for w in spoken]
+    total_spoken, total = sum(size), sum(len(t) + 1 for t in tokens) or 1
+
+    def at(frac, start):
+        x, acc = frac * total_spoken, 0.0
+        for w, c in zip(spoken, size):
+            if x < acc + c or (not start and x <= acc + c):
+                return w['s'] + (w['e'] - w['s']) * (x - acc) / c
+            acc += c
+        return spoken[-1]['e']
+
+    out, done = [], 0
+    for t in tokens:
+        s = at(done / total, True)
+        done += len(t) + 1
+        e = max(at(done / total, False), s + 0.05)
+        out.append({'w': t, 's': round(s, 3), 'e': round(e, 3)})
+    return out
+
+
+def retime(text, spoken):
+    """Word timings for `text` (the subtitle) from `spoken`, the timed words of the same narration in another language.
+
+    Sentence by sentence when both sides have the same number of sentences, else over the whole clip. The highlighted
+    subtitle word is then in step with the voice, though it can not be the exact word being spoken."""
+    tokens = text.split()
+    if not tokens or not spoken:
+        return []
+    a, b = _sentences(tokens), _sentences(spoken, lambda w: w['w'])
+    pairs = zip(a, b) if len(a) == len(b) else [(tokens, spoken)]
+    out = []
+    for toks, words in pairs:
+        out.extend(_fit(toks, words))
+    for prev, cur in zip(out, out[1:]):  # never let a word start before the one in front of it
+        if cur['s'] < prev['s']:
+            cur['s'] = prev['s']
+        cur['e'] = max(cur['e'], cur['s'] + 0.05)
+    return out
+
+
 def tts(text, voice, mp3, rate='+0%', pitch='+0Hz', tries=4):
     """Synthesise text to mp3 and return its word timings [{w, s, e}] (also written to <mp3 stem>.words.json)."""
     mp3 = Path(mp3)
