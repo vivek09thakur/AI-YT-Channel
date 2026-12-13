@@ -1,4 +1,5 @@
 import "server-only";
+import { Agent, fetch as fetchWith } from "undici";
 import { env } from "./env";
 
 const API = "https://api.github.com";
@@ -9,20 +10,86 @@ export class GitHubError extends Error {
   }
 }
 
-type Init = RequestInit & { raw?: boolean; allow404?: boolean };
+type Init = { method?: string; body?: string; headers?: Record<string, string>; raw?: boolean; allow404?: boolean };
+
+// Shared on globalThis: in development each route gets its own copy of this module, and the pool and the cache
+// below are only useful when every route uses the same ones.
+const g = globalThis as typeof globalThis & { __ghAgent?: Agent; __ghReads?: Map<string, Entry> };
+
+// A page fires its GitHub reads together, and with Node's default pool each one opens its own TLS connection and
+// the pool drops idle connections after 4 s, so every page load paid a dozen handshakes. api.github.com speaks
+// HTTP/2: a few connections carry all the reads at once and stay open across the one-minute refresh.
+const agent = (g.__ghAgent ??= new Agent({
+  allowH2: true,
+  connections: 4,
+  pipelining: 10,
+  keepAliveTimeout: 60_000,
+  keepAliveMaxTimeout: 120_000,
+}));
+
+// Every page is assembled from GitHub reads, and the Board alone makes about thirty of them. Reads are kept in memory
+// for a short while and handed out at once; a stale entry is still served while a fresh copy is fetched in the
+// background, so a page never waits on GitHub twice for the same thing. A write through `gh` drops the whole cache.
+const FRESH_MS = 15_000;
+const STALE_MS = 120_000;
+type Entry = { at: number; value: unknown; refresh?: Promise<unknown> };
+const reads = (g.__ghReads ??= new Map<string, Entry>());
+
+function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
+  const now = Date.now();
+  const hit = reads.get(key);
+  if (hit && now - hit.at < FRESH_MS) return Promise.resolve(hit.value as T);
+  if (hit?.refresh) return now - hit.at < STALE_MS ? Promise.resolve(hit.value as T) : (hit.refresh as Promise<T>);
+  const refresh = load().then(
+    (value) => {
+      reads.set(key, { at: Date.now(), value });
+      return value;
+    },
+    (e) => {
+      if (hit) reads.set(key, { at: hit.at, value: hit.value });
+      else reads.delete(key);
+      throw e;
+    },
+  );
+  if (hit && now - hit.at < STALE_MS) {
+    reads.set(key, { ...hit, refresh });
+    refresh.catch(() => {});
+    return Promise.resolve(hit.value as T);
+  }
+  reads.set(key, { at: hit?.at ?? 0, value: hit?.value, refresh });
+  return refresh;
+}
+
+/** Forgets every cached read, so the next page shows what a write just changed. */
+export function forgetReads() {
+  reads.clear();
+}
 
 async function gh<T>(path: string, init: Init = {}): Promise<T> {
-  const { raw, allow404, ...rest } = init;
-  const res = await fetch(`${API}/repos/${env.repo()}${path}`, {
-    ...rest,
-    cache: "no-store",
+  const method = (init.method ?? "GET").toUpperCase();
+  if (method !== "GET") {
+    try {
+      return await request<T>(path, init);
+    } finally {
+      forgetReads();
+    }
+  }
+  return cached(`${init.raw ? "raw:" : ""}${path}`, () => request<T>(path, init));
+}
+
+async function request<T>(path: string, init: Init = {}): Promise<T> {
+  const { raw, allow404, method, body, headers } = init;
+  const res = await fetchWith(`${API}/repos/${env.repo()}${path}`, {
+    method,
+    body,
+    dispatcher: agent,
     headers: {
       Authorization: `Bearer ${env.token()}`,
       Accept: raw ? "application/vnd.github.raw+json" : "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
       "User-Agent": "ai-yt-channel-dashboard",
-      ...(rest.body ? { "Content-Type": "application/json" } : {}),
-      ...(rest.headers ?? {}),
+      ...(body ? { "Content-Type": "application/json" } : {}),
+      ...(headers ?? {}),
     },
   });
   if (res.status === 404 && allow404) return null as T;

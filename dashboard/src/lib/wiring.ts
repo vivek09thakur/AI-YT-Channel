@@ -45,6 +45,12 @@ export type EdgeKind = "reads" | "writes" | "calls" | "starts" | "posts" | "feed
 
 export type WiringEdge = { from: string; to: string; kind: EdgeKind; note?: string };
 
+/** What the live overlay knows about an input: present, missing, or something it cannot tell (optional, Vercel env). */
+export type Presence = { state: "set" | "missing" | "unknown"; short: string; label: string };
+
+/** Card for secrets and variables that exist on GitHub but no workflow reads; built from live data, not from INPUTS. */
+export const OTHER_CLUSTER = "Not used by any workflow";
+
 export const CLUSTERS = [
   "LLM keys",
   "NotebookLM",
@@ -221,4 +227,29 @@ export function familyMembers(def: InputDef, names: Iterable<string>): string[] 
   if (!def.name.includes("USERn_")) return [...names].filter((n) => n === def.name);
   const re = new RegExp(`^${def.name.replace("USERn_", "USER\\d+_")}$`);
   return [...names].filter((n) => re.test(n));
+}
+
+/** Live state of one input given the secret and variable names GitHub lists; `anyLlm` says whether some LLM key exists. */
+export function presenceOf(def: InputDef, secrets: Set<string>, variables: Set<string>, anyLlm: boolean): Presence {
+  if (def.env) return { state: "unknown", short: "Vercel", label: "set on Vercel, not visible from here" };
+  const names = def.type === "variable" ? variables : secrets;
+  const members = familyMembers(def, names);
+  if (def.name.includes("USERn")) {
+    const count = def.id === "YT_USERn_CLIENT" ? new Set(members.map((m) => m.replace(/_CLIENT_(ID|SECRET)$/, ""))).size : members.length;
+    if (count) return { state: "set", short: `${count} set`, label: `${count} account${count > 1 ? "s" : ""} have it` };
+    return def.optional ? { state: "unknown", short: "none", label: "no account has it (optional)" } : { state: "missing", short: "none", label: "no account has it" };
+  }
+  if (members.length) return { state: "set", short: "set", label: def.type === "variable" ? "variable is set" : "secret is set" };
+  if (def.oneOf === "llm") return anyLlm ? { state: "unknown", short: "not set", label: "not set; another LLM key is" } : { state: "missing", short: "missing", label: "no LLM key is set" };
+  return def.optional ? { state: "unknown", short: "not set", label: "not set (optional)" } : { state: "missing", short: "missing", label: "missing" };
+}
+
+/** Counts for a page summary: how many repo inputs are set or missing (Vercel env ones cannot be seen). */
+export function inputTally(secrets: Iterable<string>, variables: Iterable<string>): { set: number; missing: number; total: number } {
+  const s = new Set(secrets);
+  const v = new Set(variables);
+  const anyLlm = INPUTS.some((i) => i.oneOf === "llm" && s.has(i.name));
+  const repo = INPUTS.filter((i) => !i.env);
+  const states = repo.map((i) => presenceOf(i, s, v, anyLlm).state);
+  return { set: states.filter((x) => x === "set").length, missing: states.filter((x) => x === "missing").length, total: repo.length };
 }

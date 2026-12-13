@@ -3,30 +3,30 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Loading } from "@/components/Loading";
 import { Problem } from "@/components/Problem";
-import { SecretsView } from "@/components/SecretsView";
 import { TopBar } from "@/components/TopBar";
+import { Wiring } from "@/components/Wiring";
 import { getSession } from "@/lib/auth";
-import { env } from "@/lib/env";
-import { listSecrets, listVariables, secretsSettingsUrl } from "@/lib/github";
-import { buildSecretSections } from "@/lib/secrets";
-import { accountsFromSecrets, parseMapping } from "@/lib/state";
+import { loadWiringLive } from "@/lib/state";
+import { inputTally } from "@/lib/wiring";
 
 export const metadata: Metadata = { title: "Secrets" };
 
 export default function Page() {
   return (
-    <Suspense fallback={<Loading>Loading secrets from GitHub</Loading>}>
+    <Suspense fallback={<Loading>Reading secret names from GitHub</Loading>}>
       <SecretsPage />
     </Suspense>
   );
 }
 
+// The same wiring map as /wiring, opened on the inputs: every secret and variable as a chip, each one leading to the
+// workflows that read it. The side panel shows what GitHub holds for a chip, with the last change and a variable's value.
 async function SecretsPage() {
   const session = await getSession();
   if (!session) redirect("/login");
-  let secrets, variables;
+  let live;
   try {
-    [secrets, variables] = await Promise.all([listSecrets(), listVariables()]);
+    live = await loadWiringLive();
   } catch (e) {
     return (
       <>
@@ -35,18 +35,23 @@ async function SecretsPage() {
       </>
     );
   }
-  const mapping = parseMapping(variables.find((v) => v.name === env.accountsVar())?.value);
-  const accounts = accountsFromSecrets(secrets, mapping);
-  const groups = buildSecretSections(
-    secrets.map((s) => ({ name: s.name, updatedAt: s.updated_at })),
-    variables.map((v) => ({ name: v.name, value: v.value, updatedAt: v.updated_at })),
-    accounts,
-    env.accountsVar(),
+  const tally = inputTally(
+    live.secrets.map((s) => s.name),
+    live.variables.map((v) => v.name),
   );
+  const accounts = live.accounts.length;
   return (
     <div className="h-dvh flex flex-col">
-      <TopBar session={session} current="secrets" summary={<>{secrets.length} secrets, {variables.length} variables in {env.repo()}</>} />
-      <SecretsView groups={groups} settingsUrl={secretsSettingsUrl()} />
+      <TopBar
+        session={session}
+        current="secrets"
+        summary={
+          <>
+            {tally.set} of {tally.total} inputs set{tally.missing ? `, ${tally.missing} missing` : ""}, {accounts} upload account{accounts === 1 ? "" : "s"}. Click a chip to see what reads it and when it last changed.
+          </>
+        }
+      />
+      <Wiring live={live} lens="inputs" />
     </div>
   );
 }

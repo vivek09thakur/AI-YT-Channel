@@ -276,7 +276,9 @@ export function accountsFromSecrets(secrets: SecretMeta[], mapping: AccountMappi
 
 const UPLOAD_JOB_RE = /^(?:(.*?) \/ )?Upload (youtube|instagram)\/(\S+)\s*$/;
 const OBSERVE_RUNS = 5;
-const jobsCache = new Map<number, Promise<Job[]>>();
+// Jobs of a finished run never change; shared across routes like the GitHub read cache.
+const gj = globalThis as typeof globalThis & { __jobsCache?: Map<number, Promise<Job[]>> };
+const jobsCache = (gj.__jobsCache ??= new Map<number, Promise<Job[]>>());
 
 function jobsFor(run: Run): Promise<Job[]> {
   if (run.status !== "completed") return listJobs(run.id).catch(() => []);
@@ -353,17 +355,19 @@ export function nextSlot(slots: string[], due: string[], now: string, posted: nu
   return slots.find((s) => s > now && dueBy(s) > posted) ?? null;
 }
 
+/** The index and the recent runs of one workflow, fetched together so every workflow's reads go out at once. */
+function fetchWorkflow(def: WorkflowDef): Promise<[IndexEntry[], Run[]]> {
+  return Promise.all([readIndex(def.index).catch(() => [] as IndexEntry[]), listRuns(def.file, 20).catch(() => [] as Run[])]);
+}
+
 async function workflowInfo(
   def: WorkflowDef,
+  [entries, runs]: [IndexEntry[], Run[]],
   today: string,
   now: string,
   issues: { title: string; html_url: string }[],
   paused: boolean,
 ): Promise<WorkflowInfo> {
-  const [entries, runs] = await Promise.all([
-    readIndex(def.index).catch(() => [] as IndexEntry[]),
-    listRuns(def.file, 20).catch(() => [] as Run[]),
-  ]);
   const todayEntries = entries.filter((e) => e.date === today);
   const runByNumber = new Map(runs.map((r) => [r.run_number, r]));
   const runById = new Map(runs.map((r) => [r.id, r]));
@@ -382,9 +386,11 @@ async function workflowInfo(
     uploads: e.date === today ? await uploadsForRun(findRun(e)) : [],
   });
 
-  const todayPosted = await Promise.all(todayEntries.map(toPosted));
-  const recent = await Promise.all(entries.filter((e) => e.date !== today).slice(0, 4).map(toPosted));
-  const observed = await observedAccounts(runs);
+  const [todayPosted, recent, observed] = await Promise.all([
+    Promise.all(todayEntries.map(toPosted)),
+    Promise.all(entries.filter((e) => e.date !== today).slice(0, 4).map(toPosted)),
+    observedAccounts(runs),
+  ]);
   const runInfos = runs.map(toRunInfo);
   const latest = runInfos[0] ?? null;
   const remaining = def.target - todayPosted.length;
@@ -428,18 +434,38 @@ async function workflowInfo(
   };
 }
 
+export type LiveSecret = { name: string; updatedAt: string };
+export type LiveVariable = { name: string; value: string; updatedAt: string };
+/** What the Wiring and Secrets pages lay over the static graph: which inputs exist on GitHub and which accounts they form. */
+export type WiringLive = { repo: string; secrets: LiveSecret[]; variables: LiveVariable[]; accounts: AccountInfo[] };
+
+export async function loadWiringLive(): Promise<WiringLive> {
+  await io();
+  const [secrets, variables] = await Promise.all([listSecrets(), listVariables()]);
+  const mapping = parseMapping(variables.find((v) => v.name === env.accountsVar())?.value);
+  return {
+    repo: env.repo(),
+    secrets: secrets.map((s) => ({ name: s.name, updatedAt: s.updated_at })),
+    variables: variables.map((v) => ({ name: v.name, value: v.value, updatedAt: v.updated_at })),
+    accounts: accountsFromSecrets(secrets, mapping),
+  };
+}
+
 export async function loadOverview(): Promise<Overview> {
   await io();
   const today = todayUTC();
   const now = nowIST();
-  const [secrets, variables, issues] = await Promise.all([
+  const [secrets, variables, issues, fetched] = await Promise.all([
     listSecrets(),
     listVariables(),
     openFailureIssues().catch(() => []),
+    Promise.all(WORKFLOWS.map(fetchWorkflow)),
   ]);
   const mapping = parseMapping(variables.find((v) => v.name === env.accountsVar())?.value);
   const accounts = accountsFromSecrets(secrets, mapping);
-  const workflows = await Promise.all(WORKFLOWS.map((w) => workflowInfo(w, today, now, issues, isPaused(w, accounts))));
+  const workflows = await Promise.all(
+    WORKFLOWS.map((w, i) => workflowInfo(w, fetched[i], today, now, issues, isPaused(w, accounts))),
+  );
   for (const acc of accounts) {
     if (acc.forSource !== "unknown") continue;
     const seen = [...new Set(workflows.filter((w) => w.observedAccounts.includes(acc.key)).map((w) => w.group))];

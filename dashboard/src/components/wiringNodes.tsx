@@ -2,17 +2,18 @@
 
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
 import type { Platform } from "@/lib/model";
-import type { InputDef, OutputDef, WorkflowNodeDef } from "@/lib/wiring";
+import type { FieldState } from "@/lib/state";
+import type { InputDef, OutputDef, Presence, WorkflowNodeDef } from "@/lib/wiring";
 import { PlatformIcon } from "./icons";
 
-export type Presence = { state: "set" | "missing" | "unknown"; short: string; label: string };
+export type { Presence } from "@/lib/wiring";
 
 /** A group of secrets drawn as one card; its members are child nodes (chips) placed inside it. */
 export type ClusterNode = Node<{ word: string; hint?: string; summary: string }, "cluster">;
 export type InputNode = Node<{ def: InputDef; presence: Presence }, "secret">;
 export type FlowNode = Node<{ def: WorkflowNodeDef }, "flow">;
 export type OutNode = Node<{ def: OutputDef }, "out">;
-export type ChannelNode = Node<{ key: string; name: string; platform: Platform; configured: boolean; groups: string }, "channel">;
+export type ChannelNode = Node<{ key: string; name: string; platform: Platform; configured: boolean; groups: string; fields: FieldState[] }, "channel">;
 export type LabelNode = Node<{ word: string; hint?: string }, "label">;
 export type WiringNode = ClusterNode | InputNode | FlowNode | OutNode | ChannelNode | LabelNode;
 

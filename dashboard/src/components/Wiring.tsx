@@ -3,11 +3,14 @@
 import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useNodesInitialized, useReactFlow, type Edge, type FitViewOptions } from "@xyflow/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FiExternalLink, FiX } from "react-icons/fi";
-import type { AccountInfo } from "@/lib/state";
-import { CLUSTERS, EDGES, EDGE_WORDS, INPUTS, KIND_WORDS, OUTPUTS, WORKFLOW_NODES, familyMembers, type EdgeKind, type InputDef, type WiringEdge } from "@/lib/wiring";
-import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, OUT_H, WF_H, WF_W, wiringNodeTypes, type Presence, type WiringNode } from "./wiringNodes";
+import type { WiringLive } from "@/lib/state";
+import { ago } from "@/lib/time";
+import { CLUSTERS, EDGES, EDGE_WORDS, INPUTS, KIND_WORDS, OTHER_CLUSTER, OUTPUTS, WORKFLOW_NODES, familyMembers, presenceOf, type EdgeKind, type InputDef, type Presence, type WiringEdge } from "@/lib/wiring";
+import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, OUT_H, WF_H, WF_W, wiringNodeTypes, type WiringNode } from "./wiringNodes";
+import { useHash } from "./useHash";
 
-export type WiringLive = { repo: string; secrets: string[]; variables: string[]; accounts: AccountInfo[] };
+/** `inputs` opens on the secrets and the workflows that read them (the Secrets page); the default shows the whole map. */
+export type WiringLens = "all" | "inputs";
 
 const GAP_X = 170;
 const COL = { input: 0, flow: CL_W + GAP_X, out: CL_W + GAP_X + WF_W + GAP_X, channel: CL_W + GAP_X + WF_W + GAP_X + 240 + 150 };
@@ -34,36 +37,25 @@ type Focus = { kind: "node"; id: string } | { kind: "loop" } | null;
 
 const clusterId = (name: string) => `cluster:${name}`;
 
-function presenceOf(def: InputDef, secrets: Set<string>, variables: Set<string>, anyLlm: boolean): Presence {
-  if (def.env) return { state: "unknown", short: "Vercel", label: "set on Vercel, not visible from here" };
-  const names = def.type === "variable" ? variables : secrets;
-  const members = familyMembers(def, names);
-  if (def.name.includes("USERn")) {
-    const count = def.id === "YT_USERn_CLIENT" ? new Set(members.map((m) => m.replace(/_CLIENT_(ID|SECRET)$/, ""))).size : members.length;
-    if (count) return { state: "set", short: `${count} set`, label: `${count} account${count > 1 ? "s" : ""} have it` };
-    return def.optional ? { state: "unknown", short: "none", label: "no account has it (optional)" } : { state: "missing", short: "none", label: "no account has it" };
-  }
-  if (members.length) return { state: "set", short: "set", label: def.type === "variable" ? "variable is set" : "secret is set" };
-  if (def.oneOf === "llm") return anyLlm ? { state: "unknown", short: "not set", label: "not set; another LLM key is" } : { state: "missing", short: "missing", label: "no LLM key is set" };
-  return def.optional ? { state: "unknown", short: "not set", label: "not set (optional)" } : { state: "missing", short: "missing", label: "missing" };
-}
+type Meta = { type: "secret" | "variable"; updatedAt: string; value?: string };
 
-function Refit({ container }: { container: React.RefObject<HTMLDivElement | null> }) {
+function Refit({ container, ids }: { container: React.RefObject<HTMLDivElement | null>; ids: string[] | null }) {
   const { fitView } = useReactFlow();
   const ready = useNodesInitialized();
   useEffect(() => {
     if (!ready) return;
-    fitView(FIT);
+    const opts: FitViewOptions = ids ? { ...FIT, nodes: ids.map((id) => ({ id })) } : FIT;
+    fitView(opts);
     const el = container.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => fitView(FIT));
+    const ro = new ResizeObserver(() => fitView(opts));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ready, fitView, container]);
+  }, [ready, fitView, container, ids]);
   return null;
 }
 
-export function Wiring(props: { live: WiringLive }) {
+export function Wiring(props: { live: WiringLive; lens?: WiringLens }) {
   return (
     <ReactFlowProvider>
       <WiringInner {...props} />
@@ -71,38 +63,42 @@ export function Wiring(props: { live: WiringLive }) {
   );
 }
 
-function WiringInner({ live }: { live: WiringLive }) {
-  const [focus, setFocus] = useState<Focus>(null);
+function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLens }) {
+  // `undefined` until the first click: before that a node id in the URL hash is what is open, so a link can point at one secret or workflow.
+  const [picked, setPicked] = useState<Focus | undefined>(undefined);
+  const hash = useHash();
   const box = useRef<HTMLDivElement>(null);
 
   // Static layout plus the live overlay. Inputs sit as chips inside one card per cluster; the card carries the edges,
   // the chips carry the live state. `fine` keeps the per-input edges for the side panel and for highlighting.
-  const { baseNodes, fine, drawn, names, memberOf } = useMemo(() => {
-    const secrets = new Set(live.secrets);
-    const variables = new Set(live.variables);
-    const anyLlm = INPUTS.some((i) => i.oneOf === "llm" && secrets.has(i.name));
+  const { baseNodes, fine, drawn, names, memberOf, meta, secretNames, variableNames, lensIds } = useMemo(() => {
+    const secretNames = new Set(live.secrets.map((s) => s.name));
+    const variableNames = new Set(live.variables.map((v) => v.name));
+    const meta = new Map<string, Meta>();
+    for (const s of live.secrets) meta.set(s.name, { type: "secret", updatedAt: s.updatedAt });
+    for (const v of live.variables) meta.set(v.name, { type: "variable", updatedAt: v.updatedAt, value: v.value });
+    const anyLlm = INPUTS.some((i) => i.oneOf === "llm" && secretNames.has(i.name));
     const nodes: WiringNode[] = [];
     const names = new Map<string, string>();
     const memberOf = new Map<string, string>();
     const drawn: WiringEdge[] = [];
+    const known = new Set<string>();
 
     let y = 0;
-    for (const cluster of CLUSTERS) {
-      const items = INPUTS.filter((i) => i.cluster === cluster);
-      if (!items.length) continue;
+    // One card per cluster, chips in up to three columns; wide names take two. Returns the card height.
+    const place = (cluster: string, items: { def: InputDef; presence: Presence }[], summary: (set: number, missing: number) => string) => {
       const cid = clusterId(cluster);
       const chips: WiringNode[] = [];
       let row = 0;
       let col = 0;
       let set = 0;
       let missing = 0;
-      for (const def of items) {
+      for (const { def, presence } of items) {
         const span = def.name.length > 21 ? 2 : 1;
         if (col + span > 3) {
           row++;
           col = 0;
         }
-        const presence = presenceOf(def, secrets, variables, anyLlm);
         if (presence.state === "set") set++;
         if (presence.state === "missing") missing++;
         chips.push({
@@ -125,9 +121,7 @@ function WiringInner({ live }: { live: WiringLive }) {
       }
       const rows = col === 0 ? row : row + 1;
       const height = CL_HEAD + rows * (CHIP_H + CHIP_GAP) - CHIP_GAP + CL_PAD;
-      const env = items.every((i) => i.env);
-      const summary = env ? "set on Vercel" : missing ? `${missing} missing` : set === items.length ? "all set" : `${set} of ${items.length} set`;
-      nodes.push({ id: cid, type: "cluster", position: { x: COL.input, y }, style: { width: CL_W, height }, data: { word: cluster, summary }, draggable: false });
+      nodes.push({ id: cid, type: "cluster", position: { x: COL.input, y }, style: { width: CL_W, height }, data: { word: cluster, summary: summary(set, missing) }, draggable: false });
       names.set(cid, cluster);
       nodes.push(...chips);
 
@@ -136,6 +130,28 @@ function WiringInner({ live }: { live: WiringLive }) {
       for (const [to, n] of targets) drawn.push({ from: cid, to, kind: "reads", note: n === items.length ? "all of them" : `${n} of ${items.length}` });
 
       y += height + CL_GAP;
+    };
+
+    for (const cluster of CLUSTERS) {
+      const defs = INPUTS.filter((i) => i.cluster === cluster);
+      if (!defs.length) continue;
+      const items = defs.map((def) => {
+        for (const n of familyMembers(def, def.type === "variable" ? variableNames : secretNames)) known.add(n);
+        return { def, presence: presenceOf(def, secretNames, variableNames, anyLlm) };
+      });
+      const env = defs.every((i) => i.env);
+      place(cluster, items, (set, missing) => (env ? "set on Vercel" : missing ? `${missing} missing` : set === defs.length ? "all set" : `${set} of ${defs.length} set`));
+    }
+
+    // Secrets and variables GitHub has that no workflow reads: shown, so nothing on GitHub is invisible here.
+    for (const acc of live.accounts) for (const f of acc.fields) known.add(f.secretName);
+    const unused = [...live.secrets.map((s) => s.name), ...live.variables.map((v) => v.name)].filter((n) => !known.has(n)).sort();
+    if (unused.length) {
+      const items = unused.map((name) => ({
+        def: { id: `other:${name}`, name, type: meta.get(name)!.type, cluster: OTHER_CLUSTER, what: "On GitHub, but no workflow reads it", optional: true } satisfies InputDef,
+        presence: { state: "unknown", short: "unused", label: "set, no workflow reads it" } satisfies Presence,
+      }));
+      place(OTHER_CLUSTER, items, () => `${unused.length} unused`);
     }
     const height = y - CL_GAP;
 
@@ -167,7 +183,7 @@ function WiringInner({ live }: { live: WiringLive }) {
       accounts.forEach((acc, i) => {
         const id = `ch:${acc.key}`;
         const groups = acc.for === null ? "not linked yet" : acc.for.length === 0 ? "every group" : acc.for.join(", ");
-        nodes.push({ id, type: "channel", position: { x: COL.channel, y: cy(i) }, data: { key: acc.key, name: acc.name, platform: acc.platform, configured: acc.configured, groups }, draggable: false });
+        nodes.push({ id, type: "channel", position: { x: COL.channel, y: cy(i) }, data: { key: acc.key, name: acc.name, platform: acc.platform, configured: acc.configured, groups, fields: acc.fields }, draggable: false });
         names.set(id, acc.name);
         const post: WiringEdge = { from: "wf:upload", to: id, kind: "posts", note: acc.for && acc.for.length ? `videos of ${acc.for.join(", ")}` : "videos of every group" };
         fine.push(post);
@@ -183,8 +199,13 @@ function WiringInner({ live }: { live: WiringLive }) {
       nodes.push({ id: "label:channels", type: "label", position: { x: COL.channel, y: Math.round(height / 2) - 20 }, data: { word: "No upload account yet", hint: "Add YT_USER1_* or IG_USER1_* secrets" }, draggable: false, selectable: false, focusable: false });
     }
 
-    return { baseNodes: nodes, fine, drawn, names, memberOf };
-  }, [live]);
+    const lensIds = lens === "inputs" ? nodes.filter((n) => n.type === "cluster" || n.type === "flow").map((n) => n.id) : null;
+    return { baseNodes: nodes, fine, drawn, names, memberOf, meta, secretNames, variableNames, lensIds };
+  }, [live, lens]);
+
+  const fromHash = useMemo<Focus>(() => (hash && baseNodes.some((n) => n.id === hash && n.type !== "label") ? { kind: "node", id: hash } : null), [hash, baseNodes]);
+  const focus: Focus = picked !== undefined ? picked : fromHash;
+  const setFocus = useCallback((next: Focus | ((f: Focus) => Focus)) => setPicked((p) => (typeof next === "function" ? next(p === undefined ? fromHash : p) : next)), [fromHash]);
 
   // What the current focus lights up: the selected node with its neighbours, or the whole feedback loop.
   const lit = useMemo(() => {
@@ -268,7 +289,7 @@ function WiringInner({ live }: { live: WiringLive }) {
     [drawn, lit],
   );
 
-  const pick = useCallback((id: string) => setFocus((f) => (f?.kind === "node" && f.id === id ? null : { kind: "node", id })), []);
+  const pick = useCallback((id: string) => setFocus((f) => (f?.kind === "node" && f.id === id ? null : { kind: "node", id })), [setFocus]);
 
   const selected = focus?.kind === "node" ? focus.id : null;
   const selNode = selected ? baseNodes.find((n) => n.id === selected) : null;
@@ -292,6 +313,17 @@ function WiringInner({ live }: { live: WiringLive }) {
     }
     return groups;
   }, [selected, fine, drawn, names, memberOf]);
+
+  // What GitHub actually holds for the picked chip or account: each concrete secret or variable with its last change.
+  const stored = useMemo<{ name: string; present: boolean; updatedAt?: string; value?: string }[] | null>(() => {
+    if (!selNode) return null;
+    if (selNode.type === "channel") return selNode.data.fields.map((f) => ({ name: f.secretName, present: f.present, updatedAt: f.updatedAt }));
+    if (selNode.type !== "secret" || selNode.data.def.env) return null;
+    const def = selNode.data.def;
+    const members = def.id.startsWith("other:") ? [def.name] : familyMembers(def, def.type === "variable" ? variableNames : secretNames);
+    if (!members.length) return def.name.includes("USERn") ? [] : [{ name: def.name, present: false }];
+    return members.sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((name) => ({ name, present: true, ...meta.get(name) }));
+  }, [selNode, meta, secretNames, variableNames]);
 
   const settings = `https://github.com/${live.repo}/settings/secrets/actions`;
   const variablesUrl = `https://github.com/${live.repo}/settings/variables/actions`;
@@ -346,7 +378,7 @@ function WiringInner({ live }: { live: WiringLive }) {
           }}
         >
           <Background variant={BackgroundVariant.Lines} gap={14} lineWidth={1} />
-          <Refit container={box} />
+          <Refit container={box} ids={lensIds} />
         </ReactFlow>
 
         {selNode && detail && (
@@ -399,11 +431,36 @@ function WiringInner({ live }: { live: WiringLive }) {
               </a>
             )}
             {selNode.type === "channel" && (
-              <a className="btn" href={`/secrets#${selNode.data.key}`}>
-                Its secrets
+              <a className="btn" href={settings} target="_blank" rel="noreferrer">
+                GitHub settings <FiExternalLink aria-hidden />
               </a>
             )}
           </div>
+          {stored && (
+            <section className="mt-4">
+              <h3 className="text-[12px] text-slate mb-1">on GitHub</h3>
+              {stored.length === 0 ? (
+                <p className="text-[13px] text-ink-soft">No account has it.</p>
+              ) : (
+                <ul className="divide-y divide-line-soft">
+                  {stored.map((row) => (
+                    <li key={row.name} className="wire-row">
+                      <span className="flex items-center gap-2 min-w-0">
+                        <span className={`dot ${row.present ? "dot-ok" : "dot-bad"}`} aria-hidden />
+                        <span className="font-mono text-[12px] truncate">{row.name}</span>
+                      </span>
+                      <span className="text-[12px] text-slate shrink-0">{row.present ? (row.updatedAt ? `updated ${ago(row.updatedAt)}` : "set") : "not set"}</span>
+                      {row.value !== undefined && (
+                        <code className="wire-value" title={row.value.length > 80 ? row.value : undefined}>
+                          {row.value.length > 80 ? `${row.value.slice(0, 77)}…` : row.value}
+                        </code>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
           {[...detail.entries()].map(([word, list]) => (
             <section key={word} className="mt-4">
               <h3 className="text-[12px] text-slate mb-1">{word}</h3>
