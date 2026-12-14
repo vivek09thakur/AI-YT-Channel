@@ -17,6 +17,7 @@ export const PAGES: DocPage[] = [
   { slug: "mythology", file: "mythology.md", title: "Mythology video", blurb: "Animated mythology short for the story channel: Meta AI writes the plan and paints the art, ffmpeg animates the cutouts." },
   { slug: "feedback", file: "feedback.md", title: "Audience feedback", blurb: "Every other day Meta AI turns the YouTube analytics into notes on what kept viewers; the next videos are planned with them." },
   { slug: "dashboard", file: "dashboard.md", title: "Dashboard", blurb: "Environment variables, running locally, deploying on Vercel, the external trigger, the Wiring page, how accounts map to secrets." },
+  { slug: "keeper", file: "keeper.md", title: "Keeper", blurb: "The unattended maintainer: what it does after a failure and every night, the one token it needs, what it may and may not change, how to pause it." },
 ];
 
 export const docHref = (slug: string) => (slug === "overview" ? "/docs" : `/docs/${slug}`);
