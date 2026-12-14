@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (16:9 stick-figure briefs, 9:16 wh
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-14 | physics | **How does a thermos keep drinks hot and cold?** | 0:45 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-a-thermos-keeps-drinks-hot-and-cold-1/reel.mp4) (2 MB) | [#1](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49193498282) |
 | 2026-12-13 | space | **Why aren't any planets shaped like cubes?** | 1:05 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-planets-are-spherical-instead-of-cub-121/reel.mp4) (3 MB) | [#121](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49094155656) |
 | 2026-12-13 | technology | **How do battery-free RFID chips actually work?** | 0:59 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-rfid-chips-work-without-a-battery-120/reel.mp4) (3 MB) | [#120](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49052526547) |
 | 2026-12-12 | physics | **Why does water boil faster at high altitude? [1]** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-water-boils-faster-at-high-altitude-116/reel.mp4) (3 MB) | [#116](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/48959173096) |

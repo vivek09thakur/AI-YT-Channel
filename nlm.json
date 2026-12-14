@@ -1,5 +1,18 @@
 [
  {
+  "dir": "nlm/how-a-thermos-keeps-drinks-hot-and-cold-1",
+  "slug": "how-a-thermos-keeps-drinks-hot-and-cold",
+  "run": "1",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49193498282",
+  "title": "How does a thermos keep drinks hot and cold?",
+  "topic": "How a thermos keeps drinks hot and cold",
+  "genre": "physics",
+  "format": "brief",
+  "duration": 45.116009,
+  "date": "2026-12-14",
+  "reel_bytes": 2438353
+ },
+ {
   "dir": "nlm/why-planets-are-spherical-instead-of-cub-121",
   "slug": "why-planets-are-spherical-instead-of-cub",
   "run": "121",
