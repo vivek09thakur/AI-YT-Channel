@@ -1,830 +1,706 @@
 {
  "fps": 30,
- "duration": 61.33,
- "total_frames": 1840,
+ "duration": 50.48,
+ "total_frames": 1514,
  "phrases": [
   {
    "i": 0,
    "line": 0,
-   "text": "What happens when the strongest being",
-   "t0": 0.8,
-   "t1": 2.71,
-   "f0": 24,
-   "f1": 81,
+   "text": "A god who could swallow",
+   "t0": 0.6,
+   "t1": 1.896,
+   "f0": 18,
+   "f1": 57,
    "words": [
     {
-     "w": "What",
-     "f": 24
+     "w": "A",
+     "f": 18
     },
     {
-     "w": "happens",
-     "f": 31
+     "w": "god",
+     "f": 20
     },
     {
-     "w": "when",
-     "f": 44
+     "w": "who",
+     "f": 26
     },
     {
-     "w": "the",
-     "f": 51
+     "w": "could",
+     "f": 32
     },
     {
-     "w": "strongest",
-     "f": 56
-    },
-    {
-     "w": "being",
-     "f": 72
+     "w": "swallow",
+     "f": 43
     }
    ]
   },
   {
    "i": 1,
    "line": 0,
-   "text": "in the universe forgets his own strength...",
-   "t0": 2.71,
-   "t1": 4.74,
-   "f0": 81,
-   "f1": 142,
+   "text": "the sun sits weeping on the ocean shore...",
+   "t0": 1.896,
+   "t1": 4.08,
+   "f0": 57,
+   "f1": 122,
    "words": [
     {
-     "w": "in",
-     "f": 81
+     "w": "the",
+     "f": 57
+    },
+    {
+     "w": "sun",
+     "f": 63
+    },
+    {
+     "w": "sits",
+     "f": 69
+    },
+    {
+     "w": "weeping",
+     "f": 77
+    },
+    {
+     "w": "on",
+     "f": 92
     },
     {
      "w": "the",
-     "f": 85
+     "f": 96
     },
     {
-     "w": "universe",
-     "f": 90
+     "w": "ocean",
+     "f": 102
     },
     {
-     "w": "forgets",
-     "f": 105
-    },
-    {
-     "w": "his",
-     "f": 117
-    },
-    {
-     "w": "own",
-     "f": 123
-    },
-    {
-     "w": "strength...",
-     "f": 128
+     "w": "shore...",
+     "f": 112
     }
    ]
   },
   {
    "i": 2,
    "line": 1,
-   "text": "As a child, young Hanuman flies toward the sun,",
-   "t0": 6.19,
-   "t1": 9.2,
-   "f0": 186,
-   "f1": 276,
+   "text": "As a fearless child, Hanuman leaps into the heavens,",
+   "t0": 5.33,
+   "t1": 8.417,
+   "f0": 160,
+   "f1": 253,
    "words": [
     {
      "w": "As",
-     "f": 186
+     "f": 160
     },
     {
      "w": "a",
-     "f": 191
+     "f": 164
+    },
+    {
+     "w": "fearless",
+     "f": 167
     },
     {
      "w": "child,",
-     "f": 193
-    },
-    {
-     "w": "young",
-     "f": 205
+     "f": 184
     },
     {
      "w": "Hanuman",
-     "f": 217
+     "f": 195
     },
     {
-     "w": "flies",
-     "f": 235
+     "w": "leaps",
+     "f": 211
     },
     {
-     "w": "toward",
-     "f": 247
+     "w": "into",
+     "f": 222
     },
     {
      "w": "the",
-     "f": 261
+     "f": 230
     },
     {
-     "w": "sun,",
-     "f": 269
+     "w": "heavens,",
+     "f": 237
     }
    ]
   },
   {
    "i": 3,
    "line": 1,
-   "text": "mistaking it for a ripe golden fruit.",
-   "t0": 9.2,
-   "t1": 11.64,
-   "f0": 276,
-   "f1": 349,
+   "text": "mistaking the blazing sun for a ripe fruit.",
+   "t0": 8.417,
+   "t1": 10.99,
+   "f0": 253,
+   "f1": 330,
    "words": [
     {
      "w": "mistaking",
-     "f": 276
+     "f": 253
     },
     {
-     "w": "it",
-     "f": 298
+     "w": "the",
+     "f": 272
+    },
+    {
+     "w": "blazing",
+     "f": 279
+    },
+    {
+     "w": "sun",
+     "f": 294
     },
     {
      "w": "for",
-     "f": 303
+     "f": 301
     },
     {
      "w": "a",
-     "f": 310
+     "f": 308
     },
     {
      "w": "ripe",
-     "f": 313
-    },
-    {
-     "w": "golden",
-     "f": 322
+     "f": 310
     },
     {
      "w": "fruit.",
-     "f": 337
+     "f": 319
     }
    ]
   },
   {
    "i": 4,
    "line": 2,
-   "text": "The gods panic, and Indra hurls his thunderbolt,",
-   "t0": 12.19,
-   "t1": 15.009,
-   "f0": 366,
-   "f1": 450,
+   "text": "The terrified gods tremble, not at his anger,",
+   "t0": 11.44,
+   "t1": 14.006,
+   "f0": 343,
+   "f1": 420,
    "words": [
     {
      "w": "The",
-     "f": 366
+     "f": 343
+    },
+    {
+     "w": "terrified",
+     "f": 350
     },
     {
      "w": "gods",
-     "f": 372
+     "f": 369
     },
     {
-     "w": "panic,",
-     "f": 381
+     "w": "tremble,",
+     "f": 377
     },
     {
-     "w": "and",
+     "w": "not",
      "f": 392
     },
     {
-     "w": "Indra",
-     "f": 398
-    },
-    {
-     "w": "hurls",
-     "f": 409
+     "w": "at",
+     "f": 399
     },
     {
      "w": "his",
-     "f": 420
+     "f": 403
     },
     {
-     "w": "thunderbolt,",
-     "f": 426
+     "w": "anger,",
+     "f": 409
     }
    ]
   },
   {
    "i": 5,
    "line": 2,
-   "text": "striking the little monkey down.",
-   "t0": 15.009,
-   "t1": 16.96,
-   "f0": 450,
-   "f1": 509,
+   "text": "but at an infant playing with cosmic fire.",
+   "t0": 14.006,
+   "t1": 16.43,
+   "f0": 420,
+   "f1": 493,
    "words": [
     {
-     "w": "striking",
-     "f": 450
+     "w": "but",
+     "f": 420
     },
     {
-     "w": "the",
-     "f": 468
+     "w": "at",
+     "f": 427
     },
     {
-     "w": "little",
-     "f": 474
+     "w": "an",
+     "f": 431
     },
     {
-     "w": "monkey",
-     "f": 487
+     "w": "infant",
+     "f": 435
     },
     {
-     "w": "down.",
-     "f": 500
+     "w": "playing",
+     "f": 448
+    },
+    {
+     "w": "with",
+     "f": 463
+    },
+    {
+     "w": "cosmic",
+     "f": 472
+    },
+    {
+     "w": "fire.",
+     "f": 484
     }
    ]
   },
   {
    "i": 6,
    "line": 3,
-   "text": "Vayu, the wind god, is heartbroken.",
-   "t0": 18.06,
-   "t1": 20.98,
-   "f0": 542,
-   "f1": 629,
+   "text": "To protect the universe,",
+   "t0": 17.33,
+   "t1": 18.808,
+   "f0": 520,
+   "f1": 564,
    "words": [
     {
-     "w": "Vayu,",
-     "f": 542
+     "w": "To",
+     "f": 520
+    },
+    {
+     "w": "protect",
+     "f": 524
     },
     {
      "w": "the",
-     "f": 555
+     "f": 540
     },
     {
-     "w": "wind",
-     "f": 565
-    },
-    {
-     "w": "god,",
-     "f": 577
-    },
-    {
-     "w": "is",
-     "f": 587
-    },
-    {
-     "w": "heartbroken.",
-     "f": 594
+     "w": "universe,",
+     "f": 547
     }
    ]
   },
   {
    "i": 7,
-   "line": 4,
-   "text": "He draws all air from the three worlds,",
-   "t0": 21.53,
-   "t1": 23.682,
-   "f0": 646,
-   "f1": 710,
+   "line": 3,
+   "text": "the sages cast a strange decree.",
+   "t0": 18.808,
+   "t1": 20.73,
+   "f0": 564,
+   "f1": 622,
    "words": [
     {
-     "w": "He",
-     "f": 646
-    },
-    {
-     "w": "draws",
-     "f": 650
-    },
-    {
-     "w": "all",
-     "f": 660
-    },
-    {
-     "w": "air",
-     "f": 667
-    },
-    {
-     "w": "from",
-     "f": 673
-    },
-    {
      "w": "the",
-     "f": 681
+     "f": 564
     },
     {
-     "w": "three",
-     "f": 688
+     "w": "sages",
+     "f": 571
     },
     {
-     "w": "worlds,",
-     "f": 698
+     "w": "cast",
+     "f": 582
+    },
+    {
+     "w": "a",
+     "f": 591
+    },
+    {
+     "w": "strange",
+     "f": 593
+    },
+    {
+     "w": "decree.",
+     "f": 609
     }
    ]
   },
   {
    "i": 8,
    "line": 4,
-   "text": "bringing creation to the brink of suffocation.",
-   "t0": 23.682,
-   "t1": 26.39,
-   "f0": 710,
-   "f1": 792,
+   "text": "Hanuman will keep his celestial strength...",
+   "t0": 21.18,
+   "t1": 23.44,
+   "f0": 635,
+   "f1": 703,
    "words": [
     {
-     "w": "bringing",
-     "f": 710
+     "w": "Hanuman",
+     "f": 635
     },
     {
-     "w": "creation",
-     "f": 727
+     "w": "will",
+     "f": 649
     },
     {
-     "w": "to",
-     "f": 744
+     "w": "keep",
+     "f": 657
     },
     {
-     "w": "the",
-     "f": 748
+     "w": "his",
+     "f": 664
     },
     {
-     "w": "brink",
-     "f": 754
+     "w": "celestial",
+     "f": 670
     },
     {
-     "w": "of",
-     "f": 765
-    },
-    {
-     "w": "suffocation.",
-     "f": 769
+     "w": "strength...",
+     "f": 688
     }
    ]
   },
   {
    "i": 9,
    "line": 5,
-   "text": "To restore balance,",
-   "t0": 26.94,
-   "t1": 28.056,
-   "f0": 808,
-   "f1": 842,
+   "text": "but forget it ever existed.",
+   "t0": 24.24,
+   "t1": 25.81,
+   "f0": 727,
+   "f1": 774,
    "words": [
     {
-     "w": "To",
-     "f": 808
+     "w": "but",
+     "f": 727
     },
     {
-     "w": "restore",
-     "f": 812
+     "w": "forget",
+     "f": 734
     },
     {
-     "w": "balance,",
-     "f": 827
+     "w": "it",
+     "f": 746
+    },
+    {
+     "w": "ever",
+     "f": 751
+    },
+    {
+     "w": "existed.",
+     "f": 759
     }
    ]
   },
   {
    "i": 10,
-   "line": 5,
-   "text": "Brahma and the gods shower Hanuman",
-   "t0": 28.056,
-   "t1": 30.078,
-   "f0": 842,
-   "f1": 902,
+   "line": 6,
+   "text": "For centuries, he lives as an ordinary monkey,",
+   "t0": 26.71,
+   "t1": 29.495,
+   "f0": 801,
+   "f1": 885,
    "words": [
     {
-     "w": "Brahma",
-     "f": 842
+     "w": "For",
+     "f": 801
     },
     {
-     "w": "and",
-     "f": 854
+     "w": "centuries,",
+     "f": 808
     },
     {
-     "w": "the",
-     "f": 861
+     "w": "he",
+     "f": 828
     },
     {
-     "w": "gods",
-     "f": 867
+     "w": "lives",
+     "f": 833
     },
     {
-     "w": "shower",
-     "f": 875
+     "w": "as",
+     "f": 844
     },
     {
-     "w": "Hanuman",
-     "f": 888
+     "w": "an",
+     "f": 849
+    },
+    {
+     "w": "ordinary",
+     "f": 853
+    },
+    {
+     "w": "monkey,",
+     "f": 871
     }
    ]
   },
   {
    "i": 11,
-   "line": 5,
-   "text": "with ultimate boons of invincibility.",
-   "t0": 30.078,
-   "t1": 32.31,
-   "f0": 902,
-   "f1": 969,
+   "line": 6,
+   "text": "blind to the storm sleeping inside his chest.",
+   "t0": 29.495,
+   "t1": 32.28,
+   "f0": 885,
+   "f1": 968,
    "words": [
     {
-     "w": "with",
-     "f": 902
+     "w": "blind",
+     "f": 885
     },
     {
-     "w": "ultimate",
-     "f": 911
+     "w": "to",
+     "f": 896
     },
     {
-     "w": "boons",
-     "f": 927
+     "w": "the",
+     "f": 901
     },
     {
-     "w": "of",
-     "f": 938
+     "w": "storm",
+     "f": 907
     },
     {
-     "w": "invincibility.",
-     "f": 942
+     "w": "sleeping",
+     "f": 919
+    },
+    {
+     "w": "inside",
+     "f": 937
+    },
+    {
+     "w": "his",
+     "f": 950
+    },
+    {
+     "w": "chest.",
+     "f": 957
     }
    ]
   },
   {
    "i": 12,
-   "line": 6,
-   "text": "Yet, a group",
-   "t0": 33.41,
-   "t1": 34.095,
-   "f0": 1002,
-   "f1": 1023,
+   "line": 7,
+   "text": "The curse has only one release:",
+   "t0": 32.73,
+   "t1": 34.526,
+   "f0": 982,
+   "f1": 1036,
    "words": [
     {
-     "w": "Yet,",
-     "f": 1002
+     "w": "The",
+     "f": 982
     },
     {
-     "w": "a",
-     "f": 1009
+     "w": "curse",
+     "f": 988
     },
     {
-     "w": "group",
-     "f": 1011
+     "w": "has",
+     "f": 999
+    },
+    {
+     "w": "only",
+     "f": 1006
+    },
+    {
+     "w": "one",
+     "f": 1014
+    },
+    {
+     "w": "release:",
+     "f": 1021
     }
    ]
   },
   {
    "i": 13,
-   "line": 6,
-   "text": "of playful sages worry about his endless pranks.",
-   "t0": 34.095,
-   "t1": 37.14,
-   "f0": 1023,
-   "f1": 1114,
+   "line": 7,
+   "text": "someone must speak his glory aloud.",
+   "t0": 34.526,
+   "t1": 36.61,
+   "f0": 1036,
+   "f1": 1098,
    "words": [
     {
-     "w": "of",
-     "f": 1023
+     "w": "someone",
+     "f": 1036
     },
     {
-     "w": "playful",
-     "f": 1027
+     "w": "must",
+     "f": 1051
     },
     {
-     "w": "sages",
-     "f": 1043
-    },
-    {
-     "w": "worry",
-     "f": 1055
-    },
-    {
-     "w": "about",
-     "f": 1066
+     "w": "speak",
+     "f": 1060
     },
     {
      "w": "his",
-     "f": 1078
+     "f": 1070
     },
     {
-     "w": "endless",
-     "f": 1085
+     "w": "glory",
+     "f": 1077
     },
     {
-     "w": "pranks.",
-     "f": 1100
+     "w": "aloud.",
+     "f": 1088
     }
    ]
   },
   {
    "i": 14,
-   "line": 7,
-   "text": "They place a gentle curse upon him...",
-   "t0": 37.69,
-   "t1": 39.62,
-   "f0": 1131,
+   "line": 8,
+   "text": "Faced with a roaring sea to save Sita,",
+   "t0": 37.51,
+   "t1": 39.636,
+   "f0": 1125,
    "f1": 1189,
    "words": [
     {
-     "w": "They",
-     "f": 1131
+     "w": "Faced",
+     "f": 1125
     },
     {
-     "w": "place",
-     "f": 1139
+     "w": "with",
+     "f": 1136
     },
     {
      "w": "a",
-     "f": 1149
+     "f": 1144
     },
     {
-     "w": "gentle",
-     "f": 1151
+     "w": "roaring",
+     "f": 1147
     },
     {
-     "w": "curse",
-     "f": 1164
+     "w": "sea",
+     "f": 1161
     },
     {
-     "w": "upon",
-     "f": 1174
+     "w": "to",
+     "f": 1168
     },
     {
-     "w": "him...",
-     "f": 1182
+     "w": "save",
+     "f": 1172
+    },
+    {
+     "w": "Sita,",
+     "f": 1181
     }
    ]
   },
   {
    "i": 15,
    "line": 8,
-   "text": "he will completely forget",
-   "t0": 40.52,
-   "t1": 41.869,
-   "f0": 1216,
-   "f1": 1256,
+   "text": "old Jambavan whispers what",
+   "t0": 39.636,
+   "t1": 41.265,
+   "f0": 1189,
+   "f1": 1238,
    "words": [
     {
-     "w": "he",
-     "f": 1216
+     "w": "old",
+     "f": 1189
     },
     {
-     "w": "will",
-     "f": 1219
+     "w": "Jambavan",
+     "f": 1195
     },
     {
-     "w": "completely",
-     "f": 1227
+     "w": "whispers",
+     "f": 1212
     },
     {
-     "w": "forget",
-     "f": 1245
+     "w": "what",
+     "f": 1229
     }
    ]
   },
   {
    "i": 16,
    "line": 8,
-   "text": "his immense powers until someone reminds him",
-   "t0": 41.869,
-   "t1": 44.2,
-   "f0": 1256,
-   "f1": 1326,
+   "text": "the boy was born to do.",
+   "t0": 41.265,
+   "t1": 42.47,
+   "f0": 1238,
+   "f1": 1274,
    "words": [
     {
-     "w": "his",
-     "f": 1256
+     "w": "the",
+     "f": 1238
     },
     {
-     "w": "immense",
-     "f": 1262
+     "w": "boy",
+     "f": 1244
     },
     {
-     "w": "powers",
-     "f": 1274
+     "w": "was",
+     "f": 1251
     },
     {
-     "w": "until",
-     "f": 1286
+     "w": "born",
+     "f": 1257
     },
     {
-     "w": "someone",
-     "f": 1295
+     "w": "to",
+     "f": 1266
     },
     {
-     "w": "reminds",
-     "f": 1308
-    },
-    {
-     "w": "him",
-     "f": 1320
+     "w": "do.",
+     "f": 1270
     }
    ]
   },
   {
    "i": 17,
-   "line": 8,
-   "text": "in his hour of greatest need.",
-   "t0": 44.2,
-   "t1": 45.61,
-   "f0": 1326,
-   "f1": 1368,
+   "line": 9,
+   "text": "True strength never dies...",
+   "t0": 43.37,
+   "t1": 45.07,
+   "f0": 1301,
+   "f1": 1352,
    "words": [
     {
-     "w": "in",
-     "f": 1326
+     "w": "True",
+     "f": 1301
     },
     {
-     "w": "his",
+     "w": "strength",
+     "f": 1311
+    },
+    {
+     "w": "never",
      "f": 1330
     },
     {
-     "w": "hour",
-     "f": 1335
-    },
-    {
-     "w": "of",
-     "f": 1343
-    },
-    {
-     "w": "greatest",
-     "f": 1346
-    },
-    {
-     "w": "need.",
-     "f": 1361
+     "w": "dies...",
+     "f": 1342
     }
    ]
   },
   {
    "i": 18,
-   "line": 9,
-   "text": "Years later, sitting quietly on a shore,",
-   "t0": 46.71,
-   "t1": 49.054,
-   "f0": 1401,
-   "f1": 1472,
-   "words": [
-    {
-     "w": "Years",
-     "f": 1401
-    },
-    {
-     "w": "later,",
-     "f": 1412
-    },
-    {
-     "w": "sitting",
-     "f": 1423
-    },
-    {
-     "w": "quietly",
-     "f": 1439
-    },
-    {
-     "w": "on",
-     "f": 1454
-    },
-    {
-     "w": "a",
-     "f": 1458
-    },
-    {
-     "w": "shore,",
-     "f": 1461
-    }
-   ]
-  },
-  {
-   "i": 19,
-   "line": 9,
-   "text": "he needs this exact memory",
-   "t0": 49.054,
-   "t1": 50.665,
-   "f0": 1472,
-   "f1": 1520,
-   "words": [
-    {
-     "w": "he",
-     "f": 1472
-    },
-    {
-     "w": "needs",
-     "f": 1476
-    },
-    {
-     "w": "this",
-     "f": 1487
-    },
-    {
-     "w": "exact",
-     "f": 1496
-    },
-    {
-     "w": "memory",
-     "f": 1507
-    }
-   ]
-  },
-  {
-   "i": 20,
-   "line": 9,
-   "text": "to leap across the ocean.",
-   "t0": 50.665,
-   "t1": 52.13,
-   "f0": 1520,
-   "f1": 1564,
-   "words": [
-    {
-     "w": "to",
-     "f": 1520
-    },
-    {
-     "w": "leap",
-     "f": 1524
-    },
-    {
-     "w": "across",
-     "f": 1533
-    },
-    {
-     "w": "the",
-     "f": 1546
-    },
-    {
-     "w": "ocean.",
-     "f": 1553
-    }
-   ]
-  },
-  {
-   "i": 21,
    "line": 10,
-   "text": "Sometimes, your greatest strength only awakens when",
-   "t0": 53.23,
-   "t1": 56.183,
-   "f0": 1597,
-   "f1": 1685,
+   "text": "it only waits to be awakened.",
+   "t0": 45.87,
+   "t1": 47.48,
+   "f0": 1376,
+   "f1": 1424,
    "words": [
     {
-     "w": "Sometimes,",
-     "f": 1597
-    },
-    {
-     "w": "your",
-     "f": 1615
-    },
-    {
-     "w": "greatest",
-     "f": 1623
-    },
-    {
-     "w": "strength",
-     "f": 1639
+     "w": "it",
+     "f": 1376
     },
     {
      "w": "only",
-     "f": 1655
+     "f": 1380
     },
     {
-     "w": "awakens",
-     "f": 1663
+     "w": "waits",
+     "f": 1389
     },
     {
-     "w": "when",
-     "f": 1677
-    }
-   ]
-  },
-  {
-   "i": 22,
-   "line": 10,
-   "text": "you finally remember who you truly are.",
-   "t0": 56.183,
-   "t1": 58.33,
-   "f0": 1685,
-   "f1": 1750,
-   "words": [
-    {
-     "w": "you",
-     "f": 1685
+     "w": "to",
+     "f": 1399
     },
     {
-     "w": "finally",
-     "f": 1692
+     "w": "be",
+     "f": 1403
     },
     {
-     "w": "remember",
-     "f": 1706
-    },
-    {
-     "w": "who",
-     "f": 1722
-    },
-    {
-     "w": "you",
-     "f": 1728
-    },
-    {
-     "w": "truly",
-     "f": 1734
-    },
-    {
-     "w": "are.",
-     "f": 1744
+     "w": "awakened.",
+     "f": 1408
     }
    ]
   }

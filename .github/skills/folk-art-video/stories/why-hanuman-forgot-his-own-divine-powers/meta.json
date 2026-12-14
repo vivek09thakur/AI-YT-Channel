@@ -1,10 +1,10 @@
 {
- "title": "Why Hanuman Forgot His Divine Powers",
- "description": "Discover the enchanting tale of how young Hanuman forgot his boundless strength, and how he remembered it in his hour of greatest need.",
- "topic": "Why Hanuman forgot his own divine powers",
- "voice": "en-GB-RyanNeural",
- "duration": 61.33,
+ "title": "Why Hanuman Forgot His Own Divine Powers",
+ "description": "How the mighty child who leaped to swallow the sun was cursed to forget his boundless divine strength until Jambavan awakened him on the ocean shore.",
+ "topic": "Why Hanuman Forgot His Own Divine Powers",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 50.48,
  "engine": "folk-art-video",
  "provider": "gemini",
- "model": "gemini-3.5-flash-lite"
+ "model": "gemini-3.8-flash"
 }
