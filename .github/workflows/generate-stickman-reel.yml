@@ -531,8 +531,15 @@ jobs:
     needs: [guard, precheck, author, render, publish, upload]
     # not on a cancelled run: an expected stop (no account, no minutes - see pipeline/stop_run.py) is not a failure to report
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
-    uses: ./.github/workflows/report-failure.yml
-    with:
-      workflow: Generate - Stickman fact reel
-      status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
-      detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.author.result == 'failure' && 'author' || needs.render.result == 'failure' && 'render' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/actions/report-failure }
+      - uses: ./.github/actions/report-failure
+        with:
+          workflow: Generate - Stickman fact reel
+          status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.author.result == 'failure' && 'author' || needs.render.result == 'failure' && 'render' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

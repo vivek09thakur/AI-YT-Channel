@@ -5,7 +5,7 @@ Twice a day (due 7:00 am and 3:00 pm IST, tried every 15 to 30 minutes until pub
 - asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`): physics, space and everyday
   science get most slots (on this channel they got 10-50x the views), technology and ai at most one in five and never
   when one of them went out in the last four; with no LLM key it picks a random unused topic from `topics.json` with the
-  same weights. Once the Learn workflow has written `notes/nlm.md` on the `videos` branch (see
+  same weights. Once the Maintain workflow has written `notes/nlm.md` on the `videos` branch (see
   [Audience feedback](/docs/feedback)) the notes go into the same prompt, and the log says `audience notes: N lines`
 - lets NotebookLM research it on the web
 - makes a 45-60 s 16:9 video in a hand-drawn stick-figure whiteboard style: question hook, clear explanation, "subscribe and follow us" line

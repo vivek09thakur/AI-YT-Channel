@@ -22,7 +22,7 @@ type Selection = { kind: "workflow"; id: string } | { kind: "account"; key: stri
 const inert = { draggable: false, selectable: false, focusable: false, connectable: false } as const;
 const FIT: FitViewOptions = { padding: "6%", maxZoom: 1 };
 const solid = { style: { stroke: "var(--color-edge)" } };
-const dashed = { style: { stroke: "var(--color-sindoor)", strokeDasharray: "6 5" } };
+const missing = { style: { stroke: "var(--color-sindoor)" } };
 
 function laneHeight(slots: number) {
   return LANE_PAD * 2 + slots * ACC_H + (slots - 1) * GAP;
@@ -77,7 +77,7 @@ function BoardInner({ overview }: { overview: Overview }) {
 
       nodes.push({ id: `wf:${wf.id}`, type: "workflow", position: { x: WF_X, y: centerY - WF_H / 2 }, data: { wf }, draggable: false });
       nodes.push({ id: junction, type: "junction", position: { x: TRUNK_X, y: centerY - 0.5 }, data: {}, ...inert });
-      edges.push({ id: `e:${junction}`, source: `wf:${wf.id}`, target: junction, type: "straight", ...(hasAccount ? solid : dashed) });
+      edges.push({ id: `e:${junction}`, source: `wf:${wf.id}`, target: junction, type: "straight", ...(hasAccount ? solid : missing) });
 
       slots.forEach((slot, j) => {
         const y = top + LANE_PAD + j * (ACC_H + GAP);
@@ -101,7 +101,7 @@ function BoardInner({ overview }: { overview: Overview }) {
             target: id,
             type: "smoothstep",
             pathOptions: { borderRadius: 10, offset: 0, stepPosition: 0 },
-            ...dashed,
+            ...missing,
           });
         }
       });

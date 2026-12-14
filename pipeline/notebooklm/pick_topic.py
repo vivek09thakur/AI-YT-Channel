@@ -7,7 +7,7 @@ usage: pick_topic.py --topics pipeline/notebooklm/topics.json [--genre auto|scie
 Like pick_story.py / pick_fact.py: the published index (nlm.json from the videos branch, newest first) is shown to an
 LLM, which returns one fresh, specific explainer topic. Genre mix follows the channel's numbers (WEIGHT): physics,
 space and everyday science most of the time, technology / ai at most one in five and never right after one went out
-(RARE). --feedback is the audience-notes file the Learn workflow writes from YouTube analytics; it goes into the
+(RARE). --feedback is the audience-notes file the Maintain workflow writes from YouTube analytics; it goes into the
 prompt as is. The reply is checked (not a repeat or near-repeat of a published title, sensible length, known genre,
 rare-genre rule) and retried with the problems listed, up to --attempts times.
 
@@ -199,7 +199,7 @@ def main():
     ap.add_argument('--provider', default='auto')
     ap.add_argument('--model', default='')
     ap.add_argument('--topic', default='')
-    ap.add_argument('--feedback', default='', help='audience-notes file from the Learn workflow (notes/nlm.md)')
+    ap.add_argument('--feedback', default='', help='audience-notes file from the Maintain workflow (notes/nlm.md)')
     ap.add_argument('--attempts', type=int, default=3)
     a = ap.parse_args()
 

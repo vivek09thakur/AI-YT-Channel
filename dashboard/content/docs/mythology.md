@@ -12,11 +12,11 @@ Look: lineless flat cel-shaded 2D animation in the style of modern Indian animat
 | Output on `videos` branch | `videos/`, `videos.json` | `mythology/`, `mythology.json`, `mythology/README.md` | `explainer/`, `explainer.json` |
 | Upload group (channel) | `story` (story) | `story` (story) | `nlm` (fact) |
 
-Shared, read-only: `pipeline/upload_accounts.py`, `upload-video.yml`, `report-failure.yml`, the Poppins font from `.github/skills/folk-art-video/fonts/`.
+Shared, read-only: `pipeline/upload_accounts.py`, `upload-video.yml`, the `report-failure` action, the Poppins font from `.github/skills/folk-art-video/fonts/`.
 
 ## Secrets
 
-The same two cookies as the fact video: `META_AI_DATR` and `META_AI_ECTO_1_SESS` (optional `META_AI_ABRA_SESS`), see [Fact video > Secrets](/docs/fact#secrets). Test them with **Check - Meta AI endpoint** before the first run.
+The same two cookies as the fact video: `META_AI_DATR` and `META_AI_ECTO_1_SESS` (optional `META_AI_ABRA_SESS`), see [Fact video > Secrets](/docs/fact#secrets). Test them with **Check - Quotas and Meta AI** (`what` = metaai) before the first run.
 
 ## Run it by hand
 
@@ -27,7 +27,7 @@ Actions > **Generate - Mythology video (Meta AI)** > Run workflow:
 - `upload` - `auto` = every account allowed for group `story`; `off` = publish to the `videos` branch only
 - `yt_privacy` - `public`, `unlisted`, `private`
 
-Scheduled once a day at 7:07 pm IST (`37 13 * * *`), the story channel's third upload after the 7:30 am and 3:30 pm folk-art Shorts: one plain cron slot, no retries and no 2-a-day guard, so a failed run is reported by the failure issue and the day simply has no mythology short. It does not count against the story video's guard. Every run first downloads the `avoid.txt` of recent titles and, once the Learn workflow has written it, `notes/story.md` from the `videos` branch (see [Audience feedback](/docs/feedback)): Meta AI gets those notes while choosing the story, its length and its opening. To pause it, comment out the `schedule:` block at the top of `generate-mythology-video.yml`.
+Scheduled once a day at 7:07 pm IST (`37 13 * * *`), the story channel's third upload after the 7:30 am and 3:30 pm folk-art Shorts: one plain cron slot, no retries and no 2-a-day guard, so a failed run is reported by the failure issue and the day simply has no mythology short. It does not count against the story video's guard. Every run first downloads the `avoid.txt` of recent titles and, once the Maintain workflow has written it, `notes/story.md` from the `videos` branch (see [Audience feedback](/docs/feedback)): Meta AI gets those notes while choosing the story, its length and its opening. To pause it, comment out the `schedule:` block at the top of `generate-mythology-video.yml`.
 
 ## Pipeline
 

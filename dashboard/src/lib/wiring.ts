@@ -1,5 +1,5 @@
 // The wiring of the project as a graph: which secret or variable is read by which workflow, what each workflow writes to
-// the videos branch, what reads that back (the guard, the topic pickers, the Learn workflow, this dashboard) and where
+// the videos branch, what reads that back (the guard, the topic pickers, the Maintain workflow, this dashboard) and where
 // the videos end up. Hand-kept; the secret -> workflow pairs come from `secrets.NAME` / `vars.NAME` in the workflow
 // files (one line per family: YT_USERn_* stands for YT_USER1_*, YT_USER2_* ...). The Wiring page overlays live data
 // from GitHub (which secrets exist, which accounts are configured) on top of it.
@@ -22,7 +22,7 @@ export type InputDef = {
   env?: boolean;
 };
 
-export type WorkflowKind = "generate" | "upload" | "learn" | "report" | "check" | "maintain" | "deploy" | "service";
+export type WorkflowKind = "generate" | "upload" | "action" | "check" | "maintain" | "deploy" | "service";
 
 export type WorkflowNodeDef = {
   id: string;
@@ -118,12 +118,9 @@ export const WORKFLOW_NODES: WorkflowNodeDef[] = [
   { id: "wf:mythology", name: "Generate - Mythology video (Meta AI)", file: "generate-mythology-video.yml", kind: "generate", group: "story", when: "7:07 pm IST, one slot", what: "45-60 s animated mythology Short: Meta AI plans and paints, ffmpeg animates the cutouts" },
   { id: "wf:stickman", name: "Generate - Stickman fact reel", file: "generate-stickman-reel.yml", kind: "generate", group: "stickman", when: "Paused until a stickman upload account exists", what: "35 s stick-figure fact reel" },
   { id: "wf:upload", name: "Upload - YouTube / Instagram", file: "upload-video.yml", kind: "upload", when: "Called by every generator, or by hand for a re-post", what: "Posts one video to every account whose *_FOR allows the group" },
-  { id: "wf:failure", name: "Report - Failure issue", file: "report-failure.yml", kind: "report", when: "Called when a daily run fails", what: "One open pipeline-failure issue per workflow, closed by the next success" },
-  { id: "wf:learn", name: "Learn - Audience feedback", file: "learn-audience-feedback.yml", kind: "learn", when: "3:53 am IST every other day", what: "Reads what the videos did, Meta AI writes notes per channel; the generators read them" },
-  { id: "wf:analytics", name: "Report - YouTube analytics", file: "report-youtube-analytics.yml", kind: "report", when: "By hand", what: "Views, watch time, retention and traffic sources per channel in the run summary" },
-  { id: "wf:prerun", name: "Check - Pre-run", file: "check-prerun.yml", kind: "check", when: "By hand", what: "Probes the LLM keys, the voice and the remaining Actions minutes" },
-  { id: "wf:metaai", name: "Check - Meta AI endpoint", file: "check-metaai.yml", kind: "check", when: "By hand", what: "Smoke test of the Meta AI cookies on a runner" },
-  { id: "wf:cleanup", name: "Maintain - Cleanup old videos", file: "cleanup-old-videos.yml", kind: "maintain", when: "Mondays 8:00 am IST", what: "Deletes folk-art stories older than 7 days from the videos branch" },
+  { id: "wf:failure", name: "Report failure issue", file: ".github/actions/report-failure/action.yml", kind: "action", when: "Last step of every generator run", what: "One open pipeline-failure issue per workflow, a comment per failed run, closed by the next success" },
+  { id: "wf:check", name: "Check - Quotas and Meta AI", file: "check.yml", kind: "check", when: "By hand; what = both, quotas or metaai", what: "Probes the LLM keys, the voice and the remaining Actions minutes; smoke-tests the Meta AI cookies on a runner" },
+  { id: "wf:maintain", name: "Maintain - Audience notes, analytics, cleanup", file: "maintain.yml", kind: "maintain", when: "Notes 3:53 am IST every other day, cleanup Mondays 8:00 am IST, or by hand (task = notes, report or cleanup)", what: "Reads what the videos did and lets Meta AI write notes per channel for the generators; report = the numbers only; cleanup = deletes folk-art stories older than 7 days" },
   { id: "wf:deploy", name: "Deploy - Dashboard", file: "deploy-dashboard.yml", kind: "deploy", when: "On a push to main that changes dashboard/", what: "Uploads dashboard/ to Vercel with the Vercel CLI" },
   { id: "wf:dashboard", name: "Dashboard on Vercel", file: "dashboard/", kind: "service", when: "Always on; /api/trigger every 15 min, 7 to 11 am and 3 to 6 pm IST", what: "This site: Board, Runs, Secrets, Wiring, Docs. Starts a guarded generator when GitHub's cron did not" },
 ];
@@ -142,9 +139,9 @@ export const OUTPUTS: OutputDef[] = [
 ];
 
 const GENERATORS = ["wf:nlm", "wf:story", "wf:fact", "wf:mythology", "wf:stickman"];
-const LLM_READERS = ["wf:nlm", "wf:story", "wf:stickman", "wf:prerun"];
-const META_READERS = ["wf:fact", "wf:mythology", "wf:learn", "wf:metaai"];
-const YT_READERS = ["wf:upload", "wf:learn", "wf:analytics"];
+const LLM_READERS = ["wf:nlm", "wf:story", "wf:stickman", "wf:check"];
+const META_READERS = ["wf:fact", "wf:mythology", "wf:maintain", "wf:check"];
+const YT_READERS = ["wf:upload", "wf:maintain"];
 const LLM_KEYS = ["GEMINI_API_KEY", "MISTRAL_API_KEY", "CEREBRAS_API_KEY", "META_AI_API", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"];
 
 function fan(froms: string[], tos: string[], kind: EdgeKind, note?: string): WiringEdge[] {
@@ -155,8 +152,8 @@ export const EDGES: WiringEdge[] = [
   ...fan(LLM_KEYS, LLM_READERS, "reads", "first usable key in order gemini, mistral, cerebras, meta, openrouter, openai, anthropic"),
   { from: "NOTEBOOKLM_MASTER_TOKEN_JSON", to: "wf:nlm", kind: "reads" },
   ...fan(["META_AI_DATR", "META_AI_ECTO_1_SESS", "META_AI_ABRA_SESS"], META_READERS, "reads"),
-  ...fan(["AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION"], ["wf:story", "wf:stickman", "wf:prerun"], "reads"),
-  ...fan(["BILLING_TOKEN", "ACTIONS_INCLUDED_MINUTES", "ACTIONS_ALLOW_OVERAGE"], ["wf:story", "wf:stickman", "wf:prerun"], "reads"),
+  ...fan(["AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION"], ["wf:story", "wf:stickman", "wf:check"], "reads"),
+  ...fan(["BILLING_TOKEN", "ACTIONS_INCLUDED_MINUTES", "ACTIONS_ALLOW_OVERAGE"], ["wf:story", "wf:stickman", "wf:check"], "reads"),
   ...fan(["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_USERn_REFRESH_TOKEN", "YT_USERn_FOR", "YT_USERn_NAME", "YT_USERn_CLIENT", "YT_ACCOUNTS_JSON"], YT_READERS, "reads"),
   { from: "YT_USERn_PRIVACY", to: "wf:upload", kind: "reads" },
   ...fan(["IG_USERn_ID", "IG_USERn_TOKEN", "IG_USERn_FOR", "IG_USERn_NAME", "IG_GRAPH_HOST", "IG_ACCOUNTS_JSON"], ["wf:upload"], "reads"),
@@ -166,7 +163,7 @@ export const EDGES: WiringEdge[] = [
   ...fan(["env:GITHUB_TOKEN", "env:GITHUB_REPO", "env:AUTH_SECRET", "env:DASHBOARD_USERS", "env:CRON_SECRET", "DASHBOARD_ACCOUNTS"], ["wf:dashboard"], "reads"),
 
   ...fan(GENERATORS, ["wf:upload"], "calls", "after publishing"),
-  ...fan(GENERATORS, ["wf:failure"], "calls", "on failure"),
+  ...fan(GENERATORS, ["wf:failure"], "calls", "last job, success or failure"),
   ...fan(["wf:dashboard"], ["wf:nlm", "wf:story", "wf:stickman"], "starts", "/api/trigger with auto=true when a due video is missing"),
 
   { from: "wf:nlm", to: "out:nlm", kind: "writes" },
@@ -174,13 +171,12 @@ export const EDGES: WiringEdge[] = [
   { from: "wf:fact", to: "out:explainer", kind: "writes" },
   { from: "wf:mythology", to: "out:mythology", kind: "writes" },
   { from: "wf:stickman", to: "out:stickman", kind: "writes" },
-  { from: "wf:learn", to: "out:notes-story", kind: "writes" },
-  { from: "wf:learn", to: "out:notes-nlm", kind: "writes" },
-  { from: "wf:learn", to: "out:analytics", kind: "writes" },
-  { from: "wf:analytics", to: "out:analytics", kind: "writes" },
+  { from: "wf:maintain", to: "out:notes-story", kind: "writes" },
+  { from: "wf:maintain", to: "out:notes-nlm", kind: "writes" },
+  { from: "wf:maintain", to: "out:analytics", kind: "writes", note: "notes and report tasks" },
   { from: "wf:failure", to: "out:issue", kind: "writes" },
   { from: "wf:deploy", to: "out:site", kind: "writes" },
-  { from: "wf:cleanup", to: "out:videos", kind: "writes", note: "deletes story folders older than 7 days (only videos/ so far)" },
+  { from: "wf:maintain", to: "out:videos", kind: "writes", note: "cleanup task: deletes story folders older than 7 days (only videos/ so far)" },
 
   { from: "out:nlm", to: "wf:nlm", kind: "feedback", note: "guard counts today; picker avoids earlier topics" },
   { from: "out:videos", to: "wf:story", kind: "feedback", note: "guard counts today; picker avoids earlier stories" },
@@ -191,10 +187,10 @@ export const EDGES: WiringEdge[] = [
   { from: "out:notes-story", to: "wf:mythology", kind: "feedback", note: "audience notes go into the plan prompt" },
   { from: "out:notes-nlm", to: "wf:nlm", kind: "feedback", note: "audience notes go into the topic prompt" },
   { from: "out:notes-nlm", to: "wf:fact", kind: "feedback", note: "audience notes go into the topic and script prompts" },
-  ...fan(["out:nlm", "out:videos", "out:explainer", "out:mythology", "out:stickman"], ["wf:learn"], "feedback", "matches uploads to the pipeline and genre that made them"),
+  ...fan(["out:nlm", "out:videos", "out:explainer", "out:mythology", "out:stickman"], ["wf:maintain"], "feedback", "matches uploads to the pipeline and genre that made them"),
   ...fan(["out:nlm", "out:videos", "out:explainer", "out:mythology", "out:stickman", "out:issue"], ["wf:dashboard"], "feedback", "what posted today, open failure issues"),
-  { from: "out:notes-story", to: "wf:learn", kind: "feedback", note: "previous notes, so the new ones build on them" },
-  { from: "out:notes-nlm", to: "wf:learn", kind: "feedback", note: "previous notes, so the new ones build on them" },
+  { from: "out:notes-story", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
+  { from: "out:notes-nlm", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
 ];
 
 export const EDGE_WORDS: Record<EdgeKind, string> = {
@@ -210,8 +206,7 @@ export const EDGE_WORDS: Record<EdgeKind, string> = {
 export const KIND_WORDS: Record<WorkflowKind, string> = {
   generate: "Generation workflow",
   upload: "Upload workflow",
-  learn: "Learning workflow",
-  report: "Report workflow",
+  action: "Composite action, a job inside each generator",
   check: "Check workflow",
   maintain: "Maintenance workflow",
   deploy: "Deploy workflow",

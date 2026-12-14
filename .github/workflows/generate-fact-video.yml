@@ -8,10 +8,10 @@ name: Generate - Fact video (Meta AI)
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
-# Test them first with "Check - Meta AI endpoint" (check-metaai.yml). Uploads go to accounts allowed for group
+# Test them first with "Check - Quotas and Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
 # "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel. Scheduled once a day (late morning,
 # between the two NotebookLM shorts): the make job picks its own fact, avoiding explainer.json on the videos branch and
-# guided by the audience notes the Learn workflow writes (notes/nlm.md). Target length 45-60 s.
+# guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
 #
 # Rough timing on ubuntu-latest: endpoint + browser install 2 min, 13 Meta AI prompts 6-8 min, voice 1 min, render 5-8 min.
 
@@ -197,9 +197,9 @@ jobs:
             && python -c "import json; [print(e.get('topic') or e['title']) for e in json.load(open('explainer.json'))]" > avoid.txt \
             || : > avoid.txt
           echo "$(wc -l < avoid.txt) earlier topics"
-          # audience notes from the Learn workflow (what worked on this channel lately); absent until its first run
+          # audience notes from the Maintain workflow (what worked on this channel lately); absent until its first run
           curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/videos/notes/nlm.md" -o feedback.md \
-            && { echo "audience notes:"; cat feedback.md; } || echo "no audience notes yet (Learn workflow has not run)"
+            && { echo "audience notes:"; cat feedback.md; } || echo "no audience notes yet (Maintain workflow has not run)"
 
       - name: Make the video
         id: video
@@ -311,8 +311,15 @@ jobs:
     needs: [precheck, make, publish, upload]
     # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report
     if: ${{ !cancelled() }}
-    uses: ./.github/workflows/report-failure.yml
-    with:
-      workflow: Generate - Fact video (Meta AI)
-      status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
-      detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/actions/report-failure }
+      - uses: ./.github/actions/report-failure
+        with:
+          workflow: Generate - Fact video (Meta AI)
+          status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

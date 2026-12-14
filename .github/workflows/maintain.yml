@@ -1,0 +1,235 @@
+name: Maintain - Audience notes, analytics, cleanup
+
+# The housekeeping of the channels in one workflow, three tasks:
+#
+# notes (every other day, or by hand): reads what the videos did on every configured YouTube channel
+#   (pipeline/yt_analytics.py), works out per upload group what got views and what did not (pipeline/learn_feedback.py:
+#   format, length, pipeline, genre, uploads per day, best and worst titles) and lets Meta AI (the free meta.ai browser
+#   session, no LLM tokens) write a short page of notes for the writers. The notes land on the videos branch as
+#   notes/story.md (IExplainHinduism: folk-art story + mythology workflows) and notes/nlm.md (Crocodile Explains:
+#   NotebookLM + fact workflows); every generation workflow downloads its file and puts it into the topic / script
+#   prompt (pipeline/feedback.py). When Meta AI is unavailable the notes are rule-based, so a note file is always
+#   written. Full numbers in notes/<group>.json and a dated copy under notes/history/. Needs: the YouTube upload
+#   secrets (public counts; watch time / retention / traffic sources once the YouTube Analytics API is enabled on the
+#   OAuth client's Google Cloud project) and the Meta AI cookies (META_AI_DATR + META_AI_ECTO_1_SESS, optional
+#   META_AI_ABRA_SESS). ~6 minutes with Meta AI, 1 without.
+#
+# report (by hand): the first half of "notes" only. Views, % watched, where viewers drop off, traffic sources (Shorts
+#   feed vs browse / suggested / search) per channel, in the run summary and the analytics artifact. ~1 minute,
+#   read-only, writes nothing to the videos branch.
+#
+# cleanup (Mondays, or by hand): deletes folk-art stories older than keep_days from the videos branch (only the
+#   videos/ folder) and rebuilds the overview. Never touches main, story code or the generate workflows.
+
+on:
+  schedule:
+    - cron: '23 22 */2 * *'   # 3:53 am IST every other day, before the day's first generation slots (7 am IST): notes
+    - cron: '30 2 * * 1'      # Mondays 8:00 am IST: cleanup
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'What to run'
+        type: choice
+        options: [notes, report, cleanup]
+        default: notes
+      days:
+        description: 'notes / report: analytics period in days, ending yesterday (0 = since the first upload)'
+        type: number
+        default: 28
+      videos:
+        description: 'notes / report: latest uploads to look at per channel'
+        type: number
+        default: 60
+      use_meta:
+        description: 'notes: let Meta AI write them (off = rule-based notes only, no browser, 1 minute)'
+        type: boolean
+        default: true
+      keep_days:
+        description: 'cleanup: keep videos (and their narration scripts) published within this many days'
+        type: number
+        default: 7
+      dry_run:
+        description: 'cleanup: only report what would be removed'
+        type: boolean
+        default: false
+
+# Both tasks push to the videos branch, so they take turns.
+concurrency:
+  group: maintain
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUNBUFFERED: '1'
+  # notes on a scheduled run or when asked for; report = the same job without the notes half
+  NOTES: ${{ (github.event_name == 'schedule' || inputs.task == 'notes') && '1' || '' }}
+  USE_META: ${{ (github.event_name == 'schedule' || (inputs.task == 'notes' && inputs.use_meta == true)) && '1' || '' }}
+
+jobs:
+  notes:
+    name: ${{ (github.event_name == 'schedule' || inputs.task == 'notes') && 'Analytics -> audience notes' || 'YouTube analytics report' }}
+    if: ${{ (github.event_name == 'schedule' && github.event.schedule != '30 2 * * 1') || (github.event_name == 'workflow_dispatch' && inputs.task != 'cleanup') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        if: env.USE_META == '1'
+        with: { node-version: '20' }
+
+      - name: Install the Meta AI stack (metaai-sdk + agent-browser with its Chrome)
+        if: env.USE_META == '1'
+        run: |
+          pip install -q -r pipeline/metaai/requirements.txt
+          npm install -g --silent agent-browser@0.45.0
+          agent-browser install --with-deps
+          agent-browser --version
+
+      - name: Query YouTube (Data API counts + Analytics API when enabled)
+        run: python pipeline/yt_analytics.py --days "${DAYS:-28}" --videos "${VIDEOS:-60}" --out analytics
+        env:
+          DAYS: ${{ inputs.days }}
+          VIDEOS: ${{ inputs.videos }}
+          # named secrets only, never the whole secrets context (same block as upload-video.yml, YouTube part)
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_FOR: ${{ secrets.YT_FOR }}
+          YT_ACCOUNTS_JSON: ${{ secrets.YT_ACCOUNTS_JSON }}
+          YT_USER1_REFRESH_TOKEN: ${{ secrets.YT_USER1_REFRESH_TOKEN }}
+          YT_USER1_CLIENT_ID: ${{ secrets.YT_USER1_CLIENT_ID }}
+          YT_USER1_CLIENT_SECRET: ${{ secrets.YT_USER1_CLIENT_SECRET }}
+          YT_USER1_FOR: ${{ secrets.YT_USER1_FOR }}
+          YT_USER1_NAME: ${{ secrets.YT_USER1_NAME }}
+          YT_USER2_REFRESH_TOKEN: ${{ secrets.YT_USER2_REFRESH_TOKEN }}
+          YT_USER2_CLIENT_ID: ${{ secrets.YT_USER2_CLIENT_ID }}
+          YT_USER2_CLIENT_SECRET: ${{ secrets.YT_USER2_CLIENT_SECRET }}
+          YT_USER2_FOR: ${{ secrets.YT_USER2_FOR }}
+          YT_USER2_NAME: ${{ secrets.YT_USER2_NAME }}
+          YT_USER3_REFRESH_TOKEN: ${{ secrets.YT_USER3_REFRESH_TOKEN }}
+          YT_USER3_CLIENT_ID: ${{ secrets.YT_USER3_CLIENT_ID }}
+          YT_USER3_CLIENT_SECRET: ${{ secrets.YT_USER3_CLIENT_SECRET }}
+          YT_USER3_FOR: ${{ secrets.YT_USER3_FOR }}
+          YT_USER3_NAME: ${{ secrets.YT_USER3_NAME }}
+          YT_USER4_REFRESH_TOKEN: ${{ secrets.YT_USER4_REFRESH_TOKEN }}
+          YT_USER4_CLIENT_ID: ${{ secrets.YT_USER4_CLIENT_ID }}
+          YT_USER4_CLIENT_SECRET: ${{ secrets.YT_USER4_CLIENT_SECRET }}
+          YT_USER4_FOR: ${{ secrets.YT_USER4_FOR }}
+          YT_USER4_NAME: ${{ secrets.YT_USER4_NAME }}
+          YT_USER5_REFRESH_TOKEN: ${{ secrets.YT_USER5_REFRESH_TOKEN }}
+          YT_USER5_CLIENT_ID: ${{ secrets.YT_USER5_CLIENT_ID }}
+          YT_USER5_CLIENT_SECRET: ${{ secrets.YT_USER5_CLIENT_SECRET }}
+          YT_USER5_FOR: ${{ secrets.YT_USER5_FOR }}
+          YT_USER5_NAME: ${{ secrets.YT_USER5_NAME }}
+
+      - name: Checkout videos branch (indexes + the previous notes)
+        if: env.NOTES == '1'
+        run: |
+          git clone --depth 1 --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site 2>/dev/null \
+            || { git init site && cd site && git checkout -b videos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+          ls site/*.json 2>/dev/null || echo "no indexes yet"
+          if [ -d site/notes ]; then echo "previous notes:"; ls -la site/notes; else echo "first run: no previous notes"; fi
+
+      - name: Write the audience notes
+        if: env.NOTES == '1'
+        run: |
+          python pipeline/learn_feedback.py --analytics analytics --indexes site --previous site/notes --out notes \
+            --repo "${{ github.repository }}" $( [ "$USE_META" = 1 ] || echo --no-meta )
+        env:
+          META_AI_DATR: ${{ secrets.META_AI_DATR }}
+          META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+          META_AI_ABRA_SESS: ${{ secrets.META_AI_ABRA_SESS }}
+
+      - name: Stop the browser
+        if: always() && env.USE_META == '1'
+        run: agent-browser --session metaai close 2>/dev/null || true
+
+      - name: Publish notes to the videos branch
+        if: env.NOTES == '1'
+        run: |
+          ls notes/*.md >/dev/null 2>&1 || { echo "::warning::no notes written (too few videos yet); nothing to publish"; exit 0; }
+          mkdir -p site/notes/history
+          cp notes/*.md notes/*.json site/notes/ && cp notes/history/* site/notes/history/
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A notes
+          git diff --cached --quiet && { echo "notes unchanged"; exit 0; }
+          git commit -q -m "notes: audience feedback $(date -u +%F)"
+          # a generation workflow may publish to the videos branch at the same time
+          ok=0
+          for i in 1 2 3; do
+            if timeout 120 git push origin videos; then ok=1; break; fi
+            git pull --rebase origin videos || true; sleep 5
+          done
+          test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
+          echo "published: https://github.com/${{ github.repository }}/tree/videos/notes"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ env.NOTES == '1' && 'audience-notes' || 'analytics' }}
+          path: |
+            notes
+            analytics
+          retention-days: 30
+          if-no-files-found: ignore
+
+  cleanup:
+    name: Keep last ${{ inputs.keep_days || 7 }} days of videos
+    if: ${{ (github.event_name == 'schedule' && github.event.schedule == '30 2 * * 1') || inputs.task == 'cleanup' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Checkout videos branch
+        id: branch
+        run: |
+          if git clone --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site 2>/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"; echo "no videos branch yet, nothing to clean"
+          fi
+      - name: Remove old videos and rebuild overview
+        if: steps.branch.outputs.exists == 'true'
+        run: |
+          python main/pipeline/cleanup_videos.py --root site --repo "${{ github.repository }}" \
+            --keep-days "${{ inputs.keep_days || 7 }}" --summary cleanup.json \
+            $([ "${{ inputs.dry_run }}" = "true" ] && echo "--dry-run")
+      - name: Commit and push
+        if: steps.branch.outputs.exists == 'true' && inputs.dry_run != true
+        run: |
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing to remove"; exit 0; }
+          git commit -m "cleanup: keep last ${{ inputs.keep_days || 7 }} days of videos (run ${{ github.run_number }})"
+          for i in 1 2 3; do
+            git pull --rebase origin videos && git push origin videos && exit 0
+            echo "push failed (another run published meanwhile), retry $i"; sleep 20
+          done
+          exit 1
+      - name: Summary
+        if: always() && steps.branch.outputs.exists == 'true'
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path('cleanup.json')
+          if not p.exists():
+              print('## Cleanup did not run'); raise SystemExit
+          r = json.loads(p.read_text())
+          print(f"## Cleanup old videos{' (dry run)' if r['dry_run'] else ''}")
+          print()
+          print(f"Cutoff **{r['cutoff']}**, kept **{r['kept']}**, {'would remove' if r['dry_run'] else 'removed'} **{len(r['removed'])}** ({r['freed_mb']} MB)")
+          print()
+          for d in r['removed']:
+              print(f'- `{d}`')
+          PY

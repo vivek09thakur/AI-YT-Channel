@@ -12,7 +12,7 @@ Look: dark gradient backgrounds (space, warm, ocean or nature palette chosen per
 | Output on `videos` branch | `nlm/`, `nlm.json` | `explainer/`, `explainer.json`, `explainer/README.md` | `mythology/`, `mythology.json`, `mythology/README.md` |
 | Upload group (channel) | `nlm` (fact) | `nlm` (fact) | `story` (story) |
 
-Shared, read-only: `pipeline/upload_accounts.py`, `upload-video.yml`, `report-failure.yml`, the Poppins font from `.github/skills/folk-art-video/fonts/`.
+Shared, read-only: `pipeline/upload_accounts.py`, `upload-video.yml`, the `report-failure` action, the Poppins font from `.github/skills/folk-art-video/fonts/`.
 
 ## Secrets
 
@@ -28,7 +28,7 @@ Meta AI is unofficial automation of the meta.ai website: there is no SLA, the pa
 
 ## Smoke test first
 
-Actions > **Check - Meta AI endpoint** > Run workflow (about 3 min). It installs the endpoint on a runner, checks the cookies (`server.py --check`), starts the endpoint, sends one chat completion through the HTTP API and prints the reply and timing in the run summary. Run it after adding or refreshing the cookie secrets and before the first fact or mythology run; it costs no quota and uploads nothing.
+Actions > **Check - Quotas and Meta AI** > Run workflow with `what` = metaai (about 3 min). It installs the endpoint on a runner, checks the cookies (`server.py --check`), starts the endpoint, sends one chat completion through the HTTP API and prints the reply and timing in the run summary. Run it after adding or refreshing the cookie secrets and before the first fact or mythology run; it costs no quota and uploads nothing.
 
 If it fails, the summary says which stage: cookies rejected (copy them again), logged-out page (session expired), browser could not start (runner image problem, rerun), or no reply in time (meta.ai slow or blocking the runner's IP; rerun once, then try later).
 
@@ -41,7 +41,7 @@ Actions > **Generate - Fact video (Meta AI)** > Run workflow:
 - `upload` - `auto` = every account allowed for group `nlm`; `off` = publish to the `videos` branch only
 - `yt_privacy` - `public`, `unlisted`, `private`
 
-Scheduled once a day at 11:37 am IST (`7 6 * * *`), the fact channel's midday upload between the 7 am and 3 pm NotebookLM Shorts: one plain cron slot, no retries and no 2-a-day guard, so a failed run is reported by the failure issue and the day simply has no fact video. It does not count against the NotebookLM short's guard. Every run first downloads the recent titles to avoid and, once the Learn workflow has written it, `notes/nlm.md` from the `videos` branch (see [Audience feedback](/docs/feedback)): Meta AI gets those notes while choosing the topic, its length and its hook. To pause it, comment out the `schedule:` block at the top of `generate-fact-video.yml`.
+Scheduled once a day at 11:37 am IST (`7 6 * * *`), the fact channel's midday upload between the 7 am and 3 pm NotebookLM Shorts: one plain cron slot, no retries and no 2-a-day guard, so a failed run is reported by the failure issue and the day simply has no fact video. It does not count against the NotebookLM short's guard. Every run first downloads the recent titles to avoid and, once the Maintain workflow has written it, `notes/nlm.md` from the `videos` branch (see [Audience feedback](/docs/feedback)): Meta AI gets those notes while choosing the topic, its length and its hook. To pause it, comment out the `schedule:` block at the top of `generate-fact-video.yml`.
 
 ## Pipeline
 

@@ -8,7 +8,7 @@ Reads the videos-branch index (title / topic / date of every published story, ne
 subject: always a self-contained episode a first-time viewer can follow (never a saga continuation or a numbered part),
 from a tradition not covered lately, told as a cinematic narration of 95-135 words (about 45-60 seconds: on this channel
 60-69 s Shorts kept a median 182 views and 80 s+ ones 99, so shorter wins). --feedback is the audience-notes file the
-Learn workflow writes from YouTube analytics (what worked lately); it goes into the prompt as is. A subject that repeats
+Maintain workflow writes from YouTube analytics (what worked lately); it goes into the prompt as is. A subject that repeats
 or nearly repeats a published title is rejected and the LLM is asked again (pipeline/dedupe.py). Writes <out>/script.txt
 and <out>/pick.json and puts topic / notes into $GITHUB_OUTPUT. Exit 1 when no LLM could produce a usable script.
 """
@@ -96,7 +96,7 @@ def main():
     ap.add_argument('--model', default='')
     ap.add_argument('--theme', default='', help='steer the pick toward a tradition or a subject, e.g. "Ramayana" or "Hanuman"')
     ap.add_argument('--notes', default='')
-    ap.add_argument('--feedback', default='', help='audience-notes file from the Learn workflow (notes/story.md)')
+    ap.add_argument('--feedback', default='', help='audience-notes file from the Maintain workflow (notes/story.md)')
     ap.add_argument('--attempts', type=int, default=5)
     a = ap.parse_args()
 

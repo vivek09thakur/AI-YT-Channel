@@ -343,11 +343,9 @@ a.sched-name:hover {
   background: var(--color-sky-tint);
 }
 .sched-win.is-missed {
-  border-style: dashed;
   border-color: var(--color-slate);
 }
 .sched-win.is-paused {
-  border-style: dotted;
   border-color: var(--color-edge);
 }
 .sched-dot {
@@ -768,7 +766,6 @@ dialog.sheet[open] {
 }
 /* Paused workflow: drawn like the empty slots, so the eye reads it as switched off rather than late. */
 .tile-paused {
-  border-style: dashed;
   border-color: var(--color-edge);
   background: transparent;
   color: var(--color-ink-soft);
@@ -779,7 +776,7 @@ dialog.sheet[open] {
   padding: 14px 16px;
   display: flex;
   align-items: center;
-  border: 1px dashed var(--color-edge);
+  border: 1px solid var(--color-edge);
   background: transparent;
   color: var(--color-slate);
 }
@@ -869,18 +866,16 @@ dialog.sheet[open] {
 .wire-flow.is-upload {
   border-left-color: var(--color-ink);
 }
-.wire-flow.is-learn {
+.wire-flow.is-maintain {
   border-left-color: var(--color-sindoor);
 }
 .wire-flow.is-check,
-.wire-flow.is-maintain,
-.wire-flow.is-report,
+.wire-flow.is-action,
 .wire-flow.is-deploy {
   border-left-color: var(--color-slate);
 }
 .wire-flow.is-service {
   border-left-color: var(--color-sky);
-  border-style: dashed;
 }
 .wire-out {
   width: 240px;

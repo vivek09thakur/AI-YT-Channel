@@ -1,6 +1,6 @@
 """Audience notes for the planning prompts.
 
-The Learn workflow (pipeline/learn_feedback.py) writes notes/<group>.md on the videos branch every other day: a short
+The Maintain workflow (pipeline/learn_feedback.py) writes notes/<group>.md on the videos branch every other day: a short
 list of what worked and what did not on that channel, from YouTube analytics. The generation workflows download the
 file for their group and pass it as --feedback; block() turns it into a prompt section (empty string when the file is
 missing or empty, so a channel without notes behaves as before).

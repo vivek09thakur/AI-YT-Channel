@@ -12,7 +12,7 @@ data-enter / data-at / data-loop attributes, screenshotted frame by frame with P
 
 Outputs in --out: final.mp4, thumb.jpg, meta.json (title / description / hashtags for upload-video.yml) + the design package.
 Phase outputs are cached as JSON in the output folder; --fresh redoes the LLM phases. --feedback is the audience-notes
-file the Learn workflow writes from YouTube analytics; it goes into the topic pick and the script prompt.
+file the Maintain workflow writes from YouTube analytics; it goes into the topic pick and the script prompt.
 Needs: ffmpeg, pip install -r pipeline/requirements.txt playwright && playwright install chromium.
 """
 import argparse, html, json, math, os, re, subprocess, sys, time, urllib.request
@@ -685,7 +685,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--topic', default='', help='the question to explain; empty = Meta AI picks one (see --avoid)')
     ap.add_argument('--avoid', default=None, help='text file, one earlier title/topic per line, not to be picked again')
-    ap.add_argument('--feedback', default='', help='audience-notes file from the Learn workflow (notes/nlm.md)')
+    ap.add_argument('--feedback', default='', help='audience-notes file from the Maintain workflow (notes/nlm.md)')
     ap.add_argument('--out', default=None)
     ap.add_argument('--voice', default='en-US-ChristopherNeural')
     ap.add_argument('--fps', type=int, default=30)

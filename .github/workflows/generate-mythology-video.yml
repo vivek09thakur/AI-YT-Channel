@@ -9,10 +9,10 @@ name: Generate - Mythology video (Meta AI)
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
-# Test them first with "Check - Meta AI endpoint" (check-metaai.yml). Uploads go to accounts allowed for group
+# Test them first with "Check - Quotas and Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
 # "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Scheduled once a day (evening slot, after the two
 # folk-art stories): the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
-# branch, guided by the audience notes the Learn workflow writes (notes/story.md).
+# branch, guided by the audience notes the Maintain workflow writes (notes/story.md).
 #
 # Rough timing on ubuntu-latest: install 2 min, plan 1 min, 10-15 paintings 6-10 min, voice 1 min, render 2-4 min
 # (plates are pre-sized once with Pillow, so ffmpeg only rotates and overlays; 3 scenes render in parallel).
@@ -185,10 +185,10 @@ jobs:
               || echo "no $f yet"
           done
           echo "$(grep -c . avoid.txt) earlier stories"
-          # audience notes from the Learn workflow (what worked on this channel lately); absent until its first run
+          # audience notes from the Maintain workflow (what worked on this channel lately); absent until its first run
           curl -fsSL -o feedback.md -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
             "https://api.github.com/repos/${{ github.repository }}/contents/notes/story.md?ref=videos" \
-            && { echo "audience notes:"; cat feedback.md; } || echo "no audience notes yet (Learn workflow has not run)"
+            && { echo "audience notes:"; cat feedback.md; } || echo "no audience notes yet (Maintain workflow has not run)"
 
       - name: Make the video
         id: video
@@ -297,8 +297,15 @@ jobs:
     needs: [precheck, make, publish, upload]
     # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report
     if: ${{ !cancelled() }}
-    uses: ./.github/workflows/report-failure.yml
-    with:
-      workflow: Generate - Mythology video (Meta AI)
-      status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
-      detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/actions/report-failure }
+      - uses: ./.github/actions/report-failure
+        with:
+          workflow: Generate - Mythology video (Meta AI)
+          status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

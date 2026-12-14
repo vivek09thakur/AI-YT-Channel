@@ -5,7 +5,7 @@ name: Generate - Story video (folk art)
 # publishes and uploads it (group "story"). A subject that is already on the channel stops the run before rendering.
 # Every run makes one 9:16 Short, nothing else: the 16:9 uploads got 0-43 views a video against 100-1000 for the same
 # stories as Shorts, so landscape was dropped (render one locally with render_folk.py --aspect landscape if ever needed).
-# By hand you can give your own topic / script. The audience notes the Learn workflow writes (notes/story.md on the
+# By hand you can give your own topic / script. The audience notes the Maintain workflow writes (notes/story.md on the
 # videos branch) go into the story pick.
 
 on:
@@ -253,10 +253,10 @@ jobs:
             "https://api.github.com/repos/${{ github.repository }}/contents/videos.json?ref=videos" \
             && python -c "import json;d=json.load(open('site/videos.json'));print(len(d),'published');[print(' -',e.get('date',''),e.get('title','')) for e in d[:10]]" \
             || echo "no videos.json yet (first story)"
-          # audience notes from the Learn workflow (what worked on this channel lately); absent until its first run
+          # audience notes from the Maintain workflow (what worked on this channel lately); absent until its first run
           curl -fsSL -o site/feedback.md -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
             "https://api.github.com/repos/${{ github.repository }}/contents/notes/story.md?ref=videos" \
-            && { echo "audience notes:"; cat site/feedback.md; } || echo "no audience notes yet (Learn workflow has not run)"
+            && { echo "audience notes:"; cat site/feedback.md; } || echo "no audience notes yet (Maintain workflow has not run)"
       - name: Pick the next story + write the narration (LLM)
         id: pick
         if: inputs.topic == '' && inputs.script == '' && inputs.script_file == ''
@@ -508,8 +508,15 @@ jobs:
     needs: [guard, precheck, author, render, publish, upload]
     # not on a cancelled run: an expected stop (no account, no minutes - see pipeline/stop_run.py) is not a failure to report
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
-    uses: ./.github/workflows/report-failure.yml
-    with:
-      workflow: Generate - Story video (folk art)
-      status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
-      detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.author.result == 'failure' && 'author' || needs.render.result == 'failure' && 'render' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/actions/report-failure }
+      - uses: ./.github/actions/report-failure
+        with:
+          workflow: Generate - Story video (folk art)
+          status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.author.result == 'failure' && 'author' || needs.render.result == 'failure' && 'render' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

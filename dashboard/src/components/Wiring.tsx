@@ -17,18 +17,18 @@ const COL = { input: 0, flow: CL_W + GAP_X, out: CL_W + GAP_X + WF_W + GAP_X, ch
 const CL_GAP = 16;
 const FIT: FitViewOptions = { padding: "3%", maxZoom: 1 };
 
-/** Workflows in canvas order: roughly next to the inputs they read, Learn and Upload in the middle where the loop closes. */
-const FLOW_ORDER = ["wf:nlm", "wf:story", "wf:stickman", "wf:prerun", "wf:fact", "wf:mythology", "wf:metaai", "wf:learn", "wf:upload", "wf:analytics", "wf:failure", "wf:cleanup", "wf:deploy", "wf:dashboard"];
+/** Workflows in canvas order: roughly next to the inputs they read, Maintain and Upload in the middle where the loop closes. */
+const FLOW_ORDER = ["wf:nlm", "wf:story", "wf:stickman", "wf:check", "wf:fact", "wf:mythology", "wf:maintain", "wf:upload", "wf:failure", "wf:deploy", "wf:dashboard"];
 const OUT_ORDER = ["out:nlm", "out:videos", "out:stickman", "out:explainer", "out:mythology", "out:notes-nlm", "out:notes-story", "out:analytics", "out:issue", "out:site"];
 
-const EDGE_STYLE: Record<EdgeKind, { stroke: string; dash?: string; type: Edge["type"]; sourceHandle?: string; targetHandle?: string }> = {
+const EDGE_STYLE: Record<EdgeKind, { stroke: string; type: Edge["type"]; sourceHandle?: string; targetHandle?: string }> = {
   reads: { stroke: "var(--color-edge)", type: "default", sourceHandle: "out", targetHandle: "in" },
   writes: { stroke: "var(--color-leaf)", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
-  calls: { stroke: "var(--color-slate)", dash: "2 4", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
-  starts: { stroke: "var(--color-slate)", dash: "2 4", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
+  calls: { stroke: "var(--color-slate)", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
+  starts: { stroke: "var(--color-slate)", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
   posts: { stroke: "var(--color-edge)", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
-  feedback: { stroke: "var(--color-sindoor)", dash: "6 5", type: "default", sourceHandle: "back", targetHandle: "fb" },
-  measures: { stroke: "var(--color-sky)", dash: "6 5", type: "default", sourceHandle: "back", targetHandle: "fb" },
+  feedback: { stroke: "var(--color-sindoor)", type: "default", sourceHandle: "back", targetHandle: "fb" },
+  measures: { stroke: "var(--color-sky)", type: "default", sourceHandle: "back", targetHandle: "fb" },
 };
 
 const BACK_WORDS: Record<EdgeKind, string> = { reads: "reads", writes: "written by", calls: "called by", starts: "started by", posts: "receives from", feedback: "reads back", measures: "measured by" };
@@ -189,10 +189,9 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
         fine.push(post);
         drawn.push(post);
         if (acc.platform === "youtube") {
-          const m1: WiringEdge = { from: id, to: "wf:learn", kind: "measures", note: "views, watch time, retention per video" };
-          const m2: WiringEdge = { from: id, to: "wf:analytics", kind: "measures" };
-          fine.push(m1, m2);
-          drawn.push(m1, m2);
+          const m: WiringEdge = { from: id, to: "wf:maintain", kind: "measures", note: "views, watch time, retention per video" };
+          fine.push(m);
+          drawn.push(m);
         }
       });
     } else {
@@ -230,12 +229,12 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
       const gens = new Set(["wf:nlm", "wf:story", "wf:fact", "wf:mythology"]);
       for (const e of fine) {
         const inLoop =
-          (e.from === "wf:learn" && e.to.startsWith("out:notes")) ||
-          (e.from.startsWith("out:notes") && (gens.has(e.to) || e.to === "wf:learn")) ||
+          (e.from === "wf:maintain" && e.to.startsWith("out:notes")) ||
+          (e.from.startsWith("out:notes") && (gens.has(e.to) || e.to === "wf:maintain")) ||
           (gens.has(e.from) && e.to === "wf:upload") ||
           (e.from === "wf:upload" && e.kind === "posts") ||
-          (e.kind === "measures" && e.to === "wf:learn") ||
-          (e.from.startsWith("META_AI_") && e.to === "wf:learn");
+          (e.kind === "measures" && e.to === "wf:maintain") ||
+          (e.from.startsWith("META_AI_") && e.to === "wf:maintain");
         if (inLoop) {
           nodes.add(e.from);
           nodes.add(e.to);
@@ -251,7 +250,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
     drawn.forEach((e, i) => {
       if (!nodes.has(e.from) || !nodes.has(e.to)) return;
       if (anchor && e.from !== anchor && e.to !== anchor) return;
-      if (!anchor && !(e.kind === "feedback" || e.kind === "measures" || e.kind === "posts" || e.kind === "calls" || (e.kind === "writes" && e.from === "wf:learn") || (e.kind === "reads" && e.to === "wf:learn"))) return;
+      if (!anchor && !(e.kind === "feedback" || e.kind === "measures" || e.kind === "posts" || e.kind === "calls" || (e.kind === "writes" && e.from === "wf:maintain" && e.to.startsWith("out:notes")) || (e.kind === "reads" && e.to === "wf:maintain"))) return;
       edges.add(i);
     });
     return { nodes, edges };
@@ -283,7 +282,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
           type: s.type,
           pathOptions: s.type === "smoothstep" ? { borderRadius: 12 } : undefined,
           zIndex: on ? 10 : 0,
-          style: { stroke: s.stroke, strokeDasharray: s.dash, strokeWidth: on ? 2 : 1.25, opacity: off ? 0.06 : on ? 1 : e.kind === "reads" ? 0.45 : 0.7 },
+          style: { stroke: s.stroke, strokeWidth: on ? 2 : 1.25, opacity: off ? 0.06 : on ? 1 : e.kind === "reads" ? 0.45 : 0.7 },
         } as Edge;
       }),
     [drawn, lit],
@@ -342,13 +341,13 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
             <i style={{ borderColor: "var(--color-leaf)" }} /> writes
           </li>
           <li>
-            <i style={{ borderColor: "var(--color-slate)", borderStyle: "dotted" }} /> calls or starts
+            <i style={{ borderColor: "var(--color-slate)" }} /> calls or starts
           </li>
           <li>
-            <i style={{ borderColor: "var(--color-sindoor)", borderStyle: "dashed" }} /> read back
+            <i style={{ borderColor: "var(--color-sindoor)" }} /> read back
           </li>
           <li>
-            <i style={{ borderColor: "var(--color-sky)", borderStyle: "dashed" }} /> measured
+            <i style={{ borderColor: "var(--color-sky)" }} /> measured
           </li>
         </ul>
       </div>
@@ -415,7 +414,12 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
                 Where to get it <FiExternalLink aria-hidden />
               </a>
             )}
-            {selNode.type === "flow" && selNode.data.def.kind !== "service" && (
+            {selNode.type === "flow" && selNode.data.def.kind === "action" && (
+              <a className="btn" href={`https://github.com/${live.repo}/blob/main/${selNode.data.def.file}`} target="_blank" rel="noreferrer">
+                Action file <FiExternalLink aria-hidden />
+              </a>
+            )}
+            {selNode.type === "flow" && selNode.data.def.kind !== "service" && selNode.data.def.kind !== "action" && (
               <>
                 <a className="btn" href={`https://github.com/${live.repo}/actions/workflows/${selNode.data.def.file}`} target="_blank" rel="noreferrer">
                   Runs <FiExternalLink aria-hidden />

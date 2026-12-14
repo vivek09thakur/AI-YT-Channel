@@ -9,7 +9,7 @@ export type WorkflowDef = {
   /** Which accounts receive its videos (`*_FOR`). The fact video shares `nlm` with the NotebookLM short, the mythology video `story` with the folk-art story. */
   group: Group;
   /** The workflow's 
-ame: in Actions (issue titles from report-failure.yml carry it in brackets). */
+ame: in Actions (issue titles from the report-failure action carry it in brackets). */
   name: string;
   title: string;
   lane: string;
@@ -207,8 +207,8 @@ export const CATALOGUE: { section: string; items: CatalogueItem[] }[] = [
     section: "Generation",
     items: [
       { name: "NOTEBOOKLM_MASTER_TOKEN_JSON", type: "secret", required: "Fact short", what: "NotebookLM login, one line" },
-      { name: "META_AI_DATR", type: "secret", required: "fact + mythology video, Learn", what: "meta.ai cookie datr (free, no tokens)", link: "https://www.meta.ai" },
-      { name: "META_AI_ECTO_1_SESS", type: "secret", required: "fact + mythology video, Learn", what: "meta.ai cookie ecto_1_sess" },
+      { name: "META_AI_DATR", type: "secret", required: "fact + mythology video, Maintain notes", what: "meta.ai cookie datr (free, no tokens)", link: "https://www.meta.ai" },
+      { name: "META_AI_ECTO_1_SESS", type: "secret", required: "fact + mythology video, Maintain notes", what: "meta.ai cookie ecto_1_sess" },
       { name: "META_AI_ABRA_SESS", type: "secret", required: "optional", what: "meta.ai cookie abra_sess, when present" },
       { name: "GEMINI_API_KEY", type: "secret", required: "one LLM key", what: "Google AI Studio, free", link: "https://aistudio.google.com/apikey" },
       { name: "MISTRAL_API_KEY", type: "secret", required: "one LLM key", what: "Mistral", link: "https://console.mistral.ai/api-keys" },

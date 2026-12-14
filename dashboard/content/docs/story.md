@@ -20,7 +20,7 @@ stories/<slug>/     generated: story.py meta.json phrases.json narration.json sh
    asks the LLM for the next story - always a self-contained episode a first-time viewer can follow (no saga continuation, no
    part / episode numbers, no teaser ending), from a tradition not used by the last two stories, with a curiosity-hook title -
    and writes the 95-135 word narration (45-60 s; on this channel 60-69 s Shorts kept a median 182 views and 80 s+ ones 99,
-   so shorter wins; `work/script.txt`, `work/pick.json`). `theme` input steers it. When the Learn workflow has written
+   so shorter wins; `work/script.txt`, `work/pick.json`). `theme` input steers it. When the Maintain workflow has written
    `notes/story.md` on the `videos` branch (see [Audience feedback](/docs/feedback)) the workflow downloads it and passes
    it as `--feedback`; the notes go into the same prompt as advice on subjects, angles and hooks, and the log says
    `audience notes: N lines, written DATE`. A subject
