@@ -42,7 +42,8 @@ function every30(from: string, to: string): string[] {
 
 // Two videos a day per guarded workflow: one in the morning (7 to 11 am IST), one in the afternoon (3 to 6 pm IST). They are due
 // 30 minutes apart so their runs and their pushes to the videos branch do not pile up. The two Meta AI workflows add one video
-// each (fact due 11:30 am, mythology due 7:00 pm IST) with their own 30-minute retry slots, guard job and trigger window.
+// each (fact due 11:30 am, mythology due 7:00 pm IST) with their own 30-minute retry slots, guard job and trigger window; a fact
+// video still missing after 1:30 pm is retried through the afternoon window on :22 / :52, clear of the other two.
 export const WORKFLOWS: WorkflowDef[] = [
   {
     id: "nlm",
@@ -88,8 +89,8 @@ export const WORKFLOWS: WorkflowDef[] = [
     file: "generate-fact-video.yml",
     index: "explainer.json",
     dueIST: ["11:30"],
-    slotsIST: every30("11:37", "13:07"),
-    windowsIST: [["11:30", "13:30"]],
+    slotsIST: [...every30("11:37", "13:07"), ...every30("15:22", "17:52")],
+    windowsIST: [["11:30", "13:30"], ["15:00", "18:00"]],
     target: 1,
     video: "final.mp4",
     needs: "Meta AI cookies",

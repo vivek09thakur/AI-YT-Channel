@@ -10,8 +10,8 @@ name: Generate - Fact video (Meta AI)
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
 # Test them first with "Check - Quotas and Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
 # "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel. Scheduled once a day (late morning,
-# between the two NotebookLM shorts): the make job picks its own fact, avoiding explainer.json on the videos branch and
-# guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
+# between the two NotebookLM shorts, retried through the afternoon if missed): the make job picks its own fact, avoiding
+# explainer.json on the videos branch and guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
 #
 # Rough timing on ubuntu-latest: endpoint + browser install 2 min, 13 Meta AI prompts 6-8 min, voice 1 min, render 5-8 min.
 
@@ -48,9 +48,15 @@ on:
   schedule:
     # One fact video a day, due 11:30 am IST: the fact channel's midday upload between the 7 am / 3 pm NotebookLM shorts.
     # GitHub drops cron slots now and then (on 14 Dec the single 11:37 am slot never fired), so the slot is retried every
-    # 30 minutes until 1:07 pm; the guard job lets a retry work only while today's video is still missing. Cron times are
-    # UTC (IST minus 5:30). The dashboard's /api/trigger starts the same run every 15 min, 11:30 am to 1:30 pm, when this cron does not.
-    - cron: '7,37 6,7 * * *'   # 11:37 am, 12:07, 12:37 and 1:07 pm IST
+    # 30 minutes until 1:07 pm and, if the video is still missing, again through the afternoon window (3:22 to 5:52 pm,
+    # on :22 / :52 so its pushes to the videos branch stay clear of the NotebookLM (:07 / :37) and story (:17 / :47)
+    # slots). The guard job lets a retry work only while today's video is still missing, so a second video is never
+    # made. Cron times are UTC (IST minus 5:30). The dashboard's /api/trigger starts the same run every 15 min in the
+    # same hours (11:30 am to 1:30 pm, 3 to 6 pm) when this cron does not.
+    - cron: '7,37 6,7 * * *'    # 11:37 am, 12:07, 12:37 and 1:07 pm IST
+    - cron: '52 9 * * *'        # 3:22 pm IST, first afternoon retry
+    - cron: '22,52 10,11 * * *' # 3:52, 4:22, 4:52 and 5:22 pm IST
+    - cron: '22 12 * * *'       # 5:52 pm IST, last try
 
 concurrency:
   group: fact-video
