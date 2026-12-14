@@ -51,6 +51,12 @@ Why one line: GitHub masks every line of a multi-line secret. A pretty-printed J
 
 Check it worked: Actions tab > **Generate - NotebookLM fact short** > Run workflow. The first job, Precheck, must be green.
 
+Renewing later (the run fails with `NotebookLM auth failed - re-mint the master token`): one command on your PC does the login, the one-line conversion and the secret update (`gh auth login` once beforehand):
+
+```bash
+python pipeline/renew_secrets.py --only notebooklm            # add --account other@gmail.com --fresh to switch accounts
+```
+
 ---
 
 ## 2. Instagram upload (optional)

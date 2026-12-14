@@ -87,7 +87,7 @@ permissions:
 jobs:
   targets:
     name: Detect upload accounts
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       matrix: ${{ steps.targets.outputs.matrix }}
@@ -186,7 +186,7 @@ jobs:
     name: Upload targets sanity
     needs: targets
     if: ${{ needs.targets.outputs.matrix == '' || needs.targets.outputs.count == '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - run: |
           echo "::error::GitHub dropped the upload matrix output because it contains a masked value. Usual cause: a multi-line secret (e.g. NOTEBOOKLM_MASTER_TOKEN_JSON pasted pretty-printed) - every line of it becomes a mask. Re-save that secret as ONE line (python -c \"import json;print(json.dumps(json.load(open('master_token.json'))))\") and check no secret has a value like 'instagram', 'youtube', 'user1', '/' or '[', then run again."
@@ -196,7 +196,7 @@ jobs:
     name: Upload ${{ matrix.target }}
     needs: targets
     if: ${{ needs.targets.outputs.count != '0' && needs.targets.outputs.matrix != '' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false

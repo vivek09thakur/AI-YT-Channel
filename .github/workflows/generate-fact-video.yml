@@ -76,7 +76,7 @@ jobs:
   # is never made. Manual runs always go. Same job as in generate-notebooklm-short.yml.
   guard:
     name: Daily target reached?
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     outputs:
       go: ${{ steps.g.outputs.go }}
@@ -93,7 +93,7 @@ jobs:
     name: Pre-run check (cookies, upload accounts)
     needs: guard
     if: needs.guard.outputs.go == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -179,7 +179,7 @@ jobs:
   make:
     name: Script, storyboard, SVG scenes, voice, render
     needs: precheck
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 50
     outputs:
       slug: ${{ steps.video.outputs.slug }}
@@ -200,12 +200,12 @@ jobs:
 
       - name: Install (edge-tts, playwright chromium, metaai-sdk, agent-browser)
         run: |
-          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt playwright "Pillow>=10"
+          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt "playwright>=1.50,<2" "Pillow>=10,<14"
           playwright install --with-deps chromium
           npm install -g --silent agent-browser@0.45.0
           agent-browser install --with-deps
 
-      - name: ffmpeg (preinstalled on ubuntu-latest, apt fallback)
+      - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
 
       - name: Start the Meta AI endpoint on this runner
@@ -277,7 +277,7 @@ jobs:
   publish:
     name: Publish to videos branch
     needs: make
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -344,7 +344,7 @@ jobs:
     # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report;
     # not on a slot the guard skipped either
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       issues: write

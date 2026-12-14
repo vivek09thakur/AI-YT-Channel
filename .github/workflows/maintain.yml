@@ -18,13 +18,19 @@ name: Maintain - Audience notes, analytics, cleanup
 #   feed vs browse / suggested / search) per channel, in the run summary and the analytics artifact. ~1 minute,
 #   read-only, writes nothing to the videos branch.
 #
-# cleanup (Mondays, or by hand): deletes folk-art stories older than keep_days from the videos branch (only the
-#   videos/ folder) and rebuilds the overview. Never touches main, story code or the generate workflows.
+# cleanup (Mondays 2:00 am IST, or by hand): deletes media older than keep_days (14) from the videos branch in every
+#   folder: folk-art stories are dropped from videos.json (as before), the other indexes (nlm, mythology, explainer,
+#   facts, stickman) keep their entries marked "pruned" so topic history and analytics matching survive. Then rewrites
+#   the branch as ONE commit and force-pushes it: git history keeps every deleted video otherwise, and the repository
+#   had grown to 1.4 GB in four weeks (GitHub starts refusing pushes around 5 GB). The rewrite resets every git date,
+#   so the script keeps the date it first saw each path in .first-seen.json on the branch. Runs when nothing else does (the
+#   publish windows end at 9 pm, notes start at 3:53 am) and the publish steps clone with --depth 1, so the rewrite
+#   is invisible to them. Never touches main, story code or the generate workflows.
 
 on:
   schedule:
     - cron: '23 22 */2 * *'   # 3:53 am IST every other day, before the day's first generation slots (7 am IST): notes
-    - cron: '30 2 * * 1'      # Mondays 8:00 am IST: cleanup
+    - cron: '30 20 * * 0'     # Mondays 2:00 am IST (Sunday 8:30 pm UTC): cleanup + branch rewrite, nothing else runs then
   workflow_dispatch:
     inputs:
       task:
@@ -47,7 +53,7 @@ on:
       keep_days:
         description: 'cleanup: keep videos (and their narration scripts) published within this many days'
         type: number
-        default: 7
+        default: 14
       dry_run:
         description: 'cleanup: only report what would be removed'
         type: boolean
@@ -70,8 +76,8 @@ env:
 jobs:
   notes:
     name: Analytics and audience notes (task report = analytics only)
-    if: ${{ (github.event_name == 'schedule' && github.event.schedule != '30 2 * * 1') || (github.event_name == 'workflow_dispatch' && inputs.task != 'cleanup') }}
-    runs-on: ubuntu-latest
+    if: ${{ (github.event_name == 'schedule' && github.event.schedule != '30 20 * * 0') || (github.event_name == 'workflow_dispatch' && inputs.task != 'cleanup') }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -180,10 +186,10 @@ jobs:
           if-no-files-found: ignore
 
   cleanup:
-    name: Cleanup old videos (keep_days, default 7)
-    if: ${{ (github.event_name == 'schedule' && github.event.schedule == '30 2 * * 1') || inputs.task == 'cleanup' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    name: Cleanup old videos and rewrite the branch (keep_days, default 14)
+    if: ${{ (github.event_name == 'schedule' && github.event.schedule == '30 20 * * 0') || inputs.task == 'cleanup' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with: { path: main }
@@ -194,6 +200,7 @@ jobs:
         run: |
           if git clone --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site 2>/dev/null; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "history_mb=$(du -sm site/.git | cut -f1)" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"; echo "no videos branch yet, nothing to clean"
           fi
@@ -201,34 +208,40 @@ jobs:
         if: steps.branch.outputs.exists == 'true'
         run: |
           python main/pipeline/cleanup_videos.py --root site --repo "${{ github.repository }}" \
-            --keep-days "${{ inputs.keep_days || 7 }}" --summary cleanup.json \
+            --keep-days "${{ inputs.keep_days || 14 }}" --summary cleanup.json \
             $([ "${{ inputs.dry_run }}" = "true" ] && echo "--dry-run")
-      - name: Commit and push
+      - name: Rewrite the branch as one commit and push
         if: steps.branch.outputs.exists == 'true' && inputs.dry_run != true
+        id: rewrite
         run: |
           cd site
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before=$(git rev-parse HEAD)
+          git checkout -q --orphan rewrite
           git add -A
-          git diff --cached --quiet && { echo "nothing to remove"; exit 0; }
-          git commit -m "cleanup: keep last ${{ inputs.keep_days || 7 }} days of videos (run ${{ github.run_number }})"
-          for i in 1 2 3; do
-            git pull --rebase origin videos && git push origin videos && exit 0
-            echo "push failed (another run published meanwhile), retry $i"; sleep 20
-          done
-          exit 1
+          git commit -q -m "videos: last ${{ inputs.keep_days || 14 }} days, history rewritten by Maintain run ${{ github.run_number }}"
+          # the lease refuses the push if a publish job pushed since the clone above; next Monday's run tries again
+          git push --force-with-lease=videos:"$before" origin rewrite:videos
+          echo "tree_mb=$(du -sm --exclude=.git . | cut -f1)" >> "$GITHUB_OUTPUT"
       - name: Summary
         if: always() && steps.branch.outputs.exists == 'true'
+        env:
+          HISTORY_MB: ${{ steps.branch.outputs.history_mb }}
+          TREE_MB: ${{ steps.rewrite.outputs.tree_mb }}
         run: |
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import json, pathlib
+          import json, os, pathlib
           p = pathlib.Path('cleanup.json')
           if not p.exists():
               print('## Cleanup did not run'); raise SystemExit
           r = json.loads(p.read_text())
           print(f"## Cleanup old videos{' (dry run)' if r['dry_run'] else ''}")
           print()
-          print(f"Cutoff **{r['cutoff']}**, kept **{r['kept']}**, {'would remove' if r['dry_run'] else 'removed'} **{len(r['removed'])}** ({r['freed_mb']} MB)")
+          print(f"Cutoff **{r['cutoff']}**, kept **{r['kept']}** stories, {'would remove' if r['dry_run'] else 'removed'} **{len(r['removed'])}** folders ({r['freed_mb']} MB)")
+          if os.environ.get('TREE_MB'):
+              print()
+              print(f"Branch rewritten as one commit: {os.environ.get('HISTORY_MB', '?')} MB of history before, {os.environ['TREE_MB']} MB of files now (GitHub frees the old objects in its next housekeeping).")
           print()
           for d in r['removed']:
               print(f'- `{d}`')

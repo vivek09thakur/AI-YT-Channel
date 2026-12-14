@@ -243,7 +243,7 @@ def ask_json(meta, prompt, check, what):
             if not err:
                 return obj
         except metaai.LoggedOut:
-            raise SystemExit('Meta AI cookies expired: refresh META_AI_DATR / META_AI_ECTO_1_SESS')
+            raise SystemExit('Meta AI cookies expired: refresh META_AI_DATR / META_AI_ECTO_1_SESS (python pipeline/renew_secrets.py --only meta)')
         except (ValueError, KeyError, TypeError, RuntimeError) as e:
             err = f'{type(e).__name__}: {e}'
         print(f'    {what}: retry ({err})', file=sys.stderr, flush=True)
@@ -590,7 +590,7 @@ def make_assets(meta, plan, out: Path, redo):
                     if any(p.startswith('green halo') for p in problems):
                         fix += NO_HALO
                 except metaai.LoggedOut:
-                    raise SystemExit('Meta AI cookies expired: refresh META_AI_DATR / META_AI_ECTO_1_SESS')
+                    raise SystemExit('Meta AI cookies expired: refresh META_AI_DATR / META_AI_ECTO_1_SESS (python pipeline/renew_secrets.py --only meta)')
                 except Exception as e:
                     print(f'  {dest.stem} attempt {attempt} failed: {e}', file=sys.stderr, flush=True)
                     if attempt == 3:

@@ -22,7 +22,13 @@ Secret | Where it comes from
 `META_AI_ECTO_1_SESS` | same place, cookie `ecto_1_sess`
 `META_AI_ABRA_SESS` | optional, cookie `abra_sess` when it exists
 
-These are the same names as `.env` of the local MetaAI-Endpoint project, so the values can be copied from there. They are session cookies: they stop working when you log out of meta.ai in that browser or after some weeks. When a run says `logged-out page` or the smoke test fails with the login diagnosis, copy fresh values into the two secrets and rerun. Whitespace or quotes around a pasted value are stripped.
+These are the same names as `.env` of the local MetaAI-Endpoint project, so the values can be copied from there. They are session cookies: they stop working when you log out of meta.ai in that browser or after some weeks. When a run says `logged-out page` or `Meta AI cookies expired`, renew them in one command on your PC (a browser window opens, you log in, the three secrets are pushed with `gh` and the Check workflow tests them; nothing to copy):
+
+```bash
+python pipeline/renew_secrets.py --only meta
+```
+
+Or copy fresh values into the two secrets by hand as above and rerun. Whitespace or quotes around a pasted value are stripped.
 
 Meta AI is unofficial automation of the meta.ai website: there is no SLA, the page can change, and Meta may rate-limit or sign out the session. Keep it for this low-volume workflow and keep an LLM key for the daily workflows.
 

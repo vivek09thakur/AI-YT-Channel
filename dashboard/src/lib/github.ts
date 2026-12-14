@@ -180,6 +180,15 @@ export async function dispatchWorkflow(workflowFile: string, inputs: Record<stri
   });
 }
 
+export type WorkflowMeta = { id: number; name: string; path: string; state: "active" | "disabled_inactivity" | "disabled_manually" | string };
+
+export const getWorkflow = (workflowFile: string) => gh<WorkflowMeta>(`/actions/workflows/${workflowFile}`);
+
+/** Turns a workflow back on after GitHub switched it off (60 days without a commit). Needs Actions: read and write. */
+export async function enableWorkflow(workflowFile: string): Promise<void> {
+  await gh<void>(`/actions/workflows/${workflowFile}/enable`, { method: "PUT" });
+}
+
 export type Job = { id: number; name: string; status: string; conclusion: string | null; html_url: string; completed_at: string | null };
 
 export async function listJobs(runId: number): Promise<Job[]> {

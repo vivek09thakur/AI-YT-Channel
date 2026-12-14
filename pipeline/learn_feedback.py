@@ -289,7 +289,7 @@ Every line under 160 characters, plain text, no markdown."""
                 if not err:
                     return clean_notes(obj)
             except metaai.LoggedOut as e:
-                print(f'::warning::Meta AI logged out ({e}); rule-based notes. Refresh META_AI_DATR / META_AI_ECTO_1_SESS', file=sys.stderr)
+                print(f'::warning::Meta AI logged out ({e}); rule-based notes. Refresh META_AI_DATR / META_AI_ECTO_1_SESS (python pipeline/renew_secrets.py --only meta)', file=sys.stderr)
                 return None
             except Exception as e:
                 err = f'{type(e).__name__}: {e}'

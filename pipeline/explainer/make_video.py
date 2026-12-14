@@ -76,7 +76,7 @@ def llm(system, user, json_mode=False, tries=4, timeout=300):
             detail = getattr(e, 'read', lambda: b'')().decode(errors='replace')[:200]
             print(f'    meta-ai failed (try {k + 1}): {e} {detail}', file=sys.stderr, flush=True)
             if '401' in str(e) or 'logged-out' in detail:
-                raise SystemExit('Meta AI cookies expired: refresh META_AI_DATR / META_AI_ECTO_1_SESS (MetaAI-Endpoint/.env locally, repo secrets on GitHub)')
+                raise SystemExit('Meta AI cookies expired: refresh META_AI_DATR / META_AI_ECTO_1_SESS (one run on your PC: python pipeline/renew_secrets.py --only meta)')
             time.sleep(8 * (k + 1))   # the endpoint restarts its browser after a failure; give it time
     raise SystemExit('Meta AI endpoint kept failing')
 

@@ -1,2 +1,2 @@
-Pillow>=10
-numpy>=1.26
+Pillow>=10,<14
+numpy>=1.26,<3

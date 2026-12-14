@@ -28,7 +28,7 @@ jobs:
   quotas:
     name: Quotas (AI keys, runner minutes, TTS)
     if: inputs.what != 'metaai'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -55,7 +55,7 @@ jobs:
   metaai:
     name: Meta AI endpoint (start it, ask one question, paint one picture)
     if: inputs.what != 'quotas'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       META_AI_DATR: ${{ secrets.META_AI_DATR }}

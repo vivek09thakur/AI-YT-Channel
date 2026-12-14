@@ -137,7 +137,7 @@ jobs:
   # higher count wins), so a video that was made but never indexed still counts; an unreadable API skips the slot.
   guard:
     name: Daily target reached?
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     outputs:
       go: ${{ steps.g.outputs.go }}
@@ -154,7 +154,7 @@ jobs:
     name: Precheck (upload accounts, token, quota, leftovers)
     needs: guard
     if: needs.guard.outputs.go == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -244,7 +244,8 @@ jobs:
           echo "master token secret: present"
 
       - name: Install notebooklm-py
-        run: pip install -q "notebooklm-py[headless]" && notebooklm --version
+        # 0.8.x only: the auth/login flags below belong to this minor; a new minor is adopted by bumping both pins here
+        run: pip install -q "notebooklm-py[headless]>=0.8.7,<0.9" && notebooklm --version
 
       - name: Master token works (mint session + network test)
         env:
@@ -258,7 +259,7 @@ jobs:
           notebooklm login --master-token-refresh || notebooklm auth refresh --verify
           notebooklm auth check --test --json | tee work_auth.json
           python -c "import json,sys; d=json.load(open('work_auth.json')); sys.exit(0 if d.get('status')=='ok' else 1)" \
-            || { echo "::error::NotebookLM auth failed - re-mint the master token (notebooklm login --master-token)"; exit 1; }
+            || { echo "::error::NotebookLM auth failed - re-mint the master token on your PC: python pipeline/renew_secrets.py --only notebooklm"; exit 1; }
           rm -f work_auth.json
 
       - name: Quota check
@@ -298,7 +299,7 @@ jobs:
   make:
     name: Research + Video Overview
     needs: precheck
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 75
     outputs:
       slug: ${{ steps.pick.outputs.slug }}
@@ -313,11 +314,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - name: ffmpeg (preinstalled on ubuntu-latest, apt fallback)
+      - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
       - name: Install notebooklm-py (+ requests for the LLM topic pick, pillow for the 9:16 re-frame)
         run: |
-          pip install -q "notebooklm-py[headless]" requests pillow
+          pip install -q "notebooklm-py[headless]>=0.8.7,<0.9" "requests>=2.31,<3" "pillow>=10,<14"
           notebooklm --version
 
       - name: Authenticate (master token -> session)
@@ -333,7 +334,7 @@ jobs:
           notebooklm login --master-token-refresh || notebooklm auth refresh --verify
           notebooklm auth check --test --json | tee work_auth.json
           python -c "import json,sys; d=json.load(open('work_auth.json')); sys.exit(0 if d.get('status')=='ok' else 1)" \
-            || { echo "::error::NotebookLM auth failed - re-mint the master token"; exit 1; }
+            || { echo "::error::NotebookLM auth failed - re-mint the master token on your PC: python pipeline/renew_secrets.py --only notebooklm"; exit 1; }
           rm -f work_auth.json
 
       - name: Fetch published index (to avoid repeats) + audience notes
@@ -498,7 +499,7 @@ jobs:
     # On a cron run inputs.* are null and GitHub compares null == false as 0 == 0, so a bare `inputs.publish != false`
     # skipped publishing for every scheduled video; the index then never saw them and the next slot made one more.
     if: ${{ github.event_name == 'schedule' || inputs.publish != false }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -569,7 +570,7 @@ jobs:
     needs: [guard, precheck, make, publish, upload]
     # not on a cancelled run: an expected stop (no account, no quota - see pipeline/stop_run.py) is not a failure to report
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       issues: write

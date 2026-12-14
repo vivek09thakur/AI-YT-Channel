@@ -30,7 +30,7 @@ env:
 jobs:
   deploy:
     name: Deploy to Vercel (production)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +42,7 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           [ -n "$VERCEL_TOKEN" ] || { echo "::error::VERCEL_TOKEN repo secret is missing. Create a token at vercel.com > Account settings > Tokens and add it under Settings > Secrets and variables > Actions."; exit 1; }
-          npm install -g vercel@latest >/dev/null 2>&1
+          npm install -g vercel@69 >/dev/null 2>&1   # major pinned: a CLI rewrite must not break the daily deploy
           # run from the repo root: the project's Root Directory is dashboard/, and .vercelignore keeps the upload
           # to that folder only (the build itself happens on Vercel, with the environment variables stored there)
           url=$(vercel deploy --prod --yes --token="$VERCEL_TOKEN")

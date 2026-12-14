@@ -119,7 +119,7 @@ jobs:
   # higher count wins), so a reel that was made but never indexed still counts; an unreadable API skips the slot.
   guard:
     name: Daily target reached?
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     outputs:
       go: ${{ steps.g.outputs.go }}
@@ -136,7 +136,7 @@ jobs:
     name: Pre-run check (upload accounts, AI, runner, TTS quota)
     needs: guard
     if: needs.guard.outputs.go == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       provider: ${{ steps.check.outputs.provider }}
@@ -238,7 +238,7 @@ jobs:
   author:
     name: Fact + voice + scene code
     needs: precheck
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     outputs:
       slug: ${{ steps.slug.outputs.slug }}
@@ -253,7 +253,7 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: ${{ env.KIT }}/template/package-lock.json
-      - name: ffmpeg (preinstalled on ubuntu-latest, apt fallback)
+      - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
       - name: Install tools
         timeout-minutes: 10
@@ -379,7 +379,7 @@ jobs:
   render:
     name: Render 9:16 reel
     needs: author
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -392,7 +392,7 @@ jobs:
           cache-dependency-path: ${{ env.KIT }}/template/package-lock.json
       - uses: actions/download-artifact@v4
         with: { name: fact-bundle, path: bundle }
-      - name: ffmpeg (preinstalled on ubuntu-latest, apt fallback)
+      - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
       - name: Install tools
         timeout-minutes: 10
@@ -429,7 +429,7 @@ jobs:
   publish:
     name: Publish to videos branch
     needs: [precheck, author, render]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -531,7 +531,7 @@ jobs:
     needs: [guard, precheck, author, render, publish, upload]
     # not on a cancelled run: an expected stop (no account, no minutes - see pipeline/stop_run.py) is not a failure to report
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       issues: write
