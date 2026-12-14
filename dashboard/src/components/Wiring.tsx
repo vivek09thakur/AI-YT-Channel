@@ -4,16 +4,19 @@ import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useNodesIn
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FiExternalLink, FiX } from "react-icons/fi";
 import type { WiringLive } from "@/lib/state";
+import { GROUPS, type Group } from "@/lib/model";
 import { ago } from "@/lib/time";
 import { CLUSTERS, EDGES, EDGE_WORDS, INPUTS, KIND_WORDS, OTHER_CLUSTER, OUTPUTS, WORKFLOW_NODES, familyMembers, presenceOf, type EdgeKind, type InputDef, type Presence, type WiringEdge } from "@/lib/wiring";
-import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, OUT_H, WF_H, WF_W, wiringNodeTypes, type WiringNode } from "./wiringNodes";
+import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, GROUP_H, GROUP_W, OUT_H, OUT_W, WF_H, WF_W, wiringNodeTypes, type WiringNode } from "./wiringNodes";
 import { useHash } from "./useHash";
 
 /** `inputs` opens on the secrets and the workflows that read them (the Secrets page); the default shows the whole map. */
 export type WiringLens = "all" | "inputs";
 
 const GAP_X = 170;
-const COL = { input: 0, flow: CL_W + GAP_X, out: CL_W + GAP_X + WF_W + GAP_X, channel: CL_W + GAP_X + WF_W + GAP_X + 240 + 150 };
+// The upload group pills sit between the outputs and the channels, the same junction the Board draws: Upload posts a group, the group's accounts receive it.
+const PILL_GAP = 110;
+const COL = { input: 0, flow: CL_W + GAP_X, out: CL_W + GAP_X + WF_W + GAP_X, group: CL_W + GAP_X + WF_W + GAP_X + OUT_W + PILL_GAP, channel: CL_W + GAP_X + WF_W + GAP_X + OUT_W + PILL_GAP + GROUP_W + PILL_GAP };
 const CL_GAP = 16;
 const FIT: FitViewOptions = { padding: "3%", maxZoom: 1 };
 
@@ -71,7 +74,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
 
   // Static layout plus the live overlay. Inputs sit as chips inside one card per cluster; the card carries the edges,
   // the chips carry the live state. `fine` keeps the per-input edges for the side panel and for highlighting.
-  const { baseNodes, fine, drawn, names, memberOf, meta, secretNames, variableNames, lensIds } = useMemo(() => {
+  const { baseNodes, fine, drawn, names, memberOf, meta, secretNames, variableNames, lensIds, missing } = useMemo(() => {
     const secretNames = new Set(live.secrets.map((s) => s.name));
     const variableNames = new Set(live.variables.map((v) => v.name));
     const meta = new Map<string, Meta>();
@@ -177,21 +180,48 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
     const fine: WiringEdge[] = [...EDGES];
     for (const e of EDGES) if (!memberOf.has(e.from)) drawn.push(e);
 
-    const accounts = [...live.accounts].sort((a, b) => (a.platform === b.platform ? a.key.localeCompare(b.key, undefined, { numeric: true }) : a.platform === "youtube" ? -1 : 1));
+    // Channels in group order, like the Board's lanes: every-group accounts after them, unrecorded ones last, YouTube before Instagram inside a block.
+    const block = (f: Group[] | null) => (f === null ? GROUPS.length + 1 : f.length ? Math.min(...f.map((g) => GROUPS.indexOf(g))) : GROUPS.length);
+    const accounts = [...live.accounts].sort((a, b) => block(a.for) - block(b.for) || (a.platform === b.platform ? a.key.localeCompare(b.key, undefined, { numeric: true }) : a.platform === "youtube" ? -1 : 1));
+    const missing = new Set<string>();
     if (accounts.length) {
       const cy = spread(accounts.length, CH_H);
+      const centre = new Map<string, number>();
       accounts.forEach((acc, i) => {
         const id = `ch:${acc.key}`;
+        centre.set(id, cy(i) + CH_H / 2);
         const groups = acc.for === null ? "not linked yet" : acc.for.length === 0 ? "every group" : acc.for.join(", ");
         nodes.push({ id, type: "channel", position: { x: COL.channel, y: cy(i) }, data: { key: acc.key, name: acc.name, platform: acc.platform, configured: acc.configured, groups, fields: acc.fields }, draggable: false });
         names.set(id, acc.name);
-        const post: WiringEdge = { from: "wf:upload", to: id, kind: "posts", note: acc.for && acc.for.length ? `videos of ${acc.for.join(", ")}` : "videos of every group" };
-        fine.push(post);
-        drawn.push(post);
         if (acc.platform === "youtube") {
           const m: WiringEdge = { from: id, to: "wf:maintain", kind: "measures", note: "views, watch time, retention per video" };
           fine.push(m);
           drawn.push(m);
+        }
+      });
+
+      // One pill per upload group, level with the accounts that take it. Upload posts to the pill, the pill fans out to its accounts,
+      // so every account is drawn once; a group nobody takes keeps its pill, drawn red.
+      const shared = accounts.filter((a) => a.for !== null && a.for.length === 0);
+      const py = spread(GROUPS.length, GROUP_H);
+      let floor = -Infinity;
+      GROUPS.forEach((group, i) => {
+        const own = accounts.filter((a) => a.for !== null && a.for.includes(group));
+        const takers = own.length ? own : shared;
+        const mid = takers.length ? takers.reduce((s, a) => s + centre.get(`ch:${a.key}`)!, 0) / takers.length : py(i) + GROUP_H / 2;
+        const y = Math.max(Math.round(mid - GROUP_H / 2), floor);
+        floor = y + GROUP_H + 12;
+        const id = `grp:${group}`;
+        if (!takers.length) missing.add(id);
+        nodes.push({ id, type: "upgroup", position: { x: COL.group, y }, data: { group, ok: takers.length > 0 }, draggable: false });
+        names.set(id, `group ${group}`);
+        const post: WiringEdge = { from: "wf:upload", to: id, kind: "posts", note: `the ${group} videos` };
+        fine.push(post);
+        drawn.push(post);
+        for (const acc of [...own, ...shared]) {
+          const e: WiringEdge = { from: id, to: `ch:${acc.key}`, kind: "posts", note: acc.for!.length ? undefined : "_FOR unset or all, so every group" };
+          fine.push(e);
+          drawn.push(e);
         }
       });
     } else {
@@ -199,7 +229,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
     }
 
     const lensIds = lens === "inputs" ? nodes.filter((n) => n.type === "cluster" || n.type === "flow").map((n) => n.id) : null;
-    return { baseNodes: nodes, fine, drawn, names, memberOf, meta, secretNames, variableNames, lensIds };
+    return { baseNodes: nodes, fine, drawn, names, memberOf, meta, secretNames, variableNames, lensIds, missing };
   }, [live, lens]);
 
   const fromHash = useMemo<Focus>(() => (hash && baseNodes.some((n) => n.id === hash && n.type !== "label") ? { kind: "node", id: hash } : null), [hash, baseNodes]);
@@ -225,6 +255,15 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
         const c = memberOf.get(n);
         if (c) nodes.add(c);
       }
+      // A pill passes the light through: from a channel back to the Upload workflow; from anything else on to the group's channels.
+      const fromChannel = id.startsWith("ch:");
+      for (const n of [...nodes]) {
+        if (!n.startsWith("grp:")) continue;
+        for (const e of fine) {
+          if (e.to === n) nodes.add(e.from);
+          else if (e.from === n && !fromChannel) nodes.add(e.to);
+        }
+      }
     } else {
       const gens = new Set(["wf:nlm", "wf:story", "wf:fact", "wf:mythology"]);
       for (const e of fine) {
@@ -232,7 +271,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
           (e.from === "wf:maintain" && e.to.startsWith("out:notes")) ||
           (e.from.startsWith("out:notes") && (gens.has(e.to) || e.to === "wf:maintain")) ||
           (gens.has(e.from) && e.to === "wf:upload") ||
-          (e.from === "wf:upload" && e.kind === "posts") ||
+          (e.kind === "posts" && (e.from === "wf:upload" || e.from.startsWith("grp:"))) ||
           (e.kind === "measures" && e.to === "wf:maintain") ||
           (e.from.startsWith("META_AI_") && e.to === "wf:maintain");
         if (inLoop) {
@@ -249,7 +288,9 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
     const edges = new Set<number>();
     drawn.forEach((e, i) => {
       if (!nodes.has(e.from) || !nodes.has(e.to)) return;
-      if (anchor && e.from !== anchor && e.to !== anchor) return;
+      // Pill edges light whenever both ends do, so the path Upload -> group -> channel shows whole from either end.
+      const viaPill = e.from.startsWith("grp:") || e.to.startsWith("grp:");
+      if (anchor && !viaPill && e.from !== anchor && e.to !== anchor) return;
       if (!anchor && !(e.kind === "feedback" || e.kind === "measures" || e.kind === "posts" || e.kind === "calls" || (e.kind === "writes" && e.from === "wf:maintain" && e.to.startsWith("out:notes")) || (e.kind === "reads" && e.to === "wf:maintain"))) return;
       edges.add(i);
     });
@@ -282,10 +323,10 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
           type: s.type,
           pathOptions: s.type === "smoothstep" ? { borderRadius: 12 } : undefined,
           zIndex: on ? 10 : 0,
-          style: { stroke: s.stroke, strokeWidth: on ? 2 : 1.25, opacity: off ? 0.06 : on ? 1 : e.kind === "reads" ? 0.45 : 0.7 },
+          style: { stroke: missing.has(e.to) ? "var(--color-sindoor)" : s.stroke, strokeWidth: on ? 2 : 1.25, opacity: off ? 0.06 : on ? 1 : e.kind === "reads" ? 0.45 : 0.7 },
         } as Edge;
       }),
-    [drawn, lit],
+    [drawn, lit, missing],
   );
 
   const pick = useCallback((id: string) => setFocus((f) => (f?.kind === "node" && f.id === id ? null : { kind: "node", id })), [setFocus]);
@@ -351,7 +392,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
           </li>
         </ul>
       </div>
-      <div ref={box} className="relative flex-1 min-h-[420px]">
+      <div ref={box} className="wire-canvas relative flex-1 min-h-[420px]">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -391,6 +432,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
                 {selNode.type === "flow" && KIND_WORDS[selNode.data.def.kind]}
                 {selNode.type === "out" && selNode.data.def.place}
                 {selNode.type === "channel" && `${selNode.data.platform === "youtube" ? "YouTube channel" : "Instagram account"}, ${selNode.data.configured ? "ready" : "secrets missing"}`}
+                {selNode.type === "upgroup" && `upload group, ${selNode.data.ok ? "taken by the accounts on the right" : "no account takes it yet"}`}
               </p>
             </div>
             <button type="button" className="btn btn-quiet btn-icon" aria-label="Close" onClick={() => setFocus(null)}>
@@ -402,6 +444,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
             {selNode.type === "flow" && `${selNode.data.def.what}. ${selNode.data.def.when}.`}
             {selNode.type === "out" && selNode.data.def.what}
             {selNode.type === "channel" && `Gets ${selNode.data.groups === "every group" ? "videos of every group" : selNode.data.groups === "not linked yet" ? "nothing recorded yet" : `the ${selNode.data.groups} videos`}.`}
+            {selNode.type === "upgroup" && `Every generator uploads with a group name; an account takes the ${selNode.data.group} videos when its _FOR secret lists ${selNode.data.group}, or is unset or all.`}
           </p>
           <div className="flex flex-wrap gap-2 mt-3 text-[13px]">
             {(selNode.type === "cluster" || (selNode.type === "secret" && !selNode.data.def.env)) && (

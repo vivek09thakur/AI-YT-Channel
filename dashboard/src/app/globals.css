@@ -847,6 +847,14 @@ dialog.sheet[open] {
   border-color: var(--color-sindoor);
   color: var(--color-sindoor);
 }
+/* On the wiring page the pill is a node you can pick, like the tiles. */
+.wire-canvas .group-pill {
+  cursor: pointer;
+}
+.wire-canvas .react-flow__node:hover > .group-pill {
+  border-color: var(--color-slate);
+  background: var(--color-card-hover);
+}
 .react-flow__node-lane,
 .react-flow__node-junction,
 .react-flow__node-label {
@@ -956,12 +964,14 @@ dialog.sheet[open] {
 }
 .react-flow__node.is-lit > .tile,
 .react-flow__node.is-lit > .wire-chip,
-.react-flow__node.is-lit > .wire-cluster {
+.react-flow__node.is-lit > .wire-cluster,
+.react-flow__node.is-lit > .group-pill {
   border-color: var(--color-ink);
 }
 .react-flow__node.is-picked > .tile,
 .react-flow__node.is-picked > .wire-chip,
-.react-flow__node.is-picked > .wire-cluster {
+.react-flow__node.is-picked > .wire-cluster,
+.react-flow__node.is-picked > .group-pill {
   border-color: var(--color-focus);
   box-shadow: 0 0 0 1px var(--color-focus);
 }

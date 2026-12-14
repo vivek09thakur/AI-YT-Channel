@@ -95,9 +95,9 @@ export function JunctionNodeView() {
 export function GroupNodeView({ data }: NodeProps<GroupNode>) {
   return (
     <div className={`group-pill${data.ok ? "" : " is-missing"}`} aria-label={`upload group ${data.group}`} title={`Accounts whose _FOR secret lists ${data.group} (or every group)`}>
-      <Handle type="target" position={Position.Left} />
+      <Handle type="target" position={Position.Left} id="in" />
       <span className="font-mono">{data.group}</span>
-      <Handle type="source" position={Position.Right} />
+      <Handle type="source" position={Position.Right} id="out" />
     </div>
   );
 }

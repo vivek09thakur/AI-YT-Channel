@@ -5,8 +5,10 @@ import type { Platform } from "@/lib/model";
 import type { FieldState } from "@/lib/state";
 import type { InputDef, OutputDef, Presence, WorkflowNodeDef } from "@/lib/wiring";
 import { PlatformIcon } from "./icons";
+import { GroupNodeView, type GroupNode } from "./nodes";
 
 export type { Presence } from "@/lib/wiring";
+export { GROUP_H, GROUP_W } from "./nodes";
 
 /** A group of secrets drawn as one card; its members are child nodes (chips) placed inside it. */
 export type ClusterNode = Node<{ word: string; hint?: string; summary: string }, "cluster">;
@@ -15,7 +17,7 @@ export type FlowNode = Node<{ def: WorkflowNodeDef }, "flow">;
 export type OutNode = Node<{ def: OutputDef }, "out">;
 export type ChannelNode = Node<{ key: string; name: string; platform: Platform; configured: boolean; groups: string; fields: FieldState[] }, "channel">;
 export type LabelNode = Node<{ word: string; hint?: string }, "label">;
-export type WiringNode = ClusterNode | InputNode | FlowNode | OutNode | ChannelNode | LabelNode;
+export type WiringNode = ClusterNode | InputNode | FlowNode | OutNode | ChannelNode | LabelNode | GroupNode;
 
 export const CL_W = 480;
 export const CL_PAD = 10;
@@ -114,4 +116,4 @@ export function LabelNodeView({ data }: NodeProps<LabelNode>) {
   );
 }
 
-export const wiringNodeTypes = { cluster: ClusterNodeView, secret: InputNodeView, flow: FlowNodeView, out: OutNodeView, channel: ChannelNodeView, label: LabelNodeView };
+export const wiringNodeTypes = { cluster: ClusterNodeView, secret: InputNodeView, flow: FlowNodeView, out: OutNodeView, channel: ChannelNodeView, label: LabelNodeView, upgroup: GroupNodeView };
