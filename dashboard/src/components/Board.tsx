@@ -12,8 +12,9 @@ import { WorkflowModal } from "./WorkflowModal";
 // Three columns: the workflows, the upload group they post through (the value of an account's *_FOR secret), the accounts.
 // One lane per group, every account drawn once; an account tagged for every group gets its own lane and a line from each group.
 const WF_X = 0;
-const GROUP_X = WF_W + 90;
-const ACC_X = GROUP_X + GROUP_W + 90;
+const COL_GAP = 72;
+const GROUP_X = WF_W + COL_GAP;
+const ACC_X = GROUP_X + GROUP_W + COL_GAP;
 const GAP = 16;
 const LANE_PAD = 28;
 /** How far past the outermost tiles the canvas may be panned. */
@@ -26,7 +27,8 @@ const inert = { draggable: false, selectable: false, focusable: false, connectab
 const FIT: FitViewOptions = { padding: "6%", maxZoom: 1 };
 const solid = { style: { stroke: "var(--color-edge)" } };
 const missing = { style: { stroke: "var(--color-sindoor)" } };
-const step = { type: "smoothstep", pathOptions: { borderRadius: 10, offset: 0, stepPosition: 0 } } as const;
+// Bends sit midway in each gap, the same as the wiring page.
+const step = { type: "smoothstep", pathOptions: { borderRadius: 12 } } as const;
 
 function stack(n: number, h: number) {
   return n ? n * h + (n - 1) * GAP : 0;
