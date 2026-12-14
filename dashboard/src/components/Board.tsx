@@ -2,30 +2,34 @@
 
 import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useNodesInitialized, useReactFlow, type BuiltInEdge, type CoordinateExtent, type FitViewOptions } from "@xyflow/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PLATFORMS, type Platform } from "@/lib/model";
+import { GROUPS, PLATFORMS, type Platform } from "@/lib/model";
 import type { AccountInfo, Overview } from "@/lib/state";
 import { AccountModal } from "./AccountModal";
 import { AutoRefresh } from "./AutoRefresh";
-import { ACC_H, ACC_W, WF_H, nodeTypes, type BoardNode } from "./nodes";
+import { ACC_H, ACC_W, GROUP_H, GROUP_W, WF_H, WF_W, nodeTypes, type BoardNode } from "./nodes";
 import { WorkflowModal } from "./WorkflowModal";
 
+// Three columns: the workflows, the upload group they post through (the value of an account's *_FOR secret), the accounts.
+// One lane per group, every account drawn once; an account tagged for every group gets its own lane and a line from each group.
 const WF_X = 0;
-const ACC_X = 440;
-const TRUNK_X = 350;
+const GROUP_X = WF_W + 90;
+const ACC_X = GROUP_X + GROUP_W + 90;
 const GAP = 16;
 const LANE_PAD = 28;
 /** How far past the outermost tiles the canvas may be panned. */
 const EXTENT_PAD = 80;
 
 type Selection = { kind: "workflow"; id: string } | { kind: "account"; key: string } | null;
+type Slot = { acc: AccountInfo } | { ghost: Platform };
 
 const inert = { draggable: false, selectable: false, focusable: false, connectable: false } as const;
 const FIT: FitViewOptions = { padding: "6%", maxZoom: 1 };
 const solid = { style: { stroke: "var(--color-edge)" } };
 const missing = { style: { stroke: "var(--color-sindoor)" } };
+const step = { type: "smoothstep", pathOptions: { borderRadius: 10, offset: 0, stepPosition: 0 } } as const;
 
-function laneHeight(slots: number) {
-  return LANE_PAD * 2 + slots * ACC_H + (slots - 1) * GAP;
+function stack(n: number, h: number) {
+  return n ? n * h + (n - 1) * GAP : 0;
 }
 
 function Refit({ container }: { container: React.RefObject<HTMLDivElement | null> }) {
@@ -61,68 +65,69 @@ function BoardInner({ overview }: { overview: Overview }) {
     let top = 0;
 
     const byPlatform = (list: AccountInfo[], p: Platform) => list.filter((a) => a.platform === p).sort((a, b) => a.key.localeCompare(b.key, undefined, { numeric: true }));
+    const platforms = Object.keys(PLATFORMS) as Platform[];
+    const shared = overview.accounts.filter((a) => a.for !== null && a.for.length === 0);
+    const unlinked = overview.accounts.filter((a) => a.for === null);
 
-    overview.workflows.forEach((wf) => {
-      const inLane = overview.accounts.filter((a) => a.for !== null && (a.for.length === 0 || a.for.includes(wf.group)));
-      const slots: ({ acc: AccountInfo } | { ghost: Platform })[] = [];
-      for (const p of Object.keys(PLATFORMS) as Platform[]) {
-        const list = byPlatform(inLane, p);
+    const placeAccounts = (list: AccountInfo[], laneTop: number, laneH: number) => {
+      const y0 = laneTop + (laneH - stack(list.length, ACC_H)) / 2;
+      list.forEach((acc, j) => nodes.push({ id: `acc:${acc.key}`, type: "account", position: { x: ACC_X, y: y0 + j * (ACC_H + GAP) }, data: { acc }, draggable: false }));
+    };
+
+    for (const group of GROUPS) {
+      const wfs = overview.workflows.filter((w) => w.group === group);
+      const own = overview.accounts.filter((a) => a.for !== null && a.for.includes(group));
+      const slots: Slot[] = [];
+      for (const p of platforms) {
+        const list = byPlatform(own, p);
         if (list.length) slots.push(...list.map((acc) => ({ acc })));
-        else slots.push({ ghost: p });
+        else if (!shared.some((a) => a.platform === p)) slots.push({ ghost: p });
       }
-      const h = laneHeight(slots.length);
+      if (!wfs.length && !slots.length) continue;
+
+      const h = LANE_PAD * 2 + Math.max(stack(wfs.length, WF_H), stack(slots.length, ACC_H), GROUP_H);
       const centerY = top + h / 2;
-      const hasAccount = slots.some((s) => "acc" in s);
-      const junction = `junction:${wf.id}`;
+      const ok = slots.some((s) => "acc" in s) || shared.length > 0;
+      const pill = `grp:${group}`;
+      nodes.push({ id: pill, type: "upgroup", position: { x: GROUP_X, y: centerY - GROUP_H / 2 }, data: { group, ok }, ...inert });
 
-      nodes.push({ id: `wf:${wf.id}`, type: "workflow", position: { x: WF_X, y: centerY - WF_H / 2 }, data: { wf }, draggable: false });
-      nodes.push({ id: junction, type: "junction", position: { x: TRUNK_X, y: centerY - 0.5 }, data: {}, ...inert });
-      edges.push({ id: `e:${junction}`, source: `wf:${wf.id}`, target: junction, type: "straight", ...(hasAccount ? solid : missing) });
+      const wy = top + (h - stack(wfs.length, WF_H)) / 2;
+      wfs.forEach((wf, i) => {
+        nodes.push({ id: `wf:${wf.id}`, type: "workflow", position: { x: WF_X, y: wy + i * (WF_H + GAP) }, data: { wf }, draggable: false });
+        edges.push({ id: `e:wf:${wf.id}`, source: `wf:${wf.id}`, target: pill, ...step, ...(ok ? solid : missing) });
+      });
 
+      const sy = top + (h - stack(slots.length, ACC_H)) / 2;
       slots.forEach((slot, j) => {
-        const y = top + LANE_PAD + j * (ACC_H + GAP);
+        const y = sy + j * (ACC_H + GAP);
         if ("acc" in slot) {
-          const id = `acc:${slot.acc.key}@${wf.id}`;
+          const id = `acc:${slot.acc.key}`;
           nodes.push({ id, type: "account", position: { x: ACC_X, y }, data: { acc: slot.acc }, draggable: false });
-          edges.push({
-            id: `e:${id}`,
-            source: junction,
-            target: id,
-            type: "smoothstep",
-            pathOptions: { borderRadius: 10, offset: 0, stepPosition: 0 },
-            ...solid,
-          });
+          edges.push({ id: `e:${pill}:${id}`, source: pill, target: id, ...step, ...solid });
         } else {
-          const id = `ghost:${slot.ghost}@${wf.id}`;
-          nodes.push({ id, type: "ghost", position: { x: ACC_X, y }, data: { platform: slot.ghost, lane: wf.lane }, ...inert });
-          edges.push({
-            id: `e:${id}`,
-            source: junction,
-            target: id,
-            type: "smoothstep",
-            pathOptions: { borderRadius: 10, offset: 0, stepPosition: 0 },
-            ...missing,
-          });
+          const id = `ghost:${slot.ghost}@${group}`;
+          nodes.push({ id, type: "ghost", position: { x: ACC_X, y }, data: { platform: slot.ghost, lane: wfs[0]?.lane ?? group }, ...inert });
+          edges.push({ id: `e:${pill}:${id}`, source: pill, target: id, ...step, ...missing });
         }
       });
 
       top += h;
-    });
+    }
 
-    const unlinked = overview.accounts.filter((a) => a.for === null);
+    if (shared.length) {
+      const list = [...byPlatform(shared, "youtube"), ...byPlatform(shared, "instagram")];
+      const h = LANE_PAD * 2 + stack(list.length, ACC_H);
+      nodes.push({ id: "lane:shared", type: "lane", position: { x: WF_X, y: top + h / 2 - 20 }, data: { word: "Every group", hint: "_FOR is empty or all: gets the videos of every workflow." }, ...inert });
+      placeAccounts(list, top, h);
+      for (const acc of list) for (const group of GROUPS) if (nodes.some((n) => n.id === `grp:${group}`)) edges.push({ id: `e:grp:${group}:acc:${acc.key}`, source: `grp:${group}`, target: `acc:${acc.key}`, ...step, ...solid });
+      top += h;
+    }
+
     if (unlinked.length) {
-      const slots = [...byPlatform(unlinked, "youtube"), ...byPlatform(unlinked, "instagram")];
-      const h = laneHeight(slots.length);
-      nodes.push({
-        id: "lane:unlinked",
-        type: "lane",
-        position: { x: WF_X, y: top + h / 2 - 20 },
-        data: { word: "Not linked yet", hint: "No recent run has posted here." },
-        ...inert,
-      });
-      slots.forEach((acc, j) => {
-        nodes.push({ id: `acc:${acc.key}@none`, type: "account", position: { x: ACC_X, y: top + LANE_PAD + j * (ACC_H + GAP) }, data: { acc }, draggable: false });
-      });
+      const list = [...byPlatform(unlinked, "youtube"), ...byPlatform(unlinked, "instagram")];
+      const h = LANE_PAD * 2 + stack(list.length, ACC_H);
+      nodes.push({ id: "lane:unlinked", type: "lane", position: { x: WF_X, y: top + h / 2 - 20 }, data: { word: "Not linked yet", hint: "No recent run has posted here." }, ...inert });
+      placeAccounts(list, top, h);
       top += h;
     }
 

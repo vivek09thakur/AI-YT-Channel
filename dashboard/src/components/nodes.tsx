@@ -1,7 +1,7 @@
 "use client";
 
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
-import { PLATFORMS, type Platform } from "@/lib/model";
+import { PLATFORMS, type Group, type Platform } from "@/lib/model";
 import type { AccountInfo, WorkflowInfo } from "@/lib/state";
 import { PlatformIcon } from "./icons";
 import { stateDot, stateText } from "./status";
@@ -11,12 +11,15 @@ export type AccNode = Node<{ acc: AccountInfo }, "account">;
 export type GhostNode = Node<{ platform: Platform; lane: string }, "ghost">;
 export type LaneNode = Node<{ word: string; hint?: string }, "lane">;
 export type JunctionNode = Node<Record<string, never>, "junction">;
-export type BoardNode = WfNode | AccNode | GhostNode | LaneNode | JunctionNode;
+export type GroupNode = Node<{ group: Group; ok: boolean }, "upgroup">;
+export type BoardNode = WfNode | AccNode | GhostNode | LaneNode | JunctionNode | GroupNode;
 
 export const WF_W = 260;
 export const WF_H = 80;
 export const ACC_W = 260;
 export const ACC_H = 80;
+export const GROUP_W = 96;
+export const GROUP_H = 28;
 
 export function WorkflowNode({ data }: NodeProps<WfNode>) {
   const { wf } = data;
@@ -89,4 +92,14 @@ export function JunctionNodeView() {
   );
 }
 
-export const nodeTypes = { workflow: WorkflowNode, account: AccountNode, ghost: GhostSlotNode, lane: LaneLabelNode, junction: JunctionNodeView };
+export function GroupNodeView({ data }: NodeProps<GroupNode>) {
+  return (
+    <div className={`group-pill${data.ok ? "" : " is-missing"}`} aria-label={`upload group ${data.group}`} title={`Accounts whose _FOR secret lists ${data.group} (or every group)`}>
+      <Handle type="target" position={Position.Left} />
+      <span className="font-mono">{data.group}</span>
+      <Handle type="source" position={Position.Right} />
+    </div>
+  );
+}
+
+export const nodeTypes = { workflow: WorkflowNode, account: AccountNode, ghost: GhostSlotNode, lane: LaneLabelNode, junction: JunctionNodeView, upgroup: GroupNodeView };

@@ -829,6 +829,24 @@ dialog.sheet[open] {
   width: 1px;
   height: 1px;
 }
+/* Upload group between a workflow and its accounts: the *_FOR value that links them. */
+.group-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 28px;
+  border-radius: 14px;
+  border: 1px solid var(--color-line);
+  background: var(--color-sunken);
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  cursor: default;
+}
+.group-pill.is-missing {
+  border-color: var(--color-sindoor);
+  color: var(--color-sindoor);
+}
 .react-flow__node-lane,
 .react-flow__node-junction,
 .react-flow__node-label {
