@@ -14,7 +14,7 @@ export function Runs({ overview, actionsUrl }: { overview: Overview; actionsUrl:
   const workflows: RunsSection[] = overview.workflows.map((wf) => ({
     key: wf.id,
     label: wf.title,
-    dot: wf.state === "failed" ? "bad" : wf.state === "running" ? "run" : undefined,
+    dot: wf.state === "failed" || wf.state === "missed" ? "bad" : wf.state === "running" ? "run" : undefined,
     node: <WorkflowView wf={wf} overview={overview} />,
   }));
   return (
@@ -32,6 +32,7 @@ function TodayView({ overview }: { overview: Overview }) {
   const runsToday = overview.workflows.reduce((n, w) => n + w.runStats.today.total, 0);
   const failedToday = overview.workflows.reduce((n, w) => n + w.runStats.today.failed, 0);
   const runningNow = overview.workflows.reduce((n, w) => n + w.runStats.today.running, 0);
+  const checksToday = overview.workflows.reduce((n, w) => n + w.runStats.today.checks, 0);
 
   const upcoming = overview.workflows
     .filter((w) => w.nextSlot)
@@ -62,6 +63,7 @@ function TodayView({ overview }: { overview: Overview }) {
               {runsToday === 0 ? "None yet" : runsToday}
               {failedToday > 0 && <span className="text-sindoor">, {failedToday} failed</span>}
               {runningNow > 0 && <span className="text-sky">, {runningNow} running</span>}
+              {checksToday > 0 && <span className="text-slate">, {checksToday} {checksToday === 1 ? "check" : "checks"} with nothing due</span>}
             </dd>
           </div>
           <div>
@@ -154,7 +156,7 @@ function WentTo({ post, accounts }: { post: Posted; accounts: AccountInfo[] }) {
 }
 
 function RunOutcome({ run }: { run: RunInfo }) {
-  if (run.status === "completed" && run.conclusion === "success") return <span className="state">Success</span>;
+  if (run.status === "completed" && run.conclusion === "success" && !run.noop) return <span className="state">Success</span>;
   return <RunState run={run} />;
 }
 
@@ -183,6 +185,19 @@ function Empty({ wf }: { wf: WorkflowInfo }) {
   }
   if (wf.state === "running") return <p className="text-ink-soft">Nothing posted yet today. A run is going now.</p>;
   if (wf.nextSlot) return <p className="text-ink-soft">Nothing posted yet today. The next attempt is at {fmtClock(wf.nextSlot)}.</p>;
+  if (wf.state === "missed") {
+    return (
+      <p className="text-ink-soft">
+        {wf.todayRuns.length === 0
+          ? `Nothing posted today: GitHub never started the ${fmtClock(wf.due[0])} run and no retry is left. `
+          : "Nothing posted today and no retry is left; every try stopped before making a video. "}
+        <a href={wf.actionsUrl} target="_blank" rel="noreferrer" className="text-ink underline">
+          Start one by hand on GitHub
+        </a>{" "}
+        to catch up.
+      </p>
+    );
+  }
   return <p className="text-ink-soft">Nothing posted today, and no run is left.</p>;
 }
 
@@ -210,10 +225,12 @@ function WorkflowCard({ wf, overview, headless }: { wf: WorkflowInfo; overview: 
   const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
   const summary =
     runStats.completed === 0
-      ? "No finished runs yet"
+      ? runStats.checks > 0
+        ? `No finished runs yet, ${plural(runStats.checks, "check")} with nothing due`
+        : "No finished runs yet"
       : `${plural(runStats.completed, "recent run")}, ${runStats.ok} succeeded${runStats.failed ? `, ${runStats.failed} failed` : ""}${
           runStats.typicalSec !== null ? `, usually ${fmtDuration(runStats.typicalSec)}` : ""
-        }`;
+        }${runStats.checks ? `, ${plural(runStats.checks, "check")} with nothing due` : ""}`;
 
   return (
     <section className="rounded-[10px] border border-line bg-card" aria-labelledby={headless ? undefined : `wf-${wf.id}`} aria-label={headless ? "Today's videos" : undefined}>

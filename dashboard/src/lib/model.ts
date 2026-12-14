@@ -8,9 +8,9 @@ export type WorkflowDef = {
   id: WorkflowId;
   /** Which accounts receive its videos (`*_FOR`). The fact video shares `nlm` with the NotebookLM short, the mythology video `story` with the folk-art story. */
   group: Group;
-  /** The workflow's 
-ame: in Actions (issue titles from the report-failure action carry it in brackets). */
+  /** The workflow's name in Actions (issue titles from the report-failure action carry it in brackets). */
   name: string;
+  /** The name without its "Generate - " prefix: the tile title on the Board and the section title on Runs. */
   title: string;
   lane: string;
   subtitle: string;
@@ -24,7 +24,7 @@ ame: in Actions (issue titles from the report-failure action carry it in bracket
   target: number;
   video: string;
   needs: string;
-  /** False = one plain cron slot, no guard job and no `auto` input, so /api/trigger never starts it (a missed slot is simply missed). */
+  /** Started by /api/trigger inside its windows (the workflow has a guard job and an `auto` input). False = GitHub's cron only. */
   trigger: boolean;
   /** Skipped by the schedule and the trigger while no configured upload account is tagged for this group; lifts itself
    * once one exists. Shown as paused on the dashboard and left out of the daily totals until then. Manual runs still work. */
@@ -41,14 +41,14 @@ function every30(from: string, to: string): string[] {
 }
 
 // Two videos a day per guarded workflow: one in the morning (7 to 11 am IST), one in the afternoon (3 to 6 pm IST). They are due
-// 30 minutes apart so their runs and their pushes to the videos branch do not pile up. The two Meta AI workflows add one plain cron
-// slot each (fact at 11:37 am, mythology at 7:07 pm IST): no retry slots, no guard, not started by the trigger.
+// 30 minutes apart so their runs and their pushes to the videos branch do not pile up. The two Meta AI workflows add one video
+// each (fact due 11:30 am, mythology due 7:00 pm IST) with their own 30-minute retry slots, guard job and trigger window.
 export const WORKFLOWS: WorkflowDef[] = [
   {
     id: "nlm",
     group: "nlm",
     name: "Generate - NotebookLM fact short",
-    title: "Fact short",
+    title: "NotebookLM fact short",
     lane: "Fact",
     subtitle: "NotebookLM video overview",
     file: "generate-notebooklm-short.yml",
@@ -65,7 +65,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     id: "story",
     group: "story",
     name: "Generate - Story video (folk art)",
-    title: "Mythology story",
+    title: "Story video (folk art)",
     lane: "Mythology",
     subtitle: "Folk-art narrated Short",
     file: "generate-story-video.yml",
@@ -82,41 +82,41 @@ export const WORKFLOWS: WorkflowDef[] = [
     id: "fact",
     group: "nlm",
     name: "Generate - Fact video (Meta AI)",
-    title: "Fact video",
+    title: "Fact video (Meta AI)",
     lane: "Fact",
     subtitle: "Meta AI flat-vector explainer",
     file: "generate-fact-video.yml",
     index: "explainer.json",
-    dueIST: ["11:37"],
-    slotsIST: ["11:37"],
-    windowsIST: [["11:30", "12:30"]],
+    dueIST: ["11:30"],
+    slotsIST: every30("11:37", "13:07"),
+    windowsIST: [["11:30", "13:30"]],
     target: 1,
     video: "final.mp4",
     needs: "Meta AI cookies",
-    trigger: false,
+    trigger: true,
   },
   {
     id: "mythology",
     group: "story",
     name: "Generate - Mythology video (Meta AI)",
-    title: "Mythology video",
+    title: "Mythology video (Meta AI)",
     lane: "Mythology",
     subtitle: "Meta AI painted cutouts",
     file: "generate-mythology-video.yml",
     index: "mythology.json",
-    dueIST: ["19:07"],
-    slotsIST: ["19:07"],
-    windowsIST: [["19:00", "20:00"]],
+    dueIST: ["19:00"],
+    slotsIST: every30("19:07", "20:37"),
+    windowsIST: [["19:00", "21:00"]],
     target: 1,
     video: "final.mp4",
     needs: "Meta AI cookies",
-    trigger: false,
+    trigger: true,
   },
   {
     id: "stickman",
     group: "stickman",
     name: "Generate - Stickman fact reel",
-    title: "Stickman explainer",
+    title: "Stickman fact reel",
     lane: "Explainer",
     subtitle: "Stick-figure fact reel",
     file: "generate-stickman-reel.yml",

@@ -114,22 +114,22 @@ export const INPUTS: InputDef[] = [
 export const WORKFLOW_NODES: WorkflowNodeDef[] = [
   { id: "wf:nlm", name: "Generate - NotebookLM fact short", file: "generate-notebooklm-short.yml", kind: "generate", group: "nlm", when: "7:07 am and 3:07 pm IST, retried every 30 min until posted", what: "NotebookLM video overview on a topic an LLM picks; always re-framed to a 9:16 Short" },
   { id: "wf:story", name: "Generate - Story video (folk art)", file: "generate-story-video.yml", kind: "generate", group: "story", when: "7:47 am and 3:47 pm IST, retried every 30 min until posted", what: "45-60 s folk-art Short: story, narration, animation, captions" },
-  { id: "wf:fact", name: "Generate - Fact video (Meta AI)", file: "generate-fact-video.yml", kind: "generate", group: "nlm", when: "11:37 am IST, one slot", what: "45-60 s flat-vector explainer planned by Meta AI through a temporary endpoint on the runner" },
-  { id: "wf:mythology", name: "Generate - Mythology video (Meta AI)", file: "generate-mythology-video.yml", kind: "generate", group: "story", when: "7:07 pm IST, one slot", what: "45-60 s animated mythology Short: Meta AI plans and paints, ffmpeg animates the cutouts" },
+  { id: "wf:fact", name: "Generate - Fact video (Meta AI)", file: "generate-fact-video.yml", kind: "generate", group: "nlm", when: "11:37 am IST, retried every 30 min until 1:07 pm", what: "45-60 s flat-vector explainer planned by Meta AI through a temporary endpoint on the runner" },
+  { id: "wf:mythology", name: "Generate - Mythology video (Meta AI)", file: "generate-mythology-video.yml", kind: "generate", group: "story", when: "7:07 pm IST, retried every 30 min until 8:37 pm", what: "45-60 s animated mythology Short: Meta AI plans and paints, ffmpeg animates the cutouts" },
   { id: "wf:stickman", name: "Generate - Stickman fact reel", file: "generate-stickman-reel.yml", kind: "generate", group: "stickman", when: "Paused until a stickman upload account exists", what: "35 s stick-figure fact reel" },
   { id: "wf:upload", name: "Upload - YouTube / Instagram", file: "upload-video.yml", kind: "upload", when: "Called by every generator, or by hand for a re-post", what: "Posts one video to every account whose *_FOR allows the group" },
   { id: "wf:failure", name: "Report failure issue", file: ".github/actions/report-failure/action.yml", kind: "action", when: "Last step of every generator run", what: "One open pipeline-failure issue per workflow, a comment per failed run, closed by the next success" },
   { id: "wf:check", name: "Check - Quotas and Meta AI", file: "check.yml", kind: "check", when: "By hand; what = both, quotas or metaai", what: "Probes the LLM keys, the voice and the remaining Actions minutes; smoke-tests the Meta AI cookies on a runner" },
   { id: "wf:maintain", name: "Maintain - Audience notes, analytics, cleanup", file: "maintain.yml", kind: "maintain", when: "Notes 3:53 am IST every other day, cleanup Mondays 8:00 am IST, or by hand (task = notes, report or cleanup)", what: "Reads what the videos did and lets Meta AI write notes per channel for the generators; report = the numbers only; cleanup = deletes folk-art stories older than 7 days" },
   { id: "wf:deploy", name: "Deploy - Dashboard", file: "deploy-dashboard.yml", kind: "deploy", when: "On a push to main that changes dashboard/", what: "Uploads dashboard/ to Vercel with the Vercel CLI" },
-  { id: "wf:dashboard", name: "Dashboard on Vercel", file: "dashboard/", kind: "service", when: "Always on; /api/trigger every 15 min, 7 to 11 am and 3 to 6 pm IST", what: "This site: Board, Runs, Secrets, Wiring, Docs. Starts a guarded generator when GitHub's cron did not" },
+  { id: "wf:dashboard", name: "Dashboard on Vercel", file: "dashboard/", kind: "service", when: "Always on; /api/trigger every 15 min inside the publishing windows (7 am to 1:30 pm, 3 to 6 pm, 7 to 9 pm IST)", what: "This site: Board, Runs, Secrets, Wiring, Docs. Starts a guarded generator when GitHub's cron did not" },
 ];
 
 export const OUTPUTS: OutputDef[] = [
   { id: "out:nlm", name: "nlm/ + nlm.json", place: "videos branch", what: "NotebookLM shorts and their index; the index drives the 2-a-day guard and the topic picker" },
   { id: "out:videos", name: "videos/ + videos.json", place: "videos branch", what: "Folk-art stories and their index; guard and story picker read it" },
-  { id: "out:explainer", name: "explainer/ + explainer.json", place: "videos branch", what: "Fact videos and their index; the topic picker avoids repeats with it" },
-  { id: "out:mythology", name: "mythology/ + mythology.json", place: "videos branch", what: "Mythology videos and their index" },
+  { id: "out:explainer", name: "explainer/ + explainer.json", place: "videos branch", what: "Fact videos and their index; the index drives the 1-a-day guard and the topic picker" },
+  { id: "out:mythology", name: "mythology/ + mythology.json", place: "videos branch", what: "Mythology videos and their index; the index drives the 1-a-day guard and the story picker" },
   { id: "out:stickman", name: "stickman/ + stickman.json", place: "videos branch", what: "Stickman reels and their index" },
   { id: "out:notes-story", name: "notes/story.md", place: "videos branch", what: "Audience notes for the story channel (folk-art story + mythology)" },
   { id: "out:notes-nlm", name: "notes/nlm.md", place: "videos branch", what: "Audience notes for the fact channel (NotebookLM short + fact video)" },
@@ -180,8 +180,8 @@ export const EDGES: WiringEdge[] = [
 
   { from: "out:nlm", to: "wf:nlm", kind: "feedback", note: "guard counts today; picker avoids earlier topics" },
   { from: "out:videos", to: "wf:story", kind: "feedback", note: "guard counts today; picker avoids earlier stories" },
-  { from: "out:explainer", to: "wf:fact", kind: "feedback", note: "picker avoids earlier topics" },
-  { from: "out:mythology", to: "wf:mythology", kind: "feedback", note: "picker avoids earlier stories" },
+  { from: "out:explainer", to: "wf:fact", kind: "feedback", note: "guard counts today; picker avoids earlier topics" },
+  { from: "out:mythology", to: "wf:mythology", kind: "feedback", note: "guard counts today; picker avoids earlier stories" },
   { from: "out:stickman", to: "wf:stickman", kind: "feedback", note: "guard counts today; picker avoids earlier facts" },
   { from: "out:notes-story", to: "wf:story", kind: "feedback", note: "audience notes go into the story prompt" },
   { from: "out:notes-story", to: "wf:mythology", kind: "feedback", note: "audience notes go into the plan prompt" },

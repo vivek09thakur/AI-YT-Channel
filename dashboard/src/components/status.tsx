@@ -14,6 +14,8 @@ export function stateText(wf: WorkflowInfo): string {
     case "partial":
     case "waiting":
       return wf.nextSlot ? `Next run ${fmtClock(wf.nextSlot)}` : "No run left today";
+    case "missed":
+      return wf.todayRuns.length === 0 ? `Missed ${fmtClock(wf.due[0])} video` : "Nothing posted, no run left";
     default:
       return "Nothing posted yet";
   }
@@ -26,6 +28,7 @@ export function stateDot(wf: WorkflowInfo): string {
     case "running":
       return "dot dot-run";
     case "failed":
+    case "missed":
       return "dot dot-bad";
     default:
       return "dot";
@@ -39,6 +42,7 @@ function stateClass(wf: WorkflowInfo): string {
     case "running":
       return "state state-run";
     case "failed":
+    case "missed":
       return "state state-bad";
     default:
       return "state";
@@ -55,6 +59,8 @@ function stateWord(wf: WorkflowInfo): string {
       return "Failed";
     case "paused":
       return "Paused";
+    case "missed":
+      return "Missed";
     case "partial":
     case "waiting":
       return "Scheduled";
@@ -69,6 +75,7 @@ export function StateChip({ wf, long = false }: { wf: WorkflowInfo; long?: boole
 
 export function RunState({ run: r }: { run: RunInfo }) {
   if (r.status !== "completed") return <span className="state state-run">{r.status === "queued" ? "Queued" : "Running"}</span>;
+  if (r.noop) return <span className="state">Nothing due</span>;
   if (r.conclusion === "success") return <span className="state state-ok">Success</span>;
   if (r.conclusion === "skipped") return <span className="state">Skipped</span>;
   if (r.conclusion === "cancelled") return <span className="state">Cancelled</span>;

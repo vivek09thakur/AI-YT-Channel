@@ -85,16 +85,21 @@ export type RunInfo = {
   url: string;
   event: string;
   durationSec: number | null;
+  /** A scheduled or triggered slot whose guard job found nothing due, so every other job was skipped: a check, not a run that made a video. */
+  noop: boolean;
 };
 
 export type DayCount = { date: string; count: number };
 
 export type RunStats = {
+  /** Finished runs that did real work (guard-only checks, skipped and cancelled runs left out). */
   completed: number;
   ok: number;
   failed: number;
+  /** Guard-only checks among the recent runs. */
+  checks: number;
   typicalSec: number | null;
-  today: { total: number; failed: number; running: number };
+  today: { total: number; failed: number; running: number; checks: number };
 };
 
 export type WorkflowInfo = {
@@ -119,11 +124,12 @@ export type WorkflowInfo = {
   slots: string[];
   windows: [string, string][];
   due: string[];
-  /** False = one plain cron slot, never started by /api/trigger. */
+  /** Started by /api/trigger inside its windows as well as by GitHub's cron. */
   trigger: boolean;
   /** Not started by the schedule or the trigger; manual runs still show. Left out of the daily totals. */
   paused: boolean;
-  state: "done" | "partial" | "waiting" | "running" | "failed" | "paused" | "idle";
+  /** `missed`: nothing posted, no run left today and the first due time has passed (GitHub never started the slot, or every try stopped early). */
+  state: "done" | "partial" | "waiting" | "running" | "failed" | "paused" | "missed" | "idle";
   issueUrl: string | null;
   actionsUrl: string;
 };
@@ -306,14 +312,18 @@ function parseUploads(jobs: Job[]): UploadOutcome[] {
     });
 }
 
+/** A successful run shorter than this made no video: the guard job alone takes 10 to 20 s, the quickest real run 5 min. */
+const NOOP_MAX_SEC = 120;
+
 function toRunInfo(r: Run): RunInfo {
   const durationSec = r.status === "completed" ? Math.max(0, Math.round((Date.parse(r.updated_at) - Date.parse(r.created_at)) / 1000)) : null;
-  return { id: r.id, number: r.run_number, status: r.status, conclusion: r.conclusion, createdAt: r.created_at, url: r.html_url, event: r.event, durationSec };
+  const noop = r.conclusion === "success" && durationSec !== null && durationSec < NOOP_MAX_SEC;
+  return { id: r.id, number: r.run_number, status: r.status, conclusion: r.conclusion, createdAt: r.created_at, url: r.html_url, event: r.event, durationSec, noop };
 }
 
 export function runStats(runs: RunInfo[], today: string): RunStats {
   const isFailure = (r: RunInfo) => r.status === "completed" && r.conclusion !== "success" && r.conclusion !== "skipped" && r.conclusion !== "cancelled";
-  const done = runs.filter((r) => r.status === "completed" && r.conclusion !== "skipped" && r.conclusion !== "cancelled");
+  const done = runs.filter((r) => r.status === "completed" && !r.noop && r.conclusion !== "skipped" && r.conclusion !== "cancelled");
   const ok = done.filter((r) => r.conclusion === "success");
   const secs = ok.map((r) => r.durationSec).filter((s): s is number => s !== null).sort((a, b) => a - b);
   const todays = runs.filter((r) => r.createdAt.slice(0, 10) === today);
@@ -321,11 +331,13 @@ export function runStats(runs: RunInfo[], today: string): RunStats {
     completed: done.length,
     ok: ok.length,
     failed: done.length - ok.length,
+    checks: runs.filter((r) => r.noop).length,
     typicalSec: secs.length ? secs[Math.floor(secs.length / 2)] : null,
     today: {
-      total: todays.length,
+      total: todays.filter((r) => !r.noop).length,
       failed: todays.filter(isFailure).length,
       running: todays.filter((r) => r.status !== "completed").length,
+      checks: todays.filter((r) => r.noop).length,
     },
   };
 }
@@ -403,6 +415,7 @@ async function workflowInfo(
   else if (latest && latest.createdAt.slice(0, 10) === today && latest.conclusion === "failure") state = "failed";
   else if (todayPosted.length > 0) state = "partial";
   else if (slot) state = "waiting";
+  else if (def.dueIST[0] <= now) state = "missed";
 
   const issue = issues.find((i) => i.title.includes(`[${def.name}]`));
   return {

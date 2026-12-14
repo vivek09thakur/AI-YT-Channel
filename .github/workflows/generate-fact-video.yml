@@ -40,8 +40,17 @@ on:
         type: choice
         default: public
         options: [public, unlisted, private]
+      auto:
+        description: 'Behave like a scheduled slot (daily target + due-time guard applies). Set by the external trigger; leave off for a real manual run'
+        required: false
+        type: boolean
+        default: false
   schedule:
-    - cron: '7 6 * * *'   # 11:37 am IST, one fact video a day (the fact channel's midday upload between the 7 am / 3 pm NotebookLM shorts)
+    # One fact video a day, due 11:30 am IST: the fact channel's midday upload between the 7 am / 3 pm NotebookLM shorts.
+    # GitHub drops cron slots now and then (on 14 Dec the single 11:37 am slot never fired), so the slot is retried every
+    # 30 minutes until 1:07 pm; the guard job lets a retry work only while today's video is still missing. Cron times are
+    # UTC (IST minus 5:30). The dashboard's /api/trigger starts the same run every 15 min, 11:30 am to 1:30 pm, when this cron does not.
+    - cron: '7,37 6,7 * * *'   # 11:37 am, 12:07, 12:37 and 1:07 pm IST
 
 concurrency:
   group: fact-video
@@ -54,13 +63,36 @@ permissions:
 
 env:
   PYTHONUNBUFFERED: '1'
+  DAILY_TARGET: '1'   # scheduled videos per day (guard job)
+  DUE_UTC: '06:00'   # when the day's video is due (11:30 am IST); guard job
   FORMAT: short   # always a 1080x1920 Short (make_video.py --format landscape still exists for local use)
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 
 jobs:
+  # Daily target: a scheduled slot (or a run the external trigger dispatched with auto=true) only does work while today's
+  # video is still missing, judged from explainer.json on the videos branch AND today's runs of this workflow whose make
+  # job succeeded (the higher count wins), so a dropped or failed slot is picked up by the next retry and a second video
+  # is never made. Manual runs always go. Same job as in generate-notebooklm-short.yml.
+  guard:
+    name: Daily target reached?
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "manual run - go"; exit 0; fi
+          python pipeline/published_today.py --repo "${{ github.repository }}" --index explainer.json --max "${DAILY_TARGET:-1}" --due "$DUE_UTC"
+
   precheck:
     name: Pre-run check (cookies, upload accounts)
+    needs: guard
+    if: needs.guard.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -308,9 +340,10 @@ jobs:
 
   report:
     name: Report
-    needs: [precheck, make, publish, upload]
-    # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report
-    if: ${{ !cancelled() }}
+    needs: [guard, precheck, make, publish, upload]
+    # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report;
+    # not on a slot the guard skipped either
+    if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
