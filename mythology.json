@@ -1,5 +1,23 @@
 [
  {
+  "dir": "mythology/why-sita-asked-for-the-golden-deer-3",
+  "slug": "why-sita-asked-for-the-golden-deer",
+  "run": "3",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49300263941",
+  "title": "Why Sita asked for the golden deer in the forest",
+  "topic": "Why Sita Asked for the Golden Deer",
+  "duration": 51.34,
+  "voice": "en-US-BrianMultilingualNeural",
+  "cast": [
+   "Sita",
+   "Rama",
+   "Lakshmana",
+   "Maricha (Golden Deer)"
+  ],
+  "date": "2026-12-14",
+  "bytes": 21708937
+ },
+ {
   "dir": "mythology/why-hanuman-forgot-he-could-fly-2",
   "slug": "why-hanuman-forgot-he-could-fly",
   "run": "2",
