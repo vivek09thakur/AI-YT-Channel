@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-14 | **Why Shiva Drank the Deadly Cosmic Poison (Neelkanth)** | Why Shiva Drank Poison That Turned His Throat Blue | 0:52 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-shiva-drank-poison-that-turned-his-t-4/shorts.mp4) (6 MB) | [#4](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49262490612) |
 | 2026-12-14 | **Why Hanuman Forgot His Own Divine Powers** | Why Hanuman Forgot His Own Divine Powers | 0:50 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-hanuman-forgot-his-own-divine-powers-1/shorts.mp4) (6 MB) | [#1](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49196849353) |
 | 2026-12-13 | **Why Ganesha Circled His Parents** | Why Ganesha Circled His Parents to Win the Universe | 1:07 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-ganesha-circled-his-parents-to-win-t-148/shorts.mp4) (9 MB) | [#148](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49096930710) |
 | 2026-12-13 | **Why Krishna Stole the Butter He Already Owned** | Why Krishna Stole the Butter He Already Owned | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-krishna-stole-the-butter-he-already--147/landscape.mp4) (7 MB) | - | [#147](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49055144638) |
