@@ -29,7 +29,7 @@ const EDGE_STYLE: Record<EdgeKind, { stroke: string; type: Edge["type"]; sourceH
   writes: { stroke: "var(--color-leaf)", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
   calls: { stroke: "var(--color-slate)", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
   starts: { stroke: "var(--color-slate)", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
-  posts: { stroke: "var(--color-edge)", type: "smoothstep", sourceHandle: "out", targetHandle: "in" },
+  posts: { stroke: "var(--color-edge)", type: "default", sourceHandle: "out", targetHandle: "in" },
   feedback: { stroke: "var(--color-sindoor)", type: "default", sourceHandle: "back", targetHandle: "fb" },
   measures: { stroke: "var(--color-sky)", type: "default", sourceHandle: "back", targetHandle: "fb" },
 };

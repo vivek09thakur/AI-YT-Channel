@@ -27,8 +27,8 @@ const inert = { draggable: false, selectable: false, focusable: false, connectab
 const FIT: FitViewOptions = { padding: "6%", maxZoom: 1 };
 const solid = { style: { stroke: "var(--color-edge)" } };
 const missing = { style: { stroke: "var(--color-sindoor)" } };
-// Bends sit midway in each gap, the same as the wiring page.
-const step = { type: "smoothstep", pathOptions: { borderRadius: 12 } } as const;
+// Curved edges, the same line the wiring page draws.
+const curve = { type: "default" } as const;
 
 function stack(n: number, h: number) {
   return n ? n * h + (n - 1) * GAP : 0;
@@ -96,7 +96,7 @@ function BoardInner({ overview }: { overview: Overview }) {
       const wy = top + (h - stack(wfs.length, WF_H)) / 2;
       wfs.forEach((wf, i) => {
         nodes.push({ id: `wf:${wf.id}`, type: "workflow", position: { x: WF_X, y: wy + i * (WF_H + GAP) }, data: { wf }, draggable: false });
-        edges.push({ id: `e:wf:${wf.id}`, source: `wf:${wf.id}`, target: pill, ...step, ...(ok ? solid : missing) });
+        edges.push({ id: `e:wf:${wf.id}`, source: `wf:${wf.id}`, target: pill, ...curve, ...(ok ? solid : missing) });
       });
 
       const sy = top + (h - stack(slots.length, ACC_H)) / 2;
@@ -105,11 +105,11 @@ function BoardInner({ overview }: { overview: Overview }) {
         if ("acc" in slot) {
           const id = `acc:${slot.acc.key}`;
           nodes.push({ id, type: "account", position: { x: ACC_X, y }, data: { acc: slot.acc }, draggable: false });
-          edges.push({ id: `e:${pill}:${id}`, source: pill, target: id, ...step, ...solid });
+          edges.push({ id: `e:${pill}:${id}`, source: pill, target: id, ...curve, ...solid });
         } else {
           const id = `ghost:${slot.ghost}@${group}`;
           nodes.push({ id, type: "ghost", position: { x: ACC_X, y }, data: { platform: slot.ghost, lane: wfs[0]?.lane ?? group }, ...inert });
-          edges.push({ id: `e:${pill}:${id}`, source: pill, target: id, ...step, ...missing });
+          edges.push({ id: `e:${pill}:${id}`, source: pill, target: id, ...curve, ...missing });
         }
       });
 
@@ -121,7 +121,7 @@ function BoardInner({ overview }: { overview: Overview }) {
       const h = LANE_PAD * 2 + stack(list.length, ACC_H);
       nodes.push({ id: "lane:shared", type: "lane", position: { x: WF_X, y: top + h / 2 - 20 }, data: { word: "Every group", hint: "_FOR is empty or all: gets the videos of every workflow." }, ...inert });
       placeAccounts(list, top, h);
-      for (const acc of list) for (const group of GROUPS) if (nodes.some((n) => n.id === `grp:${group}`)) edges.push({ id: `e:grp:${group}:acc:${acc.key}`, source: `grp:${group}`, target: `acc:${acc.key}`, ...step, ...solid });
+      for (const acc of list) for (const group of GROUPS) if (nodes.some((n) => n.id === `grp:${group}`)) edges.push({ id: `e:grp:${group}:acc:${acc.key}`, source: `grp:${group}`, target: `acc:${acc.key}`, ...curve, ...solid });
       top += h;
     }
 
