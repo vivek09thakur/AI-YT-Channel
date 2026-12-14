@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """Pick the next topic for the NotebookLM short, looking at what was published before.
 
-usage: pick_topic.py --topics pipeline/notebooklm/topics.json [--genre auto|science|...] [--used nlm.json]
+usage: pick_topic.py --topics pipeline/notebooklm/topics.json [--genre auto|science|...|pokemon|ben10|mcu] [--used nlm.json]
                      [--provider auto --model X] [--topic "override"] [--feedback notes/nlm.md]
 
 Like pick_story.py / pick_fact.py: the published index (nlm.json from the videos branch, newest first) is shown to an
-LLM, which returns one fresh, specific explainer topic. Genre mix follows the channel's numbers (WEIGHT): physics,
-space and everyday science most of the time, technology / ai at most one in five and never right after one went out
-(RARE). --feedback is the audience-notes file the Maintain workflow writes from YouTube analytics; it goes into the
-prompt as is. The reply is checked (not a repeat or near-repeat of a published title, sensible length, known genre,
-rare-genre rule) and retried with the problems listed, up to --attempts times.
+LLM, which returns one fresh, specific explainer topic. Two lanes alternate: a science short (physics, space and
+everyday science most of the time, technology / ai at most one in five and never right after one went out: RARE,
+WEIGHT) and a pop-culture short (POP: pokemon, ben10, mcu, rotating so the same franchise never comes twice in a row).
+Which lane is next follows the newest published entry: after a science short comes a pop-culture one and the other way
+round (next_genre). --feedback is the audience-notes file the Maintain workflow writes from YouTube analytics; it goes
+into the prompt as is. The reply is checked (not a repeat or near-repeat of a published title, sensible length, known
+genre, lane and rare-genre rules) and retried with the problems listed, up to --attempts times.
 
 Fallback: when no LLM key is set, or every provider fails, a weighted-random unpublished topic from topics.json is used
 (when a genre is exhausted the least recently published topic of that genre is reused), so the workflow never stops on
-the topic step. --topic skips all of this; --genre forces one genre (also past the rare-genre rule).
+the topic step. --topic skips all of this; --genre forces one genre (also past the lane and rare-genre rules).
 
 Writes genre / topic / slug / picked to $GITHUB_OUTPUT (when set) and prints them.
 """
@@ -23,12 +25,25 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-GENRES = ['science', 'technology', 'ai', 'space', 'physics']
-# how often each genre should come up when the pick is automatic. From the channel's own numbers: physics / space /
+SCIENCE = ('science', 'technology', 'ai', 'space', 'physics')
+POP = ('pokemon', 'ben10', 'mcu')   # the pop-culture lane; one of these every other short, rotating
+GENRES = [*SCIENCE, *POP]
+# how often each science genre should come up when the pick is automatic. From the channel's own numbers: physics / space /
 # everyday-body science Shorts (re-entry 1150 views, lightning 916, bike gears 405, soap bubbles 405) against ai /
 # technology ones (AI voice clone 3, AI typing 1, wireless charging 14, GPS 22, e-ink 26)
 WEIGHT = {'physics': 3, 'space': 3, 'science': 3, 'technology': 1, 'ai': 1}
 RARE = ('technology', 'ai')  # at most one of these in five, and never when one just went out
+# what a pop-culture topic has to be, per franchise (goes into the prompt when that genre is requested)
+POP_RULES = {
+    'pokemon': 'Pokemon: a specific, verifiable fact from the games, the anime or the Pokedex lore (a mechanic, an origin, '
+               'a design inspiration, a record or a number) that fans wonder about, e.g. "Why Ash\'s Pikachu never evolved"',
+    'ben10': 'Ben 10 (the original series, Alien Force, Ultimate Alien, Omniverse or the 2016 reboot): how the Omnitrix or one of '
+             'the aliens works, a species and its home world, an origin, a rule of that world, e.g. "How the Omnitrix picks an alien"',
+    'mcu': 'the Marvel Cinematic Universe (the films and Disney+ series): how a power, object or rule of that universe works, an '
+           'origin, a timeline or production fact, e.g. "Why Thanos needed all six Infinity Stones"',
+}
+POP_COMMON = ('Only what the official games, films, series or guides actually show or say: no leaks, rumours or fan theories, '
+              'nothing released in the last six months, nothing that only matters as a spoiler.')
 STOP = {'the', 'a', 'an', 'of', 'in', 'on', 'to', 'and', 'or', 'is', 'are', 'how', 'why', 'what', 'does', 'do', 'it',
         'its', 'we', 'you', 'your', 'our', 'with', 'for', 'from', 'that', 'this', 'can', 'be'}
 SYSTEM = ('You plan topics for a faceless YouTube Shorts channel of 45-60-second explainers (question hook, clear answer, '
@@ -106,6 +121,20 @@ def rare_blocked(used, n=4):
     return any(str(e.get('genre', '')).lower() in RARE for e in used[:n])
 
 
+def next_genre(used, rnd=random):
+    """The lane rule for an automatic pick: '' = a science short (the LLM / list chooses among SCIENCE), or the pop genre
+    to make now. After a pop-culture short comes a science one and after anything else a pop-culture one, rotating the
+    franchise so the one that just went out is not repeated. First short ever: a coin flip."""
+    genres = [str(e.get('genre', '')).lower() for e in used]
+    if not genres:
+        if rnd.random() < 0.5:
+            return ''
+    elif genres[0] in POP:
+        return ''
+    last_pop = next((g for g in genres if g in POP), None)
+    return rnd.choice([g for g in POP if g != last_pop])
+
+
 def check(ans, used, want_genre):
     problems = []
     topic = ' '.join(str(ans.get('topic') or '').split())
@@ -126,6 +155,8 @@ def check(ans, used, want_genre):
         problems.append(f'genre must be one of {", ".join(GENRES)}')
     elif want_genre and genre != want_genre:
         problems.append(f'genre must be {want_genre}')
+    elif not want_genre and genre in POP:
+        problems.append(f'this one is a science short: genre must be one of {", ".join(SCIENCE)}')
     elif not want_genre and genre in RARE and rare_blocked(used):
         problems.append('technology / ai went out recently and gets few views here: pick physics, space or science')
     return problems
@@ -145,9 +176,15 @@ def pick_with_llm(used, want_genre, provider, model, attempts, feedback_file='')
     provider = 'gemini' if provider in ('', 'auto') else provider
     model = model or DEFAULT_MODEL.get(provider, '')
     blocked = not want_genre and rare_blocked(used)
+    if want_genre in POP:
+        genre_line = f'Requested genre for this one: {want_genre}. The topic must be about {POP_RULES[want_genre]}. {POP_COMMON}\n'
+    elif want_genre:
+        genre_line = f'Requested genre for this one: {want_genre}\n'
+    else:
+        genre_line = ''
     prompt = PROMPT.format(history='\n'.join(history_lines(used)) or '- (nothing yet - this is the first short)',
-                           genres=', '.join(GENRES),
-                           genre=f'Requested genre for this one: {want_genre}\n' if want_genre else '',
+                           genres=', '.join(GENRES if want_genre else SCIENCE),
+                           genre=genre_line,
                            feedback=feedback.block(feedback_file, 'picking the topic'),
                            rare_rule='; one of them went out recently, so NOT technology or ai this time' if blocked else '',
                            genre_rule=f' (overridden: use {want_genre})' if want_genre else '')
@@ -179,7 +216,7 @@ def pick_from_list(topics, used, want_genre):
     if want_genre:
         genre = want_genre
     else:
-        names = sorted(g for g in topics if not (g in RARE and rare_blocked(used)))
+        names = sorted(g for g in topics if g in SCIENCE and not (g in RARE and rare_blocked(used)))
         genre = random.choices(names, weights=[WEIGHT.get(g, 1) for g in names])[0]
     pool = topics[genre]
     fresh = [t for t in pool if slugify(t) not in used_rank]
@@ -210,6 +247,9 @@ def main():
     if a.topic.strip():
         out = {'genre': want_genre or 'custom', 'topic': a.topic.strip(), 'picked': 'override'}
     else:
+        if not want_genre:
+            want_genre = next_genre(used)
+            print(f"lane: {want_genre or 'science'} (newest published: {used[0].get('genre', '?') if used else 'nothing yet'})")
         out = (pick_with_llm(used, want_genre, a.provider, a.model, a.attempts, a.feedback)
                or pick_from_list(topics, used, want_genre))
 

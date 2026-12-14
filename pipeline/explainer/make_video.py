@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """make_video.py --topic "..." [--format landscape|short] [--out DIR] [--voice en-US-ChristopherNeural] [--fps 30] [--fresh]
-              [--avoid avoid.txt] [--feedback feedback.md]
+              [--avoid avoid.txt] [--index explainer.json] [--genre auto|science|pokemon|ben10|mcu] [--feedback feedback.md]
 
 Kurzgesagt-style explainer video, free end to end, 45-60 s (60-69 s Shorts on this channel got a median 108 views, 80 s+
 ones 38). Runs the phases of the vendored video-skill
@@ -10,12 +10,16 @@ the skill prescribes (PROGRESS.md, script.md, storyboard.md, design-spec.md). Th
 out: narration with edge-tts and a render (per-scene SVG from the design phase, animated deterministically from
 data-enter / data-at / data-loop attributes, screenshotted frame by frame with Playwright Chromium, muxed with ffmpeg).
 
+Without --topic Meta AI picks one. Two lanes alternate, read from the newest entry of --index (explainer.json on the videos
+branch): after a science fact comes a pop-culture one (Pokemon, Ben 10 or the MCU, rotating so the same franchise is not
+repeated) and the other way round; --genre forces a lane. The genre goes into meta.json for the index and the hashtags.
+
 Outputs in --out: final.mp4, thumb.jpg, meta.json (title / description / hashtags for upload-video.yml) + the design package.
 Phase outputs are cached as JSON in the output folder; --fresh redoes the LLM phases. --feedback is the audience-notes
 file the Maintain workflow writes from YouTube analytics; it goes into the topic pick and the script prompt.
 Needs: ffmpeg, pip install -r pipeline/requirements.txt playwright && playwright install chromium.
 """
-import argparse, html, json, math, os, re, subprocess, sys, time, urllib.request
+import argparse, html, json, math, os, random, re, subprocess, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -29,6 +33,18 @@ POPPINS = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bo
 SR = 48000
 CTA = 'Subscribe and follow us for more.'
 VOICE_RATE = '+4%'  # brisk explainer pace; -4% felt slow and viewers dropped off
+
+# the pop-culture lane: what a topic of each franchise has to be (goes into the topic prompt)
+POP = {
+    'pokemon': 'Pokemon (the games, the anime, the Pokedex lore): a mechanic, an origin, a design inspiration, a record or a '
+               'number that fans wonder about, e.g. "Why did Ash\'s Pikachu never evolve?"',
+    'ben10': 'Ben 10 (the original series, Alien Force, Ultimate Alien, Omniverse or the 2016 reboot): how the Omnitrix or one of '
+             'the aliens works, a species and its home world, an origin, a rule of that world, e.g. "How does the Omnitrix pick an alien?"',
+    'mcu': 'the Marvel Cinematic Universe (the films and Disney+ series): how a power, object or rule of that universe works, an '
+           'origin, a timeline or production fact, e.g. "Why did Thanos need all six Infinity Stones?"',
+}
+POP_COMMON = ('Only what the official games, films, series or guides actually show or say: no leaks, rumours or fan theories, '
+              'nothing released in the last six months, nothing that only matters as a spoiler.')
 
 # canvas presets; the SVG prompts, the caption box and the renderer all read from FMT
 FORMATS = {
@@ -643,27 +659,48 @@ def render(script, sb, timing, out, fps):
 
 # ----------------------------------------------------------------------------- Main
 
-def write_meta(out, topic, script, timing, fmt, voice):
+def write_meta(out, topic, script, timing, fmt, voice, genre='science'):
     """meta.json in the shape pipeline/notebooklm/upload_youtube.py / upload_instagram.py read: one short line + hashtags."""
     line = social.one_liner(script.get('one_liner'), script['title'])
     topic_tags = social.tags(script.get('hashtags')) or social.topic_tags(topic)
-    meta = {'title': script['title'][:100], 'topic': topic, **social.captions(line, topic_tags, 'facts', kind=fmt), 'summary': script['core_message'].strip(),
+    niche = genre if genre in social.TRENDING else 'facts'
+    meta = {'title': script['title'][:100], 'topic': topic, 'genre': genre, **social.captions(line, topic_tags, niche, kind=fmt), 'summary': script['core_message'].strip(),
             'category': 'education', 'format': fmt, 'duration': timing['total'], 'voice': voice, 'generator': 'explainer (video-skill + Meta AI)',
             'scenes': [{'id': s['id'], 'title': s['title'], 'narration': s['narration']} for s in script['scenes']]}
     (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
     return meta
 
 
-def pick_topic(avoid, notes=''):
+def next_genre(entries, rnd=random):
+    """The lane rule for an automatic pick, from the index (newest first): after a pop-culture fact comes a science one,
+    after anything else (science, or the old entries without a genre) a pop-culture one, rotating the franchise so the one
+    that just went out is not repeated. First video ever: a coin flip."""
+    genres = [str(e.get('genre', '')).lower() for e in entries if isinstance(e, dict)]
+    if not genres:
+        if rnd.random() < 0.5:
+            return 'science'
+    elif genres[0] in POP:
+        return 'science'
+    last_pop = next((g for g in genres if g in POP), None)
+    return rnd.choice([g for g in POP if g != last_pop])
+
+
+def pick_topic(avoid, notes='', genre='science'):
     """Ask Meta AI for a fresh curiosity question when no --topic was given. `avoid` = titles/topics already made."""
-    print('Phase 1: picking a topic', flush=True)
+    print(f'Phase 1: picking a topic ({genre})', flush=True)
     system = skill_system()
+    if genre in POP:
+        what = (f'Propose ONE new topic: a "why" or "how" question about {POP[genre]} The question must be one fans actually '
+                'ask, have a clear answer with something visible to show (a power in action, a device, a transformation, a '
+                f'comparison of sizes or numbers), and be fully explained in 130 words with simple diagrams. {POP_COMMON} ')
+    else:
+        what = ('Propose ONE new topic: a "why" or "how" question about physics, space, nature or the human body that a curious person '
+                'actually wonders about, has a clear surprising answer with something visible happening (a thing moving, breaking, '
+                'glowing, falling), and can be fully explained in 130 words with simple diagrams. Not software, apps, AI or gadget '
+                'features: those got a fraction of the views on this channel. ')
     user = ('Phase 1 requirements: the channel posts 45 to 60 second Kurzgesagt-style explainers for a general YouTube audience. '
-            'Propose ONE new topic: a "why" or "how" question about physics, space, nature or the human body that a curious person '
-            'actually wonders about, has a clear surprising answer with something visible happening (a thing moving, breaking, '
-            'glowing, falling), and can be fully explained in 130 words with simple diagrams. Not software, apps, AI or gadget '
-            'features: those got a fraction of the views on this channel. '
-            'Not already covered: ' + ('; '.join(avoid[-60:]) if avoid else 'nothing yet') + '. '
+            + what
+            + 'Not already covered: ' + ('; '.join(avoid[-60:]) if avoid else 'nothing yet') + '. '
             + (notes + ' ' if notes else '')
             + 'Return a JSON object {"topic": "the question, max 70 characters", "why": "one sentence on why it hooks viewers"}.')
     taken = {re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip() for t in avoid}
@@ -683,8 +720,11 @@ def pick_topic(avoid, notes=''):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--topic', default='', help='the question to explain; empty = Meta AI picks one (see --avoid)')
+    ap.add_argument('--topic', default='', help='the question to explain; empty = Meta AI picks one (see --avoid, --genre)')
     ap.add_argument('--avoid', default=None, help='text file, one earlier title/topic per line, not to be picked again')
+    ap.add_argument('--index', default=None, help='explainer.json from the videos branch (newest first); decides the lane when --genre is auto')
+    ap.add_argument('--genre', choices=['auto', 'science', *POP], default='auto',
+                    help='lane for the automatic pick: auto = alternate science and pop culture by the index (default)')
     ap.add_argument('--feedback', default='', help='audience-notes file from the Maintain workflow (notes/nlm.md)')
     ap.add_argument('--out', default=None)
     ap.add_argument('--voice', default='en-US-ChristopherNeural')
@@ -695,9 +735,22 @@ def main():
     a = ap.parse_args()
     set_format(a.format)
     notes = feedback.block(a.feedback, 'choosing the topic, its length and its hook')
+    genre = a.genre
     if not a.topic.strip():
         avoid = [l.strip() for l in Path(a.avoid).read_text(encoding='utf-8').splitlines() if l.strip()] if a.avoid and Path(a.avoid).is_file() else []
-        a.topic = pick_topic(avoid, notes)
+        if genre == 'auto':
+            entries = []
+            if a.index and Path(a.index).is_file():
+                try:
+                    entries = json.loads(Path(a.index).read_text(encoding='utf-8'))
+                except ValueError:
+                    pass
+            genre = next_genre(entries if isinstance(entries, list) else [])
+            newest = next((e.get('genre') or 'science' for e in entries if isinstance(e, dict)), 'none')
+            print(f'  lane: {genre} (newest published: {newest})', flush=True)
+        a.topic = pick_topic(avoid, notes, genre)
+    elif genre == 'auto':
+        genre = 'custom'
     slug = re.sub(r'[^a-z0-9]+', '-', a.topic.lower()).strip('-')[:50] + ('-short' if a.format == 'short' else '')
     out = Path(a.out) if a.out else Path('explainer-out') / slug
     out.mkdir(parents=True, exist_ok=True)
@@ -715,12 +768,12 @@ def main():
     timing = make_voice(script, a.voice, out)
     print(f"  voice: {timing['total']:.1f}s, {a.voice}")
     write_progress(out, a.topic, script, design, rev, timing)
-    write_meta(out, a.topic, script, timing, a.format, a.voice)
+    write_meta(out, a.topic, script, timing, a.format, a.voice, genre)
     if not a.no_render:
         render(script, sb, timing, out, a.fps)
     if gh := os.environ.get('GITHUB_OUTPUT'):
         with open(gh, 'a', encoding='utf-8') as f:
-            f.write(f"slug={slug}\ntitle={script['title']}\ntopic={a.topic}\nduration={timing['total']:.1f}\n")
+            f.write(f"slug={slug}\ntitle={script['title']}\ntopic={a.topic}\ngenre={genre}\nduration={timing['total']:.1f}\n")
 
 
 if __name__ == '__main__':

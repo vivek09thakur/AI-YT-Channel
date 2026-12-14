@@ -17,6 +17,18 @@ TRENDING = {
                   '#factoftheday', '#knowledge', '#learning', '#education', '#mindblown', '#explained', '#curiosity', '#howitworks',
                   '#humanbody', '#psychology', '#brain', '#nature', '#space', '#stem', '#educational', '#animation', '#explainer',
                   '#explore', '#viral', '#trending', '#fyp', '#learnsomethingnew'],
+    'pokemon':   ['#pokemon', '#pokemonfacts', '#pikachu', '#pokemoncommunity', '#pokemontrivia', '#pokedex', '#pokemonlore',
+                  '#pokemonanime', '#pokemongo', '#pokemoncards', '#pokemontcg', '#nintendo', '#charizard', '#eevee', '#anime',
+                  '#gaming', '#gamingfacts', '#didyouknow', '#facts', '#explained', '#nostalgia', '#90skids', '#animation',
+                  '#explainer', '#explore', '#viral', '#trending', '#fyp', '#funfacts'],
+    'ben10':     ['#ben10', '#omnitrix', '#ben10facts', '#cartoonnetwork', '#ben10aliens', '#alienforce', '#ultimatealien',
+                  '#omniverse', '#fourarms', '#heatblast', '#alienx', '#vilgax', '#cartoon', '#cartoonfacts', '#animation',
+                  '#2000skids', '#nostalgia', '#childhood', '#didyouknow', '#facts', '#explained', '#trivia', '#explainer',
+                  '#cartoons', '#explore', '#viral', '#trending', '#fyp', '#funfacts'],
+    'mcu':       ['#marvel', '#mcu', '#avengers', '#marvelfacts', '#marvelstudios', '#ironman', '#spiderman', '#thor', '#captainamerica',
+                  '#thanos', '#infinitystones', '#doctorstrange', '#marveltrivia', '#mcufacts', '#marvelcomics', '#superhero',
+                  '#superheroes', '#movies', '#moviefacts', '#didyouknow', '#facts', '#explained', '#animation', '#explainer',
+                  '#explore', '#viral', '#trending', '#fyp', '#funfacts'],
 }
 
 STOP = {'the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'is', 'are', 'was', 'were', 'be', 'that', 'this',

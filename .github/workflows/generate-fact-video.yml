@@ -10,8 +10,9 @@ name: Generate - Fact video (Meta AI)
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
 # Test them first with "Check - Quotas and Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
 # "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel. Scheduled once a day (late morning,
-# between the two NotebookLM shorts, retried through the afternoon if missed): the make job picks its own fact, avoiding
-# explainer.json on the videos branch and guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
+# between the two NotebookLM shorts, retried through the afternoon if missed): the make job picks its own fact, alternating
+# a science one with a pop-culture one (Pokemon / Ben 10 / MCU in rotation, read from explainer.json on the videos branch),
+# avoiding what is already there and guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
 #
 # Rough timing on ubuntu-latest: endpoint + browser install 2 min, 13 Meta AI prompts 6-8 min, voice 1 min, render 5-8 min.
 
@@ -22,6 +23,12 @@ on:
         description: 'Fact to explain, e.g. "Why doesn''t the Moon fall to Earth?" (empty = Meta AI picks a fresh one)'
         required: false
         type: string
+      genre:
+        description: 'Lane for an auto-picked topic: auto = alternate a science fact with a pop-culture one (pokemon / ben10 / mcu in rotation)'
+        required: true
+        type: choice
+        default: auto
+        options: [auto, science, pokemon, ben10, mcu]
       voice:
         description: 'Neural voice (Christopher = deep male default, Eric / Thomas also deep)'
         required: true
@@ -72,6 +79,7 @@ env:
   DAILY_TARGET: '1'   # scheduled videos per day (guard job)
   DUE_UTC: '06:00'   # when the day's video is due (11:30 am IST); guard job
   FORMAT: short   # always a 1080x1920 Short (make_video.py --format landscape still exists for local use)
+  GENRE: ${{ inputs.genre || 'auto' }}
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 
@@ -191,6 +199,7 @@ jobs:
       slug: ${{ steps.video.outputs.slug }}
       title: ${{ steps.video.outputs.title }}
       topic: ${{ steps.video.outputs.topic }}
+      genre: ${{ steps.video.outputs.genre }}
       duration: ${{ steps.video.outputs.duration }}
     env:
       META_AI_DATR: ${{ secrets.META_AI_DATR }}
@@ -231,6 +240,7 @@ jobs:
 
       - name: Earlier topics (so an auto-picked topic is new)
         run: |
+          # explainer.json also decides the lane of an auto pick (science after pop culture and the other way round); absent on the first run
           curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/videos/explainer.json" -o explainer.json \
             && python -c "import json; [print(e.get('topic') or e['title']) for e in json.load(open('explainer.json'))]" > avoid.txt \
             || : > avoid.txt
@@ -244,7 +254,8 @@ jobs:
         env:
           TOPIC: ${{ inputs.topic }}
         run: |
-          python pipeline/explainer/make_video.py --topic "$TOPIC" --avoid avoid.txt --feedback feedback.md --format "$FORMAT" --voice "$VOICE" --out work
+          python pipeline/explainer/make_video.py --topic "$TOPIC" --genre "$GENRE" --index explainer.json --avoid avoid.txt \
+            --feedback feedback.md --format "$FORMAT" --voice "$VOICE" --out work
           ls -la work
           ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/final.mp4
 
@@ -318,7 +329,7 @@ jobs:
           {
             echo "## Fact video ready: ${{ needs.make.outputs.title }}"
             echo
-            echo "- topic: ${{ needs.make.outputs.topic }}"
+            echo "- topic: ${{ needs.make.outputs.topic }} (${{ needs.make.outputs.genre }})"
             echo "- format: $FORMAT, ${{ needs.make.outputs.duration }} s, voice $VOICE"
             echo "- download: [$dir/final.mp4]($raw/final.mp4)"
             echo "- all fact videos: https://github.com/${{ github.repository }}/blob/videos/explainer/README.md"

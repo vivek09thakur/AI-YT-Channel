@@ -35,7 +35,7 @@ def main():
             shutil.copy2(src / f, dst / f)
     meta = json.loads((src / 'meta.json').read_text(encoding='utf-8')) if (src / 'meta.json').exists() else {}
     entry = {'dir': f'explainer/{name}', 'slug': a.slug, 'run': a.run, 'run_url': a.run_url, 'title': meta.get('title', a.slug),
-             'topic': meta.get('topic', ''), 'format': meta.get('format', ''), 'duration': meta.get('duration', 0), 'voice': meta.get('voice', ''),
+             'topic': meta.get('topic', ''), 'genre': meta.get('genre', ''), 'format': meta.get('format', ''), 'duration': meta.get('duration', 0), 'voice': meta.get('voice', ''),
              'date': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'),
              'bytes': (dst / 'final.mp4').stat().st_size if (dst / 'final.mp4').exists() else 0}
     idx = root / 'explainer.json'
@@ -46,10 +46,10 @@ def main():
 
     raw = f'https://github.com/{a.repo}/raw/{a.branch}'
     md = ['# Explainer videos', '', 'Newest first. Kurzgesagt-style animated explainers (video-skill + Meta AI), 1920x1080 or 1080x1920 for `short`.', '',
-          '| Date | Title | Format | Length | Video | Run |', '|---|---|---|---|---|---|']
+          '| Date | Title | Genre | Format | Length | Video | Run |', '|---|---|---|---|---|---|---|']
     for e in entries:
         t = e['title'].replace('|', '\\|')
-        md.append(f"| {e['date']} | **{t}** | {e.get('format') or '-'} | {fmt_dur(e['duration'] or 0)} | "
+        md.append(f"| {e['date']} | **{t}** | {e.get('genre') or '-'} | {e.get('format') or '-'} | {fmt_dur(e['duration'] or 0)} | "
                   f"[download]({raw}/{e['dir']}/final.mp4) ({e['bytes'] / 1e6:.0f} MB) | [#{e['run']}]({e['run_url']}) |")
     (root / 'explainer' / 'README.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
     (root / '.nojekyll').write_text('', encoding='utf-8')

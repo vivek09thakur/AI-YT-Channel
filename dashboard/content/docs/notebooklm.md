@@ -2,10 +2,13 @@
 
 Twice a day (due 7:00 am and 3:00 pm IST, tried every 15 to 30 minutes until published, until 11:00 am / 6:00 pm) or by hand, this workflow:
 
-- asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`): physics, space and everyday
+- asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`). Two lanes alternate: after a
+  science short comes a pop-culture one and the other way round. Science lane: physics, space and everyday
   science get most slots (on this channel they got 10-50x the views), technology and ai at most one in five and never
-  when one of them went out in the last four; with no LLM key it picks a random unused topic from `topics.json` with the
-  same weights. Once the Maintain workflow has written `notes/nlm.md` on the `videos` branch (see
+  when one of them went out in the last four. Pop-culture lane: a "why / how" question about Pokemon, Ben 10 or the MCU
+  (random, never the franchise that just went out; only what the official games, films and series show, nothing from the
+  last six months). With no LLM key it picks a random unused topic from `topics.json` with the
+  same rules. Once the Maintain workflow has written `notes/nlm.md` on the `videos` branch (see
   [Audience feedback](/docs/feedback)) the notes go into the same prompt, and the log says `audience notes: N lines`
 - lets NotebookLM research it on the web
 - makes NotebookLM's own ~60 s vertical "short" (9:16, fixed look): question hook, clear explanation, "subscribe and follow us" line
@@ -218,7 +221,7 @@ Actions tab > **Generate - NotebookLM fact short** > Run workflow.
 
 | Input | Default | Values |
 |---|---|---|
-| genre | auto | science, technology, ai, space, physics (auto = the LLM rotates them) |
+| genre | auto | science, technology, ai, space, physics, pokemon, ben10, mcu (auto = alternate a science genre and a pop-culture one) |
 | topic | empty | exact topic instead of the LLM pick |
 | research_mode | fast | fast, deep |
 | format | short | short = NotebookLM's own ~60 s vertical (fixed style, uploaded as it is); brief (~1 min), explainer (~2 min) and cinematic (Veo footage) are made 16:9 and re-framed to a 9:16 Short |

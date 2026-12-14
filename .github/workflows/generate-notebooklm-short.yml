@@ -1,8 +1,9 @@
 name: Generate - NotebookLM fact short
 
-# Fully automatic: an LLM looks at the shorts already on the videos branch (nlm.json) and picks a fresh topic, mostly
-# physics / space / everyday science (technology and ai at most one in five: they got a fraction of the views; falls back
-# to a random unpublished topic from pipeline/notebooklm/topics.json when no LLM key is set), lets NotebookLM research
+# Fully automatic: an LLM looks at the shorts already on the videos branch (nlm.json) and picks a fresh topic, alternating
+# a science short (mostly physics / space / everyday science; technology and ai at most one in five: they got a fraction
+# of the views) with a pop-culture one (Pokemon, Ben 10 or the MCU, rotating; falls back to a random unpublished topic
+# from pipeline/notebooklm/topics.json when no LLM key is set), lets NotebookLM research
 # it on the web, generates a Video Overview and publishes it to the videos branch under nlm/. Default format: NotebookLM's
 # own vertical "short" (~60 s, 9:16, fixed look, uploaded as it is). The 16:9 formats (brief / explainer / cinematic)
 # are still available by hand: a brief in a hand-drawn stick-figure style is laid into a 9:16 whiteboard canvas with
@@ -34,11 +35,11 @@ on:
   workflow_dispatch:
     inputs:
       genre:
-        description: 'Topic pool for the pick (auto = the LLM rotates genres)'
+        description: 'Topic pool for the pick (auto = alternate a science short with a pop-culture one: pokemon / ben10 / mcu in rotation)'
         required: true
         type: choice
         default: auto
-        options: [auto, science, technology, ai, space, physics]
+        options: [auto, science, technology, ai, space, physics, pokemon, ben10, mcu]
       topic:
         description: 'Exact topic to use instead of letting the LLM pick one (optional)'
         required: false
