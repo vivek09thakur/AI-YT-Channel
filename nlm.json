@@ -1,5 +1,18 @@
 [
  {
+  "dir": "nlm/why-a-spinning-coin-rattles-faster-right-4",
+  "slug": "why-a-spinning-coin-rattles-faster-right",
+  "run": "4",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49257077454",
+  "title": "Why does a spinning coin rattle faster before it stops?",
+  "topic": "Why a spinning coin rattles faster right before it stops",
+  "genre": "physics",
+  "format": "brief",
+  "duration": 62.530998,
+  "date": "2026-12-14",
+  "reel_bytes": 3380804
+ },
+ {
   "dir": "nlm/how-a-thermos-keeps-drinks-hot-and-cold-1",
   "slug": "how-a-thermos-keeps-drinks-hot-and-cold",
   "run": "1",
