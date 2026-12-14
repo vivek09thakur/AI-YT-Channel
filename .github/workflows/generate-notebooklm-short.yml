@@ -3,11 +3,12 @@ name: Generate - NotebookLM fact short
 # Fully automatic: an LLM looks at the shorts already on the videos branch (nlm.json) and picks a fresh topic, mostly
 # physics / space / everyday science (technology and ai at most one in five: they got a fraction of the views; falls back
 # to a random unpublished topic from pipeline/notebooklm/topics.json when no LLM key is set), lets NotebookLM research
-# it on the web, generates a Video Overview and publishes it to the videos branch under nlm/. Default look: a 16:9
-# "brief" in a hand-drawn stick-figure style (NotebookLM's own vertical "short" format cannot be styled), laid into a
-# 9:16 whiteboard canvas with the hook question above it (pipeline/notebooklm/reframe_vertical.py) and uploaded as a
-# YouTube Short + Instagram reel. Every upload is a Short: a 16:9 video is always re-framed (the 16:9 uploads got 2-5
-# views a video against 60+ for Shorts, so the switch to upload them as they were is gone). The audience notes the
+# it on the web, generates a Video Overview and publishes it to the videos branch under nlm/. Default format: NotebookLM's
+# own vertical "short" (~60 s, 9:16, fixed look, uploaded as it is). The 16:9 formats (brief / explainer / cinematic)
+# are still available by hand: a brief in a hand-drawn stick-figure style is laid into a 9:16 whiteboard canvas with
+# the hook question above it (pipeline/notebooklm/reframe_vertical.py). Every upload is a Short: a 16:9 video is always
+# re-framed (the 16:9 uploads got 2-5 views a video against 60+ for Shorts, so the switch to upload them as they were
+# is gone) and uploaded as a YouTube Short + Instagram reel. The audience notes the
 # Maintain workflow writes (notes/nlm.md on the videos branch) go into
 # the topic pick. Independent of the other workflows: own scripts (pipeline/notebooklm/), own index (nlm.json), own folder.
 # Jobs: precheck (token present + works, quota, leftover notebooks) -> make -> publish -> upload (reusable workflow
@@ -49,11 +50,11 @@ on:
         default: fast
         options: [fast, deep]
       format:
-        description: 'Video Overview format: brief (~1 min) / explainer (~2 min) / cinematic (Veo footage) are made 16:9 and re-framed to a 9:16 Short; short = NotebookLM''s own ~60 s vertical, fixed style'
+        description: 'Video Overview format: short (default) = NotebookLM''s own ~60 s vertical, fixed style; brief (~1 min) / explainer (~2 min) / cinematic (Veo footage) are made 16:9 and re-framed to a 9:16 Short'
         required: true
         type: choice
-        default: brief
-        options: [brief, explainer, short, cinematic]
+        default: short
+        options: [short, brief, explainer, cinematic]
       style:
         description: 'Visual style (brief / explainer only; custom = the style_prompt below, stick figures by default; ignored for short / cinematic)'
         required: true
@@ -115,7 +116,7 @@ env:
   # at all the pick falls back to a random unpublished topic from topics.json. Set a provider name to force one.
   PROVIDER: auto
   RESEARCH_MODE: ${{ inputs.research_mode || 'fast' }}
-  FORMAT: ${{ inputs.format || 'brief' }}
+  FORMAT: ${{ inputs.format || 'short' }}
   STYLE: ${{ inputs.style || 'custom' }}
   STYLE_PROMPT: ${{ inputs.style_prompt || '' }}
   # Default custom style (style = custom with an empty style_prompt): the stick-figure whiteboard look.

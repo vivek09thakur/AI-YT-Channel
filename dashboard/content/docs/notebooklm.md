@@ -8,12 +8,12 @@ Twice a day (due 7:00 am and 3:00 pm IST, tried every 15 to 30 minutes until pub
   same weights. Once the Maintain workflow has written `notes/nlm.md` on the `videos` branch (see
   [Audience feedback](/docs/feedback)) the notes go into the same prompt, and the log says `audience notes: N lines`
 - lets NotebookLM research it on the web
-- makes a 45-60 s 16:9 video in a hand-drawn stick-figure whiteboard style: question hook, clear explanation, "subscribe and follow us" line
+- makes NotebookLM's own ~60 s vertical "short" (9:16, fixed look): question hook, clear explanation, "subscribe and follow us" line
 - cuts the NotebookLM end card
-- lays it into a vertical 9:16 whiteboard canvas with the title question above it (`pipeline/notebooklm/reframe_vertical.py`)
-  and uploads it as a YouTube Short + Instagram Reel. Every upload is a Short: the 16:9 uploads got 2-5 views each, the
-  Shorts 60+, so there is no switch to upload the 16:9 original any more (NotebookLM styles only its 16:9 formats, so
-  the re-frame is the way to a styled 9:16)
+- uploads it as a YouTube Short + Instagram Reel. The 16:9 formats (`format` = brief / explainer / cinematic, by hand)
+  are laid into a vertical 9:16 whiteboard canvas with the title question above it (`pipeline/notebooklm/reframe_vertical.py`)
+  first. Every upload is a Short: the 16:9 uploads got 2-5 views each, the Shorts 60+, so there is no switch to upload
+  the 16:9 original any more (NotebookLM styles only its 16:9 formats, so the re-frame is the way to a styled 9:16)
 - writes a title, description and hashtags
 - saves everything to the `videos` branch under `nlm/`
 - uploads to every YouTube and Instagram account you configured (optional)
@@ -221,7 +221,7 @@ Actions tab > **Generate - NotebookLM fact short** > Run workflow.
 | genre | auto | science, technology, ai, space, physics (auto = the LLM rotates them) |
 | topic | empty | exact topic instead of the LLM pick |
 | research_mode | fast | fast, deep |
-| format | brief | brief (~1 min), explainer (~2 min) and cinematic (Veo footage) are made 16:9 and re-framed to a 9:16 Short; short = NotebookLM's own ~60 s vertical (fixed style, uploaded as it is) |
+| format | short | short = NotebookLM's own ~60 s vertical (fixed style, uploaded as it is); brief (~1 min), explainer (~2 min) and cinematic (Veo footage) are made 16:9 and re-framed to a 9:16 Short |
 | style | custom | brief / explainer only; custom = `style_prompt` (empty = the stick-figure default `STICK_STYLE` in the workflow file); or auto, classic, whiteboard, kawaii, anime, watercolor, retro-print, heritage, paper-craft |
 | style_prompt | empty | free text describing the look, used with style = custom |
 | publish | true | false = skip the videos branch; uploads still run unless upload = off (artifact-only test: publish false AND upload off) |

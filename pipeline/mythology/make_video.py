@@ -5,8 +5,8 @@ No video model, no GPU, no LLM API key: everything creative goes through the log
 (pipeline/metaai/server.py MetaChat, cookies from META_AI_DATR / META_AI_ECTO_1_SESS). Per scene Meta AI paints an
 empty background plate plus every character on a flat chroma-green plate; the characters are keyed out (PIL) and
 ffmpeg moves the layers (breathe, sway, bob, hop, fly, drift), pans or pushes the plate, turns light rays and burns
-in subtitles that follow the narration. Voice = edge-tts, Hindi by default (Brian multilingual) with English subtitles (a plain
-en-* voice gives English narration with word-exact subtitles). Output 1080x1920, 45-60 s (60-69 s Shorts on this channel
+in subtitles that follow the narration. Voice = edge-tts, English by default (Christopher) with word-exact subtitles (a
+multilingual or hi-* voice gives Hindi narration with English subtitles). Output 1080x1920, 45-60 s (60-69 s Shorts on this channel
 kept a median 182 views, 80 s+ ones 99). --feedback is the audience-notes file the Maintain workflow writes from YouTube
 analytics; it goes into the story pick and the plan prompt.
 
@@ -890,7 +890,7 @@ def main():
     ap.add_argument('--avoid', default=None, help='text file, one earlier title/topic per line, not to be picked again')
     ap.add_argument('--feedback', default='', help='audience-notes file from the Maintain workflow (notes/story.md)')
     ap.add_argument('--out', required=True)
-    ap.add_argument('--voice', default=HINDI_VOICE, help='a hi-* or *Multilingual* voice narrates in Hindi with English subtitles; any other en-* voice narrates in English')
+    ap.add_argument('--voice', default=ENGLISH_VOICE, help='any plain en-* voice narrates in English (default); a hi-* or *Multilingual* voice narrates in Hindi with English subtitles')
     ap.add_argument('--env', default=None, help='local runs: .env with META_AI_DATR / META_AI_ECTO_1_SESS')
     ap.add_argument('--redo', nargs='*', help='repaint: s2 (whole scene) or s5:birds / s5:bg (one plate)')
     ap.add_argument('--scenes', nargs='*', help='render only these scenes')
