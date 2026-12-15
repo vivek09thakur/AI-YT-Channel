@@ -30,7 +30,7 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / 'pipeline' / 'metaai'))
 sys.path.insert(0, str(REPO / 'pipeline'))
 import server as metaai  # noqa: E402
-import bells, feedback, social, speech, thumbnail  # noqa: E402
+import bells, dedupe, feedback, social, speech, thumbnail  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 FONT = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bold.ttf'
@@ -275,21 +275,32 @@ def download(url, dest: Path):
 # ----------------------------------------------------------------------------- plan (story + shot list)
 
 def pick_topic(meta, avoid, notes=''):
+    """Meta AI proposes an episode; `avoid` = earlier topics / titles on the channel, newest first. A pick that nearly
+    repeats one by word overlap, or that Meta AI itself confirms is the same episode in other words, is sent back."""
     print('picking a story', flush=True)
+    recent = '; '.join(avoid[:6])
     prompt = (CHANNEL + '\nPropose ONE episode from Hindu mythology (Ramayana, Mahabharata, Puranas, stories of Shiva, Vishnu, '
               'Devi, Ganesha, Krishna, Hanuman, Kartikeya, the rishis) that has a strong emotional core or a surprising turn and '
-              'can be told in five shots. Not already covered: ' + ('; '.join(avoid[-80:]) if avoid else 'nothing yet') + '. '
+              'can be told in five shots. Not already covered (newest first): ' + ('; '.join(avoid[:80]) if avoid else 'nothing yet') + '. '
+              'Never the same episode as one of those under different words. '
+              + (f'The newest stories ({recent}) just ran: choose a different main character than theirs, and spread the '
+                 'picks over the whole mythology instead of one hero. ' if recent else '')
               + (notes + ' ' if notes else '')
               + 'Return {"topic": "the episode as a short phrase of 25 to 80 characters, e.g. How Ganesha got his elephant head", '
               '"why": "one sentence on why it grips viewers"}.')
-    taken = {re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip() for t in avoid}
 
     def check(o):
         t = str(o.get('topic') or '').strip()
         if not 15 <= len(t) <= 90:
             return 'topic must be 15 to 90 characters'
-        if re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip() in taken:
-            return 'that story was already made, choose a different one'
+        dup = dedupe.closest(t, avoid)
+        if not dup and avoid:
+            try:
+                dup = dedupe.confirmed_match(parse_json(meta.ask(dedupe.same_episode_prompt(t, avoid[:120]) + '\n\n' + metaai.JSON_ONLY)), avoid)
+            except (ValueError, KeyError, TypeError, RuntimeError) as e:
+                print(f'    same-episode check skipped ({e})', file=sys.stderr, flush=True)
+        if dup:
+            return f'"{t}" is the story already told as "{dup}"; choose a different episode'
         return None
 
     o = ask_json(meta, prompt, check, 'topic')
@@ -959,8 +970,7 @@ def main():
         plan_p = out / 'plan.json'
         topic = a.topic.strip() or (json.loads(plan_p.read_text(encoding='utf-8'))['topic'] if plan_p.is_file() else '')
         if not topic:
-            avoid = [l.strip() for l in Path(a.avoid).read_text(encoding='utf-8').splitlines() if l.strip()] if a.avoid and Path(a.avoid).is_file() else []
-            topic = pick_topic(meta, avoid, notes)
+            topic = pick_topic(meta, dedupe.read_lines(a.avoid), notes)
         plan = make_plan(meta, topic, out, 'hi' if speaks_hindi(a.voice) else 'en',
                          feedback.block(a.feedback, 'writing the opening, the pace and the length', topic_fixed=True))
         if speaks_hindi(a.voice) and spoken_lang(plan, a.voice) != 'hi':

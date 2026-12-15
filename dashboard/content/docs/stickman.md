@@ -28,7 +28,7 @@ When running: crons every 30 minutes on :27 / :57 from 8:27 to 10:57 am and from
 
 Actions → **Generate - Stickman fact reel** → Run workflow. Every input is optional:
 
-- `topic` / `script` / `script_file` – give your own fact; leave empty and `pick_fact.py` chooses one not published before
+- `topic` / `script` / `script_file` – give your own fact; leave empty and `pick_fact.py` chooses one not published before (the prompt lists the newest 30 entries of `stickman.json`, and every pick is checked in code against the whole index with `pipeline/dedupe.py`: a title or hook question sharing 60 % of its meaningful words with an earlier title, topic or question, or contained in one, is sent back as `already published: ...` and the model is asked again, up to 3 times)
 - `theme` – steer the automatic pick ("space", "Indian history")
 - `voice`, `page_name`, `provider`, `model`, `notes`, `upload` (`auto` / `off`), `yt_privacy`, `cta`
 

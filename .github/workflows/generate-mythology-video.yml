@@ -211,14 +211,27 @@ jobs:
 
       - name: Stories already told (videos.json + mythology.json on the videos branch)
         run: |
-          : > avoid.txt
           for f in videos.json mythology.json; do
             curl -fsSL -o "$f" -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
-              "https://api.github.com/repos/${{ github.repository }}/contents/$f?ref=videos" \
-              && python -c "import json; [print(e.get('topic') or e.get('title') or '') for e in json.load(open('$f'))]" >> avoid.txt \
-              || echo "no $f yet"
+              "https://api.github.com/repos/${{ github.repository }}/contents/$f?ref=videos" || echo "no $f yet"
           done
-          echo "$(grep -c . avoid.txt) earlier stories"
+          # one line per earlier topic and title, newest first: the picker rejects a near repeat of any of them
+          python - <<'EOF'
+          import json, os
+          rows = []
+          for f in ('videos.json', 'mythology.json'):
+              if os.path.isfile(f):
+                  rows += [e for e in json.load(open(f, encoding='utf-8')) if isinstance(e, dict)]
+          rows.sort(key=lambda e: str(e.get('date') or ''), reverse=True)
+          seen, lines = set(), []
+          for e in rows:
+              for k in ('topic', 'title'):
+                  v = ' '.join(str(e.get(k) or '').split())
+                  if v and v.lower() not in seen:
+                      seen.add(v.lower()); lines.append(v)
+          open('avoid.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+          print(f'{len(rows)} earlier stories, {len(lines)} lines')
+          EOF
           # audience notes from the Maintain workflow (what worked on this channel lately); absent until its first run
           curl -fsSL -o feedback.md -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
             "https://api.github.com/repos/${{ github.repository }}/contents/notes/story.md?ref=videos" \

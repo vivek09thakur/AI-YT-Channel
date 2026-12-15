@@ -241,10 +241,21 @@ jobs:
       - name: Earlier topics (so an auto-picked topic is new)
         run: |
           # explainer.json also decides the lane of an auto pick (science after pop culture and the other way round); absent on the first run
-          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/videos/explainer.json" -o explainer.json \
-            && python -c "import json; [print(e.get('topic') or e['title']) for e in json.load(open('explainer.json'))]" > avoid.txt \
-            || : > avoid.txt
-          echo "$(wc -l < avoid.txt) earlier topics"
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/videos/explainer.json" -o explainer.json || echo "no explainer.json yet"
+          # one line per earlier topic and title, newest first: the picker rejects a near repeat of any of them
+          python - <<'EOF'
+          import json, os
+          rows = [e for e in json.load(open('explainer.json', encoding='utf-8')) if isinstance(e, dict)] if os.path.isfile('explainer.json') else []
+          rows.sort(key=lambda e: str(e.get('date') or ''), reverse=True)
+          seen, lines = set(), []
+          for e in rows:
+              for k in ('topic', 'title'):
+                  v = ' '.join(str(e.get(k) or '').split())
+                  if v and v.lower() not in seen:
+                      seen.add(v.lower()); lines.append(v)
+          open('avoid.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+          print(f'{len(rows)} earlier topics, {len(lines)} lines')
+          EOF
           # audience notes from the Maintain workflow (what worked on this channel lately); absent until its first run
           curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/videos/notes/nlm.md" -o feedback.md \
             && { echo "audience notes:"; cat feedback.md; } || echo "no audience notes yet (Maintain workflow has not run)"

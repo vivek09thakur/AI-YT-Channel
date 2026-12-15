@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / 'notebooklm'))
 import feedback  # noqa: E402
+from dedupe import find_duplicate  # noqa: E402
 from generate_story import DEFAULT_MODEL, call_with_fallback  # noqa: E402
 from make_meta import parse_answer  # noqa: E402
 
@@ -34,7 +35,7 @@ PROMPT = '''Already published (newest first):
 Categories to rotate through: {categories}
 {theme}{notes}{feedback}
 Pick the NEXT fact. Rules:
-- Never repeat a published fact or topic. Prefer a category that has not appeared in the last 5 entries.
+- Never repeat a published fact or topic, not even asked in different words (the list above is only the newest 30; the whole index is checked). Prefer a category that has not appeared in the last 5 entries.
 - ONE surprising, verifiable, true fact with a concrete core (a number, a name, a place, a comparison).
 - Write the narration as plain paragraphs separated by blank lines, in exactly this order:
   1. hook question, one sentence ending with "?" (e.g. "Did you know which planet spins backwards?")
@@ -50,7 +51,7 @@ Return JSON: {{"topic": "<title>", "category": "<one of the categories>", "quest
 '''
 
 
-def load_history(path, limit=30):
+def load_rows(path):
     p = Path(path) if path else None
     if not p or not p.exists():
         return []
@@ -58,11 +59,15 @@ def load_history(path, limit=30):
         rows = json.loads(p.read_text(encoding='utf-8'))
     except json.JSONDecodeError:
         return []
+    return [e for e in rows if isinstance(e, dict)] if isinstance(rows, list) else []
+
+
+def load_history(path, limit=30):
     return [f"- {e.get('date', '')} [{e.get('category', '')}] {e.get('title') or e.get('topic') or e.get('slug', '')} -> {e.get('fact') or e.get('answer', '')}"
-            for e in rows[:limit] if isinstance(e, dict)]
+            for e in load_rows(path)[:limit]]
 
 
-def check(ans):
+def check(ans, rows=()):
     problems = []
     script = str(ans.get('script') or '').strip()
     paras = [p.strip() for p in re.split(r'\n\s*\n', script) if p.strip()]
@@ -82,6 +87,12 @@ def check(ans):
         problems.append('missing topic')
     elif len(ans['topic']) > 80:
         problems.append('title too long')
+    else:
+        # the whole index, not just the 30 entries the prompt shows: a near repeat of a title, topic or hook question
+        # (60 % of the meaningful words shared, or a short one inside a longer one) is sent back
+        dup = find_duplicate(rows, '', ans['topic'], str(ans.get('question') or ''))
+        if dup:
+            problems.append(f'already published: {dup}; pick a different fact')
     if not str(ans.get('fact') or '').strip():
         problems.append('missing fact')
     return problems
@@ -99,6 +110,7 @@ def main():
     ap.add_argument('--attempts', type=int, default=3)
     a = ap.parse_args()
 
+    rows = load_rows(a.used)
     history = load_history(a.used)
     provider = 'gemini' if a.provider in ('', 'auto') else a.provider
     model = a.model or DEFAULT_MODEL.get(provider, '')
@@ -112,7 +124,7 @@ def main():
     for i in range(1, a.attempts + 1):
         text, _usage, p, m = call_with_fallback(provider, model, SYSTEM, messages, 1500)
         ans = parse_answer(text)
-        problems = check(ans) if ans else ['reply was not a JSON object']
+        problems = check(ans, rows) if ans else ['reply was not a JSON object']
         if not problems:
             print(f'fact picked by {p} {m} (attempt {i})')
             break

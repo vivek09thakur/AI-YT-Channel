@@ -25,7 +25,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'pipeline'))
-import feedback, social, speech  # noqa: E402
+import dedupe, feedback, social, speech  # noqa: E402
 
 SKILL = REPO / '.github' / 'skills' / 'video-skill'
 ENDPOINT = os.environ.get('META_AI_ENDPOINT', 'http://127.0.0.1:8011/v1').rstrip('/') + '/chat/completions'
@@ -704,17 +704,23 @@ def pick_topic(avoid, notes='', genre='science'):
                 'features: those got a fraction of the views on this channel. ')
     user = ('Phase 1 requirements: the channel posts 45 to 60 second Kurzgesagt-style explainers for a general YouTube audience. '
             + what
-            + 'Not already covered: ' + ('; '.join(avoid[-60:]) if avoid else 'nothing yet') + '. '
+            + 'Not already covered (newest first): ' + ('; '.join(avoid[:60]) if avoid else 'nothing yet') + '. '
+            'Never one of those questions asked in different words, and not another question whose answer is the same fact. '
             + (notes + ' ' if notes else '')
             + 'Return a JSON object {"topic": "the question, max 70 characters", "why": "one sentence on why it hooks viewers"}.')
-    taken = {re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip() for t in avoid}
 
     def check(o):
         t = str(o.get('topic') or '').strip()
         if not 10 <= len(t) <= 90 or not t.endswith('?'):
             return 'topic must be a question of 10 to 90 characters ending with ?'
-        if re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip() in taken:
-            return 'that topic was already made, choose a different one'
+        dup = dedupe.closest(t, avoid)
+        if not dup and avoid:
+            try:
+                dup = dedupe.confirmed_match(parse_json(llm(system, dedupe.same_episode_prompt(t, avoid[:120], 'topic'), json_mode=True)), avoid)
+            except (ValueError, KeyError, TypeError) as e:
+                print(f'    same-topic check skipped ({e})', file=sys.stderr, flush=True)
+        if dup:
+            return f'"{t}" is the topic already made as "{dup}"; choose a different one'
         return None
 
     o = ask_json(system, user, check, 'topic')
@@ -741,7 +747,7 @@ def main():
     notes = feedback.block(a.feedback, 'choosing the topic, its length and its hook')
     genre = a.genre
     if not a.topic.strip():
-        avoid = [l.strip() for l in Path(a.avoid).read_text(encoding='utf-8').splitlines() if l.strip()] if a.avoid and Path(a.avoid).is_file() else []
+        avoid = dedupe.read_lines(a.avoid)
         if genre == 'auto':
             entries = []
             if a.index and Path(a.index).is_file():

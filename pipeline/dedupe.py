@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Is this video already on the channel? Used by the story picker (so the LLM is asked for another subject) and by the
-story workflow (so a run stops before rendering, and again before publishing, instead of posting a repeat).
+story workflow (so a run stops before rendering, and again before publishing, instead of posting a repeat). The
+mythology, fact and stickman pickers use the same `similar` through `closest`, and the two Meta AI pickers add a
+semantic second opinion (`same_episode_prompt` / `confirmed_match`) for repeats told in other words.
 
 usage: dedupe.py --index site/videos.json --slug <slug> [--title "<title>"] [--title "<other title>"]
 
@@ -80,6 +82,45 @@ def find_duplicate(used, slug='', *titles):
                 if e.get(key) and similar(t, e[key]):
                     return f'"{t}" is too close to "{e[key]}" published on {e.get("date", "?")}'
     return ''
+
+
+def closest(topic, earlier):
+    """The earlier title / topic line `topic` nearly repeats (word overlap), or '' when it is new."""
+    if len(words(topic)) < 2:
+        return ''
+    return next((e for e in earlier if e and similar(topic, e)), '')
+
+
+def same_episode_prompt(topic, earlier, what='story'):
+    """Question for the LLM: is `topic` one of the earlier lines told in other words? Word overlap misses synonyms
+    ("set Lanka on fire" / "burned Lanka"), so the pickers ask this after `closest` found nothing."""
+    lines = '\n'.join(f'- {e}' for e in earlier if e)
+    return (f'Already published on this channel (one {what} per line, some listed twice as topic and title):\n{lines}\n\n'
+            f'Is the proposed {what} "{topic}" the same {what} as one of those lines, i.e. the same event, question or '
+            'answer told in different words? A different episode about the same character, or a different question '
+            'about the same subject, is NOT the same. Return a JSON object {"same_as": "<copy that line exactly>"} or '
+            '{"same_as": ""} when it is new.')
+
+
+def confirmed_match(answer, earlier):
+    """The earlier line an LLM's same_episode answer points at, verified against the list (an invented or mangled line
+    counts as no match), or ''."""
+    said = ' '.join(str((answer or {}).get('same_as') or '').split()).strip(' -"').lower()
+    if len(said) < 8:
+        return ''
+    for e in earlier:
+        low = ' '.join(str(e).split()).lower()
+        if low and (said == low or said in low or low in said):
+            return e
+    return ''
+
+
+def read_lines(path):
+    """The avoid-list file (one earlier title / topic per line, newest first), [] when missing."""
+    p = Path(path) if path else None
+    if not p or not p.is_file():
+        return []
+    return [l.strip() for l in p.read_text(encoding='utf-8').splitlines() if l.strip()]
 
 
 def main():
