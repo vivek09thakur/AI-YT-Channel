@@ -1,5 +1,19 @@
 [
  {
+  "dir": "explainer/how-does-the-omnitrix-pick-an-alien-short-1",
+  "slug": "how-does-the-omnitrix-pick-an-alien-short",
+  "run": "1",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49477469810",
+  "title": "Why does a spinning coin stand up before it falls?",
+  "topic": "How Does the Omnitrix Pick an Alien?",
+  "genre": "ben10",
+  "format": "short",
+  "duration": 41.606,
+  "voice": "en-US-ChristopherNeural",
+  "date": "2026-12-15",
+  "bytes": 8916404
+ },
+ {
   "dir": "explainer/why-do-we-get-goosebumps-when-we-re-scared-short-6",
   "slug": "why-do-we-get-goosebumps-when-we-re-scared-short",
   "run": "6",
