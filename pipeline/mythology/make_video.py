@@ -57,9 +57,14 @@ STYLE_CUT = ('a figure from a serious 2D animated epic feature film for adults, 
 PLATE_PROMPT = (f'isolated on a completely flat, solid, uniform {PLATE_NAME} background ({PLATE_HEX}): nothing else '
                 'behind the figure, no ground, no shadow, no border, no frame, no patterns, no text. No glow, aura, halo, '
                 'light beams, sparkles, smoke or particles around the figure: the flat green touches its edge directly. '
-                'Vertical portrait 9:16')
+                'The whole figure, with its hair, cloth and weapons, fits inside the picture with a margin of green on '
+                'every side. Vertical portrait 9:16')
 NO_HALO = ('. Absolutely no glow, aura, halo, light, sparkles, smoke or particles around the figure, and no other shade '
            'of green: the figure sits on flat green only')
+NO_SHADOW = ('. The figure casts no shadow and there is no darker or lighter green anywhere: one single flat shade of '
+             'green everywhere around the figure')
+NO_CROP = ('. Nothing is cut off by the picture edge: the whole figure, hair, cloth, tail and weapons included, fits '
+           'inside the picture with a wide margin of green on every side')
 # generated pictures: any new image from Meta's CDN that is at least 400 px wide (avatars and icons are far smaller);
 # the srcset is kept so the largest candidate can be downloaded even when the page shows a small thumbnail
 IMG_JS = ("JSON.stringify(Array.from(document.querySelectorAll('img')).map(i=>({w:i.naturalWidth||0,h:i.naturalHeight||0,"
@@ -527,17 +532,31 @@ def plate_problems(src: Path):
     halo = halo_ratio(src)
     if halo > 0.026:  # clean plates measure 0.4-1.8 %, plates with a painted aura 3.5 % and up
         out.append(f'green halo {halo:.0%}')
+    rgb = np.asarray(Image.open(src).convert('RGB')).astype(np.float32)
+    fig = np.sqrt(((rgb - plate_color(src)) ** 2).sum(axis=-1)) > 130
+    # a darker green Meta paints as the figure's cast shadow is far from the plate colour yet still green: it would
+    # survive the key as a teal sliver beside the figure (clean plates: under 1.5 % of the figure)
+    shadow = float(((_spill(rgb) > 8) & fig).sum() / max(int(fig.sum()), 1))
+    if shadow > 0.03:
+        out.append(f'green shadow {shadow:.0%}')
+    # a figure painted against the picture edge gets a flat cut there, and its drop shadow draws that straight line
+    # on the background
+    sides = {'top': fig[:4].mean(), 'bottom': fig[-4:].mean(), 'left': fig[:, :4].mean(), 'right': fig[:, -4:].mean()}
+    cut = [k for k, v in sides.items() if v > 0.05]
+    if cut:
+        out.append(f"cut by the {'/'.join(cut)} edge")
     return out
 
 
 def key_cut(src: Path, dst: Path):
     """Plate -> trimmed RGBA cutout. The plate colour is sampled from the border (Meta's plate drifts a little),
-    alpha is the colour distance to it times a green-difference key (so a green-tinted glow fades out instead of
-    staying as a halo), eroded so no tinted fringe survives; leftover green spill is clamped to the other channels."""
+    alpha is the colour distance to it times a green-difference key (so a green-tinted glow or shadow fades out instead
+    of staying as a halo: the figures never contain green), eroded so no tinted fringe survives; leftover green spill is
+    clamped to the other channels."""
     rgb = np.asarray(Image.open(src).convert('RGB')).astype(np.float32)
     plate = plate_color(src)
     d = np.sqrt(((rgb - plate) ** 2).sum(axis=-1))
-    a = np.clip((d - 70) / 60, 0, 1) * np.clip(1 - (_spill(rgb) - 30) / 60, 0, 1)
+    a = np.clip((d - 70) / 60, 0, 1) * np.clip(1 - (_spill(rgb) - 8) / 16, 0, 1)
     a = Image.fromarray((a * 255).astype(np.uint8))
     a = a.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.6))
     a = np.asarray(a).astype(np.float32) / 255
@@ -613,6 +632,10 @@ def make_assets(meta, plan, out: Path, redo):
                     fix = f'. The background must be exactly {PLATE_NAME} ({PLATE_HEX}), no other shade'
                     if any(p.startswith('green halo') for p in problems):
                         fix += NO_HALO
+                    if any(p.startswith('green shadow') for p in problems):
+                        fix += NO_SHADOW
+                    if any(p.startswith('cut by') for p in problems):
+                        fix += NO_CROP
                 except metaai.LoggedOut:
                     raise SystemExit('Meta AI cookies expired: refresh META_AI_DATR / META_AI_ECTO_1_SESS (python pipeline/renew_secrets.py --only meta)')
                 except Exception as e:
