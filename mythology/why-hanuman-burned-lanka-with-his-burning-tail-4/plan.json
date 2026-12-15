@@ -1,0 +1,217 @@
+{
+ "title": "Why Hanuman burned Lanka with his burning tail",
+ "hook": "Fire Answered Insult",
+ "one_liner": "One tail humbled an empire",
+ "hashtags": [
+  "#hanuman",
+  "#lanka",
+  "#ravana",
+  "#sita",
+  "#ramayana",
+  "#hanumanji",
+  "#burningtail",
+  "#devotion",
+  "#hindumythology",
+  "#shorts",
+  "#hinduism",
+  "#bhakti"
+ ],
+ "summary": "Hanuman came to Lanka only to find Sita, but Ravana tried to humiliate him. The insult became the fire that humbled an empire.",
+ "cast": {
+  "Hanuman": "Warm brown skin, long dark hair tied back, gold crown, saffron dhoti with gold trim, coral sash, muscular build, holding golden mace.",
+  "Ravana": "Warm tan skin, long black hair, tall gold crown with ten points, deep plum robe with gold trim, gold jewellery, stern proud expression, holding royal sceptre.",
+  "Demon Guard": "Dark warm skin, short black hair, small bronze helmet, burnt orange tunic with cream sash, leather sandals, fierce frown, holding long wooden spear."
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "He Came In Peace",
+   "narration": "Why did Hanuman set Lanka on fire? He came only to find Sita. He never came to start a war. But Lanka forced his hand.",
+   "tone": "wonder",
+   "bg": "Quiet palace garden at dusk, coral stone paths, cream pavilion, flowering trees, soft saffron sunset light, gentle haze, scattered petals on ground.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "hanuman_searching",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body Hanuman standing alert, scanning the distance, calm worried expression, mace resting on shoulder, saffron dhoti and coral sash.",
+     "w": 0.6,
+     "x": 0.5,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Dragged To Court",
+   "narration": "Ravana's soldiers capture him in the grove. They drag him to court in chains. Hanuman stays calm. He waits for his moment.",
+   "tone": "tense",
+   "bg": "Grand palace court at night, tall coral pillars, gold throne platform, cream marble floor, warm torchlight, long shadows, dark plum drapes.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "ravana_throne",
+     "cast": [
+      "Ravana"
+     ],
+     "prompt": "One full-body Ravana seated proudly on throne, stern expression, one hand gripping royal sceptre, deep plum robe with gold trim.",
+     "w": 0.45,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "guard_escort",
+     "cast": [
+      "Demon Guard"
+     ],
+     "prompt": "One full-body Demon Guard standing firm, fierce frown, gripping long wooden spear upright, burnt orange tunic with cream sash.",
+     "w": 0.4,
+     "x": 0.78,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "hanuman_captive",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body Hanuman standing calm in chains, steady fearless expression, hands bound, saffron dhoti, coral sash, gold crown.",
+     "w": 0.55,
+     "x": 0.28,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "They Lit His Tail",
+   "narration": "Ravana orders his tail wrapped in cloth. Soldiers soak it in oil. Then they light the flame. The insult becomes his weapon.",
+   "tone": "tense",
+   "bg": "Palace courtyard at night, coral stone floor, oil pots, rolled cloth bundles, wooden torches, dark sky, warm flickering firelight.",
+   "cam": "push",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "guard_lighting",
+     "cast": [
+      "Demon Guard"
+     ],
+     "prompt": "One full-body Demon Guard leaning forward, holding a lit wooden torch, fierce mocking grin, burnt orange tunic with cream sash.",
+     "w": 0.45,
+     "x": 0.72,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "hanuman_tail_wrapped",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body Hanuman standing tall, calm defiant expression, long tail wrapped in cream cloth, saffron dhoti, coral sash, gold crown.",
+     "w": 0.65,
+     "x": 0.32,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Lanka Burns",
+   "narration": "Hanuman grows huge and breaks free. He leaps from roof to roof. Fire follows his burning tail. Lanka burns in terror.",
+   "tone": "triumph",
+   "bg": "Burning golden city at night, rows of coral rooftops, cream palace towers, dark smoke-filled sky, orange firelight, glowing embers in air.",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "hanuman_leaping",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body Hanuman leaping mid-air, fierce joyful expression, arms spread, long tail raised, saffron dhoti, coral sash, gold crown.",
+     "w": 0.6,
+     "x": 0.5,
+     "y": 0.6,
+     "motion": "fly",
+     "from": [
+      -0.2,
+      0.6
+     ],
+     "to": [
+      1.2,
+      0.55
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Devotion Answered",
+   "narration": "He spares Sita's garden and flies home. One messenger humbled an empire. Devotion, when mocked, answers with fire.",
+   "tone": "calm",
+   "bg": "Calm sea at dawn, soft peach sky, gentle waves, distant coral coastline, warm golden sunrise light, quiet mist over water.",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": [
+    0.5,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "hanuman_flying_home",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body Hanuman flying peacefully, gentle proud smile, one arm forward, mace in hand, saffron dhoti, coral sash, gold crown.",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.6,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Hanuman Burned Lanka With His Burning Tail"
+}

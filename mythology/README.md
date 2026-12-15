@@ -4,6 +4,7 @@ Newest first. 2D animated cutout retellings (Meta AI plan + paintings, ffmpeg ri
 
 | Date | Title | Story | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-15 | **Why Hanuman burned Lanka with his burning tail** | Why Hanuman Burned Lanka With His Burning Tail | 0:40 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-hanuman-burned-lanka-with-his-burning-tail-4/final.mp4) (19 MB) | [#4](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49524193769) |
 | 2026-12-14 | **Why Sita asked for the golden deer in the forest** | Why Sita Asked for the Golden Deer | 0:51 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-sita-asked-for-the-golden-deer-3/final.mp4) (22 MB) | [#3](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49300263941) |
 | 2026-12-13 | **Why did Hanuman forget he could fly** | Why Hanuman Forgot He Could Fly | 1:10 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-hanuman-forgot-he-could-fly-2/final.mp4) (29 MB) | [#2](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49110790643) |
 | 2026-12-13 | **Why did Krishna open his mouth for his mother?** | Why Yashoda Saw the Whole Universe in Krishna's Mouth | 1:25 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-yashoda-saw-the-whole-universe-in-krishna-s-mo-1/final.mp4) (35 MB) | [#1](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49104663233) |
