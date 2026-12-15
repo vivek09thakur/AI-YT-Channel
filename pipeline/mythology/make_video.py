@@ -5,7 +5,9 @@ No video model, no GPU, no LLM API key: everything creative goes through the log
 (pipeline/metaai/server.py MetaChat, cookies from META_AI_DATR / META_AI_ECTO_1_SESS). Per scene Meta AI paints an
 empty background plate plus every character on a flat chroma-green plate; the characters are keyed out (PIL) and
 ffmpeg moves the layers (breathe, sway, bob, hop, fly, drift), pans or pushes the plate, turns light rays and burns
-in subtitles that follow the narration. Voice = edge-tts, English by default (Christopher) with word-exact subtitles (a
+in subtitles that follow the narration. The look (STYLE_BG / STYLE_CUT) is a serious lineless gouache epic: tall adult
+figures with grave faces, low-key light from one source, deep plum and teal shadow; check_plan sends a plan back when the
+looks or poses read as a cartoon (grin, cute, chibi...). Voice = edge-tts, English by default (Christopher) with word-exact subtitles (a
 multilingual or hi-* voice gives Hindi narration with English subtitles). Output 1080x1920, 45-60 s (60-69 s Shorts on this channel
 kept a median 182 views, 80 s+ ones 99). --feedback is the audience-notes file the Maintain workflow writes from YouTube
 analytics; it goes into the story pick and the plan prompt.
@@ -41,13 +43,17 @@ SCENE_TAIL, FIRST_TAIL = 0.55, 0.9  # seconds the picture holds after the narrat
 VOICE_STYLE = 'shaped-v1'  # cache key for the voice clips: bump when the shaping in speech.tts_shaped changes
 PLATE_NAME, PLATE_HEX, PLATE_RGB = 'bright green', '#00FF00, pure chroma-key green', (0, 255, 0)
 MOTIONS = ('breathe', 'bob', 'sway', 'hop', 'fly', 'drift')
-STYLE_BG = ('modern 2D animated feature film background art, lineless flat cel-shaded shapes with soft gouache texture '
-            'and fine speckled grain, no black outlines, warm palette of coral, peach, saffron and burnt orange with teal '
-            'and deep plum for shadows and night, soft cinematic light, edge-to-edge composition with no frame, '
-            'vertical portrait 9:16, no text, no watermark')
-STYLE_CUT = ('modern 2D animated feature film character design, lineless flat cel-shaded shapes with soft painterly '
-             'texture, no black outlines, angular stylised faces with expressive closed or almond eyes, warm palette of '
-             'coral, saffron, burnt orange and teal. No green anywhere in the figures or their clothes')
+STYLE_BG = ('background art of a serious 2D animated epic feature film: lineless flat cel-shaded shapes with soft gouache '
+            'texture and fine speckled grain, no black outlines. Low-key cinematic lighting: most of the frame in deep '
+            'plum, indigo and teal shadow, warm coral, saffron and burnt orange only where the light falls (moon, fire, '
+            'torches, a low sun), grand scale with a vast sky or a far horizon. Nothing cute, pastel or decorative. '
+            'Edge-to-edge composition with no frame, vertical portrait 9:16, no text, no watermark')
+STYLE_CUT = ('a figure from a serious 2D animated epic feature film for adults, painted in lineless flat cel-shaded shapes '
+             'with soft gouache texture and speckled grain, no black outlines. Tall adult proportions, about eight heads '
+             'high, long limbs, lean athletic build; an elongated angular stylised face with narrow almond eyes, a long '
+             'straight nose, a defined jaw and a grave, restrained expression; dramatic light from one side, the other '
+             'side of the body in deep plum shadow. Not a cute, chibi, round-faced, big-eyed or toy-like cartoon. Warm '
+             'palette of coral, saffron, burnt orange and teal. No green anywhere in the figures or their clothes')
 PLATE_PROMPT = (f'isolated on a completely flat, solid, uniform {PLATE_NAME} background ({PLATE_HEX}): nothing else '
                 'behind the figure, no ground, no shadow, no border, no frame, no patterns, no text. No glow, aura, halo, '
                 'light beams, sparkles, smoke or particles around the figure: the flat green touches its edge directly. '
@@ -320,6 +326,7 @@ Rules:
 - layers: 1 to 3 per scene, listed back to front. w = width as a fraction of the frame (0.25 to 0.45 for wide shots, 0.5 to 0.8 for close emotional moments). x, y = centre of the cutout as fractions of the frame; keep y between 0.42 and 0.9 so the top quarter stays free for the caption; figures standing on the ground have y 0.6 to 0.85.
 - motion: breathe = standing still; sway = standing and rocking (y is then the feet); bob = hovering or flying in place; hop = a dancing or celebrating group; fly = one long path across the frame; drift = slow straight path (birds, clouds, boats). fly and drift need "from" and "to" = [x, y] start and end centres, which may lie outside 0 to 1 so the figure enters or leaves the frame. enter = 0, or 200 to 300 to slide in from the right at the start.
 - cast looks and layer prompts describe the body, pose, expression, clothes and props only; never a glow, aura, halo, light beams, fire around the figure or particles (the renderer adds divine light with glow and rays).
+- the look is a serious animated epic, not a children's cartoon: expressions are grave and restrained (calm, resolute, grieving, cold, awed, fierce, weary); never grinning, laughing, winking, pouting, cute, adorable or cartoonish. Poses carry weight and intent (striding, leaning, kneeling, reaching, drawing a bow, turning away), not a figure standing straight and facing the camera. Backgrounds are grand and lit by one light source (moon, fire, torches, a low sun) with deep shadow; no pastel gardens, petals or decorations unless the story needs them.
 - cam: push = slow zoom, pan_left / pan_right = the background slides. glow = true only for fire, divine light or glowing things. rays = [x, y] of a sun or divine light source (light beams will turn around it), else null.
 - the background of a scene must not contain any character that appears as a layer; it is painted separately and must read as an empty set.
 - vary the shots: at least one wide shot, one close emotional shot and one fly or drift movement across the five scenes.
@@ -400,7 +407,20 @@ def check_plan(o, lang='en', topic=''):
         return 'scene s1 narration_hi must begin with the same question, ending with a question mark'
     if not 80 <= words <= 150:
         return f'total narration must be 100 to 130 words (has {words})'
+    cute = cute_words(' '.join([*cast.values()] + [str(l.get('prompt', '')) for s in sc for l in (s.get('layers') or []) if isinstance(l, dict)]))
+    if cute:
+        return (f'the cast looks and layer prompts use {", ".join(cute)}: this is a serious epic, not a cartoon. Rewrite them with '
+                'grave, restrained expressions (calm, resolute, grieving, cold, awed, fierce) and weighty poses')
     return None
+
+
+CUTE_WORD = re.compile(r'\b(cute|adorable|chibi|cartoon\w*|goofy|silly|playful\w*|grin\w*|giggl\w*|laugh\w*|wink\w*|pout\w*|'
+                       r'cheeky|cheerful\w*|bubbly|kawaii|big (?:round )?eyes)\b', re.I)
+
+
+def cute_words(text):
+    """The cartoon words in a plan's looks and poses (check_plan sends the plan back when there are any)."""
+    return sorted({m.group(0).lower() for m in CUTE_WORD.finditer(str(text))})
 
 
 GLOW_PHRASE = re.compile(r'\s*(?:(?:surrounded|wreathed|bathed|framed|wrapped) (?:by|in) (?:\w+ )?(?:light|glow\w*|fire|flames|rays|'
