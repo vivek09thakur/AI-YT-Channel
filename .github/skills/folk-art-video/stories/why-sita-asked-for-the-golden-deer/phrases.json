@@ -1,0 +1,660 @@
+{
+ "fps": 30,
+ "duration": 49.51,
+ "total_frames": 1485,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Sita knows the forest hides demons...",
+   "t0": 0.6,
+   "t1": 2.82,
+   "f0": 18,
+   "f1": 85,
+   "words": [
+    {
+     "w": "Sita",
+     "f": 18
+    },
+    {
+     "w": "knows",
+     "f": 27
+    },
+    {
+     "w": "the",
+     "f": 39
+    },
+    {
+     "w": "forest",
+     "f": 46
+    },
+    {
+     "w": "hides",
+     "f": 59
+    },
+    {
+     "w": "demons...",
+     "f": 71
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "yet she begs Rama to chase",
+   "t0": 3.62,
+   "t1": 5.131,
+   "f0": 109,
+   "f1": 154,
+   "words": [
+    {
+     "w": "yet",
+     "f": 109
+    },
+    {
+     "w": "she",
+     "f": 115
+    },
+    {
+     "w": "begs",
+     "f": 122
+    },
+    {
+     "w": "Rama",
+     "f": 130
+    },
+    {
+     "w": "to",
+     "f": 139
+    },
+    {
+     "w": "chase",
+     "f": 143
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "an impossible deer made of pure gold.",
+   "t0": 5.131,
+   "t1": 7.29,
+   "f0": 154,
+   "f1": 219,
+   "words": [
+    {
+     "w": "an",
+     "f": 154
+    },
+    {
+     "w": "impossible",
+     "f": 158
+    },
+    {
+     "w": "deer",
+     "f": 180
+    },
+    {
+     "w": "made",
+     "f": 188
+    },
+    {
+     "w": "of",
+     "f": 197
+    },
+    {
+     "w": "pure",
+     "f": 201
+    },
+    {
+     "w": "gold.",
+     "f": 210
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Why does a wise princess demand",
+   "t0": 8.19,
+   "t1": 9.93,
+   "f0": 246,
+   "f1": 298,
+   "words": [
+    {
+     "w": "Why",
+     "f": 246
+    },
+    {
+     "w": "does",
+     "f": 252
+    },
+    {
+     "w": "a",
+     "f": 260
+    },
+    {
+     "w": "wise",
+     "f": 262
+    },
+    {
+     "w": "princess",
+     "f": 270
+    },
+    {
+     "w": "demand",
+     "f": 286
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "a beast whose hide glimmers like molten sun?",
+   "t0": 9.93,
+   "t1": 12.34,
+   "f0": 298,
+   "f1": 370,
+   "words": [
+    {
+     "w": "a",
+     "f": 298
+    },
+    {
+     "w": "beast",
+     "f": 300
+    },
+    {
+     "w": "whose",
+     "f": 310
+    },
+    {
+     "w": "hide",
+     "f": 320
+    },
+    {
+     "w": "glimmers",
+     "f": 328
+    },
+    {
+     "w": "like",
+     "f": 344
+    },
+    {
+     "w": "molten",
+     "f": 352
+    },
+    {
+     "w": "sun?",
+     "f": 364
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "Lakshmana warns her.",
+   "t0": 13.24,
+   "t1": 14.47,
+   "f0": 397,
+   "f1": 434,
+   "words": [
+    {
+     "w": "Lakshmana",
+     "f": 397
+    },
+    {
+     "w": "warns",
+     "f": 417
+    },
+    {
+     "w": "her.",
+     "f": 428
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "No beast is born of gold...",
+   "t0": 14.92,
+   "t1": 16.65,
+   "f0": 448,
+   "f1": 499,
+   "words": [
+    {
+     "w": "No",
+     "f": 448
+    },
+    {
+     "w": "beast",
+     "f": 453
+    },
+    {
+     "w": "is",
+     "f": 467
+    },
+    {
+     "w": "born",
+     "f": 472
+    },
+    {
+     "w": "of",
+     "f": 483
+    },
+    {
+     "w": "gold...",
+     "f": 489
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "it is Maricha in disguise.",
+   "t0": 17.45,
+   "t1": 19.29,
+   "f0": 524,
+   "f1": 579,
+   "words": [
+    {
+     "w": "it",
+     "f": 524
+    },
+    {
+     "w": "is",
+     "f": 529
+    },
+    {
+     "w": "Maricha",
+     "f": 534
+    },
+    {
+     "w": "in",
+     "f": 552
+    },
+    {
+     "w": "disguise.",
+     "f": 558
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 6,
+   "text": "But Sita insists.",
+   "t0": 19.74,
+   "t1": 21.18,
+   "f0": 592,
+   "f1": 635,
+   "words": [
+    {
+     "w": "But",
+     "f": 592
+    },
+    {
+     "w": "Sita",
+     "f": 601
+    },
+    {
+     "w": "insists.",
+     "f": 614
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 7,
+   "text": "She wants it alive as a pet,",
+   "t0": 21.63,
+   "t1": 23.361,
+   "f0": 649,
+   "f1": 701,
+   "words": [
+    {
+     "w": "She",
+     "f": 649
+    },
+    {
+     "w": "wants",
+     "f": 656
+    },
+    {
+     "w": "it",
+     "f": 669
+    },
+    {
+     "w": "alive",
+     "f": 674
+    },
+    {
+     "w": "as",
+     "f": 686
+    },
+    {
+     "w": "a",
+     "f": 691
+    },
+    {
+     "w": "pet,",
+     "f": 693
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 7,
+   "text": "or dead for its skin.",
+   "t0": 23.361,
+   "t1": 24.68,
+   "f0": 701,
+   "f1": 740,
+   "words": [
+    {
+     "w": "or",
+     "f": 701
+    },
+    {
+     "w": "dead",
+     "f": 706
+    },
+    {
+     "w": "for",
+     "f": 716
+    },
+    {
+     "w": "its",
+     "f": 723
+    },
+    {
+     "w": "skin.",
+     "f": 731
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 8,
+   "text": "She is not blinded by greed.",
+   "t0": 25.58,
+   "t1": 27.36,
+   "f0": 767,
+   "f1": 821,
+   "words": [
+    {
+     "w": "She",
+     "f": 767
+    },
+    {
+     "w": "is",
+     "f": 775
+    },
+    {
+     "w": "not",
+     "f": 780
+    },
+    {
+     "w": "blinded",
+     "f": 787
+    },
+    {
+     "w": "by",
+     "f": 804
+    },
+    {
+     "w": "greed.",
+     "f": 809
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 9,
+   "text": "Destiny needs Rama to leave the hermitage...",
+   "t0": 27.81,
+   "t1": 30.15,
+   "f0": 834,
+   "f1": 904,
+   "words": [
+    {
+     "w": "Destiny",
+     "f": 834
+    },
+    {
+     "w": "needs",
+     "f": 848
+    },
+    {
+     "w": "Rama",
+     "f": 858
+    },
+    {
+     "w": "to",
+     "f": 866
+    },
+    {
+     "w": "leave",
+     "f": 870
+    },
+    {
+     "w": "the",
+     "f": 880
+    },
+    {
+     "w": "hermitage...",
+     "f": 886
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 10,
+   "text": "leaving the path open for Ravana to strike.",
+   "t0": 30.95,
+   "t1": 33.39,
+   "f0": 928,
+   "f1": 1002,
+   "words": [
+    {
+     "w": "leaving",
+     "f": 928
+    },
+    {
+     "w": "the",
+     "f": 943
+    },
+    {
+     "w": "path",
+     "f": 949
+    },
+    {
+     "w": "open",
+     "f": 958
+    },
+    {
+     "w": "for",
+     "f": 966
+    },
+    {
+     "w": "Ravana",
+     "f": 972
+    },
+    {
+     "w": "to",
+     "f": 985
+    },
+    {
+     "w": "strike.",
+     "f": 989
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 11,
+   "text": "Rama shoots the beast,",
+   "t0": 34.29,
+   "t1": 35.723,
+   "f0": 1029,
+   "f1": 1072,
+   "words": [
+    {
+     "w": "Rama",
+     "f": 1029
+    },
+    {
+     "w": "shoots",
+     "f": 1038
+    },
+    {
+     "w": "the",
+     "f": 1053
+    },
+    {
+     "w": "beast,",
+     "f": 1060
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 11,
+   "text": "and Maricha screams in Rama's own voice,",
+   "t0": 35.723,
+   "t1": 38.269,
+   "f0": 1072,
+   "f1": 1148,
+   "words": [
+    {
+     "w": "and",
+     "f": 1072
+    },
+    {
+     "w": "Maricha",
+     "f": 1079
+    },
+    {
+     "w": "screams",
+     "f": 1096
+    },
+    {
+     "w": "in",
+     "f": 1112
+    },
+    {
+     "w": "Rama's",
+     "f": 1117
+    },
+    {
+     "w": "own",
+     "f": 1129
+    },
+    {
+     "w": "voice,",
+     "f": 1136
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 11,
+   "text": "drawing Lakshmana away too.",
+   "t0": 38.269,
+   "t1": 40.1,
+   "f0": 1148,
+   "f1": 1203,
+   "words": [
+    {
+     "w": "drawing",
+     "f": 1148
+    },
+    {
+     "w": "Lakshmana",
+     "f": 1165
+    },
+    {
+     "w": "away",
+     "f": 1186
+    },
+    {
+     "w": "too.",
+     "f": 1196
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 12,
+   "text": "Sometimes, wisdom must pretend to be foolish...",
+   "t0": 41.0,
+   "t1": 43.79,
+   "f0": 1230,
+   "f1": 1314,
+   "words": [
+    {
+     "w": "Sometimes,",
+     "f": 1230
+    },
+    {
+     "w": "wisdom",
+     "f": 1250
+    },
+    {
+     "w": "must",
+     "f": 1264
+    },
+    {
+     "w": "pretend",
+     "f": 1273
+    },
+    {
+     "w": "to",
+     "f": 1289
+    },
+    {
+     "w": "be",
+     "f": 1293
+    },
+    {
+     "w": "foolish...",
+     "f": 1298
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 13,
+   "text": "so fate can destroy an empire.",
+   "t0": 44.59,
+   "t1": 46.51,
+   "f0": 1338,
+   "f1": 1395,
+   "words": [
+    {
+     "w": "so",
+     "f": 1338
+    },
+    {
+     "w": "fate",
+     "f": 1342
+    },
+    {
+     "w": "can",
+     "f": 1352
+    },
+    {
+     "w": "destroy",
+     "f": 1359
+    },
+    {
+     "w": "an",
+     "f": 1376
+    },
+    {
+     "w": "empire.",
+     "f": 1381
+    }
+   ]
+  }
+ ]
+}
