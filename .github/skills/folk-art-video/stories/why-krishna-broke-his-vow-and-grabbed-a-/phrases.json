@@ -1,0 +1,715 @@
+{
+ "fps": 30,
+ "duration": 54.26,
+ "total_frames": 1628,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Lord Krishna swore",
+   "t0": 0.6,
+   "t1": 1.764,
+   "f0": 18,
+   "f1": 53,
+   "words": [
+    {
+     "w": "Lord",
+     "f": 18
+    },
+    {
+     "w": "Krishna",
+     "f": 27
+    },
+    {
+     "w": "swore",
+     "f": 42
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "an absolute oath before the war began...",
+   "t0": 1.764,
+   "t1": 4.02,
+   "f0": 53,
+   "f1": 121,
+   "words": [
+    {
+     "w": "an",
+     "f": 53
+    },
+    {
+     "w": "absolute",
+     "f": 57
+    },
+    {
+     "w": "oath",
+     "f": 75
+    },
+    {
+     "w": "before",
+     "f": 83
+    },
+    {
+     "w": "the",
+     "f": 97
+    },
+    {
+     "w": "war",
+     "f": 103
+    },
+    {
+     "w": "began...",
+     "f": 110
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "he would never raise a single weapon on Kurukshetra.",
+   "t0": 4.82,
+   "t1": 7.39,
+   "f0": 145,
+   "f1": 222,
+   "words": [
+    {
+     "w": "he",
+     "f": 145
+    },
+    {
+     "w": "would",
+     "f": 148
+    },
+    {
+     "w": "never",
+     "f": 157
+    },
+    {
+     "w": "raise",
+     "f": 166
+    },
+    {
+     "w": "a",
+     "f": 175
+    },
+    {
+     "w": "single",
+     "f": 177
+    },
+    {
+     "w": "weapon",
+     "f": 188
+    },
+    {
+     "w": "on",
+     "f": 198
+    },
+    {
+     "w": "Kurukshetra.",
+     "f": 202
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Yet on the ninth dusk,",
+   "t0": 8.29,
+   "t1": 9.547,
+   "f0": 249,
+   "f1": 286,
+   "words": [
+    {
+     "w": "Yet",
+     "f": 249
+    },
+    {
+     "w": "on",
+     "f": 255
+    },
+    {
+     "w": "the",
+     "f": 260
+    },
+    {
+     "w": "ninth",
+     "f": 266
+    },
+    {
+     "w": "dusk,",
+     "f": 278
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "the battlefield freezes in terror.",
+   "t0": 9.547,
+   "t1": 11.69,
+   "f0": 286,
+   "f1": 351,
+   "words": [
+    {
+     "w": "the",
+     "f": 286
+    },
+    {
+     "w": "battlefield",
+     "f": 293
+    },
+    {
+     "w": "freezes",
+     "f": 317
+    },
+    {
+     "w": "in",
+     "f": 333
+    },
+    {
+     "w": "terror.",
+     "f": 337
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "Krishna charges across the bloody mud, his eyes blazing,",
+   "t0": 12.13,
+   "t1": 15.189,
+   "f0": 364,
+   "f1": 456,
+   "words": [
+    {
+     "w": "Krishna",
+     "f": 364
+    },
+    {
+     "w": "charges",
+     "f": 378
+    },
+    {
+     "w": "across",
+     "f": 392
+    },
+    {
+     "w": "the",
+     "f": 404
+    },
+    {
+     "w": "bloody",
+     "f": 410
+    },
+    {
+     "w": "mud,",
+     "f": 422
+    },
+    {
+     "w": "his",
+     "f": 428
+    },
+    {
+     "w": "eyes",
+     "f": 434
+    },
+    {
+     "w": "blazing,",
+     "f": 442
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "lifting a shattered chariot wheel like",
+   "t0": 15.189,
+   "t1": 17.383,
+   "f0": 456,
+   "f1": 521,
+   "words": [
+    {
+     "w": "lifting",
+     "f": 456
+    },
+    {
+     "w": "a",
+     "f": 470
+    },
+    {
+     "w": "shattered",
+     "f": 472
+    },
+    {
+     "w": "chariot",
+     "f": 490
+    },
+    {
+     "w": "wheel",
+     "f": 504
+    },
+    {
+     "w": "like",
+     "f": 514
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "a spinning solar disc.",
+   "t0": 17.383,
+   "t1": 18.58,
+   "f0": 521,
+   "f1": 557,
+   "words": [
+    {
+     "w": "a",
+     "f": 521
+    },
+    {
+     "w": "spinning",
+     "f": 523
+    },
+    {
+     "w": "solar",
+     "f": 539
+    },
+    {
+     "w": "disc.",
+     "f": 549
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "He is sprinting straight at grandfather Bhishma,",
+   "t0": 19.48,
+   "t1": 22.056,
+   "f0": 584,
+   "f1": 662,
+   "words": [
+    {
+     "w": "He",
+     "f": 584
+    },
+    {
+     "w": "is",
+     "f": 588
+    },
+    {
+     "w": "sprinting",
+     "f": 592
+    },
+    {
+     "w": "straight",
+     "f": 609
+    },
+    {
+     "w": "at",
+     "f": 624
+    },
+    {
+     "w": "grandfather",
+     "f": 628
+    },
+    {
+     "w": "Bhishma,",
+     "f": 648
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "ready to tear him apart.",
+   "t0": 22.056,
+   "t1": 23.25,
+   "f0": 662,
+   "f1": 698,
+   "words": [
+    {
+     "w": "ready",
+     "f": 662
+    },
+    {
+     "w": "to",
+     "f": 671
+    },
+    {
+     "w": "tear",
+     "f": 675
+    },
+    {
+     "w": "him",
+     "f": 682
+    },
+    {
+     "w": "apart.",
+     "f": 688
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "Did the supreme avatar lose his divine temper?",
+   "t0": 24.15,
+   "t1": 26.67,
+   "f0": 724,
+   "f1": 800,
+   "words": [
+    {
+     "w": "Did",
+     "f": 724
+    },
+    {
+     "w": "the",
+     "f": 730
+    },
+    {
+     "w": "supreme",
+     "f": 736
+    },
+    {
+     "w": "avatar",
+     "f": 750
+    },
+    {
+     "w": "lose",
+     "f": 762
+    },
+    {
+     "w": "his",
+     "f": 770
+    },
+    {
+     "w": "divine",
+     "f": 776
+    },
+    {
+     "w": "temper?",
+     "f": 788
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "No.",
+   "t0": 27.12,
+   "t1": 27.68,
+   "f0": 814,
+   "f1": 830,
+   "words": [
+    {
+     "w": "No.",
+     "f": 814
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 7,
+   "text": "Earlier that dawn, Bhishma made his own ferocious vow...",
+   "t0": 28.58,
+   "t1": 31.88,
+   "f0": 857,
+   "f1": 956,
+   "words": [
+    {
+     "w": "Earlier",
+     "f": 857
+    },
+    {
+     "w": "that",
+     "f": 873
+    },
+    {
+     "w": "dawn,",
+     "f": 882
+    },
+    {
+     "w": "Bhishma",
+     "f": 891
+    },
+    {
+     "w": "made",
+     "f": 907
+    },
+    {
+     "w": "his",
+     "f": 916
+    },
+    {
+     "w": "own",
+     "f": 923
+    },
+    {
+     "w": "ferocious",
+     "f": 929
+    },
+    {
+     "w": "vow...",
+     "f": 950
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 8,
+   "text": "he would either slaughter Arjuna before sunset,",
+   "t0": 32.68,
+   "t1": 35.361,
+   "f0": 980,
+   "f1": 1061,
+   "words": [
+    {
+     "w": "he",
+     "f": 980
+    },
+    {
+     "w": "would",
+     "f": 984
+    },
+    {
+     "w": "either",
+     "f": 994
+    },
+    {
+     "w": "slaughter",
+     "f": 1007
+    },
+    {
+     "w": "Arjuna",
+     "f": 1025
+    },
+    {
+     "w": "before",
+     "f": 1037
+    },
+    {
+     "w": "sunset,",
+     "f": 1049
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 8,
+   "text": "or force Krishna to break his sacred word.",
+   "t0": 35.361,
+   "t1": 37.64,
+   "f0": 1061,
+   "f1": 1129,
+   "words": [
+    {
+     "w": "or",
+     "f": 1061
+    },
+    {
+     "w": "force",
+     "f": 1065
+    },
+    {
+     "w": "Krishna",
+     "f": 1075
+    },
+    {
+     "w": "to",
+     "f": 1089
+    },
+    {
+     "w": "break",
+     "f": 1093
+    },
+    {
+     "w": "his",
+     "f": 1103
+    },
+    {
+     "w": "sacred",
+     "f": 1109
+    },
+    {
+     "w": "word.",
+     "f": 1121
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 9,
+   "text": "Krishna smiles beneath the blinding rage.",
+   "t0": 38.54,
+   "t1": 41.11,
+   "f0": 1156,
+   "f1": 1233,
+   "words": [
+    {
+     "w": "Krishna",
+     "f": 1156
+    },
+    {
+     "w": "smiles",
+     "f": 1172
+    },
+    {
+     "w": "beneath",
+     "f": 1185
+    },
+    {
+     "w": "the",
+     "f": 1200
+    },
+    {
+     "w": "blinding",
+     "f": 1207
+    },
+    {
+     "w": "rage.",
+     "f": 1224
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 10,
+   "text": "To protect his devotee Arjuna,",
+   "t0": 41.56,
+   "t1": 43.395,
+   "f0": 1247,
+   "f1": 1302,
+   "words": [
+    {
+     "w": "To",
+     "f": 1247
+    },
+    {
+     "w": "protect",
+     "f": 1251
+    },
+    {
+     "w": "his",
+     "f": 1267
+    },
+    {
+     "w": "devotee",
+     "f": 1273
+    },
+    {
+     "w": "Arjuna,",
+     "f": 1289
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 10,
+   "text": "he willingly sacrifices his own spotless honor.",
+   "t0": 43.395,
+   "t1": 46.33,
+   "f0": 1302,
+   "f1": 1390,
+   "words": [
+    {
+     "w": "he",
+     "f": 1302
+    },
+    {
+     "w": "willingly",
+     "f": 1306
+    },
+    {
+     "w": "sacrifices",
+     "f": 1326
+    },
+    {
+     "w": "his",
+     "f": 1348
+    },
+    {
+     "w": "own",
+     "f": 1355
+    },
+    {
+     "w": "spotless",
+     "f": 1361
+    },
+    {
+     "w": "honor.",
+     "f": 1379
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 11,
+   "text": "A true god breaks his own vows...",
+   "t0": 47.23,
+   "t1": 49.31,
+   "f0": 1417,
+   "f1": 1479,
+   "words": [
+    {
+     "w": "A",
+     "f": 1417
+    },
+    {
+     "w": "true",
+     "f": 1420
+    },
+    {
+     "w": "god",
+     "f": 1430
+    },
+    {
+     "w": "breaks",
+     "f": 1438
+    },
+    {
+     "w": "his",
+     "f": 1453
+    },
+    {
+     "w": "own",
+     "f": 1461
+    },
+    {
+     "w": "vows...",
+     "f": 1469
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 12,
+   "text": "just to keep yours.",
+   "t0": 50.11,
+   "t1": 51.26,
+   "f0": 1503,
+   "f1": 1538,
+   "words": [
+    {
+     "w": "just",
+     "f": 1503
+    },
+    {
+     "w": "to",
+     "f": 1512
+    },
+    {
+     "w": "keep",
+     "f": 1517
+    },
+    {
+     "w": "yours.",
+     "f": 1526
+    }
+   ]
+  }
+ ]
+}
