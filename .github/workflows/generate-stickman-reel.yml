@@ -3,7 +3,8 @@ name: Generate - Stickman fact reel
 # Daily: an LLM looks at the facts already on the videos branch (stickman.json), picks a fresh surprising fact, writes
 # the 30-45 s narration (hook question -> answer right away -> why -> subscribe/follow), the kit renders
 # it as a stick-figure animation (Remotion), publishes to stickman/<slug>-<run> and uploads to the accounts of group
-# "stickman". By hand: same, or give your own topic / script.
+# "stickman". By hand: same, or give your own topic / script. The audience notes the Maintain workflow writes for the
+# group (notes/stickman.md on the videos branch, once a channel uploads with it) go into the fact pick (pipeline/feedback.py).
 # Own kit (.github/skills/stickman-reel), own scripts (pipeline/stick/), own concurrency group, own folder + index on
 # the videos branch. Nothing here touches the other workflows.
 
@@ -270,13 +271,16 @@ jobs:
             "https://api.github.com/repos/${{ github.repository }}/contents/stickman.json?ref=videos" \
             && python -c "import json;d=json.load(open('site/stickman.json'));print(len(d),'published');[print(' -',e.get('date',''),e.get('title',''),'->',e.get('fact','')) for e in d[:10]]" \
             || echo "no stickman.json yet (first fact)"
+          curl -fsSL -o site/feedback.md -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/notes/stickman.md?ref=videos" \
+            && { echo "audience notes:"; cat site/feedback.md; } || echo "no audience notes yet (Maintain workflow has not run for group stickman)"
       - name: Pick the next fact + write the narration (LLM)
         id: pick
         if: inputs.topic == '' && inputs.script == '' && inputs.script_file == ''
         run: |
           mkdir -p work
           python pipeline/stick/pick_fact.py --out work --used site/stickman.json --provider "${{ needs.precheck.outputs.provider }}" \
-            --model "${{ needs.precheck.outputs.model }}" --theme "$THEME" --notes "$NOTES"
+            --model "${{ needs.precheck.outputs.model }}" --theme "$THEME" --notes "$NOTES" --feedback site/feedback.md
         env:
           LLM_TIMEOUT: '120'
           THEME: ${{ inputs.theme }}

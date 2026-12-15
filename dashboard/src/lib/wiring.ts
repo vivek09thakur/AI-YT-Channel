@@ -131,8 +131,9 @@ export const OUTPUTS: OutputDef[] = [
   { id: "out:explainer", name: "explainer/ + explainer.json", place: "videos branch", what: "Fact videos and their index; the index drives the 1-a-day guard and the topic picker" },
   { id: "out:mythology", name: "mythology/ + mythology.json", place: "videos branch", what: "Mythology videos and their index; the index drives the 1-a-day guard and the story picker" },
   { id: "out:stickman", name: "stickman/ + stickman.json", place: "videos branch", what: "Stickman reels and their index" },
-  { id: "out:notes-story", name: "notes/story.md", place: "videos branch", what: "Audience notes for the story channel (folk-art story + mythology)" },
-  { id: "out:notes-nlm", name: "notes/nlm.md", place: "videos branch", what: "Audience notes for the fact channel (NotebookLM short + fact video)" },
+  { id: "out:notes-story", name: "notes/story.md", place: "videos branch", what: "Audience notes for the channels of group story (folk-art story + mythology)" },
+  { id: "out:notes-nlm", name: "notes/nlm.md", place: "videos branch", what: "Audience notes for the channels of group nlm (NotebookLM short + fact video)" },
+  { id: "out:notes-stickman", name: "notes/stickman.md", place: "videos branch", what: "Audience notes for the channels of group stickman; written once a channel uploads with that group" },
   { id: "out:analytics", name: "analytics artifact", place: "artifact", what: "One JSON per channel: uploads with views, watch time, retention, traffic sources (30 days)" },
   { id: "out:issue", name: "pipeline-failure issue", place: "issue", what: "The open issue for a failing daily workflow" },
   { id: "out:site", name: "Vercel deployment", place: "vercel", what: "The production dashboard" },
@@ -173,6 +174,7 @@ export const EDGES: WiringEdge[] = [
   { from: "wf:stickman", to: "out:stickman", kind: "writes" },
   { from: "wf:maintain", to: "out:notes-story", kind: "writes" },
   { from: "wf:maintain", to: "out:notes-nlm", kind: "writes" },
+  { from: "wf:maintain", to: "out:notes-stickman", kind: "writes" },
   { from: "wf:maintain", to: "out:analytics", kind: "writes", note: "notes and report tasks" },
   { from: "wf:failure", to: "out:issue", kind: "writes" },
   { from: "wf:deploy", to: "out:site", kind: "writes" },
@@ -187,10 +189,12 @@ export const EDGES: WiringEdge[] = [
   { from: "out:notes-story", to: "wf:mythology", kind: "feedback", note: "audience notes go into the plan prompt" },
   { from: "out:notes-nlm", to: "wf:nlm", kind: "feedback", note: "audience notes go into the topic prompt" },
   { from: "out:notes-nlm", to: "wf:fact", kind: "feedback", note: "audience notes go into the topic and script prompts" },
+  { from: "out:notes-stickman", to: "wf:stickman", kind: "feedback", note: "audience notes go into the fact pick" },
   ...fan(["out:nlm", "out:videos", "out:explainer", "out:mythology", "out:stickman"], ["wf:maintain"], "feedback", "matches uploads to the pipeline and genre that made them"),
   ...fan(["out:nlm", "out:videos", "out:explainer", "out:mythology", "out:stickman", "out:issue"], ["wf:dashboard"], "feedback", "what posted today, open failure issues"),
   { from: "out:notes-story", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
   { from: "out:notes-nlm", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
+  { from: "out:notes-stickman", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
 ];
 
 export const EDGE_WORDS: Record<EdgeKind, string> = {

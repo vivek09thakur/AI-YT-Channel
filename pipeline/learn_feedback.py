@@ -7,9 +7,16 @@ usage: learn_feedback.py --analytics analytics --out notes [--indexes DIR | --re
 Reads the per-account JSON that pipeline/yt_analytics.py wrote (channel, groups, videos with public counts and, when the
 Analytics API is enabled, watch time / retention / traffic sources), tags every video with the pipeline that made it by
 matching its title against the indexes on the videos branch (videos.json = folk-art story, mythology.json = Meta-AI
-mythology, nlm.json = NotebookLM fact with its genre, explainer.json / facts.json = Meta-AI explainer), and for every
-upload group (story, nlm) builds a plain digest: per-video rows (videos at least --min-age days old, so the counts had
-time to settle) and medians by format, length, pipeline, genre and uploads-per-day, plus the top and bottom titles.
+mythology, nlm.json = NotebookLM fact with its genre, explainer.json / facts.json = Meta-AI explainer, stickman.json =
+stickman fact), and for every upload group builds a plain digest: per-video rows (videos at least --min-age days old, so
+the counts had time to settle) and medians by format, length, pipeline, genre and uploads-per-day, plus the top and
+bottom titles.
+
+The groups come from the channels themselves (--groups auto, the default): every value a channel's YT_USERn_FOR / "for"
+names is a group, and a channel without one takes every workflow's uploads, so it joins every group a generation
+workflow uploads with (read from the upload-video.yml calls in .github/workflows). A channel added with FOR=story
+joins the story notes; a channel added with a new group gets its own notes/<group>.md, which is the file the workflow
+that uploads with --group <group> downloads. Nothing here has to change for a new channel.
 
 Meta AI (pipeline/metaai/server.py, the logged-in meta.ai browser session: no API tokens) reads the digest and the
 previous notes and answers with JSON {works, avoid, titles, length, next_topics, summary}; the answer is checked and
@@ -25,12 +32,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / 'metaai'))
 
-# upload group -> {index file on the videos branch: pipeline name shown in the digest}
-INDEXES = {
-    'story': {'videos.json': 'folk-art story', 'mythology.json': 'Meta-AI mythology'},
-    'nlm': {'nlm.json': 'NotebookLM fact', 'explainer.json': 'Meta-AI explainer', 'facts.json': 'Meta-AI explainer'},
-}
-CHANNEL_KIND = {'story': 'Indian mythology and folk-tale Shorts', 'nlm': 'science and curiosity explainer Shorts'}
+# index file on the videos branch -> pipeline name shown in the digest (every group is matched against all of them: a
+# title can only come from one pipeline, and a new channel may receive any mix of workflows)
+INDEXES = {'videos.json': 'folk-art story', 'mythology.json': 'Meta-AI mythology', 'nlm.json': 'NotebookLM fact',
+           'explainer.json': 'Meta-AI explainer', 'facts.json': 'Meta-AI explainer', 'stickman.json': 'stickman fact'}
+# what the channel of a group is about, for the Meta AI prompt; a group not listed here is described from its own
+# genres and pipelines (channel_kind)
+CHANNEL_KIND = {'story': 'Indian mythology and folk-tale Shorts', 'nlm': 'pop-culture and science explainer Shorts',
+                'stickman': 'stick-figure "did you know" fact Shorts'}
+# the --group the generation workflows upload with; read from .github/workflows when the checkout is there (workflow_groups)
+DEFAULT_WORKFLOW_GROUPS = ('story', 'nlm', 'stickman')
 LENGTH_BUCKETS = [(0, 45, 'under 45 s'), (45, 60, '45-59 s'), (60, 70, '60-69 s'), (70, 80, '70-79 s'), (80, 10 ** 6, '80 s and longer')]
 NOTE_KEYS = ('works', 'avoid', 'titles', 'next_topics')
 MIN_N = 3  # videos a side before the rules call a difference real
@@ -66,20 +77,48 @@ def fetch_index(repo, name, cache_dir=None):
         return []
 
 
-def load_tags(group, repo, cache_dir):
-    """normalised title -> {pipeline, genre, format, duration} for every video a pipeline of this group published."""
+def load_tags(repo, cache_dir):
+    """normalised title -> {pipeline, genre, format, duration} for every video any pipeline published."""
     tags = {}
-    for name, pipeline in INDEXES[group].items():
+    for name, pipeline in INDEXES.items():
         rows = fetch_index(repo, name, cache_dir)
         for e in rows if isinstance(rows, list) else []:
             if not isinstance(e, dict):
                 continue
-            tag = {'pipeline': pipeline, 'genre': str(e.get('genre') or ''), 'format': str(e.get('format') or ''),
+            tag = {'pipeline': pipeline, 'genre': str(e.get('genre') or e.get('category') or ''), 'format': str(e.get('format') or ''),
                    'duration': e.get('duration')}
             for key in ('title', 'topic'):
                 if e.get(key):
                     tags.setdefault(norm(e[key]), tag)
     return tags
+
+
+def workflow_groups(root=HERE.parent):
+    """The --group each generation workflow uploads with (the `group:` input of its upload-video.yml call)."""
+    found = set()
+    for p in sorted((Path(root) / '.github' / 'workflows').glob('*.yml')):
+        text = p.read_text(encoding='utf-8', errors='replace')
+        for m in re.finditer(r'uses:\s*\./\.github/workflows/upload-video\.yml[^\n]*\n(?:[ \t]+\S[^\n]*\n)*?[ \t]+group:[ \t]*([A-Za-z0-9_-]+)', text):
+            found.add(m.group(1).lower())
+    return sorted(found) or list(DEFAULT_WORKFLOW_GROUPS)
+
+
+def discover_groups(infos, root=HERE.parent):
+    """Every group a configured channel names (YT_USERn_FOR); a channel without one receives every workflow's uploads,
+    so it needs notes under every workflow group."""
+    groups = {g.lower() for info in infos for g in (info.get('groups') or [])}
+    if any(not info.get('groups') for info in infos):
+        groups |= set(workflow_groups(root))
+    return sorted(groups)
+
+
+def channel_kind(d):
+    if d['group'] in CHANNEL_KIND:
+        return CHANNEL_KIND[d['group']]
+    genres = sorted(d['genre'], key=lambda g: -d['genre'][g]['n'])[:3]
+    pipes = [p for p in d['pipeline'] if p != 'earlier / manual upload']
+    what = ', '.join(genres or pipes)
+    return f'faceless Shorts ({what})' if what else 'faceless Shorts'
 
 
 def bucket(seconds):
@@ -89,11 +128,14 @@ def bucket(seconds):
     return LENGTH_BUCKETS[-1][2]
 
 
+def accounts_for(group, infos):
+    """The analytics files (channels) whose uploads this group receives: a channel with no group takes them all."""
+    return [info for info in infos if not info.get('groups') or group in {g.lower() for g in info['groups']}]
+
+
 def rows_for(group, infos, tags, min_age, today):
     rows = []
-    for info in infos:
-        if info.get('groups') and group not in info['groups']:
-            continue
+    for info in accounts_for(group, infos):
         for v in info.get('videos') or []:
             try:
                 age = (today - date.fromisoformat(v['published'])).days
@@ -140,7 +182,7 @@ def digest(group, rows, infos, today):
     by_day = group_by(rows, lambda r: r['published'])
     for r in rows:
         r['uploads_that_day'] = len(by_day[r['published']])
-    # 16:9 uploads are a known loser on both channels; once there are enough Shorts the other tables use Shorts only,
+    # 16:9 uploads have been a known loser on these channels; once there are enough Shorts the other tables use Shorts only,
     # so the length / pipeline / genre comparison is not just "had a landscape version"
     core = [r for r in rows if r['short']] if sum(r['short'] for r in rows) >= 5 else rows
     by_len = group_by(core, lambda r: bucket(r['seconds']))
@@ -175,7 +217,7 @@ def fmt_row(r):
 
 
 def digest_text(d):
-    out = [f"Channel: {', '.join(d['channels'])} ({CHANNEL_KIND.get(d['group'], d['group'])}). {d['videos']} videos from {d['period']}, "
+    out = [f"Channel: {', '.join(d['channels'])} ({channel_kind(d)}). {d['videos']} videos from {d['period']}, "
            f"counts as of {d['date']} (lifetime public views; " + ('with retention from the Analytics API).' if d['has_retention'] else 'the Analytics API is not enabled, so no retention or traffic sources).')
            + (' Length / pipeline / genre tables cover the Shorts only.' if d.get('shorts_only_tables') else '')]
     for name, table in (('By format', d['format']), ('By length', d['length']), ('By pipeline', d['pipeline']), ('By genre', d['genre']),
@@ -255,7 +297,7 @@ def meta_notes(d, previous, debug_dir=None):
     except Exception as e:
         print(f'Meta AI cookies missing ({e}); rule-based notes', file=sys.stderr)
         return None
-    prompt = f"""You are the audience analyst of a faceless YouTube channel of {CHANNEL_KIND.get(d['group'], 'Shorts')}. Below are the real
+    prompt = f"""You are the audience analyst of a faceless YouTube channel of {channel_kind(d)}. Below are the real
 numbers of its recent videos. Write the notes the writers will read before making the next videos: concrete, specific to
 these numbers, no generic YouTube advice, no praise. Where two things differ by less than about 30 % or rest on fewer than
 3 videos, say the data is thin instead of inventing a pattern. Views are the main signal; like rate and retention second.
@@ -357,7 +399,8 @@ def main():
     ap.add_argument('--indexes', default='', help='folder with videos.json / nlm.json ... (else fetched from --repo)')
     ap.add_argument('--repo', default=os.environ.get('GITHUB_REPOSITORY', ''))
     ap.add_argument('--previous', default='', help='folder with the notes of the last run (<group>.json)')
-    ap.add_argument('--groups', default='story,nlm')
+    ap.add_argument('--groups', default='auto', help='comma list of upload groups; auto = every group the channels name (plus every '
+                                                     'workflow group when a channel has no YT_USERn_FOR)')
     ap.add_argument('--min-age', type=int, default=2, help='days a video must be old before it counts')
     ap.add_argument('--no-meta', action='store_true', help='rule-based notes only (no browser)')
     ap.add_argument('--env', default='', help='local runs: .env with META_AI_DATR / META_AI_ECTO_1_SESS')
@@ -383,12 +426,17 @@ def main():
     out = Path(a.out)
     (out / 'history').mkdir(parents=True, exist_ok=True)
     summary = []
-    for group in [g.strip() for g in a.groups.split(',') if g.strip()]:
-        if group not in INDEXES:
-            print(f'::warning::unknown group {group}; skipped', file=sys.stderr)
-            continue
+    groups = discover_groups(infos) if a.groups.strip().lower() in ('', 'auto') else [g.strip().lower() for g in a.groups.split(',') if g.strip()]
+    known = workflow_groups()
+    print('channels: ' + '; '.join(f"{info.get('channel') or info.get('account')} -> {', '.join(info.get('groups') or ['every workflow'])}" for info in infos))
+    print(f"groups: {', '.join(groups)} (workflows upload with: {', '.join(known)})", flush=True)
+    tags = load_tags(a.repo, a.indexes)
+    same_channels = {}  # channels -> (notes, source): two groups fed by the same channels get the same notes, asked once
+    for group in groups:
+        if group not in known:
+            print(f'::notice::no generation workflow uploads with group {group}; notes are written anyway (a workflow that uploads '
+                  f'with --group {group} reads notes/{group}.md)', file=sys.stderr)
         print(f'== {group}', flush=True)
-        tags = load_tags(group, a.repo, a.indexes)
         rows = rows_for(group, infos, tags, a.min_age, today)
         if len(rows) < 3:
             print(f'  {len(rows)} videos at least {a.min_age} days old: too few for notes', flush=True)
@@ -396,12 +444,16 @@ def main():
             continue
         d = digest(group, rows, infos, today)
         previous = load_previous(a.previous, group)
-        notes, source = (None, '')
-        if not a.no_meta:
+        key = tuple(sorted(info.get('account') or info.get('channel') or '' for info in accounts_for(group, infos)))
+        notes, source = same_channels.get(key) or (None, '')
+        if notes:
+            print('  same channels as an earlier group: reusing its notes', flush=True)
+        elif not a.no_meta:
             notes = meta_notes(d, previous, out / 'debug')
             source = 'Meta AI'
         if not notes:
             notes, source = rule_notes(d), 'rule-based'
+        same_channels[key] = (notes, source)
         md = notes_md(d, dict(notes), source)
         record = {'group': group, 'date': d['date'], 'source': source, 'channels': d['channels'], 'videos': d['videos'], **notes,
                   'digest': {k: d[k] for k in ('period', 'has_retention', 'format', 'length', 'pipeline', 'genre', 'uploads_per_day')},
