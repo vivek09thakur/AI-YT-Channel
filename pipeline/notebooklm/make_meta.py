@@ -6,9 +6,14 @@ usage: make_meta.py --topic T --genre G --slug S --format short [--ask ask.json]
 ask.json is the output of `notebooklm ask --json "<prompt asking for a JSON object with title/description/hashtags>"`.
 Everything is best effort: missing or unparsable inputs fall back to the topic text.
 Also writes caption_youtube.txt / caption_instagram.txt next to --out (description + CTA + hashtags, platform limits applied).
+The hashtags are NotebookLM's own tags for the topic followed by the genre's trending tags (pipeline/social.py): 15 on
+YouTube (more and YouTube ignores all of them), 30 on Instagram.
 """
-import argparse, json, re
+import argparse, json, re, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import social  # noqa: E402
 
 ANSWER_KEYS = ('answer', 'text', 'response', 'content', 'message')
 
@@ -72,8 +77,8 @@ def main():
     tags = ans.get('hashtags') or ans.get('tags') or []
     if isinstance(tags, str):
         tags = re.findall(r'#?\w+', tags)
-    tags = dedupe('#' + re.sub(r'\W+', '', str(t).lstrip('#').lower()) for t in tags if re.sub(r'\W+', '', str(t)))
-    tags = [t for t in tags if t != '#'][:15]
+    tags = social.tags(tags) or social.topic_tags(a.topic)
+    yt_tags, ig_tags = social.tag_lists(tags, social.niche_of(a.genre), kind='short' if a.format == 'short' else 'video')
 
     sources = []
     src = load(a.sources)
@@ -83,11 +88,11 @@ def main():
             sources.append({'title': s.get('title', ''), 'url': s.get('url', '')})
 
     cta = a.cta.strip()
-    caption_youtube = build_caption(description, cta, tags, ['#shorts'], limit=4900)
-    caption_instagram = build_caption(description, cta, tags, ['#reels', '#explore', '#learnsomethingnew'], limit=2100, max_tags=30)
+    caption_youtube = build_caption(description, cta, yt_tags, limit=4900)
+    caption_instagram = build_caption(description, cta, ig_tags, limit=2100)
 
     meta = {'title': title, 'topic': a.topic, 'genre': a.genre, 'slug': a.slug, 'format': a.format,
-            'description': description, 'hashtags': tags, 'cta': cta,
+            'description': description, 'hashtags': ig_tags, 'cta': cta,
             'caption_youtube': caption_youtube, 'caption_instagram': caption_instagram,
             'notebook_id': a.notebook, 'sources': sources, 'generator': 'notebooklm video overview'}
     out = Path(a.out)
@@ -106,9 +111,9 @@ def dedupe(items):
     return out
 
 
-def build_caption(description, cta, tags, platform_tags, limit, max_tags=20):
+def build_caption(description, cta, tags, limit):
     """description, blank line, CTA, blank line, hashtags - trimmed to the platform's caption limit."""
-    all_tags = dedupe(list(tags) + platform_tags)[:max_tags]
+    all_tags = dedupe(tags)
     parts = [description]
     if cta and 'subscrib' not in description.lower():
         parts.append(cta)

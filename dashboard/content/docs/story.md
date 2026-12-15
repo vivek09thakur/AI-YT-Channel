@@ -40,7 +40,8 @@ stories/<slug>/     generated: story.py meta.json phrases.json narration.json sh
    `engine/folk2d/cast.py` (`CANON`, `STRICT`, `SATISFIES`).
 4. `render_folk.py --aspect shorts` (the workflow; `landscape` works locally): all frames on all cores -> stems -> mix -> `-14 LUFS` -> H.264 mp4 -> QA.
 5. `captions.py` adds `description`, `hashtags`, `caption_youtube`, `caption_instagram` to `meta.json` (LLM, falls back to the story
-   description). The workflow then publishes to the `videos` branch and calls `upload-video.yml` with group `story`:
+   description; the story's own tags first, then the folk-tale trending set from `pipeline/social.py`: `#shorts` + 14 on YouTube,
+   `#reels` + 29 on Instagram). The workflow then publishes to the `videos` branch and calls `upload-video.yml` with group `story`:
    `shorts.mp4` -> YouTube Short + Instagram Reel, the same file to every account whose
    `YT_USERn_FOR` / `IG_USERn_FOR` secret contains `story` (today: YT_USER1 IExplainHinduism, IG_USER2 Pauranik Katha;
    see [NotebookLM short, section 4](/docs/notebooklm#4-more-accounts)). The run page shows one `youtube / userN` / `instagram / userN` job per target.

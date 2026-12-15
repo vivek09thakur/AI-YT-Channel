@@ -29,6 +29,10 @@ TRENDING = {
                   '#thanos', '#infinitystones', '#doctorstrange', '#marveltrivia', '#mcufacts', '#marvelcomics', '#superhero',
                   '#superheroes', '#movies', '#moviefacts', '#didyouknow', '#facts', '#explained', '#animation', '#explainer',
                   '#explore', '#viral', '#trending', '#fyp', '#funfacts'],
+    'folk':      ['#folktale', '#folktales', '#indianfolktales', '#mythology', '#indianmythology', '#hindumythology', '#hinduism',
+                  '#sanatandharma', '#mahabharat', '#ramayana', '#krishna', '#mahadev', '#hindugods', '#bhakti', '#moralstories',
+                  '#storytime', '#indianstories', '#folklore', '#panchatantra', '#bedtimestories', '#ancientindia', '#india',
+                  '#indianculture', '#animation', '#storytelling', '#animatedstories', '#explore', '#viral', '#trending', '#fyp'],
 }
 
 STOP = {'the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'is', 'are', 'was', 'were', 'be', 'that', 'this',
@@ -73,12 +77,26 @@ def topic_tags(title, extra=(), limit=4):
     return tags(list(extra) + words)[:limit + len(list(extra))]
 
 
-def captions(line, topic, niche, kind='short'):
-    """meta.json fields: one_liner, hashtags, description, caption_youtube, caption_instagram."""
+def niche_of(genre, default='facts'):
+    """TRENDING key for a genre: the pop-culture genres have their own list, everything else uses the channel's."""
+    g = str(genre or '').lower()
+    return g if g in TRENDING else default
+
+
+def tag_lists(topic, niche, kind='short', extra=()):
+    """(youtube, instagram) hashtag lists: the topic's own tags first, then `extra`, then the niche's trending tags,
+    cut at the platform limits (15 / 30) so neither platform ignores them."""
     topic = tags(topic)
     trend = TRENDING[niche]
-    yt = tags((['#shorts'] if kind == 'short' else []) + topic[:8] + trend)[:YT_MAX]
-    ig = tags((['#reels'] if kind == 'short' else []) + topic[:12] + trend + ['#shorts'])[:IG_MAX]
+    extra = list(extra)
+    yt = tags((['#shorts'] if kind == 'short' else []) + topic[:8] + extra + trend)[:YT_MAX]
+    ig = tags((['#reels'] if kind == 'short' else []) + topic[:12] + extra + trend + ['#shorts'])[:IG_MAX]
+    return yt, ig
+
+
+def captions(line, topic, niche, kind='short'):
+    """meta.json fields: one_liner, hashtags, description, caption_youtube, caption_instagram."""
+    yt, ig = tag_lists(topic, niche, kind)
     yt_caption = (line + '\n\n' if line else '') + ' '.join(yt)
     ig_caption = (line + '\n\n' if line else '') + ' '.join(ig)
     return {'one_liner': line, 'hashtags': ig, 'description': yt_caption,

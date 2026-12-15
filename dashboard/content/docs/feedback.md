@@ -14,12 +14,14 @@ The **notes** task of the **Maintain - Audience notes, analytics, cleanup** work
 
 Each generation workflow downloads its group's file right before planning (story and mythology: `notes/story.md`; NotebookLM short and fact video: `notes/nlm.md`) and passes it as `--feedback`. `pipeline/feedback.py` strips the headings, cuts at 1,800 characters and adds one prompt section: "Audience feedback from this channel's YouTube analytics ... prefer the kinds of subjects, angles and hooks that worked, stay away from the kinds that did not. The word budget above stays the hard limit." The run log shows `audience notes: N lines, written DATE` when a file was used, or `no audience notes yet (Maintain workflow has not run)` / `audience notes: none` when there is nothing, in which case the run behaves exactly as before. The notes steer the choice of topic and the writing of the script; they cannot change the length target, the format, the voice or the schedule.
 
+Once the topic is decided, the script prompt gets the notes without the `Try next` list (those are other titles, and Meta AI once wrote the spinning-coin script for an Omnitrix topic because of it) with a line that the stated topic stays the subject; a script or plan that mentions none of the topic's words is rejected and asked again (`feedback.off_topic`, up to three tries), so a video can no longer come out about a title from the notes.
+
 What each one does with them:
 
 - **Story video (folk art):** `pick_story.py` reads them when choosing the next tale and writing the script.
-- **Mythology video:** `make_video.py` reads them while Meta AI plans the five scenes.
+- **Mythology video:** `make_video.py` reads them when choosing the story; the plan gets them without the ideas list and is checked against the story.
 - **NotebookLM short:** `pick_topic.py` reads them when choosing the topic (on top of the genre weights: physics, space and science 3, technology and ai 1).
-- **Fact video:** `make_video.py` reads them while Meta AI plans the explainer.
+- **Fact video:** `make_video.py` reads them when choosing the topic; the script gets them without the ideas list and is checked against the topic.
 
 ## Schedule and running it by hand
 

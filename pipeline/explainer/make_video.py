@@ -158,6 +158,7 @@ def phase_script(topic, out, notes=''):
     system = skill_system(ref)
     user = f"""Phase 1 requirements (already agreed with the user, do not ask again):
 - Topic: {topic}
+  (this is the one question the video answers; the title, hook and every scene are about it)
 - Audience: general YouTube audience, curious adults and teenagers, no prior knowledge
 - Target duration: 45 to 60 seconds of narration (115 to 145 words at a measured pace; viewers of this channel leave longer videos)
 - Tone: curious explorer; narration tone friendly and confident
@@ -184,6 +185,10 @@ Return only the JSON object."""
         sc = o.get('scenes') or []
         if not 5 <= len(sc) <= 9:
             return f'{len(sc)} scenes, need 6 to 8'
+        drift = feedback.off_topic(topic, ' '.join([str(o.get('title', '')), str(o.get('core_message', ''))]
+                                                  + [str(s.get('narration', '')) for s in sc if isinstance(s, dict)]))
+        if drift:
+            return drift
         words = sum(len(s.get('narration', '').split()) for s in sc)
         if not 95 <= words <= 165:
             return f'{words} words of narration, need 115 to 145'
@@ -663,8 +668,7 @@ def write_meta(out, topic, script, timing, fmt, voice, genre='science'):
     """meta.json in the shape pipeline/notebooklm/upload_youtube.py / upload_instagram.py read: one short line + hashtags."""
     line = social.one_liner(script.get('one_liner'), script['title'])
     topic_tags = social.tags(script.get('hashtags')) or social.topic_tags(topic)
-    niche = genre if genre in social.TRENDING else 'facts'
-    meta = {'title': script['title'][:100], 'topic': topic, 'genre': genre, **social.captions(line, topic_tags, niche, kind=fmt), 'summary': script['core_message'].strip(),
+    meta = {'title': script['title'][:100], 'topic': topic, 'genre': genre, **social.captions(line, topic_tags, social.niche_of(genre), kind=fmt), 'summary': script['core_message'].strip(),
             'category': 'education', 'format': fmt, 'duration': timing['total'], 'voice': voice, 'generator': 'explainer (video-skill + Meta AI)',
             'scenes': [{'id': s['id'], 'title': s['title'], 'narration': s['narration']} for s in script['scenes']]}
     (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
@@ -758,7 +762,7 @@ def main():
         for p in list(out.glob('phase*.json')) + (list((out / 'scenes').glob('*.svg')) if (out / 'scenes').exists() else []):
             p.unlink()
     t0 = time.time()
-    script = phase_script(a.topic, out, notes)
+    script = phase_script(a.topic, out, feedback.block(a.feedback, 'writing the hook, the pace and the length', topic_fixed=True))
     print(f"  title: {script['title']}  ({len(script['scenes'])} scenes, {sum(len(s['narration'].split()) for s in script['scenes'])} words)")
     sb = phase_storyboard(script, out)
     design = phase_design(script, sb, out)

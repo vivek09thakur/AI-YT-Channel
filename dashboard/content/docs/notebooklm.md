@@ -17,7 +17,7 @@ Twice a day (due 7:00 am and 3:00 pm IST, tried every 15 to 30 minutes until pub
   are laid into a vertical 9:16 whiteboard canvas with the title question above it (`pipeline/notebooklm/reframe_vertical.py`)
   first. Every upload is a Short: the 16:9 uploads got 2-5 views each, the Shorts 60+, so there is no switch to upload
   the 16:9 original any more (NotebookLM styles only its 16:9 formats, so the re-frame is the way to a styled 9:16)
-- writes a title, description and hashtags
+- writes a title, description and hashtags (NotebookLM's own tags for the topic, then the genre's trending set from `pipeline/social.py`: `#shorts` + 14 on YouTube, `#reels` + 29 on Instagram)
 - saves everything to the `videos` branch under `nlm/`
 - uploads to every YouTube and Instagram account you configured (optional)
 

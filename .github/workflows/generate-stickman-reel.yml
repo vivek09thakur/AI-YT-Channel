@@ -451,7 +451,7 @@ jobs:
         run: |
           python main/pipeline/folk/captions.py --meta final/meta.json --script bundle/work/script.txt --topic "$TOPIC" \
             --slug "${{ needs.author.outputs.slug }}" --cta "$CTA" --provider "${{ needs.precheck.outputs.provider }}" \
-            --base-tags "#didyouknow,#facts,#funfacts,#science,#stickman,#animation,#shorts"
+            --niche facts --base-tags "#stickman"
           echo; cat final/caption_youtube.txt
         env:
           LLM_TIMEOUT: '120'

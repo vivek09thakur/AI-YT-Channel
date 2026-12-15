@@ -351,7 +351,7 @@ def opens_with_question(text):
     return bool(m) and m.group() == '?'
 
 
-def check_plan(o, lang='en'):
+def check_plan(o, lang='en', topic=''):
     sc = o.get('scenes')
     if not isinstance(sc, list) or not 4 <= len(sc) <= 6:
         return 'need exactly 5 scenes'
@@ -360,6 +360,10 @@ def check_plan(o, lang='en'):
         return 'cast must be an object with at least one character'
     if not str(o.get('title', '')).strip():
         return 'title missing'
+    drift = feedback.off_topic(topic, ' '.join([str(o.get('title', '')), str(o.get('summary', ''))]
+                                              + [str(s.get('narration', '')) for s in sc if isinstance(s, dict)]))
+    if drift:
+        return drift
     words = 0
     for i, s in enumerate(sc):
         s['id'] = f's{i + 1}'
@@ -464,7 +468,7 @@ def make_plan(meta, topic, out: Path, lang='en', notes=''):
     if p.is_file():
         return normalise(json.loads(p.read_text(encoding='utf-8')))
     print('writing the plan', flush=True)
-    plan = normalise(ask_json(meta, plan_prompt(topic, lang, notes), lambda o: check_plan(o, lang), 'plan'))
+    plan = normalise(ask_json(meta, plan_prompt(topic, lang, notes), lambda o: check_plan(o, lang, topic), 'plan'))
     plan['topic'] = topic
     p.write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding='utf-8')
     return plan
@@ -914,7 +918,8 @@ def main():
         if not topic:
             avoid = [l.strip() for l in Path(a.avoid).read_text(encoding='utf-8').splitlines() if l.strip()] if a.avoid and Path(a.avoid).is_file() else []
             topic = pick_topic(meta, avoid, notes)
-        plan = make_plan(meta, topic, out, 'hi' if speaks_hindi(a.voice) else 'en', notes)
+        plan = make_plan(meta, topic, out, 'hi' if speaks_hindi(a.voice) else 'en',
+                         feedback.block(a.feedback, 'writing the opening, the pace and the length', topic_fixed=True))
         if speaks_hindi(a.voice) and spoken_lang(plan, a.voice) != 'hi':
             print(f'::warning::this plan has no Hindi narration (made before the Hindi voice); narrating in English with {ENGLISH_VOICE}. '
                   'Use --fresh to write it again in Hindi.', flush=True)
