@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T13:06:24Z",
+ "generated_at": "2026-12-16T13:31:03Z",
  "repo": "vivek09thakur/AI-YT-Channel",
  "check_only": true,
  "items": [
@@ -11,7 +11,7 @@
    "expires_on": null,
    "days_left": null,
    "checked_on": "2026-12-16",
-   "detail": "check only: 60-day user token, debug_token gave no date (code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token: the login lists no Page at all (granted permissions: ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap"
+   "detail": "check only: 60-day user token, debug_token gave no date (the token itself: code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token: the login lists no Page at all (granted permissions: ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap"
   },
   {
    "id": "instagram/user2",
@@ -21,7 +21,7 @@
    "expires_on": null,
    "days_left": null,
    "checked_on": "2026-12-16",
-   "detail": "check only: 60-day user token, debug_token gave no date (code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token: the login lists no Page at all (granted permissions: ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap"
+   "detail": "check only: 60-day user token, debug_token gave no date (the token itself: code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token: the login lists no Page at all (granted permissions: ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap"
   }
  ]
 }
