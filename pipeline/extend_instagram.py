@@ -121,11 +121,13 @@ def error_of(body):
 
 
 def kind_of(token):
-    """What graph.facebook.com says the token stands for. -> 'user' | 'page' | '' (no answer, or another host's token)"""
+    """What graph.facebook.com says the token stands for. -> ('user' | 'page' | '', the reason when it is neither)"""
     status, body = graph('me', token, metadata='1')
     meta = body.get('metadata') if status == 200 and isinstance(body.get('metadata'), dict) else {}
     kind = str(meta.get('type', '')).lower()
-    return kind if kind in ('user', 'page') else ''
+    if kind in ('user', 'page'):
+        return kind, ''
+    return '', (f'/me says it is a "{kind}"' if kind else f'/me?metadata=1 gave no type (HTTP {status}, {error_of(body)})')
 
 
 def dates_of(token):
@@ -252,7 +254,7 @@ def handle(acc, repo, write_token, check_only):
     if probe == 'unknown':
         return done('unknown', f'could not verify the current token ({why}); nothing changed')
 
-    kind = kind_of(acc['access_token'])
+    kind, what = kind_of(acc['access_token'])
     answered, ends, data_ends, no_date = dates_of(acc['access_token'])
     if kind == 'page':
         if ends:
@@ -292,12 +294,13 @@ def handle(acc, repo, write_token, check_only):
 
     # neither a user nor a Page token on graph.facebook.com: refreshed in place the Instagram-login way
     if check_only:
-        return done('unchanged', 'check only: the current token works; refresh and write-back skipped')
+        return done('unchanged', f'check only: the current token works but is neither a Facebook user nor a Page token '
+                                 f'({what}; {no_date}); a real run would try the Instagram-login refresh')
     state, token, seconds, why = refresh(acc['access_token'])
     until = TODAY + dt.timedelta(seconds=seconds) if seconds > 0 else None
     if state == 'dead':
         return done('unsupported', f'works, but Meta does not refresh it with ig_refresh_token ({why}) and it is not a '
-                                   'Facebook user or Page token either; log in again on the Meta app to extend it')
+                                   f'Facebook user or Page token either ({what}); log in again on the Meta app to extend it')
     if state == 'unknown':
         return done('unknown', f'refresh call failed ({why}); the current token still works, retried tomorrow')
     if token == acc['access_token']:
