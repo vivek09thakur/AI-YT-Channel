@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-16 | **Why Yashoda Saw the Universe Inside Krishna's Mouth** | Why Yashoda Saw the Entire Universe Inside Krishna's Mouth | 1:01 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-yashoda-saw-the-entire-universe-insi-10/shorts.mp4) (8 MB) | [#10](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49691246147) |
 | 2026-12-15 | **Why Sita Asked for the Golden Deer** | Why Sita Asked for the Golden Deer | 0:49 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-sita-asked-for-the-golden-deer-8/shorts.mp4) (6 MB) | [#8](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49516214411) |
 | 2026-12-15 | **Why Krishna Broke His Sacred Vow** | Why Krishna Broke His Vow and Grabbed a Chariot Wheel | 0:54 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-krishna-broke-his-vow-and-grabbed-a--7/shorts.mp4) (8 MB) | [#7](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49444981901) |
 | 2026-12-14 | **Why Shiva Drank the Deadly Cosmic Poison (Neelkanth)** | Why Shiva Drank Poison That Turned His Throat Blue | 0:52 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-shiva-drank-poison-that-turned-his-t-4/shorts.mp4) (6 MB) | [#4](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49262490612) |
