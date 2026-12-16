@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T12:54:30Z",
+ "generated_at": "2026-12-16T12:57:51Z",
  "repo": "vivek09thakur/AI-YT-Channel",
  "check_only": true,
  "items": [
@@ -11,7 +11,7 @@
    "expires_on": null,
    "days_left": null,
    "checked_on": "2026-12-16",
-   "detail": "check only: the current token works; refresh and write-back skipped"
+   "detail": "check only: the current token works but is neither a Facebook user nor a Page token (/me?metadata=1 gave no type (HTTP 200, code ?: ); debug_token gave no date (code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app)); a real run would try the Instagram-login refresh"
   },
   {
    "id": "instagram/user2",
@@ -21,7 +21,7 @@
    "expires_on": null,
    "days_left": null,
    "checked_on": "2026-12-16",
-   "detail": "check only: the current token works; refresh and write-back skipped"
+   "detail": "check only: the current token works but is neither a Facebook user nor a Page token (/me?metadata=1 gave no type (HTTP 200, code ?: ); debug_token gave no date (code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app)); a real run would try the Instagram-login refresh"
   }
  ]
 }
