@@ -175,7 +175,20 @@ def page_token_for(acc):
         after = (paging.get('cursors') or {}).get('after') if paging.get('next') else None
         if not after:
             break
-    return None, f'none of the {seen} Page(s) this user manages is connected to this Instagram account'
+    if seen:
+        return None, f'none of the {seen} Page(s) this user manages is connected to this Instagram account'
+    return None, f'the login lists no Page at all ({permissions_of(acc["access_token"])}); a login that also grants ' \
+                 f'pages_show_list for the connected Page is needed for the swap'
+
+
+def permissions_of(token):
+    """The permission names the login granted, for the reason text (names only, nothing secret)."""
+    status, body = graph('me/permissions', token)
+    rows = body.get('data') if status == 200 and isinstance(body.get('data'), list) else None
+    if rows is None:
+        return f'/me/permissions did not answer: {error_of(body)}'
+    names = sorted(str(r.get('permission')) for r in rows if isinstance(r, dict) and r.get('status') == 'granted')
+    return 'granted permissions: ' + (', '.join(names) if names else 'none')
 
 
 def can_publish(acc, token):
