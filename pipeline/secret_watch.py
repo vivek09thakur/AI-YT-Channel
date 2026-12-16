@@ -71,6 +71,8 @@ TEMPLATES = {
         'steps': [
             'developers.facebook.com > your app > Instagram > API setup (with Instagram login, or with Facebook login) '
             '> Generate access tokens: Generate token next to {label}, log in as that account, Allow, copy the token',
+            'With Facebook login, tick pages_show_list and the Facebook Page connected to {label} as well: that is what '
+            'lets the daily extender swap the 60-day token for the Page token, which has no expiry date',
             'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update, paste the token',
             'Check: run "Upload - YouTube / Instagram" by hand with platforms=instagram, or wait for the next daily run '
             '(its precheck tries the token first)',
