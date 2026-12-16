@@ -141,20 +141,20 @@ One small Google Cloud project per channel, in **Personal mode**: its tokens nev
 
 - [console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal) > Select project: *Create a new project* > Application type **Desktop app** > name it > tick the user data policy > Continue. The dialog shows the client ID and client secret: keep both.
 - APIs and services > Library > enable **YouTube Data API v3** and **YouTube Analytics API** in that new project (`personal-mode-app`).
-- On your PC:
+- On your PC (with `gh auth login` done once, it pushes the three secrets itself and never prints them):
 
   ```bash
   pip install google-auth-oauthlib
-  python pipeline/notebooklm/yt_get_refresh_token.py --client-id ID --client-secret SECRET
+  python pipeline/renew_secrets.py --only youtube --yt-user 1 --client-id ID --client-secret SECRET
   ```
 
-- A browser opens, log in with the same channel account, allow. The script prints the refresh token. The same token covers upload, thumbnails and YouTube Analytics (read-only).
+- A browser opens, log in with the same channel account, allow. The script names the channel it got a token for, pushes `YT_USER1_CLIENT_ID`, `YT_USER1_CLIENT_SECRET` and `YT_USER1_REFRESH_TOKEN`, and keeps the client in `~/.ai-yt-channel/youtube/user1.json`, so a later renewal is just `--only youtube --yt-user 1`. To paste the values by hand instead add `--out secrets.env`, or print only the token with `python pipeline/notebooklm/yt_get_refresh_token.py --client-id ID --client-secret SECRET`. The same token covers upload, thumbnails and YouTube Analytics (read-only).
 
 | Secret | Value |
 |---|---|
 | YT_USER1_CLIENT_ID | client ID of channel 1's Personal-mode project |
 | YT_USER1_CLIENT_SECRET | its client secret |
-| YT_USER1_REFRESH_TOKEN | printed by the script while logged in as channel 1 |
+| YT_USER1_REFRESH_TOKEN | minted by the script while logged in as channel 1 |
 | YT_USER1_FOR | optional: which workflow may post here, `nlm`, `story`, `stickman` or a comma list (unset = all, see section 4) |
 | YT_USER1_PRIVACY | optional: public, unlisted, private |
 | YT_USER1_NAME | optional label, shown in the upload summary |
@@ -277,7 +277,7 @@ A grey **Cancelled** run is not an error: the pipeline stopped itself for an exp
 | YouTube video is private | `yt_privacy` input or `YT_USERn_PRIVACY` secret set to private, or the channel's default upload visibility |
 | account incomplete - skipped | one of the numbered secrets is missing |
 | No upload account for workflow group (run Cancelled at Precheck) | no complete YouTube or Instagram account whose `*_FOR` includes that group (or is unset). Add the secrets from Section 2 / 3, or set `upload=off` for an artifact-only test |
-| credentials rejected / Every upload account ... is rejected by its platform (run Cancelled at Precheck) | the precheck tries each account's token before any video is made. YouTube `invalid_grant` = refresh token expired or revoked (7-day tokens while the consent screen is in Testing; happened 29 Nov to both channels): mint a new one with `yt_get_refresh_token.py` and update `YT_USERn_REFRESH_TOKEN`. Instagram code 190 = access token expired: generate a new long-lived token for `IG_USERn_TOKEN`. When at least one account still works the run continues and only that account's upload fails |
+| credentials rejected / Every upload account ... is rejected by its platform (run Cancelled at Precheck) | the precheck tries each account's token before any video is made. YouTube `invalid_grant` = refresh token revoked or expired (the old shared External project gave 7-day tokens; happened 29 Nov and 16 Dec to both channels, since then each channel runs on a Personal-mode project whose tokens do not expire): `python pipeline/renew_secrets.py --only youtube --yt-user N` mints a new one and pushes `YT_USERn_*`. Instagram code 190 = access token expired: generate a new long-lived token for `IG_USERn_TOKEN`. When at least one account still works the run continues and only that account's upload fails |
 | could not verify the credentials (warning) | Google / Meta did not answer the probe; the run goes ahead and the upload job finds out |
 | Upload job shows "Waiting for pending jobs" and the run fails, or "Upload targets sanity" fails | a multi-line secret (usually NOTEBOOKLM_MASTER_TOKEN_JSON) made GitHub drop the upload matrix. Re-save it as one line (Section 1), then use the upload workflow above for that video |
 | reel.mp4 not found on the videos branch | wrong folder name, copy it from `nlm/README.md` on the `videos` branch |
