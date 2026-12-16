@@ -189,6 +189,7 @@ jobs:
       title: ${{ steps.video.outputs.title }}
       topic: ${{ steps.video.outputs.topic }}
       duration: ${{ steps.video.outputs.duration }}
+      rig_artifact: ${{ steps.rig.outputs.artifact-id }}
     env:
       META_AI_DATR: ${{ secrets.META_AI_DATR }}
       META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
@@ -262,7 +263,9 @@ jobs:
             work/meta.json
             work/plan.json
 
+      # Kept only while the run has not published: the publish job deletes it as soon as the video is on the videos branch.
       - name: Upload rig (plan, paintings, cutouts) for a look at what Meta AI made
+        id: rig
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -306,6 +309,14 @@ jobs:
             git pull --rebase origin videos || true; sleep 5
           done
           test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
+      - name: Delete the rig artifact (paintings and cutouts are not kept once the video is published)
+        if: ${{ needs.make.outputs.rig_artifact != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${{ needs.make.outputs.rig_artifact }}" \
+            && echo "deleted the mythology-rig artifact (id ${{ needs.make.outputs.rig_artifact }})" \
+            || echo "::warning::could not delete the mythology-rig artifact; it expires on its own after 7 days"
       - name: Summary
         run: |
           slug="${{ needs.make.outputs.slug }}"; dir="mythology/${slug}-${{ github.run_number }}"
@@ -318,7 +329,7 @@ jobs:
             echo "- download: [$dir/final.mp4]($raw/final.mp4)"
             echo "- all mythology shorts: https://github.com/${{ github.repository }}/blob/videos/mythology/README.md"
             echo
-            echo "Meta AI's plan and every painting are in the mythology-rig artifact of this run."
+            echo "Meta AI's plan is plan.json in that folder. The paintings and cutouts (mythology-rig artifact) were deleted once the video was published; they stay for 7 days only on a run that fails before this point."
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Uploads go to the story channel: accounts allowed for group "story" (YT_USERn_FOR / IG_USERn_FOR secrets), as a
