@@ -1,22 +1,22 @@
-Audience notes for IExplainHinduism, written 2026-12-13 from 51 videos (views + retention; Meta AI).
-Make vertical 60-69s Why + one act Shorts, one or two a day, no 16:9 duplicates or 80s+ epics.
+Audience notes for IExplainHinduism, written 2026-12-16 from 55 videos (views + retention; Meta AI).
+Make vertical 60-79s folk-art Shorts titled Why + one god + one strange act, and stop posting 16:9.
 
 Works:
-- Short 9:16 median 134.5 views vs 16:9 median 43 views, keep vertical as default.
-- 60-69s median 182 views, highest length band, best 492 views in band.
-- Why + one act titles dominate: 4 of top 5 start with Why and name a single act.
+- Short 9:16 median 136 views vs 16:9 median 5 views, vertical is the format.
+- Folk-art story median 181.5 views, best 1050, leads all pipelines on volume.
+- 60-69s median 184 views, best 1046, and 70-79s median 179.5 views, best 981.
 Avoid:
-- Three 0-view videos were all 16:9 folk-art: Karna skin, Shiva Brahma head, Rama Vali.
-- Same Ganga Shantanu story got 347 views as Short but only 3 views as 16:9 re-upload.
-- 80s+ median 111.0 views and best only 239 views, longest band never broke out.
+- 16:9 got 6 of the 7 worst videos, 0 to 3 views, including Rama Vali at 0 views.
+- 80s and longer median 104 views, best only 240, longest band never broke out.
+- 1-2 uploads a day median 135 views vs 3+ uploads median 137 views, data is thin.
+- Meta-AI mythology median 11 views is dragged down by 16:9 flops, do not judge pipeline alone.
 Title style:
-- Why Garuda Stole the Nectar of Immortality got 1006 views, why + theft + high stakes works.
-- Why Krishna broke his vow and picked up a weapon got 980 views, ask why a god broke a rule.
-- Why Karna's Chariot Wheel Got Stuck in the Mud got 529 views, one vivid moment, not a life story.
-- Hashtag-only top video with 1206 views is an 11s outlier, do not copy its title style.
+- Why Hanuman Forgot His Own Divine Powers got 1050 views, why + forgotten power works.
+- Why Ganesha Circled His Parents got 1046 views, why + a counterintuitive choice works.
+- Why Krishna broke his vow and picked up a weapon got 981 views, why a god broke a rule works.
 Try next:
-- Why Shiva drank the poison that turned his throat blue
-- Why Hanuman could not remember his own powers until reminded
-- Why Ganesha circled his parents instead of racing around the world
-- Why Sita asked for the golden deer knowing it was a trap
-Length: Aim for 60-69 seconds, the only band with median 182 views and a 492-view best.
+- Why Ravana could not lift Shiva's bow despite ten heads and twenty arms
+- Why Parvati created Ganesha from turmeric paste before Shiva returned
+- Why Yama rode a buffalo to claim souls instead of walking among men
+- Why Arjuna dropped Gandiva and wept before the Kurukshetra war began
+Length: Aim for 60-79 seconds, medians 184 and 179.5 views beat shorter and 80s-plus bands.

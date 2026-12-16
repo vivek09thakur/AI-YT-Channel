@@ -1,136 +1,142 @@
 {
  "group": "nlm",
- "date": "2026-12-13",
+ "date": "2026-12-16",
  "source": "Meta AI",
  "channels": [
   "Crocodile Explains"
  ],
- "videos": 45,
+ "videos": 54,
  "works": [
-  "Physics everyday questions lead: median 312 views over 7 videos, best 916 views.",
-  "60-69s Shorts lead: median 108.5 views vs 65.0 for 70-79s, best 405 views.",
-  "9:16 Shorts beat 16:9: median 60.0 views vs 2 views for landscape.",
-  "1-2 uploads per day beat 3+: median 72.0 views vs 44.0 views.",
-  "Space can spike: top video 1150 views, 143.8/day, 71s, space topic.",
-  "NotebookLM fact pipeline carries winners: 35 videos, median 61 views, best 1150 views."
+  "Physics everyday questions lead: median 96 views over 9 videos, best 916 views.",
+  "60-69s Shorts lead: median 108.5 views vs 65.5 for 70-79s, best 406 views.",
+  "9:16 Shorts beat 16:9: median 59 views vs 4 views for landscape.",
+  "1-2 uploads per day beat 3+: median 67.0 views vs 48 views.",
+  "NotebookLM fact pipeline made the top 2: 1151 and 916 views.",
+  "Space can spike: top video 1151 views, 104.6/day, 71s, space topic."
  ],
  "avoid": [
-  "16:9 landscape: 3 videos, median 2 views; 3 of 7 worst videos are landscape.",
-  "Science genre is weak: median 37.0 views over 8 videos, best only 158.",
-  "AI genre is flat: median 61 views over 5 videos, best only 75.",
-  "80s-plus videos fade: median 38.5 views over 6 videos, best 215.",
-  "Data is thin on Meta-AI explainer: only 2 videos, median 49.0 views, best 50."
+  "16:9 landscape: 7 videos, median 4 views; 3 of 7 worst videos are landscape.",
+  "Science genre is weak: median 37.5 views over 8 videos, best only 158.",
+  "AI genre is flat at the top: median 62 views over 5 videos, best only 75.",
+  "80s-plus videos fade: median 38.5 views over 6 videos, best 216.",
+  "High retention did not save views: 1-view video was 90.8% watched, 2-view videos up to 99.6% watched."
  ],
  "titles": [
   "Winners ask Why Do / Why Does / How Do with a concrete puzzle.",
-  "Example: Why Do Spacecraft Need an Exact Re-Entry Angle? got 1150 views.",
+  "Example: Why Do Spacecraft Need an Exact Re-Entry Angle? got 1151 views.",
   "Example: Why Does Lightning Strike From the Ground Up? got 916 views.",
-  "Example: Why Do Bike Gears Make Climbing Hills So Easy? got 405 views."
+  "Example: Why Are Soap Bubbles Always Round? got 406 views."
  ],
  "next_topics": [
-  "Why Does a Spinning Coin Stand Up Before It Falls?",
-  "Why Do Hot Air Balloons Rise Without an Engine?",
-  "How Does a Thermos Keep Drinks Hot and Cold?",
-  "Why Do Bridges Not Collapse Under Heavy Traffic?",
-  "Why Does a Paper Plane Stay in the Air?",
-  "How Do Noise-Cancelling Headphones Silence Sound?"
+  "Why Does a Boomerang Come Back Instead of Flying Straight?",
+  "Why Do Wet Towels Feel Heavier Than Dry Ones?",
+  "How Does a Microwave Heat Food Without Fire?",
+  "Why Do Car Brakes Squeak When They Get Hot?",
+  "Why Does Ice Crack When You Pour Hot Water On It?",
+  "How Do Geckos Walk Upside Down on Ceilings?"
  ],
- "length": "Aim for 60-69 seconds: median 108.5 views, higher than 65.0 for 70-79s and 38.5 for 80s-plus.",
- "summary": "Lead with everyday physics puzzles in 60-69s vertical Shorts, 1-2 per day, and avoid science, AI, landscape, and 80s-plus videos.",
+ "length": "Aim for 60-69 seconds: median 108.5 views, higher than 65.5 for 70-79s and 38.5 for 80s-plus.",
+ "summary": "Make 60-69s vertical physics puzzles in the Why Does / How Does style, one or two per day.",
  "digest": {
-  "period": "2026-11-21 to 2026-12-11",
+  "period": "2026-11-21 to 2026-12-14",
   "has_retention": true,
   "format": {
    "16:9 landscape": {
-    "n": 3,
-    "median_views": 2,
+    "n": 7,
+    "median_views": 4,
     "median_like_rate": 0.0
    },
    "Short 9:16": {
-    "n": 42,
-    "median_views": 60.0,
-    "median_like_rate": 2.4
+    "n": 47,
+    "median_views": 59,
+    "median_like_rate": 2.2
    }
   },
   "length": {
+   "45-59 s": {
+    "n": 3,
+    "median_views": 48,
+    "best": 82,
+    "median_like_rate": 2.1
+   },
    "60-69 s": {
-    "n": 12,
+    "n": 14,
     "median_views": 108.5,
-    "best": 405,
-    "median_like_rate": 2.3
+    "best": 406,
+    "median_like_rate": 2.4
    },
    "70-79 s": {
     "n": 24,
-    "median_views": 65.0,
-    "best": 1150,
+    "median_views": 65.5,
+    "best": 1151,
     "median_like_rate": 2.1
    },
    "80 s and longer": {
     "n": 6,
     "median_views": 38.5,
-    "best": 215,
-    "median_like_rate": 3.0
+    "best": 216,
+    "median_like_rate": 2.9
    }
   },
   "pipeline": {
    "Meta-AI explainer": {
-    "n": 2,
-    "median_views": 49.0,
-    "best": 50
+    "n": 5,
+    "median_views": 49,
+    "best": 139
    },
    "NotebookLM fact": {
-    "n": 35,
-    "median_views": 61,
-    "best": 1150
+    "n": 37,
+    "median_views": 59,
+    "best": 1151
    },
    "earlier / manual upload": {
     "n": 5,
-    "median_views": 142,
+    "median_views": 148,
     "best": 405
    }
   },
   "genre": {
    "ai": {
     "n": 5,
-    "median_views": 61,
+    "median_views": 62,
     "best": 75
    },
    "physics": {
-    "n": 7,
-    "median_views": 312,
+    "n": 9,
+    "median_views": 96,
     "best": 916
    },
    "science": {
     "n": 8,
-    "median_views": 37.0,
+    "median_views": 37.5,
     "best": 158
    },
    "space": {
     "n": 8,
     "median_views": 42.5,
-    "best": 1150
+    "best": 1151
    },
    "technology": {
     "n": 7,
     "median_views": 59,
-    "best": 215
+    "best": 216
    }
   },
   "uploads_per_day": {
    "1-2 uploads that day": {
-    "n": 28,
-    "median_views": 72.0
+    "n": 30,
+    "median_views": 67.0
    },
    "3+ uploads that day": {
-    "n": 14,
-    "median_views": 44.0
+    "n": 17,
+    "median_views": 48
    }
   }
  },
  "top": [
   {
    "title": "Why Do Spacecraft Need an Exact Re-Entry Angle?",
-   "views": 1150,
+   "views": 1151,
    "seconds": 71
   },
   {
@@ -139,14 +145,14 @@
    "seconds": 70
   },
   {
+   "title": "Why Are Soap Bubbles Always Round?",
+   "views": 406,
+   "seconds": 68
+  },
+  {
    "title": "Why Do Bike Gears Make Climbing Hills So Easy?",
    "views": 405,
    "seconds": 62
-  },
-  {
-   "title": "Why Are Soap Bubbles Always Round?",
-   "views": 405,
-   "seconds": 68
   },
   {
    "title": "Why Don't Spinning Tops Fall Over?",
@@ -155,25 +161,25 @@
   },
   {
    "title": "How Do Airplane Wings Deflect Air to Fly?",
-   "views": 312,
+   "views": 313,
    "seconds": 68
   },
   {
    "title": "How Does a Quartz Watch Keep Accurate Time?",
-   "views": 215,
+   "views": 216,
    "seconds": 83
   }
  ],
  "bottom": [
   {
-   "title": "Why Do Onions Make You Cry When You Cut Them?",
-   "views": 1,
-   "seconds": 73
-  },
-  {
    "title": "How Does AI Know What You'll Type Next?",
    "views": 1,
    "seconds": 65
+  },
+  {
+   "title": "Why do your fingers wrinkle in water?",
+   "views": 2,
+   "seconds": 61
   },
   {
    "title": "Why do we only see one side of the Moon?",
@@ -191,15 +197,15 @@
    "seconds": 71
   },
   {
+   "title": "Why Do Onions Make You Cry When You Cut Them?",
+   "views": 2,
+   "seconds": 73
+  },
+  {
    "title": "Why Do Golf Balls Have Dimples?",
    "views": 2,
    "seconds": 70
-  },
-  {
-   "title": "How does AI clone your voice?",
-   "views": 3,
-   "seconds": 86
   }
  ],
- "generated": "2026-12-13T15:49+00:00"
+ "generated": "2026-12-16T09:55+00:00"
 }
