@@ -233,7 +233,7 @@ export const CATALOGUE: { section: string; items: CatalogueItem[] }[] = [
       { name: "IG_GRAPH_HOST", type: "variable", required: "optional", what: "graph.facebook.com or graph.instagram.com" },
       { name: "YT_ACCOUNTS_JSON", type: "secret", required: "alternative", what: "JSON channel list, not shown on the board" },
       { name: "IG_ACCOUNTS_JSON", type: "secret", required: "alternative", what: "JSON account list, not shown on the board" },
-      { name: "SECRETS_WRITE_TOKEN", type: "secret", required: "Extend - Instagram tokens", what: "Fine-grained token, this repo, Secrets read and write: refreshed Instagram tokens are written back with it", link: "https://github.com/settings/personal-access-tokens" },
+      { name: "SECRETS_WRITE_TOKEN", type: "secret", required: "Extend - Instagram tokens", what: "Fine-grained token, this repo, Secrets read and write: a new Instagram token (Page token or refreshed token) is written back with it", link: "https://github.com/settings/personal-access-tokens" },
     ],
   },
   {

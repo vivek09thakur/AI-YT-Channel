@@ -1,32 +1,45 @@
 #!/usr/bin/env python3
-"""Extend - Instagram tokens: refresh every long-lived Instagram token before it can expire and write the new value back
-to the repo secret, so an Instagram login never has to be renewed by hand.
+"""Extend - Instagram tokens: keep every Instagram upload token alive without a human, and write any new value back to
+the repo secret, so an Instagram login never has to be renewed by hand.
 
-A long-lived Instagram token lives 60 days. Meta's refresh call (graph.instagram.com/refresh_access_token, grant_type
-ig_refresh_token) gives it another 60 days from now, provided the token is at least 24 hours old and not yet expired.
-The call answers with a (usually new) token string; the old one keeps working with the extended date too, which is
-why a failed write-back never breaks an upload. Per account, in this order, nothing destructive before the proofs:
+Two kinds of token upload to Instagram, and each stops expiring in its own way:
 
-  1. probe   - the current token looks its own account up (the same check the upload precheck does); a dead token
-               cannot be refreshed and is reported as expired (renew it by hand, the watcher's feed carries the steps)
-  2. refresh - the Meta call; an unchanged answer (token younger than 24 h) is fine, the expiry date is still read
-  3. verify  - a NEW token is probed too; one that Instagram rejects is never stored
-  4. write   - `gh secret set NAME --repo owner/repo` with SECRETS_WRITE_TOKEN, a fine-grained GitHub token with
-               Secrets: read and write on this repo (IG_USERn_TOKEN, IG_ACCESS_TOKEN, or the entry inside
-               IG_ACCOUNTS_JSON), then the secret's "updated" time is read back as the confirmation
-  Without SECRETS_WRITE_TOKEN the run stops itself before step 2 (grey Cancelled, reason in the summary): a refresh
-  whose result could not be stored is not attempted.
+  Facebook-login token (graph.facebook.com, the pipeline's default)
+      A user token lives 60 days. The Page connected to the Instagram account has a token of its own, and a Page
+      token taken from a long-lived user token has no expiry date (Meta only invalidates it on a password change or
+      when the app is removed - the daily probe then turns red). Meta's publishing endpoints accept a Page token, so
+      the user token is swapped once for the Page token; after that there is nothing left to extend.
+  Instagram-login token (graph.instagram.com)
+      Lives 60 days; graph.instagram.com/refresh_access_token (grant_type ig_refresh_token) gives it another 60 days
+      from now, provided it is at least 24 hours old and not yet expired. The old token keeps working too.
+
+Per account, in this order, nothing destructive before the proofs:
+
+  1. probe    - the current token looks its own account up (the same check the upload precheck does); a dead token
+                cannot be extended and is reported as expired (renew it by hand, the watcher's feed carries the steps)
+  2. identify - /me?metadata=1 says user or Page; debug_token gives the exact dates when Meta allows the look
+  3. extend   - Page token: nothing to do (permanent). User token: the connected Page's token from /me/accounts.
+                Anything else: the Instagram-login refresh; an unchanged answer (token younger than 24 h) is fine
+  4. verify   - a NEW token is probed, and a Page token must also answer content_publishing_limit (the publishing
+                permission); one that Instagram rejects is never stored
+  5. write    - `gh secret set NAME --repo owner/repo` with SECRETS_WRITE_TOKEN, a fine-grained GitHub token with
+                Secrets: read and write on this repo (IG_USERn_TOKEN, IG_ACCESS_TOKEN, or the entry inside
+                IG_ACCOUNTS_JSON), then the secret's "updated" time is read back as the confirmation
+  Without SECRETS_WRITE_TOKEN the run stops itself before step 3 (grey Cancelled, reason in the summary): a new
+  token that could not be stored is not asked for.
 
 Ledger (--out, published to the videos branch by the workflow, read by Watch - Expiring secrets for the exact dates):
   {"generated_at", "repo", "items": [{"id", "name", "label", "state", "expires_on", "days_left", "checked_on", "detail"}]}
-  state: extended (new token stored) | unchanged (Meta kept the token, date read) | expired (dead, renew by hand) |
-         unsupported (works, but this token type is not refreshed here: a Facebook-login token) |
-         not_written (refreshed but the secret could not be updated; the old token still works) | unknown (no answer)
+  state: permanent (a token without an expiry date: nothing to do; also the run that stored the Page token) |
+         extended (new token stored) | unchanged (nothing new to store; the date was read when Meta gives one) |
+         expired (dead, renew by hand) | unsupported (works, but cannot be extended here: a user token whose Page
+         is not visible to it) | not_written (a new token could not be verified or stored; the old one still works) |
+         unknown (no answer)
 
 Values never leave the run: not printed, not in the ledger, not in the summary.
 
     python pipeline/extend_instagram.py --out status/instagram.json --repo owner/repo
-    python pipeline/extend_instagram.py --check --out -      # probe and report only; no refresh, no write
+    python pipeline/extend_instagram.py --check --out -      # probe, identify and report only; no refresh, no write
 
 Exit code 1 when a token is expired or a new value could not be stored (the run turns red); 0 otherwise.
 """
@@ -46,6 +59,7 @@ import upload_accounts as ua  # noqa: E402  accounts() + probe_instagram(); it a
 import stop_run  # noqa: E402
 
 TODAY = dt.datetime.now(dt.timezone.utc).date()
+GRAPH = 'https://graph.facebook.com/v21.0'
 REFRESH_URL = 'https://graph.instagram.com/refresh_access_token'
 WORKFLOW = 'Extend - Instagram tokens'
 NEEDS_HUMAN = ('expired', 'not_written')
@@ -57,6 +71,15 @@ def env(k):
 
 def iso(d):
     return d.isoformat() if d else None
+
+
+def from_epoch(v):
+    """Unix seconds -> date; 0 / missing (Meta's "never") -> None."""
+    try:
+        v = int(v)
+    except (TypeError, ValueError):
+        return None
+    return dt.datetime.fromtimestamp(v, dt.timezone.utc).date() if v > 0 else None
 
 
 def http_json(req, timeout=25):
@@ -86,8 +109,74 @@ def secret_of(acc):
     return 'IG_ACCESS_TOKEN', None
 
 
+def graph(path, token, **params):
+    """GET graph.facebook.com/{path} with the token. -> (status, dict)"""
+    q = urllib.parse.urlencode({**params, 'access_token': token})
+    return http_json(urllib.request.Request(f'{GRAPH}/{path}?{q}'))
+
+
+def error_of(body):
+    err = body.get('error') if isinstance(body.get('error'), dict) else {}
+    return f"code {err.get('code', '?')}: {str(err.get('message', ''))[:160]}"
+
+
+def kind_of(token):
+    """What graph.facebook.com says the token stands for. -> 'user' | 'page' | '' (no answer, or another host's token)"""
+    status, body = graph('me', token, metadata='1')
+    meta = body.get('metadata') if status == 200 and isinstance(body.get('metadata'), dict) else {}
+    kind = str(meta.get('type', '')).lower()
+    return kind if kind in ('user', 'page') else ''
+
+
+def dates_of(token):
+    """debug_token, read with the token itself (a user token may inspect itself).
+    -> (answered, token end or None, data-access end or None, detail when Meta would not answer)"""
+    status, body = graph('debug_token', token, input_token=token)
+    data = body.get('data') if status == 200 and isinstance(body.get('data'), dict) else None
+    if not data or 'is_valid' not in data:
+        return False, None, None, f'debug_token gave no date ({error_of(body)})'
+    return True, from_epoch(data.get('expires_at')), from_epoch(data.get('data_access_expires_at')), ''
+
+
+def page_token_for(acc):
+    """The token of the Page connected to this Instagram account, from the user token's own /me/accounts.
+    -> (Page token or None, reason when there is none)"""
+    after, seen = None, 0
+    for _ in range(5):
+        params = {'fields': 'id,access_token,instagram_business_account{id}', 'limit': 100}
+        if after:
+            params['after'] = after
+        status, body = graph('me/accounts', acc['access_token'], **params)
+        pages = body.get('data') if status == 200 and isinstance(body.get('data'), list) else None
+        if pages is None:
+            return None, f'/me/accounts did not answer ({error_of(body)})'
+        for p in pages:
+            if not isinstance(p, dict):
+                continue
+            seen += 1
+            linked = p.get('instagram_business_account') if isinstance(p.get('instagram_business_account'), dict) else {}
+            if str(linked.get('id', '')) == str(acc['user_id']) and p.get('access_token'):
+                return str(p['access_token']), ''
+        paging = body.get('paging') if isinstance(body.get('paging'), dict) else {}
+        after = (paging.get('cursors') or {}).get('after') if paging.get('next') else None
+        if not after:
+            break
+    return None, f'none of the {seen} Page(s) this user manages is connected to this Instagram account'
+
+
+def can_publish(acc, token):
+    """A Page token must prove it can publish before it replaces the user token. -> '' when it can, else the reason"""
+    ok, why = ua.probe_instagram({**acc, 'access_token': token})
+    if ok != 'ok':
+        return f'Instagram rejected it ({why})'
+    status, body = graph(f"{urllib.parse.quote(acc['user_id'])}/content_publishing_limit", token, fields='quota_usage')
+    if status != 200:
+        return f'it cannot publish ({error_of(body)})'
+    return ''
+
+
 def refresh(token):
-    """-> (state ok|dead|unknown, new token or None, expires_in seconds, detail)."""
+    """Instagram-login refresh. -> (state ok|dead|unknown, new token or None, expires_in seconds, detail)."""
     q = urllib.parse.urlencode({'grant_type': 'ig_refresh_token', 'access_token': token})
     status, body = http_json(urllib.request.Request(f'{REFRESH_URL}?{q}'))
     if status == 200 and body.get('access_token'):
@@ -143,44 +232,87 @@ def handle(acc, repo, write_token, check_only):
     item = {'id': f'instagram/{acc["name"]}', 'name': name, 'label': acc['label'], 'state': 'unknown',
             'expires_on': None, 'days_left': None, 'checked_on': iso(TODAY), 'detail': ''}
 
-    def done(state, detail, seconds=0):
+    def done(state, detail, until=None):
         item['state'], item['detail'] = state, detail
-        if seconds > 0:
-            day = TODAY + dt.timedelta(seconds=seconds)
-            item['expires_on'], item['days_left'] = iso(day), (day - TODAY).days
+        if until:
+            item['expires_on'], item['days_left'] = iso(until), (until - TODAY).days
         return item
+
+    def store(token):
+        """Build the value and write it. -> '' when stored, else the reason"""
+        try:
+            value = new_value(acc, name, index, token)
+        except (ValueError, json.JSONDecodeError) as e:
+            return f'could not build the new value ({e})'
+        return write_secret(repo, name, value, write_token)
 
     probe, why = ua.probe_instagram(acc)
     if probe == 'dead':
-        return done('expired', f'rejected by Instagram ({why}); a dead token cannot be refreshed - renew it by hand')
+        return done('expired', f'rejected by Instagram ({why}); a dead token cannot be extended - renew it by hand')
     if probe == 'unknown':
         return done('unknown', f'could not verify the current token ({why}); nothing changed')
+
+    kind = kind_of(acc['access_token'])
+    answered, ends, data_ends, no_date = dates_of(acc['access_token'])
+    if kind == 'page':
+        if ends:
+            return done('unchanged', f'Page token that Meta dates to {iso(ends)} (it came from a short-lived login); '
+                                     'a Page token from a long-lived login would have no expiry date', ends)
+        note = 'Page token: no expiry date, nothing to extend; the daily probe turns red if Meta ever invalidates it'
+        if not answered:
+            note += f' ({no_date})'
+        elif data_ends:
+            note += f'; debug_token also shows a data-access date of {iso(data_ends)}'
+        return done('permanent', note)
+
+    if kind == 'user':
+        until = min(d for d in (ends, data_ends) if d) if (ends or data_ends) else None
+        if answered and not until:
+            return done('permanent', 'user token without an expiry date (debug_token); nothing to extend')
+        when = f'Meta dates it to {iso(until)}' if until else no_date
+        page_token, why = page_token_for(acc)
+        if check_only:
+            plan = ("the connected Page's token (no expiry date) would replace it" if page_token
+                    else f'it cannot be swapped for a Page token: {why}')
+            return done('unchanged', f'check only: 60-day user token, {when}; {plan}', until)
+        if not page_token:
+            return done('unsupported', f'60-day user token, {when}; it cannot be swapped for a Page token ({why}) - '
+                                       'log in again on the Meta app before it ends', until)
+        print(f'::add-mask::{page_token}')
+        bad = can_publish(acc, page_token)
+        if bad:
+            return done('not_written', f"the connected Page's token was found but {bad}; the user token was kept "
+                                       f'({when})', until)
+        err = store(page_token)
+        if err:
+            return done('not_written', f'the Page token works but {name} could not be updated ({err}); the user token '
+                                       f'was kept ({when})', until)
+        return done('permanent', f"the 60-day user token ({when}) was replaced by the connected Page's token, which has "
+                                 f'no expiry date; stored in {name}')
+
+    # neither a user nor a Page token on graph.facebook.com: refreshed in place the Instagram-login way
     if check_only:
         return done('unchanged', 'check only: the current token works; refresh and write-back skipped')
-
     state, token, seconds, why = refresh(acc['access_token'])
+    until = TODAY + dt.timedelta(seconds=seconds) if seconds > 0 else None
     if state == 'dead':
-        return done('unsupported', f'works, but Meta does not refresh it with ig_refresh_token ({why}); a Facebook-login '
-                                   'token is extended by logging in again on the Meta app')
+        return done('unsupported', f'works, but Meta does not refresh it with ig_refresh_token ({why}) and it is not a '
+                                   'Facebook user or Page token either; log in again on the Meta app to extend it')
     if state == 'unknown':
         return done('unknown', f'refresh call failed ({why}); the current token still works, retried tomorrow')
     if token == acc['access_token']:
-        return done('unchanged', 'Meta kept the token (younger than 24 h); nothing to store', seconds)
+        return done('unchanged', 'Meta kept the token (younger than 24 h); nothing to store', until)
 
     print(f'::add-mask::{token}')
     ok, why = ua.probe_instagram({**acc, 'access_token': token})
     if ok != 'ok':
         return done('not_written', f'Meta returned a new token that Instagram then rejected ({why}); the current one '
-                                   'was kept and still works', seconds)
-    try:
-        value = new_value(acc, name, index, token)
-    except (ValueError, json.JSONDecodeError) as e:
-        return done('not_written', f'could not build the new value ({e}); the current token still works', seconds)
-    err = write_secret(repo, name, value, write_token)
+                                   'was kept and still works', until)
+    err = store(token)
     if err:
         return done('not_written', f'refreshed, but {name} could not be updated ({err}); the current token still works '
-                                   'with the extended date', seconds)
-    return done('extended', f'new token stored in {name}', seconds)
+                                   'with the extended date', until)
+    return done('extended', f'new token stored in {name}', until)
 
 
 def summary(ledger):

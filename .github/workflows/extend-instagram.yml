@@ -1,20 +1,24 @@
 # Extend - Instagram tokens
 #
 # A long-lived Instagram token dies after 60 days. Every morning (6:05 am IST, half an hour before Watch - Expiring
-# secrets) this asks Meta to refresh each one (another 60 days from today), checks that the new token works, and writes
-# it back into the repo secret (IG_USERn_TOKEN / IG_ACCESS_TOKEN / the entry in IG_ACCOUNTS_JSON). Nothing has to be
+# secrets) this keeps each one alive: a Facebook-login user token is swapped once for the token of the Page connected
+# to the Instagram account (Meta's publishing endpoints accept it, and it has no expiry date - "permanent" from then
+# on); an Instagram-login token is refreshed with Meta (another 60 days from today). A new token is checked and written
+# back into the repo secret (IG_USERn_TOKEN / IG_ACCESS_TOKEN / the entry in IG_ACCOUNTS_JSON). Nothing has to be
 # renewed by hand any more as long as this run stays green.
 #
-# Safe by order: the current token is probed first (a dead one cannot be refreshed - the run turns red and the watcher
-# feed carries the renewal steps), a NEW token is probed before it is stored, and a failed write never breaks uploads
-# because the old token keeps working with the extended date. Token values are never printed or published.
+# Safe by order: the current token is probed first (a dead one cannot be extended - the run turns red and the watcher
+# feed carries the renewal steps), a NEW token is probed (a Page token must also pass content_publishing_limit) before
+# it is stored, and a failed write never breaks uploads because the old token keeps working. Token values are never
+# printed or published.
 #
 # Needs one extra secret: SECRETS_WRITE_TOKEN = fine-grained GitHub token, this repo only, Repository permissions
 # Secrets: Read and write (Metadata: Read-only is added automatically). Without it the run stops itself (grey Cancelled,
-# reason in the summary) instead of refreshing something it cannot store.
+# reason in the summary) instead of asking for something it cannot store.
 #
-# Ledger (names and dates only): https://raw.githubusercontent.com/<owner>/<repo>/videos/status/instagram.json
-# Watch - Expiring secrets reads it for the exact expiry date of each Instagram token. Details: pipeline/extend_instagram.py.
+# Ledger (names, states and dates only): https://raw.githubusercontent.com/<owner>/<repo>/videos/status/instagram.json
+# Watch - Expiring secrets reads it for the exact expiry date (or "no expiry date") of each Instagram token.
+# Details: pipeline/extend_instagram.py.
 name: Extend - Instagram tokens
 
 on:
@@ -40,7 +44,7 @@ env:
 
 jobs:
   extend:
-    name: Refresh every Instagram token and publish status/instagram.json
+    name: Keep every Instagram token alive and publish status/instagram.json
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

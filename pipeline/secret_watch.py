@@ -6,13 +6,14 @@ the renewal steps; anything else can read it too. Values never leave the run: th
 and instructions only.
 
 What is checked, and how
-  IG_USERn_TOKEN               Graph API debug_token: exact expiry (and the 90-day data-access expiry) for a
-                               Facebook-login token. An Instagram-login token has no read-only expiry call, so its date
-                               comes from the ledger of "Extend - Instagram tokens" (status/instagram.json on the videos
-                               branch: that workflow refreshes every token daily and records the exact expiry Meta
-                               answered with) when the ledger is newer than the current value, else it is estimated:
-                               60 days after the value last changed (the watcher keeps a salted fingerprint in its
-                               private state to notice a change). Either way the token is probed for life.
+  IG_USERn_TOKEN               Graph API debug_token: exact expiry (and the 90-day data-access expiry) when Meta
+                               answers that look. Otherwise the ledger of "Extend - Instagram tokens" (status/
+                               instagram.json on the videos branch: that workflow identifies every token daily, swaps
+                               a 60-day Facebook user token for the connected Page token, which has no expiry date,
+                               refreshes an Instagram-login token, and records what Meta answered) when the ledger is
+                               newer than the current value, else it is estimated: 60 days after the value last changed
+                               (the watcher keeps a salted fingerprint in its private state to notice a change). Either
+                               way the token is probed for life.
   YT_USERn_REFRESH_TOKEN       one token refresh. Personal-mode tokens do not expire, and the daily refresh counts as
                                use, so Google's six-months-unused rule never applies either.
   META_AI_DATR + ECTO_1_SESS   no cheap probe exists (meta.ai needs a browser), so the latest finished run of each
@@ -68,13 +69,14 @@ TEMPLATES = {
     'instagram': {
         'summary': 'Generate a new long-lived token for {label} and update the secret {name}.',
         'steps': [
-            'developers.facebook.com > your app > Instagram > API setup with Instagram login > 2. Generate access tokens: '
-            'Generate token next to {label}, log in as that account, Allow, copy the token',
+            'developers.facebook.com > your app > Instagram > API setup (with Instagram login, or with Facebook login) '
+            '> Generate access tokens: Generate token next to {label}, log in as that account, Allow, copy the token',
             'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update, paste the token',
             'Check: run "Upload - YouTube / Instagram" by hand with platforms=instagram, or wait for the next daily run '
             '(its precheck tries the token first)',
-            'From then on "Extend - Instagram tokens" (daily, 6:05 am IST) refreshes the new token before it can expire; '
-            'make sure its latest run is green (grey = the secret SECRETS_WRITE_TOKEN is missing)',
+            'From then on "Extend - Instagram tokens" (daily, 6:05 am IST) keeps it alive: a Facebook-login user token '
+            'is swapped once for the connected Page token (no expiry date), an Instagram-login token is refreshed before '
+            'it can expire; make sure its latest run is green (grey = the secret SECRETS_WRITE_TOKEN is missing)',
         ],
         'command': '',
         'docs': '{docs}/notebooklm#2-instagram-upload-optional',
@@ -349,7 +351,7 @@ def ig_check(acc):
         return 'expired', None, False, None, f'rejected by Instagram ({detail})'
     if state == 'unknown':
         return 'unknown', None, False, None, f'could not reach Instagram ({detail})'
-    return 'ok', None, True, None, 'Instagram-login token: lives 60 days from the day it was made'
+    return 'ok', None, True, None, 'no exact date from Meta (debug_token did not answer this token); a long-lived token lives 60 days from the day it was made'
 
 
 IG_LEDGER = 'status/instagram.json'
@@ -370,15 +372,24 @@ def ig_ledger(ev):
 
 
 def ig_from_ledger(entry, since):
-    """Exact expiry from the extender, when it dates the value the watcher is looking at. -> (day, detail) or None.
-    Only a refreshed or confirmed token counts, and only when the extender saw it no earlier than the watcher first did:
-    a token replaced by hand after the extender's run makes `since` newer, and the estimate is used until the next run."""
-    if not entry or entry.get('state') not in ('extended', 'unchanged'):
+    """What the extender knows about the value the watcher is looking at. -> (day or None, detail) or None.
+    None for a day means the token has no expiry date (a Page token). Only counts when the extender saw the value no
+    earlier than the watcher first did: a token replaced by hand after the extender's run makes `since` newer, and the
+    estimate is used until the next run."""
+    state = entry.get('state') if entry else None
+    if state not in ('permanent', 'extended', 'unchanged', 'unsupported'):
         return None
-    day, checked = parse_day(entry.get('expires_on')), parse_day(entry.get('checked_on'))
-    if not day or not checked or (since and checked < since):
+    checked = parse_day(entry.get('checked_on'))
+    if not checked or (since and checked < since):
         return None
-    return day, f'Instagram-login token, refreshed daily by "{IG_EXTENDER}": on {iso(checked)} Meta dated it to {iso(day)}'
+    if state == 'permanent':
+        return None, f'no expiry date (a Page token), as "{IG_EXTENDER}" confirmed on {iso(checked)}; it is probed every day'
+    day = parse_day(entry.get('expires_on'))
+    if not day:
+        return None
+    if state == 'extended':
+        return day, f'refreshed by "{IG_EXTENDER}" on {iso(checked)}; Meta dated the new token to {iso(day)}'
+    return day, f'checked by "{IG_EXTENDER}" on {iso(checked)}; Meta dates it to {iso(day)}'
 
 
 def yt_check(acc):
