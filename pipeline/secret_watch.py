@@ -8,8 +8,11 @@ and instructions only.
 What is checked, and how
   IG_USERn_TOKEN               Graph API debug_token: exact expiry (and the 90-day data-access expiry) for a
                                Facebook-login token. An Instagram-login token has no read-only expiry call, so its date
-                               is estimated: 60 days after the value last changed (the watcher keeps a salted
-                               fingerprint in its private state to notice a change) and the token is probed for life.
+                               comes from the ledger of "Extend - Instagram tokens" (status/instagram.json on the videos
+                               branch: that workflow refreshes every token daily and records the exact expiry Meta
+                               answered with) when the ledger is newer than the current value, else it is estimated:
+                               60 days after the value last changed (the watcher keeps a salted fingerprint in its
+                               private state to notice a change). Either way the token is probed for life.
   YT_USERn_REFRESH_TOKEN       one token refresh. Personal-mode tokens do not expire, and the daily refresh counts as
                                use, so Google's six-months-unused rule never applies either.
   META_AI_DATR + ECTO_1_SESS   no cheap probe exists (meta.ai needs a browser), so the latest finished run of each
@@ -18,6 +21,7 @@ What is checked, and how
   NOTEBOOKLM_MASTER_TOKEN_JSON `notebooklm auth check --test` when notebooklm-py is installed (the workflow installs
                                it), else the same run evidence from the NotebookLM workflow.
   BILLING_TOKEN                GitHub answers every call with the token's expiry header.
+  SECRETS_WRITE_TOKEN          the same header; this is the fine-grained token "Extend - Instagram tokens" writes with.
   VERCEL_TOKEN                 Vercel's tokens/current call has expiresAt.
 
 Feed (--out):
@@ -35,6 +39,7 @@ value was set (the dates GitHub shows under Settings > Secrets), so the estimate
 Exit code 0 unless the feed could not be written: the feed itself carries the bad news.
 """
 import argparse
+import base64
 import datetime as dt
 import hashlib
 import json
@@ -68,6 +73,8 @@ TEMPLATES = {
             'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update, paste the token',
             'Check: run "Upload - YouTube / Instagram" by hand with platforms=instagram, or wait for the next daily run '
             '(its precheck tries the token first)',
+            'From then on "Extend - Instagram tokens" (daily, 6:05 am IST) refreshes the new token before it can expire; '
+            'make sure its latest run is green (grey = the secret SECRETS_WRITE_TOKEN is missing)',
         ],
         'command': '',
         'docs': '{docs}/notebooklm#2-instagram-upload-optional',
@@ -112,6 +119,18 @@ TEMPLATES = {
         ],
         'command': '',
         'docs': '{docs}#all-secrets-and-variables',
+    },
+    'github_pat_secrets': {
+        'summary': 'Make a new fine-grained GitHub token (this repo only, Secrets: Read and write) and update {name}.',
+        'steps': [
+            'github.com > Settings > Developer settings > Fine-grained tokens > the token > Regenerate, or Generate new '
+            'token: Only select repositories = this repo, Repository permissions > Secrets: Read and write (expiry up to 1 year)',
+            'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update',
+            'Check: run "Extend - Instagram tokens" by hand; without this token it stops itself (grey) and the Instagram '
+            'tokens have to be renewed by hand every 60 days again',
+        ],
+        'command': '',
+        'docs': '{docs}#instagram-tokens-that-renew-themselves',
     },
     'vercel': {
         'summary': 'Create a new Vercel token and update {name}; only the dashboard deploy uses it.',
@@ -333,6 +352,35 @@ def ig_check(acc):
     return 'ok', None, True, None, 'Instagram-login token: lives 60 days from the day it was made'
 
 
+IG_LEDGER = 'status/instagram.json'
+IG_EXTENDER = 'Extend - Instagram tokens'
+
+
+def ig_ledger(ev):
+    """{item id: ledger item} from the extender's ledger on the videos branch, {} when there is none."""
+    if not ev.enabled:
+        return {}
+    data = ev.api(f'/repos/{ev.repo}/contents/{IG_LEDGER}?ref=videos') or {}
+    try:
+        text = base64.b64decode(data.get('content') or '').decode('utf-8', 'replace')
+        items = json.loads(text).get('items', []) if text else []
+    except (ValueError, TypeError):
+        items = []
+    return {i['id']: i for i in items if isinstance(i, dict) and i.get('id')}
+
+
+def ig_from_ledger(entry, since):
+    """Exact expiry from the extender, when it dates the value the watcher is looking at. -> (day, detail) or None.
+    Only a refreshed or confirmed token counts, and only when the extender saw it no earlier than the watcher first did:
+    a token replaced by hand after the extender's run makes `since` newer, and the estimate is used until the next run."""
+    if not entry or entry.get('state') not in ('extended', 'unchanged'):
+        return None
+    day, checked = parse_day(entry.get('expires_on')), parse_day(entry.get('checked_on'))
+    if not day or not checked or (since and checked < since):
+        return None
+    return day, f'Instagram-login token, refreshed daily by "{IG_EXTENDER}": on {iso(checked)} Meta dated it to {iso(day)}'
+
+
 def yt_check(acc):
     state, detail = ua.probe_youtube(acc)
     if state == 'ok':
@@ -421,6 +469,7 @@ def build(args):
     ev = Evidence(args.repo, env('GITHUB_TOKEN'), enabled=not args.no_evidence)
     items = []
     accounts = ua.accounts()
+    ledger = ig_ledger(ev) if accounts['instagram'] else {}
 
     for acc in accounts['instagram']:
         name, n = secret_of('instagram', acc)
@@ -429,9 +478,15 @@ def build(args):
         state, day, estimated, issued, detail = ig_check(acc)
         if issued:
             since, approx = issued, False
-        if estimated and since:
+        exact = ig_from_ledger(ledger.get(key), since) if estimated else None
+        if exact:
+            day, detail = exact[0], exact[1]
+            estimated = False
+        elif estimated and since:
             day = since + dt.timedelta(days=IG_TOKEN_DAYS)
             detail += f'; set {"about " if approx else ""}{iso(since)}, so it ends around {iso(day)}'
+            if ledger:
+                detail += f' (the "{IG_EXTENDER}" ledger does not date this value yet)'
         item = {'id': key, 'kind': 'instagram', 'name': name, 'label': f'Instagram token of {acc["label"]}',
                 'used_by': f'every Instagram upload of {acc["label"]}', 'estimated': estimated, 'since': iso(since), 'since_approx': approx,
                 'detail': detail, 'renew': renew('instagram', args.docs, name=name, label=acc['label'], n=n)}
@@ -474,6 +529,15 @@ def build(args):
         item = {'id': 'billing_token', 'kind': 'github_pat', 'name': name, 'label': 'GitHub token for the runner-minutes guard',
                 'used_by': 'pre-run check of the story and stickman workflows', 'estimated': False, 'since': iso(since), 'since_approx': approx,
                 'detail': detail, 'renew': renew('github_pat', args.docs, name=name, label='GitHub', n='')}
+        items.append(finish(item, state, day, args.warn_days, st, name))
+
+    if env('SECRETS_WRITE_TOKEN'):
+        name = 'SECRETS_WRITE_TOKEN'
+        since, approx = st.since(name, env(name))
+        state, day, detail = github_pat_check(env(name))
+        item = {'id': 'secrets_write_token', 'kind': 'github_pat', 'name': name, 'label': 'GitHub token that writes the refreshed Instagram tokens',
+                'used_by': f'{IG_EXTENDER} (daily)', 'estimated': False, 'since': iso(since), 'since_approx': approx,
+                'detail': detail, 'renew': renew('github_pat_secrets', args.docs, name=name, label='GitHub', n='')}
         items.append(finish(item, state, day, args.warn_days, st, name))
 
     if env('VERCEL_TOKEN'):
