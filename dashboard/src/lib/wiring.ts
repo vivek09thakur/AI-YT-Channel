@@ -101,6 +101,7 @@ export const INPUTS: InputDef[] = [
   { id: "IG_GRAPH_HOST", name: "IG_GRAPH_HOST", type: "variable", cluster: "Instagram", what: "graph.facebook.com (default) or graph.instagram.com", optional: true },
   { id: "IG_ACCOUNTS_JSON", name: "IG_ACCOUNTS_JSON", type: "secret", cluster: "Instagram", what: "JSON account list instead of numbered secrets", optional: true },
   { id: "SECRETS_WRITE_TOKEN", name: "SECRETS_WRITE_TOKEN", type: "secret", cluster: "Instagram", what: "Fine-grained GitHub token, this repo only, Secrets: read and write; Extend - Instagram tokens stores a new Instagram token with it. Without it the Instagram tokens must be renewed by hand every 60 days", link: "https://github.com/settings/personal-access-tokens", optional: true },
+  { id: "META_APP", name: "META_APP_ID + META_APP_SECRET", type: "secret", cluster: "Instagram", what: "The Meta app's App ID and App secret (App settings > Basic). With them debug_token answers for every token of the app: exact expiry dates in the ledger and the brief, and a Page token that Meta dates (a short-lived login was pasted) is refused before the swap", optional: true },
 
   { id: "VERCEL_TOKEN", name: "VERCEL_TOKEN", type: "secret", cluster: "Vercel", what: "Vercel account token; the deploy workflow uploads dashboard/ with it", link: "https://vercel.com/account/tokens" },
 
@@ -170,6 +171,7 @@ export const EDGES: WiringEdge[] = [
   { from: "wf:watch", to: "out:secrets-feed", kind: "writes" },
   ...fan(["IG_USERn_ID", "IG_USERn_TOKEN", "IG_USERn_NAME", "IG_ACCOUNTS_JSON"], ["wf:extend"], "reads", "identified and kept alive; a new token (the Page token, or Meta's refreshed one) is written back into IG_USERn_TOKEN / IG_ACCOUNTS_JSON"),
   { from: "SECRETS_WRITE_TOKEN", to: "wf:extend", kind: "reads", note: "gh secret set with it; without it the run stops before touching Meta" },
+  ...fan(["META_APP"], ["wf:extend", "wf:watch"], "reads", "debug_token with the app token: exact dates, and no swap from a short-lived login"),
   { from: "wf:extend", to: "out:ig-ledger", kind: "writes" },
   { from: "out:ig-ledger", to: "wf:watch", kind: "feedback", note: "exact expiry per Instagram token instead of the 60-day estimate" },
   ...fan(["env:GITHUB_TOKEN", "env:GITHUB_REPO", "env:AUTH_SECRET", "env:DASHBOARD_USERS", "env:CRON_SECRET", "DASHBOARD_ACCOUNTS"], ["wf:dashboard"], "reads"),

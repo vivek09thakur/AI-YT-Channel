@@ -15,6 +15,9 @@
 # Needs one extra secret: SECRETS_WRITE_TOKEN = fine-grained GitHub token, this repo only, Repository permissions
 # Secrets: Read and write (Metadata: Read-only is added automatically). Without it the run stops itself (grey Cancelled,
 # reason in the summary) instead of asking for something it cannot store.
+# Optional: META_APP_ID + META_APP_SECRET (the Meta app's App ID and App secret, App settings > Basic). With them
+# debug_token answers for every token of that app: exact dates in the ledger, and a Page token that Meta dates (the
+# user token pasted was a short-lived one) is refused instead of stored.
 #
 # Ledger (names, states and dates only): https://raw.githubusercontent.com/<owner>/<repo>/videos/status/instagram.json
 # Watch - Expiring secrets reads it for the exact expiry date (or "no expiry date") of each Instagram token.
@@ -60,6 +63,8 @@ jobs:
           CHECK_ONLY: ${{ inputs.check_only == true && '1' || '' }}
           GITHUB_TOKEN: ${{ github.token }}
           SECRETS_WRITE_TOKEN: ${{ secrets.SECRETS_WRITE_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_ACCOUNTS_JSON: ${{ secrets.IG_ACCOUNTS_JSON }}

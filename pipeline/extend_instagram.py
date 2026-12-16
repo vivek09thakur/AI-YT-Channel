@@ -18,9 +18,12 @@ Per account, in this order, nothing destructive before the proofs:
   1. probe    - the current token looks its own account up (the same check the upload precheck does); a dead token
                 cannot be extended and is reported as expired (renew it by hand, the watcher's feed carries the steps)
   2. identify - /me?metadata=1 says user or Page (when that answer has no metadata block, /me/accounts settles it:
-                a user lists Pages, a Page is told it has no 'accounts' field); debug_token gives the exact dates
-                when Meta allows the look (it refuses tokens from an app the login user does not develop)
-  3. extend   - Page token: nothing to do (permanent). User token: the connected Page's token from /me/accounts.
+                a user lists Pages, a Page is told it has no 'accounts' field); debug_token gives the exact dates,
+                asked with the app token META_APP_ID|META_APP_SECRET when those two optional secrets are set (Meta
+                answers a token asking about itself only for a login that owns or develops the app)
+  3. extend   - Page token: nothing to do (permanent). User token: the connected Page's token from /me/accounts; a
+                Page token that Meta dates (the login was short-lived, which the app token reveals) is refused -
+                extend the user token first, then paste it again.
                 Anything else: the Instagram-login refresh; an unchanged answer (token younger than 24 h) is fine
   4. verify   - a NEW token is probed, and a Page token must also answer content_publishing_limit (the publishing
                 permission); one that Instagram rejects is never stored
@@ -142,14 +145,32 @@ def kind_of(token):
     return '', f'{first}; /me/accounts: HTTP {status2}, {error_of(body2)}'
 
 
+def app_token():
+    """META_APP_ID|META_APP_SECRET when both secrets are set (optional): debug_token then answers for every token of
+    that app, which gives exact dates and lets a short-lived login be refused before the swap."""
+    i, s = env('META_APP_ID'), env('META_APP_SECRET')
+    return f'{i}|{s}' if i and s else ''
+
+
 def dates_of(token):
-    """debug_token, read with the token itself (a user token may inspect itself).
+    """debug_token, asked with the app token when there is one, else with the token itself (Meta only answers that
+    for a login that owns or develops the app). An answer of is_valid=false from the app token means the token is
+    not this app's (the probe already proved it works) and is not taken as a date.
     -> (answered, token end or None, data-access end or None, detail when Meta would not answer)"""
-    status, body = graph('debug_token', token, input_token=token)
-    data = body.get('data') if status == 200 and isinstance(body.get('data'), dict) else None
-    if not data or 'is_valid' not in data:
-        return False, None, None, f'debug_token gave no date ({error_of(body)})'
-    return True, from_epoch(data.get('expires_at')), from_epoch(data.get('data_access_expires_at')), ''
+    reasons = []
+    for asker, how in ((app_token(), 'the app token'), (token, 'the token itself')):
+        if not asker:
+            continue
+        status, body = graph('debug_token', asker, input_token=token)
+        data = body.get('data') if status == 200 and isinstance(body.get('data'), dict) else None
+        if data and data.get('is_valid'):
+            return True, from_epoch(data.get('expires_at')), from_epoch(data.get('data_access_expires_at')), ''
+        if data and 'is_valid' in data:
+            err = data.get('error') if isinstance(data.get('error'), dict) else {}
+            reasons.append(f'{how}: not a token of this app ({str(err.get("message", ""))[:100]})')
+        else:
+            reasons.append(f'{how}: {error_of(body)}')
+    return False, None, None, 'debug_token gave no date (' + '; '.join(reasons) + ')'
 
 
 def page_token_for(acc):
@@ -298,14 +319,23 @@ def handle(acc, repo, write_token, check_only):
             return done('permanent', 'user token without an expiry date (debug_token); nothing to extend')
         when = f'Meta dates it to {iso(until)}' if until else no_date
         page_token, why = page_token_for(acc)
+        short = ''
+        if page_token:
+            print(f'::add-mask::{page_token}')
+            p_answered, p_ends, _, _ = dates_of(page_token)
+            if p_answered and p_ends:  # a Page token from a long-lived login has no date; a dated one came from a short login
+                short = (f"the connected Page's token was found but Meta dates it to {iso(p_ends)}, so the login behind "
+                         f'{name} is short-lived: extend that token first (developers.facebook.com > Tools > Access Token '
+                         'Debugger > Extend Access Token) and paste the extended one')
         if check_only:
-            plan = ("the connected Page's token (no expiry date) would replace it" if page_token
-                    else f'it cannot be swapped for a Page token: {why}')
+            plan = short or ("the connected Page's token (no expiry date) would replace it" if page_token
+                             else f'it cannot be swapped for a Page token: {why}')
             return done('unchanged', f'check only: 60-day user token, {when}; {plan}', until)
         if not page_token:
             return done('unsupported', f'60-day user token, {when}; it cannot be swapped for a Page token ({why}) - '
                                        'log in again on the Meta app before it ends', until)
-        print(f'::add-mask::{page_token}')
+        if short:
+            return done('not_written', f'{short}; the current token was kept ({when})', until)
         bad = can_publish(acc, page_token)
         if bad:
             return done('not_written', f"the connected Page's token was found but {bad}; the user token was kept "

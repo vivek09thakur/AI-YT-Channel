@@ -131,7 +131,7 @@ Free. Takes about 10 minutes. Everything below is on developers.facebook.com unl
 
 Skip sections 3 (webhooks) and 4 (App Review). Tester accounts can post without review.
 
-The token lives 60 days, but you do not renew it by hand: **Extend - Instagram tokens** keeps it alive every morning - a Facebook-login user token is swapped once for the connected Page's token, which has no expiry date; an Instagram-login token is refreshed with Meta - and writes any new value into the secret ([Overview > Instagram tokens that renew themselves](/docs#instagram-tokens-that-renew-themselves)). That needs the repo secret `SECRETS_WRITE_TOKEN` (fine-grained GitHub token, this repo only, Secrets: Read and write) once.
+The token lives 60 days, but you do not renew it by hand: **Extend - Instagram tokens** keeps it alive every morning - a Facebook-login user token is swapped once for the connected Page's token, which has no expiry date; an Instagram-login token is refreshed with Meta - and writes any new value into the secret ([Overview > Instagram tokens that renew themselves](/docs#instagram-tokens-that-renew-themselves)). That needs the repo secret `SECRETS_WRITE_TOKEN` (fine-grained GitHub token, this repo only, Secrets: Read and write) once. For the swap the login must include the connected Facebook Page (`pages_show_list`); the optional `META_APP_ID` + `META_APP_SECRET` give exact dates and stop a short-lived login from being swapped.
 
 Private repo note: Instagram must fetch the video from a public URL, so the file is parked 1 hour on tmpfiles.org. Public repo: the videos branch raw URL is used directly, and a run whose publish step failed skips Instagram rather than posting from a temporary host (Instagram failed on every tmpfiles file on 27 Nov).
 

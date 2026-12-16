@@ -234,6 +234,8 @@ export const CATALOGUE: { section: string; items: CatalogueItem[] }[] = [
       { name: "YT_ACCOUNTS_JSON", type: "secret", required: "alternative", what: "JSON channel list, not shown on the board" },
       { name: "IG_ACCOUNTS_JSON", type: "secret", required: "alternative", what: "JSON account list, not shown on the board" },
       { name: "SECRETS_WRITE_TOKEN", type: "secret", required: "Extend - Instagram tokens", what: "Fine-grained token, this repo, Secrets read and write: a new Instagram token (Page token or refreshed token) is written back with it", link: "https://github.com/settings/personal-access-tokens" },
+      { name: "META_APP_ID", type: "secret", required: "optional", what: "The Meta app's App ID (App settings > Basic); with META_APP_SECRET, debug_token answers for every token of the app: exact expiry dates, and a short-lived login is refused before the Page-token swap" },
+      { name: "META_APP_SECRET", type: "secret", required: "optional", what: "The Meta app's App secret (App settings > Basic), used only together with META_APP_ID for debug_token" },
     ],
   },
   {

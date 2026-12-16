@@ -6,8 +6,10 @@ the renewal steps; anything else can read it too. Values never leave the run: th
 and instructions only.
 
 What is checked, and how
-  IG_USERn_TOKEN               Graph API debug_token: exact expiry (and the 90-day data-access expiry) when Meta
-                               answers that look. Otherwise the ledger of "Extend - Instagram tokens" (status/
+  IG_USERn_TOKEN               Graph API debug_token: exact expiry (and the 90-day data-access expiry), asked with the
+                               app token when the optional secrets META_APP_ID + META_APP_SECRET are set (a token asking
+                               about itself is only answered for a login that owns or develops the app). Otherwise the
+                               ledger of "Extend - Instagram tokens" (status/
                                instagram.json on the videos branch: that workflow identifies every token daily, swaps
                                a 60-day Facebook user token for the connected Page token, which has no expiry date,
                                refreshes an Instagram-login token, and records what Meta answered) when the ledger is
@@ -333,15 +335,28 @@ class Evidence:
 
 
 # ---------------------------------------------------------------- the checks
+def app_token():
+    """META_APP_ID|META_APP_SECRET when both optional secrets are set: debug_token then answers for every token of
+    that app instead of only for a login that owns or develops it."""
+    i, s = (os.environ.get('META_APP_ID') or '').strip(), (os.environ.get('META_APP_SECRET') or '').strip()
+    return f'{i}|{s}' if i and s else ''
+
+
 def ig_check(acc):
     """-> (state, expires_on, estimated, since from the platform or None, detail)"""
     tok = acc['access_token']
-    q = urllib.parse.urlencode({'input_token': tok, 'access_token': tok})
-    status, _, body = http_json(urllib.request.Request(f'https://graph.facebook.com/v21.0/debug_token?{q}'))
-    data = body.get('data') if status == 200 and isinstance(body, dict) else None
-    if isinstance(data, dict) and 'is_valid' in data:
+    for asker in (app_token(), tok):
+        if not asker:
+            continue
+        q = urllib.parse.urlencode({'input_token': tok, 'access_token': asker})
+        status, _, body = http_json(urllib.request.Request(f'https://graph.facebook.com/v21.0/debug_token?{q}'))
+        data = body.get('data') if status == 200 and isinstance(body, dict) else None
+        if not (isinstance(data, dict) and 'is_valid' in data):
+            continue
         if not data.get('is_valid'):
-            return 'expired', None, False, None, 'Graph API says the token is no longer valid'
+            if asker == tok:
+                return 'expired', None, False, None, 'Graph API says the token is no longer valid'
+            continue  # the app token says "not mine" (another app's token, or dead): the probe below decides
         ends = [(from_epoch(data.get('expires_at')), 'token'), (from_epoch(data.get('data_access_expires_at')), 'data access')]
         ends = [e for e in ends if e[0]]
         if not ends:
@@ -353,7 +368,8 @@ def ig_check(acc):
         return 'expired', None, False, None, f'rejected by Instagram ({detail})'
     if state == 'unknown':
         return 'unknown', None, False, None, f'could not reach Instagram ({detail})'
-    return 'ok', None, True, None, 'no exact date from Meta (debug_token did not answer this token); a long-lived token lives 60 days from the day it was made'
+    hint = '' if app_token() else '; the secrets META_APP_ID + META_APP_SECRET of the Meta app would make it'
+    return 'ok', None, True, None, f'no exact date from Meta (debug_token did not answer this token{hint}); a long-lived token lives 60 days from the day it was made'
 
 
 IG_LEDGER = 'status/instagram.json'
