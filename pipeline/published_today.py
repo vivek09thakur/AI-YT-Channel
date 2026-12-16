@@ -12,9 +12,9 @@ at 1/2 and every following slot made one more video (six Shorts in one day). Any
 (go=false) instead of assuming "nothing published yet"; the next 30-minute slot simply tries again. Only a 404 on
 the index (first ever run) counts as empty.
 
-The target is --max, or with --due the number of due times that have already passed today (at least 1, never more
-than --max): with --due "03:37 09:37" a slot before 09:37 UTC makes at most 1 video, later slots at most 2, so
-30-minute retry slots never make the second video ahead of its time.
+The target is --max, or with --due the number of due times that have already passed today (never more than --max):
+with --due "03:37 09:37" a slot before 03:37 UTC does nothing (a stale cron event GitHub delivered hours late), one
+before 09:37 UTC makes at most 1 video, later slots at most 2, so retry slots never make a video ahead of its time.
 
 usage: published_today.py --repo owner/name --index nlm.json|videos.json [--branch videos] [--max 2] [--due "HH:MM HH:MM"]
                           [--workflow generate-notebooklm-short.yml] [--made-job REGEX] [--today YYYY-MM-DD]
@@ -50,11 +50,13 @@ def due_times(spec):
 
 
 def current_target(max_per_day, due, now_hhmm):
-    """How many videos should exist by now: the due times already passed, at least 1, at most max_per_day."""
+    """How many videos should exist by now: the due times already passed, at most max_per_day. 0 before the first one:
+    GitHub delivers cron events hours late at times (15-17 h in Dec 2026), so yesterday's evening slot can land this
+    morning; every real slot fires after its due time, and a run before it is such a stale delivery and does nothing."""
     if not due:
         return max_per_day
     passed = sum(1 for t in due if t <= now_hhmm)
-    return max(1, min(max_per_day, passed))
+    return min(max_per_day, passed)
 
 
 def api(url, token, raw=False):
@@ -167,7 +169,15 @@ def main():
             print(f'::warning::{len(done)} finished run(s) made a video today but {a.index} lists {len(in_index)} - a publish step failed or was skipped; counting {len(done)}')
 
     go = count < target
-    print(f'{count}/{target} -> ' + ('go' if go else ('daily target reached - skip' if target >= a.max else 'nothing due yet - skip')))
+    if go:
+        verdict = 'go'
+    elif count >= a.max:
+        verdict = 'daily target reached - skip'
+    elif target == 0:
+        verdict = 'nothing due yet - skip (a cron event GitHub delivered hours late; the slot after the due time makes the video)'
+    else:
+        verdict = 'nothing due yet - skip'
+    print(f'{count}/{target} -> {verdict}')
     write_output(go, count, target)
 
 
