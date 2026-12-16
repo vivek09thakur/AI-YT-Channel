@@ -1,0 +1,727 @@
+{
+ "fps": 30,
+ "duration": 61.84,
+ "total_frames": 1855,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A mother runs toward her child...",
+   "t0": 0.6,
+   "t1": 2.36,
+   "f0": 18,
+   "f1": 71,
+   "words": [
+    {
+     "w": "A",
+     "f": 18
+    },
+    {
+     "w": "mother",
+     "f": 20
+    },
+    {
+     "w": "runs",
+     "f": 33
+    },
+    {
+     "w": "toward",
+     "f": 41
+    },
+    {
+     "w": "her",
+     "f": 54
+    },
+    {
+     "w": "child...",
+     "f": 60
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "because someone snitched that he ate dirt.",
+   "t0": 3.16,
+   "t1": 5.35,
+   "f0": 95,
+   "f1": 160,
+   "words": [
+    {
+     "w": "because",
+     "f": 95
+    },
+    {
+     "w": "someone",
+     "f": 108
+    },
+    {
+     "w": "snitched",
+     "f": 121
+    },
+    {
+     "w": "that",
+     "f": 136
+    },
+    {
+     "w": "he",
+     "f": 144
+    },
+    {
+     "w": "ate",
+     "f": 147
+    },
+    {
+     "w": "dirt.",
+     "f": 153
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "Yashoda catches young Krishna by the wrist.",
+   "t0": 6.25,
+   "t1": 8.76,
+   "f0": 188,
+   "f1": 263,
+   "words": [
+    {
+     "w": "Yashoda",
+     "f": 188
+    },
+    {
+     "w": "catches",
+     "f": 202
+    },
+    {
+     "w": "young",
+     "f": 217
+    },
+    {
+     "w": "Krishna",
+     "f": 227
+    },
+    {
+     "w": "by",
+     "f": 242
+    },
+    {
+     "w": "the",
+     "f": 246
+    },
+    {
+     "w": "wrist.",
+     "f": 252
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 3,
+   "text": "She scolds him.",
+   "t0": 9.21,
+   "t1": 10.2,
+   "f0": 276,
+   "f1": 306,
+   "words": [
+    {
+     "w": "She",
+     "f": 276
+    },
+    {
+     "w": "scolds",
+     "f": 284
+    },
+    {
+     "w": "him.",
+     "f": 299
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 4,
+   "text": "His elder brother Balarama points an accusing finger.",
+   "t0": 10.65,
+   "t1": 13.38,
+   "f0": 320,
+   "f1": 401,
+   "words": [
+    {
+     "w": "His",
+     "f": 320
+    },
+    {
+     "w": "elder",
+     "f": 325
+    },
+    {
+     "w": "brother",
+     "f": 334
+    },
+    {
+     "w": "Balarama",
+     "f": 347
+    },
+    {
+     "w": "points",
+     "f": 361
+    },
+    {
+     "w": "an",
+     "f": 372
+    },
+    {
+     "w": "accusing",
+     "f": 376
+    },
+    {
+     "w": "finger.",
+     "f": 390
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 5,
+   "text": "The boy blinks with wide, innocent eyes and insists...",
+   "t0": 13.83,
+   "t1": 17.11,
+   "f0": 415,
+   "f1": 513,
+   "words": [
+    {
+     "w": "The",
+     "f": 415
+    },
+    {
+     "w": "boy",
+     "f": 422
+    },
+    {
+     "w": "blinks",
+     "f": 429
+    },
+    {
+     "w": "with",
+     "f": 443
+    },
+    {
+     "w": "wide,",
+     "f": 452
+    },
+    {
+     "w": "innocent",
+     "f": 462
+    },
+    {
+     "w": "eyes",
+     "f": 480
+    },
+    {
+     "w": "and",
+     "f": 490
+    },
+    {
+     "w": "insists...",
+     "f": 497
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 6,
+   "text": "he swallowed nothing.",
+   "t0": 17.91,
+   "t1": 19.03,
+   "f0": 537,
+   "f1": 571,
+   "words": [
+    {
+     "w": "he",
+     "f": 537
+    },
+    {
+     "w": "swallowed",
+     "f": 541
+    },
+    {
+     "w": "nothing.",
+     "f": 558
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 7,
+   "text": "Yashoda demands he open his mouth.",
+   "t0": 19.93,
+   "t1": 22.06,
+   "f0": 598,
+   "f1": 662,
+   "words": [
+    {
+     "w": "Yashoda",
+     "f": 598
+    },
+    {
+     "w": "demands",
+     "f": 614
+    },
+    {
+     "w": "he",
+     "f": 630
+    },
+    {
+     "w": "open",
+     "f": 634
+    },
+    {
+     "w": "his",
+     "f": 644
+    },
+    {
+     "w": "mouth.",
+     "f": 650
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 8,
+   "text": "Krishna parts his tiny lips.",
+   "t0": 22.96,
+   "t1": 24.77,
+   "f0": 689,
+   "f1": 743,
+   "words": [
+    {
+     "w": "Krishna",
+     "f": 689
+    },
+    {
+     "w": "parts",
+     "f": 705
+    },
+    {
+     "w": "his",
+     "f": 717
+    },
+    {
+     "w": "tiny",
+     "f": 724
+    },
+    {
+     "w": "lips.",
+     "f": 734
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 9,
+   "text": "But there is no mud on his tongue.",
+   "t0": 25.22,
+   "t1": 26.99,
+   "f0": 757,
+   "f1": 810,
+   "words": [
+    {
+     "w": "But",
+     "f": 757
+    },
+    {
+     "w": "there",
+     "f": 763
+    },
+    {
+     "w": "is",
+     "f": 773
+    },
+    {
+     "w": "no",
+     "f": 777
+    },
+    {
+     "w": "mud",
+     "f": 781
+    },
+    {
+     "w": "on",
+     "f": 787
+    },
+    {
+     "w": "his",
+     "f": 791
+    },
+    {
+     "w": "tongue.",
+     "f": 797
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 10,
+   "text": "Inside that small mouth, Yashoda sees spinning galaxies...",
+   "t0": 27.89,
+   "t1": 31.57,
+   "f0": 837,
+   "f1": 947,
+   "words": [
+    {
+     "w": "Inside",
+     "f": 837
+    },
+    {
+     "w": "that",
+     "f": 851
+    },
+    {
+     "w": "small",
+     "f": 860
+    },
+    {
+     "w": "mouth,",
+     "f": 872
+    },
+    {
+     "w": "Yashoda",
+     "f": 884
+    },
+    {
+     "w": "sees",
+     "f": 900
+    },
+    {
+     "w": "spinning",
+     "f": 910
+    },
+    {
+     "w": "galaxies...",
+     "f": 928
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 11,
+   "text": "suns, moons, burning stars,",
+   "t0": 32.37,
+   "t1": 34.289,
+   "f0": 971,
+   "f1": 1029,
+   "words": [
+    {
+     "w": "suns,",
+     "f": 971
+    },
+    {
+     "w": "moons,",
+     "f": 982
+    },
+    {
+     "w": "burning",
+     "f": 996
+    },
+    {
+     "w": "stars,",
+     "f": 1015
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 11,
+   "text": "and oceans crashing against cosmic shores.",
+   "t0": 34.289,
+   "t1": 37.58,
+   "f0": 1029,
+   "f1": 1127,
+   "words": [
+    {
+     "w": "and",
+     "f": 1029
+    },
+    {
+     "w": "oceans",
+     "f": 1037
+    },
+    {
+     "w": "crashing",
+     "f": 1053
+    },
+    {
+     "w": "against",
+     "f": 1075
+    },
+    {
+     "w": "cosmic",
+     "f": 1094
+    },
+    {
+     "w": "shores.",
+     "f": 1111
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 12,
+   "text": "She sees the gods, every living soul...",
+   "t0": 38.03,
+   "t1": 40.47,
+   "f0": 1141,
+   "f1": 1214,
+   "words": [
+    {
+     "w": "She",
+     "f": 1141
+    },
+    {
+     "w": "sees",
+     "f": 1148
+    },
+    {
+     "w": "the",
+     "f": 1159
+    },
+    {
+     "w": "gods,",
+     "f": 1166
+    },
+    {
+     "w": "every",
+     "f": 1176
+    },
+    {
+     "w": "living",
+     "f": 1189
+    },
+    {
+     "w": "soul...",
+     "f": 1204
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 13,
+   "text": "and inside that infinite void, she sees herself,",
+   "t0": 41.27,
+   "t1": 44.309,
+   "f0": 1238,
+   "f1": 1329,
+   "words": [
+    {
+     "w": "and",
+     "f": 1238
+    },
+    {
+     "w": "inside",
+     "f": 1245
+    },
+    {
+     "w": "that",
+     "f": 1259
+    },
+    {
+     "w": "infinite",
+     "f": 1268
+    },
+    {
+     "w": "void,",
+     "f": 1287
+    },
+    {
+     "w": "she",
+     "f": 1297
+    },
+    {
+     "w": "sees",
+     "f": 1304
+    },
+    {
+     "w": "herself,",
+     "f": 1313
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 13,
+   "text": "staring in horror at her own child.",
+   "t0": 44.309,
+   "t1": 46.49,
+   "f0": 1329,
+   "f1": 1395,
+   "words": [
+    {
+     "w": "staring",
+     "f": 1329
+    },
+    {
+     "w": "in",
+     "f": 1346
+    },
+    {
+     "w": "horror",
+     "f": 1350
+    },
+    {
+     "w": "at",
+     "f": 1364
+    },
+    {
+     "w": "her",
+     "f": 1369
+    },
+    {
+     "w": "own",
+     "f": 1376
+    },
+    {
+     "w": "child.",
+     "f": 1383
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 14,
+   "text": "Terrified, she trembles before the Supreme Creator.",
+   "t0": 47.39,
+   "t1": 50.4,
+   "f0": 1422,
+   "f1": 1512,
+   "words": [
+    {
+     "w": "Terrified,",
+     "f": 1422
+    },
+    {
+     "w": "she",
+     "f": 1441
+    },
+    {
+     "w": "trembles",
+     "f": 1447
+    },
+    {
+     "w": "before",
+     "f": 1464
+    },
+    {
+     "w": "the",
+     "f": 1476
+    },
+    {
+     "w": "Supreme",
+     "f": 1483
+    },
+    {
+     "w": "Creator.",
+     "f": 1497
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 15,
+   "text": "Then Krishna smiles...",
+   "t0": 51.3,
+   "t1": 52.77,
+   "f0": 1539,
+   "f1": 1583,
+   "words": [
+    {
+     "w": "Then",
+     "f": 1539
+    },
+    {
+     "w": "Krishna",
+     "f": 1549
+    },
+    {
+     "w": "smiles...",
+     "f": 1568
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 16,
+   "text": "casts his divine illusion...",
+   "t0": 53.57,
+   "t1": 55.11,
+   "f0": 1607,
+   "f1": 1653,
+   "words": [
+    {
+     "w": "casts",
+     "f": 1607
+    },
+    {
+     "w": "his",
+     "f": 1618
+    },
+    {
+     "w": "divine",
+     "f": 1624
+    },
+    {
+     "w": "illusion...",
+     "f": 1636
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 17,
+   "text": "and instantly becomes just her helpless little boy again.",
+   "t0": 55.91,
+   "t1": 58.84,
+   "f0": 1677,
+   "f1": 1765,
+   "words": [
+    {
+     "w": "and",
+     "f": 1677
+    },
+    {
+     "w": "instantly",
+     "f": 1683
+    },
+    {
+     "w": "becomes",
+     "f": 1699
+    },
+    {
+     "w": "just",
+     "f": 1712
+    },
+    {
+     "w": "her",
+     "f": 1719
+    },
+    {
+     "w": "helpless",
+     "f": 1725
+    },
+    {
+     "w": "little",
+     "f": 1740
+    },
+    {
+     "w": "boy",
+     "f": 1751
+    },
+    {
+     "w": "again.",
+     "f": 1756
+    }
+   ]
+  }
+ ]
+}
