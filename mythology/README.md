@@ -4,6 +4,7 @@ Newest first. 2D animated cutout retellings (Meta AI plan + paintings, ffmpeg ri
 
 | Date | Title | Story | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-16 | **Why Draupadi vowed never to tie her hair again** | Why Draupadi Vowed Never to Tie Her Hair Again | 0:41 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-draupadi-vowed-never-to-tie-her-hair-again-8/final.mp4) (19 MB) | [#8](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49737757558) |
 | 2026-12-15 | **Why Hanuman carried a whole mountain to save a life** | How Hanuman carried the Sanjeevani mountain | 0:38 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/how-hanuman-carried-the-sanjeevani-mountain-7/final.mp4) (20 MB) | [#7](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49626372554) |
 | 2026-12-15 | **Why Hanuman burned Lanka with his burning tail** | Why Hanuman Burned Lanka With His Burning Tail | 0:40 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-hanuman-burned-lanka-with-his-burning-tail-4/final.mp4) (19 MB) | [#4](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49524193769) |
 | 2026-12-14 | **Why Sita asked for the golden deer in the forest** | Why Sita Asked for the Golden Deer | 0:51 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-sita-asked-for-the-golden-deer-3/final.mp4) (22 MB) | [#3](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49300263941) |
