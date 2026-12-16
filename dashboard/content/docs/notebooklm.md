@@ -137,18 +137,10 @@ Private repo note: Instagram must fetch the video from a public URL, so the file
 
 ## 3. YouTube upload (optional)
 
-- console.cloud.google.com > New project (free, no card) > APIs and services > Library > enable **YouTube Data API v3** and **YouTube Analytics API**
-- OAuth consent screen > External > fill name and email > add the channel Google account as **Test user**
-- Scopes > Manually add scopes > paste, one per line, then Add to table > Update:
+One small Google Cloud project per channel, in **Personal mode**: its tokens never expire, need no verification and no consent-screen publishing. Do this once per channel, logged in to Google as that channel's account (free, no card):
 
-  ```
-  https://www.googleapis.com/auth/youtube.upload
-  https://www.googleapis.com/auth/youtube
-  https://www.googleapis.com/auth/yt-analytics.readonly
-  https://www.googleapis.com/auth/yt-analytics-monetary.readonly
-  ```
-
-- Credentials > Create credentials > OAuth client ID > **Desktop app** > copy client ID and client secret
+- [console.cloud.google.com/auth/overview/personal](https://console.cloud.google.com/auth/overview/personal) > Select project: *Create a new project* > Application type **Desktop app** > name it > tick the user data policy > Continue. The dialog shows the client ID and client secret: keep both.
+- APIs and services > Library > enable **YouTube Data API v3** and **YouTube Analytics API** in that new project (`personal-mode-app`).
 - On your PC:
 
   ```bash
@@ -156,23 +148,23 @@ Private repo note: Instagram must fetch the video from a public URL, so the file
   python pipeline/notebooklm/yt_get_refresh_token.py --client-id ID --client-secret SECRET
   ```
 
-- A browser opens, log in with the channel account, allow. The script prints the refresh token. The same token covers upload, thumbnails and YouTube Analytics (read-only).
+- A browser opens, log in with the same channel account, allow. The script prints the refresh token. The same token covers upload, thumbnails and YouTube Analytics (read-only).
 
 | Secret | Value |
 |---|---|
-| YT_CLIENT_ID | client ID (shared by every channel, it identifies the Google Cloud app) |
-| YT_CLIENT_SECRET | client secret (shared) |
+| YT_USER1_CLIENT_ID | client ID of channel 1's Personal-mode project |
+| YT_USER1_CLIENT_SECRET | its client secret |
 | YT_USER1_REFRESH_TOKEN | printed by the script while logged in as channel 1 |
 | YT_USER1_FOR | optional: which workflow may post here, `nlm`, `story`, `stickman` or a comma list (unset = all, see section 4) |
 | YT_USER1_PRIVACY | optional: public, unlisted, private |
 | YT_USER1_NAME | optional label, shown in the upload summary |
 
-Second channel: run the script again logged in as that channel, add `YT_USER2_REFRESH_TOKEN` (+ `YT_USER2_FOR`). `YT_USERn_CLIENT_ID` / `YT_USERn_CLIENT_SECRET` are only needed when a channel uses a different Google Cloud project.
+Second channel: repeat everything logged in as that account and store it as `YT_USER2_*`. A Personal-mode project only authorises the account that created it, so each channel needs its own; the shared `YT_CLIENT_ID` / `YT_CLIENT_SECRET` are only a fallback for accounts without their own pair.
 
 Known limits:
 
-- Consent screen left in Testing: refresh token dies after 7 days. Set it to In production (your own test users keep working without verification), then mint the tokens again. If **Publish app** stays greyed out with "complete your configuration on the Branding page" although name and emails are saved, that is a Google console defect open since Oct 2026 (no logo must be set either); the only way through is a support case, otherwise mint both tokens again every week. The precheck cancels the run with a clear message as soon as a token is dead.
-- Default quota: 100 `videos.insert` calls per day per Google Cloud project (reset midnight Pacific), shared by every channel on that project.
+- A classic **External** project left in Testing gives refresh tokens that die after 7 days, and Google's console has refused **Publish app** for personal apps since Oct 2026 ("complete your configuration on the Branding page" with nothing missing, home page and authorised domain do not help). An External project cannot be switched to Personal mode: make the Personal-mode project above instead. The precheck cancels the run with a clear message as soon as a token is dead.
+- Default quota: 100 `videos.insert` calls per day per Google Cloud project (reset midnight Pacific); with one project per channel each channel has its own.
 - Unverified app: per the current API docs uploads are not forced to private. If a video lands private, check `yt_privacy` / `YT_USERn_PRIVACY` and the channel's default upload settings.
 
 ---

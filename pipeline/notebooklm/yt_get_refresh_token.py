@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 """One-time helper: mint a YouTube refresh token for the upload step (run on your own machine, not in CI).
 
-1. Google Cloud console -> create a project -> enable "YouTube Data API v3"
-2. APIs & Services -> OAuth consent screen -> External, add your channel's Google account as a test user
-3. Credentials -> Create credentials -> OAuth client ID -> Desktop app -> copy client id + secret
-4. download this file, then: pip install google-auth-oauthlib
+1. Logged in to Google as the CHANNEL's account: console.cloud.google.com/auth/overview/personal -> Create a new project,
+   Desktop app, Continue (Personal mode: tokens never expire, no verification, no consent-screen publishing)
+2. Copy the client id + secret from the dialog; enable "YouTube Data API v3" and "YouTube Analytics API" in that project
+3. pip install google-auth-oauthlib
    python yt_get_refresh_token.py --client-id ... --client-secret ...
-   (a browser opens; sign in with the CHANNEL's Google account and allow all requested access)
-5. store the printed refresh token + the client id/secret as repo secrets YT_USERn_REFRESH_TOKEN, YT_USERn_CLIENT_ID, YT_USERn_CLIENT_SECRET
-   (run once per channel, logged in as that channel's account; the client id/secret are the same for every channel)
+   (a browser opens; sign in with the SAME channel account and allow all requested access)
+4. store the printed refresh token + the client id/secret as repo secrets YT_USERn_REFRESH_TOKEN, YT_USERn_CLIENT_ID, YT_USERn_CLIENT_SECRET
+   (one Personal-mode project per channel: it only authorises the account that created it)
 
 Scopes requested: upload + manage (thumbnails) + YouTube Analytics read-only, so the same refresh token also works
 for analytics scripts. Enable "YouTube Analytics API" in the project too, or drop the yt-analytics scopes below.
 
-Refresh tokens issued while the consent screen is in "Testing" expire after 7 days; publish the consent screen
-(Publishing status -> In production) to make it long-lived. No Google review is needed for your own channel, but
-videos uploaded through an unverified app are forced to PRIVATE by YouTube until the app passes verification.
+A classic External project left in "Testing" gives refresh tokens that expire after 7 days, and Google's console has
+refused "Publish app" for personal apps since Oct 2026; an External project cannot be switched to Personal mode.
 """
 import argparse
 
