@@ -17,7 +17,9 @@ Per account, in this order, nothing destructive before the proofs:
 
   1. probe    - the current token looks its own account up (the same check the upload precheck does); a dead token
                 cannot be extended and is reported as expired (renew it by hand, the watcher's feed carries the steps)
-  2. identify - /me?metadata=1 says user or Page; debug_token gives the exact dates when Meta allows the look
+  2. identify - /me?metadata=1 says user or Page (when that answer has no metadata block, /me/accounts settles it:
+                a user lists Pages, a Page is told it has no 'accounts' field); debug_token gives the exact dates
+                when Meta allows the look (it refuses tokens from an app the login user does not develop)
   3. extend   - Page token: nothing to do (permanent). User token: the connected Page's token from /me/accounts.
                 Anything else: the Instagram-login refresh; an unchanged answer (token younger than 24 h) is fine
   4. verify   - a NEW token is probed, and a Page token must also answer content_publishing_limit (the publishing
@@ -121,13 +123,23 @@ def error_of(body):
 
 
 def kind_of(token):
-    """What graph.facebook.com says the token stands for. -> ('user' | 'page' | '', the reason when it is neither)"""
+    """What graph.facebook.com says the token stands for. -> ('user' | 'page' | '', the reason when it is neither)
+    /me?metadata=1 names the type; when the answer has no metadata block, /me/accounts settles it (a user token lists
+    Pages, a Page token is told that a Page has no 'accounts' field)."""
     status, body = graph('me', token, metadata='1')
     meta = body.get('metadata') if status == 200 and isinstance(body.get('metadata'), dict) else {}
     kind = str(meta.get('type', '')).lower()
     if kind in ('user', 'page'):
         return kind, ''
-    return '', (f'/me says it is a "{kind}"' if kind else f'/me?metadata=1 gave no type (HTTP {status}, {error_of(body)})')
+    status2, body2 = graph('me/accounts', token, fields='id', limit='1')
+    if status2 == 200 and isinstance(body2.get('data'), list):
+        return 'user', ''
+    if 'node type (Page)' in error_of(body2):
+        return 'page', ''
+    fields = ','.join(sorted(str(k) for k in body)) or 'nothing'
+    first = (f'/me says it is a "{kind}"' if kind
+             else f'/me?metadata=1 gave no type (HTTP {status}, fields {fields}, {error_of(body)})')
+    return '', f'{first}; /me/accounts: HTTP {status2}, {error_of(body2)}'
 
 
 def dates_of(token):
