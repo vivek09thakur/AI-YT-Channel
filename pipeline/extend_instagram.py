@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Extend - Instagram tokens: keep every Instagram upload token alive without a human, and write any new value back to
-the repo secret, so an Instagram login never has to be renewed by hand.
+"""Extend job of "Secrets - Extend Instagram tokens, watch expiry": keep every Instagram upload token alive without a
+human, and write any new value back to the repo secret, so an Instagram login never has to be renewed by hand.
 
 Two kinds of token upload to Instagram, and each stops expiring in its own way:
 
@@ -30,10 +30,11 @@ Per account, in this order, nothing destructive before the proofs:
   5. write    - `gh secret set NAME --repo owner/repo` with SECRETS_WRITE_TOKEN, a fine-grained GitHub token with
                 Secrets: read and write on this repo (IG_USERn_TOKEN, IG_ACCESS_TOKEN, or the entry inside
                 IG_ACCOUNTS_JSON), then the secret's "updated" time is read back as the confirmation
-  Without SECRETS_WRITE_TOKEN the run stops itself before step 3 (grey Cancelled, reason in the summary): a new
-  token that could not be stored is not asked for.
+  Without SECRETS_WRITE_TOKEN a new token that could not be stored is not asked for: the workflow then passes --check
+  (probe and report only, with a warning) so its watch job still runs; called without --check and without the token,
+  this script stops the run itself before step 3 (grey Cancelled, reason in the summary).
 
-Ledger (--out, published to the videos branch by the workflow, read by Watch - Expiring secrets for the exact dates):
+Ledger (--out, published to the videos branch by the workflow, read by the watch job for the exact dates):
   {"generated_at", "repo", "items": [{"id", "name", "label", "state", "expires_on", "days_left", "checked_on", "detail"}]}
   state: permanent (a token without an expiry date: nothing to do; also the run that stored the Page token) |
          extended (new token stored) | unchanged (nothing new to store; the date was read when Meta gives one) |
@@ -66,7 +67,7 @@ import stop_run  # noqa: E402
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 GRAPH = 'https://graph.facebook.com/v21.0'
 REFRESH_URL = 'https://graph.instagram.com/refresh_access_token'
-WORKFLOW = 'Extend - Instagram tokens'
+WORKFLOW = 'Secrets - Extend Instagram tokens, watch expiry'
 NEEDS_HUMAN = ('expired', 'not_written')
 
 

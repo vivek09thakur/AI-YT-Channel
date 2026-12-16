@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Watch - Expiring secrets: check every login the pipeline depends on that can expire and publish what has to be
-renewed, when, and how, as one small JSON feed (status/secrets.json on the videos branch). GWUA (the
-Google-Workspace-Update-Automation Apps Script) reads the feed and puts the items into the morning brief / Chat with
-the renewal steps; anything else can read it too. Values never leave the run: the feed carries names, states, dates
-and instructions only.
+"""Watch job of "Secrets - Extend Instagram tokens, watch expiry": check every login the pipeline depends on that can
+expire and publish what has to be renewed, when, and how, as one small JSON feed (status/secrets.json on the videos
+branch). GWUA (the Google-Workspace-Update-Automation Apps Script) reads the feed and puts the items into the morning
+brief / Chat with the renewal steps; anything else can read it too. Values never leave the run: the feed carries names,
+states, dates and instructions only.
 
 What is checked, and how
   IG_USERn_TOKEN               Graph API debug_token: exact expiry (and the 90-day data-access expiry), asked with the
                                app token when the optional secrets META_APP_ID + META_APP_SECRET are set (a token asking
                                about itself is only answered for a login that owns or develops the app). Otherwise the
-                               ledger of "Extend - Instagram tokens" (status/
-                               instagram.json on the videos branch: that workflow identifies every token daily, swaps
+                               ledger of the extend job that ran just before (status/
+                               instagram.json on the videos branch: that job identifies every token daily, swaps
                                a 60-day Facebook user token for the connected Page token, which has no expiry date,
                                refreshes an Instagram-login token, and records what Meta answered) when the ledger is
                                newer than the current value, else it is estimated: 60 days after the value last changed
@@ -24,7 +24,7 @@ What is checked, and how
   NOTEBOOKLM_MASTER_TOKEN_JSON `notebooklm auth check --test` when notebooklm-py is installed (the workflow installs
                                it), else the same run evidence from the NotebookLM workflow.
   BILLING_TOKEN                GitHub answers every call with the token's expiry header.
-  SECRETS_WRITE_TOKEN          the same header; this is the fine-grained token "Extend - Instagram tokens" writes with.
+  SECRETS_WRITE_TOKEN          the same header; this is the fine-grained token the extend job writes with.
   VERCEL_TOKEN                 Vercel's tokens/current call has expiresAt.
 
 Feed (--out):
@@ -78,9 +78,10 @@ TEMPLATES = {
             'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update, paste the token',
             'Check: run "Upload - YouTube / Instagram" by hand with platforms=instagram, or wait for the next daily run '
             '(its precheck tries the token first)',
-            'From then on "Extend - Instagram tokens" (daily, 6:05 am IST) keeps it alive: a Facebook-login user token '
-            'is swapped once for the connected Page token (no expiry date), an Instagram-login token is refreshed before '
-            'it can expire; make sure its latest run is green (grey = the secret SECRETS_WRITE_TOKEN is missing)',
+            'From then on the extend job of "Secrets - Extend Instagram tokens, watch expiry" (daily, 6:05 am IST) keeps '
+            'it alive: a Facebook-login user token is swapped once for the connected Page token (no expiry date), an '
+            'Instagram-login token is refreshed before it can expire; make sure its latest run is green (a warning '
+            '"Check-only" in its summary = the secret SECRETS_WRITE_TOKEN is missing)',
         ],
         'command': '',
         'docs': '{docs}/notebooklm#2-instagram-upload-optional',
@@ -132,8 +133,9 @@ TEMPLATES = {
             'github.com > Settings > Developer settings > Fine-grained tokens > the token > Regenerate, or Generate new '
             'token: Only select repositories = this repo, Repository permissions > Secrets: Read and write (expiry up to 1 year)',
             'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update',
-            'Check: run "Extend - Instagram tokens" by hand; without this token it stops itself (grey) and the Instagram '
-            'tokens have to be renewed by hand every 60 days again',
+            'Check: run "Secrets - Extend Instagram tokens, watch expiry" by hand (only = extend); without this token '
+            'the extend job only probes (warning "Check-only") and the Instagram tokens have to be renewed by hand every '
+            '60 days again',
         ],
         'command': '',
         'docs': '{docs}#instagram-tokens-that-renew-themselves',
@@ -373,7 +375,7 @@ def ig_check(acc):
 
 
 IG_LEDGER = 'status/instagram.json'
-IG_EXTENDER = 'Extend - Instagram tokens'
+IG_EXTENDER = 'the extend job of "Secrets - Extend Instagram tokens, watch expiry"'
 
 
 def ig_ledger(ev):
@@ -401,13 +403,13 @@ def ig_from_ledger(entry, since):
     if not checked or (since and checked < since):
         return None
     if state == 'permanent':
-        return None, f'no expiry date (a Page token), as "{IG_EXTENDER}" confirmed on {iso(checked)}; it is probed every day'
+        return None, f'no expiry date (a Page token), as {IG_EXTENDER} confirmed on {iso(checked)}; it is probed every day'
     day = parse_day(entry.get('expires_on'))
     if not day:
         return None
     if state == 'extended':
-        return day, f'refreshed by "{IG_EXTENDER}" on {iso(checked)}; Meta dated the new token to {iso(day)}'
-    return day, f'checked by "{IG_EXTENDER}" on {iso(checked)}; Meta dates it to {iso(day)}'
+        return day, f'refreshed by {IG_EXTENDER} on {iso(checked)}; Meta dated the new token to {iso(day)}'
+    return day, f'checked by {IG_EXTENDER} on {iso(checked)}; Meta dates it to {iso(day)}'
 
 
 def yt_check(acc):
