@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-16 | physics | **Why does your shower curtain attack you?** | 1:04 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-curved-shower-curtain-blows-inward-14/reel.mp4) (6 MB) | [#14](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49767005308) |
 | 2026-12-16 | ben10 | **How does the Omnitrix alter Ben's biology?** | 1:16 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-the-omnitrix-turns-ben-into-alien-sp-13/reel.mp4) (6 MB) | [#13](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49689193816) |
 | 2026-12-15 | physics | **How do hot air balloons fly without an engine?** | 1:12 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-hot-air-balloons-rise-without-an-eng-10/reel.mp4) (6 MB) | [#10](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49510776812) |
 | 2026-12-15 | mcu | **How does Captain America's shield absorb kinetic energy?** | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-captain-america-s-shield-absorbs-kin-9/reel.mp4) (5 MB) | [#9](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49444977092) |
