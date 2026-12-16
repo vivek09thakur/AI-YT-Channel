@@ -1,27 +1,27 @@
 {
- "generated_at": "2026-12-16T12:18:47Z",
+ "generated_at": "2026-12-16T12:54:30Z",
  "repo": "vivek09thakur/AI-YT-Channel",
- "check_only": false,
+ "check_only": true,
  "items": [
   {
    "id": "instagram/user1",
    "name": "IG_USER1_TOKEN",
    "label": "crocodile.explains",
-   "state": "unsupported",
+   "state": "unchanged",
    "expires_on": null,
    "days_left": null,
    "checked_on": "2026-12-16",
-   "detail": "works, but Meta does not refresh it with ig_refresh_token (code 190: Invalid OAuth access token - Cannot parse access token); a Facebook-login token is extended by logging in again on the Meta app"
+   "detail": "check only: the current token works; refresh and write-back skipped"
   },
   {
    "id": "instagram/user2",
    "name": "IG_USER2_TOKEN",
    "label": "pauranik.kathaaa",
-   "state": "unsupported",
+   "state": "unchanged",
    "expires_on": null,
    "days_left": null,
    "checked_on": "2026-12-16",
-   "detail": "works, but Meta does not refresh it with ig_refresh_token (code 190: Invalid OAuth access token - Cannot parse access token); a Facebook-login token is extended by logging in again on the Meta app"
+   "detail": "check only: the current token works; refresh and write-back skipped"
   }
  ]
 }
