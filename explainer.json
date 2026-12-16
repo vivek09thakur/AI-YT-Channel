@@ -1,5 +1,19 @@
 [
  {
+  "dir": "explainer/why-does-a-paper-plane-stay-in-the-air-short-2",
+  "slug": "why-does-a-paper-plane-stay-in-the-air-short",
+  "run": "2",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49699488110",
+  "title": "Why does a paper plane stay in the air?",
+  "topic": "Why Does a Paper Plane Stay in the Air?",
+  "genre": "science",
+  "format": "short",
+  "duration": 42.609,
+  "voice": "en-US-ChristopherNeural",
+  "date": "2026-12-16",
+  "bytes": 6187675
+ },
+ {
   "dir": "explainer/how-does-the-omnitrix-pick-an-alien-short-1",
   "slug": "how-does-the-omnitrix-pick-an-alien-short",
   "run": "1",
