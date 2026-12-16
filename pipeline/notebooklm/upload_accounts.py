@@ -226,8 +226,8 @@ def probe_instagram(x):
 
 PROBE = {"youtube": probe_youtube, "instagram": probe_instagram}
 FIX = {
-    "youtube": "mint a new token on your PC with pipeline/notebooklm/yt_get_refresh_token.py (logged in as that channel) and "
-               "update YT_USERn_REFRESH_TOKEN; a consent screen left in Testing gives 7-day tokens",
+    "youtube": "mint a new token on your PC with python pipeline/renew_secrets.py --only youtube --yt-user N (logged in as that "
+               "channel; it pushes YT_USERn_*); a consent screen left in Testing gives 7-day tokens",
     "instagram": "generate a new long-lived access token for that account and update IG_USERn_TOKEN",
 }
 

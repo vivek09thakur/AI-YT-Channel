@@ -72,6 +72,18 @@ python pipeline/renew_secrets.py --only youtube --yt-user 1   # channel 1: Googl
 
 It never prints the values. For Meta AI it also starts **Check - Quotas and Meta AI** so the new cookies are tested on a runner. For YouTube the channel's OAuth client is remembered in `~/.ai-yt-channel/youtube/userN.json` after the first run (`--client-id` / `--client-secret` once, from [section 3](/docs/notebooklm#3-youtube-upload-optional)).
 
+### Expiry reminders (before a login dies)
+
+**Watch - Expiring secrets** (`.github/workflows/watch-secrets.yml`, 6:35 am IST daily, or by hand) checks every login that can expire and publishes the result as one small feed on the `videos` branch: `https://raw.githubusercontent.com/<owner>/<repo>/videos/status/secrets.json` (names, states, dates and the renewal steps; never values). The job summary shows the same table. Per login:
+
+- `IG_USERn_TOKEN`: exact expiry when the Graph API tells it (Facebook-login tokens), else the probe plus an estimate of 60 days from the day the secret was last set (the watcher notices a changed value; on the first run pass `seed` = `IG_USER1_TOKEN=2026-11-21 IG_USER2_TOKEN=2026-12-13`, the "Updated" dates GitHub shows under Settings > Secrets)
+- `YT_USERn_REFRESH_TOKEN`: a live token refresh (no expiry; the daily refresh also keeps the token in use, so Google's six-months-unused rule never applies)
+- `META_AI_DATR` + `META_AI_ECTO_1_SESS`: no cheap probe exists (meta.ai needs a browser), so the latest finished run of the fact video, mythology video and Maintain workflows is the evidence (expired as soon as one of them says `Meta AI cookies expired`)
+- `NOTEBOOKLM_MASTER_TOKEN_JSON`: the same `notebooklm auth check --test` the fact short runs
+- `BILLING_TOKEN`, `VERCEL_TOKEN`: expiry dates from GitHub / Vercel
+
+`expiring` starts 14 days ahead (`warn_days`). The feed is made for [Google-Workspace-Update-Automation](https://github.com/vivek09thakur/Google-Workspace-Update-Automation): with its Script Property `EXPIRY_FEEDS` set to the URL above, the 8 am brief gets a **Secrets to renew** card with the steps and the one-line command for each item, and anything already dead is repeated at 6 pm. The watcher's private memory (salted fingerprints, first/last ok dates) lives in the Actions cache only, never on a branch.
+
 ## Which account gets which video
 
 Every workflow uploads with a **group** name: `nlm`, `story` or `stickman` (the fact video uses `nlm`, the mythology video `story`, so they post to the same channels as the NotebookLM short and the story video). An account is eligible when its `*_FOR` secret lists that group, is unset, or is `all`; a comma list such as `nlm,story` joins several groups. The same group name decides which [audience notes](/docs/feedback) the channel feeds and the workflow reads, so a channel added here is in the feedback loop with nothing else to set up. One run makes one video and the same file goes unchanged to every eligible account on that platform. Every video is a 9:16 Short (YouTube Short + Instagram Reel); no workflow renders or uploads a 16:9 video any more, because the landscape uploads got a fraction of the Shorts' views on both channels.
@@ -180,11 +192,12 @@ Numbered, legacy and JSON accounts are all combined, so define each real account
 | `pipeline/mythology/` | mythology video: Meta AI plan + paintings, PIL chroma key, ffmpeg cutout rig |
 | `pipeline/yt_analytics.py` | YouTube Analytics reader behind the Maintain workflow's notes and report tasks |
 | `pipeline/learn_feedback.py`, `pipeline/feedback.py` | Maintain, notes task: matches videos to workflow + genre, asks Meta AI for notes (rule-based fallback), writes `notes/`; `feedback.py` is the small reader the generators call to fetch the notes |
+| `pipeline/secret_watch.py` | Watch - Expiring secrets: probes every login that can expire and writes the `status/secrets.json` feed (names, dates, renewal steps; never values) that the morning brief reads |
 | `setup.ps1`, `setup.sh` | one-shot local setup: prerequisites, `.venv`, pip + npm installs, `.env.local`, optional push of a `secrets.env` file to the repo |
 | `dashboard/` | read-only monitoring board (Next.js, Vercel) plus the `/api/trigger` endpoint; deployed by `deploy-dashboard.yml`, root `.vercelignore` limits the upload to this folder |
 | `dashboard/src/lib/wiring.ts` | the graph behind the Wiring page: every secret / variable, which workflow reads it, what each workflow writes and who reads that back. Edit it when a workflow gains or loses a secret |
 | `dashboard/content/docs/` | these pages, as Markdown; the dashboard serves them at `/docs` without sign-in. Each folder's `README.md` is a one-paragraph stub that links here |
-| `videos` branch | finished videos, `nlm.json` + `videos.json` + `stickman.json` + `explainer.json` + `mythology.json` indexes (the first three also drive the 2-a-day guard), `notes/<group>.md` audience notes per upload group (`story`, `nlm` today; + `.json` and `history/`) |
+| `videos` branch | finished videos, `nlm.json` + `videos.json` + `stickman.json` + `explainer.json` + `mythology.json` indexes (the first three also drive the 2-a-day guard), `notes/<group>.md` audience notes per upload group (`story`, `nlm` today; + `.json` and `history/`), `status/secrets.json` expiry feed |
 
 ## Costs
 

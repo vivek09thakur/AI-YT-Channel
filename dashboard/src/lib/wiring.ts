@@ -122,6 +122,7 @@ export const WORKFLOW_NODES: WorkflowNodeDef[] = [
   { id: "wf:check", name: "Check - Quotas and Meta AI", file: "check.yml", kind: "check", when: "By hand; what = both, quotas or metaai", what: "Probes the LLM keys, the voice and the remaining Actions minutes; smoke-tests the Meta AI cookies on a runner" },
   { id: "wf:maintain", name: "Maintain - Audience notes, analytics, cleanup", file: "maintain.yml", kind: "maintain", when: "Notes 3:53 am IST every other day, cleanup Mondays 8:00 am IST, or by hand (task = notes, report or cleanup)", what: "Reads what the videos did and lets Meta AI write notes per channel for the generators; report = the numbers only; cleanup = deletes folk-art stories older than 7 days" },
   { id: "wf:deploy", name: "Deploy - Dashboard", file: "deploy-dashboard.yml", kind: "deploy", when: "On a push to main that changes dashboard/", what: "Uploads dashboard/ to Vercel with the Vercel CLI" },
+  { id: "wf:watch", name: "Watch - Expiring secrets", file: "watch-secrets.yml", kind: "check", when: "6:35 am IST daily, or by hand", what: "Probes every login that can expire (Instagram, YouTube, Meta AI, NotebookLM, BILLING_TOKEN, VERCEL_TOKEN) and publishes names, dates and renewal steps as status/secrets.json; the morning brief of Google-Workspace-Update-Automation reads it" },
   { id: "wf:dashboard", name: "Dashboard on Vercel", file: "dashboard/", kind: "service", when: "Always on; /api/trigger every 15 min inside the publishing windows (7 am to 1:30 pm, 3 to 6 pm, 7 to 9 pm IST)", what: "This site: Board, Runs, Secrets, Wiring, Docs. Starts a guarded generator when GitHub's cron did not" },
 ];
 
@@ -137,6 +138,7 @@ export const OUTPUTS: OutputDef[] = [
   { id: "out:analytics", name: "analytics artifact", place: "artifact", what: "One JSON per channel: uploads with views, watch time, retention, traffic sources (30 days)" },
   { id: "out:issue", name: "pipeline-failure issue", place: "issue", what: "The open issue for a failing daily workflow" },
   { id: "out:site", name: "Vercel deployment", place: "vercel", what: "The production dashboard" },
+  { id: "out:secrets-feed", name: "status/secrets.json", place: "videos branch", what: "Expiry feed: every login that can expire with state, date and renewal steps (never values); read by the 8 am brief" },
 ];
 
 const GENERATORS = ["wf:nlm", "wf:story", "wf:fact", "wf:mythology", "wf:stickman"];
@@ -161,6 +163,8 @@ export const EDGES: WiringEdge[] = [
   // The generators pass the upload secrets through to the upload workflow and read *_FOR in their precheck to stop early when no account would take the video.
   ...fan(["YT_USERn_FOR", "IG_USERn_FOR"], GENERATORS, "reads", "precheck: stop before rendering when no account takes this group"),
   { from: "VERCEL_TOKEN", to: "wf:deploy", kind: "reads" },
+  ...fan(["IG_USERn_ID", "IG_USERn_TOKEN", "IG_USERn_NAME", "IG_ACCOUNTS_JSON", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_USERn_REFRESH_TOKEN", "YT_USERn_NAME", "YT_USERn_CLIENT", "YT_ACCOUNTS_JSON", "META_AI_DATR", "META_AI_ECTO_1_SESS", "NOTEBOOKLM_MASTER_TOKEN_JSON", "BILLING_TOKEN", "VERCEL_TOKEN"], ["wf:watch"], "reads", "probed for expiry; only names and dates leave the run"),
+  { from: "wf:watch", to: "out:secrets-feed", kind: "writes" },
   ...fan(["env:GITHUB_TOKEN", "env:GITHUB_REPO", "env:AUTH_SECRET", "env:DASHBOARD_USERS", "env:CRON_SECRET", "DASHBOARD_ACCOUNTS"], ["wf:dashboard"], "reads"),
 
   ...fan(GENERATORS, ["wf:upload"], "calls", "after publishing"),
