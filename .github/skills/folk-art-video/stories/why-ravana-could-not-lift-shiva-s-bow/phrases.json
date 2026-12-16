@@ -1,0 +1,659 @@
+{
+ "fps": 30,
+ "duration": 49.68,
+ "total_frames": 1490,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Ten heads, twenty arms,",
+   "t0": 0.6,
+   "t1": 1.969,
+   "f0": 18,
+   "f1": 59,
+   "words": [
+    {
+     "w": "Ten",
+     "f": 18
+    },
+    {
+     "w": "heads,",
+     "f": 25
+    },
+    {
+     "w": "twenty",
+     "f": 36
+    },
+    {
+     "w": "arms,",
+     "f": 50
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "and the strength to shake mountains...",
+   "t0": 1.969,
+   "t1": 4.25,
+   "f0": 59,
+   "f1": 128,
+   "words": [
+    {
+     "w": "and",
+     "f": 59
+    },
+    {
+     "w": "the",
+     "f": 66
+    },
+    {
+     "w": "strength",
+     "f": 73
+    },
+    {
+     "w": "to",
+     "f": 91
+    },
+    {
+     "w": "shake",
+     "f": 96
+    },
+    {
+     "w": "mountains...",
+     "f": 107
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "yet Ravana cannot lift a single bow.",
+   "t0": 5.05,
+   "t1": 7.21,
+   "f0": 152,
+   "f1": 216,
+   "words": [
+    {
+     "w": "yet",
+     "f": 152
+    },
+    {
+     "w": "Ravana",
+     "f": 158
+    },
+    {
+     "w": "cannot",
+     "f": 172
+    },
+    {
+     "w": "lift",
+     "f": 185
+    },
+    {
+     "w": "a",
+     "f": 194
+    },
+    {
+     "w": "single",
+     "f": 196
+    },
+    {
+     "w": "bow.",
+     "f": 210
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "King Janaka places the Pinaka before",
+   "t0": 8.11,
+   "t1": 10.267,
+   "f0": 243,
+   "f1": 308,
+   "words": [
+    {
+     "w": "King",
+     "f": 243
+    },
+    {
+     "w": "Janaka",
+     "f": 252
+    },
+    {
+     "w": "places",
+     "f": 264
+    },
+    {
+     "w": "the",
+     "f": 277
+    },
+    {
+     "w": "Pinaka",
+     "f": 283
+    },
+    {
+     "w": "before",
+     "f": 295
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "the suitors of Sita.",
+   "t0": 10.267,
+   "t1": 11.38,
+   "f0": 308,
+   "f1": 341,
+   "words": [
+    {
+     "w": "the",
+     "f": 308
+    },
+    {
+     "w": "suitors",
+     "f": 314
+    },
+    {
+     "w": "of",
+     "f": 329
+    },
+    {
+     "w": "Sita.",
+     "f": 333
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "It is Lord Shivaâs own celestial weapon,",
+   "t0": 11.83,
+   "t1": 14.332,
+   "f0": 355,
+   "f1": 430,
+   "words": [
+    {
+     "w": "It",
+     "f": 355
+    },
+    {
+     "w": "is",
+     "f": 359
+    },
+    {
+     "w": "Lord",
+     "f": 364
+    },
+    {
+     "w": "Shivaâs",
+     "f": 373
+    },
+    {
+     "w": "own",
+     "f": 389
+    },
+    {
+     "w": "celestial",
+     "f": 396
+    },
+    {
+     "w": "weapon,",
+     "f": 416
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "cold and black as midnight.",
+   "t0": 14.332,
+   "t1": 16.0,
+   "f0": 430,
+   "f1": 480,
+   "words": [
+    {
+     "w": "cold",
+     "f": 430
+    },
+    {
+     "w": "and",
+     "f": 439
+    },
+    {
+     "w": "black",
+     "f": 446
+    },
+    {
+     "w": "as",
+     "f": 457
+    },
+    {
+     "w": "midnight.",
+     "f": 462
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "Demon kings fail.",
+   "t0": 16.9,
+   "t1": 18.18,
+   "f0": 507,
+   "f1": 545,
+   "words": [
+    {
+     "w": "Demon",
+     "f": 507
+    },
+    {
+     "w": "kings",
+     "f": 521
+    },
+    {
+     "w": "fail.",
+     "f": 534
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 5,
+   "text": "Mighty princes retreat in shame.",
+   "t0": 18.63,
+   "t1": 20.62,
+   "f0": 559,
+   "f1": 619,
+   "words": [
+    {
+     "w": "Mighty",
+     "f": 559
+    },
+    {
+     "w": "princes",
+     "f": 572
+    },
+    {
+     "w": "retreat",
+     "f": 588
+    },
+    {
+     "w": "in",
+     "f": 603
+    },
+    {
+     "w": "shame.",
+     "f": 608
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 6,
+   "text": "Then steps forward Ravana, drunk on ten thousand victories.",
+   "t0": 21.07,
+   "t1": 24.67,
+   "f0": 632,
+   "f1": 740,
+   "words": [
+    {
+     "w": "Then",
+     "f": 632
+    },
+    {
+     "w": "steps",
+     "f": 641
+    },
+    {
+     "w": "forward",
+     "f": 652
+    },
+    {
+     "w": "Ravana,",
+     "f": 667
+    },
+    {
+     "w": "drunk",
+     "f": 681
+    },
+    {
+     "w": "on",
+     "f": 692
+    },
+    {
+     "w": "ten",
+     "f": 696
+    },
+    {
+     "w": "thousand",
+     "f": 703
+    },
+    {
+     "w": "victories.",
+     "f": 720
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 7,
+   "text": "He laughs,",
+   "t0": 25.57,
+   "t1": 26.084,
+   "f0": 767,
+   "f1": 783,
+   "words": [
+    {
+     "w": "He",
+     "f": 767
+    },
+    {
+     "w": "laughs,",
+     "f": 771
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 7,
+   "text": "locking twenty muscled hands around the divine wood.",
+   "t0": 26.084,
+   "t1": 28.91,
+   "f0": 783,
+   "f1": 867,
+   "words": [
+    {
+     "w": "locking",
+     "f": 783
+    },
+    {
+     "w": "twenty",
+     "f": 796
+    },
+    {
+     "w": "muscled",
+     "f": 808
+    },
+    {
+     "w": "hands",
+     "f": 821
+    },
+    {
+     "w": "around",
+     "f": 831
+    },
+    {
+     "w": "the",
+     "f": 842
+    },
+    {
+     "w": "divine",
+     "f": 848
+    },
+    {
+     "w": "wood.",
+     "f": 860
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 8,
+   "text": "He pulls.",
+   "t0": 29.36,
+   "t1": 30.24,
+   "f0": 881,
+   "f1": 907,
+   "words": [
+    {
+     "w": "He",
+     "f": 881
+    },
+    {
+     "w": "pulls.",
+     "f": 888
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 9,
+   "text": "The palace floor cracks...",
+   "t0": 30.69,
+   "t1": 32.17,
+   "f0": 921,
+   "f1": 965,
+   "words": [
+    {
+     "w": "The",
+     "f": 921
+    },
+    {
+     "w": "palace",
+     "f": 927
+    },
+    {
+     "w": "floor",
+     "f": 941
+    },
+    {
+     "w": "cracks...",
+     "f": 952
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 10,
+   "text": "but the bow does not stir an inch.",
+   "t0": 32.97,
+   "t1": 34.76,
+   "f0": 989,
+   "f1": 1043,
+   "words": [
+    {
+     "w": "but",
+     "f": 989
+    },
+    {
+     "w": "the",
+     "f": 995
+    },
+    {
+     "w": "bow",
+     "f": 1001
+    },
+    {
+     "w": "does",
+     "f": 1008
+    },
+    {
+     "w": "not",
+     "f": 1016
+    },
+    {
+     "w": "stir",
+     "f": 1022
+    },
+    {
+     "w": "an",
+     "f": 1030
+    },
+    {
+     "w": "inch.",
+     "f": 1035
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 11,
+   "text": "Ravana forgets one fatal truth.",
+   "t0": 35.66,
+   "t1": 37.79,
+   "f0": 1070,
+   "f1": 1134,
+   "words": [
+    {
+     "w": "Ravana",
+     "f": 1070
+    },
+    {
+     "w": "forgets",
+     "f": 1085
+    },
+    {
+     "w": "one",
+     "f": 1102
+    },
+    {
+     "w": "fatal",
+     "f": 1109
+    },
+    {
+     "w": "truth.",
+     "f": 1121
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 12,
+   "text": "Pinaka carries not the weight of iron,",
+   "t0": 38.24,
+   "t1": 40.222,
+   "f0": 1147,
+   "f1": 1207,
+   "words": [
+    {
+     "w": "Pinaka",
+     "f": 1147
+    },
+    {
+     "w": "carries",
+     "f": 1159
+    },
+    {
+     "w": "not",
+     "f": 1172
+    },
+    {
+     "w": "the",
+     "f": 1178
+    },
+    {
+     "w": "weight",
+     "f": 1184
+    },
+    {
+     "w": "of",
+     "f": 1195
+    },
+    {
+     "w": "iron,",
+     "f": 1199
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 12,
+   "text": "but the weight of dharma.",
+   "t0": 40.222,
+   "t1": 41.5,
+   "f0": 1207,
+   "f1": 1245,
+   "words": [
+    {
+     "w": "but",
+     "f": 1207
+    },
+    {
+     "w": "the",
+     "f": 1212
+    },
+    {
+     "w": "weight",
+     "f": 1218
+    },
+    {
+     "w": "of",
+     "f": 1230
+    },
+    {
+     "w": "dharma.",
+     "f": 1233
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 13,
+   "text": "It can never be moved by pride...",
+   "t0": 42.4,
+   "t1": 44.29,
+   "f0": 1272,
+   "f1": 1329,
+   "words": [
+    {
+     "w": "It",
+     "f": 1272
+    },
+    {
+     "w": "can",
+     "f": 1277
+    },
+    {
+     "w": "never",
+     "f": 1284
+    },
+    {
+     "w": "be",
+     "f": 1296
+    },
+    {
+     "w": "moved",
+     "f": 1300
+    },
+    {
+     "w": "by",
+     "f": 1312
+    },
+    {
+     "w": "pride...",
+     "f": 1317
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 14,
+   "text": "only surrendered to devotion.",
+   "t0": 45.09,
+   "t1": 46.68,
+   "f0": 1353,
+   "f1": 1400,
+   "words": [
+    {
+     "w": "only",
+     "f": 1353
+    },
+    {
+     "w": "surrendered",
+     "f": 1360
+    },
+    {
+     "w": "to",
+     "f": 1381
+    },
+    {
+     "w": "devotion.",
+     "f": 1385
+    }
+   ]
+  }
+ ]
+}
