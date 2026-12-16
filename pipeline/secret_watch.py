@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Watch job of "Secrets - Extend Instagram tokens, watch expiry": check every login the pipeline depends on that can
+"""Watch job of "Secrets - Renew and watch": check every login the pipeline depends on that can
 expire and publish what has to be renewed, when, and how, as one small JSON feed (status/secrets.json on the videos
 branch). GWUA (the Google-Workspace-Update-Automation Apps Script) reads the feed and puts the items into the morning
 brief / Chat with the renewal steps; anything else can read it too. Values never leave the run: the feed carries names,
@@ -78,7 +78,7 @@ TEMPLATES = {
             'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update, paste the token',
             'Check: run "Upload - YouTube / Instagram" by hand with platforms=instagram, or wait for the next daily run '
             '(its precheck tries the token first)',
-            'From then on the extend job of "Secrets - Extend Instagram tokens, watch expiry" (daily, 6:05 am IST) keeps '
+            'From then on the extend job of "Secrets - Renew and watch" (daily, 6:05 am IST) keeps '
             'it alive: a Facebook-login user token is swapped once for the connected Page token (no expiry date), an '
             'Instagram-login token is refreshed before it can expire; make sure its latest run is green (a warning '
             '"Check-only" in its summary = the secret SECRETS_WRITE_TOKEN is missing)',
@@ -101,7 +101,7 @@ TEMPLATES = {
         'steps': [
             'On your PC, in the repo checkout: {command}',
             'Log in to meta.ai in the window that opens (Facebook or Instagram login)',
-            'The command pushes META_AI_DATR and META_AI_ECTO_1_SESS and starts "Check - Quotas and Meta AI" to test them',
+            'The command pushes META_AI_DATR and META_AI_ECTO_1_SESS and starts "Check - Keys, minutes, Meta AI" to test them',
         ],
         'command': 'python pipeline/renew_secrets.py --only meta',
         'docs': '{docs}#when-a-login-dies-1-command',
@@ -133,7 +133,7 @@ TEMPLATES = {
             'github.com > Settings > Developer settings > Fine-grained tokens > the token > Regenerate, or Generate new '
             'token: Only select repositories = this repo, Repository permissions > Secrets: Read and write (expiry up to 1 year)',
             'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update',
-            'Check: run "Secrets - Extend Instagram tokens, watch expiry" by hand (only = extend); without this token '
+            'Check: run "Secrets - Renew and watch" by hand (only = extend); without this token '
             'the extend job only probes (warning "Check-only") and the Instagram tokens have to be renewed by hand every '
             '60 days again',
         ],
@@ -375,7 +375,7 @@ def ig_check(acc):
 
 
 IG_LEDGER = 'status/instagram.json'
-IG_EXTENDER = 'the extend job of "Secrets - Extend Instagram tokens, watch expiry"'
+IG_EXTENDER = 'the extend job of "Secrets - Renew and watch"'
 
 
 def ig_ledger(ev):

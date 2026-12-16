@@ -34,7 +34,7 @@ Meta AI is unofficial automation of the meta.ai website: there is no SLA, the pa
 
 ## Smoke test first
 
-Actions > **Check - Quotas and Meta AI** > Run workflow with `what` = metaai (about 3 min). It installs the endpoint on a runner, checks the cookies (`server.py --check`), starts the endpoint, sends one chat completion through the HTTP API and prints the reply and timing in the run summary. Run it after adding or refreshing the cookie secrets and before the first fact or mythology run; it costs no quota and uploads nothing.
+Actions > **Check - Keys, minutes, Meta AI** > Run workflow with `what` = metaai (about 3 min). It installs the endpoint on a runner, checks the cookies (`server.py --check`), starts the endpoint, sends one chat completion through the HTTP API and prints the reply and timing in the run summary. Run it after adding or refreshing the cookie secrets and before the first fact or mythology run; it costs no quota and uploads nothing.
 
 If it fails, the summary says which stage: cookies rejected (copy them again), logged-out page (session expired), browser could not start (runner image problem, rerun), or no reply in time (meta.ai slow or blocking the runner's IP; rerun once, then try later).
 

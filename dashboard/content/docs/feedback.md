@@ -1,6 +1,6 @@
 # Audience feedback
 
-The **notes** task of the **Maintain - Audience notes, analytics, cleanup** workflow closes the loop between what the channels publish and what the writers plan next. Every other day it reads the YouTube analytics of every upload channel, works out which kinds of videos kept viewers and which did not, lets **Meta AI** (the same free meta.ai browser session the fact and mythology videos use, so no LLM tokens) write a short page of notes per channel, and stores the notes on the `videos` branch. The next generation runs download their channel's notes and put them into the topic and script prompts. Nothing is changed automatically beyond that: the notes are advice to the model, the word budgets and schedules stay as they are.
+The **notes** task of the **Maintain - Notes, analytics, cleanup** workflow closes the loop between what the channels publish and what the writers plan next. Every other day it reads the YouTube analytics of every upload channel, works out which kinds of videos kept viewers and which did not, lets **Meta AI** (the same free meta.ai browser session the fact and mythology videos use, so no LLM tokens) write a short page of notes per channel, and stores the notes on the `videos` branch. The next generation runs download their channel's notes and put them into the topic and script prompts. Nothing is changed automatically beyond that: the notes are advice to the model, the word budgets and schedules stay as they are.
 
 ## What it does, step by step
 
@@ -39,7 +39,7 @@ A group named by a channel that no workflow uploads with gets its notes anyway (
 
 Scheduled at 3:53 am IST every other day (`23 22 */2 * *`), a few hours before the first generation slot of the day, so new notes are in place before the 7 am videos. It takes about 6 minutes with Meta AI (installing the browser stack is most of it) and about 1 minute without.
 
-By hand (Actions > Maintain - Audience notes, analytics, cleanup > Run workflow, `task` = notes; `task` = report gives the analytics only, read-only, nothing written to the `videos` branch):
+By hand (Actions > Maintain - Notes, analytics, cleanup > Run workflow, `task` = notes; `task` = report gives the analytics only, read-only, nothing written to the `videos` branch):
 
 | Input | Default | What |
 |---|---|---|

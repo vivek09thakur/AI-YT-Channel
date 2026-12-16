@@ -9,7 +9,7 @@ name: Generate - Mythology video (Meta AI)
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
-# Test them first with "Check - Quotas and Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
+# Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
 # "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Scheduled once a day (evening slot, after the two
 # folk-art stories): the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
 # branch, guided by the audience notes the Maintain workflow writes (notes/story.md).

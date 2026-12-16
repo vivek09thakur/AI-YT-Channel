@@ -22,7 +22,7 @@ YouTube: the Google sign-in in a browser window with channel n's own Desktop OAu
 of docs > NotebookLM guide > section 3; tokens of such a project never expire), then asks YouTube which channel the
 token belongs to and names it, so a wrong account is caught before anything is pushed.
 Then every value goes to the repo with `gh secret set` (origin remote of this checkout, or --repo) and, for Meta AI,
-the "Check - Quotas and Meta AI" workflow is started so the new cookies are tested on a runner. No value is printed.
+the "Check - Keys, minutes, Meta AI" workflow is started so the new cookies are tested on a runner. No value is printed.
 
 When to run it: the failure issue or run log says "Meta AI cookies expired" / "Meta AI logged out" / "NotebookLM auth
 failed - re-mint the master token" / YouTube "invalid_grant" (token revoked, or still one of the old 7-day tokens).
@@ -239,7 +239,7 @@ def main():
         raise SystemExit(f'{len(failed)} secret(s) not set: {", ".join(failed)}')
     if 'META_AI_DATR' in values and not a.no_check:
         r = subprocess.run(['gh', 'workflow', 'run', 'check.yml', '--repo', repo, '-f', 'what=metaai'], capture_output=True, text=True)
-        print('Check - Quotas and Meta AI:', 'started, see https://github.com/%s/actions/workflows/check.yml' % repo if r.returncode == 0 else 'not started: ' + r.stderr.strip())
+        print('Check - Keys, minutes, Meta AI:', 'started, see https://github.com/%s/actions/workflows/check.yml' % repo if r.returncode == 0 else 'not started: ' + r.stderr.strip())
     if 'NOTEBOOKLM_MASTER_TOKEN_JSON' in values:
         print('NotebookLM: the next "Generate - NotebookLM fact short" run checks the token in its first job.')
     if a.only == 'youtube':

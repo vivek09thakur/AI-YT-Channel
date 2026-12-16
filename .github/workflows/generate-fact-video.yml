@@ -8,7 +8,7 @@ name: Generate - Fact video (Meta AI)
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
-# Test them first with "Check - Quotas and Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
+# Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
 # "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel. Scheduled once a day (late morning,
 # between the two NotebookLM shorts, retried through the afternoon if missed): the make job picks its own fact, alternating
 # a science one with a pop-culture one (Pokemon / Ben 10 / MCU in rotation, read from explainer.json on the videos branch),
