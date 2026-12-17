@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-17 | **Why Yama Rides a Black Buffalo to Claim Souls** | Why Yama Rode a Black Buffalo to Claim Souls | 0:46 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-yama-rode-a-black-buffalo-to-claim-s-16/shorts.mp4) (5 MB) | [#16](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50029034390) |
 | 2026-12-17 | **Why Parvati Created Ganesha From Turmeric** | Why Parvati Created Ganesha from Turmeric Paste | 0:51 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-parvati-created-ganesha-from-turmeri-14/shorts.mp4) (6 MB) | [#14](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49957469511) |
 | 2026-12-16 | **Why Ravana Could Not Lift Shiva's Bow** | Why Ravana Could Not Lift Shiva's Bow | 0:49 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-ravana-could-not-lift-shiva-s-bow-11/shorts.mp4) (6 MB) | [#11](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49772507865) |
 | 2026-12-16 | **Why Yashoda Saw the Universe Inside Krishna's Mouth** | Why Yashoda Saw the Entire Universe Inside Krishna's Mouth | 1:01 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-yashoda-saw-the-entire-universe-insi-10/shorts.mp4) (8 MB) | [#10](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49691246147) |
