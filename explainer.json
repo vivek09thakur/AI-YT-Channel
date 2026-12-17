@@ -1,5 +1,19 @@
 [
  {
+  "dir": "explainer/why-does-captain-america-s-shield-bounce-instead-o-short-10",
+  "slug": "why-does-captain-america-s-shield-bounce-instead-o-short",
+  "run": "10",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49990159826",
+  "title": "Why does Captain America's shield bounce?",
+  "topic": "Why Does Captain America's Shield Bounce Instead of Break?",
+  "genre": "mcu",
+  "format": "short",
+  "duration": 45.916,
+  "voice": "en-US-ChristopherNeural",
+  "date": "2026-12-17",
+  "bytes": 11911745
+ },
+ {
   "dir": "explainer/why-does-a-paper-plane-stay-in-the-air-short-2",
   "slug": "why-does-a-paper-plane-stay-in-the-air-short",
   "run": "2",
