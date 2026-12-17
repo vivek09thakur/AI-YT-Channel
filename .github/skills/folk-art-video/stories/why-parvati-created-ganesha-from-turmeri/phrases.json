@@ -1,0 +1,692 @@
+{
+ "fps": 30,
+ "duration": 51.28,
+ "total_frames": 1538,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "On Mount Kailash, Parvati is completely alone...",
+   "t0": 0.6,
+   "t1": 3.82,
+   "f0": 18,
+   "f1": 115,
+   "words": [
+    {
+     "w": "On",
+     "f": 18
+    },
+    {
+     "w": "Mount",
+     "f": 23
+    },
+    {
+     "w": "Kailash,",
+     "f": 36
+    },
+    {
+     "w": "Parvati",
+     "f": 54
+    },
+    {
+     "w": "is",
+     "f": 71
+    },
+    {
+     "w": "completely",
+     "f": 76
+    },
+    {
+     "w": "alone...",
+     "f": 102
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "even among the gods.",
+   "t0": 4.62,
+   "t1": 5.91,
+   "f0": 139,
+   "f1": 177,
+   "words": [
+    {
+     "w": "even",
+     "f": 139
+    },
+    {
+     "w": "among",
+     "f": 148
+    },
+    {
+     "w": "the",
+     "f": 160
+    },
+    {
+     "w": "gods.",
+     "f": 168
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "Shiva's fierce guards answer only to Shiva.",
+   "t0": 6.81,
+   "t1": 9.35,
+   "f0": 204,
+   "f1": 280,
+   "words": [
+    {
+     "w": "Shiva's",
+     "f": 204
+    },
+    {
+     "w": "fierce",
+     "f": 217
+    },
+    {
+     "w": "guards",
+     "f": 230
+    },
+    {
+     "w": "answer",
+     "f": 243
+    },
+    {
+     "w": "only",
+     "f": 257
+    },
+    {
+     "w": "to",
+     "f": 265
+    },
+    {
+     "w": "Shiva.",
+     "f": 270
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 3,
+   "text": "They bow to her, but when their master commands,",
+   "t0": 9.8,
+   "t1": 12.657,
+   "f0": 294,
+   "f1": 380,
+   "words": [
+    {
+     "w": "They",
+     "f": 294
+    },
+    {
+     "w": "bow",
+     "f": 303
+    },
+    {
+     "w": "to",
+     "f": 310
+    },
+    {
+     "w": "her,",
+     "f": 314
+    },
+    {
+     "w": "but",
+     "f": 321
+    },
+    {
+     "w": "when",
+     "f": 328
+    },
+    {
+     "w": "their",
+     "f": 337
+    },
+    {
+     "w": "master",
+     "f": 348
+    },
+    {
+     "w": "commands,",
+     "f": 362
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "her privacy vanishes.",
+   "t0": 12.657,
+   "t1": 14.01,
+   "f0": 380,
+   "f1": 420,
+   "words": [
+    {
+     "w": "her",
+     "f": 380
+    },
+    {
+     "w": "privacy",
+     "f": 386
+    },
+    {
+     "w": "vanishes.",
+     "f": 402
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "She takes golden turmeric paste from her own skin.",
+   "t0": 14.91,
+   "t1": 17.68,
+   "f0": 447,
+   "f1": 530,
+   "words": [
+    {
+     "w": "She",
+     "f": 447
+    },
+    {
+     "w": "takes",
+     "f": 453
+    },
+    {
+     "w": "golden",
+     "f": 464
+    },
+    {
+     "w": "turmeric",
+     "f": 476
+    },
+    {
+     "w": "paste",
+     "f": 492
+    },
+    {
+     "w": "from",
+     "f": 502
+    },
+    {
+     "w": "her",
+     "f": 510
+    },
+    {
+     "w": "own",
+     "f": 516
+    },
+    {
+     "w": "skin.",
+     "f": 522
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "She molds a child with her own hands...",
+   "t0": 18.13,
+   "t1": 20.26,
+   "f0": 544,
+   "f1": 608,
+   "words": [
+    {
+     "w": "She",
+     "f": 544
+    },
+    {
+     "w": "molds",
+     "f": 551
+    },
+    {
+     "w": "a",
+     "f": 562
+    },
+    {
+     "w": "child",
+     "f": 564
+    },
+    {
+     "w": "with",
+     "f": 575
+    },
+    {
+     "w": "her",
+     "f": 584
+    },
+    {
+     "w": "own",
+     "f": 590
+    },
+    {
+     "w": "hands...",
+     "f": 597
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 6,
+   "text": "and breathes pure life into his clay chest.",
+   "t0": 21.06,
+   "t1": 23.62,
+   "f0": 632,
+   "f1": 709,
+   "words": [
+    {
+     "w": "and",
+     "f": 632
+    },
+    {
+     "w": "breathes",
+     "f": 638
+    },
+    {
+     "w": "pure",
+     "f": 656
+    },
+    {
+     "w": "life",
+     "f": 665
+    },
+    {
+     "w": "into",
+     "f": 673
+    },
+    {
+     "w": "his",
+     "f": 682
+    },
+    {
+     "w": "clay",
+     "f": 689
+    },
+    {
+     "w": "chest.",
+     "f": 698
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 7,
+   "text": "She asks him for one duty:",
+   "t0": 24.52,
+   "t1": 26.109,
+   "f0": 736,
+   "f1": 783,
+   "words": [
+    {
+     "w": "She",
+     "f": 736
+    },
+    {
+     "w": "asks",
+     "f": 743
+    },
+    {
+     "w": "him",
+     "f": 752
+    },
+    {
+     "w": "for",
+     "f": 759
+    },
+    {
+     "w": "one",
+     "f": 767
+    },
+    {
+     "w": "duty:",
+     "f": 774
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 7,
+   "text": "guard her inner chamber, and let no soul enter.",
+   "t0": 26.109,
+   "t1": 29.05,
+   "f0": 783,
+   "f1": 872,
+   "words": [
+    {
+     "w": "guard",
+     "f": 783
+    },
+    {
+     "w": "her",
+     "f": 795
+    },
+    {
+     "w": "inner",
+     "f": 802
+    },
+    {
+     "w": "chamber,",
+     "f": 814
+    },
+    {
+     "w": "and",
+     "f": 831
+    },
+    {
+     "w": "let",
+     "f": 838
+    },
+    {
+     "w": "no",
+     "f": 845
+    },
+    {
+     "w": "soul",
+     "f": 850
+    },
+    {
+     "w": "enter.",
+     "f": 860
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 8,
+   "text": "When Shiva returns,",
+   "t0": 29.95,
+   "t1": 31.149,
+   "f0": 898,
+   "f1": 934,
+   "words": [
+    {
+     "w": "When",
+     "f": 898
+    },
+    {
+     "w": "Shiva",
+     "f": 907
+    },
+    {
+     "w": "returns,",
+     "f": 919
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 8,
+   "text": "an unknown boy blocks",
+   "t0": 31.149,
+   "t1": 32.497,
+   "f0": 934,
+   "f1": 975,
+   "words": [
+    {
+     "w": "an",
+     "f": 934
+    },
+    {
+     "w": "unknown",
+     "f": 939
+    },
+    {
+     "w": "boy",
+     "f": 955
+    },
+    {
+     "w": "blocks",
+     "f": 961
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 8,
+   "text": "the path of the Destroyer of Worlds.",
+   "t0": 32.497,
+   "t1": 34.67,
+   "f0": 975,
+   "f1": 1040,
+   "words": [
+    {
+     "w": "the",
+     "f": 975
+    },
+    {
+     "w": "path",
+     "f": 982
+    },
+    {
+     "w": "of",
+     "f": 991
+    },
+    {
+     "w": "the",
+     "f": 995
+    },
+    {
+     "w": "Destroyer",
+     "f": 1002
+    },
+    {
+     "w": "of",
+     "f": 1022
+    },
+    {
+     "w": "Worlds.",
+     "f": 1027
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 9,
+   "text": "He refuses to step aside...",
+   "t0": 35.12,
+   "t1": 36.88,
+   "f0": 1054,
+   "f1": 1106,
+   "words": [
+    {
+     "w": "He",
+     "f": 1054
+    },
+    {
+     "w": "refuses",
+     "f": 1059
+    },
+    {
+     "w": "to",
+     "f": 1077
+    },
+    {
+     "w": "step",
+     "f": 1083
+    },
+    {
+     "w": "aside...",
+     "f": 1093
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 10,
+   "text": "even for God himself.",
+   "t0": 37.68,
+   "t1": 39.08,
+   "f0": 1130,
+   "f1": 1172,
+   "words": [
+    {
+     "w": "even",
+     "f": 1130
+    },
+    {
+     "w": "for",
+     "f": 1140
+    },
+    {
+     "w": "God",
+     "f": 1148
+    },
+    {
+     "w": "himself.",
+     "f": 1155
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 11,
+   "text": "Parvati did not create a protector to fight demons...",
+   "t0": 39.98,
+   "t1": 42.81,
+   "f0": 1199,
+   "f1": 1284,
+   "words": [
+    {
+     "w": "Parvati",
+     "f": 1199
+    },
+    {
+     "w": "did",
+     "f": 1214
+    },
+    {
+     "w": "not",
+     "f": 1220
+    },
+    {
+     "w": "create",
+     "f": 1226
+    },
+    {
+     "w": "a",
+     "f": 1238
+    },
+    {
+     "w": "protector",
+     "f": 1240
+    },
+    {
+     "w": "to",
+     "f": 1258
+    },
+    {
+     "w": "fight",
+     "f": 1262
+    },
+    {
+     "w": "demons...",
+     "f": 1272
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 12,
+   "text": "she sculpted",
+   "t0": 43.61,
+   "t1": 44.388,
+   "f0": 1308,
+   "f1": 1332,
+   "words": [
+    {
+     "w": "she",
+     "f": 1308
+    },
+    {
+     "w": "sculpted",
+     "f": 1315
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 12,
+   "text": "a son so she would finally have one soul",
+   "t0": 44.388,
+   "t1": 46.653,
+   "f0": 1332,
+   "f1": 1400,
+   "words": [
+    {
+     "w": "a",
+     "f": 1332
+    },
+    {
+     "w": "son",
+     "f": 1334
+    },
+    {
+     "w": "so",
+     "f": 1340
+    },
+    {
+     "w": "she",
+     "f": 1344
+    },
+    {
+     "w": "would",
+     "f": 1351
+    },
+    {
+     "w": "finally",
+     "f": 1361
+    },
+    {
+     "w": "have",
+     "f": 1376
+    },
+    {
+     "w": "one",
+     "f": 1385
+    },
+    {
+     "w": "soul",
+     "f": 1391
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 12,
+   "text": "on Kailash loyal only to her.",
+   "t0": 46.653,
+   "t1": 48.28,
+   "f0": 1400,
+   "f1": 1448,
+   "words": [
+    {
+     "w": "on",
+     "f": 1400
+    },
+    {
+     "w": "Kailash",
+     "f": 1404
+    },
+    {
+     "w": "loyal",
+     "f": 1419
+    },
+    {
+     "w": "only",
+     "f": 1429
+    },
+    {
+     "w": "to",
+     "f": 1438
+    },
+    {
+     "w": "her.",
+     "f": 1442
+    }
+   ]
+  }
+ ]
+}
