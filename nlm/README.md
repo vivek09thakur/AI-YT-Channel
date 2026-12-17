@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-17 | physics | **Why do boomerangs come back when thrown?** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-boomerang-comes-back-when-thrown-21/reel.mp4) (5 MB) | [#21](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50023545984) |
 | 2026-12-17 | pokemon | **Why did Ash's Pikachu refuse to evolve into Raichu?** | 1:11 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-ash-s-pikachu-refuses-to-evolve-into-18/reel.mp4) (6 MB) | [#18](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49953144423) |
 | 2026-12-16 | physics | **Why does your shower curtain attack you?** | 1:04 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-curved-shower-curtain-blows-inward-14/reel.mp4) (6 MB) | [#14](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49767005308) |
 | 2026-12-16 | ben10 | **How does the Omnitrix alter Ben's biology?** | 1:16 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-the-omnitrix-turns-ben-into-alien-sp-13/reel.mp4) (6 MB) | [#13](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49689193816) |
