@@ -1,105 +1,114 @@
 {
  "group": "story",
- "date": "2026-12-16",
+ "date": "2026-12-18",
  "source": "Meta AI",
  "channels": [
   "IExplainHinduism"
  ],
- "videos": 55,
+ "videos": 57,
  "works": [
-  "Short 9:16 median 136 views vs 16:9 median 5 views, vertical is the format.",
-  "Folk-art story median 181.5 views, best 1050, leads all pipelines on volume.",
-  "60-69s median 184 views, best 1046, and 70-79s median 179.5 views, best 981.",
-  "Why + one god + one strange act drove the top 6 Shorts, all 911 to 1050 views.",
-  "Dec 11-14 folk-art Shorts did 911 to 1050 views, recent run is the channel peak."
+  "Short 9:16 median 171 views vs 16:9 median 6 views, vertical is the only format that works.",
+  "Folk-art story median 284 views, best 1106, vs Meta-AI median 13 and manual median 129.5.",
+  "45-59s median 529 views, best 1060, like rate 3.3%, now the strongest length band.",
+  "Top 5 Shorts are folk-art Why titles at 995 to 1106 views, all 50 to 68 seconds.",
+  "Recent folk-art run Dec 11-16 produced 995, 1013, 1058, 1060 and 1106 view Shorts."
  ],
  "avoid": [
-  "16:9 got 6 of the 7 worst videos, 0 to 3 views, including Rama Vali at 0 views.",
-  "80s and longer median 104 views, best only 240, longest band never broke out.",
-  "1-2 uploads a day median 135 views vs 3+ uploads median 137 views, data is thin.",
-  "Meta-AI mythology median 11 views is dragged down by 16:9 flops, do not judge pipeline alone."
+  "16:9 median 6 views, like rate 0.0%, and 6 of 7 worst videos at 0 to 4 views.",
+  "80s and longer median 89 views, best 169, never broke out in 7 videos.",
+  "70-79s median 181 views and like rate 0.8%, well below 45-59s median 529.",
+  "Meta-AI mythology median 13 views across 10 videos, despite one 981 view outlier.",
+  "1-2 uploads median 152 vs 3+ median 184 views, under 30% apart, data is thin."
  ],
  "titles": [
-  "Why Hanuman Forgot His Own Divine Powers got 1050 views, why + forgotten power works.",
-  "Why Ganesha Circled His Parents got 1046 views, why + a counterintuitive choice works.",
-  "Why Krishna broke his vow and picked up a weapon got 981 views, why a god broke a rule works."
+  "'Why Yashoda Saw the Universe Inside Krishna Mouth' got 1106 views in 62s.",
+  "'Why Hanuman Forgot His Own Divine Powers' got 1060 views, forgotten power angle.",
+  "'Why Ganesha Circled His Parents' got 1058 views, counterintuitive choice angle.",
+  "'Why Sita Asked for the Golden Deer' got 995 views, desire for impossible thing."
  ],
  "next_topics": [
-  "Why Ravana could not lift Shiva's bow despite ten heads and twenty arms",
-  "Why Parvati created Ganesha from turmeric paste before Shiva returned",
-  "Why Yama rode a buffalo to claim souls instead of walking among men",
-  "Why Arjuna dropped Gandiva and wept before the Kurukshetra war began",
-  "Why Lakshmi chose to sit at Vishnu's feet instead of beside him"
+  "Why Ravana could not lift Shiva bow despite ten heads and twenty arms",
+  "Why Parvati made Ganesha from turmeric paste before Shiva came home",
+  "Why Yama rode a buffalo instead of walking among the dead",
+  "Why Arjuna dropped Gandiva and wept before Kurukshetra began",
+  "Why Lakshmi sat at Vishnu feet instead of beside him on the throne",
+  "Why Indra hid inside a lotus stem after killing Vritra"
  ],
- "length": "Aim for 60-79 seconds, medians 184 and 179.5 views beat shorter and 80s-plus bands.",
- "summary": "Make vertical 60-79s folk-art Shorts titled Why + one god + one strange act, and stop posting 16:9.",
+ "length": "Aim for 45-59 seconds, median 529 views and 3.3% likes beat 60-69s median 210.",
+ "summary": "Make 45-59s vertical folk-art Why Shorts about one god doing one strange act, never 16:9.",
  "digest": {
-  "period": "2026-11-21 to 2026-12-14",
+  "period": "2026-11-23 to 2026-12-16",
   "has_retention": true,
   "format": {
    "16:9 landscape": {
     "n": 13,
-    "median_views": 5,
+    "median_views": 6,
     "median_like_rate": 0.0
    },
    "Short 9:16": {
-    "n": 42,
-    "median_views": 136.0,
+    "n": 44,
+    "median_views": 171.0,
     "median_like_rate": 2.0
    }
   },
   "length": {
+   "under 45 s": {
+    "n": 2,
+    "median_views": 485.5,
+    "best": 963,
+    "median_like_rate": 6.8
+   },
    "45-59 s": {
-    "n": 10,
-    "median_views": 127.5,
-    "best": 1050,
-    "median_like_rate": 3.5
+    "n": 13,
+    "median_views": 529,
+    "best": 1060,
+    "median_like_rate": 3.3
    },
    "60-69 s": {
-    "n": 9,
-    "median_views": 184,
-    "best": 1046,
-    "median_like_rate": 3.0
+    "n": 10,
+    "median_views": 210.0,
+    "best": 1106,
+    "median_like_rate": 2.9
    },
    "70-79 s": {
     "n": 12,
-    "median_views": 179.5,
+    "median_views": 181.0,
     "best": 981,
     "median_like_rate": 0.8
    },
    "80 s and longer": {
-    "n": 11,
-    "median_views": 104,
-    "best": 240,
-    "median_like_rate": 1.9
+    "n": 7,
+    "median_views": 89,
+    "best": 169,
+    "median_like_rate": 1.8
    }
   },
   "pipeline": {
    "Meta-AI mythology": {
-    "n": 8,
-    "median_views": 11.0,
+    "n": 10,
+    "median_views": 13.0,
     "best": 981
    },
    "earlier / manual upload": {
-    "n": 16,
-    "median_views": 128.5,
+    "n": 12,
+    "median_views": 129.5,
     "best": 529
    },
    "folk-art story": {
-    "n": 18,
-    "median_views": 181.5,
-    "best": 1050
+    "n": 22,
+    "median_views": 284.0,
+    "best": 1106
    }
   },
   "genre": {},
   "uploads_per_day": {
    "1-2 uploads that day": {
-    "n": 23,
-    "median_views": 135
+    "n": 19,
+    "median_views": 152
    },
    "3+ uploads that day": {
-    "n": 19,
-    "median_views": 137
+    "n": 25,
+    "median_views": 184
    }
   }
  },
@@ -110,34 +119,34 @@
    "seconds": 11
   },
   {
+   "title": "Why Yashoda Saw the Universe Inside Krishna's Mouth",
+   "views": 1106,
+   "seconds": 62
+  },
+  {
    "title": "Why Hanuman Forgot His Own Divine Powers",
-   "views": 1050,
+   "views": 1060,
    "seconds": 51
   },
   {
    "title": "Why Ganesha Circled His Parents",
-   "views": 1046,
+   "views": 1058,
    "seconds": 68
   },
   {
    "title": "Why Garuda Stole the Nectar of Immortality",
-   "views": 1012,
+   "views": 1013,
    "seconds": 58
+  },
+  {
+   "title": "Why Sita Asked for the Golden Deer",
+   "views": 995,
+   "seconds": 50
   },
   {
    "title": "Why Krishna broke his vow and picked up a weapon",
    "views": 981,
    "seconds": 72
-  },
-  {
-   "title": "Why Hanuman Tried to Swallow the Rising Sun",
-   "views": 939,
-   "seconds": 75
-  },
-  {
-   "title": "Why Shiva Drank the Deadly Cosmic Poison (Neelkanth)",
-   "views": 911,
-   "seconds": 53
   }
  ],
  "bottom": [
@@ -177,5 +186,5 @@
    "seconds": 70
   }
  ],
- "generated": "2026-12-16T09:55+00:00"
+ "generated": "2026-12-18T01:36+00:00"
 }

@@ -1,25 +1,23 @@
-Audience notes for Crocodile Explains, written 2026-12-16 from 54 videos (views + retention; Meta AI).
-Make 60-69s vertical physics puzzles in the Why Does / How Does style, one or two per day.
+Audience notes for Crocodile Explains, written 2026-12-18 from 57 videos (views + retention; Meta AI).
+Make 60-69s 9:16 physics puzzles, 1-2 per day; landscape, science-general and 80s-plus videos lag.
 
 Works:
-- Physics everyday questions lead: median 96 views over 9 videos, best 916 views.
-- 60-69s Shorts lead: median 108.5 views vs 65.5 for 70-79s, best 406 views.
-- 9:16 Shorts beat 16:9: median 59 views vs 4 views for landscape.
-- 1-2 uploads per day beat 3+: median 67.0 views vs 48 views.
+- Physics leads genres: median 85 views over 10 videos, best 916, vs 38-50 median for science, space, tech and ai.
+- 60-69s Shorts lead: median 108.5 views over 14 videos vs 46 for 70-79s over 25 videos.
+- 9:16 Shorts beat 16:9: median 48.5 views over 50 videos vs 4 views over 7 landscape videos.
 Avoid:
-- 16:9 landscape: 7 videos, median 4 views; 3 of 7 worst videos are landscape.
-- Science genre is weak: median 37.5 views over 8 videos, best only 158.
-- AI genre is flat at the top: median 62 views over 5 videos, best only 75.
-- 80s-plus videos fade: median 38.5 views over 6 videos, best 216.
+- 16:9 landscape: median 4 views over 7 videos; 3 of 7 worst videos are landscape at 2 views.
+- Science genre weak: median 38 views over 9 videos, best only 158 views.
+- 80s and longer fade: median 38.5 views over 6 videos vs 108.5 for 60-69s.
+- High retention did not save views: 1-view video 90.8% watched, 2-view videos 99.6% and 98.5% watched.
 Title style:
-- Winners ask Why Do / Why Does / How Do with a concrete puzzle.
-- Example: Why Do Spacecraft Need an Exact Re-Entry Angle? got 1151 views.
-- Example: Why Does Lightning Strike From the Ground Up? got 916 views.
-- Example: Why Are Soap Bubbles Always Round? got 406 views.
+- Winners use Why Do/Why Does/How Do plus a concrete physical puzzle.
+- Why Do Spacecraft Need an Exact Re-Entry Angle? got 1151 views.
+- Why Does Lightning Strike From the Ground Up? got 916 views, 5.0% likes.
+- Why Are Soap Bubbles Always Round? got 406 views at 68s.
 Try next:
-- Why Does a Boomerang Come Back Instead of Flying Straight?
-- Why Do Wet Towels Feel Heavier Than Dry Ones?
-- How Does a Microwave Heat Food Without Fire?
-- Why Do Car Brakes Squeak When They Get Hot?
-- Why Does Ice Crack When You Pour Hot Water On It?
-Length: Aim for 60-69 seconds: median 108.5 views, higher than 65.5 for 70-79s and 38.5 for 80s-plus.
+- Why Does a Mirror Reverse Left and Right but Not Up and Down?
+- How Do Bicycle Tires Grip the Road Without Sliding?
+- Why Does Hot Water Freeze Faster Than Cold Water Sometimes?
+- Why Do Bridges Have Gaps Between Their Sections?
+Length: Aim for 60-69 seconds: median 108.5 views vs 46 for 70-79s and 38.5 for 80s-plus.
