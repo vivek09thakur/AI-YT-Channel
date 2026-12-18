@@ -19,6 +19,8 @@ export type MeterNumbers = {
   subs_28d: number | null;
   /** lifetime public counts stood in for the windows (Analytics API unavailable) */
   approx?: boolean;
+  /** how the Shorts / long-form split was made: content types, or playback location when the API labelled no Shorts */
+  method?: "content_type" | "playback_location";
 };
 
 export type MeterGate = "subs" | "uploads" | "shorts_views" | "watch_hours";

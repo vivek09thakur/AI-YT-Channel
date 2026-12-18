@@ -71,6 +71,29 @@ class Meter(unittest.TestCase):
         start, length = ya._window('2026-12-10', date(2026, 12, 18), 28)
         self.assertEqual((start, length), ('2026-12-10', 8))
 
+    def test_split_trusts_content_types_that_label_shorts(self):
+        types = {'SHORTS': {'views': 12_000, 'minutes': 2_400.0}, 'VIDEO_ON_DEMAND': {'views': 300, 'minutes': 600.0}}
+        places = {'SHORTS_FEED': {'views': 11_500, 'minutes': 2_300.0}, 'WATCH': {'views': 800, 'minutes': 700.0}}
+        self.assertEqual(ya.ypp_split(types, places), (11_500, 10.0, 'content_type'))   # feed views, long-form minutes only
+
+    def test_split_falls_back_to_playback_location_when_no_row_is_labelled_shorts(self):
+        types = {'VIDEO_ON_DEMAND': {'views': 13_224, 'minutes': 2_877.0}}        # what the API returned live on 18 Dec 2026
+        places = {'SHORTS_FEED': {'views': 12_408, 'minutes': 2_638.0}, 'WATCH': {'views': 816, 'minutes': 239.0}}
+        views, hours, method = ya.ypp_split(types, places)
+        self.assertEqual((views, method), (12_408, 'playback_location'))
+        self.assertAlmostEqual(hours, 239 / 60, places=3)                     # not 48 h of Shorts time
+
+    def test_split_without_feed_views_is_a_long_form_channel(self):
+        types = {'VIDEO_ON_DEMAND': {'views': 500, 'minutes': 3_000.0}}
+        self.assertEqual(ya.ypp_split(types, {'WATCH': {'views': 500, 'minutes': 3_000.0}}), (0, 50.0, 'content_type'))
+        self.assertEqual(ya.ypp_split({}, {}), (0, 0.0, 'content_type'))
+
+    def test_markdown_notes_the_playback_location_fallback(self):
+        y = dict(STORY, method='playback_location')
+        text = '\n'.join(ya.meter_markdown({'ypp': y, 'meter': ya.meter(y)}))
+        self.assertIn('watch time outside the Shorts feed', text)
+        self.assertNotIn('outside the Shorts feed', '\n'.join(ya.meter_markdown({'ypp': STORY, 'meter': ya.meter(STORY)})))
+
     def test_markdown_has_the_meter_table(self):
         info = {'ypp': STORY, 'meter': ya.meter(STORY)}
         text = '\n'.join(ya.meter_markdown(info))

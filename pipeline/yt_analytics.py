@@ -10,10 +10,11 @@ yt_get_refresh_token.py carry the yt-analytics.readonly scope) and asks, per cha
 and writes a Markdown report (stdout + $GITHUB_STEP_SUMMARY) and a JSON file per channel under --out. Standard library
 only. Impressions and click-through rate are Studio-only, the API does not expose them; analytics lag 2-3 days.
 
-The report ends with a monetization meter per channel: subscribers, public uploads and Shorts views in the last 90 days,
-watch hours in the last 365 days (long-form only: watch time in the Shorts feed does not count), the 28-day pace of each,
-and how far that is from every YouTube Partner Program tier (YPP_TIERS). --meter PATH writes the same numbers as one JSON
-file (notes/meter.json on the videos branch in the Maintain workflow, which the dashboard shows on the account tiles).
+The report ends with a monetization meter per channel: subscribers, public uploads and Shorts views in the last 90 days
+(views in the Shorts feed), watch hours in the last 365 days (long-form only: Shorts do not count, see ypp_split), the
+28-day pace of each, and how far that is from every YouTube Partner Program tier (YPP_TIERS). --meter PATH writes the
+same numbers as one JSON file (notes/meter.json on the videos branch in the Maintain workflow, which the dashboard shows
+on the account tiles).
 
   python pipeline/yt_analytics.py --days 28 --videos 30 --out analytics [--meter notes/meter.json]
 """
@@ -152,32 +153,55 @@ def _window(first, today, days):
     return start, length
 
 
+def _by(token, start, end, dim):
+    """Views and minutes watched of a window keyed by one dimension's values (upper-cased, stripped)."""
+    rows = query(token, start, end, dimensions=dim, metrics='views,estimatedMinutesWatched')
+    return {str(r.get(dim) or '').strip().upper(): {'views': int(r.get('views') or 0), 'minutes': float(r.get('estimatedMinutesWatched') or 0)}
+            for r in rows}
+
+
+def ypp_split(types, places):
+    """One window's (Shorts views, long-form watch hours, method) from the creatorContentType rows (`types`) and the
+    insightPlaybackLocationType rows (`places`) of _by().
+
+    The Partner Program counts "views from Shorts that appear in the Shorts Feed", so the Shorts views are the views at
+    the SHORTS_FEED playback location. The hours are "watch hours from long-form videos": the minutes of every content
+    type but SHORTS. Live (18 Dec 2026) the API labelled none of two Shorts-only channels' rows SHORTS although 90 % of
+    their views came from the Shorts feed, which put all their Shorts time into the hours; so when there is no SHORTS
+    row while the Shorts feed has views, the content types are not trusted and the minutes watched outside the Shorts
+    feed stand in for the hours (a little high: a Short replayed from search or a channel page counts), method
+    'playback_location'. With no feed views at all (a long-form channel) the content types are taken as they are."""
+    feed = places.get('SHORTS_FEED', {'views': 0, 'minutes': 0.0})
+    trusted = 'SHORTS' in types or not feed['views']
+    if trusted:
+        minutes = sum(r['minutes'] for k, r in types.items() if k != 'SHORTS')
+    else:
+        minutes = sum(r['minutes'] for k, r in places.items() if k != 'SHORTS_FEED')
+    views = feed['views'] if 'SHORTS_FEED' in places else types.get('SHORTS', {}).get('views', 0)
+    return views, minutes / 60, 'content_type' if trusted else 'playback_location'
+
+
 def ypp_numbers(token, videos, subscribers, first, today=None):
     """The numbers the Partner Program looks at, from the Analytics API: Shorts views in the last 90 days, long-form watch
-    hours in the last 365 days (creatorContentType != SHORTS: the Shorts feed does not count), public uploads in the last
-    90 days, and the last PACE_DAYS days of each for the pace."""
+    hours in the last 365 days (see ypp_split), public uploads in the last 90 days, and the last PACE_DAYS days of each
+    for the pace. Returns (numbers, raw rows per window) so the rows can be kept with the channel's JSON."""
     today = today or date.today()
     end = (today - timedelta(days=1)).isoformat()
     d90, _ = _window(first, today, 90)
     d365, _ = _window(first, today, 365)
     d28, window = _window(first, today, PACE_DAYS)
-
-    def by_type(start):
-        rows = query(token, start, end, dimensions='creatorContentType', metrics='views,estimatedMinutesWatched')
-        return {r['creatorContentType']: r for r in rows}
-
-    def shorts(t):
-        return int(t.get('SHORTS', {}).get('views', 0))
-
-    def hours(t):
-        return sum(float(r.get('estimatedMinutesWatched', 0)) for k, r in t.items() if k != 'SHORTS') / 60
-
-    t90, t365, t28 = by_type(d90), by_type(d365), by_type(d28)
+    raw, split = {}, {}
+    for name, start in (('90d', d90), ('365d', d365), ('28d', d28)):
+        types, places = _by(token, start, end, 'creatorContentType'), _by(token, start, end, 'insightPlaybackLocationType')
+        raw[name] = {'start': start, 'creatorContentType': types, 'insightPlaybackLocationType': places}
+        split[name] = ypp_split(types, places)
+    method = 'playback_location' if any(s[2] == 'playback_location' for s in split.values()) else 'content_type'
     subs = query(token, d28, end, metrics='subscribersGained,subscribersLost')
     gained = (int(subs[0]['subscribersGained']) - int(subs[0]['subscribersLost'])) if subs else 0
-    return {'subscribers': subscribers, 'uploads_90d': sum(1 for v in videos if v['published'] >= d90),
-            'shorts_views_90d': shorts(t90), 'watch_hours_365d': round(hours(t365), 1), 'window_days': window,
-            'shorts_views_28d': shorts(t28), 'watch_hours_28d': round(hours(t28), 2), 'subs_28d': gained, 'approx': False}
+    return ({'subscribers': subscribers, 'uploads_90d': sum(1 for v in videos if v['published'] >= d90),
+             'shorts_views_90d': split['90d'][0], 'watch_hours_365d': round(split['365d'][1], 1), 'window_days': window,
+             'shorts_views_28d': split['28d'][0], 'watch_hours_28d': round(split['28d'][1], 2), 'subs_28d': gained,
+             'approx': False, 'method': method}, raw)
 
 
 def ypp_public(videos, subscribers, first, error, today=None):
@@ -251,6 +275,8 @@ def meter_markdown(info):
     lines = ['', '### Monetization meter', '', f'- {m["headline"]}']
     if y.get('approx'):
         lines.append('- Estimate from public counts (Analytics API unavailable): the views of the videos published in the window stand in for the window; watch hours and subscriber pace unknown.')
+    elif y.get('method') == 'playback_location':
+        lines.append('- Shorts views are the views in the Shorts feed. The API labelled no content as Shorts, so the hours are the watch time outside the Shorts feed (a little high: Shorts replayed from search or a channel page count).')
     p = m['pace']
     pace = [f'{compact(p["shorts_views"])} Shorts views/day' + (f', {p["subs"]:+.2f} subscribers/day' if p['subs'] is not None else '')
             + (f', {p["watch_hours"]:.2f} watch hours/day' if p['watch_hours'] is not None else '') + f' over the last {y["window_days"]} days']
@@ -285,7 +311,7 @@ def analyse(acc, days, max_videos):
     for v in videos:
         v.update({'views': 0, 'minutes': 0, 'avg_view': 0, 'pct_viewed': 0, 'likes': 0, 'shares': 0, 'comments': 0, 'subs': 0, 'retention': None})
     try:
-        info['ypp'] = ypp_numbers(token, videos, info['subscribers'], first)
+        info['ypp'], info['ypp_rows'] = ypp_numbers(token, videos, info['subscribers'], first)
     except ApiError as e:
         info['ypp'] = ypp_public(videos, info['subscribers'], first, str(e))
     info['meter'] = meter(info['ypp'])

@@ -175,7 +175,11 @@ function MeterSection({ meter, generated }: { meter: MeterChannel; generated?: s
         ))}
       </ul>
       <p className="text-[12px] text-slate mt-2">
-        {n.approx ? "Estimate from public counts: the Analytics API was unavailable, so the views of the videos published in the window stand in for the window. " : "Watch time in the Shorts feed does not count toward the hours. "}
+        {n.approx
+          ? "Estimate from public counts: the Analytics API was unavailable, so the views of the videos published in the window stand in for the window. "
+          : n.method === "playback_location"
+            ? "Shorts views are the views in the Shorts feed; the hours are the watch time outside it (a little high: Shorts replayed from search or a channel page count). "
+            : "Watch time in the Shorts feed does not count toward the hours. "}
         Pace over the last {n.window_days} days{generated ? `, written ${ago(generated)}` : ""} by the Maintain workflow.
       </p>
     </section>
