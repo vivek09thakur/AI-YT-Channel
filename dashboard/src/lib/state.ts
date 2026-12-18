@@ -9,12 +9,14 @@ import {
   listVariables,
   openFailureIssues,
   readIndex,
+  readSlots,
   videoUrl,
   type IndexEntry,
   type Job,
   type Run,
   type SecretMeta,
 } from "./github";
+import { effectiveTimes, type Times } from "./slots";
 import {
   ACCOUNT_FIELDS,
   ACCOUNT_KEY_RE,
@@ -121,9 +123,16 @@ export type WorkflowInfo = {
   observedAccounts: string[];
   latestRun: RunInfo | null;
   nextSlot: string | null;
+  /** cron ticks inside today's windows */
   slots: string[];
   windows: [string, string][];
+  /** IST due times in force today (lib/slots.ts) */
   due: string[];
+  /** IST due times of the workflow file; `due` differs while the Maintain workflow's slot tuning has moved one */
+  configuredDue: string[];
+  tuned: boolean;
+  /** the slot tuner's one-line decision, when notes/slots.json has one */
+  slotNote: string | null;
   /** Started by /api/trigger inside its windows as well as by GitHub's cron. */
   trigger: boolean;
   /** Not started by the schedule or the trigger; manual runs still show. Left out of the daily totals. */
@@ -379,6 +388,7 @@ async function workflowInfo(
   now: string,
   issues: { title: string; html_url: string }[],
   paused: boolean,
+  times: Times,
 ): Promise<WorkflowInfo> {
   const todayEntries = entries.filter((e) => e.date === today);
   const runByNumber = new Map(runs.map((r) => [r.run_number, r]));
@@ -406,7 +416,7 @@ async function workflowInfo(
   const runInfos = runs.map(toRunInfo);
   const latest = runInfos[0] ?? null;
   const remaining = def.target - todayPosted.length;
-  const slot = paused ? null : nextSlot(def.slotsIST, def.dueIST, now, todayPosted.length, def.target);
+  const slot = paused ? null : nextSlot(times.slots, times.due, now, todayPosted.length, def.target);
 
   let state: WorkflowInfo["state"] = "idle";
   if (remaining <= 0) state = "done";
@@ -415,7 +425,7 @@ async function workflowInfo(
   else if (latest && latest.createdAt.slice(0, 10) === today && latest.conclusion === "failure") state = "failed";
   else if (todayPosted.length > 0) state = "partial";
   else if (slot) state = "waiting";
-  else if (def.dueIST[0] <= now) state = "missed";
+  else if (times.due[0] <= now) state = "missed";
 
   const issue = issues.find((i) => i.title.includes(`[${def.name}]`));
   return {
@@ -436,9 +446,12 @@ async function workflowInfo(
     observedAccounts: observed,
     latestRun: latest,
     nextSlot: slot,
-    slots: def.slotsIST,
-    windows: def.windowsIST,
-    due: def.dueIST,
+    slots: times.slots,
+    windows: times.windows,
+    due: times.due,
+    configuredDue: times.configured,
+    tuned: times.tuned,
+    slotNote: times.note,
     trigger: def.trigger,
     paused,
     state,
@@ -466,18 +479,20 @@ export async function loadWiringLive(): Promise<WiringLive> {
 
 export async function loadOverview(): Promise<Overview> {
   await io();
-  const today = todayUTC();
-  const now = nowIST();
-  const [secrets, variables, issues, fetched] = await Promise.all([
+  const at = new Date();
+  const today = todayUTC(at);
+  const now = nowIST(at);
+  const [secrets, variables, issues, fetched, slotsFile] = await Promise.all([
     listSecrets(),
     listVariables(),
     openFailureIssues().catch(() => []),
     Promise.all(WORKFLOWS.map(fetchWorkflow)),
+    readSlots().catch(() => null),
   ]);
   const mapping = parseMapping(variables.find((v) => v.name === env.accountsVar())?.value);
   const accounts = accountsFromSecrets(secrets, mapping);
   const workflows = await Promise.all(
-    WORKFLOWS.map((w, i) => workflowInfo(w, fetched[i], today, now, issues, isPaused(w, accounts))),
+    WORKFLOWS.map((w, i) => workflowInfo(w, fetched[i], today, now, issues, isPaused(w, accounts), effectiveTimes(w, slotsFile, at))),
   );
   for (const acc of accounts) {
     if (acc.forSource !== "unknown") continue;

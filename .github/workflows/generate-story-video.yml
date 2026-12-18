@@ -10,14 +10,15 @@ name: Generate - Story video (folk art)
 
 on:
   schedule:
-    # 2 stories a day, due 7:30 am and 3:30 pm IST (9:16 Shorts). GitHub delays or drops cron slots that sit on the hour / half
-    # hour, so every slot is on :17 / :47 and the workflow is tried every 30 minutes from 7:47 to 10:47 am and from
-    # 3:47 to 5:47 pm. The guard job lets a slot work only while a story that is due by then is still missing
-    # (DUE_UTC below), so the retries keep going until the story is published, never make a third story, and never
-    # make the second one before 3:30 pm. Cron times are UTC (IST minus 5:30). The dashboard's /api/trigger starts
-    # the same runs every 15 min when this cron does not.
-    - cron: '17,47 2-4,10-11 * * *'    # 7:47 ... 10:17 am and 3:47 ... 5:17 pm IST, every 30 min
-    - cron: '17 5,12 * * *'            # 10:47 am and 5:47 pm IST, last tries
+    # 2 stories a day, due 7:30 am and 3:30 pm IST by default (9:16 Shorts). The due times are tuned from the channel's
+    # views: the daily slots task of the Maintain workflow (pipeline/tune_slots.py) may move one of them to the hour that
+    # did best in the last 3 days, keeps the move when it worked and comes back to DUE_UTC when it did not
+    # (notes/slots.json on the videos branch; the guard reads it). So the crons tick every 30 minutes from 6:47 am to
+    # 9:17 pm IST (GitHub delays or drops ticks, more so on the hour / half hour, hence :17 / :47) and the guard job lets
+    # a tick work only while a story that is due by then is still missing (DUE_UTC below): the retries keep going until
+    # the story is published, never make a third story, and never make the second one before its due time. Cron times
+    # are UTC (IST minus 5:30). The dashboard's /api/trigger starts the same runs every 15 min when this cron does not.
+    - cron: '17,47 1-15 * * *'   # 6:47 am ... 9:17 pm IST, every 30 min; a tick before the first due time does nothing
   workflow_dispatch:
     inputs:
       topic:
@@ -90,7 +91,7 @@ permissions:
 
 env:
   DAILY_TARGET: '2'   # scheduled videos per day (guard job)
-  DUE_UTC: '02:00 10:00'   # when the 1st and 2nd story of the day are due (7:30 am and 3:30 pm IST); guard job
+  DUE_UTC: '02:00 10:00'   # configured due times of the 1st and 2nd story (7:30 am and 3:30 pm IST); the slot tuning in notes/slots.json may move one (guard job, --slots)
   KIT: .github/skills/folk-art-video
   PYTHONUNBUFFERED: '1'
   # scheduled runs have no inputs: these are the defaults used then
@@ -119,7 +120,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "manual run - go"; exit 0; fi
-          python pipeline/published_today.py --repo "${{ github.repository }}" --index videos.json --max "${DAILY_TARGET:-2}" --due "$DUE_UTC"
+          python pipeline/published_today.py --repo "${{ github.repository }}" --index videos.json --max "${DAILY_TARGET:-2}" --due "$DUE_UTC" --slots story
 
   precheck:
     name: Pre-run check (upload accounts, AI, runner, TTS quota)

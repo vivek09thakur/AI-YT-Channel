@@ -1,6 +1,7 @@
 import "server-only";
 import { Agent, fetch as fetchWith } from "undici";
 import { env } from "./env";
+import { SLOTS_FILE, type SlotsFile } from "./slots";
 
 const API = "https://api.github.com";
 
@@ -153,6 +154,18 @@ export async function readIndex(file: string): Promise<IndexEntry[]> {
 
 export function videoUrl(dir: string, file: string) {
   return `https://github.com/${env.repo()}/raw/${env.videosBranch()}/${dir}/${file}`;
+}
+
+/** notes/slots.json on the videos branch (the Maintain workflow's slot tuning), or null when absent or unreadable. */
+export async function readSlots(): Promise<SlotsFile | null> {
+  const text = await gh<string | null>(`/contents/${SLOTS_FILE}?ref=${env.videosBranch()}`, { raw: true, allow404: true });
+  if (!text) return null;
+  try {
+    const data = JSON.parse(text);
+    return data && typeof data === "object" && !Array.isArray(data) && typeof data.workflows === "object" ? (data as SlotsFile) : null;
+  } catch {
+    return null;
+  }
 }
 
 export type Run = {

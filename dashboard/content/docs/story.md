@@ -49,11 +49,14 @@ stories/<slug>/     generated: story.py meta.json phrases.json narration.json sh
 Schedule: stories are due at 7:30 am and 3:30 pm IST. Every story is the 9:16 `shorts.mp4` (YouTube Short + Instagram Reel):
 on this channel the 16:9 landscape uploads got a fraction of the Shorts' views, so the workflow no longer renders or uploads
 one (manual runs included). GitHub delays or drops cron slots on the hour / half hour, so every
-slot sits on :17 / :47 and the workflow is tried every 30 minutes from 7:47 to 10:47 am and from 3:47 to 5:47 pm (the
-dashboard's `/api/trigger` tries every 15 minutes in the same hours); a slot only runs while a story that is due by then is
-missing (`DUE_UTC`, at most `DAILY_TARGET` = 2 a day, from `videos.json` on the `videos` branch), so the retries keep going
-until the story is published, the second story is never made before its time and a third is never made. The story channel's
-midday upload, the 12:30 pm [Mythology video](/docs/mythology), is a separate workflow and does not count here.
+slot sits on :17 / :47 and the cron ticks every 30 minutes from 6:47 am to 9:17 pm (the dashboard's `/api/trigger` tries
+every 15 minutes for 4 hours after each due time); a tick only runs while a story that is due by then is missing
+(`DUE_UTC`, at most `DAILY_TARGET` = 2 a day, from `videos.json` on the `videos` branch), so the retries keep going
+until the story is published, the second story is never made before its time and a third is never made. The due times
+can be moved by the [slot tuning](/docs/feedback#slot-tuning) (`--slots story` on the guard line): when the channel's
+videos do clearly better in another hour the slot is tried there for 3 days and goes back to the configured time if that
+did not work. The story channel's midday upload, the 12:30 pm [Mythology video](/docs/mythology), is a separate workflow
+and does not count here.
 
 ## Local use
 

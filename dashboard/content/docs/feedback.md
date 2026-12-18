@@ -1,6 +1,6 @@
 # Audience feedback
 
-The **notes** task of the **Maintain - Notes, analytics, cleanup** workflow closes the loop between what the channels publish and what the writers plan next. Every other day it reads the YouTube analytics of every upload channel, works out which kinds of videos kept viewers and which did not, lets **Meta AI** (the same free meta.ai browser session the fact and mythology videos use, so no LLM tokens) write a short page of notes per channel, and stores the notes on the `videos` branch. The next generation runs download their channel's notes and put them into the topic and script prompts. Nothing is changed automatically beyond that: the notes are advice to the model, the word budgets and schedules stay as they are.
+The **notes** task of the **Maintain - Notes, analytics, cleanup** workflow closes the loop between what the channels publish and what the writers plan next. Every other day it reads the YouTube analytics of every upload channel, works out which kinds of videos kept viewers and which did not, lets **Meta AI** (the same free meta.ai browser session the fact and mythology videos use, so no LLM tokens) write a short page of notes per channel, and stores the notes on the `videos` branch. The next generation runs download their channel's notes and put them into the topic and script prompts. The notes are advice to the model: the word budgets, formats and voices stay as they are. The one thing the loop changes by itself is the **publishing time**: the daily **slots** task below moves a workflow's due time to the hour its channel's videos did best in, and moves it back when that did not work.
 
 ## What it does, step by step
 
@@ -24,6 +24,22 @@ What each one does with them:
 - **Fact video:** `make_video.py` reads them when choosing the topic; the script gets them without the ideas list and is checked against the topic.
 - **Stickman reel:** `pick_fact.py` reads them when choosing the fact and writing the narration.
 
+## Slot tuning
+
+The **slots** task (`pipeline/tune_slots.py`, daily at 4:23 am IST, `53 22 * * *`) answers one question per workflow: is there an hour of the day in which this channel's videos get clearly more views than the slot the workflow publishes in now? If so it moves the slot there for a trial, checks whether the trial worked, and keeps or undoes the move. Everything it decides is written to `notes/slots.json` on the `videos` branch; the guard job of every generator (`published_today.py --slots <id>`) and the dashboard's `/api/trigger` read that file and use its due times instead of the `DUE_UTC` in the workflow file. The workflow files are never edited.
+
+The loop, per workflow:
+
+1. **Watch, 3 days.** Every video the workflow's channels published in the last 3 IST days (from any workflow, manual uploads too, at least 20 hours old so the counts had time) is bucketed by the hour it went live. The hour with the highest median views wins a trial when it has at least 2 videos on at least 2 different days, a median of at least 20 views, beats the median of the workflow's nearest own slot (its videos within 3 hours after the due time) by 25 % or more, lies inside the hours the crons cover (6 am to 8 pm IST, so the retries still exist), is 30 minutes clear of every other workflow's slot and 2 hours clear of the workflow's own other slot, and is not cooling down from a failed trial. The due time nearest to that hour moves; the other stays. Otherwise the slot stays and the summary says why ("best hour is its own", "too few videos", "30 min from the fact video's slot" and so on).
+2. **Trial, 3 days.** After 3 days the workflow's own videos published in the new slot are compared with the median the old slot had (the reference, kept in the file). Worked (median at least the reference and above 0): the slot stays and the watch starts again from there, so a slot can move more than once. Did not work, or fewer than 2 own videos even after 6 days (the retries kept failing, for example): back to the configured `DUE_UTC` of the workflow file, the original slot, and that hour is not tried again for 14 days.
+3. **Fall back by itself.** The guard and the dashboard trust `notes/slots.json` only while it is less than 4 days old. If Maintain stops running the configured slots apply again without anyone doing anything; the guard log says `slot tuning: notes/slots.json is N h old, configured due times apply`.
+
+Where to see it: the Maintain run summary (one table, per workflow configured and active times, phase and the day's decision), `notes/slots.json` (also the `publishing-slots` artifact of the run; `history` keeps the last 30 decisions), the guard log of every generator run (`slot tuning (trial): due at 02:00, 07:30 UTC (7:30 am, 1:00 pm IST) instead of the configured 02:00, 10:00`) and the dashboard board, where a moved workflow shows its active due time with the configured one next to it.
+
+To switch it off set the repository variable `SLOT_TUNING` to `off`: the next daily run puts every workflow back on its configured slot, forgets the trial state and keeps writing the file (so nothing goes stale); delete the variable to let it learn again. The `reset_slots` input of a manual run (task = slots) does the same once. Changing a `DUE_UTC` in a workflow file also resets that workflow's state on the next run, so edited slots are respected right away.
+
+Limits: it moves whole slots to whole hours (the crons run on fixed minutes, so a due time of 1:00 pm means the first try at 1:22 pm); it reads views only, not retention; 3 days of data are thin, which is why the 25 % margin, the 2-videos-on-2-days rule and the 20-views floor exist; and a channel that uploads for several workflows credits every hour's views to all of them, so two workflows on one channel are kept 30 minutes apart rather than judged separately.
+
 ## Adding a channel
 
 Nothing in the loop is tied to a channel name. A channel is in it as soon as its upload secrets exist (see the [Overview](/docs#upload-accounts)):
@@ -37,15 +53,16 @@ A group named by a channel that no workflow uploads with gets its notes anyway (
 
 ## Schedule and running it by hand
 
-Scheduled at 3:53 am IST every other day (`23 22 */2 * *`), a few hours before the first generation slot of the day, so new notes are in place before the 7 am videos. It takes about 6 minutes with Meta AI (installing the browser stack is most of it) and about 1 minute without.
+Notes are scheduled at 3:53 am IST every other day (`23 22 */2 * *`), a few hours before the first generation slot of the day, so new notes are in place before the 7 am videos; the slot tuning runs daily at 4:23 am IST (`53 22 * * *`), a notes run does the slots as well. Notes take about 6 minutes with Meta AI (installing the browser stack is most of it) and about 1 minute without; a slots-only run about 1 minute.
 
-By hand (Actions > Maintain - Notes, analytics, cleanup > Run workflow, `task` = notes; `task` = report gives the analytics only, read-only, nothing written to the `videos` branch):
+By hand (Actions > Maintain - Notes, analytics, cleanup > Run workflow, `task` = notes; `task` = slots runs the slot tuning only; `task` = report gives the analytics only, read-only, nothing written to the `videos` branch):
 
 | Input | Default | What |
 |---|---|---|
 | `days` | 28 | analytics period in days, ending yesterday (0 = since the first upload) |
 | `videos` | 60 | latest uploads to look at per channel |
 | `use_meta` | on | let Meta AI write the notes; off = rule-based notes only, no browser |
+| `reset_slots` | off | put every workflow back on its configured slot and forget the trial state (task = notes or slots) |
 
 Scheduled runs always use Meta AI. A run with `use_meta` off is the quick way to check that the analytics and the indexes line up before trusting the Meta AI notes.
 
@@ -77,6 +94,7 @@ The first line says which channel, when, from how many videos, whether retention
 | the YouTube upload secrets (`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_USERn_REFRESH_TOKEN` ..., see the [Overview](/docs#upload-accounts)) | yes | reading each channel's analytics; the tokens already carry the analytics scope |
 | META_AI_DATR, META_AI_ECTO_1_SESS (META_AI_ABRA_SESS optional) | for Meta AI notes | the meta.ai browser session; without them the notes are rule-based |
 | `GITHUB_TOKEN` (provided by Actions) | yes | reading the indexes and pushing `notes/` to the `videos` branch |
+| `SLOT_TUNING` (repository variable, not a secret) | no | `off` switches the slot tuning off and puts the configured slots back; unset or anything else = on |
 
 The YouTube Analytics API has to be enabled once on the OAuth client's Google Cloud project (APIs & Services > Library > YouTube Analytics API; the run log prints the link). Until then the notes are built from public counts only: views, likes and comments, with no watch-time or drop-off findings.
 

@@ -99,6 +99,7 @@ def channel_videos(token, max_videos):
         for v in r.get('items', []):
             st = v.get('statistics', {})
             videos.append({'id': v['id'], 'title': v['snippet']['title'], 'published': v['snippet']['publishedAt'][:10],
+                           'published_at': v['snippet']['publishedAt'],
                            'seconds': iso_seconds(v['contentDetails']['duration']), 'public_views': int(st.get('viewCount', 0)),
                            'public_likes': int(st.get('likeCount', 0)), 'public_comments': int(st.get('commentCount', 0))})
     return {'channel': ch['snippet']['title'], 'channel_id': ch['id'], 'subscribers': int(ch['statistics'].get('subscriberCount', 0)),

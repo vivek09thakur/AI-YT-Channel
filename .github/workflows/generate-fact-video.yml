@@ -53,17 +53,16 @@ on:
         type: boolean
         default: false
   schedule:
-    # One fact video a day, due 11:30 am IST: the fact channel's midday upload between the 7 am / 3 pm NotebookLM shorts.
-    # GitHub drops cron slots now and then (on 14 Dec the single 11:37 am slot never fired), so the slot is retried every
-    # 30 minutes until 1:07 pm and, if the video is still missing, again through the afternoon window (3:22 to 5:52 pm,
-    # on :22 / :52 so its pushes to the videos branch stay clear of the NotebookLM (:07 / :37) and story (:17 / :47)
-    # slots). The guard job lets a retry work only while today's video is still missing, so a second video is never
-    # made. Cron times are UTC (IST minus 5:30). The dashboard's /api/trigger starts the same run every 15 min in the
-    # same hours (11:30 am to 1:30 pm, 3 to 6 pm) when this cron does not.
-    - cron: '7,37 6,7 * * *'    # 11:37 am, 12:07, 12:37 and 1:07 pm IST
-    - cron: '52 9 * * *'        # 3:22 pm IST, first afternoon retry
-    - cron: '22,52 10,11 * * *' # 3:52, 4:22, 4:52 and 5:22 pm IST
-    - cron: '22 12 * * *'       # 5:52 pm IST, last try
+    # One fact video a day, due 11:30 am IST by default: the fact channel's midday upload between the 7 am / 3 pm
+    # NotebookLM shorts. The due time is tuned from the channel's views: the daily slots task of the Maintain workflow
+    # (pipeline/tune_slots.py) may move it to the hour that did best in the last 3 days, keeps the move when it worked
+    # and comes back to DUE_UTC when it did not (notes/slots.json on the videos branch; the guard reads it). So the crons
+    # tick every 30 minutes from 6:52 am to 9:22 pm IST (GitHub drops ticks now and then: on 14 Dec a lone 11:37 am slot
+    # never fired) and the guard job lets a tick work only once the due time has passed and while today's video is
+    # still missing, so a second video is never made. On :22 / :52 so its pushes to the videos branch stay clear of the
+    # NotebookLM (:07 / :37) and story (:17 / :47) slots. Cron times are UTC (IST minus 5:30). The dashboard's
+    # /api/trigger starts the same run every 15 min from the due time on, when this cron does not.
+    - cron: '22,52 1-15 * * *'   # 6:52 am ... 9:22 pm IST, every 30 min; a tick before the due time does nothing
 
 concurrency:
   group: fact-video
@@ -77,7 +76,7 @@ permissions:
 env:
   PYTHONUNBUFFERED: '1'
   DAILY_TARGET: '1'   # scheduled videos per day (guard job)
-  DUE_UTC: '06:00'   # when the day's video is due (11:30 am IST); guard job
+  DUE_UTC: '06:00'   # configured due time (11:30 am IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
   FORMAT: short   # always a 1080x1920 Short (make_video.py --format landscape still exists for local use)
   GENRE: ${{ inputs.genre || 'auto' }}
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
@@ -101,7 +100,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "manual run - go"; exit 0; fi
-          python pipeline/published_today.py --repo "${{ github.repository }}" --index explainer.json --max "${DAILY_TARGET:-1}" --due "$DUE_UTC"
+          python pipeline/published_today.py --repo "${{ github.repository }}" --index explainer.json --max "${DAILY_TARGET:-1}" --due "$DUE_UTC" --slots fact
 
   precheck:
     name: Pre-run check (cookies, upload accounts)

@@ -16,11 +16,10 @@ export type WorkflowDef = {
   subtitle: string;
   file: string;
   index: string;
+  /** Configured IST due times (DUE_UTC of the workflow file). The ones in force today come from lib/slots.ts. */
   dueIST: string[];
-  /** cron retry slots (every 30 min, GitHub's backup) */
-  slotsIST: string[];
-  /** [from, to) ranges the external trigger may start a run in; each starts at that video's due time */
-  windowsIST: [string, string][];
+  /** Minutes past the hour of its cron ticks (UTC hours 1 to 15, every 30 min); each workflow has its own so the pushes stay apart. */
+  tickMinutes: number[];
   target: number;
   video: string;
   needs: string;
@@ -31,21 +30,14 @@ export type WorkflowDef = {
   pausedUntilAccount?: boolean;
 };
 
-function every30(from: string, to: string): string[] {
-  const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
-  const out: string[] = [];
-  for (let m = toMin(from); m <= toMin(to); m += 30) {
-    out.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
-  }
-  return out;
-}
-
-// Two videos a day per guarded workflow: one in the morning (7 to 11 am IST), one in the afternoon (3 to 6 pm IST). They are due
-// 30 minutes apart so their runs and their pushes to the videos branch do not pile up. The two Meta AI workflows add one video
-// each (fact due 11:30 am, mythology due 12:30 pm IST) with their own 30-minute retry slots, guard job and trigger window; a fact
-// video still missing after 1:30 pm is retried through the afternoon window on :22 / :52, clear of the other two, and the
-// mythology slots sit on :22 / :52 as well (12:52 to 2:22 pm). Mythology moved from 7 pm on 18 Dec: evening uploads, the
-// channel's third of the day, got no Shorts-feed distribution (under 20 views) while midday ones did.
+// Two videos a day per guarded workflow, due in the morning (7 to 8 am IST) and the afternoon (3 to 4 pm IST), 30 minutes
+// apart so their runs and their pushes to the videos branch do not pile up; the two Meta AI workflows add one video each
+// (fact due 11:30 am, mythology 12:30 pm IST). These are the configured times. Since 19 Dec the Maintain workflow's slot
+// tuning (pipeline/tune_slots.py) may move a due time to the hour the channel's videos did best in and move it back when
+// that did not work; lib/slots.ts reads its notes/slots.json and gives the trigger and the board the times in force. The
+// crons of every workflow tick every 30 minutes from about 6:40 am to 9:20 pm IST on its own minutes, so any chosen hour
+// is covered; the guard job lets a tick work only once the due time has passed. Mythology moved from 7 pm on 18 Dec:
+// evening uploads, the channel's third of the day, got no Shorts-feed distribution (under 20 views) while midday ones did.
 export const WORKFLOWS: WorkflowDef[] = [
   {
     id: "nlm",
@@ -57,8 +49,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     file: "generate-notebooklm-short.yml",
     index: "nlm.json",
     dueIST: ["07:00", "15:00"],
-    slotsIST: [...every30("07:07", "10:37"), ...every30("15:07", "17:37")],
-    windowsIST: [["07:00", "11:00"], ["15:00", "18:00"]],
+    tickMinutes: [7, 37],
     target: 2,
     video: "reel.mp4",
     needs: "NOTEBOOKLM_MASTER_TOKEN_JSON",
@@ -74,8 +65,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     file: "generate-story-video.yml",
     index: "videos.json",
     dueIST: ["07:30", "15:30"],
-    slotsIST: [...every30("07:47", "10:47"), ...every30("15:47", "17:47")],
-    windowsIST: [["07:30", "11:00"], ["15:30", "18:00"]],
+    tickMinutes: [17, 47],
     target: 2,
     video: "shorts.mp4",
     needs: "one LLM key",
@@ -91,8 +81,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     file: "generate-fact-video.yml",
     index: "explainer.json",
     dueIST: ["11:30"],
-    slotsIST: [...every30("11:37", "13:07"), ...every30("15:22", "17:52")],
-    windowsIST: [["11:30", "13:30"], ["15:00", "18:00"]],
+    tickMinutes: [22, 52],
     target: 1,
     video: "final.mp4",
     needs: "Meta AI cookies",
@@ -108,8 +97,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     file: "generate-mythology-video.yml",
     index: "mythology.json",
     dueIST: ["12:30"],
-    slotsIST: every30("12:52", "14:22"),
-    windowsIST: [["12:30", "14:30"]],
+    tickMinutes: [22, 52],
     target: 1,
     video: "final.mp4",
     needs: "Meta AI cookies",
@@ -125,8 +113,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     file: "generate-stickman-reel.yml",
     index: "stickman.json",
     dueIST: ["08:00", "16:00"],
-    slotsIST: [...every30("08:27", "10:57"), ...every30("16:27", "17:57")],
-    windowsIST: [["08:00", "11:00"], ["16:00", "18:00"]],
+    tickMinutes: [27, 57],
     target: 2,
     video: "reel.mp4",
     needs: "one LLM key",
@@ -225,6 +212,7 @@ export const CATALOGUE: { section: string; items: CatalogueItem[] }[] = [
       { name: "BILLING_TOKEN", type: "secret", required: "optional", what: "Stops a run when Actions minutes run out", link: "https://github.com/settings/personal-access-tokens" },
       { name: "ACTIONS_INCLUDED_MINUTES", type: "variable", required: "optional", what: "Monthly minutes, default 2000" },
       { name: "ACTIONS_ALLOW_OVERAGE", type: "variable", required: "optional", what: "1 = keep running on paid minutes" },
+      { name: "SLOT_TUNING", type: "variable", required: "optional", what: "off = Maintain puts every workflow back on its configured due time daily and stops moving them (notes/slots.json)" },
     ],
   },
   {

@@ -10,8 +10,9 @@ name: Generate - Mythology video (Meta AI)
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
 # Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
-# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Scheduled once a day (midday slot, between the two
-# folk-art stories): the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
+# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Scheduled once a day (midday slot by default, between
+# the two folk-art stories; the Maintain workflow's slot tuning may move the due time, see the schedule below): the
+# make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
 # branch, guided by the audience notes the Maintain workflow writes (notes/story.md).
 #
 # Rough timing on ubuntu-latest: install 2 min, plan 1 min, 10-15 paintings 6-10 min, voice 1 min, render 2-4 min
@@ -48,15 +49,17 @@ on:
         type: boolean
         default: false
   schedule:
-    # One mythology short a day, due 12:30 pm IST: the story channel's midday upload, between the 7:30 am and 3:30 pm
-    # folk-art Shorts. It used to be the 7 pm third upload: every Meta AI short posted after 4:30 pm IST (6 of 6, 11-15 Dec)
-    # stayed under 20 views while the ones posted 12:30-3:50 pm (4 of 4) got 340-980, so the slot moved to midday on 18 Dec.
-    # GitHub drops cron slots now and then, so the slot is retried every 30 minutes until 2:22 pm; the guard job lets a
-    # retry work only while today's video is still missing. Cron times are UTC (IST minus 5:30), on :22 / :52 so the
-    # pushes stay clear of the fact video (:07 / :37) and the story slots (:17 / :47). The dashboard's /api/trigger
-    # starts the same run every 15 min, 12:30 to 2:30 pm, when this cron does not.
-    - cron: '22,52 7 * * *'   # 12:52 and 1:22 pm IST, first tries
-    - cron: '22,52 8 * * *'   # 1:52 and 2:22 pm IST, last tries
+    # One mythology short a day, due 12:30 pm IST by default: the story channel's midday upload, between the 7:30 am and
+    # 3:30 pm folk-art Shorts. It used to be the 7 pm third upload: every Meta AI short posted after 4:30 pm IST (6 of 6,
+    # 11-15 Dec) stayed under 20 views while the ones posted 12:30-3:50 pm (4 of 4) got 340-980, so the slot moved to
+    # midday on 18 Dec. Since 19 Dec the due time is tuned from the channel's views: the daily slots task of the Maintain
+    # workflow (pipeline/tune_slots.py) may move it to the hour that did best in the last 3 days, keeps the move when it
+    # worked and comes back to DUE_UTC when it did not (notes/slots.json on the videos branch; the guard reads it). So
+    # the crons tick every 30 minutes from 6:52 am to 9:22 pm IST and the guard job lets a tick work only once the due
+    # time has passed and while today's video is still missing. Cron times are UTC (IST minus 5:30), on :22 / :52 so
+    # the pushes stay clear of the story slots (:17 / :47) and the NotebookLM short (:07 / :37). The dashboard's
+    # /api/trigger starts the same run every 15 min from the due time on, when this cron does not.
+    - cron: '22,52 1-15 * * *'   # 6:52 am ... 9:22 pm IST, every 30 min; a tick before the due time does nothing
 
 concurrency:
   group: mythology-video
@@ -70,7 +73,7 @@ permissions:
 env:
   PYTHONUNBUFFERED: '1'
   DAILY_TARGET: '1'   # scheduled videos per day (guard job)
-  DUE_UTC: '07:00'   # when the day's video is due (12:30 pm IST); guard job
+  DUE_UTC: '07:00'   # configured due time (12:30 pm IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 
@@ -92,7 +95,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "manual run - go"; exit 0; fi
-          python pipeline/published_today.py --repo "${{ github.repository }}" --index mythology.json --max "${DAILY_TARGET:-1}" --due "$DUE_UTC"
+          python pipeline/published_today.py --repo "${{ github.repository }}" --index mythology.json --max "${DAILY_TARGET:-1}" --due "$DUE_UTC" --slots mythology
 
   precheck:
     name: Pre-run check (cookies, upload accounts)

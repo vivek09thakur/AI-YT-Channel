@@ -23,15 +23,16 @@ name: Generate - NotebookLM fact short
 
 on:
   schedule:
-    # 2 shorts a day, due 7:00 am and 3:00 pm IST (the second after NotebookLM's quota reset, about 1:30 pm).
-    # GitHub delays or drops cron slots that sit on the hour / half hour, so every slot is on :07 / :37 and the
-    # workflow is tried every 30 minutes from 7:07 to 10:37 am and from 3:07 to 5:37 pm. The guard job lets a slot
-    # work only while a short that is due by then is still missing (DUE_UTC below), so the retries keep going until
-    # the short is published, never make a third short, and never make the second one before 3:00 pm. Cron times
-    # are UTC (IST minus 5:30). The dashboard's /api/trigger starts the same runs every 15 min when this cron does not.
-    - cron: '37 1,9 * * *'             # 7:07 am and 3:07 pm IST, first try of each window
-    - cron: '7,37 2-4,10-11 * * *'     # 7:37 ... 10:07 am and 3:37 ... 5:07 pm IST, every 30 min
-    - cron: '7 5,12 * * *'             # 10:37 am and 5:37 pm IST, last tries
+    # 2 shorts a day, due 7:00 am and 3:00 pm IST by default (the second after NotebookLM's quota reset, about 1:30 pm).
+    # The due times are tuned from the channel's views: the daily slots task of the Maintain workflow
+    # (pipeline/tune_slots.py) may move one of them to the hour that did best in the last 3 days, keeps the move when it
+    # worked and comes back to DUE_UTC when it did not (notes/slots.json on the videos branch; the guard reads it). So
+    # the crons tick every 30 minutes from 6:37 am to 9:07 pm IST (GitHub delays or drops ticks, more so on the hour /
+    # half hour, hence :07 / :37) and the guard job lets a tick work only while a short that is due by then is still
+    # missing: the retries keep going until the short is published, never make a third short, and never make the
+    # second one before its due time. Cron times are UTC (IST minus 5:30). The dashboard's /api/trigger starts the same
+    # runs every 15 min when this cron does not.
+    - cron: '7,37 1-15 * * *'   # 6:37 am ... 9:07 pm IST, every 30 min; a tick before the first due time does nothing
   workflow_dispatch:
     inputs:
       genre:
@@ -110,7 +111,7 @@ permissions:
 
 env:
   DAILY_TARGET: '2'   # scheduled videos per day (guard job)
-  DUE_UTC: '01:30 09:30'   # when the 1st and 2nd short of the day are due (7:00 am and 3:00 pm IST); guard job
+  DUE_UTC: '01:30 09:30'   # configured due times of the 1st and 2nd short (7:00 am and 3:00 pm IST); the slot tuning in notes/slots.json may move one (guard job, --slots)
   GENRE: ${{ inputs.genre || 'auto' }}
   TOPIC_OVERRIDE: ${{ inputs.topic || '' }}
   # LLM that picks the topic: auto = first working key, free tiers first (gemini, mistral, cerebras, ...); with no key
@@ -150,7 +151,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "manual run - go"; exit 0; fi
-          python pipeline/published_today.py --repo "${{ github.repository }}" --index nlm.json --max "${DAILY_TARGET:-2}" --due "$DUE_UTC"
+          python pipeline/published_today.py --repo "${{ github.repository }}" --index nlm.json --max "${DAILY_TARGET:-2}" --due "$DUE_UTC" --slots nlm
 
   precheck:
     name: Precheck (upload accounts, token, quota, leftovers)

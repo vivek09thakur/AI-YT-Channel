@@ -62,7 +62,10 @@ export function WorkflowModal({ open, wf, accounts, onClose }: { open: boolean; 
           </p>
         ) : wf.trigger ? (
           <p className="text-[13px] text-ink-soft -mt-3">
-            Due {wf.due.map(fmtClock).join(" and ")} IST. Tried again every 15 to 30 minutes until the video is published, {wf.windows.map(([a, b]) => `${fmtClock(a)} to ${fmtClock(b)}`).join(" and ")}; a try only runs while a video due by then is still missing.
+            Due {wf.due.map(fmtClock).join(" and ")} IST
+            {wf.tuned ? ` (moved by the slot tuning from ${wf.configuredDue.map(fmtClock).join(" and ")}; it goes back there if the views do not follow)` : ""}
+            . Tried again every 15 to 30 minutes until the video is published, {wf.windows.map(([a, b]) => `${fmtClock(a)} to ${fmtClock(b)}`).join(" and ")}; a try only runs while a video due by then is still missing.
+            {wf.slotNote ? ` Slot tuning: ${wf.slotNote}` : ""}
           </p>
         ) : (
           <p className="text-[13px] text-ink-soft -mt-3">

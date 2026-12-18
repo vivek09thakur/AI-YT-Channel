@@ -1,8 +1,11 @@
 import type { WorkflowDef } from "./model";
+import type { Times } from "./slots";
 
 // Decides, for one workflow, whether the external trigger should start a run right now. Pure: the route feeds it
-// what it read from GitHub. Mirrors the guard job (pipeline/published_today.py --due): a run is wanted only while a
-// video that is due by now is still missing, at most `target` a day, and only inside the workflow's hours.
+// what it read from GitHub, including the due times in force today (lib/slots.ts: the configured ones, or the ones
+// the Maintain workflow's slot tuning chose). Mirrors the guard job (pipeline/published_today.py --due / --slots): a run
+// is wanted only while a video that is due by now is still missing, at most `target` a day, and only inside the
+// workflow's hours.
 
 /** A new run is not started while the previous one began less than this many minutes ago (the cron retried every 30). */
 export const RETRY_SPACING_MIN = 25;
@@ -41,19 +44,19 @@ export function inWindow(windowsIST: [string, string][], nowIST: string) {
   return windowsIST.some(([from, to]) => n >= toMin(from) && n < toMin(to));
 }
 
-export function decide(def: WorkflowDef, f: Facts): Decision {
-  const target = dueCount(def.dueIST, f.nowIST, def.target);
+export function decide(def: WorkflowDef, times: Pick<Times, "due" | "windows">, f: Facts): Decision {
+  const target = dueCount(times.due, f.nowIST, def.target);
   const base = { workflow: def.id, file: def.file, published: f.publishedToday, target };
   const skip = (reason: string): Decision => ({ ...base, action: "skip", reason });
 
   if (!def.trigger) return skip("GitHub's cron only; not started from here");
   if (def.pausedUntilAccount && !f.uploadAccount) return skip(`paused until an upload account for group ${def.group} is configured`);
-  if (!inWindow(def.windowsIST, f.nowIST)) {
-    return skip(`outside the hours (${def.windowsIST.map(([a, b]) => `${a} to ${b}`).join(", ")} IST)`);
+  if (!inWindow(times.windows, f.nowIST)) {
+    return skip(`outside the hours (${times.windows.map(([a, b]) => `${a} to ${b}`).join(", ")} IST)`);
   }
   if (f.publishedToday >= target) {
     if (target >= def.target) return skip("daily target reached");
-    const next = def.dueIST.find((d) => d > f.nowIST);
+    const next = times.due.find((d) => d > f.nowIST);
     return skip(next ? `nothing due yet, next at ${next} IST` : "nothing due yet");
   }
   if (f.activeRunUrl) return skip(`a run is already queued or in progress: ${f.activeRunUrl}`);
