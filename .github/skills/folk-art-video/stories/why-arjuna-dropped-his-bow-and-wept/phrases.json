@@ -1,0 +1,743 @@
+{
+ "fps": 30,
+ "duration": 52.1,
+ "total_frames": 1563,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "The greatest archer",
+   "t0": 0.6,
+   "t1": 1.651,
+   "f0": 18,
+   "f1": 50,
+   "words": [
+    {
+     "w": "The",
+     "f": 18
+    },
+    {
+     "w": "greatest",
+     "f": 24
+    },
+    {
+     "w": "archer",
+     "f": 38
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "on earth suddenly cannot lift his own weapon.",
+   "t0": 1.651,
+   "t1": 3.94,
+   "f0": 50,
+   "f1": 118,
+   "words": [
+    {
+     "w": "on",
+     "f": 50
+    },
+    {
+     "w": "earth",
+     "f": 53
+    },
+    {
+     "w": "suddenly",
+     "f": 63
+    },
+    {
+     "w": "cannot",
+     "f": 77
+    },
+    {
+     "w": "lift",
+     "f": 89
+    },
+    {
+     "w": "his",
+     "f": 96
+    },
+    {
+     "w": "own",
+     "f": 102
+    },
+    {
+     "w": "weapon.",
+     "f": 107
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Two massive armies face each other on Kurukshetra.",
+   "t0": 4.84,
+   "t1": 7.6,
+   "f0": 145,
+   "f1": 228,
+   "words": [
+    {
+     "w": "Two",
+     "f": 145
+    },
+    {
+     "w": "massive",
+     "f": 151
+    },
+    {
+     "w": "armies",
+     "f": 165
+    },
+    {
+     "w": "face",
+     "f": 177
+    },
+    {
+     "w": "each",
+     "f": 185
+    },
+    {
+     "w": "other",
+     "f": 193
+    },
+    {
+     "w": "on",
+     "f": 202
+    },
+    {
+     "w": "Kurukshetra.",
+     "f": 206
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Conch shells blow.",
+   "t0": 8.05,
+   "t1": 9.21,
+   "f0": 242,
+   "f1": 276,
+   "words": [
+    {
+     "w": "Conch",
+     "f": 242
+    },
+    {
+     "w": "shells",
+     "f": 253
+    },
+    {
+     "w": "blow.",
+     "f": 267
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "The earth shakes.",
+   "t0": 9.66,
+   "t1": 10.82,
+   "f0": 290,
+   "f1": 325,
+   "words": [
+    {
+     "w": "The",
+     "f": 290
+    },
+    {
+     "w": "earth",
+     "f": 297
+    },
+    {
+     "w": "shakes.",
+     "f": 310
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "But Prince Arjuna orders his golden chariot",
+   "t0": 11.27,
+   "t1": 13.653,
+   "f0": 338,
+   "f1": 410,
+   "words": [
+    {
+     "w": "But",
+     "f": 338
+    },
+    {
+     "w": "Prince",
+     "f": 344
+    },
+    {
+     "w": "Arjuna",
+     "f": 355
+    },
+    {
+     "w": "orders",
+     "f": 367
+    },
+    {
+     "w": "his",
+     "f": 379
+    },
+    {
+     "w": "golden",
+     "f": 384
+    },
+    {
+     "w": "chariot",
+     "f": 396
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "to halt directly between the lines.",
+   "t0": 13.653,
+   "t1": 15.52,
+   "f0": 410,
+   "f1": 466,
+   "words": [
+    {
+     "w": "to",
+     "f": 410
+    },
+    {
+     "w": "halt",
+     "f": 413
+    },
+    {
+     "w": "directly",
+     "f": 421
+    },
+    {
+     "w": "between",
+     "f": 437
+    },
+    {
+     "w": "the",
+     "f": 450
+    },
+    {
+     "w": "lines.",
+     "f": 456
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "He looks across.",
+   "t0": 16.42,
+   "t1": 17.55,
+   "f0": 493,
+   "f1": 526,
+   "words": [
+    {
+     "w": "He",
+     "f": 493
+    },
+    {
+     "w": "looks",
+     "f": 498
+    },
+    {
+     "w": "across.",
+     "f": 511
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 6,
+   "text": "He does not see enemies...",
+   "t0": 18.0,
+   "t1": 19.38,
+   "f0": 540,
+   "f1": 581,
+   "words": [
+    {
+     "w": "He",
+     "f": 540
+    },
+    {
+     "w": "does",
+     "f": 544
+    },
+    {
+     "w": "not",
+     "f": 553
+    },
+    {
+     "w": "see",
+     "f": 560
+    },
+    {
+     "w": "enemies...",
+     "f": 566
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 7,
+   "text": "he sees his grandfather who bounced him",
+   "t0": 20.18,
+   "t1": 22.16,
+   "f0": 605,
+   "f1": 665,
+   "words": [
+    {
+     "w": "he",
+     "f": 605
+    },
+    {
+     "w": "sees",
+     "f": 609
+    },
+    {
+     "w": "his",
+     "f": 616
+    },
+    {
+     "w": "grandfather",
+     "f": 622
+    },
+    {
+     "w": "who",
+     "f": 641
+    },
+    {
+     "w": "bounced",
+     "f": 647
+    },
+    {
+     "w": "him",
+     "f": 659
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 7,
+   "text": "on his knee.",
+   "t0": 22.16,
+   "t1": 22.7,
+   "f0": 665,
+   "f1": 681,
+   "words": [
+    {
+     "w": "on",
+     "f": 665
+    },
+    {
+     "w": "his",
+     "f": 668
+    },
+    {
+     "w": "knee.",
+     "f": 674
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 8,
+   "text": "He sees Drona,",
+   "t0": 23.15,
+   "t1": 23.924,
+   "f0": 694,
+   "f1": 718,
+   "words": [
+    {
+     "w": "He",
+     "f": 694
+    },
+    {
+     "w": "sees",
+     "f": 699
+    },
+    {
+     "w": "Drona,",
+     "f": 707
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 8,
+   "text": "the beloved master who taught",
+   "t0": 23.924,
+   "t1": 25.684,
+   "f0": 718,
+   "f1": 771,
+   "words": [
+    {
+     "w": "the",
+     "f": 718
+    },
+    {
+     "w": "beloved",
+     "f": 724
+    },
+    {
+     "w": "master",
+     "f": 739
+    },
+    {
+     "w": "who",
+     "f": 752
+    },
+    {
+     "w": "taught",
+     "f": 758
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 8,
+   "text": "his hands how to aim.",
+   "t0": 25.684,
+   "t1": 26.81,
+   "f0": 771,
+   "f1": 804,
+   "words": [
+    {
+     "w": "his",
+     "f": 771
+    },
+    {
+     "w": "hands",
+     "f": 777
+    },
+    {
+     "w": "how",
+     "f": 787
+    },
+    {
+     "w": "to",
+     "f": 794
+    },
+    {
+     "w": "aim.",
+     "f": 798
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 9,
+   "text": "Arjuna trembles.",
+   "t0": 27.71,
+   "t1": 28.95,
+   "f0": 831,
+   "f1": 868,
+   "words": [
+    {
+     "w": "Arjuna",
+     "f": 831
+    },
+    {
+     "w": "trembles.",
+     "f": 847
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 10,
+   "text": "His skin burns.",
+   "t0": 29.4,
+   "t1": 30.61,
+   "f0": 882,
+   "f1": 918,
+   "words": [
+    {
+     "w": "His",
+     "f": 882
+    },
+    {
+     "w": "skin",
+     "f": 891
+    },
+    {
+     "w": "burns.",
+     "f": 903
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 11,
+   "text": "His divine bow, Gandiva,",
+   "t0": 31.06,
+   "t1": 32.545,
+   "f0": 932,
+   "f1": 976,
+   "words": [
+    {
+     "w": "His",
+     "f": 932
+    },
+    {
+     "w": "divine",
+     "f": 939
+    },
+    {
+     "w": "bow,",
+     "f": 953
+    },
+    {
+     "w": "Gandiva,",
+     "f": 960
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 11,
+   "text": "slips from nerveless fingers and crashes into the dust.",
+   "t0": 32.545,
+   "t1": 36.14,
+   "f0": 976,
+   "f1": 1084,
+   "words": [
+    {
+     "w": "slips",
+     "f": 976
+    },
+    {
+     "w": "from",
+     "f": 988
+    },
+    {
+     "w": "nerveless",
+     "f": 997
+    },
+    {
+     "w": "fingers",
+     "f": 1019
+    },
+    {
+     "w": "and",
+     "f": 1035
+    },
+    {
+     "w": "crashes",
+     "f": 1042
+    },
+    {
+     "w": "into",
+     "f": 1058
+    },
+    {
+     "w": "the",
+     "f": 1068
+    },
+    {
+     "w": "dust.",
+     "f": 1075
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 12,
+   "text": "He sits down, weeping...",
+   "t0": 36.59,
+   "t1": 38.16,
+   "f0": 1098,
+   "f1": 1145,
+   "words": [
+    {
+     "w": "He",
+     "f": 1098
+    },
+    {
+     "w": "sits",
+     "f": 1103
+    },
+    {
+     "w": "down,",
+     "f": 1114
+    },
+    {
+     "w": "weeping...",
+     "f": 1125
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 13,
+   "text": "refusing to win an empire built",
+   "t0": 38.96,
+   "t1": 40.711,
+   "f0": 1169,
+   "f1": 1221,
+   "words": [
+    {
+     "w": "refusing",
+     "f": 1169
+    },
+    {
+     "w": "to",
+     "f": 1185
+    },
+    {
+     "w": "win",
+     "f": 1189
+    },
+    {
+     "w": "an",
+     "f": 1195
+    },
+    {
+     "w": "empire",
+     "f": 1199
+    },
+    {
+     "w": "built",
+     "f": 1211
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 13,
+   "text": "on the blood of fathers.",
+   "t0": 40.711,
+   "t1": 41.99,
+   "f0": 1221,
+   "f1": 1260,
+   "words": [
+    {
+     "w": "on",
+     "f": 1221
+    },
+    {
+     "w": "the",
+     "f": 1225
+    },
+    {
+     "w": "blood",
+     "f": 1231
+    },
+    {
+     "w": "of",
+     "f": 1242
+    },
+    {
+     "w": "fathers.",
+     "f": 1246
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 14,
+   "text": "Only then does Krishna smile...",
+   "t0": 42.89,
+   "t1": 44.8,
+   "f0": 1287,
+   "f1": 1344,
+   "words": [
+    {
+     "w": "Only",
+     "f": 1287
+    },
+    {
+     "w": "then",
+     "f": 1296
+    },
+    {
+     "w": "does",
+     "f": 1306
+    },
+    {
+     "w": "Krishna",
+     "f": 1315
+    },
+    {
+     "w": "smile...",
+     "f": 1332
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 15,
+   "text": "preparing to speak",
+   "t0": 45.6,
+   "t1": 46.637,
+   "f0": 1368,
+   "f1": 1399,
+   "words": [
+    {
+     "w": "preparing",
+     "f": 1368
+    },
+    {
+     "w": "to",
+     "f": 1386
+    },
+    {
+     "w": "speak",
+     "f": 1389
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 15,
+   "text": "the truth that will reset Arjuna's entire soul.",
+   "t0": 46.637,
+   "t1": 49.1,
+   "f0": 1399,
+   "f1": 1473,
+   "words": [
+    {
+     "w": "the",
+     "f": 1399
+    },
+    {
+     "w": "truth",
+     "f": 1405
+    },
+    {
+     "w": "that",
+     "f": 1415
+    },
+    {
+     "w": "will",
+     "f": 1422
+    },
+    {
+     "w": "reset",
+     "f": 1430
+    },
+    {
+     "w": "Arjuna's",
+     "f": 1440
+    },
+    {
+     "w": "entire",
+     "f": 1454
+    },
+    {
+     "w": "soul.",
+     "f": 1465
+    }
+   ]
+  }
+ ]
+}
