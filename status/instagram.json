@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T06:26:55Z",
+ "generated_at": "2026-12-18T05:48:42Z",
  "repo": "vivek09thakur/AI-YT-Channel",
  "check_only": false,
  "items": [
@@ -10,7 +10,7 @@
    "state": "unsupported",
    "expires_on": null,
    "days_left": null,
-   "checked_on": "2026-12-17",
+   "checked_on": "2026-12-18",
    "detail": "60-day user token, debug_token gave no date (the token itself: code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token (the login lists no Page at all (granted permissions: ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap) - log in again on the Meta app before it ends"
   },
   {
@@ -20,7 +20,7 @@
    "state": "unsupported",
    "expires_on": null,
    "days_left": null,
-   "checked_on": "2026-12-17",
+   "checked_on": "2026-12-18",
    "detail": "60-day user token, debug_token gave no date (the token itself: code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token (the login lists no Page at all (granted permissions: ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap) - log in again on the Meta app before it ends"
   }
  ]
