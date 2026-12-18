@@ -41,7 +41,7 @@ name: Maintain - Notes, analytics, cleanup
 #
 # cleanup (Mondays 2:00 am IST, or by hand): deletes media older than keep_days (14) from the videos branch in every
 #   folder: folk-art stories are dropped from videos.json (as before), the other indexes (nlm, mythology, explainer,
-#   facts, stickman) keep their entries marked "pruned" so topic history and analytics matching survive. Then rewrites
+#   facts, stickman, compilations) keep their entries marked "pruned" so topic history and analytics matching survive. Then rewrites
 #   the branch as ONE commit and force-pushes it: git history keeps every deleted video otherwise, and the repository
 #   had grown to 1.4 GB in four weeks (GitHub starts refusing pushes around 5 GB). The rewrite resets every git date,
 #   so the script keeps the date it first saw each path in .first-seen.json on the branch. Runs when nothing else does (the

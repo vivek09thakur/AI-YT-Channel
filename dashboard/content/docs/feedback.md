@@ -54,6 +54,17 @@ Watch time in the Shorts feed does not count toward the hours, so the meter coun
 
 Where to see it: the **Monetization meter** section of each channel in the Maintain run summary (headline, pace, one table of the gates against the three tiers); `notes/meter.json` on the `videos` branch, written by the notes and slots tasks (so at most a day old; the read-only report task only shows it) with the numbers, pace and tiers of every channel; and the dashboard board, where a YouTube account tile reads "7 % to fan funding" and the account's panel has a bar per tier, the four gates of the next tier with the pace and the days to each, and when the file was written.
 
+## Weekly compilation
+
+The meter's watch-hour gate (3,000 h for fan funding, 4,000 h for ads) is one the Shorts-only channels can never move: time watched in the Shorts feed is not counted. The **Generate - Weekly compilation (folk tales)** workflow (`generate-compilation-video.yml`, `pipeline/compile_week.py`) gives the story channel a long-form video every Sunday at 10:00 am IST without making anything new:
+
+1. **pick**: the last 7 days of `videos.json` (folk-art Shorts) and `mythology.json` on the `videos` branch, minus pruned entries. The story channel's view counts (read with the same upload tokens, Data API only; without them the newest stories rank first) put the best stories first, folk-art before mythology on a tie; a story both pipelines told is kept once. Up to 10 stories and 12 minutes, at least 4 stories and 3 minutes, otherwise the run ends green with a "no compilation this week" note. The picked folders are added to a sparse checkout of the branch, nothing else is downloaded.
+2. **build**: ffmpeg puts every Short, scaled to the full 1080 height, over a blurred and darkened frame of itself, with a side panel on the left (story i of n, the title) and the right (series, "a new story every day", subscribe), fades the picture and the sound in and out and matches the loudness (`loudnorm` to -16 LUFS); the segments are concatenated without a second encode. The thumbnail is the count and FOLK TALES over a blur of the top story's poster with up to three of the stories' own posters as cards. `meta.json` gets the title ("7 Indian Folk Tales: <top story> & More Stories"), a description with chapter times, the hashtags the stories used most and an owner comment.
+3. **publish**: `compilations/<slug>-<run>/meta.json` + `thumb.jpg` and an entry in `compilations.json` on the branch. The MP4 itself is 50-150 MB, over GitHub's 100 MB file limit, so it stays in the run artifact `compilation-final` (14 days); the upload job takes it from there, and a re-upload later means re-running the workflow. The Monday cleanup prunes compilation folders like the other media and marks the index entries.
+4. **upload**: `upload-video.yml` with `platforms=youtube`, `yt_kind=video` (no #Shorts, youtu.be link, the thumbnail set) and no series tag, to the accounts of group `story`.
+
+The weekly video also gives the channel browse and suggested traffic, which Shorts rarely get, and a place for the subscribe ask (the panel, the description, the owner comment) to land with people who watch for minutes rather than seconds. Run it by hand with `upload=off` to build and inspect the artifact without posting, or with `sources=folk` / `mythology` and other `days` / `max_videos` / `min_videos` to shape it.
+
 ## Adding a channel
 
 Nothing in the loop is tied to a channel name. A channel is in it as soon as its upload secrets exist (see the [Overview](/docs#upload-accounts)):

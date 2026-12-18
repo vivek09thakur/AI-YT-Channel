@@ -1,0 +1,220 @@
+name: Generate - Weekly compilation (folk tales)
+
+# Once a week, a long-form video for the story channel: the week's best folk-art and mythology Shorts, stitched into one
+# 16:9 video (pipeline/compile_week.py). Shorts-feed watch time does not count toward the Partner Program's watch-hour
+# gate (3,000 h for fan funding, 4,000 h for ads; see the monetization meter in the Maintain report), long-form views
+# do, and the stories are already made and paid for - so the compilation costs no LLM tokens and no image generation,
+# only ffmpeg.
+#
+#   pick     the last 7 days of videos.json + mythology.json, ranked by the story channel's YouTube views (the same
+#            refresh tokens the uploads use; without them, newest first), same story told twice kept once, up to 10
+#            stories and 12 minutes, at least 4 stories and 3 minutes or the run ends with a note and no video
+#   build    every story in a blurred frame of itself with a side panel (story i of n, title, series, subscribe),
+#            loudness-matched audio, fades, one MP4; a thumbnail with the count and the stories' own thumbnails;
+#            title, chapters and hashtags in meta.json
+#   publish  meta.json + thumb.jpg under compilations/<slug>-<run>/ and an entry in compilations.json on the videos
+#            branch. The MP4 itself (50-150 MB, over GitHub's 100 MB file limit) stays in the run artifact
+#            compilation-final for 14 days; the upload job reads it from there.
+#   upload   upload-video.yml, YouTube only, as a regular video (no #Shorts, youtu.be link, the thumbnail set), group
+#            story, no series tag
+#
+# Sunday 10:00 am IST: the week's Shorts are in (the last ones Saturday afternoon), Sunday morning is when long-form
+# gets watched, and the Monday 2 am cleanup has not pruned anything yet. Re-run by hand with other inputs any time;
+# upload=off builds the artifact only.
+
+on:
+  schedule:
+    - cron: '30 4 * * 0'   # Sunday 10:00 am IST
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Days back to pick stories from'
+        type: string
+        default: '7'
+      max_videos:
+        description: 'Most stories in the compilation'
+        type: string
+        default: '10'
+      min_videos:
+        description: 'Fewer stories than this: no compilation'
+        type: string
+        default: '4'
+      sources:
+        description: 'Which story indexes'
+        type: choice
+        options: ['folk,mythology', 'folk', 'mythology']
+        default: 'folk,mythology'
+      upload:
+        description: 'Upload to YouTube (auto) or build only (off)'
+        type: choice
+        options: [auto, off]
+        default: auto
+      yt_privacy:
+        description: 'YouTube privacy'
+        type: choice
+        options: [public, unlisted, private]
+        default: public
+
+concurrency:
+  group: compilation
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+env:
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  build:
+    name: Pick, build, publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      go: ${{ steps.pick.outputs.go }}
+      slug: ${{ steps.pick.outputs.slug }}
+      count: ${{ steps.pick.outputs.count }}
+      title: ${{ steps.build.outputs.title }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install
+        run: |
+          pip install -q -r main/pipeline/requirements.txt "Pillow>=10,<14"
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          ffmpeg -version | head -1
+
+      # the indexes and the compilations folder only; the picked story folders join the sparse checkout below
+      - name: Checkout videos branch (indexes)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse --branch videos \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+          git -C site sparse-checkout set --no-cone '/*.json' '/compilations/'
+          ls site
+
+      - name: Pick the week's stories (ranked by the story channel's views)
+        id: pick
+        run: |
+          python main/pipeline/compile_week.py pick --root site --out work/pick.json --dirs work/dirs.txt \
+            --days "${DAYS:-7}" --max "${MAX_VIDEOS:-10}" --min "${MIN_VIDEOS:-4}" --sources "${SOURCES:-folk,mythology}" --group story
+        env:
+          DAYS: ${{ inputs.days }}
+          MAX_VIDEOS: ${{ inputs.max_videos }}
+          MIN_VIDEOS: ${{ inputs.min_videos }}
+          SOURCES: ${{ inputs.sources }}
+          # named secrets only, never the whole secrets context (same block as maintain.yml, YouTube part)
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_FOR: ${{ secrets.YT_FOR }}
+          YT_ACCOUNTS_JSON: ${{ secrets.YT_ACCOUNTS_JSON }}
+          YT_USER1_REFRESH_TOKEN: ${{ secrets.YT_USER1_REFRESH_TOKEN }}
+          YT_USER1_CLIENT_ID: ${{ secrets.YT_USER1_CLIENT_ID }}
+          YT_USER1_CLIENT_SECRET: ${{ secrets.YT_USER1_CLIENT_SECRET }}
+          YT_USER1_FOR: ${{ secrets.YT_USER1_FOR }}
+          YT_USER1_NAME: ${{ secrets.YT_USER1_NAME }}
+          YT_USER2_REFRESH_TOKEN: ${{ secrets.YT_USER2_REFRESH_TOKEN }}
+          YT_USER2_CLIENT_ID: ${{ secrets.YT_USER2_CLIENT_ID }}
+          YT_USER2_CLIENT_SECRET: ${{ secrets.YT_USER2_CLIENT_SECRET }}
+          YT_USER2_FOR: ${{ secrets.YT_USER2_FOR }}
+          YT_USER2_NAME: ${{ secrets.YT_USER2_NAME }}
+          YT_USER3_REFRESH_TOKEN: ${{ secrets.YT_USER3_REFRESH_TOKEN }}
+          YT_USER3_CLIENT_ID: ${{ secrets.YT_USER3_CLIENT_ID }}
+          YT_USER3_CLIENT_SECRET: ${{ secrets.YT_USER3_CLIENT_SECRET }}
+          YT_USER3_FOR: ${{ secrets.YT_USER3_FOR }}
+          YT_USER3_NAME: ${{ secrets.YT_USER3_NAME }}
+          YT_USER4_REFRESH_TOKEN: ${{ secrets.YT_USER4_REFRESH_TOKEN }}
+          YT_USER4_CLIENT_ID: ${{ secrets.YT_USER4_CLIENT_ID }}
+          YT_USER4_CLIENT_SECRET: ${{ secrets.YT_USER4_CLIENT_SECRET }}
+          YT_USER4_FOR: ${{ secrets.YT_USER4_FOR }}
+          YT_USER4_NAME: ${{ secrets.YT_USER4_NAME }}
+          YT_USER5_REFRESH_TOKEN: ${{ secrets.YT_USER5_REFRESH_TOKEN }}
+          YT_USER5_CLIENT_ID: ${{ secrets.YT_USER5_CLIENT_ID }}
+          YT_USER5_CLIENT_SECRET: ${{ secrets.YT_USER5_CLIENT_SECRET }}
+          YT_USER5_FOR: ${{ secrets.YT_USER5_FOR }}
+          YT_USER5_NAME: ${{ secrets.YT_USER5_NAME }}
+
+      - name: Fetch the picked story folders
+        if: steps.pick.outputs.go == 'true'
+        run: |
+          git -C site sparse-checkout set --no-cone '/*.json' '/compilations/' $(sed 's#^#/#; s#$#/#' work/dirs.txt)
+          du -sh site/videos site/mythology 2>/dev/null || true
+
+      - name: Build the compilation (ffmpeg) + thumbnail + meta
+        id: build
+        if: steps.pick.outputs.go == 'true'
+        run: python main/pipeline/compile_week.py build --pick work/pick.json --root site --out final --work work/segments
+
+      - name: Upload bundle for the upload job
+        if: steps.pick.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: compilation-final
+          retention-days: 14
+          path: |
+            final/compilation.mp4
+            final/thumb.jpg
+            final/meta.json
+
+      - name: Publish meta + thumbnail to the videos branch (the MP4 stays in the artifact)
+        if: steps.pick.outputs.go == 'true'
+        run: |
+          python main/pipeline/compile_week.py publish --root site --src final --pick work/pick.json --run "${{ github.run_number }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" --artifact compilation-final
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A compilations compilations.json
+          git commit -m "compilation: ${{ steps.pick.outputs.slug }} (run ${{ github.run_number }})"
+          # another workflow may have published to the videos branch meanwhile
+          ok=0
+          for i in 1 2 3; do
+            if timeout 120 git push origin videos; then ok=1; break; fi
+            git pull --rebase origin videos || true; sleep 5
+          done
+          test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
+
+      - name: No compilation this week
+        if: steps.pick.outputs.go != 'true'
+        run: |
+          echo "::notice::no compilation: ${{ steps.pick.outputs.reason || 'not enough stories' }}"
+
+  # YouTube only, as a regular video, to the accounts allowed for group "story" (YT_USERn_FOR). The MP4 comes from the
+  # run artifact, so a by-hand re-upload later needs this run's artifact (14 days) - re-run the workflow instead.
+  upload:
+    name: Upload to YouTube
+    needs: build
+    if: ${{ needs.build.outputs.go == 'true' && inputs.upload != 'off' }}
+    uses: ./.github/workflows/upload-video.yml
+    secrets: inherit
+    with:
+      artifact: compilation-final
+      folder: ${{ format('compilations/{0}-{1}', needs.build.outputs.slug, github.run_number) }}
+      video: compilation.mp4
+      group: story
+      platforms: youtube
+      yt_kind: video
+      series: none
+      upload: ${{ inputs.upload || 'auto' }}
+      yt_privacy: ${{ inputs.yt_privacy || 'public' }}
+
+  report:
+    name: Report
+    needs: [build, upload]
+    # a skipped week (go=false) is not a failure; a failed build (go empty) is
+    if: ${{ !cancelled() && needs.build.outputs.go != 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/actions/report-failure }
+      - uses: ./.github/actions/report-failure
+        with:
+          workflow: Generate - Weekly compilation (folk tales)
+          status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+          detail: ${{ needs.build.result == 'failure' && 'build' || needs.upload.result == 'failure' && 'upload' || '' }}

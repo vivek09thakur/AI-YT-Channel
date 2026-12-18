@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from publish import CARD, PAGE, _links, fmt_dur  # noqa: E402  templates only; publish.py is not modified
 
 # folders whose index entries survive the prune (marked pruned); videos/ is handled by the folk-art logic below
-MEDIA_DIRS = ('nlm', 'mythology', 'explainer', 'facts', 'stickman')
+MEDIA_DIRS = ('nlm', 'mythology', 'explainer', 'facts', 'stickman', 'compilations')
 # path -> date first seen, written on the branch so dating survives the weekly history rewrite (see Dates)
 MANIFEST = '.first-seen.json'
 
