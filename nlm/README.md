@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-18 | physics | **Why do bridges have gaps in the road?** | 1:03 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-bridges-have-gaps-between-their-road-29/reel.mp4) (5 MB) | [#29](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50267275910) |
 | 2026-12-18 | ben10 | **Why does the Omnitrix give Ben the wrong alien?** | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-ben-keeps-getting-the-wrong-alien-fr-26/reel.mp4) (5 MB) | [#26](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50203567990) |
 | 2026-12-17 | physics | **Why do boomerangs come back when thrown?** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-boomerang-comes-back-when-thrown-21/reel.mp4) (5 MB) | [#21](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50023545984) |
 | 2026-12-17 | pokemon | **Why did Ash's Pikachu refuse to evolve into Raichu?** | 1:11 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-ash-s-pikachu-refuses-to-evolve-into-18/reel.mp4) (6 MB) | [#18](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49953144423) |
