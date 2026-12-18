@@ -1,5 +1,19 @@
 [
  {
+  "dir": "explainer/why-does-a-mirror-flip-left-and-right-but-not-up-a-short-15",
+  "slug": "why-does-a-mirror-flip-left-and-right-but-not-up-a-short",
+  "run": "15",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50238288512",
+  "title": "Why does a mirror flip left and right?",
+  "topic": "Why Does a Mirror Flip Left and Right but Not Up and Down?",
+  "genre": "science",
+  "format": "short",
+  "duration": 46.154,
+  "voice": "en-US-ChristopherNeural",
+  "date": "2026-12-18",
+  "bytes": 7277137
+ },
+ {
   "dir": "explainer/why-does-captain-america-s-shield-bounce-instead-o-short-10",
   "slug": "why-does-captain-america-s-shield-bounce-instead-o-short",
   "run": "10",
