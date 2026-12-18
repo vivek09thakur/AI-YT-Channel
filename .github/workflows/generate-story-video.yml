@@ -70,10 +70,10 @@ on:
         default: public
         options: [public, unlisted, private]
       cta:
-        description: 'Closing line appended to the captions'
+        description: 'Subscribe line: spoken as the last paragraph of the script (unless the script already asks), appended to the captions and to the owner comment'
         required: false
         type: string
-        default: 'Subscribe for more folk tales from Indian mythology.'
+        default: 'Subscribe for a new story every day.'
       auto:
         description: 'Behave like a scheduled slot (daily target + due-time guard applies). Set by the external trigger; leave off for a real manual run'
         required: false
@@ -99,7 +99,7 @@ env:
   PROVIDER: ${{ inputs.provider || 'auto' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
   YT_PRIVACY: ${{ inputs.yt_privacy || 'public' }}
-  CTA_LINE: ${{ inputs.cta || 'Subscribe for more folk tales from Indian mythology.' }}
+  CTA_LINE: ${{ inputs.cta || 'Subscribe for a new story every day.' }}
 
 jobs:
   # Daily target: a scheduled slot only does work while a video that is due by now (DUE_UTC, at most DAILY_TARGET a
@@ -314,6 +314,12 @@ jobs:
           elif [ -n "$SCRIPT_FILE" ]; then cp "$SCRIPT_FILE" work/script.txt
           else printf '%s\n' "$SCRIPT_INPUT" > work/script.txt; fi
           test -s work/script.txt || { echo "::error::no script: give script / script_file, or leave topic AND script empty for auto mode"; exit 1; }
+          # spoken subscribe line as the last paragraph (its own scene), unless the script already asks for it:
+          # the channel converts 0.13 % of viewers to subscribers, and a spoken ask is the one lever a Short has
+          if [ -n "$CTA_LINE" ] && ! grep -qiE 'subscribe|follow (us|the channel)' work/script.txt; then
+            printf '%s\n\n%s\n' "$(cat work/script.txt)" "$CTA_LINE" > work/script.cta && mv work/script.cta work/script.txt
+            echo "added the spoken CTA: $CTA_LINE"
+          fi
           wc -w work/script.txt
         env:
           SCRIPT_INPUT: ${{ inputs.script }}

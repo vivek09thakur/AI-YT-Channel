@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """Upload a video to YouTube (Data API v3) using a long-lived OAuth refresh token.
 
-usage: upload_youtube.py --video final/reel.mp4 --meta final/meta.json [--privacy public|unlisted|private] [--kind short|video] --out yt.json
+usage: upload_youtube.py --video final/reel.mp4 --meta final/meta.json [--privacy public|unlisted|private] [--kind short|video]
+                         [--series "Indian Folk Tales"] [--no-comment] --out yt.json
 
 --kind short (default) adds #Shorts to the title; --kind video is a normal landscape upload (no #Shorts, youtu.be link).
+--series adds " | <series>" to the title when it still fits (so a channel's videos read as one series on the channel page,
+search and suggested); it is dropped, never truncated, when the title would pass the 100-character limit.
+
+After the upload the channel posts one comment on its own video: meta.json "comment" (a question the generators ask the
+LLM for) or a stock question (COMMENT_FALLBACK). A question in the first comment gets replies, and replies are the
+engagement signal YouTube rewards; it is also the one place to ask for the subscribe without taking narration time.
+Posting needs the youtube.force-ssl scope: a token minted without it gets a 403, which is only a warning here (the upload
+is done), with the re-mint hint. --no-comment skips it.
 
 env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN  (mint the refresh token once with yt_get_refresh_token.py)
 deps: pip install google-api-python-client google-auth
 
-Title / description / tags come from meta.json (title, caption_youtube, hashtags). Writes {"id", "url"} to --out.
+Title / description / tags come from meta.json (title, caption_youtube, hashtags). Writes {"id", "url", "comment"} to --out.
 Note: YouTube forces videos uploaded by an UNVERIFIED Google Cloud OAuth app to private; see dashboard/content/docs/notebooklm.md.
 """
 import argparse, json, os, re, sys, time
@@ -19,9 +28,15 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
-SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube']
+# what yt_get_refresh_token.py / renew_secrets.py ask for. Not passed to Credentials: a refresh that asks for a scope the
+# token was not minted with is refused (invalid_scope), and older tokens lack youtube.force-ssl (comments) - the upload
+# must still work with them, so the missing scope is found out at the comment call instead.
+SCOPES = ['https://www.googleapis.com/auth/youtube.upload', 'https://www.googleapis.com/auth/youtube',
+          'https://www.googleapis.com/auth/youtube.force-ssl']
 CATEGORY_EDUCATION = '27'
 CATEGORIES = {'education': '27', 'entertainment': '24', 'film': '1', 'people': '22'}
+COMMENT_FALLBACK = 'Which one should we cover next? Tell us below, and subscribe so you do not miss it.'
+TITLE_MAX = 100
 
 
 def creds_from_env():
@@ -29,7 +44,50 @@ def creds_from_env():
     if missing:
         sys.exit(f'::error::missing env {", ".join(missing)}')
     return Credentials(None, refresh_token=os.environ['YT_REFRESH_TOKEN'], token_uri='https://oauth2.googleapis.com/token',
-                       client_id=os.environ['YT_CLIENT_ID'], client_secret=os.environ['YT_CLIENT_SECRET'], scopes=SCOPES)
+                       client_id=os.environ['YT_CLIENT_ID'], client_secret=os.environ['YT_CLIENT_SECRET'])
+
+
+def make_title(title, kind, series=''):
+    """'<title> | <series> #Shorts' within 100 characters: the series tag only when it fits, #Shorts (Shorts only) when the
+    rest leaves room for it. A title that already carries #shorts or the series is left alone."""
+    title = ' '.join(str(title).split())[:TITLE_MAX]
+    tail = ' #Shorts' if kind == 'short' and '#shorts' not in title.lower() else ''
+    series = ' '.join(str(series or '').split())
+    if series and series.lower() not in title.lower() and len(title) + 3 + len(series) + len(tail) <= TITLE_MAX:
+        title = f'{title} | {series}'
+    if tail and len(title) + len(tail) <= TITLE_MAX:
+        title += tail
+    return title
+
+
+def post_comment(yt, vid, text):
+    """One top-level comment by the channel on its own video. Returns the comment id, '' when it could not be posted."""
+    text = ' '.join(str(text or '').split())[:9000]
+    if not text:
+        return ''
+    body = {'snippet': {'videoId': vid, 'topLevelComment': {'snippet': {'textOriginal': text}}}}
+    for attempt in range(3):
+        try:
+            resp = yt.commentThreads().insert(part='snippet', body=body).execute()
+            print(f'comment posted: {text[:80]}')
+            return resp.get('id', '')
+        except HttpError as e:
+            detail = ''
+            try:
+                detail = json.loads(e.content.decode('utf-8', 'replace'))['error']['errors'][0].get('reason', '')
+            except (ValueError, KeyError, IndexError, AttributeError):
+                pass
+            if e.resp.status == 403 and detail in ('insufficientPermissions', 'forbidden', 'ACCESS_TOKEN_SCOPE_INSUFFICIENT'):
+                print('::warning::comment not posted: the refresh token lacks the youtube.force-ssl scope. Re-mint it '
+                      '(python pipeline/renew_secrets.py --only youtube --yt-user N) and the next upload will comment.')
+                return ''
+            if e.resp.status in (400, 404, 409, 500, 502, 503, 504) and attempt < 2:
+                # a just-uploaded video can take a few seconds to accept comments
+                time.sleep(15)
+                continue
+            print(f'::warning::comment not posted ({e.resp.status} {detail or e})')
+            return ''
+    return ''
 
 
 def main():
@@ -38,13 +96,13 @@ def main():
     ap.add_argument('--meta', required=True)
     ap.add_argument('--privacy', default='public', choices=['public', 'unlisted', 'private'])
     ap.add_argument('--kind', default='short', choices=['short', 'video'])
+    ap.add_argument('--series', default='', help='series tag appended to the title as " | <series>" when it fits')
+    ap.add_argument('--no-comment', action='store_true', help='do not post the owner comment after the upload')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
 
     meta = json.loads(Path(a.meta).read_text(encoding='utf-8'))
-    title = (meta.get('title') or meta.get('topic') or 'Short')[:100]
-    if a.kind == 'short' and '#shorts' not in title.lower() and len(title) <= 92:
-        title += ' #Shorts'
+    title = make_title(meta.get('title') or meta.get('topic') or 'Short', a.kind, a.series)
     description = (meta.get('caption_youtube') or meta.get('description') or '')
     if a.kind == 'video':
         description = re.sub(r'(?i)\s*#shorts\b', '', description).strip()
@@ -90,7 +148,9 @@ def main():
         except HttpError as e:
             print(f'::warning::thumbnail not set ({e.resp.status}) - custom thumbnails need a phone-verified channel')
 
-    Path(a.out).write_text(json.dumps({'id': vid, 'url': url, 'privacy': a.privacy}), encoding='utf-8')
+    comment_id = '' if a.no_comment else post_comment(yt, vid, meta.get('comment') or COMMENT_FALLBACK)
+
+    Path(a.out).write_text(json.dumps({'id': vid, 'url': url, 'privacy': a.privacy, 'title': title, 'comment': comment_id}), encoding='utf-8')
 
 
 if __name__ == '__main__':

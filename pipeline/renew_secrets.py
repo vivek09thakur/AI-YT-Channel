@@ -50,6 +50,7 @@ YT_DIR = Path.home() / '.ai-yt-channel' / 'youtube'  # userN.json = client id + 
 YT_SCOPES = [
     'https://www.googleapis.com/auth/youtube.upload',
     'https://www.googleapis.com/auth/youtube',
+    'https://www.googleapis.com/auth/youtube.force-ssl',   # the channel's comment under its own upload
     'https://www.googleapis.com/auth/yt-analytics.readonly',
     'https://www.googleapis.com/auth/yt-analytics-monetary.readonly',
 ]

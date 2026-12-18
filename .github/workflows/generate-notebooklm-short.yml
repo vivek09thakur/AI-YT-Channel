@@ -443,7 +443,7 @@ jobs:
 
       - name: Title + description (ask NotebookLM)
         run: |
-          notebooklm ask --json "Return ONLY a JSON object with keys title (catchy YouTube Shorts title phrased as a Why or How question, max 60 characters, Title Case: capitalise every word except short joining words like a, of, on, the, e.g. Why Does Ice Float on Water?), description (2 sentences explaining what the viewer will learn, followed by this exact sentence: 'Subscribe and follow us for more.') and hashtags (array of 12 lowercase single-word tags without #, most relevant first)." > ask.json \
+          notebooklm ask --json "Return ONLY a JSON object with keys title (catchy YouTube Shorts title phrased as a Why or How question, max 60 characters, Title Case: capitalise every word except short joining words like a, of, on, the, e.g. Why Does Ice Float on Water?), description (2 sentences explaining what the viewer will learn, followed by this exact sentence: 'Subscribe and follow us for more.'), hashtags (array of 12 lowercase single-word tags without #, most relevant first) and comment (one question to the viewers about this topic that invites a guess or an opinion, under 140 characters, no hashtags, no emojis)." > ask.json \
             || echo '{}' > ask.json
 
       - name: Re-frame 16:9 to 9:16 (whiteboard panel + hook question)

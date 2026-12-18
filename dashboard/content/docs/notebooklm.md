@@ -155,7 +155,7 @@ One small Google Cloud project per channel, in **Personal mode**: its tokens nev
   python pipeline/renew_secrets.py --only youtube --yt-user 1 --client-id ID --client-secret SECRET
   ```
 
-- A browser opens, log in with the same channel account, allow. The script names the channel it got a token for, pushes `YT_USER1_CLIENT_ID`, `YT_USER1_CLIENT_SECRET` and `YT_USER1_REFRESH_TOKEN`, and keeps the client in `~/.ai-yt-channel/youtube/user1.json`, so a later renewal is just `--only youtube --yt-user 1`. To paste the values by hand instead add `--out secrets.env`, or print only the token with `python pipeline/notebooklm/yt_get_refresh_token.py --client-id ID --client-secret SECRET`. The same token covers upload, thumbnails and YouTube Analytics (read-only).
+- A browser opens, log in with the same channel account, allow. The script names the channel it got a token for, pushes `YT_USER1_CLIENT_ID`, `YT_USER1_CLIENT_SECRET` and `YT_USER1_REFRESH_TOKEN`, and keeps the client in `~/.ai-yt-channel/youtube/user1.json`, so a later renewal is just `--only youtube --yt-user 1`. To paste the values by hand instead add `--out secrets.env`, or print only the token with `python pipeline/notebooklm/yt_get_refresh_token.py --client-id ID --client-secret SECRET`. The same token covers upload, thumbnails, the channel's own comment under each upload (`youtube.force-ssl`; tokens minted before 19 Dec 2026 lack this one scope, so re-mint once to get the comments) and YouTube Analytics (read-only).
 
 | Secret | Value |
 |---|---|

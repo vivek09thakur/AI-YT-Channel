@@ -28,6 +28,8 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'pipeline'))
 import dedupe, feedback, social, speech  # noqa: E402
 from social import title_case  # noqa: E402
+sys.path.insert(0, str(REPO / 'pipeline' / 'notebooklm'))
+from make_meta import owner_comment  # noqa: E402
 
 SKILL = REPO / '.github' / 'skills' / 'video-skill'
 ENDPOINT = os.environ.get('META_AI_ENDPOINT', 'http://127.0.0.1:8011/v1').rstrip('/') + '/chat/completions'
@@ -173,6 +175,7 @@ Phase 1.5: write the full word-for-word narration script as a JSON object with t
   "title": "catchy title phrased as a Why or How question, max 60 characters, Title Case (capitalise every word except short joining words like a, of, on, the), e.g. Why Does Ice Float on Water?",
   "one_liner": "the caption under the post: 5 to 6 words that tease the answer, no hashtags, no emoji",
   "hashtags": ["10 to 12 hashtags specific to this topic, lowercase, no spaces"],
+  "comment": "one question to the viewers about this topic that invites a guess or an opinion, under 140 characters, no hashtags, no emoji",
   "core_message": "one sentence",
   "narrative_strategy": "one or two sentences",
   "scenes": [
@@ -674,6 +677,7 @@ def write_meta(out, topic, script, timing, fmt, voice, genre='science'):
     line = social.one_liner(script.get('one_liner'), script['title'])
     topic_tags = social.tags(script.get('hashtags')) or social.topic_tags(topic)
     meta = {'title': script['title'][:100], 'topic': topic, 'genre': genre, **social.captions(line, topic_tags, social.niche_of(genre), kind=fmt), 'summary': script['core_message'].strip(),
+            'comment': owner_comment(script.get('comment'), CTA, 'What should we explain next? Tell us below.'),
             'category': 'education', 'format': fmt, 'duration': timing['total'], 'voice': voice, 'generator': 'explainer (video-skill + Meta AI)',
             'scenes': [{'id': s['id'], 'title': s['title'], 'narration': s['narration']} for s in script['scenes']]}
     (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')

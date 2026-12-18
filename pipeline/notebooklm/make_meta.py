@@ -3,11 +3,12 @@
 
 usage: make_meta.py --topic T --genre G --slug S --format short [--ask ask.json] [--sources sources.json] [--notebook ID] [--cta "..."] --out meta.json
 
-ask.json is the output of `notebooklm ask --json "<prompt asking for a JSON object with title/description/hashtags>"`.
+ask.json is the output of `notebooklm ask --json "<prompt asking for a JSON object with title/description/hashtags/comment>"`.
 Everything is best effort: missing or unparsable inputs fall back to the topic text.
 Also writes caption_youtube.txt / caption_instagram.txt next to --out (description + CTA + hashtags, platform limits applied).
 The hashtags are NotebookLM's own tags for the topic followed by the genre's trending tags (pipeline/social.py): 15 on
-YouTube (more and YouTube ignores all of them), 30 on Instagram.
+YouTube (more and YouTube ignores all of them), 30 on Instagram. `comment` (NotebookLM's question to the viewers + the
+CTA, or a stock question) is what upload_youtube.py posts as the channel's first comment under the video.
 """
 import argparse, json, re, sys
 from pathlib import Path
@@ -94,6 +95,7 @@ def main():
     meta = {'title': title, 'topic': a.topic, 'genre': a.genre, 'slug': a.slug, 'format': a.format,
             'description': description, 'hashtags': ig_tags, 'cta': cta,
             'caption_youtube': caption_youtube, 'caption_instagram': caption_instagram,
+            'comment': owner_comment(ans.get('comment'), cta, 'What should we explain next? Tell us below.'),
             'notebook_id': a.notebook, 'sources': sources, 'generator': 'notebooklm video overview'}
     out = Path(a.out)
     out.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
@@ -125,6 +127,17 @@ def build_caption(description, cta, tags, limit):
         parts[-1] = ' '.join(all_tags)
         text = '\n\n'.join(p for p in parts if p)
     return text[:limit]
+
+
+def owner_comment(question, cta, fallback):
+    """The channel's first comment under its own video: the LLM's question to the viewers (or `fallback`) plus the CTA.
+    A question gets replies, the engagement YouTube ranks on; the CTA asks for the subscribe outside the narration."""
+    q = ' '.join(str(question or '').split()).strip()
+    if not q or len(q) > 220 or '#' in q:
+        q = fallback
+    q = q.rstrip() if q.rstrip().endswith(('?', '.', '!')) else q.rstrip() + '?'
+    cta = ' '.join(str(cta or '').split())
+    return f'{q} {cta}'.strip() if cta and 'subscrib' not in q.lower() else q
 
 
 if __name__ == '__main__':

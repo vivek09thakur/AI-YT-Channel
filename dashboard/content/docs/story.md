@@ -29,6 +29,9 @@ stories/<slug>/     generated: story.py meta.json phrases.json narration.json sh
    The workflow runs the same check against the index right after the slug is known (before any TTS / render minutes are
    spent, also for a hand-given topic) and once more against a fresh index just before publishing, so a story that is
    already on the channel is never posted twice; the run fails with `already on the channel: ...` and nothing is uploaded.
+   The workflow then adds the `cta` line (default `Subscribe for a new story every day.`) as the last paragraph of the
+   script, its own short closing scene, unless the script already asks for the subscribe: the channel turned 0.13 % of
+   its viewers into subscribers, and a spoken ask is the one lever a Short has for that.
 1. `tts.py` narration -> `phrases.py` splits it into <= 9-word phrases with frame timings -> `work/phrases.json`
 2. `generate_folk.py` sends `prompt/CONTRACT_FOLK.md` + the example + the phrase brief to the LLM, parses `story.py`/`meta.json`,
    runs `check_story.py` and feeds the problems back (3 attempts, provider fallback via `generate_story.call_with_fallback`).
@@ -39,10 +42,11 @@ stories/<slug>/     generated: story.py meta.json phrases.json narration.json sh
    (`narasimha` not `bhairava`, `garuda` not `warrior`), so animal-headed gods get their real faces; the rules live in
    `engine/folk2d/cast.py` (`CANON`, `STRICT`, `SATISFIES`).
 4. `render_folk.py --aspect shorts` (the workflow; `landscape` works locally): all frames on all cores -> stems -> mix -> `-14 LUFS` -> H.264 mp4 -> QA.
-5. `captions.py` adds `description`, `hashtags`, `caption_youtube`, `caption_instagram` to `meta.json` (LLM, falls back to the story
+5. `captions.py` adds `description`, `hashtags`, `caption_youtube`, `caption_instagram` and `comment` to `meta.json` (LLM, falls back to the story
    description; the story's own tags first, then the folk-tale trending set from `pipeline/social.py`: `#shorts` + 14 on YouTube,
-   `#reels` + 29 on Instagram). The workflow then publishes to the `videos` branch and calls `upload-video.yml` with group `story`:
-   `shorts.mp4` -> YouTube Short + Instagram Reel, the same file to every account whose
+   `#reels` + 29 on Instagram; `comment` is one question to the viewers about the story plus the `cta` line, which the
+   uploader posts as the channel's first comment under the video). The workflow then publishes to the `videos` branch and calls `upload-video.yml` with group `story`:
+   `shorts.mp4` -> YouTube Short (title + ` | Indian Folk Tales #Shorts`, see [series tag](/docs#series-tag-and-owner-comment)) + Instagram Reel, the same file to every account whose
    `YT_USERn_FOR` / `IG_USERn_FOR` secret contains `story` (today: YT_USER1 IExplainHinduism, IG_USER2 Pauranik Katha;
    see [NotebookLM short, section 4](/docs/notebooklm#4-more-accounts)). The run page shows one `youtube / userN` / `instagram / userN` job per target.
 

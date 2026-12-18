@@ -3,11 +3,12 @@
 
 usage: captions.py --meta final/meta.json [--script work/script.txt] [--topic T] [--cta "..."] [--provider auto --model ...]
 
-Asks the LLM (same fallback chain as the story writer) for a YouTube description + hashtags from the narration;
-falls back to the meta.json description / topic words when no LLM answers. The story's own tags come first, then the
---niche trending list (pipeline/social.py): 15 hashtags on YouTube, 30 on Instagram. Writes into meta.json:
-  description, hashtags, cta, caption_youtube, caption_instagram, slug, format
-and caption_youtube.txt / caption_instagram.txt next to it. Never fails the run.
+Asks the LLM (same fallback chain as the story writer) for a YouTube description + hashtags + a comment question from
+the narration; falls back to the meta.json description / topic words when no LLM answers. The story's own tags come
+first, then the --niche trending list (pipeline/social.py): 15 hashtags on YouTube, 30 on Instagram. Writes into meta.json:
+  description, hashtags, cta, caption_youtube, caption_instagram, comment, slug, format
+and caption_youtube.txt / caption_instagram.txt next to it. `comment` (the question + the CTA) is what upload_youtube.py
+posts as the channel's first comment under the video. Never fails the run.
 """
 import argparse, json, re, sys
 from pathlib import Path
@@ -16,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / 'notebooklm'))
 import social  # noqa: E402
-from make_meta import build_caption, parse_answer  # noqa: E402
+from make_meta import build_caption, owner_comment, parse_answer  # noqa: E402
 
 SYSTEM = 'You write YouTube metadata. Reply with ONE JSON object only, no markdown.'
 PROMPT = '''Title: {title}
@@ -24,7 +25,8 @@ Narration:
 {script}
 
 Return JSON: {{"description": "<2-3 sentence hook for the video description, no hashtags, no emojis>",
-"hashtags": ["<8-12 lowercase hashtags about this video, its subject and its characters, each starting with #>"]}}'''
+"hashtags": ["<8-12 lowercase hashtags about this video, its subject and its characters, each starting with #>"],
+"comment": "<one question to the viewers about this story that invites an opinion or a guess (who was right, what they would have done, which detail surprised them), under 140 characters, plain words, no hashtags, no emojis>"}}'''
 
 
 def ask_llm(provider, model, title, script):
@@ -79,6 +81,7 @@ def main():
         'format': meta.get('format', 'story'), 'description': description, 'hashtags': ig_tags, 'cta': cta,
         'caption_youtube': build_caption(description, cta, yt_tags, limit=4900),
         'caption_instagram': build_caption(description, cta, ig_tags, limit=2100),
+        'comment': owner_comment(ans.get('comment'), cta, 'Which story should we tell next? Tell us below.'),
     })
     out.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
     (out.parent / 'caption_youtube.txt').write_text(meta['caption_youtube'] + '\n', encoding='utf-8')

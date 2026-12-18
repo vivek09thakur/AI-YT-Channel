@@ -142,6 +142,14 @@ Actions > **Upload - YouTube / Instagram** > Run workflow re-posts a video that 
 | platforms | `youtube,instagram` | or `youtube` / `instagram` |
 | yt_kind | `auto` | `auto` decides by the video's orientation (portrait = Short); `short` adds #Shorts; `video` only for an old 16:9 file |
 | yt_privacy | `public` | `public`, `unlisted`, `private`; a channel's `YT_USERn_PRIVACY` secret (or `privacy` in `YT_ACCOUNTS_JSON`) overrides this |
+| series | empty | series tag for the YouTube title; empty = the group's default, `none` = no tag (see below) |
+
+### Series tag and owner comment
+
+Two things every YouTube upload does for the subscribe count, both in `pipeline/notebooklm/upload_youtube.py`:
+
+- **Series tag.** The title gets ` | <series>` when it still fits in YouTube's 100 characters together with ` #Shorts` (otherwise the tag is dropped, never the title): group `story` -> `Indian Folk Tales`, group `nlm` -> `Explained in 60 Seconds`, stickman none. On the channel page, in search and under suggested videos the uploads then read as one series instead of unrelated clips. The `series` input of the upload workflow overrides it (`none` turns it off).
+- **Owner comment.** Right after the upload the channel posts one comment under its own video: the question the generator asked its LLM for (`comment` in `meta.json`: the folk story's `captions.py`, the fact video's script, the NotebookLM title step), or a stock "What should we cover next?", followed by the workflow's CTA line. A question in the first comment gets replies, which is the engagement YouTube ranks on, and asks for the subscribe without taking narration time. Posting needs the `youtube.force-ssl` scope; a refresh token minted before 19 Dec 2026 lacks it and the upload log shows a warning (`comment not posted: the refresh token lacks the youtube.force-ssl scope`) while the upload itself is unaffected. Re-mint once per channel with `python pipeline/renew_secrets.py --only youtube --yt-user n` and the next upload comments. The run summary shows the final title and whether the comment went up.
 
 So "stickman + youtube" = every eligible YouTube channel: the one whose `YT_USERn_FOR` lists `stickman`, plus any channel with `_FOR` unset or `all`. For an artifact-only NotebookLM test set both `publish=false` and `upload=off`; `publish=false` alone still uploads.
 

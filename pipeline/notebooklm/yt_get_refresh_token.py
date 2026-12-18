@@ -10,8 +10,9 @@
 4. store the printed refresh token + the client id/secret as repo secrets YT_USERn_REFRESH_TOKEN, YT_USERn_CLIENT_ID, YT_USERn_CLIENT_SECRET
    (one Personal-mode project per channel: it only authorises the account that created it)
 
-Scopes requested: upload + manage (thumbnails) + YouTube Analytics read-only, so the same refresh token also works
-for analytics scripts. Enable "YouTube Analytics API" in the project too, or drop the yt-analytics scopes below.
+Scopes requested: upload + manage (thumbnails) + force-ssl (the channel's comment under its own video) + YouTube Analytics
+read-only, so the same refresh token also works for analytics scripts. Enable "YouTube Analytics API" in the project too,
+or drop the yt-analytics scopes below.
 
 A classic External project left in "Testing" gives refresh tokens that expire after 7 days, and Google's console has
 refused "Publish app" for personal apps since Oct 2026; an External project cannot be switched to Personal mode.
@@ -23,6 +24,7 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 SCOPES = [
     'https://www.googleapis.com/auth/youtube.upload',
     'https://www.googleapis.com/auth/youtube',
+    'https://www.googleapis.com/auth/youtube.force-ssl',
     'https://www.googleapis.com/auth/yt-analytics.readonly',
     'https://www.googleapis.com/auth/yt-analytics-monetary.readonly',
 ]
