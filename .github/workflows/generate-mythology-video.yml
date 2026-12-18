@@ -10,7 +10,7 @@ name: Generate - Mythology video (Meta AI)
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
 # Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
-# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Scheduled once a day (evening slot, after the two
+# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Scheduled once a day (midday slot, between the two
 # folk-art stories): the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
 # branch, guided by the audience notes the Maintain workflow writes (notes/story.md).
 #
@@ -48,13 +48,15 @@ on:
         type: boolean
         default: false
   schedule:
-    # One mythology short a day, due 7:00 pm IST: the story channel's 3rd upload, after the 7:30 am / 3:30 pm folk-art Shorts.
-    # GitHub drops cron slots now and then, so the slot is retried every 30 minutes until 8:37 pm; the guard job lets a
-    # retry work only while today's video is still missing. Cron times are UTC (IST minus 5:30). The dashboard's
-    # /api/trigger starts the same run every 15 min, 7 to 9 pm, when this cron does not.
-    - cron: '37 13 * * *'   # 7:07 pm IST, first try
-    - cron: '7,37 14 * * *'   # 7:37 and 8:07 pm IST
-    - cron: '7 15 * * *'   # 8:37 pm IST, last try
+    # One mythology short a day, due 12:30 pm IST: the story channel's midday upload, between the 7:30 am and 3:30 pm
+    # folk-art Shorts. It used to be the 7 pm third upload: every Meta AI short posted after 4:30 pm IST (6 of 6, 11-15 Dec)
+    # stayed under 20 views while the ones posted 12:30-3:50 pm (4 of 4) got 340-980, so the slot moved to midday on 18 Dec.
+    # GitHub drops cron slots now and then, so the slot is retried every 30 minutes until 2:22 pm; the guard job lets a
+    # retry work only while today's video is still missing. Cron times are UTC (IST minus 5:30), on :22 / :52 so the
+    # pushes stay clear of the fact video (:07 / :37) and the story slots (:17 / :47). The dashboard's /api/trigger
+    # starts the same run every 15 min, 12:30 to 2:30 pm, when this cron does not.
+    - cron: '22,52 7 * * *'   # 12:52 and 1:22 pm IST, first tries
+    - cron: '22,52 8 * * *'   # 1:52 and 2:22 pm IST, last tries
 
 concurrency:
   group: mythology-video
@@ -68,7 +70,7 @@ permissions:
 env:
   PYTHONUNBUFFERED: '1'
   DAILY_TARGET: '1'   # scheduled videos per day (guard job)
-  DUE_UTC: '13:30'   # when the day's video is due (7:00 pm IST); guard job
+  DUE_UTC: '07:00'   # when the day's video is due (12:30 pm IST); guard job
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 

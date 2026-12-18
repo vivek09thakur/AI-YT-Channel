@@ -42,8 +42,10 @@ function every30(from: string, to: string): string[] {
 
 // Two videos a day per guarded workflow: one in the morning (7 to 11 am IST), one in the afternoon (3 to 6 pm IST). They are due
 // 30 minutes apart so their runs and their pushes to the videos branch do not pile up. The two Meta AI workflows add one video
-// each (fact due 11:30 am, mythology due 7:00 pm IST) with their own 30-minute retry slots, guard job and trigger window; a fact
-// video still missing after 1:30 pm is retried through the afternoon window on :22 / :52, clear of the other two.
+// each (fact due 11:30 am, mythology due 12:30 pm IST) with their own 30-minute retry slots, guard job and trigger window; a fact
+// video still missing after 1:30 pm is retried through the afternoon window on :22 / :52, clear of the other two, and the
+// mythology slots sit on :22 / :52 as well (12:52 to 2:22 pm). Mythology moved from 7 pm on 18 Dec: evening uploads, the
+// channel's third of the day, got no Shorts-feed distribution (under 20 views) while midday ones did.
 export const WORKFLOWS: WorkflowDef[] = [
   {
     id: "nlm",
@@ -105,9 +107,9 @@ export const WORKFLOWS: WorkflowDef[] = [
     subtitle: "Meta AI painted cutouts",
     file: "generate-mythology-video.yml",
     index: "mythology.json",
-    dueIST: ["19:00"],
-    slotsIST: every30("19:07", "20:37"),
-    windowsIST: [["19:00", "21:00"]],
+    dueIST: ["12:30"],
+    slotsIST: every30("12:52", "14:22"),
+    windowsIST: [["12:30", "14:30"]],
     target: 1,
     video: "final.mp4",
     needs: "Meta AI cookies",

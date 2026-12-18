@@ -53,7 +53,7 @@ slot sits on :17 / :47 and the workflow is tried every 30 minutes from 7:47 to 1
 dashboard's `/api/trigger` tries every 15 minutes in the same hours); a slot only runs while a story that is due by then is
 missing (`DUE_UTC`, at most `DAILY_TARGET` = 2 a day, from `videos.json` on the `videos` branch), so the retries keep going
 until the story is published, the second story is never made before its time and a third is never made. The story channel's
-third upload of the day, the 7:07 pm [Mythology video](/docs/mythology), is a separate workflow and does not count here.
+midday upload, the 12:30 pm [Mythology video](/docs/mythology), is a separate workflow and does not count here.
 
 ## Local use
 

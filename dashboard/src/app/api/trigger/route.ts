@@ -9,7 +9,7 @@ import { fmtClock } from "@/lib/time";
 
 // External trigger for the daily workflows, for when GitHub's own cron does not create scheduled runs.
 // Vercel's scheduler (the "schedules" entry in vercel.json) calls GET /api/trigger every 15 minutes during the
-// publishing windows (7 am to 1:30 pm, 3 to 6 pm and 7 to 9 pm IST),
+// publishing windows (7 am to 6 pm IST: 7 to 11 am, 11:30 am to 2:30 pm, 3 to 6 pm),
 // with "Authorization: Bearer <CRON_SECRET>"; any other scheduler can do the same with TRIGGER_SECRET. The route
 // works out which workflow is due right now and starts it with workflow_dispatch and auto=true, so the workflow's
 // guard job applies exactly as it does for a scheduled slot. Two things keep it working with nobody watching:

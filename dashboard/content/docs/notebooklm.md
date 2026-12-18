@@ -188,7 +188,7 @@ Each workflow uploads with a **group** name:
 | Generate - Story video (folk art) | `story` | `shorts.mp4` as YouTube Short + Instagram Reel (the only format the workflow renders) |
 | Generate - Stickman fact reel | `stickman` | `reel.mp4` as YouTube Short + Instagram Reel (2 a day) |
 | Generate - Fact video (Meta AI) | `nlm` | `final.mp4` as YouTube Short + Instagram Reel (one a day, due 11:30 am IST) |
-| Generate - Mythology video (Meta AI) | `story` | `final.mp4` as YouTube Short + Instagram Reel (one a day, due 7:00 pm IST) |
+| Generate - Mythology video (Meta AI) | `story` | `final.mp4` as YouTube Short + Instagram Reel (one a day, due 12:30 pm IST) |
 
 An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `story`, `stickman`, or a comma list). One run = one video = the same file to every account in that group; accounts never receive different videos. Current setup:
 
