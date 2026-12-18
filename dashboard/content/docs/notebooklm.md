@@ -2,10 +2,12 @@
 
 Twice a day (due 7:00 am and 3:00 pm IST, tried every 15 to 30 minutes until published, until 11:00 am / 6:00 pm) or by hand, this workflow:
 
-- asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`). Two lanes alternate: after a
-  science short comes a pop-culture one and the other way round. Science lane: physics, space and everyday
-  science get most slots (on this channel they got 10-50x the views), technology and ai at most one in five and never
-  when one of them went out in the last four. Pop-culture lane: a "why / how" question about Pokemon, Ben 10 or the MCU
+- asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`). Two lanes: science most of the
+  time, pop culture at most one short in four (only when the three newest published shorts were all science). Science
+  lane: physics and the mechanics of everyday things first (this channel's breakouts, 900-1150 views, are all physics
+  "Why ..." shorts), then space and body science; technology and ai at most one in five and never when one of them went
+  out in the last four. Topics are "Why ..." (or "How ...") questions in Title Case, and the short runs 60-75 s. Pop-culture
+  lane: a "why / how" question about Pokemon, Ben 10 or the MCU
   (random, never the franchise that just went out; only what the official games, films and series show, nothing from the
   last six months). With no LLM key it picks a random unused topic from `topics.json` with the
   same rules. Once the Maintain workflow has written `notes/nlm.md` on the `videos` branch (see
@@ -218,7 +220,7 @@ Actions tab > **Generate - NotebookLM fact short** > Run workflow.
 
 | Input | Default | Values |
 |---|---|---|
-| genre | auto | science, technology, ai, space, physics, pokemon, ben10, mcu (auto = alternate a science genre and a pop-culture one) |
+| genre | auto | science, technology, ai, space, physics, pokemon, ben10, mcu (auto = science, with a pop-culture one at most one short in four) |
 | topic | empty | exact topic instead of the LLM pick |
 | research_mode | fast | fast, deep |
 | format | short | short = NotebookLM's own ~60 s vertical (fixed style, uploaded as it is); brief (~1 min), explainer (~2 min) and cinematic (Veo footage) are made 16:9 and re-framed to a 9:16 Short |

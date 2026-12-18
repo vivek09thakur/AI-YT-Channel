@@ -5,11 +5,12 @@ usage: pick_topic.py --topics pipeline/notebooklm/topics.json [--genre auto|scie
                      [--provider auto --model X] [--topic "override"] [--feedback notes/nlm.md]
 
 Like pick_story.py / pick_fact.py: the published index (nlm.json from the videos branch, newest first) is shown to an
-LLM, which returns one fresh, specific explainer topic. Two lanes alternate: a science short (physics, space and
-everyday science most of the time, technology / ai at most one in five and never right after one went out: RARE,
-WEIGHT) and a pop-culture short (POP: pokemon, ben10, mcu, rotating so the same franchise never comes twice in a row).
-Which lane is next follows the newest published entry: after a science short comes a pop-culture one and the other way
-round (next_genre). --feedback is the audience-notes file the Maintain workflow writes from YouTube analytics; it goes
+LLM, which returns one fresh, specific explainer topic. Two lanes: a science short (physics and everyday mechanics most
+of the time, technology / ai at most one in five and never right after one went out: RARE, WEIGHT) and a pop-culture
+short (POP: pokemon, ben10, mcu, rotating so the same franchise never comes twice in a row). Pop culture gets at most
+one short in four: next_genre picks it only when none of the three newest published entries is pop (the channel's
+breakouts are all physics "Why ..." shorts; pop culture ranges from 261 views down to single digits).
+--feedback is the audience-notes file the Maintain workflow writes from YouTube analytics; it goes
 into the prompt as is. The reply is checked (not a repeat or near-repeat of a published title, sensible length, known
 genre, lane and rare-genre rules) and retried with the problems listed, up to --attempts times.
 
@@ -24,9 +25,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+from social import title_case  # noqa: E402
 
 SCIENCE = ('science', 'technology', 'ai', 'space', 'physics')
-POP = ('pokemon', 'ben10', 'mcu')   # the pop-culture lane; one of these every other short, rotating
+POP = ('pokemon', 'ben10', 'mcu')   # the pop-culture lane; at most one of these in POP_EVERY shorts, rotating
+POP_EVERY = 4                       # pop culture only when the newest POP_EVERY - 1 published shorts were all science
 GENRES = [*SCIENCE, *POP]
 # how often each science genre should come up when the pick is automatic. From the channel's own numbers: physics / space /
 # everyday-body science Shorts (re-entry 1150 views, lightning 916, bike gears 405, soap bubbles 405) against ai /
@@ -46,7 +49,7 @@ POP_COMMON = ('Only what the official games, films, series or guides actually sh
               'nothing released in the last six months, nothing that only matters as a spoiler.')
 STOP = {'the', 'a', 'an', 'of', 'in', 'on', 'to', 'and', 'or', 'is', 'are', 'how', 'why', 'what', 'does', 'do', 'it',
         'its', 'we', 'you', 'your', 'our', 'with', 'for', 'from', 'that', 'this', 'can', 'be'}
-SYSTEM = ('You plan topics for a faceless YouTube Shorts channel of 45-60-second explainers (question hook, clear answer, '
+SYSTEM = ('You plan topics for a faceless YouTube Shorts channel of 60-75-second explainers (question hook, clear answer, '
           'one takeaway). Reply with ONE JSON object only, no markdown fences.')
 PROMPT = '''Already published (newest first):
 {history}
@@ -54,14 +57,16 @@ PROMPT = '''Already published (newest first):
 Genres to rotate through: {genres}
 {genre}{feedback}Pick the NEXT topic. Rules:
 - Never repeat a published topic, and nothing that is only a rephrasing of one.
-- Genre mix: physics, space and everyday / body science get most of the slots (they got 10-50x the views on this
-  channel); technology and ai at most one in five, and only with a visible physical mechanism (no software, apps or
-  gadget-feature topics){rare_rule}{genre_rule}.
-- One specific, verifiable thing that a curious beginner can fully understand in 45-60 seconds, with a concrete core
+- Genre mix: physics and the mechanics of everyday things get most of the slots (this channel's best shorts are all
+  of that kind: why a spacecraft glows on re-entry, how lightning picks its path, how bike gears trade speed for force);
+  space and body science next; technology and ai at most one in five, and only with a visible physical mechanism (no
+  software, apps or gadget-feature topics){rare_rule}{genre_rule}.
+- One specific, verifiable thing that a curious beginner can fully understand in 60-75 seconds, with a concrete core
   (a mechanism, a number, a comparison) and something to see: a thing moving, breaking, glowing, falling. Evergreen,
   not news; no politics, medical advice or named living people.
-- Phrase it as a short explainer title such as "Why ice floats on water" or "How a GPS receiver knows where you are":
-  under 70 characters, no quotes, no hashtags, no emojis, no trailing punctuation.
+- Phrase it as a "Why ..." question most of the time ("How ..." when a why does not fit), in Title Case, such as
+  "Why Ice Floats on Water" or "How a GPS Receiver Knows Where You Are": under 70 characters, no quotes, no hashtags,
+  no emojis, no trailing punctuation.
 
 Return JSON: {{"genre": "<one of the genres>", "topic": "<the title>",
 "why": "<one line on what makes it surprising or useful>"}}
@@ -123,13 +128,10 @@ def rare_blocked(used, n=4):
 
 def next_genre(used, rnd=random):
     """The lane rule for an automatic pick: '' = a science short (the LLM / list chooses among SCIENCE), or the pop genre
-    to make now. After a pop-culture short comes a science one and after anything else a pop-culture one, rotating the
-    franchise so the one that just went out is not repeated. First short ever: a coin flip."""
+    to make now. Pop culture only when none of the newest POP_EVERY - 1 published shorts is pop (so at most one in
+    POP_EVERY), rotating the franchise so the one that went out last is not repeated. First short ever: science."""
     genres = [str(e.get('genre', '')).lower() for e in used]
-    if not genres:
-        if rnd.random() < 0.5:
-            return ''
-    elif genres[0] in POP:
+    if not genres or any(g in POP for g in genres[:POP_EVERY - 1]):
         return ''
     last_pop = next((g for g in genres if g in POP), None)
     return rnd.choice([g for g in POP if g != last_pop])
@@ -144,6 +146,8 @@ def check(ans, used, want_genre):
         problems.append('keep the topic under 70 characters')
     elif re.search(r'[#"`$\\{}\[\]]|[\U0001F300-\U0001FAFF]', topic):
         problems.append('plain words only in the topic: no quotes, hashtags, brackets, braces, $, backslashes or emojis')
+    elif not title_case(topic):
+        problems.append('write the topic in Title Case (capitalise every word except short joining words like a, of, on, the)')
     if topic and slugify(topic) in {e.get('slug', '') for e in used}:
         problems.append(f'"{topic}" was published already')
     elif topic:

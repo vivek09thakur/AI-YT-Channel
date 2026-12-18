@@ -387,7 +387,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          prompt="Make this for a general YouTube Shorts audience about the topic: ${{ steps.pick.outputs.topic }}. Follow this exact three-part structure. PART 1 - HOOK (first 3 seconds): open by asking the audience one short, intriguing question about the topic, for example 'Have you ever wondered...' or 'What if...'. Do not start with a statement or a title. PART 2 - EXPLANATION: answer that question clearly and step by step in simple everyday language, one idea at a time, with a concrete example or comparison, so a beginner fully understands it. PART 3 - CLOSING (last few seconds): give a one-line takeaway, then end by speaking this call to action word for word: '$CTA_LINE'. Keep the whole thing conversational and energetic, about 60 to 90 seconds."
+          prompt="Make this for a general YouTube Shorts audience about the topic: ${{ steps.pick.outputs.topic }}. Follow this exact three-part structure. PART 1 - HOOK (first 3 seconds): open by asking the audience one short, intriguing question about the topic, for example 'Have you ever wondered...' or 'What if...'. Do not start with a statement or a title. PART 2 - EXPLANATION: answer that question clearly and step by step in simple everyday language, one idea at a time, with a concrete example or comparison, so a beginner fully understands it. PART 3 - CLOSING (last few seconds): give a one-line takeaway, then end by speaking this call to action word for word: '$CTA_LINE'. Keep the whole thing conversational and energetic, about 60 to 75 seconds."
           args=(--format "$FORMAT" --wait --timeout 2400 --retry 3 --json)
           # short and cinematic have a fixed look; brief / explainer take a style, custom = free text
           case "$FORMAT" in
@@ -443,7 +443,7 @@ jobs:
 
       - name: Title + description (ask NotebookLM)
         run: |
-          notebooklm ask --json "Return ONLY a JSON object with keys title (catchy YouTube Shorts title phrased as a question, max 60 characters, sentence case: capitalise only the first word and proper nouns), description (2 sentences explaining what the viewer will learn, followed by this exact sentence: 'Subscribe and follow us for more.') and hashtags (array of 12 lowercase single-word tags without #, most relevant first)." > ask.json \
+          notebooklm ask --json "Return ONLY a JSON object with keys title (catchy YouTube Shorts title phrased as a Why or How question, max 60 characters, Title Case: capitalise every word except short joining words like a, of, on, the, e.g. Why Does Ice Float on Water?), description (2 sentences explaining what the viewer will learn, followed by this exact sentence: 'Subscribe and follow us for more.') and hashtags (array of 12 lowercase single-word tags without #, most relevant first)." > ask.json \
             || echo '{}' > ask.json
 
       - name: Re-frame 16:9 to 9:16 (whiteboard panel + hook question)

@@ -2,17 +2,18 @@
 """make_video.py --topic "..." [--format landscape|short] [--out DIR] [--voice en-US-ChristopherNeural] [--fps 30] [--fresh]
               [--avoid avoid.txt] [--index explainer.json] [--genre auto|science|pokemon|ben10|mcu] [--feedback feedback.md]
 
-Kurzgesagt-style explainer video, free end to end, 45-60 s (60-69 s Shorts on this channel got a median 108 views, 80 s+
-ones 38). Runs the phases of the vendored video-skill
+Kurzgesagt-style explainer video, free end to end, 60-75 s (the channel's breakout Shorts, 900-1150 views, are 60-75 s
+physics "Why ..." explainers; 80 s+ ones got a median 38). Runs the phases of the vendored video-skill
 (.github/skills/video-skill: script -> storyboard -> design spec -> review) through the Meta AI endpoint
 (pipeline/metaai/server.py, OpenAI-compatible; META_AI_ENDPOINT, default http://127.0.0.1:8011/v1), writing the package
 the skill prescribes (PROGRESS.md, script.md, storyboard.md, design-spec.md). Then it does the two things the skill leaves
 out: narration with edge-tts and a render (per-scene SVG from the design phase, animated deterministically from
 data-enter / data-at / data-loop attributes, screenshotted frame by frame with Playwright Chromium, muxed with ffmpeg).
 
-Without --topic Meta AI picks one. Two lanes alternate, read from the newest entry of --index (explainer.json on the videos
-branch): after a science fact comes a pop-culture one (Pokemon, Ben 10 or the MCU, rotating so the same franchise is not
-repeated) and the other way round; --genre forces a lane. The genre goes into meta.json for the index and the hashtags.
+Without --topic Meta AI picks one. Two lanes, read from the newest entries of --index (explainer.json on the videos
+branch): science (physics and everyday mechanics first) most of the time, and pop culture (Pokemon, Ben 10 or the MCU,
+rotating so the same franchise is not repeated) at most one video in four, only when the three newest entries are all
+science; --genre forces a lane. The genre goes into meta.json for the index and the hashtags.
 
 Outputs in --out: final.mp4, thumb.jpg, meta.json (title / description / hashtags for upload-video.yml) + the design package.
 Phase outputs are cached as JSON in the output folder; --fresh redoes the LLM phases. --feedback is the audience-notes
@@ -26,6 +27,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'pipeline'))
 import dedupe, feedback, social, speech  # noqa: E402
+from social import title_case  # noqa: E402
 
 SKILL = REPO / '.github' / 'skills' / 'video-skill'
 ENDPOINT = os.environ.get('META_AI_ENDPOINT', 'http://127.0.0.1:8011/v1').rstrip('/') + '/chat/completions'
@@ -45,6 +47,7 @@ POP = {
 }
 POP_COMMON = ('Only what the official games, films, series or guides actually show or say: no leaks, rumours or fan theories, '
               'nothing released in the last six months, nothing that only matters as a spoiler.')
+POP_EVERY = 4  # pop culture at most one video in four: only when the newest POP_EVERY - 1 index entries are all science
 
 # canvas presets; the SVG prompts, the caption box and the renderer all read from FMT
 FORMATS = {
@@ -160,14 +163,14 @@ def phase_script(topic, out, notes=''):
 - Topic: {topic}
   (this is the one question the video answers; the title, hook and every scene are about it)
 - Audience: general YouTube audience, curious adults and teenagers, no prior knowledge
-- Target duration: 45 to 60 seconds of narration (115 to 145 words at a measured pace; viewers of this channel leave longer videos)
+- Target duration: 60 to 75 seconds of narration (150 to 185 words at a measured pace; this channel's best Shorts are that long, 80 s+ ones lose the audience)
 - Tone: curious explorer; narration tone friendly and confident
 - Output format: {W}x{H} at 30 fps, Kurzgesagt-style flat geometric visuals
 - Key learning points: the 2 or 3 ideas a beginner needs to really understand the answer
 {notes}
 Phase 1.5: write the full word-for-word narration script as a JSON object with this exact shape:
 {{
-  "title": "catchy title phrased as a question, max 60 characters, sentence case",
+  "title": "catchy title phrased as a Why or How question, max 60 characters, Title Case (capitalise every word except short joining words like a, of, on, the), e.g. Why Does Ice Float on Water?",
   "one_liner": "the caption under the post: 5 to 6 words that tease the answer, no hashtags, no emoji",
   "hashtags": ["10 to 12 hashtags specific to this topic, lowercase, no spaces"],
   "core_message": "one sentence",
@@ -177,7 +180,7 @@ Phase 1.5: write the full word-for-word narration script as a JSON object with t
   ]
 }}
 Rules: 6 to 8 scenes in order hook, intro, content (2 to 4 scenes, one idea each), summary, outro. The hook is a single
-intriguing question. Each scene's narration is 1 to 3 sentences, 10 to 25 words. Active voice, concrete comparisons,
+intriguing question. Each scene's narration is 1 to 3 sentences, 15 to 30 words. Active voice, concrete comparisons,
 no jargon without an immediate plain-words explanation. The outro narration ends with this exact sentence: "{CTA}"
 Return only the JSON object."""
 
@@ -190,8 +193,10 @@ Return only the JSON object."""
         if drift:
             return drift
         words = sum(len(s.get('narration', '').split()) for s in sc)
-        if not 95 <= words <= 165:
-            return f'{words} words of narration, need 115 to 145'
+        if not 135 <= words <= 200:
+            return f'{words} words of narration, need 150 to 185'
+        if not title_case(str(o.get('title') or '')):
+            return 'title must be in Title Case: capitalise every word except short joining words like a, of, on, the'
         if sc[0].get('part') != 'hook' or not sc[0].get('narration', '').strip().endswith('?'):
             return 'first scene must be the hook, a question'
         if CTA.lower() not in sc[-1].get('narration', '').lower():
@@ -676,14 +681,11 @@ def write_meta(out, topic, script, timing, fmt, voice, genre='science'):
 
 
 def next_genre(entries, rnd=random):
-    """The lane rule for an automatic pick, from the index (newest first): after a pop-culture fact comes a science one,
-    after anything else (science, or the old entries without a genre) a pop-culture one, rotating the franchise so the one
-    that just went out is not repeated. First video ever: a coin flip."""
+    """The lane rule for an automatic pick, from the index (newest first): pop culture only when none of the newest
+    POP_EVERY - 1 entries is pop (so at most one video in POP_EVERY), rotating the franchise so the one that went out last
+    is not repeated; otherwise science. First video ever: science."""
     genres = [str(e.get('genre', '')).lower() for e in entries if isinstance(e, dict)]
-    if not genres:
-        if rnd.random() < 0.5:
-            return 'science'
-    elif genres[0] in POP:
+    if not genres or any(g in POP for g in genres[:POP_EVERY - 1]):
         return 'science'
     last_pop = next((g for g in genres if g in POP), None)
     return rnd.choice([g for g in POP if g != last_pop])
@@ -696,18 +698,20 @@ def pick_topic(avoid, notes='', genre='science'):
     if genre in POP:
         what = (f'Propose ONE new topic: a "why" or "how" question about {POP[genre]} The question must be one fans actually '
                 'ask, have a clear answer with something visible to show (a power in action, a device, a transformation, a '
-                f'comparison of sizes or numbers), and be fully explained in 130 words with simple diagrams. {POP_COMMON} ')
+                f'comparison of sizes or numbers), and be fully explained in 170 words with simple diagrams. {POP_COMMON} ')
     else:
-        what = ('Propose ONE new topic: a "why" or "how" question about physics, space, nature or the human body that a curious person '
-                'actually wonders about, has a clear surprising answer with something visible happening (a thing moving, breaking, '
-                'glowing, falling), and can be fully explained in 130 words with simple diagrams. Not software, apps, AI or gadget '
+        what = ('Propose ONE new topic: a "Why ..." question (or "How ..." when a why does not fit) about physics or the mechanics '
+                'of an everyday thing first of all (this channel\'s best videos: why a spacecraft glows on re-entry, how lightning '
+                'picks its path, how bike gears trade speed for force), else space, nature or the human body; something a curious '
+                'person actually wonders about, with a clear surprising answer and something visible happening (a thing moving, '
+                'breaking, glowing, falling), fully explainable in 170 words with simple diagrams. Not software, apps, AI or gadget '
                 'features: those got a fraction of the views on this channel. ')
-    user = ('Phase 1 requirements: the channel posts 45 to 60 second Kurzgesagt-style explainers for a general YouTube audience. '
+    user = ('Phase 1 requirements: the channel posts 60 to 75 second Kurzgesagt-style explainers for a general YouTube audience. '
             + what
             + 'Not already covered (newest first): ' + ('; '.join(avoid[:60]) if avoid else 'nothing yet') + '. '
             'Never one of those questions asked in different words, and not another question whose answer is the same fact. '
             + (notes + ' ' if notes else '')
-            + 'Return a JSON object {"topic": "the question, max 70 characters", "why": "one sentence on why it hooks viewers"}.')
+            + 'Return a JSON object {"topic": "the question in Title Case, max 70 characters", "why": "one sentence on why it hooks viewers"}.')
 
     def check(o):
         t = str(o.get('topic') or '').strip()

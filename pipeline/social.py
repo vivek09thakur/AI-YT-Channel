@@ -38,6 +38,25 @@ TRENDING = {
 STOP = {'the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'is', 'are', 'was', 'were', 'be', 'that', 'this',
         'it', 'its', 'his', 'her', 'their', 'your', 'you', 'we', 'our', 'does', 'do', 'did', 'why', 'how', 'what', 'when', 'where'}
 
+# words a Title Case title may leave in lower case
+SMALL = {'a', 'an', 'the', 'of', 'in', 'on', 'to', 'at', 'by', 'for', 'and', 'or', 'but', 'nor', 'as', 'is', 'vs', 'from',
+         'with', 'into', 'onto', 'than', 'that', 'so', 'if', 'up', 'out', 'off', 'per', 'its', 'it', 'do', 'does', 'not'}
+
+
+def title_case(text):
+    """True when every word that is not a short joining word starts with a capital (the fact channel's breakout titles all
+    do): 'Why Ice Floats on Water' yes, 'Why ice floats on water' no. Words with digits or inner capitals (GPS, iPhone) pass."""
+    ws = str(text).split()
+    if not ws or not ws[0][:1].isupper():
+        return False
+    for w in ws[1:]:
+        core = w.strip('"\'()[]:,.!?-')
+        if not core or core.lower() in SMALL or any(ch.isdigit() for ch in core):
+            continue
+        if not (core[0].isupper() or any(ch.isupper() for ch in core[1:])):
+            return False
+    return True
+
 
 def tag(text):
     """'#Jai Shree Ram!' -> '#jaishreeram'; '' when nothing is left."""
