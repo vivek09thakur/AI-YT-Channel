@@ -47,7 +47,7 @@ on:
       upload:
         description: 'Upload to YouTube (auto) or build only (off)'
         type: choice
-        options: [auto, off]
+        options: [auto, 'off']
         default: auto
       yt_privacy:
         description: 'YouTube privacy'
