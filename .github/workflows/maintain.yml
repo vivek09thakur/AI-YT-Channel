@@ -18,8 +18,9 @@ name: Maintain - Notes, analytics, cleanup
 #   META_AI_ABRA_SESS). ~6 minutes with Meta AI, 1 without.
 #
 # report (by hand): the first half of "notes" only. Views, % watched, where viewers drop off, traffic sources (Shorts
-#   feed vs browse / suggested / search) per channel, in the run summary and the analytics artifact. ~1 minute,
-#   read-only, writes nothing to the videos branch.
+#   feed vs browse / suggested / search) per channel, plus the Instagram accounts (pipeline/ig_analytics.py: views,
+#   reach, saves, shares and average watch time per Reel, posting hour vs views), in the run summary and the analytics
+#   artifact (analytics/instagram/ for the Reels). ~1 minute, read-only, writes nothing to the videos branch.
 #
 # slots (daily 4:23 am IST, or by hand): tunes WHEN each generation workflow publishes (pipeline/tune_slots.py). Per
 #   workflow it watches the last 3 days of its channels' uploads, and when some hour of the day drew clearly more views
@@ -151,6 +152,37 @@ jobs:
           YT_USER5_CLIENT_SECRET: ${{ secrets.YT_USER5_CLIENT_SECRET }}
           YT_USER5_FOR: ${{ secrets.YT_USER5_FOR }}
           YT_USER5_NAME: ${{ secrets.YT_USER5_NAME }}
+
+      - name: Query Instagram (accounts, latest Reels, insights)
+        run: python pipeline/ig_analytics.py --days "${DAYS:-28}" --videos "${VIDEOS:-60}" --out analytics
+        env:
+          DAYS: ${{ inputs.days }}
+          VIDEOS: ${{ inputs.videos }}
+          # named secrets only, never the whole secrets context (same block as upload-video.yml, Instagram part)
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FOR: ${{ secrets.IG_FOR }}
+          IG_ACCOUNTS_JSON: ${{ secrets.IG_ACCOUNTS_JSON }}
+          IG_USER1_ID: ${{ secrets.IG_USER1_ID }}
+          IG_USER1_TOKEN: ${{ secrets.IG_USER1_TOKEN }}
+          IG_USER1_FOR: ${{ secrets.IG_USER1_FOR }}
+          IG_USER1_NAME: ${{ secrets.IG_USER1_NAME }}
+          IG_USER2_ID: ${{ secrets.IG_USER2_ID }}
+          IG_USER2_TOKEN: ${{ secrets.IG_USER2_TOKEN }}
+          IG_USER2_FOR: ${{ secrets.IG_USER2_FOR }}
+          IG_USER2_NAME: ${{ secrets.IG_USER2_NAME }}
+          IG_USER3_ID: ${{ secrets.IG_USER3_ID }}
+          IG_USER3_TOKEN: ${{ secrets.IG_USER3_TOKEN }}
+          IG_USER3_FOR: ${{ secrets.IG_USER3_FOR }}
+          IG_USER3_NAME: ${{ secrets.IG_USER3_NAME }}
+          IG_USER4_ID: ${{ secrets.IG_USER4_ID }}
+          IG_USER4_TOKEN: ${{ secrets.IG_USER4_TOKEN }}
+          IG_USER4_FOR: ${{ secrets.IG_USER4_FOR }}
+          IG_USER4_NAME: ${{ secrets.IG_USER4_NAME }}
+          IG_USER5_ID: ${{ secrets.IG_USER5_ID }}
+          IG_USER5_TOKEN: ${{ secrets.IG_USER5_TOKEN }}
+          IG_USER5_FOR: ${{ secrets.IG_USER5_FOR }}
+          IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
 
       - name: Checkout videos branch (indexes, the previous notes and slots)
         if: env.NOTES == 'true' || env.SLOTS == 'true'

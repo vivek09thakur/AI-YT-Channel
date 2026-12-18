@@ -210,6 +210,7 @@ Numbered, legacy and JSON accounts are all combined, so define each real account
 | `.github/skills/video-skill/` | fact video planning method (vendored `pronovahq/video-skill`, MIT); `pipeline/explainer/` scripts, `pipeline/metaai/server.py` temporary Meta AI endpoint |
 | `pipeline/mythology/` | mythology video: Meta AI plan + paintings, PIL chroma key, ffmpeg cutout rig |
 | `pipeline/yt_analytics.py` | YouTube Analytics reader behind the Maintain workflow's notes and report tasks |
+| `pipeline/ig_analytics.py` | Instagram insights reader (views, reach, saves, shares, watch time per Reel) behind the Maintain workflow's notes and report tasks |
 | `pipeline/learn_feedback.py`, `pipeline/feedback.py` | Maintain, notes task: matches videos to workflow + genre, asks Meta AI for notes (rule-based fallback), writes `notes/`; `feedback.py` is the small reader the generators call to fetch the notes |
 | `pipeline/secret_watch.py` | Secrets workflow, watch job: probes every login that can expire and writes the `status/secrets.json` feed (names, dates, renewal steps; never values) that the morning brief reads |
 | `pipeline/extend_instagram.py` | Secrets workflow, extend job: identifies every Instagram token, swaps a Facebook-login user token for the connected Page token (no expiry date) or refreshes an Instagram-login token, verifies the new one, writes it back into its secret and keeps the `status/instagram.json` ledger (names, states, dates) the watch job reads |
