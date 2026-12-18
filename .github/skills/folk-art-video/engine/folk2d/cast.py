@@ -26,7 +26,7 @@ OUTFITS = {
     "rama":     O(skin=(70, 162, 134), hair=(18, 14, 20), crown="none", top=None, bottom=(238, 118, 58), bottom2=(126, 74, 44), tilak="none", kundal=False, jewel=BEAD, sash=(238, 118, 58), aura=(255, 236, 170), build=1.04),
     "sita":     O(skin=(212, 140, 70), hair=(18, 14, 20), crown="none", top=(246, 242, 226), top2=GOLD, bead=(236, 222, 190), bottom=(240, 238, 212), bottom2=(126, 176, 118), tilak="dot", sash=None, veil=(247, 243, 215, 92), female=True, build=0.96),
     "lakshmana": O(skin=(132, 82, 48), hair=(18, 14, 20), crown="none", top=None, bottom=(236, 134, 60), bottom2=(168, 86, 40), tilak="none", jewel=BEAD, sash=(236, 134, 60), guards=True, talwar=True),
-    "hanuman":  O(dhoti="short", skin=(240, 150, 80), hair=(170, 80, 40), crown="mukut", crownc=GOLD, top=None, bottom=(220, 40, 50), bottom2=GOLD, tilak="dot", monkey=True, aura=(255, 190, 90), build=1.1),
+    "hanuman":  O(dhoti="short", head="monkey", skin=(240, 150, 80), hair=(170, 80, 40), crown="mukut", crownc=GOLD, top=None, bottom=(220, 40, 50), bottom2=GOLD, tilak="dot", monkey=True, aura=(255, 190, 90), build=1.1),
     "ravana":   O(skin=(90, 70, 120), hair=(20, 14, 30), crown="mukut", crownc=(255, 170, 40), top=(40, 24, 60), top2=GOLD, bottom=(120, 20, 50), bottom2=GOLD, mous=True, beard=(20, 14, 30), tilak="three", kundal=True, heads=3, fangs=True, aura=(150, 40, 120), build=1.2),
     "demon":    O(skin=(70, 110, 90), hair=(20, 30, 30), crown="none", top=(50, 30, 40), top2=CRIMSON, bottom=(90, 40, 60), bottom2=(200, 120, 40), mous=True, fangs=True, build=1.15),
     "shiva":    O(longhair=True, skin=(172, 98, 162), hair=(74, 32, 96), crown="jata", top=None, sash=(214, 184, 88), bottom=(214, 184, 88), bottom2=(86, 198, 206), tilak="three", halo=(255, 230, 160), aura=(190, 170, 230), kundal=False, moon=True, build=1.06),
@@ -78,9 +78,9 @@ OUTFITS = {
     # ---- Ramayana extras
     "bharata":  O(skin=(190, 140, 100), hair=(18, 14, 20), crown="none", top=None, bottom=(126, 84, 44), bottom2=(238, 118, 58), tilak="u", jewel=BEAD, sash=(238, 118, 58), build=1.02),
     "shatrughna": O(skin=(160, 110, 70), hair=(18, 14, 20), crown="none", top=None, bottom=(60, 150, 110), bottom2=(168, 86, 40), tilak="none", jewel=BEAD, sash=(60, 150, 110), guards=True, build=1.0),
-    "sugriva":  O(dhoti="short", skin=(230, 150, 90), hair=(170, 80, 40), crown="mukut", crownc=GOLD, top=None, bottom=(255, 200, 70), bottom2=CRIMSON, tilak="dot", monkey=True, build=1.1),
-    "vali":     O(dhoti="short", skin=(200, 120, 70), hair=(120, 60, 30), crown="mukut", crownc=(255, 170, 40), top=None, bottom=(120, 20, 50), bottom2=GOLD, tilak="dot", monkey=True, build=1.2),
-    "jambavan": O(dhoti="short", skin=(110, 72, 44), hair=(60, 40, 30), crown="none", top=None, bottom=(126, 84, 44), bottom2=GOLD, beard=(60, 40, 30), monkey=True, build=1.25),
+    "sugriva":  O(dhoti="short", head="monkey", skin=(230, 150, 90), hair=(170, 80, 40), crown="mukut", crownc=GOLD, top=None, bottom=(255, 200, 70), bottom2=CRIMSON, tilak="dot", monkey=True, build=1.1),
+    "vali":     O(dhoti="short", head="monkey", skin=(200, 120, 70), hair=(120, 60, 30), crown="mukut", crownc=(255, 170, 40), top=None, bottom=(120, 20, 50), bottom2=GOLD, tilak="dot", monkey=True, build=1.2),
+    "jambavan": O(dhoti="short", head="monkey", skin=(110, 72, 44), hair=(60, 40, 30), crown="none", top=None, bottom=(126, 84, 44), bottom2=GOLD, beard=(60, 40, 30), monkey=True, build=1.25),
     "kumbhakarna": O(skin=(92, 62, 62), hair=(18, 14, 20), crown="band", top=None, bottom=(120, 20, 50), bottom2=GOLD, mous=True, beard=(18, 14, 20), fangs=True, tilak="none", build=1.45),
     "vibhishana": O(skin=(122, 102, 150), hair=(18, 14, 20), crown="mukut", crownc=GOLD, top=(250, 244, 230), top2=GOLD, bottom=(250, 244, 230), bottom2=(60, 90, 200), mous=True, tilak="u", kundal=True, build=1.05),
     "indrajit": O(skin=(100, 80, 130), hair=(18, 14, 20), crown="mukut", crownc=(255, 170, 40), armor=True, top=(40, 24, 60), bottom=(120, 20, 50), bottom2=GOLD, mous=True, tilak="three", kundal=True, build=1.1),
@@ -374,7 +374,7 @@ def draw_char(c, x, y, s=1.0, o="karna", p=None, flip=False, par=1.0):
     v = (g['p'].get('view') or VIEW)
     if v == "auto": v = "front" if g['fem'] else "side"
     if hasattr(c, 'mark_face'):                                                                                                           # keep-out box for screen titles: head + crown/halo, wider for multi-headed figures
-        hw = 76 + 40 * (int(g['o'].get('heads', 1)) // 2); b = -g['p']['bob']                                                             # bob removed so the title does not breathe with the head
+        hw = 76 + 40 * (int(g['o'].get('heads', 1)) // 2) + (30 if g['o'].get('head') == 'lion' else 0); b = -g['p']['bob']                  # bob removed so the title does not breathe with the head
         c.mark_face([g['U'](-hw, -540 + b), g['U'](hw, -540 + b), g['U'](hw, -330 + b), g['U'](-hw, -330 + b)], par)
     (_draw_front if v == "front" else _draw_side)(c, g, par)
 
@@ -527,9 +527,7 @@ def _draw_front(c, g, par):
         poly(smooth([(0, -456), (-32, -448), (-46, -410), (-54, -350), (-54, -300), (-50, -262, 'k'), (50, -262, 'k'), (54, -300), (54, -350), (46, -410), (32, -448)]), o['veil'])   # dupatta behind
     elif fem or o.get('longhair'):
         poly(smooth([(-24, -420), (24, -420), (44, -368), (50 + sw * 0.5, -330), (46 + sw, -292, 'k'), (-46 + sw, -292, 'k'), (-50 + sw * 0.5, -330), (-44, -368)]), hair)   # hair ends at the shoulder blades (waist-long strips beside the torso read as extra arms)
-    if o.get('monkey'):
-        tw = math.sin(f_tail(p)) * 18
-        polyw([Wd(-16, -100), Wd(-24, -90), Wd(-100, -150 + tw), Wd(-128, -300 + tw * 2), Wd(-84, -366), Wd(-78, -354), Wd(-114, -300 + tw * 2), Wd(-90, -160 + tw)], hair)
+    if o.get('monkey'): _tail(c, g, par)
     if o.get('heads', 1) > 1:
         for i in range(int(o['heads']) - 1):
             sd = -1 if i % 2 == 0 else 1; k = i // 2 + 1
@@ -753,10 +751,7 @@ def _draw_side(c, g, par):
     rlimb, rband = g['rlimb'], g['rband']
     if fem or o.get('longhair'):
         poly(smooth([(-30, -440), (-10, -450), (-26, -380), (-34, -330), (-40 + sw, -260), (-20 + sw * 1.6, -230, 'k'), (-10 + sw, -270), (-16, -330), (-22, -380)]), hair)
-    if o.get('monkey'):
-        tw = math.sin(f_tail(p)) * 18
-        pts = [Wd(-22, -96), Wd(-104, -150 + tw), Wd(-132, -300 + tw * 2), Wd(-88, -366)]
-        for q0, q1 in zip(pts, pts[1:]): c.cap(q0, q1, 7 * s, 7 * s, hair, None, 0, par)
+    if o.get('monkey'): _tail(c, g, par)
     if o.get('heads', 1) > 1:
         for i in range(int(o['heads']) - 1):
             k = i + 1; hx, hy = -28 * k, HC - 28 + 5 * k
@@ -860,7 +855,7 @@ def _head_side(c, g, par):
     wedge eye whose upper rim is the thick brow, big half-disc pupil tucked in the front corner; black hair cap with an angular
     sideburn hook and a teardrop bun angled off the back of the skull."""
     o, p, s, sx, U, poly, ell, dot, hexa, sk, skd, hair, bead, jew, cr, fem = (g[k] for k in ("o", "p", "s", "sx", "U", "poly", "ell", "dot", "hexa", "sk", "skd", "hair", "bead", "jew", "cr", "fem"))
-    if o.get('head') in BEAST: return _beast_head(c, g, par, True)
+    if o.get('head') in BEAST and o['head'] != 'monkey': return _beast_head(c, g, par, True)                                              # vanaras keep the classic human profile with a muzzle patch
     cdot = g["cdot"]
     Hd = _Hd_fn(g, 1.0, SIDE_LIFT, SIDE_ROT)
     cream = o['eye']
@@ -896,7 +891,7 @@ def _head_side(c, g, par):
     if o.get('horns'): _horns(c, g, par, Hd, True)
 
 # ============================================================ animal heads, wings, horns ============================================================
-BEAST = ("lion", "elephant", "eagle", "boar")
+BEAST = ("lion", "elephant", "eagle", "boar", "monkey")
 BONE = (250, 246, 230); BEAK = (236, 170, 40); NOSE = (70, 30, 40); TONGUE = (200, 70, 90)
 
 def _strip(cl):
@@ -911,26 +906,71 @@ def _strip(cl):
 def _star(cx, cy, r0, r1, n=18, ky=1.0):
     return [(cx + (r0 if i % 2 == 0 else r1) * math.cos(i * math.pi / (n / 2)), cy + (r0 if i % 2 == 0 else r1) * math.sin(i * math.pi / (n / 2)) * ky) for i in range(n)]
 
-def _wings(c, g, par, side):
-    """two feathered wings behind the torso (Garuda); a slow flap rides on the pose bob"""
-    o, p, poly = g['o'], g['p'], g['poly']
-    col = o['hair']; fl = math.sin(p['bob'] * 1.1) * 0.07                                                                                   # flap: radians, strongest on the upright feathers
-    def wing(sd, rx, ry, k, n=9):
-        """fan of long tapered primaries from the shoulder blade: nearly upright at the back, nearly level at the tip; alternating shades read as separate feathers"""
-        for i in range(n):
-            t = i / (n - 1); a = math.radians(-84 + 76 * t) - fl * (1 - t)
-            L = 128 + 72 * math.sin(math.pi * (0.25 + 0.75 * t)); w0, w1 = 24 - 6 * t, 9
-            ux, uy = sd * math.cos(a), math.sin(a); nx, ny = -uy * sd, ux * sd
-            tx, ty = rx + ux * L, ry + uy * L
-            poly([(rx + nx * w0 / 2, ry + ny * w0 / 2), (tx + nx * w1 / 2, ty + ny * w1 / 2), (tx + ux * 14, ty + uy * 14), (tx - nx * w1 / 2, ty - ny * w1 / 2), (rx - nx * w0 / 2, ry - ny * w0 / 2)],
-                 shade(col, (1.0 if i % 2 == 0 else 1.28) * k))
-        cov = [(rx + sd * 62 * math.cos(math.radians(-100 + 110 * j / 7)), ry + 62 * math.sin(math.radians(-100 + 110 * j / 7))) for j in range(8)]
-        poly([(rx - sd * 6, ry + 30)] + cov + [(rx + sd * 10, ry + 36)], shade(col, 0.72 * k))                                              # covert panel over the quills
-        poly([(rx - sd * 2, ry + 18)] + [(rx + sd * 40 * math.cos(math.radians(-96 + 100 * j / 6)), ry + 40 * math.sin(math.radians(-96 + 100 * j / 6))) for j in range(7)], shade(col, 1.12 * k))
-    if side:
-        wing(-1, -44, -352, 0.68); wing(-1, -30, -344, 1.0)                                                                                  # far wing darker and set back, near wing on top; both sweep back (-x)
+def _flight(poly, col, b, a, L, w, finger=0.0, ns=1):
+    """one feather from base b at screen angle a (deg, -90 = up, 0 = +x). finger > 0 notches the inner web on side ns from mid-length so the
+    outer primaries read as separated 'fingers'; otherwise a rounded vane"""
+    a = math.radians(a); ux, uy = math.cos(a), math.sin(a); nx, ny = -uy, ux
+    def P(d, off): return (b[0] + ux * d + nx * off * ns, b[1] + uy * d + ny * off * ns)
+    if finger:
+        pts = [P(0, w / 2), P(L * 0.42, w / 2), P(L * 0.52, w * (0.5 - 0.32 * finger)), P(L * 0.9, w * (0.42 - 0.28 * finger)), P(L, w * 0.04), P(L * 0.97, -w * 0.12), P(L * 0.86, -w * 0.4), P(L * 0.4, -w / 2), P(0, -w / 2)]
     else:
-        wing(-1, -44, -340, 1.0); wing(1, 44, -340, 1.0)
+        pts = [P(0, w / 2), P(L * 0.55, w * 0.5), P(L * 0.86, w * 0.42), P(L * 0.97, w * 0.2), P(L, 0), P(L * 0.97, -w * 0.2), P(L * 0.86, -w * 0.42), P(L * 0.55, -w * 0.5), P(0, -w / 2)]
+    poly(pts, col)
+
+def _open_curve(ctrl, n=28):
+    """Catmull-Rom through open control points"""
+    P = [ctrl[0]] + list(ctrl) + [ctrl[-1]]; out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for j in range(n // (len(ctrl) - 1) + 1):
+            t = j / (n // (len(ctrl) - 1) + 1); t2, t3 = t * t, t * t * t
+            out.append((0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+                        0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)))
+    out.append(ctrl[-1]); return out
+
+def _tail(c, g, par):
+    """vanara tail: thick tapering curve rising from the back of the hips up behind the figure, tip curling forward over the crown"""
+    o, p, Wd, polyw, s = g['o'], g['p'], g['Wd'], g['polyw'], g['s']
+    col = o['hair']; tw = math.sin(f_tail(p)) * 12
+    pts = _open_curve([(-26, -232), (-84, -250 + tw * 0.3), (-126, -330 + tw), (-128, -420 + tw * 1.6), (-96, -488 + tw * 2), (-44, -508 + tw * 2.4), (-6, -494 + tw * 2.6)])
+    n = len(pts); cl = [(x, y, 20 - 11 * i / (n - 1)) for i, (x, y) in enumerate(pts)]
+    polyw([Wd(*q) for q in _strip(cl)], shade(col, 0.8))
+    polyw([Wd(*q) for q in _strip([(x, y - w * 0.18, w * 0.5) for x, y, w in cl[:-2]])], col)                                               # lighter upper edge
+    tx, ty = pts[-1]; c.ell(*Wd(tx + 3, ty - 1), 12 * s, 9 * s, col, None, 0, par)                                                          # tuft
+
+def _wings(c, g, par, side):
+    """two eagle wings behind the torso (Garuda / Jatayu) built on the bird arm shoulder -> elbow -> wrist -> hand: ten primaries grow along the
+    hand with graded lengths and notched finger tips, eight secondaries hang from the forearm, scalloped covert rows cover their bases and a small
+    alula sits at the wrist. Frontal: raised in a V; profile: both sweep up and back. The slow flap rotates each wing about its shoulder."""
+    o, p, poly = g['o'], g['p'], g['poly']
+    col = o['hair']; flap = math.sin(p['bob'] * 1.1) * 6
+    def lerp(a, b, t): return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    def wing(sd, S, k=1.0, rot=0.0):
+        rot += flap; cr, sr = math.cos(math.radians(-rot)), math.sin(math.radians(-rot))
+        def pt(dx, dy):                                                                                                                     # canonical right-wing offset from the shoulder, rotated (rot > 0 raises) then mirrored
+            return (S[0] + sd * (dx * cr - dy * sr), S[1] + dx * sr + dy * cr)
+        def ang(a): a -= rot; return a if sd > 0 else 180 - a
+        def sh(f): return shade(col, f * k)
+        E, W, H = pt(34, -46), pt(72, -114), pt(98, -156)
+        for i in reversed(range(10)):                                                                                                       # primaries from the hand, outermost first so inner vanes overlap them
+            t = i / 9; L = 108 + 62 * math.sin(math.pi * (0.1 + 0.75 * t))
+            _flight(poly, sh(1.0 if i % 2 else 1.18), lerp(W, H, t), ang(24 - 86 * t), L, 22 - 6 * t, finger=max(0.0, (t - 0.35) / 0.65), ns=sd)
+        S2 = lerp(S, E, 0.3)
+        for i in reversed(range(8)):                                                                                                        # secondaries hang from the forearm, inner ones droop more
+            t = i / 7; _flight(poly, sh(0.92 if i % 2 else 1.08), lerp(S2, W, t), ang(74 - 40 * t), 68 + 44 * t, 20)
+        for i in range(9):                                                                                                                  # greater coverts over the secondary bases
+            t = i / 8; _flight(poly, sh(1.3 if i % 2 else 1.42), lerp(lerp(S, E, 0.35), W, t), ang(70 - 38 * t), 44 + 10 * t, 16)
+        for i in range(6):                                                                                                                  # greater primary coverts over the hand
+            t = i / 5; _flight(poly, sh(1.3 if i % 2 else 1.42), lerp(W, H, t), ang(16 - 70 * t), 46, 14)
+        for i in range(11):                                                                                                                 # median coverts: short light scallops along the arm
+            t = i / 10; _flight(poly, sh(1.58 if i % 2 else 1.7), lerp(lerp(S, E, 0.2), lerp(W, H, 0.6), t), ang(66 - 100 * t), 28, 13)
+        poly(_strip([(S[0], S[1], 34), (E[0], E[1], 28), (W[0], W[1], 20), (H[0], H[1], 8)]), sh(0.72))                                     # leading edge / lesser coverts
+        _flight(poly, sh(0.84), W, ang(-78), 34, 10)                                                                                          # alula
+    if side:
+        wing(-1, (-12, -332), 0.66, -14)                                                                                                      # far wing: darker, lower, set back
+        wing(-1, (-30, -346), 1.0, 4)
+    else:
+        wing(-1, (-40, -338)); wing(1, (40, -338))
 
 def _horns(c, g, par, Hd, side):
     col = (168, 138, 108); poly = g['poly']
@@ -940,7 +980,7 @@ def _horns(c, g, par, Hd, side):
         for sd in (-1, 1): poly(smooth([(sd * 14, -432), (sd * 26, -436), (sd * 40, -458, 'k'), (sd * 44, -486), (sd * 32, -468, 'k'), (sd * 20, -446)]), col, Hd)
 
 def _beast_head(c, g, par, side):
-    """lion (Narasimha), elephant (Ganesha), eagle (Garuda), boar (Varaha) heads on the human rig, frontal and profile (facing +x)."""
+    """lion (Narasimha), elephant (Ganesha), eagle (Garuda), boar (Varaha), monkey (Hanuman and the vanaras, frontal only) heads on the human rig, frontal and profile (facing +x)."""
     o, p, s, U, poly, ell, dot, cdot, sk = (g[k] for k in ("o", "p", "s", "U", "poly", "ell", "dot", "cdot", "sk"))
     kind = o['head']; hc = o.get('headcol') or sk; hd = shade(hc, 0.82); hl = shade(hc, 1.14); mane = o['hair']; cream = o['eye']
     Hd = _Hd_fn(g, 1.0, SIDE_LIFT, -8) if side else _Hd_fn(g, 0.92)
@@ -949,26 +989,45 @@ def _beast_head(c, g, par, side):
     if p['blink']: eo = 0.0
     m = max(p['mouth'], 0.0); roar = max(m, 0.5 if p['expr'] in ('shock', 'stern') else 0.15)
     gx = p['gaze'] * 2
+    fc = o.get('facecol') or tuple(int(v + (252 - v) * 0.45) for v in hc)                                                                   # vanara face mask: skin lifted toward cream
     def eye(cx, ey, w, h, sd=1):
         """small fierce eye: cream leaf, big pupil, heavy stern brow"""
         if eo < 0.12: poly([(cx - w, ey), (cx + w, ey - 1), (cx + w, ey + 2), (cx - w, ey + 3)], INK, Hd); return
         sc = smooth([(cx - w, ey, 'k'), (cx, ey - h * eo), (cx + w, ey - 1, 'k'), (cx, ey + h * 0.8 * eo)])
         poly(sc, cream, Hd); cdot(sc, cx + gx + sd * 1.5, ey, min(h * 0.75, 3 + 2.4 * eo), PUPIL, Hd)
         poly(smooth([(cx - w - 2, ey - h * 0.3 - 2, 'k'), (cx, ey - h - 4), (cx + w + 3, ey - h * 0.6 - 6 + (3 if p['expr'] == 'stern' else 0), 'k'), (cx, ey - h - 1)]), INK, Hd)
+    def mane_rings(cx, cy, R):
+        """three rings of pointed locks of uneven length: dark outer, base, lighter inner"""
+        def locks(r0, r1, n=30, ph=0.0):
+            return [(cx + (r0 if i % 2 == 0 else r1) * (1 + 0.1 * math.sin(i * 2.1 + ph)) * math.cos(i * math.pi / (n / 2)), cy + (r0 if i % 2 == 0 else r1) * (1 + 0.1 * math.sin(i * 2.1 + ph)) * math.sin(i * math.pi / (n / 2)) * 1.08) for i in range(n)]
+        poly(locks(R, R * 0.82), shade(mane, 0.78), Hd); poly(locks(R * 0.86, R * 0.72, 30, 1.3), mane, Hd); poly(locks(R * 0.7, R * 0.6, 30, 2.6), shade(mane, 1.2), Hd)
     if not side:
         if kind == "lion":
-            poly(_star(0, -402, 68, 52, 18, 1.05), mane, Hd); poly(_star(0, -402, 56, 46, 18, 1.05), shade(mane, 1.18), Hd)                  # spiky mane, lighter inner ring
-            for sd in (-1, 1): dot(sd * 33, -440, 10, hc, Hd); dot(sd * 33, -440, 5, hd, Hd)                                                   # round ears
-            ell(0, -400, 40, 44, hc, Hd); ell(0, -376, 23, 16, hl, Hd)                                                                       # face, muzzle
-            op = 6 + 12 * roar
-            poly([(-17, -372), (17, -372), (12, -372 + op), (0, -368 + op), (-12, -372 + op)], PUPIL, Hd)                                     # open roaring jaw
-            poly([(-6, -368 + op * 0.55), (6, -368 + op * 0.55), (3, -364 + op), (-3, -364 + op)], TONGUE, Hd)
-            for sd in (-1, 1): poly([(sd * 12, -372), (sd * 7, -372), (sd * 9.5, -361)], BONE, Hd)                                           # fangs
-            poly([(-9, -388), (9, -388), (0, -378)], NOSE, Hd)
+            mane_rings(0, -398, 104)
+            for sd in (-1, 1): dot(sd * 40, -448, 13, hc, Hd); dot(sd * 40, -448, 7, hd, Hd)                                                   # round ears
+            poly(smooth([(-50, -430), (-30, -452), (0, -458), (30, -452), (50, -430), (52, -396), (38, -364), (0, -352), (-38, -364), (-52, -396)]), hc, Hd)   # broad face
+            poly(smooth([(-36, -392), (-14, -400), (14, -400), (36, -392), (34, -370), (16, -358), (-16, -358), (-34, -370)]), hl, Hd)        # wide muzzle
+            op = 8 + 14 * roar
+            poly([(-24, -372), (24, -372), (18, -372 + op), (0, -366 + op), (-18, -372 + op)], PUPIL, Hd)                                    # roaring jaw
+            poly([(-8, -368 + op * 0.5), (8, -368 + op * 0.5), (4, -364 + op), (-4, -364 + op)], TONGUE, Hd)
             for sd in (-1, 1):
-                for dy in (-4, 0, 4): c.line([Hd(sd * 18, -378 + dy), Hd(sd * 46, -382 + dy * 2.4)], shade(hc, 0.7), 1.4 * s, par)            # whiskers
-            for sd in (-1, 1): eye(sd * 17, -408, 11, 7, sd)
-            _tilak(c, g, par, Hd, 0, -430); _crown(c, g, par, Hd, 0, -26, False)
+                poly([(sd * 17, -372), (sd * 10, -372), (sd * 13.5, -358)], BONE, Hd); poly([(sd * 12, -366 + op), (sd * 6, -366 + op), (sd * 9, -374 + op)], BONE, Hd)   # upper and lower fangs
+            poly([(-13, -392), (13, -392), (0, -378)], NOSE, Hd)
+            for sd in (-1, 1):
+                for dy in (-5, 0, 5): c.line([Hd(sd * 22, -380 + dy), Hd(sd * 54, -384 + dy * 2.6)], shade(hc, 0.7), 1.4 * s, par)            # whiskers
+                eye(sd * 21, -414, 13, 8, sd)
+            _tilak(c, g, par, Hd, 0, -438); _crown(c, g, par, Hd, 0, -40, False)
+        elif kind == "monkey":
+            poly(smooth([(-50, -404), (-44, -444), (-20, -462), (20, -462), (44, -444), (50, -404), (40, -368), (0, -348), (-40, -368)]), mane, Hd)   # fur cranium and cheek ruff
+            for sd in (-1, 1): dot(sd * 50, -412, 13, mane, Hd); dot(sd * 50, -412, 7, fc, Hd)                                                 # round ears
+            poly(smooth([(-36, -432), (0, -440), (36, -432), (40, -400), (28, -372), (0, -356), (-28, -372), (-40, -400)]), fc, Hd)             # heart-shaped face mask
+            poly(smooth([(-24, -390), (0, -396), (24, -390), (24, -370), (0, -362), (-24, -370)]), shade(fc, 1.06), Hd)                         # muzzle
+            for sd in (-1, 1): dot(sd * 7, -385, 2.4, shade(fc, 0.55), Hd)                                                                     # nostrils
+            _mouth(c, g, par, Hd, 0, -371, 1)
+            poly(smooth([(-38, -432), (-10, -438), (0, -436), (10, -438), (38, -432), (36, -424), (0, -428), (-36, -424)]), shade(mane, 0.8), Hd)   # heavy brow ridge
+            for sd in (-1, 1): eye(sd * 16, -412, 10, 6.5, sd)
+            if o['beard']: poly(smooth([(-30, -372), (0, -364), (30, -372), (26, -346), (0, -332), (-26, -346)]), o['beard'], Hd)
+            _tilak(c, g, par, Hd, 0, -446); _crown(c, g, par, Hd, 0, -40, False)
         elif kind == "elephant":
             for sd in (-1, 1): ell(sd * 50, -398, 28, 38, hd, Hd); ell(sd * 50, -398, 20, 29, hl, Hd)                                        # ear fans
             ell(0, -402, 42, 44, hc, Hd)
@@ -981,14 +1040,15 @@ def _beast_head(c, g, par, side):
             for sd in (-1, 1): eye(sd * 19, -410, 8, 5.5, sd)
             _tilak(c, g, par, Hd, 0, -432); _crown(c, g, par, Hd, 0, -28, False)
         elif kind == "eagle":
-            for i, (dx, h) in enumerate(((-26, 30), (-13, 42), (0, 48), (13, 42), (26, 30))):
-                poly([(dx - 7, -430), (dx + 7, -430), (dx * 1.3, -430 - h)], mane if i % 2 == 0 else shade(mane, 1.25), Hd)                  # feather crest
-            ell(0, -402, 34, 40, hc, Hd)
-            poly([(-12, -400), (12, -400), (15, -388), (5, -370), (0, -360), (-5, -370), (-15, -388)], BEAK, Hd)
-            poly([(5, -370), (0, -360), (-5, -370), (0, -374)], shade(BEAK, 0.7), Hd)                                                        # hooked tip
-            for sd in (-1, 1): dot(sd * 5, -392, 1.6, shade(BEAK, 0.55), Hd)
-            for sd in (-1, 1): eye(sd * 17, -410, 11, 7, sd)
-            _tilak(c, g, par, Hd, 0, -428); _crown(c, g, par, Hd, 0, -22, False)
+            for i, (dx, h) in enumerate(((-34, 24), (-20, 38), (-7, 48), (7, 48), (20, 38), (34, 24))):
+                poly([(dx - 7, -432), (dx + 7, -432), (dx * 1.35, -436 - h)], mane if i % 2 == 0 else shade(mane, 1.25), Hd)                 # feather crest
+            for sd in (-1, 1): poly(smooth([(sd * 26, -414), (sd * 50, -406), (sd * 60, -388, 'k'), (sd * 46, -372), (sd * 24, -378)]), shade(mane, 0.9), Hd)   # pointed cheek tufts swept back
+            poly(smooth([(-38, -418), (-26, -444), (0, -450), (26, -444), (38, -418), (36, -392), (22, -368), (0, -360), (-22, -368), (-36, -392)]), hc, Hd)   # head
+            poly(smooth([(-24, -410), (24, -410), (27, -390), (15, -360), (0, -332, 'k'), (-15, -360), (-27, -390)]), BEAK, Hd)                # big beak pointing down, below the chin
+            poly([(15, -360), (0, -332), (-15, -360), (0, -370)], shade(BEAK, 0.7), Hd)                                                       # hooked tip
+            poly([(-24, -410), (24, -410), (18, -400), (-18, -400)], shade(BEAK, 1.15), Hd)                                                   # cere
+            for sd in (-1, 1): dot(sd * 8, -404, 1.9, shade(BEAK, 0.5), Hd); eye(sd * 24, -416, 11, 7, sd)
+            _tilak(c, g, par, Hd, 0, -434); _crown(c, g, par, Hd, 0, -30, False)
         else:                                                                                                                               # boar
             for sd in (-1, 1): poly([(sd * 22, -436), (sd * 40, -466), (sd * 42, -430)], hd, Hd)                                             # pointed ears
             ell(0, -402, 38, 42, hc, Hd)
@@ -1000,18 +1060,18 @@ def _beast_head(c, g, par, side):
         return
     # ---- profile, facing +x
     if kind == "lion":
-        poly(_star(-10, -404, 66, 50, 18, 1.0), mane, Hd); poly(_star(-10, -404, 54, 44, 18, 1.0), shade(mane, 1.18), Hd)
-        dot(-14, -448, 10, hc, Hd); dot(-14, -448, 5, hd, Hd)
-        poly(smooth([(-32, -440), (-10, -454), (14, -450), (34, -434), (50, -414), (60, -400), (58, -388, 'k'), (42, -380), (30, -362), (2, -356), (-26, -370), (-38, -402)]), hc, Hd)
-        poly(smooth([(26, -392), (54, -398), (60, -386), (50, -372, 'k'), (28, -374)]), hl, Hd)                                               # muzzle
-        op = 5 + 12 * roar
-        poly([(50, -380), (24, -378), (30, -366 + op * 0.6), (46, -362 + op)], PUPIL, Hd)                                                     # open jaw
-        poly([(30, -368 + op * 0.5), (42, -366 + op * 0.5), (40, -362 + op), (32, -362 + op)], TONGUE, Hd)
-        poly([(44, -380), (39, -380), (41.5, -369)], BONE, Hd); poly([(33, -379), (28, -379), (30.5, -369)], BONE, Hd)                         # fangs
-        poly([(52, -404), (62, -398), (54, -390)], NOSE, Hd)
-        for dy in (-8, 0, 8): c.line([Hd(44, -386), Hd(74, -390 + dy * 1.4)], shade(hc, 0.7), 1.4 * s, par)
-        eye(24, -420, 12, 7)
-        _tilak(c, g, par, Hd, 26, -442); _crown(c, g, par, Hd, -8, -36, True)
+        mane_rings(-20, -402, 102)
+        dot(-20, -452, 13, hc, Hd); dot(-20, -452, 7, hd, Hd)
+        poly(smooth([(-40, -438), (-14, -458), (16, -456), (40, -440), (60, -416), (74, -398), (72, -384, 'k'), (54, -376), (40, -358), (6, -352), (-30, -366), (-46, -400)]), hc, Hd)   # head, muzzle thrust forward
+        poly(smooth([(30, -398), (66, -402), (76, -388), (66, -372, 'k'), (36, -372)]), hl, Hd)                                               # muzzle
+        op = 6 + 14 * roar
+        poly([(64, -378), (30, -376), (34, -366 + op * 0.6), (58, -362 + op)], PUPIL, Hd)                                                     # open jaw
+        poly([(36, -368 + op * 0.5), (52, -366 + op * 0.5), (50, -362 + op), (38, -362 + op)], TONGUE, Hd)
+        poly([(56, -378), (49, -378), (52.5, -364)], BONE, Hd); poly([(42, -377), (36, -377), (39, -365)], BONE, Hd); poly([(44, -364 + op), (52, -364 + op), (48, -372 + op)], BONE, Hd)   # fangs
+        poly([(64, -408), (78, -400), (68, -390)], NOSE, Hd)
+        for dy in (-8, 0, 8): c.line([Hd(54, -386), Hd(90, -392 + dy * 1.5)], shade(hc, 0.7), 1.4 * s, par)
+        eye(28, -422, 13, 8)
+        _tilak(c, g, par, Hd, 30, -446); _crown(c, g, par, Hd, -6, -40, True)
     elif kind == "elephant":
         ell(-26, -404, 24, 36, hd, Hd); ell(-26, -404, 17, 27, hl, Hd)                                                                       # ear fan behind
         poly(smooth([(-34, -440), (-10, -456), (18, -452), (40, -432), (48, -410), (46, -392), (34, -380), (8, -372), (-20, -376), (-38, -406)]), hc, Hd)
@@ -1022,13 +1082,16 @@ def _beast_head(c, g, par, side):
         eye(24, -418, 8, 5.5)
         _tilak(c, g, par, Hd, 30, -440); _crown(c, g, par, Hd, -8, -36, True)
     elif kind == "eagle":
-        for pts, cc in (([(-12, -438), (0, -450), (-44, -488)], mane), ([(-14, -434), (-4, -446), (-54, -468)], shade(mane, 1.25)), ([(-18, -430), (-8, -442), (-58, -446)], mane)):
+        for pts, cc in (([(-10, -440), (4, -454), (-50, -494)], mane), ([(-14, -436), (-2, -448), (-62, -474)], shade(mane, 1.25)), ([(-20, -430), (-8, -442), (-66, -450)], mane), ([(-24, -424), (-14, -434), (-62, -428)], shade(mane, 1.25))):
             poly(pts, cc, Hd)                                                                                                               # crest sweeping back
-        ell(-2, -412, 32, 38, hc, Hd)
-        poly([(22, -422), (56, -406), (60, -396), (48, -384), (40, -392), (24, -398)], BEAK, Hd); poly([(24, -398), (40, -392), (34, -386)], shade(BEAK, 0.75), Hd)
-        dot(34, -412, 1.6, shade(BEAK, 0.55), Hd)
-        eye(12, -424, 9, 6)
-        _tilak(c, g, par, Hd, 8, -444); _crown(c, g, par, Hd, -10, -38, True)
+        poly(smooth([(-36, -424), (-24, -450), (6, -458), (32, -446), (42, -420), (38, -398), (24, -380), (-4, -374), (-30, -382), (-40, -404)]), hc, Hd)   # head
+        poly(smooth([(-30, -392), (-6, -398), (10, -392), (6, -376), (-18, -372), (-34, -380)]), shade(mane, 0.9), Hd)                        # throat feathers
+        poly(smooth([(24, -430), (46, -428), (70, -416), (84, -400), (82, -388, 'k'), (72, -382), (58, -396), (40, -404), (30, -406)]), BEAK, Hd)   # upper mandible, hooked
+        poly(smooth([(28, -404), (56, -400), (72, -388), (62, -380, 'k'), (40, -386), (28, -394)]), shade(BEAK, 0.78), Hd)                     # lower mandible
+        poly([(72, -386), (84, -400), (82, -388), (78, -380)], shade(BEAK, 0.6), Hd)                                                          # hook tip
+        dot(40, -420, 2.0, shade(BEAK, 0.5), Hd)
+        eye(12, -426, 10, 6.5)
+        _tilak(c, g, par, Hd, 8, -446); _crown(c, g, par, Hd, -10, -36, True)
     else:                                                                                                                                   # boar
         poly([(-16, -446), (-4, -474), (6, -440)], hd, Hd)
         poly(smooth([(-34, -438), (-10, -454), (16, -448), (36, -430), (56, -406), (72, -388), (74, -374), (62, -364), (38, -362), (10, -366), (-22, -374), (-38, -404)]), hc, Hd)
