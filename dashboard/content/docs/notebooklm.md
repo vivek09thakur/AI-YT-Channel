@@ -87,9 +87,10 @@ Free. Takes about 10 minutes. Everything below is on developers.facebook.com unl
 ### 2.3 Permissions
 
 - Dashboard > click **Customize the Manage messaging & content on Instagram use case**
-- On **Permissions and features** click Add on these two only:
+- On **Permissions and features** click Add on these three:
   - `instagram_business_basic`
   - `instagram_business_content_publish`
+  - `instagram_business_manage_insights` (lets the Maintain workflow's report read views, reach, saves and shares per Reel; without it the report shows likes and comments only)
 
   ![Permissions](/guide/meta-03-permissions.jpg)
 
@@ -117,6 +118,8 @@ Free. Takes about 10 minutes. Everything below is on developers.facebook.com unl
 
 - Section **2. Generate access tokens**: the account is listed with a number under it. That number is the user ID.
 - Click **Generate token** > Continue with Instagram > log in as that account > pick the portfolio > tick the account > Allow > copy the token
+
+  A token carries the permissions the app had when it was generated: after adding a permission (say `instagram_business_manage_insights` on an older app) generate the token again and update the secret.
 
   ![Generate token](/guide/meta-06-generate-token.jpg)
 

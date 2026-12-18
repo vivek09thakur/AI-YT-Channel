@@ -135,7 +135,8 @@ def findings(info):
     vids = info['videos']
     out = []
     if info.get('insights_error'):
-        out.append(f'Insights unavailable ({info["insights_error"][:160]}): likes and comments only. The token needs instagram_manage_insights.')
+        out.append(f'Insights unavailable ({info["insights_error"][:160]}): likes and comments only. Add instagram_business_manage_insights '
+                   '(Instagram login; instagram_manage_insights with Facebook login) to the app, generate the token again and update IG_USERn_TOKEN.')
     if not vids:
         return out + ['No posts in the period.']
     seen = [v for v in vids if v['views'] > 0]
