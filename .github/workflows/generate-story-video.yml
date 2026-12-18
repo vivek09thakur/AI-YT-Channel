@@ -254,6 +254,12 @@ jobs:
             "https://api.github.com/repos/${{ github.repository }}/contents/videos.json?ref=videos" \
             && python -c "import json;d=json.load(open('site/videos.json'));print(len(d),'published');[print(' -',e.get('date',''),e.get('title','')) for e in d[:10]]" \
             || echo "no videos.json yet (first story)"
+          # the mythology shorts go to the same channel: their index counts as published too (the picker retold the
+          # previous evening's mythology short three times in Dec 2026)
+          curl -fsSL -o site/mythology.json -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/mythology.json?ref=videos" \
+            && python -c "import json;d=json.load(open('site/mythology.json'));print(len(d),'mythology shorts on the same channel')" \
+            || echo "no mythology.json yet"
           # audience notes from the Maintain workflow (what worked on this channel lately); absent until its first run
           curl -fsSL -o site/feedback.md -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
             "https://api.github.com/repos/${{ github.repository }}/contents/notes/story.md?ref=videos" \
@@ -263,7 +269,7 @@ jobs:
         if: inputs.topic == '' && inputs.script == '' && inputs.script_file == ''
         run: |
           mkdir -p work
-          python pipeline/folk/pick_story.py --out work --used site/videos.json --provider "${{ needs.precheck.outputs.provider }}" \
+          python pipeline/folk/pick_story.py --out work --used site/videos.json --used site/mythology.json --provider "${{ needs.precheck.outputs.provider }}" \
             --model "${{ needs.precheck.outputs.model }}" --theme "$THEME" --notes "$NOTES" --feedback site/feedback.md
         env:
           LLM_TIMEOUT: '120'
@@ -296,8 +302,8 @@ jobs:
           echo "slug=${slug:-story}" >> "$GITHUB_OUTPUT"
         env:
           TOPIC: ${{ steps.topic.outputs.topic }}
-      - name: Not published before? (slug and title against the videos branch index)
-        run: python pipeline/dedupe.py --index site/videos.json --slug "$SLUG" --title "$TOPIC"
+      - name: Not published before? (slug and title against the videos branch indexes)
+        run: python pipeline/dedupe.py --index site/videos.json --index site/mythology.json --slug "$SLUG" --title "$TOPIC"
         env:
           SLUG: ${{ steps.slug.outputs.slug }}
           TOPIC: ${{ steps.topic.outputs.topic }}
@@ -451,7 +457,7 @@ jobs:
       - name: Not published before? (fresh index; catches a repeat published since the pick)
         run: |
           title=$(python -c "import json;print(json.load(open('final/meta.json')).get('title',''))")
-          python main/pipeline/dedupe.py --index site/videos.json --slug "${{ needs.author.outputs.slug }}" --title "$TOPIC" --title "$title"
+          python main/pipeline/dedupe.py --index site/videos.json --index site/mythology.json --slug "${{ needs.author.outputs.slug }}" --title "$TOPIC" --title "$title"
         env:
           TOPIC: ${{ needs.author.outputs.topic }}
       - name: Add video + script + rebuild overview

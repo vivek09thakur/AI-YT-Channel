@@ -12,7 +12,7 @@ import { fmtClock } from "@/lib/time";
 // Vercel's scheduler (the "schedules" entry in vercel.json) calls GET /api/trigger every 15 minutes from 6 am to
 // 9 pm IST with "Authorization: Bearer <CRON_SECRET>"; any other scheduler can do the same with TRIGGER_SECRET. The
 // route works out which workflow is due right now - from the due times in force today, lib/slots.ts: the configured
-// ones or the ones the Maintain workflow's slot tuning chose, each followed by a retry window of up to 4 hours - and
+// ones or the ones the Maintain workflow's slot tuning chose, each followed by a retry window of up to 2.5 hours - and
 // starts it with workflow_dispatch and auto=true, so the workflow's
 // guard job applies exactly as it does for a scheduled slot. Two things keep it working with nobody watching:
 // GitHub switches scheduled workflows off after 60 days without a commit and a switched-off workflow refuses

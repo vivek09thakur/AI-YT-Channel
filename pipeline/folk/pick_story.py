@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Pick the next folk-art story and write its 45-60 second narration, looking at what was published before.
 
-usage: pick_story.py --out work [--used site/videos.json] [--provider auto --model X] [--theme "Ramayana"] [--notes "..."]
-                     [--feedback notes/story.md]
+usage: pick_story.py --out work [--used site/videos.json --used site/mythology.json] [--provider auto --model X]
+                     [--theme "Ramayana"] [--notes "..."] [--feedback notes/story.md]
 
-Reads the videos-branch index (title / topic / date of every published story, newest first) and asks the LLM for the next
+Reads the videos-branch indexes (title / topic / date of every published story, newest first; --used is repeatable, so
+the mythology videos that go to the same channel count as published too: in Dec 2026 the picker retold the previous
+evening's mythology short three times in five days) and asks the LLM for the next
 subject: always a self-contained episode a first-time viewer can follow (never a saga continuation or a numbered part),
 from a tradition not covered lately, told as a cinematic narration of 95-135 words (about 45-60 seconds: on this channel
 60-69 s Shorts kept a median 182 views and 80 s+ ones 99, so shorter wins). --feedback is the audience-notes file the
@@ -62,6 +64,12 @@ def history_lines(used, limit=25):
     return [f"- {e.get('date', '')} {e.get('title') or e.get('topic') or e.get('slug', '')}" for e in used[:limit]]
 
 
+def load_used(paths):
+    """Every entry of the given indexes, newest first (the folk-art and the mythology index share one channel)."""
+    rows = [e for p in paths for e in load_index(p)]
+    return sorted(rows, key=lambda e: str(e.get('date') or ''), reverse=True)
+
+
 def check(ans, used=()):
     problems = []
     script = str(ans.get('script') or '').strip()
@@ -91,7 +99,8 @@ def check(ans, used=()):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
-    ap.add_argument('--used', default='')
+    ap.add_argument('--used', action='append', default=[], metavar='INDEX',
+                    help='published-video index to avoid (repeatable: videos.json and mythology.json share the channel)')
     ap.add_argument('--provider', default='auto')
     ap.add_argument('--model', default='')
     ap.add_argument('--theme', default='', help='steer the pick toward a tradition or a subject, e.g. "Ramayana" or "Hanuman"')
@@ -100,7 +109,7 @@ def main():
     ap.add_argument('--attempts', type=int, default=5)
     a = ap.parse_args()
 
-    used = load_index(a.used)
+    used = load_used(a.used)
     history = history_lines(used)
     provider = 'gemini' if a.provider in ('', 'auto') else a.provider
     model = a.model or DEFAULT_MODEL.get(provider, '')

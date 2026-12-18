@@ -4,7 +4,7 @@ story workflow (so a run stops before rendering, and again before publishing, in
 mythology, fact and stickman pickers use the same `similar` through `closest`, and the two Meta AI pickers add a
 semantic second opinion (`same_episode_prompt` / `confirmed_match`) for repeats told in other words.
 
-usage: dedupe.py --index site/videos.json --slug <slug> [--title "<title>"] [--title "<other title>"]
+usage: dedupe.py --index site/videos.json [--index site/mythology.json] --slug <slug> [--title "<title>"] [--title "<other title>"]
 
 Exit 0 when nothing in the index matches. Exit 1 with a ::error:: line when the slug was published before, or when a
 given title / topic names a published story: 60 % of the meaningful words shared, or a short title contained in a longer
@@ -125,11 +125,12 @@ def read_lines(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--index', required=True, help='videos.json from the videos branch')
+    ap.add_argument('--index', action='append', required=True,
+                    help='index on the videos branch (repeatable: videos.json and mythology.json go to the same channel)')
     ap.add_argument('--slug', default='')
     ap.add_argument('--title', action='append', default=[], help='title / topic to compare (repeatable)')
     a = ap.parse_args()
-    used = load_index(a.index)
+    used = [e for p in a.index for e in load_index(p)]
     dup = find_duplicate(used, a.slug, *[t for t in a.title if t.strip()])
     if dup:
         sys.exit(f'::error::already on the channel: {dup}. Pick another subject (or a clearly different title) and run again.')

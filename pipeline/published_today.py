@@ -15,11 +15,16 @@ the index (first ever run) counts as empty.
 The target is --max, or with --due the number of due times that have already passed today (never more than --max):
 with --due "03:37 09:37" a slot before 03:37 UTC does nothing (a stale cron event GitHub delivered hours late), one
 before 09:37 UTC makes at most 1 video, later slots at most 2, so retry slots never make a video ahead of its time.
+A missing video is pursued for --window minutes (default 150) after the latest due time only: the crons tick all day,
+and a video that could not be made in that time is skipped rather than posted hours later (on the story channel every
+upload after 4:30 pm IST got under 20 views). The next due time opens a new window, and a video missed in the morning
+is made up for in the afternoon window, as the target still counts it.
 With --slots <id> the due times come from notes/slots.json on the videos branch instead (the slot tuning of the
 Maintain workflow, pipeline/tune_slots.py) while that file is under 4 days old; --due stays the fallback.
 
 usage: published_today.py --repo owner/name --index nlm.json|videos.json [--branch videos] [--max 2] [--due "HH:MM HH:MM"]
-                          [--slots mythology] [--workflow generate-notebooklm-short.yml] [--made-job REGEX] [--today YYYY-MM-DD]
+                          [--window 150] [--slots mythology] [--workflow generate-notebooklm-short.yml] [--made-job REGEX]
+                          [--today YYYY-MM-DD]
 env: GITHUB_TOKEN (reads the index and the run list), GITHUB_WORKFLOW_REF (default for --workflow),
      GITHUB_RUN_ID (the current run is never counted), GITHUB_OUTPUT (gets go=true|false, count=N and target=N)
 
@@ -33,6 +38,7 @@ MADE_JOBS = (r'^(Research \+ Video Overview|Voice \+ scene code|Fact \+ voice \+
 API = 'https://api.github.com'
 SLOTS_FILE = 'notes/slots.json'
 SLOTS_MAX_AGE_H = 96   # an older file means Maintain stopped writing it: the configured due times apply again
+WINDOW_MIN = 150       # a missing video is pursued this long after the latest due time (dashboard: WINDOW_MIN in slots.ts)
 
 
 class NotFound(Exception):
@@ -61,6 +67,20 @@ def current_target(max_per_day, due, now_hhmm):
         return max_per_day
     passed = sum(1 for t in due if t <= now_hhmm)
     return min(max_per_day, passed)
+
+
+def window_closed(due, now_hhmm, window_min):
+    """The latest due time passed more than window_min minutes ago: '' while a video may still be made, otherwise the
+    reason. The retries follow a due time for a while and then stop, so a failed morning is not posted in the evening."""
+    passed = [t for t in due if t <= now_hhmm]
+    if not passed or window_min <= 0:
+        return ''
+    last = passed[-1]
+    since = (int(now_hhmm[:2]) * 60 + int(now_hhmm[3:])) - (int(last[:2]) * 60 + int(last[3:]))
+    if since < window_min:
+        return ''
+    return (f'the {last} UTC ({clock_ist(last)} IST) due time passed {since // 60} h {since % 60:02d} min ago, more than the '
+            f'{window_min}-minute window - skip (too late in the day to post; the next due time opens a new window)')
 
 
 def api(url, token, raw=False):
@@ -170,6 +190,8 @@ def main():
     ap.add_argument('--max', type=int, default=1, help='daily target; go while fewer than this went out today')
     ap.add_argument('--due', type=due_times, default=[],
                     help='UTC times "HH:MM HH:MM" when the 1st, 2nd, ... video of the day is due; the target becomes the number of these already passed')
+    ap.add_argument('--window', type=int, default=WINDOW_MIN, metavar='MIN',
+                    help=f'minutes after the latest due time during which a missing video is still made (default {WINDOW_MIN}; 0 = all day)')
     ap.add_argument('--slots', default='', metavar='ID',
                     help=f'this workflow\'s key in {SLOTS_FILE} on the videos branch; its active due times replace --due while the file is fresh')
     ap.add_argument('--workflow', default=workflow_from_env(),
@@ -184,9 +206,15 @@ def main():
     if a.slots:
         a.due, why = tuned_due(a.repo, a.branch, a.slots, token, a.due, now)
         print(why)
-    target = current_target(a.max, a.due, '23:59' if a.today else now.strftime('%H:%M'))
+    now_hhmm = '23:59' if a.today else now.strftime('%H:%M')
+    target = current_target(a.max, a.due, now_hhmm)
     if a.due:
         print(f'{target} of {a.max} due by {now:%H:%M} UTC (due at {", ".join(a.due)} UTC)')
+        closed = '' if a.today else window_closed(a.due, now_hhmm, a.window)
+        if closed:
+            print(closed)
+            write_output(False, -1, target)
+            return
 
     try:
         in_index = index_today(a.repo, a.index, a.branch, token, today)
