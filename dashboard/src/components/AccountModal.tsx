@@ -1,5 +1,6 @@
 "use client";
 
+import { compact, fmtDays, meterFor, nextTier, pct, type MeterChannel, type MeterTier } from "@/lib/meter";
 import { ACCOUNT_FIELDS, LEGACY, WORKFLOWS, type FieldDef } from "@/lib/model";
 import type { AccountInfo, Overview } from "@/lib/state";
 import { ago } from "@/lib/time";
@@ -12,6 +13,7 @@ export function AccountModal({ open, account, overview, onClose }: { open: boole
   const present = new Map(account.fields.map((f) => [f.suffix, f]));
   const secretName = (suffix: string) => present.get(suffix)?.secretName ?? (legacy ? suffix : `${key}_${suffix}`);
   const groups = account.for === null ? null : account.for.length === 0 ? WORKFLOWS : WORKFLOWS.filter((w) => account.for!.includes(w.group));
+  const meter = meterFor(overview.meter, account);
 
   return (
     <Modal
@@ -64,6 +66,8 @@ export function AccountModal({ open, account, overview, onClose }: { open: boole
           {platform === "youtube" && !legacy && <p className="text-[13px] text-ink-soft mt-2">Upload privacy: {account.privacy || "workflow default (public)"}.</p>}
         </section>
 
+        {meter && <MeterSection meter={meter} generated={overview.meter?.generated} />}
+
         <section>
           <h3 className="text-[15px] mb-2">Secrets</h3>
           <ul className="divide-y divide-line-soft">
@@ -95,5 +99,85 @@ export function AccountModal({ open, account, overview, onClose }: { open: boole
         </section>
       </div>
     </Modal>
+  );
+}
+
+/** Where the channel stands against every YouTube Partner Program tier (notes/meter.json, written by the Maintain workflow). */
+function MeterSection({ meter, generated }: { meter: MeterChannel; generated?: string }) {
+  const n = meter.numbers;
+  const tier = nextTier(meter);
+  const subsNote =
+    meter.pace.subs === null
+      ? null
+      : `${meter.pace.subs >= 0 ? "+" : ""}${meter.pace.subs.toFixed(1)}/day` + (tier.eta_days.subs === null ? ", never at this pace" : tier.eta_days.subs === 0 ? "" : `, ${fmtDays(tier.eta_days.subs)}`);
+  const gates: { gate: string; now: string; need: string; note: string | null; done: boolean }[] = [
+    {
+      gate: "Subscribers",
+      now: n.subscribers.toLocaleString("en-IN"),
+      need: tier.subs.toLocaleString("en-IN"),
+      note: subsNote,
+      done: tier.progress.subs >= 1,
+    },
+    {
+      gate: "Public uploads, last 90 days",
+      now: String(n.uploads_90d),
+      need: "3",
+      note: null,
+      done: tier.progress.uploads >= 1,
+    },
+    {
+      gate: "Shorts views, last 90 days",
+      now: compact(n.shorts_views_90d),
+      need: compact(tier.shorts_views),
+      note: `${compact(Math.round(meter.pace.shorts_views))}/day now, ${compact(tier.needed_per_day.shorts_views)}/day needed` + (tier.eta_days.shorts_views ? `, ${fmtDays(tier.eta_days.shorts_views)}` : ""),
+      done: tier.progress.shorts_views >= 1,
+    },
+    {
+      gate: "Watch hours, last 365 days",
+      now: n.watch_hours_365d === null ? "-" : compact(Math.round(n.watch_hours_365d)),
+      need: tier.watch_hours.toLocaleString("en-IN"),
+      note: n.watch_hours_365d === null ? "unknown without the Analytics API" : `long-form only, ${tier.needed_per_day.watch_hours} h/day needed`,
+      done: tier.progress.watch_hours >= 1,
+    },
+  ];
+  return (
+    <section>
+      <h3 className="text-[15px] mb-2">Monetization</h3>
+      <p className="text-[13px] text-ink-soft">{meter.headline}</p>
+      <ul className="flex flex-col gap-2 mt-3">
+        {meter.tiers.map((t: MeterTier) => (
+          <li key={t.id} className="text-[13px]">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="truncate">
+                {t.name}
+                <span className="text-slate"> · {compact(t.subs)} subs + {compact(t.shorts_views)} Shorts views or {compact(t.watch_hours)} h</span>
+              </span>
+              <span className={`tabular-nums shrink-0 ${t.met ? "text-leaf" : ""}`}>{t.met ? "Met" : pct(t.overall)}</span>
+            </div>
+            <div className={`meter-bar mt-1${t.met ? " meter-bar-met" : t.from ? " meter-bar-later" : ""}`} role="progressbar" aria-valuenow={Math.round(t.overall * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={`${t.name}: ${pct(t.overall)}`}>
+              <span style={{ width: `${Math.max(1, Math.round(t.overall * 100))}%` }} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="text-[13px] text-ink-soft mt-3 mb-1">Gates of the next tier, {tier.name.toLowerCase()}:</p>
+      <ul className="divide-y divide-line-soft">
+        {gates.map((g) => (
+          <li key={g.gate} className="flex items-baseline gap-3 py-1.5 text-[13px]">
+            <span className="flex-1 min-w-0">
+              <span className="block truncate">{g.gate}</span>
+              {g.note && <span className="block text-[12px] text-slate truncate">{g.note}</span>}
+            </span>
+            <span className={`tabular-nums shrink-0 ${g.done ? "text-leaf" : ""}`}>
+              {g.now} <span className="text-slate">of {g.need}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="text-[12px] text-slate mt-2">
+        {n.approx ? "Estimate from public counts: the Analytics API was unavailable, so the views of the videos published in the window stand in for the window. " : "Watch time in the Shorts feed does not count toward the hours. "}
+        Pace over the last {n.window_days} days{generated ? `, written ${ago(generated)}` : ""} by the Maintain workflow.
+      </p>
+    </section>
   );
 }

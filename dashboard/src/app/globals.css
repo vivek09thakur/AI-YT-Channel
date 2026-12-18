@@ -259,6 +259,27 @@ a {
   border-radius: 10px;
 }
 
+/* The monetization meter: one thin bar per Partner Program tier, filled to the share of the way there. */
+.meter-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-line-soft);
+  overflow: hidden;
+}
+.meter-bar > span {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 3px;
+  background: var(--color-violet);
+}
+.meter-bar-met > span {
+  background: var(--color-leaf);
+}
+.meter-bar-later > span {
+  background: var(--color-slate);
+}
+
 /*
  * Today's publishing windows. One row per workflow; each window is a band across the day,
  * the dot inside it marks the run that decided its state.

@@ -10,9 +10,14 @@ yt_get_refresh_token.py carry the yt-analytics.readonly scope) and asks, per cha
 and writes a Markdown report (stdout + $GITHUB_STEP_SUMMARY) and a JSON file per channel under --out. Standard library
 only. Impressions and click-through rate are Studio-only, the API does not expose them; analytics lag 2-3 days.
 
-  python pipeline/yt_analytics.py --days 28 --videos 30 --out analytics
+The report ends with a monetization meter per channel: subscribers, public uploads and Shorts views in the last 90 days,
+watch hours in the last 365 days (long-form only: watch time in the Shorts feed does not count), the 28-day pace of each,
+and how far that is from every YouTube Partner Program tier (YPP_TIERS). --meter PATH writes the same numbers as one JSON
+file (notes/meter.json on the videos branch in the Maintain workflow, which the dashboard shows on the account tiles).
+
+  python pipeline/yt_analytics.py --days 28 --videos 30 --out analytics [--meter notes/meter.json]
 """
-import argparse, json, os, re, statistics, sys, urllib.error, urllib.parse, urllib.request
+import argparse, json, math, os, re, statistics, sys, urllib.error, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -28,6 +33,14 @@ SOURCE_NAMES = {'SHORTS': 'Shorts feed', 'YT_SEARCH': 'YouTube search', 'SUBSCRI
                 'PLAYLIST': 'Playlists', 'YT_OTHER_PAGE': 'Other YouTube pages', 'END_SCREEN': 'End screens', 'HASHTAGS': 'Hashtag pages',
                 'SOUND_PAGE': 'Sound pages', 'ADVERTISING': 'Ads', 'PROMOTED': 'Promoted', 'ANNOTATION': 'Annotations', 'CAMPAIGN_CARD': 'Cards',
                 'NO_LINK_EMBEDDED': 'Embedded players', 'VIDEO_REMIXES': 'Remixes', 'LIVE_REDIRECT': 'Live redirects'}
+# YouTube Partner Program gates (support.google.com/youtube/answer/72851, checked 18 Dec 2026): subscribers AND
+# UPLOADS_90D public uploads in the last 90 days AND (public Shorts views in the last 90 days OR public watch hours in the
+# last 365 days). Watch time in the Shorts feed does not count toward the hours. The last tier is the rule from 1 Feb 2027.
+YPP_TIERS = [{'id': 'fan', 'name': 'Fan funding', 'from': None, 'subs': 500, 'shorts_views': 3_000_000, 'watch_hours': 3_000},
+             {'id': 'ads', 'name': 'Ads', 'from': None, 'subs': 1_000, 'shorts_views': 10_000_000, 'watch_hours': 4_000},
+             {'id': 'ads_2027', 'name': 'Ads from 1 Feb 2027', 'from': '2027-02-01', 'subs': 1_000, 'shorts_views': 20_000_000, 'watch_hours': 8_000}]
+UPLOADS_90D = 3
+PACE_DAYS = 28
 
 
 class ApiError(RuntimeError):
@@ -132,6 +145,134 @@ def retention(token, start, end, vid, seconds):
             'curve': [round(c, 3) for c in curve]}
 
 
+def _window(first, today, days):
+    """Start date and length of a window of `days` ending yesterday, cut at the channel's first upload."""
+    start = max(first, (today - timedelta(days=days)).isoformat())
+    length = max(1, (today - date.fromisoformat(start)).days)
+    return start, length
+
+
+def ypp_numbers(token, videos, subscribers, first, today=None):
+    """The numbers the Partner Program looks at, from the Analytics API: Shorts views in the last 90 days, long-form watch
+    hours in the last 365 days (creatorContentType != SHORTS: the Shorts feed does not count), public uploads in the last
+    90 days, and the last PACE_DAYS days of each for the pace."""
+    today = today or date.today()
+    end = (today - timedelta(days=1)).isoformat()
+    d90, _ = _window(first, today, 90)
+    d365, _ = _window(first, today, 365)
+    d28, window = _window(first, today, PACE_DAYS)
+
+    def by_type(start):
+        rows = query(token, start, end, dimensions='creatorContentType', metrics='views,estimatedMinutesWatched')
+        return {r['creatorContentType']: r for r in rows}
+
+    def shorts(t):
+        return int(t.get('SHORTS', {}).get('views', 0))
+
+    def hours(t):
+        return sum(float(r.get('estimatedMinutesWatched', 0)) for k, r in t.items() if k != 'SHORTS') / 60
+
+    t90, t365, t28 = by_type(d90), by_type(d365), by_type(d28)
+    subs = query(token, d28, end, metrics='subscribersGained,subscribersLost')
+    gained = (int(subs[0]['subscribersGained']) - int(subs[0]['subscribersLost'])) if subs else 0
+    return {'subscribers': subscribers, 'uploads_90d': sum(1 for v in videos if v['published'] >= d90),
+            'shorts_views_90d': shorts(t90), 'watch_hours_365d': round(hours(t365), 1), 'window_days': window,
+            'shorts_views_28d': shorts(t28), 'watch_hours_28d': round(hours(t28), 2), 'subs_28d': gained, 'approx': False}
+
+
+def ypp_public(videos, subscribers, first, error, today=None):
+    """The same shape from the Data API's lifetime public counts when the Analytics API is unavailable: views of the
+    videos published in the window stand in for the window's views (an estimate), watch hours and gained subscribers
+    are unknown."""
+    today = today or date.today()
+    d90, _ = _window(first, today, 90)
+    d28, window = _window(first, today, PACE_DAYS)
+    return {'subscribers': subscribers, 'uploads_90d': sum(1 for v in videos if v['published'] >= d90),
+            'shorts_views_90d': sum(v['public_views'] for v in videos if v['published'] >= d90), 'watch_hours_365d': None,
+            'window_days': window, 'shorts_views_28d': sum(v['public_views'] for v in videos if v['published'] >= d28),
+            'watch_hours_28d': None, 'subs_28d': None, 'approx': True, 'error': error[:200]}
+
+
+def _share(have, need):
+    return round(min(1.0, (have or 0) / need), 4) if need else 1.0
+
+
+def _days_to(have, need, per_day, window=None):
+    """Days until `have` reaches `need` at `per_day`; None when the pace is zero or, for a rolling window, when the pace
+    sustained over the whole window would still fall short (the total can never get there)."""
+    if have is not None and have >= need:
+        return 0
+    if not per_day or per_day <= 0 or (window and per_day * window < need):
+        return None
+    return math.ceil((need - (have or 0)) / per_day)
+
+
+def meter(ypp):
+    """Progress toward every Partner Program tier from ypp_numbers() / ypp_public(): per tier the share of each gate,
+    the overall share (subscribers AND uploads AND the better of Shorts views / watch hours), the daily pace the rolling
+    gates need, and the days to each gate at the current pace. `next` is the first tier not met, `headline` one line."""
+    days = max(1, ypp.get('window_days') or 1)
+    pace = {'subs': None if ypp.get('subs_28d') is None else round(ypp['subs_28d'] / days, 2),
+            'shorts_views': round((ypp.get('shorts_views_28d') or 0) / days, 1),
+            'watch_hours': None if ypp.get('watch_hours_28d') is None else round(ypp['watch_hours_28d'] / days, 3)}
+    tiers = []
+    for t in YPP_TIERS:
+        progress = {'subs': _share(ypp['subscribers'], t['subs']), 'uploads': _share(ypp['uploads_90d'], UPLOADS_90D),
+                    'shorts_views': _share(ypp['shorts_views_90d'], t['shorts_views']), 'watch_hours': _share(ypp.get('watch_hours_365d'), t['watch_hours'])}
+        overall = min(progress['subs'], progress['uploads'], max(progress['shorts_views'], progress['watch_hours']))
+        tiers.append({**t, 'progress': progress, 'overall': round(overall, 4), 'met': overall >= 1.0,
+                      'needed_per_day': {'shorts_views': round(t['shorts_views'] / 90), 'watch_hours': round(t['watch_hours'] / 365, 1)},
+                      'eta_days': {'subs': _days_to(ypp['subscribers'], t['subs'], pace['subs']),
+                                   'shorts_views': _days_to(ypp['shorts_views_90d'], t['shorts_views'], pace['shorts_views'], 90),
+                                   'watch_hours': _days_to(ypp.get('watch_hours_365d'), t['watch_hours'], pace['watch_hours'], 365)}})
+    nxt = next((t for t in tiers if not t['met']), None)
+    if nxt is None:
+        headline = 'Every Partner Program gate is met.'
+    else:
+        parts = [f"{ypp['subscribers']:,} of {nxt['subs']:,} subscribers", f"{ypp['shorts_views_90d']:,} of {nxt['shorts_views']:,} Shorts views in 90 days"]
+        if ypp['uploads_90d'] < UPLOADS_90D:
+            parts.append(f"{ypp['uploads_90d']} of {UPLOADS_90D} public uploads in 90 days")
+        headline = f"{100 * nxt['overall']:.0f} % of the way to {nxt['name'].lower()}: " + ', '.join(parts) + '.'
+    return {'pace': pace, 'tiers': tiers, 'next': nxt['id'] if nxt else None, 'headline': headline}
+
+
+def compact(n):
+    if n is None:
+        return '-'
+    for unit, div in (('M', 1_000_000), ('k', 1_000)):
+        if abs(n) >= div:
+            v = n / div
+            return f'{v:.1f}{unit}' if v < 10 else f'{v:.0f}{unit}'
+    return f'{n:,.0f}' if isinstance(n, float) else f'{n:,}'
+
+
+def meter_markdown(info):
+    y, m = info['ypp'], info['meter']
+    lines = ['', '### Monetization meter', '', f'- {m["headline"]}']
+    if y.get('approx'):
+        lines.append('- Estimate from public counts (Analytics API unavailable): the views of the videos published in the window stand in for the window; watch hours and subscriber pace unknown.')
+    p = m['pace']
+    pace = [f'{compact(p["shorts_views"])} Shorts views/day' + (f', {p["subs"]:+.2f} subscribers/day' if p['subs'] is not None else '')
+            + (f', {p["watch_hours"]:.2f} watch hours/day' if p['watch_hours'] is not None else '') + f' over the last {y["window_days"]} days']
+    nxt = next((t for t in m['tiers'] if t['id'] == m['next']), None)
+    if nxt:
+        pace.append(f'{nxt["name"].lower()} needs {compact(nxt["needed_per_day"]["shorts_views"])} Shorts views/day sustained for 90 days, or {nxt["needed_per_day"]["watch_hours"]} watch hours/day for a year')
+        eta = nxt['eta_days']['subs']
+        if eta:
+            pace.append(f'{nxt["subs"]:,} subscribers in about {eta} days at this pace')
+        elif eta is None and p['subs'] is not None:
+            pace.append(f'{nxt["subs"]:,} subscribers never at this pace')
+    lines.append('- Pace: ' + '; '.join(pace) + '.')
+    hours = '-' if y.get('watch_hours_365d') is None else f'{y["watch_hours_365d"]:,.0f}'
+    lines += ['', '| Gate | Now | ' + ' | '.join(t['name'] for t in m['tiers']) + ' |', '|---|---:|' + '---:|' * len(m['tiers'])]
+    lines.append(f'| Subscribers | {y["subscribers"]:,} | ' + ' | '.join(f'{t["subs"]:,} ({100 * t["progress"]["subs"]:.0f} %)' for t in m['tiers']) + ' |')
+    lines.append(f'| Public uploads, 90 days | {y["uploads_90d"]} | ' + ' | '.join(f'{UPLOADS_90D} ({100 * t["progress"]["uploads"]:.0f} %)' for t in m['tiers']) + ' |')
+    lines.append(f'| Shorts views, 90 days | {y["shorts_views_90d"]:,} | ' + ' | '.join(f'{compact(t["shorts_views"])} ({100 * t["progress"]["shorts_views"]:.0f} %)' for t in m['tiers']) + ' |')
+    lines.append(f'| Watch hours, 365 days (not the Shorts feed) | {hours} | ' + ' | '.join(f'{t["watch_hours"]:,} ({100 * t["progress"]["watch_hours"]:.0f} %)' for t in m['tiers']) + ' |')
+    lines.append('| Overall | | ' + ' | '.join(('met' if t['met'] else f'{100 * t["overall"]:.0f} %') for t in m['tiers']) + ' |')
+    return lines
+
+
 def analyse(acc, days, max_videos):
     token = access_token(acc)
     info = channel_videos(token, max_videos)
@@ -143,6 +284,11 @@ def analyse(acc, days, max_videos):
                  'sources': [], 'daily': [], 'generated': datetime.now(timezone.utc).isoformat(timespec='minutes')})
     for v in videos:
         v.update({'views': 0, 'minutes': 0, 'avg_view': 0, 'pct_viewed': 0, 'likes': 0, 'shares': 0, 'comments': 0, 'subs': 0, 'retention': None})
+    try:
+        info['ypp'] = ypp_numbers(token, videos, info['subscribers'], first)
+    except ApiError as e:
+        info['ypp'] = ypp_public(videos, info['subscribers'], first, str(e))
+    info['meter'] = meter(info['ypp'])
     try:
         stats = {}
         for k in range(0, len(videos), 200):
@@ -243,7 +389,7 @@ def markdown(info):
     if info.get('analytics_error'):
         lines += ['', '### Videos (public counts, lifetime)', '', '| Published | Video | Length | Views | Likes | Comments |', '|---|---|---:|---:|---:|---:|']
         lines += [f'| {v["published"]} | [{v["title"][:60]}](https://youtube.com/shorts/{v["id"]}) | {mmss(v["seconds"])} | {v["public_views"]} | {v["public_likes"]} | {v["public_comments"]} |' for v in vids]
-        return '\n'.join(lines) + '\n'
+        return '\n'.join(lines + meter_markdown(info)) + '\n'
     lines += ['', '### Where the views came from', '', '| Source | Views | Share | Watch min |', '|---|---:|---:|---:|']
     lines += [f'| {s["source"]} | {s["views"]} | {s["share"]} % | {s["minutes"]} |' for s in info['sources']] or ['| (no data yet) | | | |']
     lines += ['', '### Videos', '', '| Published | Video | Length | Views | Avg view | Watched | Likes | Shares | Subs | Still at 3 s | Half gone by |',
@@ -253,7 +399,14 @@ def markdown(info):
         lines.append(f'| {v["published"]} | [{v["title"][:60]}](https://youtube.com/shorts/{v["id"]}) | {mmss(v["seconds"])} | {v["views"]} | {mmss(v["avg_view"])} | '
                      f'{v["pct_viewed"]:.0f} % | {v["likes"]} | {v["shares"]} | {v["subs"]:+d} | '
                      f'{(str(round(100 * r["at3s"])) + " %") if r else "-"} | {mmss(r["half_at"]) if r.get("half_at") is not None else "-"} |')
-    return '\n'.join(lines) + '\n'
+    return '\n'.join(lines + meter_markdown(info)) + '\n'
+
+
+def meter_file(infos):
+    """notes/meter.json: the Partner Program numbers of every channel in one file for the dashboard."""
+    return {'generated': datetime.now(timezone.utc).isoformat(timespec='minutes'), 'uploads_90d': UPLOADS_90D,
+            'channels': [{'account': i['account'], 'label': i['label'], 'channel': i['channel'], 'channel_id': i['channel_id'], 'groups': i['groups'],
+                          'numbers': i['ypp'], **i['meter']} for i in infos]}
 
 
 def main():
@@ -262,6 +415,7 @@ def main():
     ap.add_argument('--videos', type=int, default=30, help='how many of the latest uploads to report')
     ap.add_argument('--group', default='', help='only channels whose YT_USERn_FOR includes this group')
     ap.add_argument('--out', default='analytics')
+    ap.add_argument('--meter', default='', help='also write the monetization meter of every channel to this JSON file')
     a = ap.parse_args()
     accs = [x for x in upload_accounts.accounts()['youtube'] if upload_accounts.allowed(x, a.group)]
     if not accs:
@@ -269,7 +423,7 @@ def main():
         sys.exit(1)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    md, failed = [], []
+    md, failed, infos = [], [], []
     for acc in accs:
         try:
             info = analyse(acc, a.days, a.videos)
@@ -279,11 +433,16 @@ def main():
             print(f"::error::youtube/{acc['name']} ({acc['label']}): {e}{hint}", file=sys.stderr)
             md.append(f'## youtube/{acc["name"]} ({acc["label"]})\n\nReport failed: {e}{hint}\n')
             continue
+        infos.append(info)
         (out / f"{acc['name']}.json").write_text(json.dumps(info, indent=1, ensure_ascii=False), encoding='utf-8')
         md.append(markdown(info))
         if info.get('analytics_error'):
             print(f"::warning title=YouTube Analytics API::youtube/{acc['name']} ({acc['label']}): public counts only. {info['analytics_error'][:400]}", file=sys.stderr)
-        print(f"youtube/{acc['name']}: {info['channel']}, {len(info['videos'])} videos, {sum(v['views'] for v in info['videos'])} views in the period", flush=True)
+        print(f"youtube/{acc['name']}: {info['channel']}, {len(info['videos'])} videos, {sum(v['views'] for v in info['videos'])} views in the period; {info['meter']['headline']}", flush=True)
+    if a.meter and infos:
+        Path(a.meter).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.meter).write_text(json.dumps(meter_file(infos), indent=1, ensure_ascii=False), encoding='utf-8')
+        print(f'meter: {a.meter}')
     text = '# YouTube analytics\n\n' + '\n'.join(md)
     (out / 'report.md').write_text(text, encoding='utf-8')
     print(text)

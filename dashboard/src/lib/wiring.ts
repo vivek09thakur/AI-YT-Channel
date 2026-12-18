@@ -139,6 +139,7 @@ export const OUTPUTS: OutputDef[] = [
   { id: "out:notes-nlm", name: "notes/nlm.md", place: "videos branch", what: "Audience notes for the channels of group nlm (NotebookLM short + fact video)" },
   { id: "out:notes-stickman", name: "notes/stickman.md", place: "videos branch", what: "Audience notes for the channels of group stickman; written once a channel uploads with that group" },
   { id: "out:slots", name: "notes/slots.json", place: "videos branch", what: "The publishing slots in force: per workflow the configured and the active due times, watch or trial phase, and why. Written daily by Maintain (slots), read by every guard job and the dashboard trigger" },
+  { id: "out:meter", name: "notes/meter.json", place: "videos branch", what: "The monetization meter: per YouTube channel the subscribers, public uploads and Shorts views of the last 90 days, long-form watch hours of the last 365 days, the 28-day pace and the distance to every Partner Program tier. Written by every notes and slots run of Maintain, shown on the dashboard's YouTube account tiles" },
   { id: "out:analytics", name: "analytics artifact", place: "artifact", what: "One JSON per channel: uploads with views, watch time, retention, traffic sources (30 days)" },
   { id: "out:issue", name: "pipeline-failure issue", place: "issue", what: "The open issue for a failing daily workflow" },
   { id: "out:site", name: "Vercel deployment", place: "vercel", what: "The production dashboard" },
@@ -190,6 +191,8 @@ export const EDGES: WiringEdge[] = [
   { from: "wf:maintain", to: "out:notes-nlm", kind: "writes" },
   { from: "wf:maintain", to: "out:notes-stickman", kind: "writes" },
   { from: "wf:maintain", to: "out:analytics", kind: "writes", note: "notes and report tasks" },
+  { from: "wf:maintain", to: "out:slots", kind: "writes", note: "slots task, daily" },
+  { from: "wf:maintain", to: "out:meter", kind: "writes", note: "notes and slots tasks" },
   { from: "wf:failure", to: "out:issue", kind: "writes" },
   { from: "wf:deploy", to: "out:site", kind: "writes" },
   { from: "wf:maintain", to: "out:videos", kind: "writes", note: "cleanup task: deletes story folders older than 7 days (only videos/ so far)" },
@@ -209,6 +212,10 @@ export const EDGES: WiringEdge[] = [
   { from: "out:notes-story", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
   { from: "out:notes-nlm", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
   { from: "out:notes-stickman", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
+  ...fan(["out:slots"], GENERATORS, "feedback", "guard job: the due times in force today"),
+  { from: "out:slots", to: "wf:dashboard", kind: "feedback", note: "due times in force, for the trigger and the board" },
+  { from: "out:slots", to: "wf:maintain", kind: "feedback", note: "the watch or trial state of every workflow" },
+  { from: "out:meter", to: "wf:dashboard", kind: "feedback", note: "the meter on the YouTube account tiles" },
 ];
 
 export const EDGE_WORDS: Record<EdgeKind, string> = {

@@ -9,6 +9,7 @@ import {
   listVariables,
   openFailureIssues,
   readIndex,
+  readMeter,
   readSlots,
   videoUrl,
   type IndexEntry,
@@ -16,6 +17,7 @@ import {
   type Run,
   type SecretMeta,
 } from "./github";
+import type { MeterFile } from "./meter";
 import { effectiveTimes, type Times } from "./slots";
 import {
   ACCOUNT_FIELDS,
@@ -173,6 +175,8 @@ export type Overview = {
   variables: { name: string; value: string; updatedAt: string }[];
   mapping: AccountMapping;
   notes: string[];
+  /** notes/meter.json: the Partner Program numbers per YouTube channel, null until the Maintain workflow has written it */
+  meter: MeterFile | null;
 };
 
 const IST_OFFSET_MIN = 330;
@@ -482,12 +486,13 @@ export async function loadOverview(): Promise<Overview> {
   const at = new Date();
   const today = todayUTC(at);
   const now = nowIST(at);
-  const [secrets, variables, issues, fetched, slotsFile] = await Promise.all([
+  const [secrets, variables, issues, fetched, slotsFile, meter] = await Promise.all([
     listSecrets(),
     listVariables(),
     openFailureIssues().catch(() => []),
     Promise.all(WORKFLOWS.map(fetchWorkflow)),
     readSlots().catch(() => null),
+    readMeter().catch(() => null),
   ]);
   const mapping = parseMapping(variables.find((v) => v.name === env.accountsVar())?.value);
   const accounts = accountsFromSecrets(secrets, mapping);
@@ -529,5 +534,6 @@ export async function loadOverview(): Promise<Overview> {
     variables: variables.map((v) => ({ name: v.name, value: v.value, updatedAt: v.updated_at })),
     mapping,
     notes,
+    meter,
   };
 }

@@ -3,6 +3,7 @@
 import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useNodesInitialized, useReactFlow, type BuiltInEdge, type CoordinateExtent, type FitViewOptions } from "@xyflow/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GROUPS, PLATFORMS, type Platform } from "@/lib/model";
+import { meterFor } from "@/lib/meter";
 import type { AccountInfo, Overview } from "@/lib/state";
 import { AccountModal } from "./AccountModal";
 import { AutoRefresh } from "./AutoRefresh";
@@ -73,7 +74,7 @@ function BoardInner({ overview }: { overview: Overview }) {
 
     const placeAccounts = (list: AccountInfo[], laneTop: number, laneH: number) => {
       const y0 = laneTop + (laneH - stack(list.length, ACC_H)) / 2;
-      list.forEach((acc, j) => nodes.push({ id: `acc:${acc.key}`, type: "account", position: { x: ACC_X, y: y0 + j * (ACC_H + GAP) }, data: { acc }, draggable: false }));
+      list.forEach((acc, j) => nodes.push({ id: `acc:${acc.key}`, type: "account", position: { x: ACC_X, y: y0 + j * (ACC_H + GAP) }, data: { acc, meter: meterFor(overview.meter, acc) }, draggable: false }));
     };
 
     for (const group of GROUPS) {
@@ -104,7 +105,7 @@ function BoardInner({ overview }: { overview: Overview }) {
         const y = sy + j * (ACC_H + GAP);
         if ("acc" in slot) {
           const id = `acc:${slot.acc.key}`;
-          nodes.push({ id, type: "account", position: { x: ACC_X, y }, data: { acc: slot.acc }, draggable: false });
+          nodes.push({ id, type: "account", position: { x: ACC_X, y }, data: { acc: slot.acc, meter: meterFor(overview.meter, slot.acc) }, draggable: false });
           edges.push({ id: `e:${pill}:${id}`, source: pill, target: id, ...curve, ...solid });
         } else {
           const id = `ghost:${slot.ghost}@${group}`;

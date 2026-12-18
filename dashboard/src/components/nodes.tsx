@@ -1,13 +1,14 @@
 "use client";
 
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
+import { nextTier, pct, type MeterChannel } from "@/lib/meter";
 import { PLATFORMS, type Group, type Platform } from "@/lib/model";
 import type { AccountInfo, WorkflowInfo } from "@/lib/state";
 import { PlatformIcon } from "./icons";
 import { stateDot, stateText } from "./status";
 
 export type WfNode = Node<{ wf: WorkflowInfo }, "workflow">;
-export type AccNode = Node<{ acc: AccountInfo }, "account">;
+export type AccNode = Node<{ acc: AccountInfo; meter?: MeterChannel | null }, "account">;
 export type GhostNode = Node<{ platform: Platform; lane: string }, "ghost">;
 export type LaneNode = Node<{ word: string; hint?: string }, "lane">;
 export type JunctionNode = Node<Record<string, never>, "junction">;
@@ -40,11 +41,15 @@ export function WorkflowNode({ data }: NodeProps<WfNode>) {
 }
 
 export function AccountNode({ data }: NodeProps<AccNode>) {
-  const { acc } = data;
+  const { acc, meter } = data;
   const planned = !acc.configured && acc.fields.every((f) => !f.present);
   const status = acc.configured ? "Ready" : planned ? "Secrets missing" : `${acc.missing.length} secrets missing`;
+  // the Partner Program meter, when the Maintain workflow has written one for this channel: "7 % to fan funding"
+  const tier = meter ? nextTier(meter) : null;
+  const toward = tier ? (tier.met ? "Every tier met" : `${pct(tier.overall)} to ${tier.name.toLowerCase()}`) : null;
+  const label = [`${acc.name}, ${PLATFORMS[acc.platform].label}, ${status}`, meter?.headline].filter(Boolean).join(". ");
   return (
-    <div className="tile tile-account" role="button" aria-label={`${acc.name}, ${PLATFORMS[acc.platform].label}, ${status}`} title={status}>
+    <div className="tile tile-account" role="button" aria-label={label} title={meter?.headline ?? status}>
       <Handle type="target" position={Position.Left} />
       <div className="flex items-center justify-between gap-2">
         <span className="leading-6 truncate">{acc.name}</span>
@@ -55,7 +60,7 @@ export function AccountNode({ data }: NodeProps<AccNode>) {
           <PlatformIcon platform={acc.platform} className="text-[14px] shrink-0" />
           <span className="font-mono text-[11.5px] truncate">{acc.legacy ? "legacy secrets" : acc.key}</span>
         </span>
-        {!acc.configured && <span className="text-sindoor truncate">{status}</span>}
+        {!acc.configured ? <span className="text-sindoor truncate">{status}</span> : toward && <span className="truncate tabular-nums">{toward}</span>}
       </div>
     </div>
   );

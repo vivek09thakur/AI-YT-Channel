@@ -1,6 +1,7 @@
 import "server-only";
 import { Agent, fetch as fetchWith } from "undici";
 import { env } from "./env";
+import { METER_FILE, parseMeter, type MeterFile } from "./meter";
 import { SLOTS_FILE, type SlotsFile } from "./slots";
 
 const API = "https://api.github.com";
@@ -166,6 +167,11 @@ export async function readSlots(): Promise<SlotsFile | null> {
   } catch {
     return null;
   }
+}
+
+/** notes/meter.json on the videos branch (the Maintain workflow's monetization meter), or null when absent or unreadable. */
+export async function readMeter(): Promise<MeterFile | null> {
+  return parseMeter(await gh<string | null>(`/contents/${METER_FILE}?ref=${env.videosBranch()}`, { raw: true, allow404: true }));
 }
 
 export type Run = {

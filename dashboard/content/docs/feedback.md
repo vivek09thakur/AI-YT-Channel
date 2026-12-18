@@ -40,6 +40,20 @@ To switch it off set the repository variable `SLOT_TUNING` to `off`: the next da
 
 Limits: it moves whole slots to whole hours (the crons run on fixed minutes, so a due time of 1:00 pm means the first try at 1:22 pm); it reads views only, not retention; 3 days of data are thin, which is why the 25 % margin, the 2-videos-on-2-days rule and the 20-views floor exist; and a channel that uploads for several workflows credits every hour's views to all of them, so two workflows on one channel are kept 30 minutes apart rather than judged separately.
 
+## Monetization meter
+
+Every YouTube query of the Maintain workflow (the notes, slots and report tasks) ends with a meter per channel: how far it is from each YouTube Partner Program tier. The gates (checked 18 Dec 2026) are subscribers **and** 3 public uploads in the last 90 days **and** either public Shorts views in the last 90 days or public watch hours in the last 365 days:
+
+| Tier | Subscribers | Shorts views, 90 days | or watch hours, 365 days |
+|---|---:|---:|---:|
+| Fan funding (memberships, Super Thanks, shopping) | 500 | 3M | 3,000 |
+| Ads | 1,000 | 10M | 4,000 |
+| Ads from 1 Feb 2027 | 1,000 | 20M | 8,000 |
+
+Watch time in the Shorts feed does not count toward the hours, so the meter counts the hours of long-form content only (the YouTube Analytics API's `creatorContentType`, everything but `SHORTS`); for channels that post Shorts the views gate is the one that matters. `pipeline/yt_analytics.py` asks the Analytics API for the Shorts views of the last 90 days, the long-form watch hours of the last 365 days and the last 28 days of both plus the subscribers gained, takes the subscriber count and the uploads from the Data API, and works out per tier the share of each gate, the overall share (the subscribers gate, the uploads gate and the better of the two reach gates, whichever is furthest behind), the daily pace the rolling gates need (3M in 90 days is 33,333 Shorts views a day, sustained) and how many days each gate is away at the current pace (never, when the pace sustained over the whole window would still fall short). Without the Analytics API the meter is an estimate from the public counts (the lifetime views of the videos published in the window stand in for the window; watch hours and subscriber pace unknown) and says so.
+
+Where to see it: the **Monetization meter** section of each channel in the Maintain run summary (headline, pace, one table of the gates against the three tiers); `notes/meter.json` on the `videos` branch, written by the notes and slots tasks (so at most a day old; the read-only report task only shows it) with the numbers, pace and tiers of every channel; and the dashboard board, where a YouTube account tile reads "7 % to fan funding" and the account's panel has a bar per tier, the four gates of the next tier with the pace and the days to each, and when the file was written.
+
 ## Adding a channel
 
 Nothing in the loop is tied to a channel name. A channel is in it as soon as its upload secrets exist (see the [Overview](/docs#upload-accounts)):

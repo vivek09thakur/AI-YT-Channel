@@ -22,6 +22,12 @@ name: Maintain - Notes, analytics, cleanup
 #   reach, saves, shares and average watch time per Reel, posting hour vs views), in the run summary and the analytics
 #   artifact (analytics/instagram/ for the Reels). ~1 minute, read-only, writes nothing to the videos branch.
 #
+# Every YouTube query (notes, report, slots) ends with a monetization meter per channel: subscribers, public uploads
+#   and Shorts views in the last 90 days, long-form watch hours in the last 365 days, the 28-day pace of each and the
+#   distance to every Partner Program tier (fan funding 500 subs + 3M Shorts views or 3,000 h; ads 1,000 + 10M or
+#   4,000 h; from 1 Feb 2027 1,000 + 20M or 8,000 h). It is in the run summary and, from the notes and slots tasks,
+#   in notes/meter.json on the videos branch, which the dashboard shows on the YouTube account tiles.
+#
 # slots (daily 4:23 am IST, or by hand): tunes WHEN each generation workflow publishes (pipeline/tune_slots.py). Per
 #   workflow it watches the last 3 days of its channels' uploads, and when some hour of the day drew clearly more views
 #   than the configured due time (DUE_UTC in the generate workflow) it moves the due time there for a trial of 3 days;
@@ -116,8 +122,8 @@ jobs:
           agent-browser install --with-deps
           agent-browser --version
 
-      - name: Query YouTube (Data API counts + Analytics API when enabled)
-        run: python pipeline/yt_analytics.py --days "${DAYS:-28}" --videos "${VIDEOS:-60}" --out analytics
+      - name: Query YouTube (Data API counts + Analytics API when enabled; monetization meter to notes/meter.json)
+        run: python pipeline/yt_analytics.py --days "${DAYS:-28}" --videos "${VIDEOS:-60}" --out analytics --meter notes/meter.json
         env:
           DAYS: ${{ inputs.days }}
           VIDEOS: ${{ inputs.videos }}
@@ -228,6 +234,7 @@ jobs:
           what=""
           if [ "$NOTES" = true ]; then what="audience feedback"; fi
           if [ "$SLOTS" = true ]; then what="${what:+$what, }publishing slots"; fi
+          if [ -f notes/meter.json ]; then what="${what:+$what, }monetization meter"; fi
           git commit -q -m "notes: $what $(date -u +%F)"
           # a generation workflow may publish to the videos branch at the same time
           ok=0
