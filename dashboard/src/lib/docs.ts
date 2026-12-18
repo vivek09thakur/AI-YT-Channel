@@ -15,7 +15,6 @@ export const PAGES: DocPage[] = [
   { slug: "stickman", file: "stickman.md", title: "Stickman fact reel", blurb: "The stickman reel action: schedule, manual runs, pipeline, local checks." },
   { slug: "fact", file: "fact.md", title: "Fact video", blurb: "Kurzgesagt-style fact explainer for the fact channel, planned by Meta AI through a temporary endpoint on the runner: cookies, smoke test, pipeline, local runs." },
   { slug: "mythology", file: "mythology.md", title: "Mythology video", blurb: "Animated mythology short for the story channel: Meta AI writes the plan and paints the art, ffmpeg animates the cutouts." },
-  { slug: "bhajan", file: "bhajan.md", title: "Bhajan short", blurb: "Three mornings a week a trending stotra's verses, recited in Hindi with meaning over a synthesised tanpura on Meta AI devotional art; public domain, so nothing for Content ID." },
   { slug: "feedback", file: "feedback.md", title: "Audience feedback", blurb: "Every other day Meta AI turns the YouTube analytics into notes on what kept viewers; the next videos are planned with them." },
   { slug: "dashboard", file: "dashboard.md", title: "Dashboard", blurb: "Environment variables, running locally, deploying on Vercel, the external trigger, the Wiring page, how accounts map to secrets." },
 ];
