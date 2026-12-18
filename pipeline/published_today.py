@@ -4,7 +4,7 @@ each slot does work only while fewer than the current target exist for today (UT
 picked up by the next one and nothing is produced beyond the daily target.
 
 Two sources are read and the HIGHER count wins:
-  1. the index on the videos branch (nlm.json / videos.json / stickman.json / explainer.json / mythology.json): entries dated today;
+  1. the index on the videos branch (nlm.json / videos.json / stickman.json / explainer.json / mythology.json / bhajan.json): entries dated today;
   2. this workflow's runs created today (Actions API): every other run whose "video made" job (--made-job) succeeded
      or is still running counts as a video, whether or not it ever reached the index.
 Source 2 is the failsafe. On 27 Nov one publish step hung and cron runs never published at all, so the index stayed
@@ -34,7 +34,8 @@ import argparse, datetime, json, os, re, sys, urllib.error, urllib.parse, urllib
 
 # the job that produces the video in each workflow (name as shown in the Actions UI)
 MADE_JOBS = (r'^(Research \+ Video Overview|Voice \+ scene code|Fact \+ voice \+ scene code'
-             r'|Script, storyboard, SVG scenes, voice, render|Plan, paintings, cutout rig, voice, render)$')
+             r'|Script, storyboard, SVG scenes, voice, render|Plan, paintings, cutout rig, voice, render'
+             r'|Verses, voice, bed, paintings, render)$')
 API = 'https://api.github.com'
 SLOTS_FILE = 'notes/slots.json'
 SLOTS_MAX_AGE_H = 96   # an older file means Maintain stopped writing it: the configured due times apply again

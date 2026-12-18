@@ -1,0 +1,391 @@
+name: Generate - Bhajan short (Meta AI)
+
+# 45-60 s devotional short for the story channel, free end to end and claim-free: a few verses of a trending stotra
+# (Hanuman Chalisa, Vishnu / Shiva / Krishna / Ganesh / Durga / Lakshmi stotrams, Ram stuti, Surya mantra, morning
+# prayers - pipeline/bhajan/catalog.py) recited by a Hindi edge-tts voice with the Devanagari lines and their English
+# meaning on screen, over a synthesised tanpura drone and temple bells, on devotional art Meta AI paints through the
+# mythology pipeline's browser session (same META_AI_* cookies, same keyer and ffmpeg sub-pixel rig). No recording of any
+# song is used: YouTube's licensed Shorts sounds exist only inside the app and cannot be attached through the API, and a
+# recording baked into the upload would be claimed by Content ID. The verses themselves are centuries old (public domain).
+#
+# The pick: how much each stotra trends on YouTube this week (search.list + videos.list with the channel's own YouTube
+# token, ~1,000 quota units a run), the weekday of its deity (Tuesday / Saturday Hanuman, Monday Shiva, Thursday Vishnu
+# and Rama, Friday the Goddess...) and how recently this channel did it (bhajan.json on the videos branch). Each short
+# continues where the last one of that stotra stopped (Chaupai 1-5, then 6-10...), so a stotra is covered in a series.
+#
+# Rough timing on ubuntu-24.04: install 2 min, voice 1 min, 6 paintings 3-5 min, render 3-5 min.
+
+on:
+  workflow_dispatch:
+    inputs:
+      stotra:
+        description: 'Stotra to recite (empty = pick by trend, weekday and history)'
+        required: false
+        type: choice
+        default: ''
+        options: ['', hanuman-chalisa, vishnu-stotram, shiva-stotram, krishna-stotram, ganesh-stotram, durga-stotram, lakshmi-stotram, ram-stuti, surya-mantra, morning-prayers]
+      start:
+        description: '0-based index of the first verse (empty = continue after the last short of that stotra)'
+        required: false
+        type: string
+      voice:
+        description: 'Hindi neural voice'
+        required: true
+        type: choice
+        default: hi-IN-MadhurNeural
+        options: [hi-IN-MadhurNeural, hi-IN-SwaraNeural, en-US-BrianMultilingualNeural]
+      upload:
+        description: 'Upload after publishing: auto = every account allowed for group "story", off = only publish'
+        required: true
+        type: choice
+        default: auto
+        options: [auto, 'off']
+      yt_privacy:
+        description: 'YouTube privacy for uploads'
+        required: true
+        type: choice
+        default: public
+        options: [public, unlisted, private]
+      auto:
+        description: 'Behave like a scheduled slot (target + due-time guard applies). Set by the external trigger; leave off for a real manual run'
+        required: false
+        type: boolean
+        default: false
+  schedule:
+    # Three a week, due 6:00 am IST on Tuesday, Thursday and Saturday: the morning-prayer hour, before the story
+    # channel's 7:30 am folk-art short. The crons tick every 30 minutes from 5:42 am to 9:12 am IST on those days; the
+    # guard lets a tick work only once the due time has passed, while the day's short is still missing and within the
+    # guard's 150-minute window after the due time (a short that could not be made by 8:30 am is skipped, not posted
+    # late). Cron times are UTC (IST minus 5:30), on :12 / :42 so the pushes stay clear of the other workflows
+    # (:07/:37, :17/:47, :22/:52). Days are UTC too: 00:12 UTC Tuesday is 5:42 am IST Tuesday.
+    - cron: '12,42 0-3 * * 2,4,6'
+
+concurrency:
+  group: bhajan-short
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write   # lets a job cancel this run for an expected stop (pipeline/stop_run.py) instead of failing it
+
+env:
+  PYTHONUNBUFFERED: '1'
+  DAILY_TARGET: '1'
+  DUE_UTC: '00:30'   # 6:00 am IST, fixed: this workflow runs 3 days a week, so the daily slot tuning (--slots) does not apply to it
+  VOICE: ${{ inputs.voice || 'hi-IN-MadhurNeural' }}
+  UPLOAD: ${{ inputs.upload || 'auto' }}
+
+jobs:
+  # A scheduled slot (or a run the external trigger dispatched with auto=true) only does work while the day's short is
+  # still missing, judged from bhajan.json on the videos branch AND today's runs of this workflow whose make job
+  # succeeded. Manual runs always go. Same job as in generate-mythology-video.yml, without --slots: the slot tuner
+  # (pipeline/tune_slots.py) assumes a daily schedule.
+  guard:
+    name: Daily target reached?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "manual run - go"; exit 0; fi
+          python pipeline/published_today.py --repo "${{ github.repository }}" --index bhajan.json --max "${DAILY_TARGET:-1}" --due "$DUE_UTC"
+
+  precheck:
+    name: Pre-run check (cookies, upload accounts)
+    needs: guard
+    if: needs.guard.outputs.go == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Meta AI cookie secrets are set
+        env:
+          META_AI_DATR: ${{ secrets.META_AI_DATR }}
+          META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+        run: |
+          test -n "$META_AI_DATR" && test -n "$META_AI_ECTO_1_SESS" \
+            || { echo "::error::secrets META_AI_DATR and META_AI_ECTO_1_SESS are required (meta.ai cookies, see dashboard docs > Mythology)"; exit 1; }
+      - name: At least one upload account (YouTube or Instagram) for group story
+        # cancels the run (reason in the summary) before any minutes are spent when nothing could be uploaded; skipped for upload=off runs
+        if: ${{ env.UPLOAD != 'off' }}
+        env:
+          # named secrets only, never the whole secrets context serialised as JSON: GitHub holds a workflow that dumps all secrets as potentially malicious
+          # (manual runs need 'Approve and run', scheduled runs are silently skipped). Up to 5 accounts per platform (user1..user5);
+          # keep this block identical in upload-video.yml (2x) and the daily workflows.
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_ACCOUNT_PRIVACY: ${{ secrets.YT_ACCOUNT_PRIVACY }}
+          YT_FOR: ${{ secrets.YT_FOR }}
+          YT_ACCOUNTS_JSON: ${{ secrets.YT_ACCOUNTS_JSON }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FOR: ${{ secrets.IG_FOR }}
+          IG_ACCOUNTS_JSON: ${{ secrets.IG_ACCOUNTS_JSON }}
+          YT_USER1_REFRESH_TOKEN: ${{ secrets.YT_USER1_REFRESH_TOKEN }}
+          YT_USER1_CLIENT_ID: ${{ secrets.YT_USER1_CLIENT_ID }}
+          YT_USER1_CLIENT_SECRET: ${{ secrets.YT_USER1_CLIENT_SECRET }}
+          YT_USER1_PRIVACY: ${{ secrets.YT_USER1_PRIVACY }}
+          YT_USER1_FOR: ${{ secrets.YT_USER1_FOR }}
+          YT_USER1_NAME: ${{ secrets.YT_USER1_NAME }}
+          YT_USER2_REFRESH_TOKEN: ${{ secrets.YT_USER2_REFRESH_TOKEN }}
+          YT_USER2_CLIENT_ID: ${{ secrets.YT_USER2_CLIENT_ID }}
+          YT_USER2_CLIENT_SECRET: ${{ secrets.YT_USER2_CLIENT_SECRET }}
+          YT_USER2_PRIVACY: ${{ secrets.YT_USER2_PRIVACY }}
+          YT_USER2_FOR: ${{ secrets.YT_USER2_FOR }}
+          YT_USER2_NAME: ${{ secrets.YT_USER2_NAME }}
+          YT_USER3_REFRESH_TOKEN: ${{ secrets.YT_USER3_REFRESH_TOKEN }}
+          YT_USER3_CLIENT_ID: ${{ secrets.YT_USER3_CLIENT_ID }}
+          YT_USER3_CLIENT_SECRET: ${{ secrets.YT_USER3_CLIENT_SECRET }}
+          YT_USER3_PRIVACY: ${{ secrets.YT_USER3_PRIVACY }}
+          YT_USER3_FOR: ${{ secrets.YT_USER3_FOR }}
+          YT_USER3_NAME: ${{ secrets.YT_USER3_NAME }}
+          YT_USER4_REFRESH_TOKEN: ${{ secrets.YT_USER4_REFRESH_TOKEN }}
+          YT_USER4_CLIENT_ID: ${{ secrets.YT_USER4_CLIENT_ID }}
+          YT_USER4_CLIENT_SECRET: ${{ secrets.YT_USER4_CLIENT_SECRET }}
+          YT_USER4_PRIVACY: ${{ secrets.YT_USER4_PRIVACY }}
+          YT_USER4_FOR: ${{ secrets.YT_USER4_FOR }}
+          YT_USER4_NAME: ${{ secrets.YT_USER4_NAME }}
+          YT_USER5_REFRESH_TOKEN: ${{ secrets.YT_USER5_REFRESH_TOKEN }}
+          YT_USER5_CLIENT_ID: ${{ secrets.YT_USER5_CLIENT_ID }}
+          YT_USER5_CLIENT_SECRET: ${{ secrets.YT_USER5_CLIENT_SECRET }}
+          YT_USER5_PRIVACY: ${{ secrets.YT_USER5_PRIVACY }}
+          YT_USER5_FOR: ${{ secrets.YT_USER5_FOR }}
+          YT_USER5_NAME: ${{ secrets.YT_USER5_NAME }}
+          IG_USER1_ID: ${{ secrets.IG_USER1_ID }}
+          IG_USER1_TOKEN: ${{ secrets.IG_USER1_TOKEN }}
+          IG_USER1_FOR: ${{ secrets.IG_USER1_FOR }}
+          IG_USER1_NAME: ${{ secrets.IG_USER1_NAME }}
+          IG_USER2_ID: ${{ secrets.IG_USER2_ID }}
+          IG_USER2_TOKEN: ${{ secrets.IG_USER2_TOKEN }}
+          IG_USER2_FOR: ${{ secrets.IG_USER2_FOR }}
+          IG_USER2_NAME: ${{ secrets.IG_USER2_NAME }}
+          IG_USER3_ID: ${{ secrets.IG_USER3_ID }}
+          IG_USER3_TOKEN: ${{ secrets.IG_USER3_TOKEN }}
+          IG_USER3_FOR: ${{ secrets.IG_USER3_FOR }}
+          IG_USER3_NAME: ${{ secrets.IG_USER3_NAME }}
+          IG_USER4_ID: ${{ secrets.IG_USER4_ID }}
+          IG_USER4_TOKEN: ${{ secrets.IG_USER4_TOKEN }}
+          IG_USER4_FOR: ${{ secrets.IG_USER4_FOR }}
+          IG_USER4_NAME: ${{ secrets.IG_USER4_NAME }}
+          IG_USER5_ID: ${{ secrets.IG_USER5_ID }}
+          IG_USER5_TOKEN: ${{ secrets.IG_USER5_TOKEN }}
+          IG_USER5_FOR: ${{ secrets.IG_USER5_FOR }}
+          IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python pipeline/notebooklm/upload_accounts.py require --group story
+
+  make:
+    name: Verses, voice, bed, paintings, render
+    needs: precheck
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      slug: ${{ steps.video.outputs.slug }}
+      title: ${{ steps.video.outputs.title }}
+      topic: ${{ steps.video.outputs.topic }}
+      duration: ${{ steps.video.outputs.duration }}
+      rig_artifact: ${{ steps.rig.outputs.artifact-id }}
+    env:
+      META_AI_DATR: ${{ secrets.META_AI_DATR }}
+      META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+      META_AI_ABRA_SESS: ${{ secrets.META_AI_ABRA_SESS }}
+      # the story channel's YouTube token measures how much each stotra trends this week (search.list); the same named
+      # secrets as the precheck above, read by pipeline/notebooklm/upload_accounts.py
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_FOR: ${{ secrets.YT_FOR }}
+      YT_ACCOUNTS_JSON: ${{ secrets.YT_ACCOUNTS_JSON }}
+      YT_USER1_REFRESH_TOKEN: ${{ secrets.YT_USER1_REFRESH_TOKEN }}
+      YT_USER1_CLIENT_ID: ${{ secrets.YT_USER1_CLIENT_ID }}
+      YT_USER1_CLIENT_SECRET: ${{ secrets.YT_USER1_CLIENT_SECRET }}
+      YT_USER1_FOR: ${{ secrets.YT_USER1_FOR }}
+      YT_USER1_NAME: ${{ secrets.YT_USER1_NAME }}
+      YT_USER2_REFRESH_TOKEN: ${{ secrets.YT_USER2_REFRESH_TOKEN }}
+      YT_USER2_CLIENT_ID: ${{ secrets.YT_USER2_CLIENT_ID }}
+      YT_USER2_CLIENT_SECRET: ${{ secrets.YT_USER2_CLIENT_SECRET }}
+      YT_USER2_FOR: ${{ secrets.YT_USER2_FOR }}
+      YT_USER2_NAME: ${{ secrets.YT_USER2_NAME }}
+      YT_USER3_REFRESH_TOKEN: ${{ secrets.YT_USER3_REFRESH_TOKEN }}
+      YT_USER3_CLIENT_ID: ${{ secrets.YT_USER3_CLIENT_ID }}
+      YT_USER3_CLIENT_SECRET: ${{ secrets.YT_USER3_CLIENT_SECRET }}
+      YT_USER3_FOR: ${{ secrets.YT_USER3_FOR }}
+      YT_USER3_NAME: ${{ secrets.YT_USER3_NAME }}
+      YT_USER4_REFRESH_TOKEN: ${{ secrets.YT_USER4_REFRESH_TOKEN }}
+      YT_USER4_CLIENT_ID: ${{ secrets.YT_USER4_CLIENT_ID }}
+      YT_USER4_CLIENT_SECRET: ${{ secrets.YT_USER4_CLIENT_SECRET }}
+      YT_USER4_FOR: ${{ secrets.YT_USER4_FOR }}
+      YT_USER4_NAME: ${{ secrets.YT_USER4_NAME }}
+      YT_USER5_REFRESH_TOKEN: ${{ secrets.YT_USER5_REFRESH_TOKEN }}
+      YT_USER5_CLIENT_ID: ${{ secrets.YT_USER5_CLIENT_ID }}
+      YT_USER5_CLIENT_SECRET: ${{ secrets.YT_USER5_CLIENT_SECRET }}
+      YT_USER5_FOR: ${{ secrets.YT_USER5_FOR }}
+      YT_USER5_NAME: ${{ secrets.YT_USER5_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+
+      - name: Install (edge-tts, Pillow with raqm for Devanagari, numpy, metaai-sdk, agent-browser)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libfribidi0 libharfbuzz0b
+          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt -r pipeline/mythology/requirements.txt
+          python -c "from PIL import features; assert features.check('raqm'), 'Pillow without raqm: Devanagari would not shape'"
+          npm install -g --silent agent-browser@0.45.0
+          agent-browser install --with-deps
+
+      - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
+
+      - name: Shorts already recited (bhajan.json on the videos branch)
+        run: |
+          curl -fsSL -o bhajan.json -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/bhajan.json?ref=videos" || echo "no bhajan.json yet"
+          test -s bhajan.json && python -c "import json; e=json.load(open('bhajan.json')); print(len(e), 'earlier shorts;', ', '.join(f\"{x.get('stotra')} {x.get('verses')}\" for x in e[:6]))" || true
+
+      - name: Make the short
+        id: video
+        env:
+          STOTRA: ${{ inputs.stotra }}
+          START: ${{ inputs.start }}
+        run: |
+          args=(--out work --voice "$VOICE")
+          test -s bhajan.json && args+=(--history bhajan.json)
+          test -n "$STOTRA" && args+=(--stotra "$STOTRA")
+          test -n "$START" && args+=(--start "$START")
+          python pipeline/bhajan/make_short.py "${args[@]}"
+          ls -la work work/rig
+          ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/final.mp4
+
+      - name: Stop the browser
+        if: always()
+        run: agent-browser --session metaai close 2>/dev/null || true
+
+      - name: Upload video for the publish / upload jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: bhajan-final
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            work/final.mp4
+            work/thumb.jpg
+            work/meta.json
+            work/plan.json
+
+      # Kept only while the run has not published: the publish job deletes it as soon as the video is on the videos branch.
+      - name: Upload rig (paintings, cutouts, text strips) for a look at what Meta AI made
+        id: rig
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bhajan-rig
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            work/plan.json
+            work/rig/*.png
+            work/rig/cut/*.png
+            work/rig/debug/*.png
+
+  publish:
+    name: Publish to videos branch
+    needs: make
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { name: bhajan-final, path: final }
+      - name: Checkout videos branch
+        run: |
+          git clone --depth 1 --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site 2>/dev/null \
+            || { git init site && cd site && git checkout -b videos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
+      - name: Add video + rebuild bhajan index
+        run: |
+          python main/pipeline/bhajan/publish_bhajan.py --root site --src final --slug "${{ needs.make.outputs.slug }}" --run "${{ github.run_number }}" \
+            --repo "${{ github.repository }}" --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "bhajan: ${{ needs.make.outputs.slug }} (run ${{ github.run_number }})"
+          ok=0
+          for i in 1 2 3; do
+            if timeout 120 git push origin videos; then ok=1; break; fi
+            git pull --rebase origin videos || true; sleep 5
+          done
+          test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
+      - name: Delete the rig artifact (paintings and cutouts are not kept once the video is published)
+        if: ${{ needs.make.outputs.rig_artifact != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${{ needs.make.outputs.rig_artifact }}" \
+            && echo "deleted the bhajan-rig artifact (id ${{ needs.make.outputs.rig_artifact }})" \
+            || echo "::warning::could not delete the bhajan-rig artifact; it expires on its own after 7 days"
+      - name: Summary
+        run: |
+          slug="${{ needs.make.outputs.slug }}"; dir="bhajan/${slug}-${{ github.run_number }}"
+          raw="https://github.com/${{ github.repository }}/raw/videos/$dir"
+          {
+            echo "## Bhajan short ready: ${{ needs.make.outputs.title }}"
+            echo
+            echo "- verses: ${{ needs.make.outputs.topic }}"
+            echo "- ${{ needs.make.outputs.duration }} s, 1080x1920, voice $VOICE"
+            echo "- download: [$dir/final.mp4]($raw/final.mp4)"
+            echo "- all bhajan shorts: https://github.com/${{ github.repository }}/blob/videos/bhajan/README.md"
+            echo
+            echo "plan.json in that folder holds the pick (trend views, scores) and the verse timeline. The paintings (bhajan-rig artifact) were deleted once the video was published; they stay for 7 days only on a run that fails before this point."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Uploads go to the story channel: accounts allowed for group "story" (YT_USERn_FOR / IG_USERn_FOR secrets), as a
+  # YouTube Short and an Instagram Reel. Re-run by hand with "Upload video" and folder bhajan/<slug>-<run>.
+  upload:
+    name: Upload
+    needs: [make, publish]
+    if: ${{ inputs.upload != 'off' }}
+    uses: ./.github/workflows/upload-video.yml
+    secrets: inherit
+    with:
+      artifact: bhajan-final
+      folder: ${{ format('bhajan/{0}-{1}', needs.make.outputs.slug, github.run_number) }}
+      video: final.mp4
+      group: story
+      platforms: youtube,instagram
+      yt_kind: short
+      upload: ${{ inputs.upload || 'auto' }}
+      yt_privacy: ${{ inputs.yt_privacy || 'public' }}
+
+  report:
+    name: Report
+    needs: [guard, precheck, make, publish, upload]
+    # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report;
+    # not on a slot the guard skipped either
+    if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/actions/report-failure }
+      - uses: ./.github/actions/report-failure
+        with:
+          workflow: Generate - Bhajan short (Meta AI)
+          status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

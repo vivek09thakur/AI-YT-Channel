@@ -6,7 +6,7 @@ videos/<slug>-<run>/ folders (plus orphan folders not listed in videos.json, dat
 and README.md with the same templates publish.py uses. Narration scripts under scripts/ (any depth, written by the
 publish jobs) are removed on the same cutoff, dated by their last commit.
 
-Every other media folder (nlm/, mythology/, explainer/, facts/, stickman/; one <folder>.json index each, same `dir` +
+Every other media folder (nlm/, mythology/, explainer/, facts/, stickman/, bhajan/; one <folder>.json index each, same `dir` +
 `date` shape): deletes the folders older than the cutoff but KEEPS their index entries, marked "pruned": true, because
 the topic pickers read those indexes to avoid repeats and the audience-notes job matches YouTube titles against them.
 
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from publish import CARD, PAGE, _links, fmt_dur  # noqa: E402  templates only; publish.py is not modified
 
 # folders whose index entries survive the prune (marked pruned); videos/ is handled by the folk-art logic below
-MEDIA_DIRS = ('nlm', 'mythology', 'explainer', 'facts', 'stickman', 'compilations')
+MEDIA_DIRS = ('nlm', 'mythology', 'explainer', 'facts', 'stickman', 'compilations', 'bhajan')
 # path -> date first seen, written on the branch so dating survives the weekly history rewrite (see Dates)
 MANIFEST = '.first-seen.json'
 

@@ -118,6 +118,7 @@ export const WORKFLOW_NODES: WorkflowNodeDef[] = [
   { id: "wf:story", name: "Generate - Story video (folk art)", file: "generate-story-video.yml", kind: "generate", group: "story", when: "Due 7:30 am and 3:30 pm IST (slot tuning may move one), retried every 30 min until posted", what: "45-60 s folk-art Short: story, narration, animation, captions" },
   { id: "wf:fact", name: "Generate - Fact video (Meta AI)", file: "generate-fact-video.yml", kind: "generate", group: "nlm", when: "Due 11:30 am IST (slot tuning may move it), retried every 30 min until posted", what: "45-60 s flat-vector explainer planned by Meta AI through a temporary endpoint on the runner; a science fact and a Pokemon / Ben 10 / MCU fact in turns" },
   { id: "wf:mythology", name: "Generate - Mythology video (Meta AI)", file: "generate-mythology-video.yml", kind: "generate", group: "story", when: "Due 12:30 pm IST (slot tuning may move it), retried every 30 min until posted", what: "45-60 s animated mythology Short: Meta AI plans and paints, ffmpeg animates the cutouts" },
+  { id: "wf:bhajan", name: "Generate - Bhajan short (Meta AI)", file: "generate-bhajan-short.yml", kind: "generate", group: "story", when: "Tuesday, Thursday and Saturday, due 6:00 am IST, retried every 30 min until 8:30 am; GitHub's cron only", what: "45-60 s devotional Short: a few verses of a trending stotra (Hanuman Chalisa, Vishnu / Shiva / Durga stotrams...) recited by a Hindi voice with the Devanagari and the English meaning on screen, over a synthesised tanpura and bells, on devotional art Meta AI paints. Public-domain verses, no song recording, so nothing for Content ID to claim; each short continues where the last one of that stotra stopped" },
   { id: "wf:stickman", name: "Generate - Stickman fact reel", file: "generate-stickman-reel.yml", kind: "generate", group: "stickman", when: "Paused until a stickman upload account exists", what: "35 s stick-figure fact reel" },
   { id: "wf:compilation", name: "Generate - Weekly compilation (folk tales)", file: "generate-compilation-video.yml", kind: "generate", group: "story", when: "Sundays 10:00 am IST, or by hand (upload = off builds the artifact only)", what: "The week's best folk-art and mythology Shorts, ranked by the story channel's views, stitched by ffmpeg into one 16:9 video of up to 12 minutes with chapters; a regular YouTube upload (no #Shorts) for the Partner Program's watch-hour gate. No LLM, no image generation" },
   { id: "wf:upload", name: "Upload - YouTube / Instagram", file: "upload-video.yml", kind: "upload", when: "Called by every generator, or by hand for a re-post", what: "Posts one video to every account whose *_FOR allows the group" },
@@ -135,6 +136,7 @@ export const OUTPUTS: OutputDef[] = [
   { id: "out:videos", name: "videos/ + videos.json", place: "videos branch", what: "Folk-art stories and their index; guard and story picker read it" },
   { id: "out:explainer", name: "explainer/ + explainer.json", place: "videos branch", what: "Fact videos and their index; the index drives the 1-a-day guard and the topic picker" },
   { id: "out:mythology", name: "mythology/ + mythology.json", place: "videos branch", what: "Mythology videos and their index; the index drives the 1-a-day guard and the story picker" },
+  { id: "out:bhajan", name: "bhajan/ + bhajan.json", place: "videos branch", what: "Bhajan shorts and their index; the index drives the guard and tells the picker which stotra ran when and up to which verse" },
   { id: "out:stickman", name: "stickman/ + stickman.json", place: "videos branch", what: "Stickman reels and their index" },
   { id: "out:compilations", name: "compilations/ + compilations.json", place: "videos branch", what: "Per weekly compilation its meta.json (title, chapters, the stories) and thumbnail, and the index; the MP4 itself (over GitHub's 100 MB file limit) lives in the run artifact compilation-final for 14 days" },
   { id: "out:notes-story", name: "notes/story.md", place: "videos branch", what: "Audience notes for the channels of group story (folk-art story + mythology)" },
@@ -149,9 +151,9 @@ export const OUTPUTS: OutputDef[] = [
   { id: "out:ig-ledger", name: "status/instagram.json", place: "videos branch", what: "Ledger of the Instagram tokens: per account the state (permanent, extended, unchanged, unsupported, expired, not_written) and the exact expiry Meta answered with, or none for a Page token; names and dates only" },
 ];
 
-const GENERATORS = ["wf:nlm", "wf:story", "wf:fact", "wf:mythology", "wf:stickman"];
+const GENERATORS = ["wf:nlm", "wf:story", "wf:fact", "wf:mythology", "wf:stickman", "wf:bhajan"];
 const LLM_READERS = ["wf:nlm", "wf:story", "wf:stickman", "wf:check"];
-const META_READERS = ["wf:fact", "wf:mythology", "wf:maintain", "wf:check"];
+const META_READERS = ["wf:fact", "wf:mythology", "wf:bhajan", "wf:maintain", "wf:check"];
 const YT_READERS = ["wf:upload", "wf:maintain"];
 const LLM_KEYS = ["GEMINI_API_KEY", "MISTRAL_API_KEY", "CEREBRAS_API_KEY", "META_AI_API", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"];
 
@@ -167,6 +169,7 @@ export const EDGES: WiringEdge[] = [
   ...fan(["BILLING_TOKEN", "ACTIONS_INCLUDED_MINUTES", "ACTIONS_ALLOW_OVERAGE"], ["wf:story", "wf:stickman", "wf:check"], "reads"),
   ...fan(["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_USERn_REFRESH_TOKEN", "YT_USERn_FOR", "YT_USERn_NAME", "YT_USERn_CLIENT", "YT_ACCOUNTS_JSON"], YT_READERS, "reads"),
   ...fan(["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_USERn_REFRESH_TOKEN", "YT_USERn_FOR", "YT_USERn_CLIENT", "YT_ACCOUNTS_JSON"], ["wf:compilation"], "reads", "the story channel's view counts rank the week's stories; without them, newest first"),
+  ...fan(["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_USERn_REFRESH_TOKEN", "YT_USERn_FOR", "YT_USERn_CLIENT", "YT_ACCOUNTS_JSON"], ["wf:bhajan"], "reads", "the story channel's token measures how much each stotra trends on YouTube this week; without it, weekday and history decide"),
   { from: "YT_USERn_PRIVACY", to: "wf:upload", kind: "reads" },
   ...fan(["IG_USERn_ID", "IG_USERn_TOKEN", "IG_USERn_FOR", "IG_USERn_NAME", "IG_GRAPH_HOST", "IG_ACCOUNTS_JSON"], ["wf:upload"], "reads"),
   // The generators pass the upload secrets through to the upload workflow and read *_FOR in their precheck to stop early when no account would take the video.
@@ -191,6 +194,7 @@ export const EDGES: WiringEdge[] = [
   { from: "wf:story", to: "out:videos", kind: "writes" },
   { from: "wf:fact", to: "out:explainer", kind: "writes" },
   { from: "wf:mythology", to: "out:mythology", kind: "writes" },
+  { from: "wf:bhajan", to: "out:bhajan", kind: "writes" },
   { from: "wf:stickman", to: "out:stickman", kind: "writes" },
   { from: "wf:compilation", to: "out:compilations", kind: "writes", note: "meta.json + thumb.jpg and the index entry; the MP4 goes to the artifact" },
   { from: "wf:maintain", to: "out:notes-story", kind: "writes" },
@@ -207,6 +211,7 @@ export const EDGES: WiringEdge[] = [
   { from: "out:videos", to: "wf:story", kind: "feedback", note: "guard counts today; picker avoids earlier stories" },
   { from: "out:explainer", to: "wf:fact", kind: "feedback", note: "guard counts today; picker avoids earlier topics" },
   { from: "out:mythology", to: "wf:mythology", kind: "feedback", note: "guard counts today; picker avoids earlier stories" },
+  { from: "out:bhajan", to: "wf:bhajan", kind: "feedback", note: "guard counts today; the picker continues each stotra after its last verse and rests one done recently" },
   { from: "out:stickman", to: "wf:stickman", kind: "feedback", note: "guard counts today; picker avoids earlier facts" },
   ...fan(["out:videos", "out:mythology"], ["wf:compilation"], "feedback", "the week's stories: last 7 days of the index, same story told twice kept once"),
   { from: "out:compilations", to: "wf:maintain", kind: "feedback", note: "cleanup task: folders older than 14 days are pruned, the index entries marked" },
@@ -215,12 +220,12 @@ export const EDGES: WiringEdge[] = [
   { from: "out:notes-nlm", to: "wf:nlm", kind: "feedback", note: "audience notes go into the topic prompt" },
   { from: "out:notes-nlm", to: "wf:fact", kind: "feedback", note: "audience notes go into the topic and script prompts" },
   { from: "out:notes-stickman", to: "wf:stickman", kind: "feedback", note: "audience notes go into the fact pick" },
-  ...fan(["out:nlm", "out:videos", "out:explainer", "out:mythology", "out:stickman"], ["wf:maintain"], "feedback", "matches uploads to the pipeline and genre that made them"),
+  ...fan(["out:nlm", "out:videos", "out:explainer", "out:mythology", "out:stickman", "out:bhajan"], ["wf:maintain"], "feedback", "matches uploads to the pipeline and genre that made them"),
   ...fan(["out:nlm", "out:videos", "out:explainer", "out:mythology", "out:stickman", "out:issue"], ["wf:dashboard"], "feedback", "what posted today, open failure issues"),
   { from: "out:notes-story", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
   { from: "out:notes-nlm", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
   { from: "out:notes-stickman", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
-  ...fan(["out:slots"], GENERATORS, "feedback", "guard job: the due times in force today"),
+  ...fan(["out:slots"], GENERATORS.filter((g) => g !== "wf:bhajan"), "feedback", "guard job: the due times in force today"),
   { from: "out:slots", to: "wf:dashboard", kind: "feedback", note: "due times in force, for the trigger and the board" },
   { from: "out:slots", to: "wf:maintain", kind: "feedback", note: "the watch or trial state of every workflow" },
   { from: "out:meter", to: "wf:dashboard", kind: "feedback", note: "the meter on the YouTube account tiles" },

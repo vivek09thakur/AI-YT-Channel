@@ -35,7 +35,8 @@ sys.path.insert(0, str(HERE / 'metaai'))
 # index file on the videos branch -> pipeline name shown in the digest (every group is matched against all of them: a
 # title can only come from one pipeline, and a new channel may receive any mix of workflows)
 INDEXES = {'videos.json': 'folk-art story', 'mythology.json': 'Meta-AI mythology', 'nlm.json': 'NotebookLM fact',
-           'explainer.json': 'Meta-AI explainer', 'facts.json': 'Meta-AI explainer', 'stickman.json': 'stickman fact'}
+           'explainer.json': 'Meta-AI explainer', 'facts.json': 'Meta-AI explainer', 'stickman.json': 'stickman fact',
+           'bhajan.json': 'bhajan verses'}
 # what the channel of a group is about, for the Meta AI prompt; a group not listed here is described from its own
 # genres and pipelines (channel_kind)
 CHANNEL_KIND = {'story': 'Indian mythology and folk-tale Shorts', 'nlm': 'pop-culture and science explainer Shorts',
