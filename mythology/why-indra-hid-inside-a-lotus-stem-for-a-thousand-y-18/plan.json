@@ -1,0 +1,208 @@
+{
+ "title": "Why Indra Hid Inside a Lotus Stem",
+ "hook": "King In Hiding",
+ "one_liner": "Heaven's king fled into a flower",
+ "hashtags": [
+  "#indra",
+  "#hindumythology",
+  "#vritra",
+  "#manasarovar",
+  "#lotus",
+  "#devas",
+  "#brahmahatya",
+  "#nahusha",
+  "#bhagavatapurana",
+  "#indianmythology",
+  "#mythologyshorts"
+ ],
+ "summary": "After slaying Vritra, Indra is hunted by the guilt of Brahmahatya and abandons heaven. He hides inside a lotus stem in Lake Manasarovar for a thousand years until he is purified.",
+ "cast": {
+  "Indra": "Warm golden skin, dark hair in topknot, tall gold crown, cream and saffron silk robes with coral sash, holding a golden vajra thunderbolt",
+  "Vritra": "Massive deep plum skin, wild black hair and beard, no crown, dark orange wrapped cloth around waist, holding a heavy iron mace in one hand",
+  "Nahusha": "Warm brown skin, black hair tied back, ornate gold crown, plum and gold royal robes with cream sash, holding a ceremonial gold sceptre upright",
+  "Sages": "Warm brown skin, white hair and long beards, no crowns, cream and saffron simple robes, holding wooden staffs and small copper water pots"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "King In Hiding",
+   "narration": "Why would the king of gods hide inside a flower? Indra stands victorious, yet his hands tremble. A terrible guilt follows him everywhere he turns.",
+   "tone": "wonder",
+   "bg": "Empty celestial battlefield at dusk, vast indigo sky, broken stone pillars, scattered weapons on cracked ground, low saffron sun casting long teal shadows, drifting smoke, distant golden palace towers in deep shadow",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.5,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "indra_trembling",
+     "cast": [
+      "Indra"
+     ],
+     "prompt": "One full-body Indra turning away in profile, shoulders slumped, weary grave expression, vajra lowered in trembling hand, saffron robes hanging heavy, standing alone with weight",
+     "w": 0.62,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "The Sin Hunts Him",
+   "narration": "He has slain Vritra to free the waters. But Vritra was a Brahmin's son. Now Brahmahatya, the sin itself, hunts Indra day and night.",
+   "tone": "tense",
+   "bg": "Empty stormy river valley at night, churning dark teal waters between black cliffs, heavy rain, single lightning light source, wet rocks, broken dam stones, mist rolling across deep plum shadows",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "vritra_fallen",
+     "cast": [
+      "Vritra"
+     ],
+     "prompt": "One full-body Vritra kneeling and leaning forward, fierce yet exhausted expression, massive arms braced on ground, iron mace fallen beside him, dark cloth soaked and heavy",
+     "w": 0.45,
+     "x": 0.32,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "indra_backing",
+     "cast": [
+      "Indra"
+     ],
+     "prompt": "One full-body Indra stepping back with raised vajra, cold resolute expression turning to dread, cream robes whipping sideways, body angled away from unseen pursuer",
+     "w": 0.42,
+     "x": 0.72,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Inside The Lotus",
+   "narration": "Indra flees heaven. He dives into Lake Manasarovar... and shrinks himself small. Inside a lotus stem, he hides for a thousand years.",
+   "tone": "sorrow",
+   "bg": "Empty vast mountain lake before dawn, still deep teal water, one giant closed lotus bud on tall stem centre, snow peaks behind, pale moonlight, cold mist, dark plum shoreline rocks",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.78,
+    0.18
+   ],
+   "layers": [
+    {
+     "id": "indra_flying_down",
+     "cast": [
+      "Indra"
+     ],
+     "prompt": "One full-body Indra diving diagonally downward, arms reaching forward, grieving restrained expression, saffron robes streaming behind him, vajra clutched tight against his chest",
+     "w": 0.38,
+     "x": 0.5,
+     "y": 0.55,
+     "motion": "fly",
+     "from": [
+      0.85,
+      0.35
+     ],
+     "to": [
+      0.5,
+      0.62
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Heaven Without Indra",
+   "narration": "Above him, heaven has no king. The gods crown Nahusha instead. But power makes Nahusha proud, and soon he falls from grace.",
+   "tone": "calm",
+   "bg": "Empty grand celestial throne hall at night, towering gold pillars, vacant high throne on stone steps, burning torches as single warm light, deep indigo shadow, long coral banners hanging still",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "nahusha_throne",
+     "cast": [
+      "Nahusha"
+     ],
+     "prompt": "One full-body Nahusha striding forward with chin raised, proud cold expression, gold sceptre gripped upright, plum robes sweeping behind him, chest thrust out with arrogance",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.7,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Purified At Last",
+   "narration": "The sages perform a great sacrifice. Indra emerges, purified at last. Even gods must face guilt before they can rule again.",
+   "tone": "triumph",
+   "bg": "Empty lake shore at sunrise, large sacred fire pit with rising flames, stone altar, copper vessels, giant open lotus on calm water behind, low golden sun, teal mist lifting",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.22
+   ],
+   "layers": [
+    {
+     "id": "sages_group",
+     "cast": [
+      "Sages"
+     ],
+     "prompt": "One tight group of three sages kneeling in a row, heads bowed in prayer, grave calm expressions, hands pressed together, cream robes pooled around knees",
+     "w": 0.45,
+     "x": 0.28,
+     "y": 0.78,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "indra_emerging",
+     "cast": [
+      "Indra"
+     ],
+     "prompt": "One full-body Indra rising with head lifted, awed weary expression softening to resolve, arms open slightly, vajra held low, wet saffron robes clinging heavily",
+     "w": 0.68,
+     "x": 0.68,
+     "y": 0.65,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Indra Hid Inside a Lotus Stem for a Thousand Years"
+}
