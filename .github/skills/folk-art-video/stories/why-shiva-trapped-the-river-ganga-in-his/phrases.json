@@ -1,0 +1,708 @@
+{
+ "fps": 30,
+ "duration": 50.86,
+ "total_frames": 1526,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A flood descends from heaven that could drown",
+   "t0": 0.6,
+   "t1": 2.845,
+   "f0": 18,
+   "f1": 85,
+   "words": [
+    {
+     "w": "A",
+     "f": 18
+    },
+    {
+     "w": "flood",
+     "f": 20
+    },
+    {
+     "w": "descends",
+     "f": 29
+    },
+    {
+     "w": "from",
+     "f": 43
+    },
+    {
+     "w": "heaven",
+     "f": 50
+    },
+    {
+     "w": "that",
+     "f": 61
+    },
+    {
+     "w": "could",
+     "f": 68
+    },
+    {
+     "w": "drown",
+     "f": 77
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the earth in seconds...",
+   "t0": 2.845,
+   "t1": 3.85,
+   "f0": 85,
+   "f1": 116,
+   "words": [
+    {
+     "w": "the",
+     "f": 85
+    },
+    {
+     "w": "earth",
+     "f": 91
+    },
+    {
+     "w": "in",
+     "f": 100
+    },
+    {
+     "w": "seconds...",
+     "f": 103
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "King Bhagiratha begs the river Ganga to fall,",
+   "t0": 5.1,
+   "t1": 8.054,
+   "f0": 153,
+   "f1": 242,
+   "words": [
+    {
+     "w": "King",
+     "f": 153
+    },
+    {
+     "w": "Bhagiratha",
+     "f": 163
+    },
+    {
+     "w": "begs",
+     "f": 187
+    },
+    {
+     "w": "the",
+     "f": 196
+    },
+    {
+     "w": "river",
+     "f": 203
+    },
+    {
+     "w": "Ganga",
+     "f": 215
+    },
+    {
+     "w": "to",
+     "f": 227
+    },
+    {
+     "w": "fall,",
+     "f": 232
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "to purify the ashes of his ancestors.",
+   "t0": 8.054,
+   "t1": 10.45,
+   "f0": 242,
+   "f1": 314,
+   "words": [
+    {
+     "w": "to",
+     "f": 242
+    },
+    {
+     "w": "purify",
+     "f": 246
+    },
+    {
+     "w": "the",
+     "f": 261
+    },
+    {
+     "w": "ashes",
+     "f": 268
+    },
+    {
+     "w": "of",
+     "f": 280
+    },
+    {
+     "w": "his",
+     "f": 285
+    },
+    {
+     "w": "ancestors.",
+     "f": 292
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "But Ganga is proud.",
+   "t0": 10.9,
+   "t1": 12.28,
+   "f0": 327,
+   "f1": 368,
+   "words": [
+    {
+     "w": "But",
+     "f": 327
+    },
+    {
+     "w": "Ganga",
+     "f": 335
+    },
+    {
+     "w": "is",
+     "f": 349
+    },
+    {
+     "w": "proud.",
+     "f": 355
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "She plans to rush down",
+   "t0": 12.73,
+   "t1": 13.858,
+   "f0": 382,
+   "f1": 416,
+   "words": [
+    {
+     "w": "She",
+     "f": 382
+    },
+    {
+     "w": "plans",
+     "f": 388
+    },
+    {
+     "w": "to",
+     "f": 397
+    },
+    {
+     "w": "rush",
+     "f": 401
+    },
+    {
+     "w": "down",
+     "f": 408
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "with such fury that",
+   "t0": 13.858,
+   "t1": 14.86,
+   "f0": 416,
+   "f1": 446,
+   "words": [
+    {
+     "w": "with",
+     "f": 416
+    },
+    {
+     "w": "such",
+     "f": 423
+    },
+    {
+     "w": "fury",
+     "f": 431
+    },
+    {
+     "w": "that",
+     "f": 438
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "the earth shatters under her weight.",
+   "t0": 14.86,
+   "t1": 16.74,
+   "f0": 446,
+   "f1": 502,
+   "words": [
+    {
+     "w": "the",
+     "f": 446
+    },
+    {
+     "w": "earth",
+     "f": 451
+    },
+    {
+     "w": "shatters",
+     "f": 461
+    },
+    {
+     "w": "under",
+     "f": 476
+    },
+    {
+     "w": "her",
+     "f": 485
+    },
+    {
+     "w": "weight.",
+     "f": 491
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "Only one being can break her fall.",
+   "t0": 17.64,
+   "t1": 19.59,
+   "f0": 529,
+   "f1": 588,
+   "words": [
+    {
+     "w": "Only",
+     "f": 529
+    },
+    {
+     "w": "one",
+     "f": 538
+    },
+    {
+     "w": "being",
+     "f": 544
+    },
+    {
+     "w": "can",
+     "f": 555
+    },
+    {
+     "w": "break",
+     "f": 562
+    },
+    {
+     "w": "her",
+     "f": 573
+    },
+    {
+     "w": "fall.",
+     "f": 579
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "Shiva stands tall on Mount Kailash.",
+   "t0": 20.49,
+   "t1": 22.8,
+   "f0": 615,
+   "f1": 684,
+   "words": [
+    {
+     "w": "Shiva",
+     "f": 615
+    },
+    {
+     "w": "stands",
+     "f": 627
+    },
+    {
+     "w": "tall",
+     "f": 641
+    },
+    {
+     "w": "on",
+     "f": 651
+    },
+    {
+     "w": "Mount",
+     "f": 655
+    },
+    {
+     "w": "Kailash.",
+     "f": 667
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 6,
+   "text": "He unties his wild,",
+   "t0": 23.25,
+   "t1": 24.47,
+   "f0": 698,
+   "f1": 734,
+   "words": [
+    {
+     "w": "He",
+     "f": 698
+    },
+    {
+     "w": "unties",
+     "f": 702
+    },
+    {
+     "w": "his",
+     "f": 717
+    },
+    {
+     "w": "wild,",
+     "f": 724
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "matted locks and looks up at the sky.",
+   "t0": 24.47,
+   "t1": 26.83,
+   "f0": 734,
+   "f1": 805,
+   "words": [
+    {
+     "w": "matted",
+     "f": 734
+    },
+    {
+     "w": "locks",
+     "f": 749
+    },
+    {
+     "w": "and",
+     "f": 761
+    },
+    {
+     "w": "looks",
+     "f": 768
+    },
+    {
+     "w": "up",
+     "f": 780
+    },
+    {
+     "w": "at",
+     "f": 785
+    },
+    {
+     "w": "the",
+     "f": 790
+    },
+    {
+     "w": "sky.",
+     "f": 798
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 7,
+   "text": "As Ganga plummets like a liquid thunderbolt,",
+   "t0": 27.28,
+   "t1": 29.778,
+   "f0": 818,
+   "f1": 893,
+   "words": [
+    {
+     "w": "As",
+     "f": 818
+    },
+    {
+     "w": "Ganga",
+     "f": 822
+    },
+    {
+     "w": "plummets",
+     "f": 833
+    },
+    {
+     "w": "like",
+     "f": 849
+    },
+    {
+     "w": "a",
+     "f": 857
+    },
+    {
+     "w": "liquid",
+     "f": 859
+    },
+    {
+     "w": "thunderbolt,",
+     "f": 871
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "Shiva catches the entire raging torrent inside his hair.",
+   "t0": 29.778,
+   "t1": 32.95,
+   "f0": 893,
+   "f1": 989,
+   "words": [
+    {
+     "w": "Shiva",
+     "f": 893
+    },
+    {
+     "w": "catches",
+     "f": 903
+    },
+    {
+     "w": "the",
+     "f": 918
+    },
+    {
+     "w": "entire",
+     "f": 924
+    },
+    {
+     "w": "raging",
+     "f": 936
+    },
+    {
+     "w": "torrent",
+     "f": 948
+    },
+    {
+     "w": "inside",
+     "f": 962
+    },
+    {
+     "w": "his",
+     "f": 974
+    },
+    {
+     "w": "hair.",
+     "f": 980
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 8,
+   "text": "She roars in circles, trapped inside his tangled coils.",
+   "t0": 33.85,
+   "t1": 37.4,
+   "f0": 1016,
+   "f1": 1122,
+   "words": [
+    {
+     "w": "She",
+     "f": 1016
+    },
+    {
+     "w": "roars",
+     "f": 1023
+    },
+    {
+     "w": "in",
+     "f": 1034
+    },
+    {
+     "w": "circles,",
+     "f": 1039
+    },
+    {
+     "w": "trapped",
+     "f": 1056
+    },
+    {
+     "w": "inside",
+     "f": 1072
+    },
+    {
+     "w": "his",
+     "f": 1086
+    },
+    {
+     "w": "tangled",
+     "f": 1094
+    },
+    {
+     "w": "coils.",
+     "f": 1110
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 9,
+   "text": "Her pride dissolves in the dark maze.",
+   "t0": 37.85,
+   "t1": 39.95,
+   "f0": 1136,
+   "f1": 1198,
+   "words": [
+    {
+     "w": "Her",
+     "f": 1136
+    },
+    {
+     "w": "pride",
+     "f": 1142
+    },
+    {
+     "w": "dissolves",
+     "f": 1152
+    },
+    {
+     "w": "in",
+     "f": 1171
+    },
+    {
+     "w": "the",
+     "f": 1175
+    },
+    {
+     "w": "dark",
+     "f": 1182
+    },
+    {
+     "w": "maze.",
+     "f": 1190
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 10,
+   "text": "Only when",
+   "t0": 40.4,
+   "t1": 40.972,
+   "f0": 1212,
+   "f1": 1229,
+   "words": [
+    {
+     "w": "Only",
+     "f": 1212
+    },
+    {
+     "w": "when",
+     "f": 1221
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 10,
+   "text": "her arrogance dies does Shiva open a single lock...",
+   "t0": 40.972,
+   "t1": 43.83,
+   "f0": 1229,
+   "f1": 1315,
+   "words": [
+    {
+     "w": "her",
+     "f": 1229
+    },
+    {
+     "w": "arrogance",
+     "f": 1236
+    },
+    {
+     "w": "dies",
+     "f": 1255
+    },
+    {
+     "w": "does",
+     "f": 1263
+    },
+    {
+     "w": "Shiva",
+     "f": 1272
+    },
+    {
+     "w": "open",
+     "f": 1283
+    },
+    {
+     "w": "a",
+     "f": 1291
+    },
+    {
+     "w": "single",
+     "f": 1293
+    },
+    {
+     "w": "lock...",
+     "f": 1306
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 11,
+   "text": "letting Ganga flow out as a gentle, saving stream.",
+   "t0": 44.63,
+   "t1": 47.86,
+   "f0": 1339,
+   "f1": 1436,
+   "words": [
+    {
+     "w": "letting",
+     "f": 1339
+    },
+    {
+     "w": "Ganga",
+     "f": 1356
+    },
+    {
+     "w": "flow",
+     "f": 1368
+    },
+    {
+     "w": "out",
+     "f": 1378
+    },
+    {
+     "w": "as",
+     "f": 1385
+    },
+    {
+     "w": "a",
+     "f": 1390
+    },
+    {
+     "w": "gentle,",
+     "f": 1392
+    },
+    {
+     "w": "saving",
+     "f": 1407
+    },
+    {
+     "w": "stream.",
+     "f": 1421
+    }
+   ]
+  }
+ ]
+}
