@@ -4,6 +4,7 @@ Newest first. 2D animated cutout retellings (Meta AI plan + paintings, ffmpeg ri
 
 | Date | Title | Story | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-19 | **Why Annapurna Made Shiva Beg Her for Food** | Why Annapurna Made Shiva Beg Her for Food | 0:49 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-annapurna-made-shiva-beg-her-for-food-21/final.mp4) (28 MB) | [#21](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50457818520) |
 | 2026-12-18 | **Why Indra Hid Inside a Lotus Stem** | Why Indra Hid Inside a Lotus Stem for a Thousand Years | 0:44 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-indra-hid-inside-a-lotus-stem-for-a-thousand-y-18/final.mp4) (23 MB) | [#18](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50272456025) |
 | 2026-12-17 | **Why Arjuna dropped his bow and wept** | Why Arjuna dropped his bow and wept | 0:45 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-arjuna-dropped-his-bow-and-wept-14/final.mp4) (21 MB) | [#14](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50066957915) |
 | 2026-12-16 | **Why Draupadi vowed never to tie her hair again** | Why Draupadi Vowed Never to Tie Her Hair Again | 0:41 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-draupadi-vowed-never-to-tie-her-hair-again-8/final.mp4) (19 MB) | [#8](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49737757558) |
