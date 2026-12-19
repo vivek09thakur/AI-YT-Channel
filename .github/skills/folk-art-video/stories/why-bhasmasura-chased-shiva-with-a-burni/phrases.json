@@ -1,0 +1,827 @@
+{
+ "fps": 30,
+ "duration": 62.24,
+ "total_frames": 1867,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Lord Shiva grants an absolute power...",
+   "t0": 0.6,
+   "t1": 2.98,
+   "f0": 18,
+   "f1": 89,
+   "words": [
+    {
+     "w": "Lord",
+     "f": 18
+    },
+    {
+     "w": "Shiva",
+     "f": 28
+    },
+    {
+     "w": "grants",
+     "f": 39
+    },
+    {
+     "w": "an",
+     "f": 54
+    },
+    {
+     "w": "absolute",
+     "f": 58
+    },
+    {
+     "w": "power...",
+     "f": 78
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "and instantly becomes its first prey.",
+   "t0": 3.78,
+   "t1": 5.78,
+   "f0": 113,
+   "f1": 173,
+   "words": [
+    {
+     "w": "and",
+     "f": 113
+    },
+    {
+     "w": "instantly",
+     "f": 119
+    },
+    {
+     "w": "becomes",
+     "f": 137
+    },
+    {
+     "w": "its",
+     "f": 150
+    },
+    {
+     "w": "first",
+     "f": 156
+    },
+    {
+     "w": "prey.",
+     "f": 166
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "A demon named Bhasmasura starves himself in prayer.",
+   "t0": 6.68,
+   "t1": 9.72,
+   "f0": 200,
+   "f1": 292,
+   "words": [
+    {
+     "w": "A",
+     "f": 200
+    },
+    {
+     "w": "demon",
+     "f": 203
+    },
+    {
+     "w": "named",
+     "f": 213
+    },
+    {
+     "w": "Bhasmasura",
+     "f": 224
+    },
+    {
+     "w": "starves",
+     "f": 245
+    },
+    {
+     "w": "himself",
+     "f": 260
+    },
+    {
+     "w": "in",
+     "f": 275
+    },
+    {
+     "w": "prayer.",
+     "f": 279
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 3,
+   "text": "Pleased by his devotion, Shiva offers any boon.",
+   "t0": 10.17,
+   "t1": 13.22,
+   "f0": 305,
+   "f1": 397,
+   "words": [
+    {
+     "w": "Pleased",
+     "f": 305
+    },
+    {
+     "w": "by",
+     "f": 322
+    },
+    {
+     "w": "his",
+     "f": 327
+    },
+    {
+     "w": "devotion,",
+     "f": 334
+    },
+    {
+     "w": "Shiva",
+     "f": 353
+    },
+    {
+     "w": "offers",
+     "f": 365
+    },
+    {
+     "w": "any",
+     "f": 380
+    },
+    {
+     "w": "boon.",
+     "f": 387
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 4,
+   "text": "The demon asks for a terrifying gift...",
+   "t0": 13.67,
+   "t1": 15.99,
+   "f0": 410,
+   "f1": 480,
+   "words": [
+    {
+     "w": "The",
+     "f": 410
+    },
+    {
+     "w": "demon",
+     "f": 417
+    },
+    {
+     "w": "asks",
+     "f": 429
+    },
+    {
+     "w": "for",
+     "f": 438
+    },
+    {
+     "w": "a",
+     "f": 445
+    },
+    {
+     "w": "terrifying",
+     "f": 447
+    },
+    {
+     "w": "gift...",
+     "f": 470
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 5,
+   "text": "whoever he touches on the crown",
+   "t0": 16.79,
+   "t1": 18.442,
+   "f0": 504,
+   "f1": 553,
+   "words": [
+    {
+     "w": "whoever",
+     "f": 504
+    },
+    {
+     "w": "he",
+     "f": 517
+    },
+    {
+     "w": "touches",
+     "f": 521
+    },
+    {
+     "w": "on",
+     "f": 534
+    },
+    {
+     "w": "the",
+     "f": 538
+    },
+    {
+     "w": "crown",
+     "f": 544
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "of the head must burn to ash.",
+   "t0": 18.442,
+   "t1": 19.84,
+   "f0": 553,
+   "f1": 595,
+   "words": [
+    {
+     "w": "of",
+     "f": 553
+    },
+    {
+     "w": "the",
+     "f": 557
+    },
+    {
+     "w": "head",
+     "f": 563
+    },
+    {
+     "w": "must",
+     "f": 570
+    },
+    {
+     "w": "burn",
+     "f": 578
+    },
+    {
+     "w": "to",
+     "f": 586
+    },
+    {
+     "w": "ash.",
+     "f": 589
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 6,
+   "text": "Shiva blesses him.",
+   "t0": 20.74,
+   "t1": 21.95,
+   "f0": 622,
+   "f1": 658,
+   "words": [
+    {
+     "w": "Shiva",
+     "f": 622
+    },
+    {
+     "w": "blesses",
+     "f": 634
+    },
+    {
+     "w": "him.",
+     "f": 651
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 7,
+   "text": "But the demon's eyes flare with greed.",
+   "t0": 22.4,
+   "t1": 24.61,
+   "f0": 672,
+   "f1": 738,
+   "words": [
+    {
+     "w": "But",
+     "f": 672
+    },
+    {
+     "w": "the",
+     "f": 679
+    },
+    {
+     "w": "demon's",
+     "f": 685
+    },
+    {
+     "w": "eyes",
+     "f": 699
+    },
+    {
+     "w": "flare",
+     "f": 707
+    },
+    {
+     "w": "with",
+     "f": 718
+    },
+    {
+     "w": "greed.",
+     "f": 727
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 8,
+   "text": "To test the curse and claim heaven,",
+   "t0": 25.06,
+   "t1": 27.117,
+   "f0": 752,
+   "f1": 814,
+   "words": [
+    {
+     "w": "To",
+     "f": 752
+    },
+    {
+     "w": "test",
+     "f": 756
+    },
+    {
+     "w": "the",
+     "f": 765
+    },
+    {
+     "w": "curse",
+     "f": 772
+    },
+    {
+     "w": "and",
+     "f": 783
+    },
+    {
+     "w": "claim",
+     "f": 789
+    },
+    {
+     "w": "heaven,",
+     "f": 800
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 8,
+   "text": "he lunges to touch Shiva himself!",
+   "t0": 27.117,
+   "t1": 29.1,
+   "f0": 814,
+   "f1": 873,
+   "words": [
+    {
+     "w": "he",
+     "f": 814
+    },
+    {
+     "w": "lunges",
+     "f": 818
+    },
+    {
+     "w": "to",
+     "f": 831
+    },
+    {
+     "w": "touch",
+     "f": 836
+    },
+    {
+     "w": "Shiva",
+     "f": 847
+    },
+    {
+     "w": "himself!",
+     "f": 858
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 9,
+   "text": "The great god flees across the cosmos,",
+   "t0": 30.0,
+   "t1": 32.393,
+   "f0": 900,
+   "f1": 972,
+   "words": [
+    {
+     "w": "The",
+     "f": 900
+    },
+    {
+     "w": "great",
+     "f": 907
+    },
+    {
+     "w": "god",
+     "f": 919
+    },
+    {
+     "w": "flees",
+     "f": 925
+    },
+    {
+     "w": "across",
+     "f": 937
+    },
+    {
+     "w": "the",
+     "f": 951
+    },
+    {
+     "w": "cosmos,",
+     "f": 958
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 9,
+   "text": "hunted by his own mercy.",
+   "t0": 32.393,
+   "t1": 33.86,
+   "f0": 972,
+   "f1": 1016,
+   "words": [
+    {
+     "w": "hunted",
+     "f": 972
+    },
+    {
+     "w": "by",
+     "f": 986
+    },
+    {
+     "w": "his",
+     "f": 990
+    },
+    {
+     "w": "own",
+     "f": 997
+    },
+    {
+     "w": "mercy.",
+     "f": 1004
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 10,
+   "text": "Suddenly, the enchantress Mohini appears in glowing silks.",
+   "t0": 34.76,
+   "t1": 38.23,
+   "f0": 1043,
+   "f1": 1147,
+   "words": [
+    {
+     "w": "Suddenly,",
+     "f": 1043
+    },
+    {
+     "w": "the",
+     "f": 1060
+    },
+    {
+     "w": "enchantress",
+     "f": 1066
+    },
+    {
+     "w": "Mohini",
+     "f": 1090
+    },
+    {
+     "w": "appears",
+     "f": 1102
+    },
+    {
+     "w": "in",
+     "f": 1117
+    },
+    {
+     "w": "glowing",
+     "f": 1121
+    },
+    {
+     "w": "silks.",
+     "f": 1136
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 11,
+   "text": "Entranced by her beauty,",
+   "t0": 38.68,
+   "t1": 40.083,
+   "f0": 1160,
+   "f1": 1202,
+   "words": [
+    {
+     "w": "Entranced",
+     "f": 1160
+    },
+    {
+     "w": "by",
+     "f": 1179
+    },
+    {
+     "w": "her",
+     "f": 1184
+    },
+    {
+     "w": "beauty,",
+     "f": 1190
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 11,
+   "text": "Bhasmasura forgets the chase",
+   "t0": 40.083,
+   "t1": 41.836,
+   "f0": 1202,
+   "f1": 1255,
+   "words": [
+    {
+     "w": "Bhasmasura",
+     "f": 1202
+    },
+    {
+     "w": "forgets",
+     "f": 1224
+    },
+    {
+     "w": "the",
+     "f": 1238
+    },
+    {
+     "w": "chase",
+     "f": 1245
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 11,
+   "text": "and mirrors her every dance move.",
+   "t0": 41.836,
+   "t1": 43.73,
+   "f0": 1255,
+   "f1": 1312,
+   "words": [
+    {
+     "w": "and",
+     "f": 1255
+    },
+    {
+     "w": "mirrors",
+     "f": 1261
+    },
+    {
+     "w": "her",
+     "f": 1276
+    },
+    {
+     "w": "every",
+     "f": 1282
+    },
+    {
+     "w": "dance",
+     "f": 1293
+    },
+    {
+     "w": "move.",
+     "f": 1303
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 12,
+   "text": "She spins.",
+   "t0": 44.63,
+   "t1": 45.63,
+   "f0": 1339,
+   "f1": 1369,
+   "words": [
+    {
+     "w": "She",
+     "f": 1339
+    },
+    {
+     "w": "spins.",
+     "f": 1350
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 13,
+   "text": "She leaps.",
+   "t0": 46.08,
+   "t1": 46.95,
+   "f0": 1382,
+   "f1": 1408,
+   "words": [
+    {
+     "w": "She",
+     "f": 1382
+    },
+    {
+     "w": "leaps.",
+     "f": 1392
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 14,
+   "text": "Then Mohini rests",
+   "t0": 47.4,
+   "t1": 48.439,
+   "f0": 1422,
+   "f1": 1453,
+   "words": [
+    {
+     "w": "Then",
+     "f": 1422
+    },
+    {
+     "w": "Mohini",
+     "f": 1430
+    },
+    {
+     "w": "rests",
+     "f": 1443
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 14,
+   "text": "her hand gently upon her own head.",
+   "t0": 48.439,
+   "t1": 50.31,
+   "f0": 1453,
+   "f1": 1509,
+   "words": [
+    {
+     "w": "her",
+     "f": 1453
+    },
+    {
+     "w": "hand",
+     "f": 1459
+    },
+    {
+     "w": "gently",
+     "f": 1468
+    },
+    {
+     "w": "upon",
+     "f": 1480
+    },
+    {
+     "w": "her",
+     "f": 1489
+    },
+    {
+     "w": "own",
+     "f": 1495
+    },
+    {
+     "w": "head.",
+     "f": 1501
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 15,
+   "text": "Blinded by lust, the demon copies her gesture...",
+   "t0": 50.76,
+   "t1": 53.65,
+   "f0": 1523,
+   "f1": 1610,
+   "words": [
+    {
+     "w": "Blinded",
+     "f": 1523
+    },
+    {
+     "w": "by",
+     "f": 1539
+    },
+    {
+     "w": "lust,",
+     "f": 1544
+    },
+    {
+     "w": "the",
+     "f": 1553
+    },
+    {
+     "w": "demon",
+     "f": 1560
+    },
+    {
+     "w": "copies",
+     "f": 1572
+    },
+    {
+     "w": "her",
+     "f": 1586
+    },
+    {
+     "w": "gesture...",
+     "f": 1593
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 16,
+   "text": "and burns himself to cinder.",
+   "t0": 54.45,
+   "t1": 56.08,
+   "f0": 1634,
+   "f1": 1682,
+   "words": [
+    {
+     "w": "and",
+     "f": 1634
+    },
+    {
+     "w": "burns",
+     "f": 1640
+    },
+    {
+     "w": "himself",
+     "f": 1651
+    },
+    {
+     "w": "to",
+     "f": 1665
+    },
+    {
+     "w": "cinder.",
+     "f": 1670
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 17,
+   "text": "Subscribe for a new story every day.",
+   "t0": 56.98,
+   "t1": 59.24,
+   "f0": 1709,
+   "f1": 1777,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1709
+    },
+    {
+     "w": "for",
+     "f": 1730
+    },
+    {
+     "w": "a",
+     "f": 1737
+    },
+    {
+     "w": "new",
+     "f": 1740
+    },
+    {
+     "w": "story",
+     "f": 1747
+    },
+    {
+     "w": "every",
+     "f": 1758
+    },
+    {
+     "w": "day.",
+     "f": 1770
+    }
+   ]
+  }
+ ]
+}
