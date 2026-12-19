@@ -1,5 +1,19 @@
 [
  {
+  "dir": "explainer/why-do-bridges-have-gaps-between-their-sections-short-17",
+  "slug": "why-do-bridges-have-gaps-between-their-sections-short",
+  "run": "17",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50452316073",
+  "title": "Why Do Bridges Have Gaps in Them?",
+  "topic": "Why Do Bridges Have Gaps Between Their Sections?",
+  "genre": "science",
+  "format": "short",
+  "duration": 54.687,
+  "voice": "en-US-ChristopherNeural",
+  "date": "2026-12-19",
+  "bytes": 9886637
+ },
+ {
   "dir": "explainer/why-does-a-mirror-flip-left-and-right-but-not-up-a-short-15",
   "slug": "why-does-a-mirror-flip-left-and-right-but-not-up-a-short",
   "run": "15",

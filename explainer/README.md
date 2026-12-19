@@ -4,6 +4,7 @@ Newest first. Kurzgesagt-style animated explainers (video-skill + Meta AI), 1920
 
 | Date | Title | Genre | Format | Length | Video | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-19 | **Why Do Bridges Have Gaps in Them?** | science | short | 0:54 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-do-bridges-have-gaps-between-their-sections-short-17/final.mp4) (10 MB) | [#17](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50452316073) |
 | 2026-12-18 | **Why does a mirror flip left and right?** | science | short | 0:46 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-a-mirror-flip-left-and-right-but-not-up-a-short-15/final.mp4) (7 MB) | [#15](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50238288512) |
 | 2026-12-17 | **Why does Captain America's shield bounce?** | mcu | short | 0:45 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-captain-america-s-shield-bounce-instead-o-short-10/final.mp4) (12 MB) | [#10](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49990159826) |
 | 2026-12-16 | **Why does a paper plane stay in the air?** | science | short | 0:42 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-a-paper-plane-stay-in-the-air-short-2/final.mp4) (6 MB) | [#2](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/49699488110) |
