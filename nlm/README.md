@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-19 | physics | **Why Do Moving Bikes Stay Upright?** | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-you-can-balance-on-a-moving-bicycle-33/reel.mp4) (7 MB) | [#33](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50471464016) |
 | 2026-12-19 | physics | **Why Does Hot Water Freeze Faster Than Cold Water?** | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-does-hot-water-freeze-faster-than-co-31/reel.mp4) (6 MB) | [#31](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50426179807) |
 | 2026-12-18 | physics | **Why do bridges have gaps in the road?** | 1:03 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-bridges-have-gaps-between-their-road-29/reel.mp4) (5 MB) | [#29](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50267275910) |
 | 2026-12-18 | ben10 | **Why does the Omnitrix give Ben the wrong alien?** | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-ben-keeps-getting-the-wrong-alien-fr-26/reel.mp4) (5 MB) | [#26](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50203567990) |
