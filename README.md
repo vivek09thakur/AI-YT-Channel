@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-19 | **Why Bhasmasura Chased Shiva With a Burning Hand** | Why Bhasmasura Chased Shiva with a Burning Hand | 1:02 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-bhasmasura-chased-shiva-with-a-burni-26/shorts.mp4) (7 MB) | [#26](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50474171610) |
 | 2026-12-19 | **Why Vishnu Became a Dwarf to Trick an Emperor** | Why Vishnu Became a Dwarf to Trick an Emperor | 0:57 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-vishnu-became-a-dwarf-to-trick-an-em-24/shorts.mp4) (7 MB) | [#24](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50429352748) |
 | 2026-12-18 | **Why Shiva Trapped Ganga in His Hair** | Why Shiva Trapped the River Ganga in His Hair | 0:50 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-shiva-trapped-the-river-ganga-in-his-22/shorts.mp4) (6 MB) | [#22](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50272448278) |
 | 2026-12-18 | **Why Arjuna Dropped His Bow and Wept** | Why Arjuna Dropped His Bow and Wept | 0:52 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-arjuna-dropped-his-bow-and-wept-20/shorts.mp4) (5 MB) | [#20](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50207667968) |
