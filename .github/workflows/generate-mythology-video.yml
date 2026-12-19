@@ -23,7 +23,7 @@ on:
   # (`paused` in dashboard/src/lib/model.ts) makes a mythology short. On the story channel these shorts had a median of
   # 13 views over 14 uploads against 284 for the folk-art stories, five of them retold a story the folk-art workflow
   # had posted within the week, and three uploads a day did not keep the channel's Shorts-feed reach (about 1,000
-  # views a Short from 11 to 16 Dec, 7 to 136 on 18 and 19 Dec). The channel now gets one folk-art Short a day. A run
+  # views a Short from 11 to 16 Dec, 7 to 136 on 18 and 19 Dec). The channel now gets the two folk-art Shorts only. A run
   # started by hand still makes and uploads one. To bring the daily short back: restore the schedule block below, set
   # DAILY_TARGET to '1' and drop `paused` in model.ts.
   # schedule:

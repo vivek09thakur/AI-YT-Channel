@@ -3,8 +3,8 @@
 > **Paused since 19 Dec.** The workflow has no schedule and a daily target of 0, the dashboard's trigger skips it and
 > the Board shows it as paused. On the story channel these shorts had a median of 13 views over 14 uploads (the
 > folk-art stories 284), five of them retold a story the folk-art workflow had posted within the week, and three
-> uploads a day did not hold the channel's Shorts-feed reach, so the channel now gets one folk-art Short a day (see
-> [Story video](/docs/story#why-it-is-one-short-short-a-day)). **Run it by hand** as before; nothing else changed.
+> uploads a day did not hold the channel's Shorts-feed reach, so the channel now gets the two folk-art Shorts only (see
+> [Story video](/docs/story#what-changed-on-19-dec-and-why)). **Run it by hand** as before; nothing else changed.
 > To schedule it again: restore the `schedule:` block and set `DAILY_TARGET: '1'` in
 > `generate-mythology-video.yml`, and remove `paused` from the mythology entry in `dashboard/src/lib/model.ts`.
 

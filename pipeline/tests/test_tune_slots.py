@@ -38,8 +38,9 @@ class CronAndWorkflowFiles(unittest.TestCase):
     def test_real_workflows(self):
         specs = {s['id']: s for s in ts.load_specs(ROOT / '.github' / 'workflows')}
         self.assertEqual(set(specs), {'story', 'fact', 'nlm'}, 'stickman and mythology are paused (crons commented out), so they are not tuned')
-        self.assertEqual(specs['story']['configured'], ['10:00'])
-        self.assertEqual((specs['story']['group'], specs['story']['target'], specs['story']['index']), ('story', 1, 'videos.json'))
+        self.assertEqual(specs['story']['configured'], ['02:00', '09:30'])
+        self.assertEqual((specs['story']['group'], specs['story']['target'], specs['story']['index']), ('story', 2, 'videos.json'))
+        self.assertEqual((specs['story']['last'], specs['nlm']['last']), (ts.to_min('10:30'), None), 'only the story workflow has a latest start')
         self.assertEqual((specs['nlm']['configured'], specs['nlm']['group']), (['01:30', '09:30'], 'nlm'))
         self.assertEqual((specs['fact']['configured'], specs['fact']['group'], specs['fact']['index']), (['06:00'], 'nlm', 'explainer.json'))
         for s in specs.values():
@@ -95,6 +96,15 @@ class Loop(unittest.TestCase):
         no_ticks = dict(STORY, ticks=ts.cron_ticks('17,47 2-4 * * *'))   # crons end 10:17 am IST: 1 pm has no retries
         st = ts.step(no_ticks, None, self.watch_rows(), TODAY, others=[])
         self.assertIn('no cron slot', st['summary'])
+
+    def test_latest_start_blocks_a_late_hour(self):
+        """4 pm drew the views, but a workflow that must not start after 4:00 pm IST is not moved there."""
+        rows = (own_slot_rows(TODAY - timedelta(days=1), [50, 60, 40], 7) + own_slot_rows(TODAY - timedelta(days=1), [30, 20], 15)
+                + [row(TODAY - timedelta(days=1), 16, 300), row(TODAY - timedelta(days=2), 16, 400)])
+        st = ts.step(dict(STORY, last=ts.to_min('10:30')), None, rows, TODAY, others=[])
+        self.assertEqual((st['phase'], st['active']), ('watch', ['02:00', '10:00']))
+        self.assertIn('latest start', st['summary'])
+        self.assertEqual(ts.step(STORY, None, rows, TODAY, others=[])['phase'], 'trial', 'without a latest start the move is tried')
 
     def trial_state(self):
         return ts.step(STORY, None, self.watch_rows(), TODAY, others=[])

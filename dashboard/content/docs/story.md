@@ -14,15 +14,16 @@ fonts/              Poppins-Bold.ttf (OFL), used on the runner
 stories/<slug>/     generated: story.py meta.json phrases.json narration.json sheet.jpg tokens.json
 ```
 
-## Why it is one short Short a day
+## What changed on 19 Dec and why
 
 From 11 to 16 Dec every folk-art Short (nine of them) got about 1,000 views from the Shorts feed (940 to 1,130) and
 none grew past that: the feed showed each one to a test audience and did not widen it. Half the viewers were gone
 between second 5 and 10, the average viewer watched 26 to 62 %, and 1,000 views brought no subscriber. From 17 Dec the
 feed stopped handing out even the test audience (837, 621, 146, then 7 to 136 views a Short). The code had not changed
 in between, the uploads were public and Shorts-eligible, so the channel was posting more than its Shorts held: three
-uploads a day, fourteen stories told two or three times within a month. Since 19 Dec the workflow therefore makes
-**one** Short a day and spends the effort on that one:
+uploads a day, fourteen stories told two or three times within a month. Since 19 Dec the channel's third upload, the
+Meta AI [Mythology video](/docs/mythology), is paused (a median of 13 views against 284 for the folk-art stories), and
+the two folk-art Shorts a day changed:
 
 - **never a story that is on the channel**, whichever workflow or hand uploaded it and however it was worded (step 0);
 - **the hook in the first two seconds**: the first sentence has at most 8 words and states the strangest fact of the
@@ -88,22 +89,23 @@ many viewers stay. Judge the change on **% watched** and on **views per Short ov
    `YT_USERn_FOR` / `IG_USERn_FOR` secret contains `story` (today: YT_USER1 IExplainHinduism, IG_USER2 Pauranik Katha;
    see [NotebookLM short, section 4](/docs/notebooklm#4-more-accounts)). The run page shows one `youtube / userN` / `instagram / userN` job per target.
 
-Schedule: one story a day, due at 3:30 pm IST (two a day until 19 Dec, see above). Every story is the 9:16 `shorts.mp4` (YouTube Short + Instagram Reel):
+Schedule: stories are due at 7:30 am and 3:00 pm IST, and no scheduled run starts after 4:00 pm (`LAST_START_UTC`, the guard's `--not-after`): on this channel the hour of the day made no difference before 4:30 pm IST and nothing published after it was shown (the numbers are under [Slot tuning](/docs/feedback#slot-tuning)). Every story is the 9:16 `shorts.mp4` (YouTube Short + Instagram Reel):
 on this channel the 16:9 landscape uploads got a fraction of the Shorts' views, so the workflow no longer renders or uploads
 one (manual runs included). GitHub delays or drops cron slots on the hour / half hour, so every
 slot sits on :17 / :47 and the cron ticks every 30 minutes from 6:47 am to 9:17 pm (the dashboard's `/api/trigger` tries
-every 15 minutes for 2.5 hours after the due time); a tick only runs once the story is due and while it is missing
-(`DUE_UTC`, at most `DAILY_TARGET` = 1 a day, from `videos.json` on the `videos` branch) and the due time is
-less than 2.5 hours old (the guard's `--window`; later than that the story is skipped for the day rather than posted in
-the evening, where this channel's uploads flop), so the retries keep going
-until the story is published and a second one is never made. The picker and
+every 15 minutes for 2.5 hours after each due time); a tick only runs while a story that is due by then is missing
+(`DUE_UTC`, at most `DAILY_TARGET` = 2 a day, from `videos.json` on the `videos` branch) and the latest due time is
+less than 2.5 hours old (the guard's `--window`) and it is not yet 4:00 pm (later than that the story is skipped for the
+day rather than posted in the evening, where this channel's uploads flop; a story posted there would be lost, since
+nothing is told twice), so the retries keep going
+until the story is published, the second story is never made before its time and a third is never made. The picker and
 both dedupe checks read `mythology.json` and `notes/told-story.txt` as well as `videos.json`, since everything on the channel counts.
-The due time
+The due times
 can be moved by the [slot tuning](/docs/feedback#slot-tuning) (`--slots story` on the guard line): when the channel's
-videos do clearly better in another hour the slot is tried there for 3 days and goes back to the configured time if that
-did not work. A `notes/slots.json` written for another number of due times (the two-a-day file of 19 Dec) is ignored by
-the guard until the tuner has rewritten it. The [Mythology video](/docs/mythology), the channel's midday upload until
-19 Dec, is paused.
+videos do clearly better in another hour (3 pm at the latest) the slot is tried there for 3 days and goes back to the configured time if that
+did not work. A `notes/slots.json` written for other configured due times (`DAILY_TARGET` / `DUE_UTC` changed since) is
+ignored by the guard and the dashboard until the tuner has rewritten it. The [Mythology video](/docs/mythology), the channel's midday
+upload until 19 Dec, is paused.
 
 ## Local use
 

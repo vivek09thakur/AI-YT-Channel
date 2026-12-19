@@ -1,6 +1,6 @@
 # AI YouTube Channel
 
-GitHub Actions that make and post short videos by themselves: two NotebookLM fact Shorts and a Meta AI fact video a day on the fact channel, one folk-art story Short a day on the story channel (a story that is not on the channel yet, 35 to 45 seconds, its hook in the first two seconds), uploaded to YouTube and Instagram. Every other day a Maintain workflow reads the YouTube analytics and writes notes the next videos are planned with. A small dashboard watches it all and draws how every secret, workflow, output and channel connect.
+GitHub Actions that make and post short videos by themselves: two NotebookLM fact Shorts and a Meta AI fact video a day on the fact channel, two folk-art story Shorts a day on the story channel (stories that are not on the channel yet, 35 to 45 seconds, the hook in the first two seconds), uploaded to YouTube and Instagram. Every other day a Maintain workflow reads the YouTube analytics and writes notes the next videos are planned with. A small dashboard watches it all and draws how every secret, workflow, output and channel connect.
 
 Docs: https://ai-yt-channel-dashboard.vercel.app/docs
 

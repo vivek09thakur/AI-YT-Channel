@@ -1,6 +1,7 @@
 """The story channel's rules: the hook and length of a picked story, never retelling what is on the channel
-(pipeline/folk/pick_story.py, pipeline/dedupe.py, pipeline/told.py), the guard after a schedule change
-(pipeline/published_today.py) and the portrait fill of the folk-art engine (folk2d/fit.py).
+(pipeline/folk/pick_story.py, pipeline/dedupe.py, pipeline/told.py), the guard's latest start and its reading of
+notes/slots.json after a schedule change (pipeline/published_today.py) and the portrait fill of the folk-art engine
+(folk2d/fit.py).
 
     .venv\\Scripts\\python -m unittest pipeline.tests.test_story_channel -v     (from the repository root)
 """
@@ -84,8 +85,13 @@ class NeverTwice(unittest.TestCase):
                                                      'How a Dwarf Conquered the Three Worlds | Vamana and Bali'])
 
 
-class GuardAfterScheduleChange(unittest.TestCase):
-    def test_slots_file_with_another_number_of_due_times_is_ignored(self):
+class Guard(unittest.TestCase):
+    def test_no_start_after_the_latest_start(self):
+        self.assertEqual(pt.past_latest_start('10:30', '10:17'), '')
+        self.assertIn('latest start', pt.past_latest_start('10:30', '10:47'))
+        self.assertEqual(pt.past_latest_start('', '15:47'), '', 'a workflow without --not-after has no limit')
+
+    def test_slots_file_written_for_other_due_times_is_ignored(self):
         now = datetime(2026, 12, 20, 3, 0, tzinfo=timezone.utc)
         doc = {'generated': '2026-12-19T22:53:00+00:00', 'workflows': {'story': {'active': ['02:00', '10:00'], 'phase': 'watch'}}}
         real = pt.api
@@ -95,6 +101,11 @@ class GuardAfterScheduleChange(unittest.TestCase):
             self.assertEqual(due, ['10:00'], why)
             doc['workflows']['story']['active'] = ['07:30']
             self.assertEqual(pt.tuned_due('o/r', 'videos', 'story', '', ['10:00'], now)[0], ['07:30'])
+            # same number of slots, but the file's tuning started from 3:30 pm and the workflow now says 3:00 pm
+            doc['workflows']['story'] = {'configured': ['02:00', '10:00'], 'active': ['02:00', '10:00'], 'phase': 'watch'}
+            self.assertEqual(pt.tuned_due('o/r', 'videos', 'story', '', ['02:00', '09:30'], now)[0], ['02:00', '09:30'])
+            doc['workflows']['story'] = {'configured': ['02:00', '09:30'], 'active': ['02:00', '07:30'], 'phase': 'trial'}
+            self.assertEqual(pt.tuned_due('o/r', 'videos', 'story', '', ['02:00', '09:30'], now)[0], ['02:00', '07:30'])
         finally:
             pt.api = real
 

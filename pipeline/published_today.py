@@ -21,10 +21,12 @@ upload after 4:30 pm IST got under 20 views). The next due time opens a new wind
 is made up for in the afternoon window, as the target still counts it.
 With --slots <id> the due times come from notes/slots.json on the videos branch instead (the slot tuning of the
 Maintain workflow, pipeline/tune_slots.py) while that file is under 4 days old; --due stays the fallback.
+--not-after HH:MM (UTC) is a workflow's latest start: no slot makes a video after it, whatever is due and however the
+due times were tuned (story: 10:30 UTC = 4:00 pm IST, as nothing that channel published after 4:30 pm IST was shown).
 
 usage: published_today.py --repo owner/name --index nlm.json|videos.json [--branch videos] [--max 2] [--due "HH:MM HH:MM"]
-                          [--window 150] [--slots mythology] [--workflow generate-notebooklm-short.yml] [--made-job REGEX]
-                          [--today YYYY-MM-DD]
+                          [--window 150] [--slots mythology] [--not-after HH:MM] [--workflow generate-notebooklm-short.yml]
+                          [--made-job REGEX] [--today YYYY-MM-DD]
 env: GITHUB_TOKEN (reads the index and the run list), GITHUB_WORKFLOW_REF (default for --workflow),
      GITHUB_RUN_ID (the current run is never counted), GITHUB_OUTPUT (gets go=true|false, count=N and target=N)
 
@@ -83,6 +85,16 @@ def window_closed(due, now_hhmm, window_min):
             f'{window_min}-minute window - skip (too late in the day to post; the next due time opens a new window)')
 
 
+def past_latest_start(not_after, now_hhmm):
+    """'' while a run may still start, otherwise the reason: the workflow's latest start (--not-after) has passed.
+    On the story channel, 11 to 17 Dec, 15 of 15 Shorts published before 4:30 pm IST got 300+ views and 0 of 7
+    published after it; a story posted there is lost and, as nothing is told twice, cannot be posted again."""
+    if not not_after or now_hhmm <= not_after:
+        return ''
+    return (f'{now_hhmm} UTC is past the latest start of this workflow, {not_after} UTC ({clock_ist(not_after)} IST) - skip '
+            '(a video started now would be published too late in the day to be shown; tomorrow\'s slots make the next one)')
+
+
 def api(url, token, raw=False):
     req = urllib.request.Request(url, headers={
         'Accept': 'application/vnd.github.raw' if raw else 'application/vnd.github+json',
@@ -139,10 +151,11 @@ def tuned_due(repo, branch, key, token, configured, now):
         phase = st.get('phase', '')
     except (AttributeError, KeyError, TypeError, ValueError, argparse.ArgumentTypeError) as e:
         return configured, f'{SLOTS_FILE} has nothing usable for {key} ({type(e).__name__}) - configured due times apply ({fallback})'
-    if configured and len(active) != len(configured):
-        # the workflow's schedule changed (2 videos a day -> 1) after the file was written: the tuner starts over on its next run
-        return configured, (f'{SLOTS_FILE} has {len(active)} due time(s) for {key}, the workflow {len(configured)} '
-                            f'- configured due times apply ({fallback})')
+    was = st.get('configured')
+    if configured and (len(active) != len(configured) or (isinstance(was, list) and sorted(str(t) for t in was) != configured)):
+        # DAILY_TARGET / DUE_UTC of the workflow changed after the file was written: the tuner starts over on its next run
+        return configured, (f'{SLOTS_FILE} was written for other due times of {key} ({", ".join(str(t) for t in was or active)}), '
+                            f'the workflow file changed since - configured due times apply ({fallback})')
     if active == configured:
         return active, f'slot tuning ({phase}): on the configured due times {", ".join(active)} UTC'
     return active, (f'slot tuning ({phase}): due at {", ".join(active)} UTC ({", ".join(clock_ist(t) for t in active)} IST) '
@@ -198,6 +211,8 @@ def main():
                     help=f'minutes after the latest due time during which a missing video is still made (default {WINDOW_MIN}; 0 = all day)')
     ap.add_argument('--slots', default='', metavar='ID',
                     help=f'this workflow\'s key in {SLOTS_FILE} on the videos branch; its active due times replace --due while the file is fresh')
+    ap.add_argument('--not-after', type=lambda s: (due_times(s) or [''])[0], default='', metavar='HH:MM',
+                    help='UTC time after which no slot starts a video, whatever is due (empty = no limit)')
     ap.add_argument('--workflow', default=workflow_from_env(),
                     help='workflow file whose runs are cross-checked (default: the running workflow, from GITHUB_WORKFLOW_REF)')
     ap.add_argument('--made-job', default=MADE_JOBS, help='regex of the job that produces the video (default covers all five generators)')
@@ -214,11 +229,11 @@ def main():
     target = current_target(a.max, a.due, now_hhmm)
     if a.due:
         print(f'{target} of {a.max} due by {now:%H:%M} UTC (due at {", ".join(a.due)} UTC)')
-        closed = '' if a.today else window_closed(a.due, now_hhmm, a.window)
-        if closed:
-            print(closed)
-            write_output(False, -1, target)
-            return
+    closed = '' if a.today else (past_latest_start(a.not_after, now_hhmm) or window_closed(a.due, now_hhmm, a.window))
+    if closed:
+        print(closed)
+        write_output(False, -1, target)
+        return
 
     try:
         in_index = index_today(a.repo, a.index, a.branch, token, today)
