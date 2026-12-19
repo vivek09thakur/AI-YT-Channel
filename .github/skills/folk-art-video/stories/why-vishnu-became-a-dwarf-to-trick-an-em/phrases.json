@@ -1,0 +1,715 @@
+{
+ "fps": 30,
+ "duration": 57.4,
+ "total_frames": 1722,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A demon king conquered the three worlds...",
+   "t0": 0.6,
+   "t1": 2.9,
+   "f0": 18,
+   "f1": 87,
+   "words": [
+    {
+     "w": "A",
+     "f": 18
+    },
+    {
+     "w": "demon",
+     "f": 20
+    },
+    {
+     "w": "king",
+     "f": 31
+    },
+    {
+     "w": "conquered",
+     "f": 39
+    },
+    {
+     "w": "the",
+     "f": 58
+    },
+    {
+     "w": "three",
+     "f": 64
+    },
+    {
+     "w": "worlds...",
+     "f": 74
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "yet lost everything to three tiny steps.",
+   "t0": 3.7,
+   "t1": 6.11,
+   "f0": 111,
+   "f1": 183,
+   "words": [
+    {
+     "w": "yet",
+     "f": 111
+    },
+    {
+     "w": "lost",
+     "f": 118
+    },
+    {
+     "w": "everything",
+     "f": 126
+    },
+    {
+     "w": "to",
+     "f": 148
+    },
+    {
+     "w": "three",
+     "f": 153
+    },
+    {
+     "w": "tiny",
+     "f": 164
+    },
+    {
+     "w": "steps.",
+     "f": 172
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "Emperor Mahabali rules with righteous pride.",
+   "t0": 7.01,
+   "t1": 9.58,
+   "f0": 210,
+   "f1": 287,
+   "words": [
+    {
+     "w": "Emperor",
+     "f": 210
+    },
+    {
+     "w": "Mahabali",
+     "f": 225
+    },
+    {
+     "w": "rules",
+     "f": 241
+    },
+    {
+     "w": "with",
+     "f": 251
+    },
+    {
+     "w": "righteous",
+     "f": 259
+    },
+    {
+     "w": "pride.",
+     "f": 277
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 3,
+   "text": "Even the heavens bow to him.",
+   "t0": 10.03,
+   "t1": 11.58,
+   "f0": 301,
+   "f1": 347,
+   "words": [
+    {
+     "w": "Even",
+     "f": 301
+    },
+    {
+     "w": "the",
+     "f": 309
+    },
+    {
+     "w": "heavens",
+     "f": 316
+    },
+    {
+     "w": "bow",
+     "f": 330
+    },
+    {
+     "w": "to",
+     "f": 337
+    },
+    {
+     "w": "him.",
+     "f": 341
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 4,
+   "text": "No beggar leaves his court empty-handed.",
+   "t0": 12.03,
+   "t1": 14.21,
+   "f0": 361,
+   "f1": 426,
+   "words": [
+    {
+     "w": "No",
+     "f": 361
+    },
+    {
+     "w": "beggar",
+     "f": 365
+    },
+    {
+     "w": "leaves",
+     "f": 377
+    },
+    {
+     "w": "his",
+     "f": 389
+    },
+    {
+     "w": "court",
+     "f": 395
+    },
+    {
+     "w": "empty-handed.",
+     "f": 404
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 5,
+   "text": "Then walks in Vamana...",
+   "t0": 15.11,
+   "t1": 16.47,
+   "f0": 453,
+   "f1": 494,
+   "words": [
+    {
+     "w": "Then",
+     "f": 453
+    },
+    {
+     "w": "walks",
+     "f": 463
+    },
+    {
+     "w": "in",
+     "f": 475
+    },
+    {
+     "w": "Vamana...",
+     "f": 480
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 6,
+   "text": "a tiny dwarf boy clutching an umbrella,",
+   "t0": 17.27,
+   "t1": 19.736,
+   "f0": 518,
+   "f1": 592,
+   "words": [
+    {
+     "w": "a",
+     "f": 518
+    },
+    {
+     "w": "tiny",
+     "f": 520
+    },
+    {
+     "w": "dwarf",
+     "f": 530
+    },
+    {
+     "w": "boy",
+     "f": 541
+    },
+    {
+     "w": "clutching",
+     "f": 548
+    },
+    {
+     "w": "an",
+     "f": 569
+    },
+    {
+     "w": "umbrella,",
+     "f": 574
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 6,
+   "text": "asking only for three paces of land.",
+   "t0": 19.736,
+   "t1": 21.97,
+   "f0": 592,
+   "f1": 659,
+   "words": [
+    {
+     "w": "asking",
+     "f": 592
+    },
+    {
+     "w": "only",
+     "f": 606
+    },
+    {
+     "w": "for",
+     "f": 615
+    },
+    {
+     "w": "three",
+     "f": 622
+    },
+    {
+     "w": "paces",
+     "f": 634
+    },
+    {
+     "w": "of",
+     "f": 645
+    },
+    {
+     "w": "land.",
+     "f": 650
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 7,
+   "text": "Mahabali laughs and grants it.",
+   "t0": 22.87,
+   "t1": 24.61,
+   "f0": 686,
+   "f1": 738,
+   "words": [
+    {
+     "w": "Mahabali",
+     "f": 686
+    },
+    {
+     "w": "laughs",
+     "f": 703
+    },
+    {
+     "w": "and",
+     "f": 715
+    },
+    {
+     "w": "grants",
+     "f": 722
+    },
+    {
+     "w": "it.",
+     "f": 734
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 8,
+   "text": "His guru warns him,",
+   "t0": 25.06,
+   "t1": 26.122,
+   "f0": 752,
+   "f1": 784,
+   "words": [
+    {
+     "w": "His",
+     "f": 752
+    },
+    {
+     "w": "guru",
+     "f": 758
+    },
+    {
+     "w": "warns",
+     "f": 767
+    },
+    {
+     "w": "him,",
+     "f": 777
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 8,
+   "text": "but an emperor cannot break his sacred word.",
+   "t0": 26.122,
+   "t1": 28.67,
+   "f0": 784,
+   "f1": 860,
+   "words": [
+    {
+     "w": "but",
+     "f": 784
+    },
+    {
+     "w": "an",
+     "f": 790
+    },
+    {
+     "w": "emperor",
+     "f": 794
+    },
+    {
+     "w": "cannot",
+     "f": 809
+    },
+    {
+     "w": "break",
+     "f": 822
+    },
+    {
+     "w": "his",
+     "f": 832
+    },
+    {
+     "w": "sacred",
+     "f": 839
+    },
+    {
+     "w": "word.",
+     "f": 852
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 9,
+   "text": "With the first step,",
+   "t0": 29.57,
+   "t1": 30.73,
+   "f0": 887,
+   "f1": 922,
+   "words": [
+    {
+     "w": "With",
+     "f": 887
+    },
+    {
+     "w": "the",
+     "f": 896
+    },
+    {
+     "w": "first",
+     "f": 902
+    },
+    {
+     "w": "step,",
+     "f": 913
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 9,
+   "text": "the dwarf covers the entire earth.",
+   "t0": 30.73,
+   "t1": 32.76,
+   "f0": 922,
+   "f1": 983,
+   "words": [
+    {
+     "w": "the",
+     "f": 922
+    },
+    {
+     "w": "dwarf",
+     "f": 928
+    },
+    {
+     "w": "covers",
+     "f": 939
+    },
+    {
+     "w": "the",
+     "f": 952
+    },
+    {
+     "w": "entire",
+     "f": 959
+    },
+    {
+     "w": "earth.",
+     "f": 972
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 10,
+   "text": "With the second, he claims the heavens.",
+   "t0": 33.21,
+   "t1": 35.45,
+   "f0": 996,
+   "f1": 1064,
+   "words": [
+    {
+     "w": "With",
+     "f": 996
+    },
+    {
+     "w": "the",
+     "f": 1005
+    },
+    {
+     "w": "second,",
+     "f": 1011
+    },
+    {
+     "w": "he",
+     "f": 1024
+    },
+    {
+     "w": "claims",
+     "f": 1029
+    },
+    {
+     "w": "the",
+     "f": 1042
+    },
+    {
+     "w": "heavens.",
+     "f": 1048
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 11,
+   "text": "The cosmos trembles.",
+   "t0": 35.9,
+   "t1": 37.27,
+   "f0": 1077,
+   "f1": 1118,
+   "words": [
+    {
+     "w": "The",
+     "f": 1077
+    },
+    {
+     "w": "cosmos",
+     "f": 1084
+    },
+    {
+     "w": "trembles.",
+     "f": 1099
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 12,
+   "text": "\"Where do I place my third step?\" Vishnu roars.",
+   "t0": 38.17,
+   "t1": 41.81,
+   "f0": 1145,
+   "f1": 1254,
+   "words": [
+    {
+     "w": "\"Where",
+     "f": 1145
+    },
+    {
+     "w": "do",
+     "f": 1161
+    },
+    {
+     "w": "I",
+     "f": 1167
+    },
+    {
+     "w": "place",
+     "f": 1170
+    },
+    {
+     "w": "my",
+     "f": 1186
+    },
+    {
+     "w": "third",
+     "f": 1192
+    },
+    {
+     "w": "step?\"",
+     "f": 1208
+    },
+    {
+     "w": "Vishnu",
+     "f": 1220
+    },
+    {
+     "w": "roars.",
+     "f": 1239
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 13,
+   "text": "King Mahabali bows low, offering his own crown.",
+   "t0": 42.71,
+   "t1": 45.83,
+   "f0": 1281,
+   "f1": 1375,
+   "words": [
+    {
+     "w": "King",
+     "f": 1281
+    },
+    {
+     "w": "Mahabali",
+     "f": 1291
+    },
+    {
+     "w": "bows",
+     "f": 1311
+    },
+    {
+     "w": "low,",
+     "f": 1321
+    },
+    {
+     "w": "offering",
+     "f": 1328
+    },
+    {
+     "w": "his",
+     "f": 1348
+    },
+    {
+     "w": "own",
+     "f": 1355
+    },
+    {
+     "w": "crown.",
+     "f": 1363
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 14,
+   "text": "Pride ruled the universe...",
+   "t0": 46.73,
+   "t1": 48.19,
+   "f0": 1402,
+   "f1": 1446,
+   "words": [
+    {
+     "w": "Pride",
+     "f": 1402
+    },
+    {
+     "w": "ruled",
+     "f": 1412
+    },
+    {
+     "w": "the",
+     "f": 1423
+    },
+    {
+     "w": "universe...",
+     "f": 1429
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 15,
+   "text": "but surrender won the god's eternal grace.",
+   "t0": 48.99,
+   "t1": 51.23,
+   "f0": 1470,
+   "f1": 1537,
+   "words": [
+    {
+     "w": "but",
+     "f": 1470
+    },
+    {
+     "w": "surrender",
+     "f": 1476
+    },
+    {
+     "w": "won",
+     "f": 1493
+    },
+    {
+     "w": "the",
+     "f": 1499
+    },
+    {
+     "w": "god's",
+     "f": 1505
+    },
+    {
+     "w": "eternal",
+     "f": 1513
+    },
+    {
+     "w": "grace.",
+     "f": 1527
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 16,
+   "text": "Subscribe for a new story every day.",
+   "t0": 52.13,
+   "t1": 54.4,
+   "f0": 1564,
+   "f1": 1632,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1564
+    },
+    {
+     "w": "for",
+     "f": 1585
+    },
+    {
+     "w": "a",
+     "f": 1592
+    },
+    {
+     "w": "new",
+     "f": 1594
+    },
+    {
+     "w": "story",
+     "f": 1601
+    },
+    {
+     "w": "every",
+     "f": 1613
+    },
+    {
+     "w": "day.",
+     "f": 1625
+    }
+   ]
+  }
+ ]
+}
