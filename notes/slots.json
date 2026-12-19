@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-18T09:54:30+00:00",
- "date": "2026-12-18",
+ "generated": "2026-12-19T01:46:06+00:00",
+ "date": "2026-12-19",
  "version": 1,
  "about": "Publishing slots chosen from the channels' views by pipeline/tune_slots.py (Maintain, task slots). active = UTC due times the guard uses while this file is under 4 days old; configured = DUE_UTC of the workflow file.",
  "workflows": {
@@ -23,9 +23,13 @@
     {
      "date": "2026-12-18",
      "event": "stays at 11:30 am: the best usable hour of the last 3 days is its own (11 am, median 107.5 views over 2)"
+    },
+    {
+     "date": "2026-12-19",
+     "event": "stays at 11:30 am: only 1 of its own videos in that slot in the last 3 days, nothing to compare 7 am with yet"
     }
    ],
-   "summary": "stays at 11:30 am: the best usable hour of the last 3 days is its own (11 am, median 107.5 views over 2)"
+   "summary": "stays at 11:30 am: only 1 of its own videos in that slot in the last 3 days, nothing to compare 7 am with yet"
   },
   "mythology": {
    "configured": [
@@ -46,9 +50,13 @@
     {
      "date": "2026-12-18",
      "event": "stays at 12:30 pm: no better hour with 2+ videos on 2+ days in the last 3 days"
+    },
+    {
+     "date": "2026-12-19",
+     "event": "stays at 12:30 pm: only 1 of its own videos in that slot in the last 3 days, nothing to compare 3 pm with yet"
     }
    ],
-   "summary": "stays at 12:30 pm: no better hour with 2+ videos on 2+ days in the last 3 days"
+   "summary": "stays at 12:30 pm: only 1 of its own videos in that slot in the last 3 days, nothing to compare 3 pm with yet"
   },
   "nlm": {
    "configured": [
@@ -71,9 +79,13 @@
     {
      "date": "2026-12-18",
      "event": "stays at 7:00 am: 11 am (median 107.5 over 2) does not beat its own median 154.5 by 25 % (and 20 views at least)"
+    },
+    {
+     "date": "2026-12-19",
+     "event": "stays at 7:00 am: the best usable hour of the last 3 days is its own (7 am, median 159.0 views over 2)"
     }
    ],
-   "summary": "stays at 7:00 am: 11 am (median 107.5 over 2) does not beat its own median 154.5 by 25 % (and 20 views at least)"
+   "summary": "stays at 7:00 am: the best usable hour of the last 3 days is its own (7 am, median 159.0 views over 2)"
   },
   "story": {
    "configured": [
@@ -96,9 +108,13 @@
     {
      "date": "2026-12-18",
      "event": "stays at 7:30 am and 3:30 pm: no better hour with 2+ videos on 2+ days in the last 3 days"
+    },
+    {
+     "date": "2026-12-19",
+     "event": "stays at 3:30 pm: the best usable hour of the last 3 days is its own (3 pm, median 967 views over 3)"
     }
    ],
-   "summary": "stays at 7:30 am and 3:30 pm: no better hour with 2+ videos on 2+ days in the last 3 days"
+   "summary": "stays at 3:30 pm: the best usable hour of the last 3 days is its own (3 pm, median 967 views over 3)"
   }
  }
 }
