@@ -139,6 +139,10 @@ def tuned_due(repo, branch, key, token, configured, now):
         phase = st.get('phase', '')
     except (AttributeError, KeyError, TypeError, ValueError, argparse.ArgumentTypeError) as e:
         return configured, f'{SLOTS_FILE} has nothing usable for {key} ({type(e).__name__}) - configured due times apply ({fallback})'
+    if configured and len(active) != len(configured):
+        # the workflow's schedule changed (2 videos a day -> 1) after the file was written: the tuner starts over on its next run
+        return configured, (f'{SLOTS_FILE} has {len(active)} due time(s) for {key}, the workflow {len(configured)} '
+                            f'- configured due times apply ({fallback})')
     if active == configured:
         return active, f'slot tuning ({phase}): on the configured due times {", ".join(active)} UTC'
     return active, (f'slot tuning ({phase}): due at {", ".join(active)} UTC ({", ".join(clock_ist(t) for t in active)} IST) '

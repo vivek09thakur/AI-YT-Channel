@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Is this video already on the channel? Used by the story picker (so the LLM is asked for another subject) and by the
 story workflow (so a run stops before rendering, and again before publishing, instead of posting a repeat). The
-mythology, fact and stickman pickers use the same `similar` through `closest`, and the two Meta AI pickers add a
-semantic second opinion (`same_episode_prompt` / `confirmed_match`) for repeats told in other words.
+mythology, fact and stickman pickers use the same `similar` through `closest`, and the pickers add a semantic second
+opinion (`same_episode_prompt` / `confirmed_match`) for repeats told in other words.
 
-usage: dedupe.py --index site/videos.json [--index site/mythology.json] --slug <slug> [--title "<title>"] [--title "<other title>"]
+usage: dedupe.py --index site/videos.json [--index site/mythology.json] [--lines site/told.txt] --slug <slug>
+                 [--title "<title>"] [--title "<other title>"]
 
-Exit 0 when nothing in the index matches. Exit 1 with a ::error:: line when the slug was published before, or when a
+--lines is a plain list of titles, one per line: notes/told-<group>.txt, every upload on the channel (pipeline/told.py).
+The indexes forget (videos.json drops a story after two weeks) and never held the manual uploads; that file does not.
+
+Exit 0 when nothing matches. Exit 1 with a ::error:: line when the slug was published before, or when a
 given title / topic names a published story: 60 % of the meaningful words shared, or a short title contained in a longer
 published one (the part before a ":" subtitle is compared too, so "Birth of Ganesha" matches "The Birth of Ganesha: ...").
-A missing or unreadable index passes (first video).
+A missing or unreadable index or list passes (first video).
 """
 import argparse, json, re, sys, unicodedata
 from pathlib import Path
@@ -80,8 +84,25 @@ def find_duplicate(used, slug='', *titles):
         for e in used:
             for key in ('title', 'topic'):
                 if e.get(key) and similar(t, e[key]):
-                    return f'"{t}" is too close to "{e[key]}" published on {e.get("date", "?")}'
+                    when = f' published on {e["date"]}' if e.get('date') else ''
+                    return f'"{t}" is too close to "{e[key]}"{when}'
     return ''
+
+
+def told_entries(paths):
+    """Index-shaped entries for the title lists (--lines): every upload on the channel, with no date."""
+    return [{'title': line} for p in paths for line in read_lines(p)]
+
+
+def earlier_lines(used):
+    """Every title and topic of the entries, in their order, each wording once: what a pick is compared with."""
+    seen, out = set(), []
+    for e in used:
+        for key in ('topic', 'title'):
+            v = ' '.join(str(e.get(key) or '').split())
+            if v and v.lower() not in seen:
+                seen.add(v.lower()); out.append(v)
+    return out
 
 
 def closest(topic, earlier):
@@ -127,14 +148,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--index', action='append', required=True,
                     help='index on the videos branch (repeatable: videos.json and mythology.json go to the same channel)')
+    ap.add_argument('--lines', action='append', default=[], metavar='FILE',
+                    help='list of titles already on the channel, one per line (repeatable): notes/told-<group>.txt')
     ap.add_argument('--slug', default='')
     ap.add_argument('--title', action='append', default=[], help='title / topic to compare (repeatable)')
     a = ap.parse_args()
-    used = [e for p in a.index for e in load_index(p)]
+    used = [e for p in a.index for e in load_index(p)] + told_entries(a.lines)
     dup = find_duplicate(used, a.slug, *[t for t in a.title if t.strip()])
     if dup:
         sys.exit(f'::error::already on the channel: {dup}. Pick another subject (or a clearly different title) and run again.')
-    print(f'not published before ({len(used)} videos in the index)')
+    print(f'not published before ({len(used)} videos in the indexes and lists)')
 
 
 if __name__ == '__main__':

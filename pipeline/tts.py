@@ -228,6 +228,8 @@ def main():
     ap.add_argument('--out', default='work')
     ap.add_argument('--mode', default='auto', choices=['auto', 'whole', 'lines'],
                     help='edge engine only: whole = one request for the full script (default, avoids throttling), lines = one request per line')
+    ap.add_argument('--lead-in', type=float, default=LEAD_IN, metavar='SEC',
+                    help=f'silence before the first word (default {LEAD_IN}); a Short that must hook in its first two seconds wants about 0.15')
     a = ap.parse_args()
     out = Path(a.out); (out / 'lines').mkdir(parents=True, exist_ok=True)
     lines = split_script(Path(a.script).read_text(encoding='utf-8-sig'))
@@ -249,7 +251,8 @@ def main():
 
     pcm_parts, t, meta = [], 0.0, []
     silence = lambda sec: b'\x00\x00' * int(sec * SR)
-    pcm_parts.append(silence(LEAD_IN)); t += LEAD_IN
+    lead = max(0.0, a.lead_in)
+    pcm_parts.append(silence(lead)); t += lead
     for i, L in enumerate(lines):
         if whole:
             pcm = whole[i]

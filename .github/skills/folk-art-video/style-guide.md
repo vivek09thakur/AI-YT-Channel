@@ -17,6 +17,7 @@
 - Characters and props slide in from the sides or drop from above. Transitions are slides and wipes.
 - A few frame-by-frame elements (rain, fire, sparks) add variety against the rigged characters.
 - Fixed vertical 9:16 camera with gentle slow zooms. No shaky cam.
+- The renderer crops every shot in on its cast (`engine/folk2d/fit.py`: one zoom per shot, up to 1.5x, never cutting a figure that was in frame; `FOLK_FILL=1` turns it off), so the figures fill the frame when they stand together and stay small when one of them is parked at an edge.
 - Pacing: a new visual every 3-5 seconds.
 
 ## Text

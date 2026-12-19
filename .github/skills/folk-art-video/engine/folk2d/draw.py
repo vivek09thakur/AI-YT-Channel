@@ -6,6 +6,7 @@ Design space is always 1080x1920 (9:16). The OUTPUT frame is chosen by FOLK_ASPE
                world is visible; screen-glued elements (par == 0: titles, borders, buttons) are fitted to the
                frame height instead so nothing designed for the portrait frame falls off the top or bottom.
 Everything is drawn at SS x for anti-aliasing and reduced in finish().
+In the portrait frame every shot is also zoomed in on its cast (folk2d/fit.py sets FIT; FOLK_FILL=1 turns it off).
 """
 import math, os, glob
 import numpy as np
@@ -26,6 +27,13 @@ UZ = OH / H                                        # scale for screen-glued (par
 XPAD = max(0, int((OW / LZ - W) / 2 * 1.25))
 # design-space x range covered by the screen for par == 0 elements
 UX0, UX1 = W / 2 - OW / 2 / UZ, W / 2 + OW / 2 / UZ
+# Portrait fill (folk2d/fit.py). FIT = (k, tx, ty): zoom about the frame centre and shift (output px) applied on top of the
+# story's camera for the shot being drawn, None = as composed. MEASURE = fit's dry pass: nothing is rasterised and the
+# screen box of every main-plane character / animal is collected in FIGURES.
+FIT = None; MEASURE = False; FIGURES = []
+class _NoDraw:
+    def __getattr__(self, name): return lambda *a, **k: None
+_NODRAW = _NoDraw()
 
 # ---------- easing / keyframes ----------
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
@@ -152,11 +160,14 @@ class Canvas:
         self._img = None; self._d = None; self._abox = None
         self.cam = dict(x=W / 2, y=H / 2, zoom=1.0, roll=0.0)
         self.faces = []                                                           # screen-px keep-out boxes round character heads (see mark_face / text)
+        self._fig = None                                                          # MEASURE: running screen box of the figure being drawn
     def _set_img(self, im):
-        self._img = im; self._d = ImageDraw.Draw(im, "RGBA")
+        self._img = im; self._d = _NODRAW if MEASURE else ImageDraw.Draw(im, "RGBA")
     @property
     def img(self):
-        if self._img is None: self._set_img(_memo(_BLANK, (OW * SS, OH * SS), lambda: Image.new("RGBA", (OW * SS, OH * SS), (0, 0, 0, 255)), 1).copy())
+        if self._img is None:
+            if MEASURE: self._set_img(Image.new("RGBA", (4, 4), (0, 0, 0, 255)))
+            else: self._set_img(_memo(_BLANK, (OW * SS, OH * SS), lambda: Image.new("RGBA", (OW * SS, OH * SS), (0, 0, 0, 255)), 1).copy())
         return self._img
     @img.setter
     def img(self, im): self._set_img(im)
@@ -184,12 +195,33 @@ class Canvas:
         if c['roll']:
             r = math.radians(c['roll']); dx, dy = dx * math.cos(r) - dy * math.sin(r), dx * math.sin(r) + dy * math.cos(r)
         k = self.Z(par)
-        return ((OW / 2 + dx * k) * SS, (OH / 2 + dy * k) * SS)
-    def S(self, v, par=1.0): return v * (1 + (self.cam['zoom'] - 1) * par) * SS * self.Z(par)
+        if FIT and par:
+            q = min(par, 1.0); fk = 1 + (FIT[0] - 1) * q; dx = dx * fk + FIT[1] * q; dy = dy * fk + FIT[2] * q
+        px, py = (OW / 2 + dx * k) * SS, (OH / 2 + dy * k) * SS
+        if self._fig is not None: self._reach(px, py, 0)
+        return (px, py)
+    def S(self, v, par=1.0):
+        v = v * (1 + (self.cam['zoom'] - 1) * par) * SS * self.Z(par)
+        return v * (1 + (FIT[0] - 1) * min(par, 1.0)) if FIT and par else v
     def set_cam(self, x=W / 2, y=H / 2, zoom=1.0, roll=0.0): self.cam.update(x=x, y=y, zoom=zoom, roll=roll)
+    def _reach(self, px, py, r):
+        b = self._fig
+        if px - r < b[0]: b[0] = px - r
+        if py - r < b[1]: b[1] = py - r
+        if px + r > b[2]: b[2] = px + r
+        if py + r > b[3]: b[3] = py + r
+    def fig_begin(self, par=1.0):
+        """fit's dry pass: start collecting the screen box of one main-plane figure; True when this call opened it"""
+        if not MEASURE or par < 0.9 or self._fig is not None: return False
+        self._fig = [1e9, 1e9, -1e9, -1e9]; self._figface = None; return True
+    def fig_end(self):
+        b, self._fig = self._fig, None
+        if b and b[2] > b[0] and b[3] > b[1]:                                    # (x0, y0, x1, y1, top of the head box): props and raised arms reach above the last one
+            FIGURES.append((b[0] / SS, b[1] / SS, b[2] / SS, b[3] / SS, (b[1] if self._figface is None else self._figface) / SS))
 
     # ----- background
     def gradient(self, stops):
+        if MEASURE: return
         key = tuple((p, tuple(c)) for p, c in stops)
         if key not in _GRAD:
             ys = np.linspace(0, 1, OH * SS)
@@ -201,16 +233,19 @@ class Canvas:
         else: self.img.paste(_GRAD[key], (0, 0))
     def glow(self, x, y, r, color, alpha=0.8, par=1.0):
         px, py = self.T(x, y, par); pr = max(2, int(self.S(r, par)))
+        if MEASURE: return
         base = _memo(_GLOW_BASE, alpha, lambda: Image.fromarray(_radial(96, lambda d: (255 * alpha * d ** 2).astype(np.uint8))))
         a = _memo(_GLOW, (pr, alpha), lambda: base.resize((2 * pr, 2 * pr), Image.BICUBIC))
         self.img.paste(_solid(a.size, color), (int(px - pr), int(py - pr)), a)
     def shadow(self, x, y, rx, ry, alpha=0.3, color=(24, 12, 34), par=1.0):
         """soft elliptical ground shadow (world coords)"""
         px, py = self.T(x, y, par); a_ = max(2, int(self.S(rx, par))); b_ = max(2, int(self.S(ry, par)))
+        if MEASURE: return
         base = _memo(_GLOW_BASE, ("sh", alpha), lambda: Image.fromarray(_radial(64, lambda d: (255 * alpha * np.sqrt(d)).astype(np.uint8))))
         m = _memo(_SHADOW, (a_, b_, alpha), lambda: base.resize((2 * a_, 2 * b_), Image.BICUBIC), 64)
         self.img.paste(_solid(m.size, color), (int(px - a_), int(py - b_)), m)
     def vignette(self, strength=0.45):
+        if MEASURE: return
         if strength not in _VIG:
             n = 128; yy, xx = np.mgrid[-1:1:n * 1j, -1:1:n * 1j]
             d = np.clip((np.sqrt(xx * xx * 0.8 + yy * yy * 0.6) - 0.55) / 0.9, 0, 1)
@@ -220,7 +255,7 @@ class Canvas:
     def flash(self, a, color=(255, 255, 255)):
         # ImageDraw does not alpha-blend onto an RGBA image (it would overwrite with a translucent white that finish() flattens to pure white)
         a = min(clamp(a), 0.55)                                                                                                            # never a blank white frame; stories tend to ask for ~0.85
-        if a <= 0.01: return
+        if a <= 0.01 or MEASURE: return
         m = _memo(_FLASH, int(255 * a), lambda: Image.new("L", (OW * SS, OH * SS), int(255 * a)), 8)
         self.img.paste(_solid(self.img.size, color), (0, 0), m)
 
@@ -252,6 +287,7 @@ class Canvas:
         self.img.alpha_composite(lay, (x0, y0))
     def ell(self, cx, cy, rx, ry, fill, ol=INK, olw=5, par=1.0):
         x, y = self.T(cx, cy, par); a, b = abs(self.S(rx, par)), abs(self.S(ry, par))
+        if self._fig is not None: self._reach(x, y - b, 0); self._reach(x, y + b, 0); self._reach(x - a, y, 0); self._reach(x + a, y, 0)
         ol, olw = resolve_ol(fill, ol, olw)
         wd = max(1, int(self.S(olw, par))) if ol else 0
         if self._tl(fill) or self._tl(ol): self.alpha_mark(x, y, a + wd, b + wd)
@@ -291,6 +327,7 @@ class Canvas:
         def shape(ra, rb, col):
             (x1, y1), (x2, y2) = self.T(*p1, par), self.T(*p2, par)
             ra, rb = abs(self.S(ra, par)), abs(self.S(rb, par))
+            if self._fig is not None: self._reach(x1, y1, ra); self._reach(x2, y2, rb)
             if self._tl(col): self._mark_pts([(x1, y1), (x2, y2)], max(ra, rb))
             ang = math.atan2(y2 - y1, x2 - x1) + math.pi / 2; nx, ny = math.cos(ang), math.sin(ang)
             self.d.polygon([(x1 + nx * ra, y1 + ny * ra), (x2 + nx * rb, y2 + ny * rb), (x2 - nx * rb, y2 - ny * rb), (x1 - nx * ra, y1 - ny * ra)], fill=col)
@@ -302,6 +339,7 @@ class Canvas:
         tl = self._tl(color)
         for x, y in pts:
             a, b = self.T(x, y, par); rr = abs(self.S(r, par))
+            if self._fig is not None: self._reach(a, b, rr)
             if tl: self.alpha_mark(a, b, rr)
             self.d.ellipse([a - rr, b - rr, a + rr, b + rr], fill=color)
 
@@ -326,7 +364,7 @@ class Canvas:
         return halo
     def _blit_text(self, s, px, py, size_px, fill, ol, olw_px, scale=1.0, alpha=1.0, bold=True, glow=False):
         """draw a text block centred at screen pixel (px, py); sizes already in output pixels * SS"""
-        if not s or size_px < 2: return
+        if not s or size_px < 2 or MEASURE: return
         tkey = (s, size_px, tuple(fill[:3]), tuple(ol[:3]) if ol else None, int(olw_px) if ol else 0, bold)
         tmp = _memo(_TEXT, tkey, lambda: self._text_sprite(s, size_px, fill, ol, olw_px, bold), 64)
         if tmp is None: return
@@ -341,6 +379,7 @@ class Canvas:
         self.alpha_mark(tx + tmp.width / 2, ty + tmp.height / 2, tmp.width / 2, tmp.height / 2)     # paste(tmp, mask=tmp) leaves alpha < 255 on the anti-aliased edges
         self.img.paste(tmp, (tx, ty), tmp)
     def text(self, s, x, y, size, fill=(255, 240, 210), ol=INK, olw=6, scale=1.0, alpha=1.0, par=0.0, bold=True, anchor="mm", glow=True):
+        if MEASURE: return
         k = self.Z(par)
         px, py = self.T(x, y, par)
         ol, olw = resolve_ol(None, ol, olw)          # text keeps a dark edge for legibility, just thinner
@@ -351,6 +390,7 @@ class Canvas:
         """record a keep-out box (world points -> screen px) round a character's head; screen-glued titles (par == 0) move off it"""
         xs, ys = zip(*[self.T(qx, qy, par) for qx, qy in pts])
         self.faces.append((min(xs), min(ys), max(xs), max(ys)))
+        if self._fig is not None: self._figface = min(ys)
     def _dodge_faces(self, s, px, py, size_px, bold):
         """keep a screen-space title off every marked face: nearest clear spot up (sky) or down, a modest shrink counting as extra travel; returns (py, size factor)"""
         f = font(size_px, bold); w = f.getlength(s) + size_px * 0.5; h = size_px * 1.3
@@ -386,7 +426,7 @@ class Canvas:
     def subtitle(self, s, t=1.0, top=150, size=64, maxw=900):
         """Compact, readable caption plate in SCREEN space; prefer 1 line, max 2.
         shorts: plate near the top (top=150 px); landscape: plate anchored above the bottom edge."""
-        if not s: return
+        if not s or MEASURE: return
         s = str(s).strip()
         if ASPECT == "landscape":
             size = int(size * 0.72); maxw = max(maxw, 1500)
@@ -423,6 +463,7 @@ class Canvas:
             self._blit_text(ln, OW / 2 * SS, (y0 + (17 + lh * (i + 0.5)) * sc) * SS, size * SS, (255, 246, 226), (20, 12, 44), 5 * SS * OLW_K, scale=sc, alpha=a)
     def finish(self):
         im = self.img
+        if MEASURE: return im
         if SS > 1:
             # Image.reduce() on RGBA round-trips through premultiplied RGBa (two full-frame converts, ~3x the reduce itself).
             # Premultiplication only matters where alpha < 255; Canvas primitives always write alpha 255, and the world.py

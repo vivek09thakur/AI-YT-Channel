@@ -23,7 +23,7 @@ def tb(e, limit=6):
 try:
     import numpy as np
     import folk2d
-    from folk2d import cast, animals, timeline
+    from folk2d import cast, animals, timeline, fit
     from folk2d.draw import OW, OH
     ENGINE = os.path.dirname(os.path.abspath(folk2d.__file__ if not hasattr(folk2d, '__path__') else list(folk2d.__path__)[0]))
     sys.path.insert(0, os.path.join(ENGINE, 'audio'))
@@ -126,10 +126,12 @@ for n, x, y in shots:
 chars = {n: [] for n, _, _ in shots}
 errors = {}; flat = []; slow = []; mids = {}
 import time
+render = fit.Renderer(S)                                                                    # frames as the renderer draws them: portrait shots zoomed in on their cast
+for _, x, _ in shots: render.fit(x)                                                         # measured up front, so the dry pass does not count as characters drawn below
 for f in sample:
     COUNT['n'] = 0; t0 = time.time()
     try:
-        img = S.render_frame(f)
+        img = render(f)
     except Exception as e:
         key = tb(e).splitlines()[-1][:160]
         errors.setdefault(key, []).append(f); continue
@@ -149,7 +151,7 @@ FINAL['frames'] = len(sample)
 for key, fs in errors.items():
     fs = sorted(fs); problems.append(f'{TAG}render_frame raised at frames {fs[:6]}{"..." if len(fs) > 6 else ""} (shot {shot_of.get(fs[0])!r}): {key}')
     full = None
-    try: S.render_frame(fs[0])
+    try: render(fs[0])
     except Exception as e: full = tb(e)
     if full: problems[-1] += '\n' + full
 if flat: problems.append(f'{TAG}frames {flat[:8]} are nearly blank / single-colour; every frame needs a sky, ground, characters')

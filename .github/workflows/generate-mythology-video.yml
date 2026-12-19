@@ -10,15 +10,32 @@ name: Generate - Mythology video (Meta AI)
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
 # Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
-# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). Scheduled once a day (midday slot by default, between
-# the two folk-art stories; the Maintain workflow's slot tuning may move the due time, see the schedule below): the
-# make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
-# branch, guided by the audience notes the Maintain workflow writes (notes/story.md).
+# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). PAUSED since 19 Dec, see the note under `on:`; by hand
+# it still runs: the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
+# branch nor among the channel's own titles (notes/told-story.txt), guided by the audience notes the Maintain workflow
+# writes (notes/story.md).
 #
 # Rough timing on ubuntu-latest: install 2 min, plan 1 min, 10-15 paintings 6-10 min, voice 1 min, render 2-4 min
 # (plates are pre-sized once with Pillow, so ffmpeg only rotates and overlays; 3 scenes render in parallel).
 
 on:
+  # PAUSED: no schedule and a daily target of 0 (env below), so neither GitHub's cron nor the dashboard's /api/trigger
+  # (`paused` in dashboard/src/lib/model.ts) makes a mythology short. On the story channel these shorts had a median of
+  # 13 views over 14 uploads against 284 for the folk-art stories, five of them retold a story the folk-art workflow
+  # had posted within the week, and three uploads a day did not keep the channel's Shorts-feed reach (about 1,000
+  # views a Short from 11 to 16 Dec, 7 to 136 on 18 and 19 Dec). The channel now gets one folk-art Short a day. A run
+  # started by hand still makes and uploads one. To bring the daily short back: restore the schedule block below, set
+  # DAILY_TARGET to '1' and drop `paused` in model.ts.
+  # schedule:
+  #   # One mythology short a day, due 12:30 pm IST by default. The due time is tuned from the channel's views: the daily
+  #   # slots task of the Maintain workflow (pipeline/tune_slots.py) may move it to the hour that did best in the last
+  #   # 3 days, keeps the move when it worked and comes back to DUE_UTC when it did not (notes/slots.json on the videos
+  #   # branch; the guard reads it). So the crons tick every 30 minutes from 6:52 am to 9:22 pm IST and the guard job
+  #   # lets a tick work only once the due time has passed and while today's video is still missing. Cron times are UTC
+  #   # (IST minus 5:30), on :22 / :52 so the pushes stay clear of the story slots (:17 / :47) and the NotebookLM short
+  #   # (:07 / :37). The dashboard's /api/trigger starts the same run every 15 min from the due time on, when this cron
+  #   # does not.
+  #   - cron: '22,52 1-15 * * *'   # 6:52 am ... 9:22 pm IST, every 30 min; a tick before the due time does nothing
   workflow_dispatch:
     inputs:
       topic:
@@ -48,18 +65,6 @@ on:
         required: false
         type: boolean
         default: false
-  schedule:
-    # One mythology short a day, due 12:30 pm IST by default: the story channel's midday upload, between the 7:30 am and
-    # 3:30 pm folk-art Shorts. It used to be the 7 pm third upload: every Meta AI short posted after 4:30 pm IST (6 of 6,
-    # 11-15 Dec) stayed under 20 views while the ones posted 12:30-3:50 pm (4 of 4) got 340-980, so the slot moved to
-    # midday on 18 Dec. Since 19 Dec the due time is tuned from the channel's views: the daily slots task of the Maintain
-    # workflow (pipeline/tune_slots.py) may move it to the hour that did best in the last 3 days, keeps the move when it
-    # worked and comes back to DUE_UTC when it did not (notes/slots.json on the videos branch; the guard reads it). So
-    # the crons tick every 30 minutes from 6:52 am to 9:22 pm IST and the guard job lets a tick work only once the due
-    # time has passed and while today's video is still missing. Cron times are UTC (IST minus 5:30), on :22 / :52 so
-    # the pushes stay clear of the story slots (:17 / :47) and the NotebookLM short (:07 / :37). The dashboard's
-    # /api/trigger starts the same run every 15 min from the due time on, when this cron does not.
-    - cron: '22,52 1-15 * * *'   # 6:52 am ... 9:22 pm IST, every 30 min; a tick before the due time does nothing
 
 concurrency:
   group: mythology-video
@@ -72,8 +77,8 @@ permissions:
 
 env:
   PYTHONUNBUFFERED: '1'
-  DAILY_TARGET: '1'   # scheduled videos per day (guard job)
-  DUE_UTC: '07:00'   # configured due time (12:30 pm IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
+  DAILY_TARGET: '0'   # scheduled videos per day (guard job); 0 = paused, an auto=true run does nothing (1 = one a day)
+  DUE_UTC: '07:00'   # configured due time (12:30 pm IST) for when it is scheduled again; the slot tuning in notes/slots.json may move it (guard job, --slots)
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 
@@ -215,13 +220,14 @@ jobs:
       - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
 
-      - name: Stories already told (videos.json + mythology.json on the videos branch)
+      - name: Stories already told (videos.json + mythology.json on the videos branch, the channel's own titles)
         run: |
-          for f in videos.json mythology.json; do
-            curl -fsSL -o "$f" -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+          for f in videos.json mythology.json notes/told-story.txt; do
+            curl -fsSL -o "$(basename "$f")" -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
               "https://api.github.com/repos/${{ github.repository }}/contents/$f?ref=videos" || echo "no $f yet"
           done
-          # one line per earlier topic and title, newest first: the picker rejects a near repeat of any of them
+          # one line per earlier topic and title, newest first, then every title on the channel itself (the indexes
+          # forget after two weeks and never held the manual uploads): the picker rejects a near repeat of any of them
           python - <<'EOF'
           import json, os
           rows = []
@@ -229,14 +235,14 @@ jobs:
               if os.path.isfile(f):
                   rows += [e for e in json.load(open(f, encoding='utf-8')) if isinstance(e, dict)]
           rows.sort(key=lambda e: str(e.get('date') or ''), reverse=True)
+          told = open('told-story.txt', encoding='utf-8').read().splitlines() if os.path.isfile('told-story.txt') else []
           seen, lines = set(), []
-          for e in rows:
-              for k in ('topic', 'title'):
-                  v = ' '.join(str(e.get(k) or '').split())
-                  if v and v.lower() not in seen:
-                      seen.add(v.lower()); lines.append(v)
+          for v in [e.get(k) for e in rows for k in ('topic', 'title')] + told:
+              v = ' '.join(str(v or '').split())
+              if v and v.lower() not in seen:
+                  seen.add(v.lower()); lines.append(v)
           open('avoid.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
-          print(f'{len(rows)} earlier stories, {len(lines)} lines')
+          print(f'{len(rows)} earlier stories, {len(told)} titles on the channel, {len(lines)} lines')
           EOF
           # audience notes from the Maintain workflow (what worked on this channel lately); absent until its first run
           curl -fsSL -o feedback.md -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \

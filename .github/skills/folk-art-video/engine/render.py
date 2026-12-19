@@ -2,7 +2,7 @@
 """render.py frames "0-1799" [--story story.py] [--out frames] [--workers N]   (RESUME=1 skips frames that exist)
    render.py stills "10,90,200" [--out stills]                                (quick look at single frames)
 
-Aspect comes from the FOLK_ASPECT env var (shorts | landscape), supersampling from FOLK_SS.
+Aspect comes from the FOLK_ASPECT env var (shorts | landscape), supersampling from FOLK_SS, the portrait fill from FOLK_FILL.
 A frame whose render raises is NOT fatal: the error is logged, the frame is re-drawn as the nearest earlier
 good frame (or a plain dark frame) and the run continues; the error list is written to <out>/render_errors.json.
 Set FOLK_STRICT=1 to make any frame error fatal (the pipeline's check step does this).
@@ -24,7 +24,7 @@ def parse(s):
         if "-" in part: a, b = part.split("-"); out += list(range(int(a), int(b) + 1))
         else: out.append(int(part))
     return out
-_S = None; _OUT = "frames"; _STORY = "story.py"; _STRICT = os.environ.get("FOLK_STRICT") == "1"
+_S = None; _R = None; _OUT = "frames"; _STORY = "story.py"; _STRICT = os.environ.get("FOLK_STRICT") == "1"
 def _init(story, out):
     global _STORY, _OUT
     _STORY, _OUT = story, out
@@ -39,12 +39,14 @@ def _fallback(f, err):
     from folk2d.draw import OW, OH
     return Image.new("RGB", (OW, OH), (16, 10, 30))
 def work(f):
-    global _S
-    if _S is None: _S = load(_STORY)
+    global _S, _R
+    if _S is None:
+        from folk2d.fit import Renderer
+        _S = load(_STORY); _R = Renderer(_S)          # portrait: each shot zoomed in on its cast (folk2d/fit.py)
     p = os.path.join(_OUT, f"f{f:04d}.jpg")
     if os.environ.get("RESUME") and os.path.exists(p): return (f, None)
     try:
-        img = _S.render_frame(f)
+        img = _R(f)
         img.save(p, quality=93); return (f, None)
     except Exception as e:
         err = f"frame {f}: {type(e).__name__}: {e}\n{traceback.format_exc(limit=3)}"

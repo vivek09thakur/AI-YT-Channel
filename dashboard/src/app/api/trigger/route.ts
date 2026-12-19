@@ -66,7 +66,7 @@ async function handle(req: NextRequest) {
       if (only && def.id !== only) continue;
       const times = effectiveTimes(def, slotsFile, now);
       const tag = { dry, due: times.due, tuned: times.tuned };
-      if (!def.trigger) {
+      if (!def.trigger || def.paused) {
         results.push({ ...decide(def, times, { nowIST: ist, publishedToday: 0 }), ...tag });
         continue;
       }

@@ -37,10 +37,9 @@ class CronAndWorkflowFiles(unittest.TestCase):
 
     def test_real_workflows(self):
         specs = {s['id']: s for s in ts.load_specs(ROOT / '.github' / 'workflows')}
-        self.assertEqual(set(specs), {'story', 'mythology', 'fact', 'nlm'}, 'stickman has its crons commented out, so it is not tuned')
-        self.assertEqual(specs['story']['configured'], ['02:00', '10:00'])
-        self.assertEqual((specs['story']['group'], specs['story']['target'], specs['story']['index']), ('story', 2, 'videos.json'))
-        self.assertEqual((specs['mythology']['configured'], specs['mythology']['group']), (['07:00'], 'story'))
+        self.assertEqual(set(specs), {'story', 'fact', 'nlm'}, 'stickman and mythology are paused (crons commented out), so they are not tuned')
+        self.assertEqual(specs['story']['configured'], ['10:00'])
+        self.assertEqual((specs['story']['group'], specs['story']['target'], specs['story']['index']), ('story', 1, 'videos.json'))
         self.assertEqual((specs['nlm']['configured'], specs['nlm']['group']), (['01:30', '09:30'], 'nlm'))
         self.assertEqual((specs['fact']['configured'], specs['fact']['group'], specs['fact']['index']), (['06:00'], 'nlm', 'explainer.json'))
         for s in specs.values():

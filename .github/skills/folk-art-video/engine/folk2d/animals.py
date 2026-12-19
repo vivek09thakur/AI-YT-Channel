@@ -116,7 +116,9 @@ def draw_animal(c, kind, x, y, s=1.0, f=0, flip=False, par=1.0, col=None):
     r = _Rig(c, x, y, s, -1 if flip else 1, par)
     sw = math.sin(f * 0.15); flap = math.sin(f * 0.35)
     if col is not None: col = tuple(col)
+    fig = c.fig_begin(par) if hasattr(c, 'fig_begin') else False
     globals()["_" + k](r, col, f, sw, flap)
+    if fig: c.fig_end()
 
 # ============================================================ quadrupeds ============================================================
 def _elephant(r, col, f, sw, flap):

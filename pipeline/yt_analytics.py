@@ -90,19 +90,24 @@ def mmss(sec):
 
 
 def channel_videos(token, max_videos):
-    """Per video: id, title, published (date), seconds, public views / likes / comments."""
+    """Per video: id, title, published (date), seconds, public views / likes / comments, for the latest max_videos
+    uploads; `titles` is the title of every upload on the channel, newest first (pipeline/told.py)."""
     ch = get(f'{DATA}/channels', token, {'part': 'snippet,contentDetails,statistics', 'mine': 'true'})['items']
     if not ch:
         raise ApiError('no channel for this token')
     ch = ch[0]
     uploads = ch['contentDetails']['relatedPlaylists']['uploads']
-    ids, page = [], None
-    while len(ids) < max_videos:
-        p = {'part': 'contentDetails', 'playlistId': uploads, 'maxResults': 50}
+    ids, titles, page = [], [], None
+    for _ in range(40):  # 2000 uploads: one quota unit a page
+        p = {'part': 'snippet,contentDetails', 'playlistId': uploads, 'maxResults': 50}
         if page:
             p['pageToken'] = page
         r = get(f'{DATA}/playlistItems', token, p)
-        ids += [i['contentDetails']['videoId'] for i in r.get('items', [])]
+        for i in r.get('items', []):
+            ids.append(i['contentDetails']['videoId'])
+            title = str((i.get('snippet') or {}).get('title') or '').strip()
+            if title and title not in ('Private video', 'Deleted video'):
+                titles.append(title)
         page = r.get('nextPageToken')
         if not page:
             break
@@ -117,7 +122,7 @@ def channel_videos(token, max_videos):
                            'seconds': iso_seconds(v['contentDetails']['duration']), 'public_views': int(st.get('viewCount', 0)),
                            'public_likes': int(st.get('likeCount', 0)), 'public_comments': int(st.get('commentCount', 0))})
     return {'channel': ch['snippet']['title'], 'channel_id': ch['id'], 'subscribers': int(ch['statistics'].get('subscriberCount', 0)),
-            'total_views': int(ch['statistics'].get('viewCount', 0)), 'videos': videos}
+            'total_views': int(ch['statistics'].get('viewCount', 0)), 'videos': videos, 'titles': titles}
 
 
 def query(token, start, end, **params):

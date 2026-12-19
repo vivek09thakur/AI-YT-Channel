@@ -28,16 +28,20 @@ export type WorkflowDef = {
   /** Skipped by the schedule and the trigger while no configured upload account is tagged for this group; lifts itself
    * once one exists. Shown as paused on the dashboard and left out of the daily totals until then. Manual runs still work. */
   pausedUntilAccount?: boolean;
+  /** Switched off by decision: the workflow file has no schedule and a daily target of 0, the trigger never starts it,
+   * the dashboard shows it paused with this sentence and leaves it out of the daily totals. Manual runs still work. */
+  paused?: string;
 };
 
-// Two videos a day per guarded workflow, due in the morning (7 to 8 am IST) and the afternoon (3 to 4 pm IST), 30 minutes
-// apart so their runs and their pushes to the videos branch do not pile up; the two Meta AI workflows add one video each
-// (fact due 11:30 am, mythology 12:30 pm IST). These are the configured times. Since 19 Dec the Maintain workflow's slot
+// The fact channel gets two NotebookLM Shorts a day, due in the morning (7 am IST) and the afternoon (3 pm IST), and a
+// Meta AI fact video at 11:30 am. The story channel gets ONE folk-art Short a day, due 3:30 pm IST: until 19 Dec it had
+// two of them plus a Meta AI mythology short at 12:30 pm, and three uploads a day did not hold the channel's
+// Shorts-feed reach (about 1,000 views a Short from 11 to 16 Dec, 7 to 136 on 18 and 19 Dec), so the mythology
+// workflow is paused. These are the configured times. Since 19 Dec the Maintain workflow's slot
 // tuning (pipeline/tune_slots.py) may move a due time to the hour the channel's videos did best in and move it back when
 // that did not work; lib/slots.ts reads its notes/slots.json and gives the trigger and the board the times in force. The
 // crons of every workflow tick every 30 minutes from about 6:40 am to 9:20 pm IST on its own minutes, so any chosen hour
-// is covered; the guard job lets a tick work only once the due time has passed. Mythology moved from 7 pm on 18 Dec:
-// evening uploads, the channel's third of the day, got no Shorts-feed distribution (under 20 views) while midday ones did.
+// is covered; the guard job lets a tick work only once the due time has passed.
 export const WORKFLOWS: WorkflowDef[] = [
   {
     id: "nlm",
@@ -64,9 +68,9 @@ export const WORKFLOWS: WorkflowDef[] = [
     subtitle: "Folk-art narrated Short",
     file: "generate-story-video.yml",
     index: "videos.json",
-    dueIST: ["07:30", "15:30"],
+    dueIST: ["15:30"],
     tickMinutes: [17, 47],
-    target: 2,
+    target: 1,
     video: "shorts.mp4",
     needs: "one LLM key",
     trigger: true,
@@ -102,6 +106,9 @@ export const WORKFLOWS: WorkflowDef[] = [
     video: "final.mp4",
     needs: "Meta AI cookies",
     trigger: true,
+    // Its schedule is commented out and DAILY_TARGET is '0' in .github/workflows/generate-mythology-video.yml; to bring it
+    // back, restore both there and remove this line.
+    paused: "Paused since 19 Dec: the story channel posts one folk-art Short a day (these shorts had a median of 13 views and retold stories the folk-art workflow had just posted)",
   },
   {
     id: "stickman",

@@ -28,6 +28,11 @@ name: Maintain - Notes, analytics, cleanup
 #   4,000 h; from 1 Feb 2027 1,000 + 20M or 8,000 h). It is in the run summary and, from the notes and slots tasks,
 #   in notes/meter.json on the videos branch, which the dashboard shows on the YouTube account tiles.
 #
+# The notes and slots tasks also write notes/told-<group>.txt (pipeline/told.py): the title of every upload on the
+#   group's channels, newest first. The indexes on this branch forget a folk-art story after two weeks (cleanup below)
+#   and never held manual uploads, so the story picker and its dedupe steps read this list too and a story that is on
+#   the channel is not told again.
+#
 # slots (daily 4:23 am IST, or by hand): tunes WHEN each generation workflow publishes (pipeline/tune_slots.py). Per
 #   workflow it watches the last 3 days of its channels' uploads, and when some hour of the day drew clearly more views
 #   than the configured due time (DUE_UTC in the generate workflow) it moves the due time there for a trial of 3 days;
@@ -198,6 +203,10 @@ jobs:
           ls site/*.json 2>/dev/null || echo "no indexes yet"
           if [ -d site/notes ]; then echo "previous notes:"; ls -la site/notes; else echo "first run: no previous notes"; fi
 
+      - name: Titles already on the channels (notes/told-<group>.txt, what the topic pickers must not tell again)
+        if: env.NOTES == 'true' || env.SLOTS == 'true'
+        run: python pipeline/told.py --analytics analytics --out notes
+
       - name: Write the audience notes
         if: env.NOTES == 'true'
         run: |
@@ -235,6 +244,7 @@ jobs:
           if [ "$NOTES" = true ]; then what="audience feedback"; fi
           if [ "$SLOTS" = true ]; then what="${what:+$what, }publishing slots"; fi
           if [ -f notes/meter.json ]; then what="${what:+$what, }monetization meter"; fi
+          if ls notes/told-*.txt >/dev/null 2>&1; then what="${what:+$what, }channel titles"; fi
           git commit -q -m "notes: $what $(date -u +%F)"
           # a generation workflow may publish to the videos branch at the same time
           ok=0
