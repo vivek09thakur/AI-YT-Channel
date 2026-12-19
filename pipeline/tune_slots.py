@@ -9,9 +9,7 @@ The loop, per workflow (the ones whose guard line carries --slots <id>):
           too; at least 20 hours old so the counts had time) is bucketed by the IST hour it went live. The best hour wins
           a trial when it beats the slot's own median by 25 % or more and is backed by 2+ videos on 2+ days, lies inside
           the workflow's cron range, is 30 min clear of every other workflow's slot and 2 h clear of the workflow's own
-          other slot, leaves 30 min before the workflow's latest start (LAST_START_UTC, the guard's --not-after: the
-          story channel's uploads after 4:30 pm IST were never shown), and is not cooling down from a failed trial.
-          The workflow's due time nearest to that hour moves.
+          other slot, and is not cooling down from a failed trial. The workflow's due time nearest to that hour moves.
   trial   After 3 days the workflow's own videos published in the new slot (the 3 hours after the due time) are compared
           with the median the old slot had (the reference). Worked (median >= reference and > 0): the slot stays and the
           watch starts again from there. Did not work, or fewer than 2 videos in 6 days: back to the configured DUE_UTC
@@ -45,7 +43,6 @@ MIN_AGE_H = 20          # a video counts once it is this old (the views had a da
 SLOT_HOURS = 3          # a video published within this many hours after a due time belongs to that slot
 SPACING_MIN = 30        # a slot stays this far from every other workflow's slot ...
 OWN_SPACING_MIN = 120   # ... and this far from the workflow's own other slot
-LATEST_MARGIN_MIN = 30  # ... and this far before the workflow's latest start (LAST_START_UTC), so one retry still fits
 HISTORY_KEEP = 30
 
 
@@ -112,23 +109,21 @@ def cron_ticks(expr):
 
 
 def parse_workflow(path):
-    """{id, file, index, group, configured (UTC HH:MM list), target, ticks, last} for a workflow whose guard carries
-    --slots, None for every other file. last = LAST_START_UTC in minutes (the guard's --not-after) or None."""
+    """{id, file, index, group, configured (UTC HH:MM list), target, ticks} for a workflow whose guard carries --slots,
+    None for every other file."""
     text = Path(path).read_text(encoding='utf-8', errors='replace')
     guard = re.search(r'published_today\.py[^\n]*--index\s+(\S+)[^\n]*--slots\s+([A-Za-z0-9_-]+)', text)
     due = re.search(r"^\s+DUE_UTC:\s*'([^']*)'", text, re.M)
     if not guard or not due:
         return None
     target = re.search(r"^\s+DAILY_TARGET:\s*'(\d+)'", text, re.M)
-    last = re.search(r"^\s+LAST_START_UTC:\s*'(\d{1,2}:\d{2})'", text, re.M)
     group = re.search(r'uses:\s*\./\.github/workflows/upload-video\.yml[^\n]*\n(?:[ \t]+\S[^\n]*\n)*?[ \t]+group:[ \t]*([A-Za-z0-9_-]+)', text)
     ticks = set()
     for m in re.finditer(r"^\s+-\s+cron:\s*'([^']+)'", text, re.M):   # commented-out crons do not match (the # comes first)
         ticks |= cron_ticks(m.group(1))
     configured = sorted(to_hhmm(to_min(t)) for t in due.group(1).replace(',', ' ').split())
     return {'id': guard.group(2), 'file': Path(path).name, 'index': guard.group(1), 'group': (group.group(1) if group else '').lower(),
-            'configured': configured, 'target': int(target.group(1)) if target else len(configured), 'ticks': ticks,
-            'last': to_min(last.group(1)) if last else None}
+            'configured': configured, 'target': int(target.group(1)) if target else len(configured), 'ticks': ticks}
 
 
 def load_specs(workflows_dir):
@@ -246,9 +241,6 @@ def choose(spec, st, rows, today, others):
             reasons.append(f'{hour_ist(hour)} cooling down until {cooldown[hour]}')
             continue
         new_due = ist_to_utc(hour * 60)
-        if spec.get('last') is not None and new_due + LATEST_MARGIN_MIN > spec['last']:
-            reasons.append(f'{hour_ist(hour)} is too close to the workflow\'s latest start ({clock_ist(spec["last"])})')
-            continue
         if not covered(spec, new_due):
             reasons.append(f'{hour_ist(hour)} has no cron slot')
             continue

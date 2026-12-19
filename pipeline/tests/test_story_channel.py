@@ -1,7 +1,6 @@
 """The story channel's rules: the hook and length of a picked story, never retelling what is on the channel
-(pipeline/folk/pick_story.py, pipeline/dedupe.py, pipeline/told.py), the guard's latest start and its reading of
-notes/slots.json after a schedule change (pipeline/published_today.py) and the portrait fill of the folk-art engine
-(folk2d/fit.py).
+(pipeline/folk/pick_story.py, pipeline/dedupe.py, pipeline/told.py), the guard's reading of notes/slots.json after
+a schedule change (pipeline/published_today.py) and the portrait fill of the folk-art engine (folk2d/fit.py).
 
     .venv\\Scripts\\python -m unittest pipeline.tests.test_story_channel -v     (from the repository root)
 """
@@ -86,11 +85,6 @@ class NeverTwice(unittest.TestCase):
 
 
 class Guard(unittest.TestCase):
-    def test_no_start_after_the_latest_start(self):
-        self.assertEqual(pt.past_latest_start('10:30', '10:17'), '')
-        self.assertIn('latest start', pt.past_latest_start('10:30', '10:47'))
-        self.assertEqual(pt.past_latest_start('', '15:47'), '', 'a workflow without --not-after has no limit')
-
     def test_slots_file_written_for_other_due_times_is_ignored(self):
         now = datetime(2026, 12, 20, 3, 0, tzinfo=timezone.utc)
         doc = {'generated': '2026-12-19T22:53:00+00:00', 'workflows': {'story': {'active': ['02:00', '10:00'], 'phase': 'watch'}}}

@@ -65,13 +65,10 @@ function activeIst(def: WorkflowDef, file: SlotsFile | null, now: Date): string[
   return active.map(utcToIst).sort();
 }
 
-/** One [from, to) range per due time: WINDOW_MIN long, cut short by the next due time, by the workflow's latest start
- *  (`lastStartIST`, the guard's --not-after) and by the end of the day. */
-export function windowsFor(due: string[], lastStart: string = DAY_END_IST): [string, string][] {
-  const stop = Math.min(toMin(lastStart), toMin(DAY_END_IST));
+export function windowsFor(due: string[]): [string, string][] {
   return due.map((d, i) => {
     const next = i + 1 < due.length ? toMin(due[i + 1]) : Infinity;
-    const end = Math.max(toMin(d), Math.min(toMin(d) + WINDOW_MIN, next, stop));
+    const end = Math.max(toMin(d), Math.min(toMin(d) + WINDOW_MIN, next, toMin(DAY_END_IST)));
     return [d, toClock(end)];
   });
 }
@@ -85,7 +82,7 @@ export function ticksIst(tickMinutes: number[]): string[] {
 export function effectiveTimes(def: WorkflowDef, file: SlotsFile | null, now: Date = new Date()): Times {
   const active = activeIst(def, file, now);
   const due = active ?? def.dueIST;
-  const windows = windowsFor(due, def.lastStartIST);
+  const windows = windowsFor(due);
   const inside = (t: string) => windows.some(([a, b]) => t >= a && t < b);
   const summary = file?.workflows?.[def.id]?.summary;
   return {

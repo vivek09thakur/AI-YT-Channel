@@ -18,8 +18,6 @@ export type WorkflowDef = {
   index: string;
   /** Configured IST due times (DUE_UTC of the workflow file). The ones in force today come from lib/slots.ts. */
   dueIST: string[];
-  /** IST time after which no run is started, whatever is due (LAST_START_UTC of the workflow file, the guard's --not-after). Default: the end of the day in lib/slots.ts. */
-  lastStartIST?: string;
   /** Minutes past the hour of its cron ticks (UTC hours 1 to 15, every 30 min); each workflow has its own so the pushes stay apart. */
   tickMinutes: number[];
   target: number;
@@ -35,10 +33,9 @@ export type WorkflowDef = {
   paused?: string;
 };
 
-// Two videos a day per guarded workflow, due in the morning (7 to 8 am IST) and the afternoon (3 to 4 pm IST); the Meta
-// AI fact video adds one at 11:30 am on the fact channel. The story's afternoon slot shares 3:00 pm with the NotebookLM
-// short of the other channel (own concurrency groups, and every push to the videos branch retries). The story channel's
-// third upload, the Meta AI mythology short at 12:30 pm, is paused
+// Two videos a day per guarded workflow, due in the morning (7 to 8 am IST) and the afternoon (3 to 4 pm IST), 30 minutes
+// apart so their runs and their pushes to the videos branch do not pile up; the Meta AI fact video adds one at
+// 11:30 am on the fact channel. The story channel's third upload, the Meta AI mythology short at 12:30 pm, is paused
 // since 19 Dec: three uploads a day did not hold the channel's Shorts-feed reach (about 1,000 views a Short from 11 to
 // 16 Dec, 7 to 136 on 18 and 19 Dec). These are the configured times. Since 19 Dec the Maintain workflow's slot
 // tuning (pipeline/tune_slots.py) may move a due time to the hour the channel's videos did best in and move it back when
@@ -71,11 +68,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     subtitle: "Folk-art narrated Short",
     file: "generate-story-video.yml",
     index: "videos.json",
-    // From the channel's own uploads (20 Dec): the hour made no difference before 4:30 pm IST (15 of 15 Shorts with 300+
-    // views in the week of 11 to 17 Dec) and nothing published after it was shown (0 of 7). A run needs 21 to 60 minutes
-    // from the due time to the upload, so the afternoon story is due at 3:00 pm and no run starts after 4:00 pm.
-    dueIST: ["07:30", "15:00"],
-    lastStartIST: "16:00",
+    dueIST: ["07:30", "15:30"],
     tickMinutes: [17, 47],
     target: 2,
     video: "shorts.mp4",
