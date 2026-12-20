@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """make_video.py --topic "..." [--format landscape|short] [--out DIR] [--voice en-US-ChristopherNeural] [--fps 30] [--fresh]
-              [--avoid avoid.txt] [--index explainer.json] [--genre auto|science|pokemon|ben10|mcu] [--feedback feedback.md]
+              [--avoid avoid.txt] [--index explainer.json] [--genre auto|science|fandom|pokemon|ben10|mcu] [--feedback feedback.md]
 
 Kurzgesagt-style explainer video, free end to end, 60-75 s (the channel's breakout Shorts, 900-1150 views, are 60-75 s
 physics "Why ..." explainers; 80 s+ ones got a median 38). Runs the phases of the vendored video-skill
@@ -13,7 +13,8 @@ data-enter / data-at / data-loop attributes, screenshotted frame by frame with P
 Without --topic Meta AI picks one. Two lanes, read from the newest entries of --index (explainer.json on the videos
 branch): science (physics and everyday mechanics first) most of the time, and pop culture (Pokemon, Ben 10 or the MCU,
 rotating so the same franchise is not repeated) at most one video in four, only when the three newest entries are all
-science; --genre forces a lane. The genre goes into meta.json for the index and the hashtags.
+science; --genre forces a lane. --genre fandom makes every pick a pop-culture one (the lane of the video's own Instagram
+page, see FANDOM_WEIGHT). The genre goes into meta.json for the index and the hashtags.
 
 Outputs in --out: final.mp4, thumb.jpg, meta.json (title / description / hashtags for upload-video.yml) + the design package.
 Phase outputs are cached as JSON in the output folder; --fresh redoes the LLM phases. --feedback is the audience-notes
@@ -50,6 +51,11 @@ POP = {
 POP_COMMON = ('Only what the official games, films, series or guides actually show or say: no leaks, rumours or fan theories, '
               'nothing released in the last six months, nothing that only matters as a spoiler.')
 POP_EVERY = 4  # pop culture at most one video in four: only when the newest POP_EVERY - 1 index entries are all science
+# The fandom lane (--genre fandom): every video a franchise one. It is what the video's own Instagram page gets, because
+# on Instagram that is what was watched: of the fact channel's 40 reels up to 18 Dec the 4 fandom ones had a median of
+# 35 likes (Ben 10 80 and 56, Pokemon 14, MCU 1) against 2 for the 36 science ones, almost half of all likes. The weights
+# follow those numbers; the franchise that went out last is left out, so no two days in a row are the same.
+FANDOM_WEIGHT = {'ben10': 3, 'pokemon': 2, 'mcu': 1}
 
 # canvas presets; the SVG prompts, the caption box and the renderer all read from FMT
 FORMATS = {
@@ -695,6 +701,13 @@ def next_genre(entries, rnd=random):
     return rnd.choice([g for g in POP if g != last_pop])
 
 
+def next_fandom(entries, rnd=random):
+    """The franchise of the next video in the fandom lane: any but the one that went out last, by FANDOM_WEIGHT."""
+    last_pop = next((g for g in (str(e.get('genre', '')).lower() for e in entries if isinstance(e, dict)) if g in POP), None)
+    pool = [g for g in POP if g != last_pop]
+    return rnd.choices(pool, weights=[FANDOM_WEIGHT.get(g, 1) for g in pool])[0]
+
+
 def pick_topic(avoid, notes='', genre='science'):
     """Ask Meta AI for a fresh curiosity question when no --topic was given. `avoid` = titles/topics already made."""
     print(f'Phase 1: picking a topic ({genre})', flush=True)
@@ -741,8 +754,9 @@ def main():
     ap.add_argument('--topic', default='', help='the question to explain; empty = Meta AI picks one (see --avoid, --genre)')
     ap.add_argument('--avoid', default=None, help='text file, one earlier title/topic per line, not to be picked again')
     ap.add_argument('--index', default=None, help='explainer.json from the videos branch (newest first); decides the lane when --genre is auto')
-    ap.add_argument('--genre', choices=['auto', 'science', *POP], default='auto',
-                    help='lane for the automatic pick: auto = alternate science and pop culture by the index (default)')
+    ap.add_argument('--genre', choices=['auto', 'science', 'fandom', *POP], default='auto',
+                    help='lane for the automatic pick: auto = alternate science and pop culture by the index (default), '
+                         'fandom = a franchise every time (Ben 10, Pokemon, MCU by what did best on Instagram)')
     ap.add_argument('--feedback', default='', help='audience-notes file from the Maintain workflow (notes/nlm.md)')
     ap.add_argument('--out', default=None)
     ap.add_argument('--voice', default='en-US-ChristopherNeural')
@@ -756,18 +770,20 @@ def main():
     genre = a.genre
     if not a.topic.strip():
         avoid = dedupe.read_lines(a.avoid)
-        if genre == 'auto':
+        if genre in ('auto', 'fandom'):
             entries = []
             if a.index and Path(a.index).is_file():
                 try:
                     entries = json.loads(Path(a.index).read_text(encoding='utf-8'))
                 except ValueError:
                     pass
-            genre = next_genre(entries if isinstance(entries, list) else [])
+            entries = entries if isinstance(entries, list) else []
+            lane = genre
+            genre = next_fandom(entries) if lane == 'fandom' else next_genre(entries)
             newest = next((e.get('genre') or 'science' for e in entries if isinstance(e, dict)), 'none')
-            print(f'  lane: {genre} (newest published: {newest})', flush=True)
+            print(f'  lane: {genre} ({lane}; newest published: {newest})', flush=True)
         a.topic = pick_topic(avoid, notes, genre)
-    elif genre == 'auto':
+    elif genre in ('auto', 'fandom'):
         genre = 'custom'
     slug = re.sub(r'[^a-z0-9]+', '-', a.topic.lower()).strip('-')[:50] + ('-short' if a.format == 'short' else '')
     out = Path(a.out) if a.out else Path('explainer-out') / slug

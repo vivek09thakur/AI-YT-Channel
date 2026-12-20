@@ -42,6 +42,38 @@ class Lane(unittest.TestCase):
         self.assertEqual(pop, 100)
 
 
+class FandomLane(unittest.TestCase):
+    """pipeline/explainer/make_video.py --genre fandom: the lane of the fact video's own Instagram page."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / 'pipeline' / 'explainer'))
+        import make_video
+        cls.mv = make_video
+
+    def test_always_a_franchise_never_the_last_one(self):
+        rnd, history = random.Random(3), used('science', 'physics')
+        for _ in range(200):
+            g = self.mv.next_fandom(history, rnd)
+            self.assertIn(g, self.mv.POP)
+            self.assertNotEqual(g, next((e['genre'] for e in history if e['genre'] in self.mv.POP), None))
+            history.insert(0, {'genre': g})
+
+    def test_share_follows_what_instagram_watched(self):
+        rnd, history = random.Random(11), []
+        for _ in range(600):
+            history.insert(0, {'genre': self.mv.next_fandom(history, rnd)})
+        n = {g: sum(e['genre'] == g for e in history) for g in self.mv.POP}
+        self.assertGreater(n['ben10'], n['pokemon'])
+        self.assertGreater(n['pokemon'], n['mcu'])
+        self.assertGreater(n['mcu'], 60, 'the weakest franchise still comes round')
+
+    def test_workflow_uses_it_only_for_the_own_page(self):
+        text = (ROOT / '.github' / 'workflows' / 'generate-fact-video.yml').read_text(encoding='utf-8')
+        self.assertIn('if [ "$GENRE" = auto ] && [ "$OWN_PAGE" = true ]; then GENRE=fandom;', text)
+        self.assertIn('OWN_PAGE: ${{ needs.precheck.outputs.own }}', text)
+
+
 class TitleCase(unittest.TestCase):
     def test_accepts_title_case(self):
         for t in ('Why Ice Floats on Water', 'How a GPS Receiver Knows Where You Are', 'Why Does Ice Float on Water?',

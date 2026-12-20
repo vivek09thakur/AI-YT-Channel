@@ -43,7 +43,7 @@ If it fails, the summary says which stage: cookies rejected (copy them again), l
 Actions > **Generate - Fact video (Meta AI)** > Run workflow:
 
 - `topic` - a question such as "Why doesn't the Moon fall to Earth?"; empty = Meta AI picks a fresh beginner-friendly "why / how" question that is not already in `explainer.json`. The pick is checked twice: by `pipeline/dedupe.py` against every earlier topic and title (60 % of the meaningful words shared, or a short line contained in a longer one) and, when that passes, by one more Meta AI question asking whether it is an earlier question asked in different words (an answer only counts when it quotes a real earlier line). A repeat is sent back with the clashing title and a new question is asked for, up to three times
-- `genre` - lane for that automatic pick: `auto` (default) makes a science fact (physics and the mechanics of everyday things first, as a "Why ..." question in Title Case) and a pop-culture one at most one video in four, reading the newest entries of `explainer.json` (a Pokemon / Ben 10 / MCU fact only when the three newest entries are all science; the franchise is random and never the one that went out last); `science`, `pokemon`, `ben10` or `mcu` force a lane. Pop-culture topics are "why / how" questions fans ask, answered only from the official games, films and series, nothing from the last six months. The genre is saved in `explainer.json` and picks the hashtag set (`pipeline/social.py`)
+- `genre` - lane for that automatic pick: `auto` (default) makes a science fact (physics and the mechanics of everyday things first, as a "Why ..." question in Title Case) and a pop-culture one at most one video in four, reading the newest entries of `explainer.json` (a Pokemon / Ben 10 / MCU fact only when the three newest entries are all science; the franchise is random and never the one that went out last); `science`, `pokemon`, `ben10` or `mcu` force a lane; `fandom` makes every pick a franchise one (Ben 10, Pokemon, MCU weighted 3 : 2 : 1, never the franchise that went out last). Once the video has [its own Instagram page](#its-own-instagram-page), `auto` means `fandom`. Pop-culture topics are "why / how" questions fans ask, answered only from the official games, films and series, nothing from the last six months. The genre is saved in `explainer.json` and picks the hashtag set (`pipeline/social.py`)
 - `voice` - Christopher by default; Eric, Thomas, Ryan, Andrew, Guy, Prabhat
 - `upload` - `auto` = the Instagram page tagged `fact` when one exists, else every account allowed for group `nlm`; `off` = publish to the `videos` branch only
 - `yt_privacy` - `public`, `unlisted`, `private`
@@ -67,7 +67,8 @@ Scheduled once a day, due 11:30 am IST, the fact channel's midday upload between
 
 ## Its own Instagram page
 
-By default the video shares the fact channel's accounts with the NotebookLM short. To give it an Instagram page of its
+By default the video shares the fact channel's accounts with the NotebookLM short. The page planned for it is
+**DailyWizs** (`@tellingsomefact`), to be stored as `IG_USER4`. To give it an Instagram page of its
 own, add the page like any other ([NotebookLM short](/docs/notebooklm#2-instagram-upload-optional), sections 2 and 4)
 under a free number `n` (1 and 2 are today's two pages, 3 is the planned stickman page on the Board), with `fact` as
 its group:
@@ -89,8 +90,14 @@ channel's Instagram. The fact channel keeps its two NotebookLM Shorts a day. How
   Instagram page of its own is configured" / "no Instagram page of its own yet").
 - A page whose token is rejected stops the run in the precheck (grey, reason in the summary) instead of falling back
   to the fact channel; the Secrets workflow keeps Instagram tokens alive and reports the ones that expire.
-- Topics and audience notes stay as they are (`explainer.json`, `notes/nlm.md`): an Instagram page has no numbers the
-  notes or the slot tuning could read.
+- Topics become fandom only (`--genre fandom`: Ben 10, Pokemon and MCU, weighted 3 : 2 : 1, never the same franchise
+  two days running). That is what the fact channel's reels were watched for on Instagram: of its 40 reels up to
+  18 Dec the 4 fandom ones had a median of 35 likes (the two Ben 10 Omnitrix reels 80 and 56, Pikachu 14, Captain
+  America's shield 1) against 2 for the 36 science ones, almost half of all likes from a tenth of the reels. Likes,
+  because the tokens of that time could not read views. While the video still goes to the fact channel, `auto` stays
+  science first, which is what YouTube watches.
+- The audience notes stay `notes/nlm.md` and the earlier topics `explainer.json`: an Instagram page has no numbers the
+  notes or the slot tuning read today.
 - On the dashboard the Board draws a `fact` pill under the fact lane: "No Instagram account" until the secrets exist,
   the page afterwards, and the workflow's line then runs to it alone. Add the key to the `DASHBOARD_ACCOUNTS` variable
   with `"for": ["fact"]` to show its name ([Dashboard](/docs/dashboard#how-accounts-map-to-secrets)).

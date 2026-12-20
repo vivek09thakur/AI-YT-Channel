@@ -11,7 +11,8 @@ name: Generate - Fact video (Meta AI)
 # Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
 # "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel - until an Instagram page of its own
 # exists: once an Instagram account names group "fact" in its IG_USERn_FOR, the video goes to that page and nowhere else
-# (decided per run in the precheck job, see the upload jobs). Scheduled once a day (late morning,
+# (decided per run in the precheck job, see the upload jobs), and every auto-picked topic is then a fandom one (Ben 10,
+# Pokemon, MCU: what the fact channel's reels were watched for on Instagram). Scheduled once a day (late morning,
 # between the two NotebookLM shorts, retried through the afternoon if missed): the make job picks its own fact, alternating
 # a science one with a pop-culture one (Pokemon / Ben 10 / MCU in rotation, read from explainer.json on the videos branch),
 # avoiding what is already there and guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
@@ -26,11 +27,11 @@ on:
         required: false
         type: string
       genre:
-        description: 'Lane for an auto-picked topic: auto = alternate a science fact with a pop-culture one (pokemon / ben10 / mcu in rotation)'
+        description: 'Lane for an auto-picked topic: auto = a science fact, a pop-culture one at most one in four (fandom only once the video has its own Instagram page); fandom = Ben 10 / Pokemon / MCU every time'
         required: true
         type: choice
         default: auto
-        options: [auto, science, pokemon, ben10, mcu]
+        options: [auto, science, fandom, pokemon, ben10, mcu]
       voice:
         description: 'Neural voice (Christopher = deep male default, Eric / Thomas also deep)'
         required: true
@@ -282,7 +283,12 @@ jobs:
         id: video
         env:
           TOPIC: ${{ inputs.topic }}
+          OWN_PAGE: ${{ needs.precheck.outputs.own }}
         run: |
+          # The video's own Instagram page gets fandom topics only: on Instagram the fact channel's Ben 10 and Pokemon
+          # reels drew a median of 35 likes against 2 for the science ones (make_video.py FANDOM_WEIGHT). While the video
+          # still goes to the fact channel (YouTube + Instagram) auto stays science first, which is what YouTube watches.
+          if [ "$GENRE" = auto ] && [ "$OWN_PAGE" = true ]; then GENRE=fandom; echo "own Instagram page: fandom lane"; fi
           python pipeline/explainer/make_video.py --topic "$TOPIC" --genre "$GENRE" --index explainer.json --avoid avoid.txt \
             --feedback feedback.md --format "$FORMAT" --voice "$VOICE" --out work
           ls -la work
