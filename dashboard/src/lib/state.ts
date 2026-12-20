@@ -139,8 +139,6 @@ export type WorkflowInfo = {
   trigger: boolean;
   /** Not started by the schedule or the trigger; manual runs still show. Left out of the daily totals. */
   paused: boolean;
-  /** Why, when the workflow is paused by decision (`paused` in lib/model.ts); null while it only waits for an upload account. */
-  pausedNote: string | null;
   /** `missed`: nothing posted, no run left today and the first due time has passed (GitHub never started the slot, or every try stopped early). */
   state: "done" | "partial" | "waiting" | "running" | "failed" | "paused" | "missed" | "idle";
   issueUrl: string | null;
@@ -161,9 +159,9 @@ export function hasUploadAccount(accounts: AccountInfo[], group: Group): boolean
   return accounts.some((a) => a.configured && (a.for === null || a.for.length === 0 || a.for.includes(group)));
 }
 
-/** Paused by decision (`paused`), or while `pausedUntilAccount` is set and no upload account exists yet (that one lifts itself when one is added). */
+/** Paused while the flag is set and no upload account exists yet; lifts itself when one is added. */
 export function isPaused(def: WorkflowDef, accounts: AccountInfo[]): boolean {
-  return Boolean(def.paused) || (def.pausedUntilAccount === true && !hasUploadAccount(accounts, def.group));
+  return def.pausedUntilAccount === true && !hasUploadAccount(accounts, def.group);
 }
 
 export type Overview = {
@@ -460,7 +458,6 @@ async function workflowInfo(
     slotNote: times.note,
     trigger: def.trigger,
     paused,
-    pausedNote: def.paused ?? null,
     state,
     issueUrl: issue?.html_url ?? null,
     actionsUrl: actionsUrl(def.file),

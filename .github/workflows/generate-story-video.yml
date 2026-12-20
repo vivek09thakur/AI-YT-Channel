@@ -11,7 +11,7 @@ name: Generate - Story video (folk art)
 on:
   schedule:
     # 2 stories a day, due 7:30 am and 3:30 pm IST by default (9:16 Shorts); the channel's third daily upload, the Meta
-    # AI mythology short, is paused since 19 Dec. From 11 to 16 Dec every folk-art Short got about 1,000 Shorts-feed
+    # AI mythology short, posts to Instagram only since 20 Dec. From 11 to 16 Dec every folk-art Short got about 1,000 Shorts-feed
     # views and none grew past that, then the feed stopped handing out even those (7 to 136 views on 18 and 19 Dec), so
     # the stories are now shorter, open on their hook and never repeat what is on the channel. The due times are tuned
     # from the channel's views: the daily slots task of the Maintain workflow (pipeline/tune_slots.py) may move one of

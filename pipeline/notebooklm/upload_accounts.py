@@ -17,8 +17,10 @@ of groups, e.g. "story" or "nlm,story". Unset or "all" = every workflow. `list -
 
   list   --upload auto|off [--group G] [--platforms youtube,instagram]
                                     print {"matrix": ["platform/key", ...], "count": N, "summary": [...]}
-  require [--group G]               stop the run (cancelled, reason in the job summary - see pipeline/stop_run.py) when no
-                                    YouTube or Instagram account is configured for the group, or when every configured one
+  require [--group G] [--platforms youtube,instagram]
+                                    stop the run (cancelled, reason in the job summary - see pipeline/stop_run.py) when no
+                                    YouTube or Instagram account is configured for the group (only the --platforms the
+                                    workflow uploads to count), or when every configured one
                                     is rejected by its platform (expired / revoked token: a YouTube refresh token minted
                                     while the OAuth consent screen is in Testing dies after 7 days). Each account's
                                     credential is tried live (token refresh / Graph API self-lookup); the daily workflows
@@ -235,10 +237,14 @@ FIX = {
 def cmd_require(a):
     acc = accounts()
     group = a.group or "all"
-    wanted = [(p, x) for p in ("youtube", "instagram") for x in acc[p] if allowed(x, a.group)]
+    platforms = [p for p in ("youtube", "instagram") if p in {s.strip().lower() for s in a.platforms.split(",")}]
+    wanted = [(p, x) for p in platforms for x in acc[p] if allowed(x, a.group)]
     if not wanted:
-        stop_run.stop(f"No upload account for workflow group '{group}'. Add a YouTube account (YT_CLIENT_ID + YT_CLIENT_SECRET + "
-                      f"YT_USERn_REFRESH_TOKEN) or an Instagram account (IG_USERn_ID + IG_USERn_TOKEN); when YT_USERn_FOR / IG_USERn_FOR "
+        how = {"youtube": "a YouTube account (YT_CLIENT_ID + YT_CLIENT_SECRET + YT_USERn_REFRESH_TOKEN)",
+               "instagram": "an Instagram account (IG_USERn_ID + IG_USERn_TOKEN)"}
+        only = "" if len(platforms) == 2 else f" on {' / '.join(platforms)} (the only platform this workflow uploads to)"
+        stop_run.stop(f"No upload account for workflow group '{group}'{only}. Add {' or '.join(how[p] for p in platforms)}; "
+                      f"when YT_USERn_FOR / IG_USERn_FOR "
                       f"is set it must include '{group}'. Stopped before making a video that could not be uploaded.")
     alive, dead = [], []
     for p, x in wanted:
@@ -293,6 +299,7 @@ def main():
     l.set_defaults(fn=cmd_list)
     r = sub.add_parser("require")
     r.add_argument("--group", default="")
+    r.add_argument("--platforms", default="youtube,instagram", help="the platforms the workflow uploads to; accounts of the others do not count")
     r.add_argument("--no-probe", action="store_true", help="only check that accounts are configured, do not try the credentials")
     r.set_defaults(fn=cmd_require)
     s = sub.add_parser("select")

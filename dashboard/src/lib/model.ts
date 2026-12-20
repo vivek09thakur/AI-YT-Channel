@@ -28,16 +28,13 @@ export type WorkflowDef = {
   /** Skipped by the schedule and the trigger while no configured upload account is tagged for this group; lifts itself
    * once one exists. Shown as paused on the dashboard and left out of the daily totals until then. Manual runs still work. */
   pausedUntilAccount?: boolean;
-  /** Switched off by decision: the workflow file has no schedule and a daily target of 0, the trigger never starts it,
-   * the dashboard shows it paused with this sentence and leaves it out of the daily totals. Manual runs still work. */
-  paused?: string;
 };
 
 // Two videos a day per guarded workflow, due in the morning (7 to 8 am IST) and the afternoon (3 to 4 pm IST), 30 minutes
-// apart so their runs and their pushes to the videos branch do not pile up; the Meta AI fact video adds one at
-// 11:30 am on the fact channel. The story channel's third upload, the Meta AI mythology short at 12:30 pm, is paused
-// since 19 Dec: three uploads a day did not hold the channel's Shorts-feed reach (about 1,000 views a Short from 11 to
-// 16 Dec, 7 to 136 on 18 and 19 Dec). These are the configured times. Since 19 Dec the Maintain workflow's slot
+// apart so their runs and their pushes to the videos branch do not pile up; the two Meta AI workflows add one video each
+// (fact due 11:30 am, mythology 12:30 pm IST). The mythology video posts to Instagram only since 20 Dec: on YouTube it
+// was the story channel's third upload of the day and got a median of 13 views, on Instagram it gets reach. These are
+// the configured times. Since 19 Dec the Maintain workflow's slot
 // tuning (pipeline/tune_slots.py) may move a due time to the hour the channel's videos did best in and move it back when
 // that did not work; lib/slots.ts reads its notes/slots.json and gives the trigger and the board the times in force. The
 // crons of every workflow tick every 30 minutes from about 6:40 am to 9:20 pm IST on its own minutes, so any chosen hour
@@ -97,7 +94,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     name: "Generate - Mythology video (Meta AI)",
     title: "Mythology video (Meta AI)",
     lane: "Mythology",
-    subtitle: "Meta AI painted cutouts",
+    subtitle: "Meta AI painted cutouts, Instagram only",
     file: "generate-mythology-video.yml",
     index: "mythology.json",
     dueIST: ["12:30"],
@@ -106,9 +103,6 @@ export const WORKFLOWS: WorkflowDef[] = [
     video: "final.mp4",
     needs: "Meta AI cookies",
     trigger: true,
-    // Its schedule is commented out and DAILY_TARGET is '0' in .github/workflows/generate-mythology-video.yml; to bring it
-    // back, restore both there and remove this line.
-    paused: "Paused since 19 Dec: the story channel posts the two folk-art Shorts only (these shorts had a median of 13 views and retold stories the folk-art workflow had just posted)",
   },
   {
     id: "stickman",

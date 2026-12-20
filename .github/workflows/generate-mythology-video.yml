@@ -5,37 +5,35 @@ name: Generate - Mythology video (Meta AI)
 # pipeline/metaai/server.py) writes the 5-scene plan and paints every background and character; ffmpeg animates the
 # character cutouts (breathe, sway, fly, drift, hop), pans the backgrounds, turns light rays and burns the captions in.
 # Voice = edge-tts: English (Christopher, male) by default; a multilingual or hi-IN voice narrates in Hindi with English subtitles. Companion of the "fact" workflow (generate-fact-video.yml), which uses the
-# same Meta AI session for the fact channel; this one feeds the story channel (upload group "story").
+# same Meta AI session for the fact channel; this one feeds the Instagram account of the story channel (upload group "story").
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
-# Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
-# "story" (YT_USERn_FOR / IG_USERn_FOR; unset = every account). PAUSED since 19 Dec, see the note under `on:`; by hand
-# it still runs: the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
-# branch nor among the channel's own titles (notes/told-story.txt), guided by the audience notes the Maintain workflow
-# writes (notes/story.md).
+# Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to the INSTAGRAM accounts
+# allowed for group "story" (IG_USERn_FOR; unset = every account) and to no YouTube channel, see the note under `on:`.
+# Scheduled once a day: the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
+# branch nor among the YouTube channel's own titles (notes/told-story.txt), guided by the audience notes the Maintain
+# workflow writes (notes/story.md).
 #
 # Rough timing on ubuntu-latest: install 2 min, plan 1 min, 10-15 paintings 6-10 min, voice 1 min, render 2-4 min
 # (plates are pre-sized once with Pillow, so ffmpeg only rotates and overlays; 3 scenes render in parallel).
 
 on:
-  # PAUSED: no schedule and a daily target of 0 (env below), so neither GitHub's cron nor the dashboard's /api/trigger
-  # (`paused` in dashboard/src/lib/model.ts) makes a mythology short. On the story channel these shorts had a median of
-  # 13 views over 14 uploads against 284 for the folk-art stories, five of them retold a story the folk-art workflow
-  # had posted within the week, and three uploads a day did not keep the channel's Shorts-feed reach (about 1,000
-  # views a Short from 11 to 16 Dec, 7 to 136 on 18 and 19 Dec). The channel now gets the two folk-art Shorts only. A run
-  # started by hand still makes and uploads one. To bring the daily short back: restore the schedule block below, set
-  # DAILY_TARGET to '1' and drop `paused` in model.ts.
-  # schedule:
-  #   # One mythology short a day, due 12:30 pm IST by default. The due time is tuned from the channel's views: the daily
-  #   # slots task of the Maintain workflow (pipeline/tune_slots.py) may move it to the hour that did best in the last
-  #   # 3 days, keeps the move when it worked and comes back to DUE_UTC when it did not (notes/slots.json on the videos
-  #   # branch; the guard reads it). So the crons tick every 30 minutes from 6:52 am to 9:22 pm IST and the guard job
-  #   # lets a tick work only once the due time has passed and while today's video is still missing. Cron times are UTC
-  #   # (IST minus 5:30), on :22 / :52 so the pushes stay clear of the story slots (:17 / :47) and the NotebookLM short
-  #   # (:07 / :37). The dashboard's /api/trigger starts the same run every 15 min from the due time on, when this cron
-  #   # does not.
-  #   - cron: '22,52 1-15 * * *'   # 6:52 am ... 9:22 pm IST, every 30 min; a tick before the due time does nothing
+  schedule:
+    # One mythology Reel a day for Instagram, due 12:30 pm IST. Until 19 Dec the same video also went to the story
+    # channel on YouTube as a Short: there these shorts had a median of 13 views over 14 uploads (the folk-art stories
+    # 284), five of them retold a story the folk-art workflow had posted within the week, and three uploads a day did
+    # not keep the channel's Shorts-feed reach, so the workflow was paused on 19 Dec. On Instagram the same reels do
+    # get reach (seen in the app; the upload token has no insights permission, so the analytics report only has
+    # likes: 13 to 19 Dec a median of 11 over 11 reels against 8 over 13 folk-art ones, the account's best post among
+    # them), so since 20 Dec it runs again and uploads to Instagram only (`platforms: instagram` in the upload job).
+    # The slot tuning of the Maintain workflow (pipeline/tune_slots.py, notes/slots.json; the
+    # guard reads it) works from YouTube views, where this workflow no longer posts, so the due time stays at DUE_UTC
+    # in practice. The crons tick every 30 minutes from 6:52 am to 9:22 pm IST and the guard job lets a tick work only
+    # once the due time has passed and while today's video is still missing. Cron times are UTC (IST minus 5:30), on
+    # :22 / :52 so the pushes stay clear of the story slots (:17 / :47) and the NotebookLM short (:07 / :37). The
+    # dashboard's /api/trigger starts the same run every 15 min from the due time on, when this cron does not.
+    - cron: '22,52 1-15 * * *'   # 6:52 am ... 9:22 pm IST, every 30 min; a tick before the due time does nothing
   workflow_dispatch:
     inputs:
       topic:
@@ -49,17 +47,11 @@ on:
         default: en-US-ChristopherNeural
         options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-US-AndrewNeural, en-US-GuyNeural, en-IN-PrabhatNeural, en-US-BrianMultilingualNeural, en-US-AndrewMultilingualNeural, en-AU-WilliamMultilingualNeural, hi-IN-MadhurNeural, hi-IN-SwaraNeural]
       upload:
-        description: 'Upload after publishing: auto = every account allowed for group "story", off = only publish'
+        description: 'Upload after publishing: auto = every Instagram account allowed for group "story" (never YouTube), off = only publish'
         required: true
         type: choice
         default: auto
         options: [auto, 'off']
-      yt_privacy:
-        description: 'YouTube privacy for uploads'
-        required: true
-        type: choice
-        default: public
-        options: [public, unlisted, private]
       auto:
         description: 'Behave like a scheduled slot (daily target + due-time guard applies). Set by the external trigger; leave off for a real manual run'
         required: false
@@ -77,8 +69,8 @@ permissions:
 
 env:
   PYTHONUNBUFFERED: '1'
-  DAILY_TARGET: '0'   # scheduled videos per day (guard job); 0 = paused, an auto=true run does nothing (1 = one a day)
-  DUE_UTC: '07:00'   # configured due time (12:30 pm IST) for when it is scheduled again; the slot tuning in notes/slots.json may move it (guard job, --slots)
+  DAILY_TARGET: '1'   # scheduled videos per day (guard job)
+  DUE_UTC: '07:00'   # configured due time (12:30 pm IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 
@@ -119,8 +111,9 @@ jobs:
         run: |
           test -n "$META_AI_DATR" && test -n "$META_AI_ECTO_1_SESS" \
             || { echo "::error::secrets META_AI_DATR and META_AI_ECTO_1_SESS are required (meta.ai cookies, see dashboard docs > Mythology)"; exit 1; }
-      - name: At least one upload account (YouTube or Instagram) for group story
-        # cancels the run (reason in the summary) before any minutes are spent when nothing could be uploaded; skipped for upload=off runs
+      - name: At least one Instagram upload account for group story
+        # cancels the run (reason in the summary) before any minutes are spent when nothing could be uploaded; skipped for upload=off runs.
+        # Instagram only (--platforms): this workflow does not post to YouTube, so a YouTube account alone is not enough
         if: ${{ env.UPLOAD != 'off' }}
         env:
           # named secrets only, never the whole secrets context serialised as JSON: GitHub holds a workflow that dumps all secrets as potentially malicious
@@ -187,7 +180,7 @@ jobs:
           IG_USER5_FOR: ${{ secrets.IG_USER5_FOR }}
           IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python pipeline/notebooklm/upload_accounts.py require --group story
+        run: python pipeline/notebooklm/upload_accounts.py require --group story --platforms instagram
 
   make:
     name: Plan, paintings, cutout rig, voice, render
@@ -343,8 +336,9 @@ jobs:
             echo "Meta AI's plan is plan.json in that folder. The paintings and cutouts (mythology-rig artifact) were deleted once the video was published; they stay for 7 days only on a run that fails before this point."
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Uploads go to the story channel: accounts allowed for group "story" (YT_USERn_FOR / IG_USERn_FOR secrets), as a
-  # YouTube Short and an Instagram Reel. Re-run by hand with "Upload video" and folder mythology/<slug>-<run>.
+  # Uploads go to Instagram only: the Instagram accounts allowed for group "story" (IG_USERn_FOR secrets), as a Reel.
+  # No YouTube upload (see the note under `on:`); to post one to YouTube after all, run "Upload video" by hand with
+  # folder mythology/<slug>-<run>, which is also how a failed Instagram upload is repeated.
   upload:
     name: Upload
     needs: [make, publish]
@@ -356,10 +350,8 @@ jobs:
       folder: ${{ format('mythology/{0}-{1}', needs.make.outputs.slug, github.run_number) }}
       video: final.mp4
       group: story
-      platforms: youtube,instagram
-      yt_kind: short
+      platforms: instagram
       upload: ${{ inputs.upload || 'auto' }}
-      yt_privacy: ${{ inputs.yt_privacy || 'public' }}
 
   report:
     name: Report

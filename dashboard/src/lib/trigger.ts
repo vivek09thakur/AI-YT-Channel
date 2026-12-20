@@ -50,7 +50,6 @@ export function decide(def: WorkflowDef, times: Pick<Times, "due" | "windows">, 
   const skip = (reason: string): Decision => ({ ...base, action: "skip", reason });
 
   if (!def.trigger) return skip("GitHub's cron only; not started from here");
-  if (def.paused) return skip("paused: the workflow is not scheduled");
   if (def.pausedUntilAccount && !f.uploadAccount) return skip(`paused until an upload account for group ${def.group} is configured`);
   if (!inWindow(times.windows, f.nowIST)) {
     return skip(`outside the hours (${times.windows.map(([a, b]) => `${a} to ${b}`).join(", ")} IST)`);
