@@ -1,0 +1,199 @@
+{
+ "title": "Why Krishna broke his vow and picked up a weapon",
+ "summary": "Krishna promised never to lift a weapon in the Kurukshetra war. This is the moment love made him break that vow to protect Arjuna.",
+ "cast": {
+  "Krishna": "Deep blue skin, black wavy hair, golden peacock crown, saffron dhoti with cream shawl, gold armlets, holding a wooden chariot rein in one hand.",
+  "Arjuna": "Warm brown skin, black hair tied back, gold circlet, cream and coral armour over saffron tunic, leather quiver, holding a large bow lowered in awe.",
+  "Bhishma": "Warm weathered skin, long white hair and beard, gold crown, plum and cream armour over orange robes, holding a tall bow, standing firm and calm."
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Arjuna freezes",
+   "narration": "Arjuna freezes. His arrows fall short. Across the dusty field, Bhishma advances... unstoppable. Krishna watches his friend break... and something in him breaks too.",
+   "bg": "Vast dusty battlefield at golden dusk, low sun, drifting smoke, scattered broken chariot wheels, fallen banners, cracked dry earth, distant tents under a hazy orange sky.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "arjuna_frozen",
+     "cast": [
+      "Arjuna"
+     ],
+     "prompt": "One full-body young warrior standing stiff, bow lowered, wide worried eyes, mouth slightly open, shoulders tense, armour dusty from battle.",
+     "w": 0.55,
+     "x": 0.32,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "krishna_watching",
+     "cast": [
+      "Krishna"
+     ],
+     "prompt": "One full-body charioteer standing tall beside a chariot wheel, calm troubled face, hands gripping reins, gaze fixed forward with deep concern.",
+     "w": 0.55,
+     "x": 0.7,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "A vow tested",
+   "narration": "Krishna made a vow. He would guide Arjuna... but never lift a weapon. Today, love tests that promise. His dharma pulls one way... his heart pulls another.",
+   "bg": "Empty chariot platform on a quiet battlefield at late afternoon, wooden rail and reins, soft warm light, drifting dust, blurred banners and broken spears in the far distance.",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "krishna_close",
+     "cast": [
+      "Krishna"
+     ],
+     "prompt": "One close full-body figure standing thoughtful, eyes downcast, gentle sad smile, one hand resting on his chest, other hand holding reins loosely.",
+     "w": 0.65,
+     "x": 0.5,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "He picks it up",
+   "narration": "Bhishma charges again, fearless and bright. Arjuna hesitates... his courage fades. Krishna steps down from the chariot... and picks up a broken wheel. The vow shatters.",
+   "bg": "Wide open battlefield in bright daylight, cracked earth, one broken wooden chariot wheel lying alone, scattered arrows, long shadows, hazy sky with thin clouds.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "krishna_lifting_wheel",
+     "cast": [
+      "Krishna"
+     ],
+     "prompt": "One full-body figure bending to lift a large broken wooden chariot wheel with both hands, determined tender expression, shawl slipping from one shoulder.",
+     "w": 0.6,
+     "x": 0.5,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Love runs forward",
+   "narration": "Krishna runs toward Bhishma... wheel raised high. Arjuna begs him to stop... but Krishna does not turn back. Love is stronger than a promise.",
+   "bg": "Long dusty battlefield path at sunset, warm golden light, low drifting dust, distant fallen banners, empty horizon, soft orange sky with faint clouds.",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": [
+    0.7,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "krishna_running",
+     "cast": [
+      "Krishna"
+     ],
+     "prompt": "One full-body figure running forward, large wooden wheel raised high above his head, fierce loving expression, saffron cloth flowing behind him.",
+     "w": 0.5,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "fly",
+     "from": [
+      1.2,
+      0.68
+     ],
+     "to": [
+      -0.2,
+      0.68
+     ],
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "arjuna_reaching",
+     "cast": [
+      "Arjuna"
+     ],
+     "prompt": "One full-body warrior reaching forward with one outstretched hand, pleading worried face, bow dropped at his side, leaning forward in urgency.",
+     "w": 0.45,
+     "x": 0.78,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Love over rules",
+   "narration": "Bhishma lowers his bow... and smiles through tears. He has seen God keep His promise... by breaking it. Sometimes love matters more than the rule itself.",
+   "bg": "Calm battlefield clearing at soft golden evening, gentle light, quiet dust settling, empty ground with fallen flowers, warm peaceful sky above distant hills.",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "bhishma_bowing",
+     "cast": [
+      "Bhishma"
+     ],
+     "prompt": "One full-body elder warrior lowering his tall bow, hands folded in reverence, soft tearful smile, head bowed slightly in devotion.",
+     "w": 0.6,
+     "x": 0.3,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "krishna_calm",
+     "cast": [
+      "Krishna"
+     ],
+     "prompt": "One full-body figure standing calm with gentle loving smile, hands relaxed at his sides, peaceful eyes, shawl settled softly over his shoulders.",
+     "w": 0.6,
+     "x": 0.7,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Krishna Broke His Vow to Never Pick Up a Weapon"
+}

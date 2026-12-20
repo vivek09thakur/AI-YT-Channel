@@ -1,0 +1,69 @@
+{
+ "title": "How Does Facial Recognition Map Your Face?",
+ "topic": "How facial recognition maps your face",
+ "genre": "ai",
+ "slug": "how-facial-recognition-maps-your-face",
+ "format": "short",
+ "description": "Discover how computer vision algorithms detect facial landmarks and analyze unique contour points across your face. Learn how these biometric features are converted into mathematical face embeddings for instant identity verification. Subscribe and follow us for more.",
+ "hashtags": [
+  "#facialrecognition",
+  "#computervision",
+  "#biometrics",
+  "#faceid",
+  "#ai",
+  "#tech",
+  "#technology",
+  "#faceembeddings",
+  "#cybersecurity",
+  "#algorithms",
+  "#deeplearning",
+  "#security"
+ ],
+ "cta": "If you learned something new, support us by subscribing to the channel and following us for more.",
+ "caption_youtube": "Discover how computer vision algorithms detect facial landmarks and analyze unique contour points across your face. Learn how these biometric features are converted into mathematical face embeddings for instant identity verification. Subscribe and follow us for more.\n\n#facialrecognition #computervision #biometrics #faceid #ai #tech #technology #faceembeddings #cybersecurity #algorithms #deeplearning #security #shorts",
+ "caption_instagram": "Discover how computer vision algorithms detect facial landmarks and analyze unique contour points across your face. Learn how these biometric features are converted into mathematical face embeddings for instant identity verification. Subscribe and follow us for more.\n\n#facialrecognition #computervision #biometrics #faceid #ai #tech #technology #faceembeddings #cybersecurity #algorithms #deeplearning #security #reels #explore #learnsomethingnew",
+ "notebook_id": "a23dc416-8b9f-4a62-b7f8-0575d2dc87bb",
+ "sources": [
+  {
+   "title": "Face Embeddings Explained: How Face Recognition Models Work - Joshua Thompson",
+   "url": "https://joshthompson.co.uk/ai/face-recognition-2025-face-embeddings-clip-tools-faceseek/"
+  },
+  {
+   "title": "Face ID - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Face_ID"
+  },
+  {
+   "title": "Facial Recognition Technology: How It Works, Types, Accuracy, and Ethical Concerns",
+   "url": "https://www.envistaforensics.com/knowledge-center/insights/articles/facial-recognition-technology-how-it-works-types-accuracy-and-ethical-concerns/"
+  },
+  {
+   "title": "Fast Facial Landmark Detection and Applications: A Survey - arXiv",
+   "url": "https://www.arxiv.org/pdf/2101.10808v2"
+  },
+  {
+   "title": "How Does Facial Recognition Work? | Face Detection Technology - MulticoreWare Inc",
+   "url": "https://multicorewareinc.com/how-does-facial-recognition-work/"
+  },
+  {
+   "title": "How does facial recognition use computer vision? - Wapice",
+   "url": "https://wapice.com/insights/how-does-facial-recognition-use-computer-vision/"
+  },
+  {
+   "title": "The ethical application of biometric facial recognition technology - PMC - NIH",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8042627/"
+  },
+  {
+   "title": "Three-dimensional face recognition - Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Three-dimensional_face_recognition"
+  },
+  {
+   "title": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1968&context=discovery-day",
+   "url": "https://commons.erau.edu/cgi/viewcontent.cgi?article=1968&context=discovery-day"
+  },
+  {
+   "title": "https://escholarship.org/content/qt9cz9x6vh/qt9cz9x6vh.pdf",
+   "url": "https://escholarship.org/content/qt9cz9x6vh/qt9cz9x6vh.pdf"
+  }
+ ],
+ "generator": "notebooklm video overview"
+}

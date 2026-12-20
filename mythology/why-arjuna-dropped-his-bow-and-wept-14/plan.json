@@ -1,0 +1,190 @@
+{
+ "title": "Why Arjuna dropped his bow and wept",
+ "hook": "He Saw His Family",
+ "one_liner": "The greatest warrior refused to fight",
+ "hashtags": [
+  "#arjuna",
+  "#krishna",
+  "#mahabharata",
+  "#kurukshetra",
+  "#bhagavadgita",
+  "#gandiva",
+  "#dharma",
+  "#hindumythology",
+  "#pandavas",
+  "#kauravas",
+  "#bhishma"
+ ],
+ "summary": "On the field of Kurukshetra, Arjuna sees his grandfather, teacher and kin arrayed against him and loses the will to fight. His tears become the beginning of Krishna's teaching in the Bhagavad Gita.",
+ "cast": {
+  "Arjuna": "Warm brown skin, long black hair tied back, gold circlet crown, deep plum and saffron warrior dhoti with gold arm guards, holding tall Gandiva bow",
+  "Krishna": "Deep blue skin, black hair in topknot with peacock feather, gold crown, saffron and cream dhoti with coral sash, holding wooden chariot reins"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Between two armies",
+   "narration": "Why would the greatest warrior drop his bow? Dawn breaks over Kurukshetra... Arjuna asks Krishna to drive between two vast armies.",
+   "tone": "wonder",
+   "bg": "Vast empty battlefield plain at dawn, low saffron sun on far horizon, deep plum and teal shadow across cracked earth, rows of distant banners and abandoned chariot tracks, thin mist, no people",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.5,
+    0.28
+   ],
+   "layers": [
+    {
+     "id": "chariot_group",
+     "cast": [
+      "Arjuna",
+      "Krishna"
+     ],
+     "prompt": "Arjuna standing resolute beside seated Krishna in a wooden chariot, both in profile looking toward distant horizon, grave expressions, bow held upright, reins taut",
+     "w": 0.42,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "drift",
+     "from": [
+      0.18,
+      0.68
+     ],
+     "to": [
+      0.52,
+      0.68
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Faces he loved",
+   "narration": "He sees Bhishma... his beloved grandfather. He sees Drona... his teacher. Cousins, friends, kings he loved now stand ready to kill him.",
+   "tone": "tense",
+   "bg": "Empty battlefield edge at early morning, tall war banners in coral and plum hanging still, spears planted in dry earth, low sun cutting through dust, deep indigo shadow, distant tents",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "arjuna_looking",
+     "cast": [
+      "Arjuna"
+     ],
+     "prompt": "Arjuna in three-quarter view turning slowly, bow lowered at his side, awed and grieving expression, one hand raised slightly, shoulders tense under gold arm guards",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "The bow slips",
+   "narration": "His hands tremble. His mouth dries. The Gandiva slips from his fingers... and tears fill the eyes that never feared battle.",
+   "tone": "sorrow",
+   "bg": "Empty chariot platform in harsh morning light, worn wooden rails and scattered arrows, dusty battlefield stretching behind, deep teal shadow below, warm coral light falling across bare planks",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "arjuna_weeps",
+     "cast": [
+      "Arjuna"
+     ],
+     "prompt": "Arjuna kneeling with head bowed, Gandiva bow slipping from trembling fingers toward ground, tears on grave grieving face, other hand clutching chest, body collapsing inward",
+     "w": 0.72,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "I will not fight",
+   "narration": "I will not fight, he whispers. What kingdom is worth their blood? Krishna listens... calm, unmoving, as sorrow breaks his friend.",
+   "tone": "sorrow",
+   "bg": "Empty chariot interior at midmorning, carved wooden seat and coiled reins, vast silent plain beyond, banners motionless in still air, deep plum shadow against burnt orange sunlight",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "krishna_listens",
+     "cast": [
+      "Krishna"
+     ],
+     "prompt": "Krishna seated turned toward unseen friend, calm resolute expression, hands resting still on reins, posture upright and unmoving, peacock feather catching warm light",
+     "w": 0.5,
+     "x": 0.38,
+     "y": 0.64,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "arjuna_broken",
+     "cast": [
+      "Arjuna"
+     ],
+     "prompt": "Arjuna seated slumped opposite Krishna, bow abandoned beside him, face turned away in grief, hands limp in lap, shoulders shaking with restrained weeping",
+     "w": 0.5,
+     "x": 0.68,
+     "y": 0.68,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Krishna begins teaching",
+   "narration": "Krishna does not command him. He begins to teach. Sometimes dharma hurts... but running from duty does not end the pain.",
+   "tone": "calm",
+   "bg": "Vast empty Kurukshetra plain under rising sun, golden light breaking through dust, long shadows across cracked earth, distant banners and silent tents, deep indigo sky above horizon",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "teacher_and_student",
+     "cast": [
+      "Krishna",
+      "Arjuna"
+     ],
+     "prompt": "Krishna speaking calmly with one hand raised in teaching gesture, Arjuna kneeling before him listening with bowed head, both grave and still in profile",
+     "w": 0.62,
+     "x": 0.5,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Arjuna dropped his bow and wept"
+}

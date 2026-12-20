@@ -1,0 +1,91 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 50.86,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A flood descends from heaven that could drown the earth in seconds...",
+   "t0": 0.6,
+   "t1": 3.85,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "King Bhagiratha begs the river Ganga to fall, to purify the ashes of his ancestors.",
+   "t0": 5.1,
+   "t1": 10.45,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "But Ganga is proud.",
+   "t0": 10.9,
+   "t1": 12.28,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "She plans to rush down with such fury that the earth shatters under her weight.",
+   "t0": 12.73,
+   "t1": 16.74,
+   "para": false
+  },
+  {
+   "i": 4,
+   "text": "Only one being can break her fall.",
+   "t0": 17.64,
+   "t1": 19.59,
+   "para": true
+  },
+  {
+   "i": 5,
+   "text": "Shiva stands tall on Mount Kailash.",
+   "t0": 20.49,
+   "t1": 22.8,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "He unties his wild, matted locks and looks up at the sky.",
+   "t0": 23.25,
+   "t1": 26.83,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "As Ganga plummets like a liquid thunderbolt, Shiva catches the entire raging torrent inside his hair.",
+   "t0": 27.28,
+   "t1": 32.95,
+   "para": false
+  },
+  {
+   "i": 8,
+   "text": "She roars in circles, trapped inside his tangled coils.",
+   "t0": 33.85,
+   "t1": 37.4,
+   "para": true
+  },
+  {
+   "i": 9,
+   "text": "Her pride dissolves in the dark maze.",
+   "t0": 37.85,
+   "t1": 39.95,
+   "para": false
+  },
+  {
+   "i": 10,
+   "text": "Only when her arrogance dies does Shiva open a single lock...",
+   "t0": 40.4,
+   "t1": 43.83,
+   "para": false
+  },
+  {
+   "i": 11,
+   "text": "letting Ganga flow out as a gentle, saving stream.",
+   "t0": 44.63,
+   "t1": 47.86,
+   "para": false
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "title": "Why did Hanuman forget he could fly",
+ "hook": "Forgotten Power",
+ "one_liner": "His greatest power was hidden inside",
+ "hashtags": [
+  "#hanuman",
+  "#hanumanji",
+  "#jambavan",
+  "#ramayana",
+  "#hanumanforgottofly",
+  "#bajrangbali",
+  "#hanumanchalisa",
+  "#hindumythology",
+  "#mythologyshorts",
+  "#indiangods",
+  "#spiritualstories",
+  "#forgottenpower"
+ ],
+ "summary": "Young Hanuman was so powerful that sages made him forget his own strength. Years later, one reminder brought it all rushing back.",
+ "cast": {
+  "Hanuman (Young)": "Warm brown skin, short black hair, small gold crown, saffron dhoti with cream sash, gold armlets, one signature wooden mace held lightly",
+  "Jambavan": "Warm brown skin, long grey beard and hair, no crown, cream and saffron robes, wooden staff, one signature beaded mala in hand",
+  "Sage": "Warm brown skin, long white hair tied in a topknot, no crown, cream dhoti with saffron shawl, rudraksha beads, one signature wooden kamandalu"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Forgotten Power",
+   "narration": "Why would the strongest god forget his own power? Long ago, young Hanuman could fly... leap over mountains... and lift whole hills. But one day, it all vanished.",
+   "narration_hi": "सबसे बलवान देवता अपनी ही शक्ति कैसे भूल गए? बहुत पहले, छोटे हनुमान उड़ सकते थे... पहाड़ लाँघ सकते थे... और पूरे पहाड़ उठा सकते थे। पर एक दिन, सब कुछ भूल गए।",
+   "tone": "wonder",
+   "bg": "Empty golden meadow at dawn, soft warm light, gentle mist, green hills far away, scattered marigold flowers, a wooden bench, calm clear sky",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "young_hanuman_standing",
+     "cast": [
+      "Hanuman (Young)"
+     ],
+     "prompt": "One full-body young boy standing tall, curious smile, hands on hips, saffron dhoti, gold crown, small mace resting at side",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Too Much Power",
+   "narration": "His play shook the earth. He teased the sages... disturbed their prayers... and laughed through every warning. His power had no pause... and no patience.",
+   "narration_hi": "उनके खेल से धरती हिल जाती थी। वे ऋषियों को छेड़ते थे... उनकी पूजा में बाधा डालते थे... और हर चेतावनी पर हँस देते थे। उनकी शक्ति में न रुकना था... न धैर्य।",
+   "tone": "calm",
+   "bg": "Empty forest ashram courtyard at midday, warm sunlight through trees, mud floor, clay pots, wooden stools, marigold garlands, calm air",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "sage_warning",
+     "cast": [
+      "Sage"
+     ],
+     "prompt": "One full-body old sage standing with one hand raised in warning, calm stern face, cream dhoti, saffron shawl, kamandalu in other hand",
+     "w": 0.5,
+     "x": 0.32,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "young_hanuman_sheepish",
+     "cast": [
+      "Hanuman (Young)"
+     ],
+     "prompt": "One full-body young boy standing sheepish, hands folded, shy smile, saffron dhoti, gold crown, mace lowered to ground",
+     "w": 0.45,
+     "x": 0.72,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "The Gentle Curse",
+   "narration": "So the sages gave him a gentle curse. You will forget your strength... until someone reminds you. It was not punishment... It was protection for a restless child.",
+   "narration_hi": "इसलिए ऋषियों ने उन्हें एक कोमल शाप दिया। तुम अपनी शक्ति भूल जाओगे... जब तक कोई तुम्हें याद न दिलाए। यह सज़ा नहीं थी... यह एक चंचल बच्चे की रक्षा थी।",
+   "tone": "sorrow",
+   "bg": "Empty ashram clearing at golden evening, soft orange light, mud floor, stone seats in circle, marigold garlands, incense smoke, quiet sky",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "sage_blessing",
+     "cast": [
+      "Sage"
+     ],
+     "prompt": "One full-body old sage standing with both hands raised in blessing, kind sorrowful eyes, cream dhoti, saffron shawl, rudraksha beads",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Years Of Forgetting",
+   "narration": "Hanuman grew strong... but humble. He served... he waited... he never reached for glory. The ocean stood before him... and he felt small.",
+   "narration_hi": "हनुमान बड़े हुए... पर विनम्र रहे। वे सेवा करते थे... प्रतीक्षा करते थे... कभी यश के पीछे नहीं भागे। सामने सागर था... और वे खुद को छोटा महसूस कर रहे थे।",
+   "tone": "tense",
+   "bg": "Empty rocky seashore at dusk, deep blue sea, soft grey clouds, wet sand, scattered shells, tall cliffs, waves rolling, fading light",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "hanuman_by_sea",
+     "cast": [
+      "Hanuman (Young)"
+     ],
+     "prompt": "One full-body young man kneeling on shore, head bowed, thoughtful sad eyes, saffron dhoti, gold crown, mace resting beside him",
+     "w": 0.55,
+     "x": 0.4,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "jambavan_stands",
+     "cast": [
+      "Jambavan"
+     ],
+     "prompt": "One full-body old bear king standing tall, kind wise eyes, hand on staff, cream robes, saffron sash, mala in hand",
+     "w": 0.45,
+     "x": 0.78,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Remember Who You Are",
+   "narration": "Then Jambavan spoke. You are Hanuman... son of the wind... You can fly. And Hanuman remembered. True strength returns when we remember who we are.",
+   "narration_hi": "तब जाम्बवान बोले। तुम हनुमान हो... पवन के पुत्र हो... तुम उड़ सकते हो। और हनुमान को याद आ गया। सच्ची शक्ति तब लौटती है, जब हमें याद आता है कि हम कौन हैं।",
+   "tone": "triumph",
+   "bg": "Empty bright sky at sunrise, soft golden clouds, glowing sun low above sea, calm light, distant cliffs, clear hopeful air",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.35
+   ],
+   "layers": [
+    {
+     "id": "hanuman_flying",
+     "cast": [
+      "Hanuman (Young)"
+     ],
+     "prompt": "One full-body young man flying with arms open wide, joyful confident smile, saffron dhoti flowing, gold crown, mace held high",
+     "w": 0.6,
+     "x": 0.5,
+     "y": 0.55,
+     "motion": "fly",
+     "from": [
+      0.05,
+      0.65
+     ],
+     "to": [
+      0.95,
+      0.45
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Hanuman Forgot He Could Fly"
+}

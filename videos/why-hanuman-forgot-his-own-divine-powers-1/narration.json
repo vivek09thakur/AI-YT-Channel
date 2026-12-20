@@ -1,0 +1,84 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 50.48,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A god who could swallow the sun sits weeping on the ocean shore...",
+   "t0": 0.6,
+   "t1": 4.08,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "As a fearless child, Hanuman leaps into the heavens, mistaking the blazing sun for a ripe fruit.",
+   "t0": 5.33,
+   "t1": 10.99,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "The terrified gods tremble, not at his anger, but at an infant playing with cosmic fire.",
+   "t0": 11.44,
+   "t1": 16.43,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "To protect the universe, the sages cast a strange decree.",
+   "t0": 17.33,
+   "t1": 20.73,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "Hanuman will keep his celestial strength...",
+   "t0": 21.18,
+   "t1": 23.44,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "but forget it ever existed.",
+   "t0": 24.24,
+   "t1": 25.81,
+   "para": false
+  },
+  {
+   "i": 6,
+   "text": "For centuries, he lives as an ordinary monkey, blind to the storm sleeping inside his chest.",
+   "t0": 26.71,
+   "t1": 32.28,
+   "para": true
+  },
+  {
+   "i": 7,
+   "text": "The curse has only one release: someone must speak his glory aloud.",
+   "t0": 32.73,
+   "t1": 36.61,
+   "para": false
+  },
+  {
+   "i": 8,
+   "text": "Faced with a roaring sea to save Sita, old Jambavan whispers what the boy was born to do.",
+   "t0": 37.51,
+   "t1": 42.47,
+   "para": true
+  },
+  {
+   "i": 9,
+   "text": "True strength never dies...",
+   "t0": 43.37,
+   "t1": 45.07,
+   "para": true
+  },
+  {
+   "i": 10,
+   "text": "it only waits to be awakened.",
+   "t0": 45.87,
+   "t1": 47.48,
+   "para": false
+  }
+ ]
+}

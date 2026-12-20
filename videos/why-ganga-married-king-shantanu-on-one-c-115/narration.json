@@ -1,0 +1,112 @@
+{
+ "voice": "en-GB-RyanNeural",
+ "engine": "edge",
+ "duration": 61.19,
+ "lines": [
+  {
+   "i": 0,
+   "text": "What would you do if the love of your life asked you never to question her actions, no matter how cruel?",
+   "t0": 0.8,
+   "t1": 6.03,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "King Shantanu falls for a stunning woman by the river.",
+   "t0": 7.13,
+   "t1": 10.02,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "She agrees to marry him under one dark condition...",
+   "t0": 10.57,
+   "t1": 13.32,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "you must never question me, or I leave forever.",
+   "t0": 14.22,
+   "t1": 17.0,
+   "para": false
+  },
+  {
+   "i": 4,
+   "text": "He agrees blindly.",
+   "t0": 17.55,
+   "t1": 18.79,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "Soon, a child is born.",
+   "t0": 19.89,
+   "t1": 21.78,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "To his horror, she walks to the river and calmly drops the newborn in.",
+   "t0": 22.33,
+   "t1": 26.1,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "Shantanu watches in silent agony.",
+   "t0": 26.65,
+   "t1": 28.79,
+   "para": false
+  },
+  {
+   "i": 8,
+   "text": "One by one, seven sons meet this exact watery fate.",
+   "t0": 29.34,
+   "t1": 32.88,
+   "para": false
+  },
+  {
+   "i": 9,
+   "text": "When the eighth son is born, the king finally snaps.",
+   "t0": 33.98,
+   "t1": 37.2,
+   "para": true
+  },
+  {
+   "i": 10,
+   "text": "The woman stops...",
+   "t0": 37.75,
+   "t1": 38.87,
+   "para": false
+  },
+  {
+   "i": 11,
+   "text": "She reveals her true identity as the goddess Ganga.",
+   "t0": 40.32,
+   "t1": 43.55,
+   "para": true
+  },
+  {
+   "i": 12,
+   "text": "She explains the curse that forced her to free celestial beings from mortal suffering.",
+   "t0": 44.1,
+   "t1": 48.65,
+   "para": false
+  },
+  {
+   "i": 13,
+   "text": "But the promise is broken, and she vanishes into the waves, leaving behind a baby who will shape a massive war.",
+   "t0": 49.2,
+   "t1": 55.35,
+   "para": false
+  },
+  {
+   "i": 14,
+   "text": "Silence can cost you everything.",
+   "t0": 56.45,
+   "t1": 58.19,
+   "para": true
+  }
+ ]
+}

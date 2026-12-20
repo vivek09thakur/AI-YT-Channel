@@ -1,0 +1,112 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 67.32,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Two divine brothers are offered a golden fruit of supreme wisdom.",
+   "t0": 0.8,
+   "t1": 4.36,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "But only the one who circles the universe first can taste it.",
+   "t0": 4.91,
+   "t1": 8.21,
+   "para": false
+  },
+  {
+   "i": 2,
+   "text": "Kartikeya does not hesitate.",
+   "t0": 9.31,
+   "t1": 11.07,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "He leaps onto his swift peacock and blazes across the cosmos, racing past stars and oceans at the speed of thought.",
+   "t0": 11.62,
+   "t1": 18.75,
+   "para": false
+  },
+  {
+   "i": 4,
+   "text": "Ganesha looks down at his heavy belly and his tiny mount...",
+   "t0": 19.85,
+   "t1": 23.24,
+   "para": true
+  },
+  {
+   "i": 5,
+   "text": "a humble mouse.",
+   "t0": 24.14,
+   "t1": 25.21,
+   "para": false
+  },
+  {
+   "i": 6,
+   "text": "A physical race across creation is impossible.",
+   "t0": 25.76,
+   "t1": 28.65,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "He cannot win with speed.",
+   "t0": 29.2,
+   "t1": 30.94,
+   "para": false
+  },
+  {
+   "i": 8,
+   "text": "Instead, Ganesha folds his hands.",
+   "t0": 32.04,
+   "t1": 34.66,
+   "para": true
+  },
+  {
+   "i": 9,
+   "text": "He bows before his parents, Shiva and Parvati, and slowly walks in a circle around them three times.",
+   "t0": 35.21,
+   "t1": 41.84,
+   "para": false
+  },
+  {
+   "i": 10,
+   "text": "When Kartikeya returns, breathless and exhausted from orbiting the galaxies, the prize is already in Ganesha's hands.",
+   "t0": 42.94,
+   "t1": 50.31,
+   "para": true
+  },
+  {
+   "i": 11,
+   "text": "Kartikeya cries foul.",
+   "t0": 51.41,
+   "t1": 52.95,
+   "para": true
+  },
+  {
+   "i": 12,
+   "text": "But the ancient scriptures hold the truth...",
+   "t0": 53.5,
+   "t1": 55.75,
+   "para": false
+  },
+  {
+   "i": 13,
+   "text": "to a child, the parents who gave them life are the entire universe.",
+   "t0": 56.65,
+   "t1": 60.76,
+   "para": false
+  },
+  {
+   "i": 14,
+   "text": "Wisdom will always outrun raw speed.",
+   "t0": 61.86,
+   "t1": 64.32,
+   "para": true
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "title": "She followed death itself to save her husband",
+ "hook": "Love Followed Death",
+ "summary": "Savitri refused to let death take Satyavan without a fight. This is the story of devotion, wisdom, and a love that walked beside Yama himself.",
+ "cast": {
+  "Savitri": "Warm golden-brown skin, long black hair in a braid, small gold crown, saffron and cream saree with gold border, holding a small brass water pot.",
+  "Satyavan": "Warm tan skin, short black hair, plain cream dhoti with saffron sash, bare chest with thin gold thread, holding a wooden axe handle.",
+  "Yama": "Deep ash-grey skin, tall and solemn, black hair tied high, dark plum and gold royal robes, gold crown, holding a coiled rope noose."
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Death Arrived Suddenly",
+   "narration": "Satyavan falls beneath the ancient tree. His breath grows faint. His axe slips from his hand. Savitri holds him close. Why does death arrive on their happiest day?",
+   "bg": "Dense forest clearing at midday, dappled golden light through tall trees, soft dust in the air, a fallen wooden axe and scattered dry leaves on mossy ground, distant mist.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "satyavan_fallen",
+     "cast": [
+      "Satyavan"
+     ],
+     "prompt": "One full-body man lying on his side on the ground, eyes closed, peaceful pained expression, cream dhoti and saffron sash, one arm resting near a wooden axe handle",
+     "w": 0.65,
+     "x": 0.48,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "savitri_kneeling",
+     "cast": [
+      "Savitri"
+     ],
+     "prompt": "One full-body woman kneeling beside the fallen man, leaning forward with worried tender expression, saffron and cream saree, braid over shoulder, hands reaching toward him",
+     "w": 0.55,
+     "x": 0.72,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Yama Appears",
+   "narration": "A dark rider appears through the forest mist. He carries a noose of time. He takes Satyavan's spirit gently away. Savitri rises. She will not let go.",
+   "bg": "Shadowed forest path at dusk, cool blue-grey mist curling between dark tree trunks, faint golden sunset glow far behind, damp leaves and stones along a narrow dirt trail.",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": [
+    0.78,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "yama_walking",
+     "cast": [
+      "Yama"
+     ],
+     "prompt": "One full-body tall solemn god walking forward with calm stern expression, ash-grey skin, plum and gold robes, gold crown, holding a coiled rope noose in one hand",
+     "w": 0.6,
+     "x": 0.62,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    },
+    {
+     "id": "savitri_following",
+     "cast": [
+      "Savitri"
+     ],
+     "prompt": "One full-body woman walking with determined gentle expression, saffron and cream saree, braid swinging, hands folded, stepping forward with quiet courage",
+     "w": 0.5,
+     "x": 0.32,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "She Keeps Walking",
+   "narration": "Through burning fields she follows him. Through rivers of shadow she walks. Her feet bleed. Her voice stays steady. Love is stronger than fear.",
+   "bg": "Vast scorched golden plain at sunset, cracked dry earth, low orange hills on the horizon, drifting smoke, a narrow winding river of dark water, warm hazy sky.",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "yama_ahead",
+     "cast": [
+      "Yama"
+     ],
+     "prompt": "One full-body tall god walking away into the distance, back half turned, calm expression, plum and gold robes flowing, gold crown, rope noose over shoulder",
+     "w": 0.38,
+     "x": 0.72,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "savitri_walking",
+     "cast": [
+      "Savitri"
+     ],
+     "prompt": "One full-body woman walking forward with weary but steady expression, saffron and cream saree slightly dusty, braid loose, one hand holding her saree hem, other hand raised in prayer",
+     "w": 0.45,
+     "x": 0.35,
+     "y": 0.7,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Her Words Move Death",
+   "narration": "Yama turns and asks her to return. She speaks with wisdom, courage, and devotion. Her words soften even death. He offers her a boon.",
+   "bg": "Quiet mountaintop at twilight, soft violet and gold sky, smooth stone ledge, small brass lamp glowing, thin clouds below, still cool evening air.",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.28
+   ],
+   "layers": [
+    {
+     "id": "yama_listening",
+     "cast": [
+      "Yama"
+     ],
+     "prompt": "One full-body tall god standing still, listening with softened thoughtful expression, ash-grey skin, plum and gold robes, gold crown, hands lowered, rope noose loose at his side",
+     "w": 0.58,
+     "x": 0.68,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "savitri_pleading",
+     "cast": [
+      "Savitri"
+     ],
+     "prompt": "One full-body woman standing with hands folded in prayer, earnest gentle expression, saffron and cream saree, braid over shoulder, eyes raised with hope and devotion",
+     "w": 0.55,
+     "x": 0.32,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Love Wins",
+   "narration": "She asks for life, for family, for Satyavan. Yama bows and returns his soul. Dawn breaks. True love does not fear death.",
+   "bg": "Forest clearing at golden dawn, warm sunlight breaking through tall trees, soft morning mist lifting, fresh green moss, fallen leaves, a wooden axe resting on the ground.",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.22
+   ],
+   "layers": [
+    {
+     "id": "savitri_satyavan_together",
+     "cast": [
+      "Savitri",
+      "Satyavan"
+     ],
+     "prompt": "One tight group of a woman and a man sitting close together, both smiling with relief, woman in saffron and cream saree leaning toward man in cream dhoti, hands gently touching",
+     "w": 0.7,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "yama_departing",
+     "cast": [
+      "Yama"
+     ],
+     "prompt": "One full-body tall god drifting upward and away with a gentle respectful expression, plum and gold robes flowing, gold crown, hands folded in blessing",
+     "w": 0.35,
+     "x": 0.82,
+     "y": 0.42,
+     "motion": "fly",
+     "from": [
+      0.82,
+      0.55
+     ],
+     "to": [
+      1.15,
+      0.2
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Savitri Followed Yama to Bring Back Her Husband"
+}

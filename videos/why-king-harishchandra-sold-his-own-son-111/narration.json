@@ -1,0 +1,98 @@
+{
+ "voice": "en-GB-RyanNeural",
+ "engine": "edge",
+ "duration": 58.31,
+ "lines": [
+  {
+   "i": 0,
+   "text": "What is the price of absolute truth?",
+   "t0": 0.8,
+   "t1": 2.75,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "King Harishchandra was a ruler who never broke his word, but the sage Vishwamitra tested that vow to its limit.",
+   "t0": 3.3,
+   "t1": 9.55,
+   "para": false
+  },
+  {
+   "i": 2,
+   "text": "The sage demanded the King's entire kingdom as a sacrificial offering.",
+   "t0": 10.1,
+   "t1": 13.99,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "Reduced to poverty, the King still owed the sage a final payment.",
+   "t0": 15.09,
+   "t1": 18.76,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "He took his queen and their young son to Varanasi.",
+   "t0": 19.31,
+   "t1": 21.93,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "There, he sold his queen into slavery and was forced to work as a crematorium guard to earn the coin he owed.",
+   "t0": 22.48,
+   "t1": 28.38,
+   "para": false
+  },
+  {
+   "i": 6,
+   "text": "Years later, tragedy struck.",
+   "t0": 29.48,
+   "t1": 31.56,
+   "para": true
+  },
+  {
+   "i": 7,
+   "text": "A snake bite took his son's life.",
+   "t0": 32.11,
+   "t1": 34.1,
+   "para": false
+  },
+  {
+   "i": 8,
+   "text": "The queen brought the boy's body to the ghat where her husband served.",
+   "t0": 34.65,
+   "t1": 38.11,
+   "para": false
+  },
+  {
+   "i": 9,
+   "text": "She had no money to pay the cremation fee.",
+   "t0": 38.66,
+   "t1": 41.11,
+   "para": false
+  },
+  {
+   "i": 10,
+   "text": "Harishchandra recognized his family, yet he demanded the fee, for his duty as a guard came before his heart as a father.",
+   "t0": 42.21,
+   "t1": 49.18,
+   "para": true
+  },
+  {
+   "i": 11,
+   "text": "He refused to cremate his son for free.",
+   "t0": 49.73,
+   "t1": 51.93,
+   "para": false
+  },
+  {
+   "i": 12,
+   "text": "Truth is not a virtue until it costs you everything.",
+   "t0": 52.48,
+   "t1": 55.31,
+   "para": false
+  }
+ ]
+}

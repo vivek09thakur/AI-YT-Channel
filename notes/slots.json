@@ -1,0 +1,105 @@
+{
+ "generated": "2026-12-20T01:30:47+00:00",
+ "date": "2026-12-20",
+ "version": 1,
+ "about": "Publishing slots chosen from the channels' views by pipeline/tune_slots.py (Maintain, task slots). active = UTC due times the guard uses while this file is under 4 days old; configured = DUE_UTC of the workflow file.",
+ "workflows": {
+  "fact": {
+   "configured": [
+    "06:00"
+   ],
+   "active": [
+    "06:00"
+   ],
+   "phase": "watch",
+   "since": "2026-12-18",
+   "trial": null,
+   "cooldown": {},
+   "history": [
+    {
+     "date": "2026-12-18",
+     "event": "first run: on the configured slot 11:30 am"
+    },
+    {
+     "date": "2026-12-18",
+     "event": "stays at 11:30 am: the best usable hour of the last 3 days is its own (11 am, median 107.5 views over 2)"
+    },
+    {
+     "date": "2026-12-19",
+     "event": "stays at 11:30 am: only 1 of its own videos in that slot in the last 3 days, nothing to compare 7 am with yet"
+    },
+    {
+     "date": "2026-12-20",
+     "event": "stays at 11:30 am: the best usable hour of the last 3 days is its own (11 am, median 174.0 views over 2)"
+    }
+   ],
+   "summary": "stays at 11:30 am: the best usable hour of the last 3 days is its own (11 am, median 174.0 views over 2)"
+  },
+  "nlm": {
+   "configured": [
+    "01:30",
+    "09:30"
+   ],
+   "active": [
+    "01:30",
+    "09:30"
+   ],
+   "phase": "watch",
+   "since": "2026-12-18",
+   "trial": null,
+   "cooldown": {},
+   "history": [
+    {
+     "date": "2026-12-18",
+     "event": "first run: on the configured slot 7:00 am and 3:00 pm"
+    },
+    {
+     "date": "2026-12-18",
+     "event": "stays at 7:00 am: 11 am (median 107.5 over 2) does not beat its own median 154.5 by 25 % (and 20 views at least)"
+    },
+    {
+     "date": "2026-12-19",
+     "event": "stays at 7:00 am: the best usable hour of the last 3 days is its own (7 am, median 159.0 views over 2)"
+    },
+    {
+     "date": "2026-12-20",
+     "event": "stays at 7:00 am: 11 am (median 174.0 over 2) does not beat its own median 165.5 by 25 % (and 20 views at least)"
+    }
+   ],
+   "summary": "stays at 7:00 am: 11 am (median 174.0 over 2) does not beat its own median 165.5 by 25 % (and 20 views at least)"
+  },
+  "story": {
+   "configured": [
+    "02:00",
+    "10:00"
+   ],
+   "active": [
+    "02:00",
+    "10:00"
+   ],
+   "phase": "watch",
+   "since": "2026-12-18",
+   "trial": null,
+   "cooldown": {},
+   "history": [
+    {
+     "date": "2026-12-18",
+     "event": "first run: on the configured slot 7:30 am and 3:30 pm"
+    },
+    {
+     "date": "2026-12-18",
+     "event": "stays at 7:30 am and 3:30 pm: no better hour with 2+ videos on 2+ days in the last 3 days"
+    },
+    {
+     "date": "2026-12-19",
+     "event": "stays at 3:30 pm: the best usable hour of the last 3 days is its own (3 pm, median 967 views over 3)"
+    },
+    {
+     "date": "2026-12-20",
+     "event": "stays at 7:30 am: the best usable hour of the last 3 days is its own (7 am, median 450.5 views over 2)"
+    }
+   ],
+   "summary": "stays at 7:30 am: the best usable hour of the last 3 days is its own (7 am, median 450.5 views over 2)"
+  }
+ }
+}

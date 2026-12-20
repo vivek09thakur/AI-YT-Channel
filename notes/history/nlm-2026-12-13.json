@@ -1,0 +1,205 @@
+{
+ "group": "nlm",
+ "date": "2026-12-13",
+ "source": "Meta AI",
+ "channels": [
+  "Crocodile Explains"
+ ],
+ "videos": 45,
+ "works": [
+  "Physics everyday questions lead: median 312 views over 7 videos, best 916 views.",
+  "60-69s Shorts lead: median 108.5 views vs 65.0 for 70-79s, best 405 views.",
+  "9:16 Shorts beat 16:9: median 60.0 views vs 2 views for landscape.",
+  "1-2 uploads per day beat 3+: median 72.0 views vs 44.0 views.",
+  "Space can spike: top video 1150 views, 143.8/day, 71s, space topic.",
+  "NotebookLM fact pipeline carries winners: 35 videos, median 61 views, best 1150 views."
+ ],
+ "avoid": [
+  "16:9 landscape: 3 videos, median 2 views; 3 of 7 worst videos are landscape.",
+  "Science genre is weak: median 37.0 views over 8 videos, best only 158.",
+  "AI genre is flat: median 61 views over 5 videos, best only 75.",
+  "80s-plus videos fade: median 38.5 views over 6 videos, best 215.",
+  "Data is thin on Meta-AI explainer: only 2 videos, median 49.0 views, best 50."
+ ],
+ "titles": [
+  "Winners ask Why Do / Why Does / How Do with a concrete puzzle.",
+  "Example: Why Do Spacecraft Need an Exact Re-Entry Angle? got 1150 views.",
+  "Example: Why Does Lightning Strike From the Ground Up? got 916 views.",
+  "Example: Why Do Bike Gears Make Climbing Hills So Easy? got 405 views."
+ ],
+ "next_topics": [
+  "Why Does a Spinning Coin Stand Up Before It Falls?",
+  "Why Do Hot Air Balloons Rise Without an Engine?",
+  "How Does a Thermos Keep Drinks Hot and Cold?",
+  "Why Do Bridges Not Collapse Under Heavy Traffic?",
+  "Why Does a Paper Plane Stay in the Air?",
+  "How Do Noise-Cancelling Headphones Silence Sound?"
+ ],
+ "length": "Aim for 60-69 seconds: median 108.5 views, higher than 65.0 for 70-79s and 38.5 for 80s-plus.",
+ "summary": "Lead with everyday physics puzzles in 60-69s vertical Shorts, 1-2 per day, and avoid science, AI, landscape, and 80s-plus videos.",
+ "digest": {
+  "period": "2026-11-21 to 2026-12-11",
+  "has_retention": true,
+  "format": {
+   "16:9 landscape": {
+    "n": 3,
+    "median_views": 2,
+    "median_like_rate": 0.0
+   },
+   "Short 9:16": {
+    "n": 42,
+    "median_views": 60.0,
+    "median_like_rate": 2.4
+   }
+  },
+  "length": {
+   "60-69 s": {
+    "n": 12,
+    "median_views": 108.5,
+    "best": 405,
+    "median_like_rate": 2.3
+   },
+   "70-79 s": {
+    "n": 24,
+    "median_views": 65.0,
+    "best": 1150,
+    "median_like_rate": 2.1
+   },
+   "80 s and longer": {
+    "n": 6,
+    "median_views": 38.5,
+    "best": 215,
+    "median_like_rate": 3.0
+   }
+  },
+  "pipeline": {
+   "Meta-AI explainer": {
+    "n": 2,
+    "median_views": 49.0,
+    "best": 50
+   },
+   "NotebookLM fact": {
+    "n": 35,
+    "median_views": 61,
+    "best": 1150
+   },
+   "earlier / manual upload": {
+    "n": 5,
+    "median_views": 142,
+    "best": 405
+   }
+  },
+  "genre": {
+   "ai": {
+    "n": 5,
+    "median_views": 61,
+    "best": 75
+   },
+   "physics": {
+    "n": 7,
+    "median_views": 312,
+    "best": 916
+   },
+   "science": {
+    "n": 8,
+    "median_views": 37.0,
+    "best": 158
+   },
+   "space": {
+    "n": 8,
+    "median_views": 42.5,
+    "best": 1150
+   },
+   "technology": {
+    "n": 7,
+    "median_views": 59,
+    "best": 215
+   }
+  },
+  "uploads_per_day": {
+   "1-2 uploads that day": {
+    "n": 28,
+    "median_views": 72.0
+   },
+   "3+ uploads that day": {
+    "n": 14,
+    "median_views": 44.0
+   }
+  }
+ },
+ "top": [
+  {
+   "title": "Why Do Spacecraft Need an Exact Re-Entry Angle?",
+   "views": 1150,
+   "seconds": 71
+  },
+  {
+   "title": "Why Does Lightning Strike From the Ground Up?",
+   "views": 916,
+   "seconds": 70
+  },
+  {
+   "title": "Why Do Bike Gears Make Climbing Hills So Easy?",
+   "views": 405,
+   "seconds": 62
+  },
+  {
+   "title": "Why Are Soap Bubbles Always Round?",
+   "views": 405,
+   "seconds": 68
+  },
+  {
+   "title": "Why Don't Spinning Tops Fall Over?",
+   "views": 320,
+   "seconds": 76
+  },
+  {
+   "title": "How Do Airplane Wings Deflect Air to Fly?",
+   "views": 312,
+   "seconds": 68
+  },
+  {
+   "title": "How Does a Quartz Watch Keep Accurate Time?",
+   "views": 215,
+   "seconds": 83
+  }
+ ],
+ "bottom": [
+  {
+   "title": "Why Do Onions Make You Cry When You Cut Them?",
+   "views": 1,
+   "seconds": 73
+  },
+  {
+   "title": "How Does AI Know What You'll Type Next?",
+   "views": 1,
+   "seconds": 65
+  },
+  {
+   "title": "Why do we only see one side of the Moon?",
+   "views": 2,
+   "seconds": 78
+  },
+  {
+   "title": "Why does a whip make a cracking sound?",
+   "views": 2,
+   "seconds": 61
+  },
+  {
+   "title": "Why Is Space Black If the Sun Is Shining?",
+   "views": 2,
+   "seconds": 71
+  },
+  {
+   "title": "Why Do Golf Balls Have Dimples?",
+   "views": 2,
+   "seconds": 70
+  },
+  {
+   "title": "How does AI clone your voice?",
+   "views": 3,
+   "seconds": 86
+  }
+ ],
+ "generated": "2026-12-13T15:49+00:00"
+}

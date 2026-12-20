@@ -1,0 +1,201 @@
+{
+ "title": "Why Hanuman tore open his chest for Rama",
+ "hook": "His Heart Was Rama",
+ "summary": "When Hanuman is mocked for rejecting a priceless jewel, he reveals where Rama truly lives. A short story about devotion that needs no proof.",
+ "cast": {
+  "Hanuman": "Warm brown skin, short dark hair, golden crown, saffron dhoti with gold trim, coral sash, muscular build, holds a golden mace in one hand.",
+  "Rama": "Blue skin, long black hair tied back, golden crown, cream and saffron royal robes with gold trim, coral sash, calm gentle smile, holds a golden bow in one hand.",
+  "Sita": "Warm fair skin, long black braid, golden crown, plum and cream sari with gold border, gold jewellery, gentle loving smile, holds a small lotus flower in one hand."
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "He Rejects The Gift",
+   "narration": "A priceless jewel is offered to Hanuman. He bites it... and throws it away. The court gasps. Why would he reject a king's gift? Everyone watches in shock.",
+   "bg": "Grand palace hall at dusk, warm golden lamps, tall carved pillars, red carpet, scattered jewels on a brass tray, soft shadows, marble floor, open arches to evening sky",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "hanuman_rejecting",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body Hanuman standing firm, holding a jewel up then dropping it, puzzled frown, saffron dhoti, golden mace at side",
+     "w": 0.45,
+     "x": 0.5,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Searching Every Jewel",
+   "narration": "He searches every jewel for Rama. If Rama is not inside... it holds no value for him. The court laughs. They call his devotion blind. No one understands him yet.",
+   "bg": "Palace courtyard at night, stone steps, brass bowls of jewels, flickering torches, moonlit marble, carved archways, soft blue shadows, scattered petals on floor and quiet evening breeze",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "hanuman_searching",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body Hanuman kneeling, inspecting a small jewel closely in both hands, focused frown, saffron dhoti, golden crown",
+     "w": 0.42,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "A Quiet Question",
+   "narration": "Then Sita asks a quiet question. If Rama lives in your heart... will you show us? Hanuman smiles. He knows what he must do. No anger. Only love.",
+   "bg": "Quiet palace garden at dawn, soft pink light, stone bench, blooming marigold beds, marble path, gentle mist, tall trees, calm pond reflections, warm morning glow",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "sita_asking",
+     "cast": [
+      "Sita"
+     ],
+     "prompt": "One full-body Sita standing gently, hands folded, soft questioning smile, plum and cream sari, golden crown, small lotus flower",
+     "w": 0.38,
+     "x": 0.32,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "hanuman_listening",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body Hanuman standing with bowed head, hands folded, humble smile, saffron dhoti, golden crown, golden mace resting beside him",
+     "w": 0.38,
+     "x": 0.68,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 200,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "His Heart Revealed",
+   "narration": "He tears open his chest... and inside his heart... Rama and Sita sit together. The court falls silent. Love has become visible. No wound. Only light.",
+   "bg": "Palace hall bathed in warm golden light, tall pillars, soft shadows, marble floor, glowing lamps, open arches, drifting incense smoke, serene evening sky beyond outside",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.6
+   ],
+   "layers": [
+    {
+     "id": "hanuman_revealing",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body Hanuman standing tall, both hands pulling open his chest, eyes closed, peaceful devoted expression, saffron dhoti, golden crown",
+     "w": 0.65,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "rama_sita_heart",
+     "cast": [
+      "Rama",
+      "Sita"
+     ],
+     "prompt": "One tight group of Rama and Sita seated together in blessing pose, calm smiles, cream saffron robes and plum cream sari, golden crowns",
+     "w": 0.35,
+     "x": 0.5,
+     "y": 0.58,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Rama Was Home",
+   "narration": "True devotion needs no proof... yet Hanuman gives his whole heart. Because for him... Rama was never outside. Rama was always home.",
+   "bg": "Peaceful temple courtyard at sunrise, golden light, stone steps, marigold garlands, brass lamps, marble floor, soft mist, calm sky, blooming flowers along path and quiet morning air",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.45
+   ],
+   "layers": [
+    {
+     "id": "hanuman_devoted",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body Hanuman kneeling in prayer, hands folded, joyful tears, serene smile, saffron dhoti, golden crown, golden mace beside him",
+     "w": 0.4,
+     "x": 0.3,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "rama_blessing",
+     "cast": [
+      "Rama"
+     ],
+     "prompt": "One full-body Rama standing in blessing, one hand raised gently, warm calm smile, cream and saffron robes, golden crown, golden bow",
+     "w": 0.4,
+     "x": 0.7,
+     "y": 0.65,
+     "motion": "drift",
+     "from": [
+      1.1,
+      0.65
+     ],
+     "to": [
+      0.7,
+      0.65
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Hanuman Tore Open His Chest for Rama"
+}

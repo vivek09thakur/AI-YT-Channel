@@ -1,0 +1,140 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 74.12,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A newborn child looks into the morning sky...",
+   "t0": 0.8,
+   "t1": 3.43,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "and sees a ripe mango waiting to be eaten.",
+   "t0": 4.33,
+   "t1": 6.81,
+   "para": false
+  },
+  {
+   "i": 2,
+   "text": "He leaps.",
+   "t0": 7.91,
+   "t1": 8.73,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "The baby does not crawl...",
+   "t0": 9.28,
+   "t1": 10.8,
+   "para": false
+  },
+  {
+   "i": 4,
+   "text": "he flies straight toward the blazing sphere of the sun.",
+   "t0": 11.7,
+   "t1": 14.7,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "Down on Earth, the shadow spreads.",
+   "t0": 15.8,
+   "t1": 18.23,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "In the heavens, Rahu flees in terror as the child outruns him to the feast.",
+   "t0": 18.78,
+   "t1": 23.33,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "Indra panics.",
+   "t0": 24.43,
+   "t1": 25.63,
+   "para": true
+  },
+  {
+   "i": 8,
+   "text": "The cosmic order is cracking.",
+   "t0": 26.18,
+   "t1": 27.99,
+   "para": false
+  },
+  {
+   "i": 9,
+   "text": "He hurls his lightning bolt, the Vajra, straight into the child's face.",
+   "t0": 28.54,
+   "t1": 33.07,
+   "para": false
+  },
+  {
+   "i": 10,
+   "text": "The infant crashes down onto a mountain peak...",
+   "t0": 34.17,
+   "t1": 36.81,
+   "para": true
+  },
+  {
+   "i": 11,
+   "text": "jaw broken, lying cold and breathless in the dirt.",
+   "t0": 37.71,
+   "t1": 41.0,
+   "para": false
+  },
+  {
+   "i": 12,
+   "text": "Then the wind stops blowing.",
+   "t0": 42.1,
+   "t1": 43.93,
+   "para": true
+  },
+  {
+   "i": 13,
+   "text": "His father, Vayu, pulls the breath out of every living lung in the universe.",
+   "t0": 44.48,
+   "t1": 48.96,
+   "para": false
+  },
+  {
+   "i": 14,
+   "text": "Gods begin to choke.",
+   "t0": 49.51,
+   "t1": 50.99,
+   "para": false
+  },
+  {
+   "i": 15,
+   "text": "To save creation, every god rushes to the broken child, pouring boons into his sleeping body...",
+   "t0": 52.09,
+   "t1": 58.08,
+   "para": true
+  },
+  {
+   "i": 16,
+   "text": "fire will not burn him, water will not drown him, death cannot touch him.",
+   "t0": 58.98,
+   "t1": 63.46,
+   "para": false
+  },
+  {
+   "i": 17,
+   "text": "The baby who chased breakfast wakes up as Hanuman...",
+   "t0": 64.56,
+   "t1": 67.58,
+   "para": true
+  },
+  {
+   "i": 18,
+   "text": "an immortal, born from a blow to the jaw.",
+   "t0": 68.48,
+   "t1": 71.12,
+   "para": false
+  }
+ ]
+}

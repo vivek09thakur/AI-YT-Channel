@@ -1,0 +1,69 @@
+{
+ "title": "How do battery-free RFID chips actually work?",
+ "topic": "How RFID chips work without a battery",
+ "genre": "technology",
+ "slug": "how-rfid-chips-work-without-a-battery",
+ "format": "brief",
+ "description": "Learn how passive RFID tags harvest radio energy from readers to power their internal microchips. Discover how backscatter communication reflects modulated signals to transmit data wirelessly. Subscribe and follow us for more.",
+ "hashtags": [
+  "#rfid",
+  "#tech",
+  "#engineering",
+  "#electronics",
+  "#wireless",
+  "#science",
+  "#physics",
+  "#technology",
+  "#iot",
+  "#backscatter",
+  "#microchip",
+  "#hardware"
+ ],
+ "cta": "If you learned something new, support us by subscribing to the channel and following us for more.",
+ "caption_youtube": "Learn how passive RFID tags harvest radio energy from readers to power their internal microchips. Discover how backscatter communication reflects modulated signals to transmit data wirelessly. Subscribe and follow us for more.\n\n#rfid #tech #engineering #electronics #wireless #science #physics #technology #iot #backscatter #microchip #hardware #shorts",
+ "caption_instagram": "Learn how passive RFID tags harvest radio energy from readers to power their internal microchips. Discover how backscatter communication reflects modulated signals to transmit data wirelessly. Subscribe and follow us for more.\n\n#rfid #tech #engineering #electronics #wireless #science #physics #technology #iot #backscatter #microchip #hardware #reels #explore #learnsomethingnew",
+ "notebook_id": "1ce6d554-bc6d-4908-9aae-592c2b938005",
+ "sources": [
+  {
+   "title": "Explaining Backscattering—From Basics to Advanced Principles - Cykeo",
+   "url": "https://www.cykeorfid.com/explaining-backscattering-from-basics-to-advanced-principles/"
+  },
+  {
+   "title": "How Do Passive RFID Tags Get Power?",
+   "url": "https://www.rfidlabel.com/how-do-passive-rfid-tags-get-power/"
+  },
+  {
+   "title": "How Do RFID Tags Work Without Power? Passive RFID Explained - FactorySense",
+   "url": "https://www.getfactorysense.com/resources/understanding-how-rfid-works-without-power-a-simple-guide"
+  },
+  {
+   "title": "How RFID Tags Store and Transmit Data: A Simple Guide - SILION TECH",
+   "url": "https://en.silion.com.cn/portal/article/index/cid/55/id/394.html"
+  },
+  {
+   "title": "How RFID Tags Work Without Batteries - YouTube",
+   "url": "https://www.youtube.com/shorts/6HENAkoaU68"
+  },
+  {
+   "title": "What Is Backscatter in RFID? How Passive UHF Tags Send Data Back to a Reader",
+   "url": "https://syncotek.com/what-is-backscatter-in-rfid/"
+  },
+  {
+   "title": "What is the difference between passive and active tags? - GS1 GO Customer Service Portal",
+   "url": "https://support.gs1.org/support/solutions/articles/43000733398-what-is-the-difference-between-passive-and-active-tags-"
+  },
+  {
+   "title": "a-quick-overview-on-rfid-technology - Matha Electronics",
+   "url": "https://www.mathaelectronics.com/a-quick-overview-on-rfid-technology/"
+  },
+  {
+   "title": "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1523141/download-documents?artifactId=wwXzuFhHkdF2UCrVll50vG_6fGMqKHCuGS0Z3r5llyDrrvXMKF2gbdY",
+   "url": "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1523141/download-documents?artifactId=wwXzuFhHkdF2UCrVll50vG_6fGMqKHCuGS0Z3r5llyDrrvXMKF2gbdY"
+  },
+  {
+   "title": "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1557241/download-documents?artifactId=rByTcnKlfNgKn38l_7CGRgqBhlE5gywyxeBXrhrNvZVU7TyYpf1bmu0",
+   "url": "https://ptacts.uspto.gov/ptacts/public-informations/petitions/1557241/download-documents?artifactId=rByTcnKlfNgKn38l_7CGRgqBhlE5gywyxeBXrhrNvZVU7TyYpf1bmu0"
+  }
+ ],
+ "generator": "notebooklm video overview"
+}

@@ -1,0 +1,168 @@
+{
+ "voice": "en-GB-RyanNeural",
+ "engine": "edge",
+ "duration": 72.87,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A demon emperor asked for immortality...",
+   "t0": 0.8,
+   "t1": 3.1,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "and thought he outsmarted death itself.",
+   "t0": 4.0,
+   "t1": 6.24,
+   "para": false
+  },
+  {
+   "i": 2,
+   "text": "Hiranyakashipu demanded a boon: no god, man, or beast could kill him.",
+   "t0": 7.34,
+   "t1": 12.36,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "Not inside his palace, nor outside.",
+   "t0": 12.91,
+   "t1": 15.65,
+   "para": false
+  },
+  {
+   "i": 4,
+   "text": "Not by day, nor by night.",
+   "t0": 16.2,
+   "t1": 18.46,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "Not on the earth, nor in the sky.",
+   "t0": 19.01,
+   "t1": 21.21,
+   "para": false
+  },
+  {
+   "i": 6,
+   "text": "Not with a weapon forged by hands.",
+   "t0": 21.76,
+   "t1": 23.94,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "He thought every doorway of fate was shut.",
+   "t0": 25.04,
+   "t1": 27.26,
+   "para": true
+  },
+  {
+   "i": 8,
+   "text": "Until twilight bleeds across the sky...",
+   "t0": 28.36,
+   "t1": 30.61,
+   "para": true
+  },
+  {
+   "i": 9,
+   "text": "neither day nor night.",
+   "t0": 31.51,
+   "t1": 32.97,
+   "para": false
+  },
+  {
+   "i": 10,
+   "text": "A pillar bursts into splinters.",
+   "t0": 34.07,
+   "t1": 36.04,
+   "para": true
+  },
+  {
+   "i": 11,
+   "text": "Out steps a nightmare of divine fury: Narasimha.",
+   "t0": 36.59,
+   "t1": 40.02,
+   "para": false
+  },
+  {
+   "i": 12,
+   "text": "Half-man, half-lion...",
+   "t0": 40.57,
+   "t1": 42.27,
+   "para": false
+  },
+  {
+   "i": 13,
+   "text": "beast nor human.",
+   "t0": 43.17,
+   "t1": 44.39,
+   "para": false
+  },
+  {
+   "i": 14,
+   "text": "He drags the tyrant to the threshold...",
+   "t0": 45.49,
+   "t1": 47.5,
+   "para": true
+  },
+  {
+   "i": 15,
+   "text": "neither inside the hall nor outside in the yard.",
+   "t0": 48.4,
+   "t1": 51.37,
+   "para": false
+  },
+  {
+   "i": 16,
+   "text": "He heaves him onto his lap...",
+   "t0": 52.47,
+   "t1": 53.9,
+   "para": true
+  },
+  {
+   "i": 17,
+   "text": "neither earth nor sky.",
+   "t0": 54.8,
+   "t1": 56.41,
+   "para": false
+  },
+  {
+   "i": 18,
+   "text": "No blades.",
+   "t0": 56.96,
+   "t1": 57.98,
+   "para": false
+  },
+  {
+   "i": 19,
+   "text": "No bows.",
+   "t0": 58.53,
+   "t1": 59.51,
+   "para": false
+  },
+  {
+   "i": 20,
+   "text": "Just razor-sharp claws, ripping the arrogant chest wide open.",
+   "t0": 60.06,
+   "t1": 63.84,
+   "para": false
+  },
+  {
+   "i": 21,
+   "text": "Man builds walls against truth...",
+   "t0": 64.94,
+   "t1": 66.74,
+   "para": true
+  },
+  {
+   "i": 22,
+   "text": "but the divine always finds the crack.",
+   "t0": 67.64,
+   "t1": 69.87,
+   "para": false
+  }
+ ]
+}
