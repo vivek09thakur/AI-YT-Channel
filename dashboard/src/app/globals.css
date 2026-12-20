@@ -85,6 +85,9 @@ a {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-size: 18px;
   font-weight: 500;
   line-height: 1;
@@ -92,6 +95,43 @@ a {
   color: var(--color-ink);
   text-decoration: none;
   white-space: nowrap;
+}
+
+.logo {
+  display: block;
+  flex: none;
+}
+.logo-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.wordmark:hover .logo-eye {
+  animation: logo-blink 0.36s ease-in-out;
+}
+.logo-blinks .logo-eye {
+  animation: logo-blinks 7s ease-in-out 1.5s infinite;
+}
+@keyframes logo-blink {
+  50% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes logo-blinks {
+  0%,
+  91%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  93%,
+  97% {
+    transform: scaleY(0.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-eye {
+    animation: none !important;
+  }
 }
 
 .field {

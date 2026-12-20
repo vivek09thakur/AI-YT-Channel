@@ -1,18 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>
-    .t { fill: #15181d; }
-    .n { fill: #ffffff; }
-    .e { stroke: #ffffff; }
-    .d { fill: #3fb950; }
-    @media (prefers-color-scheme: dark) {
-      .t { fill: #e8eaed; }
-      .n { fill: #15181d; }
-      .e { stroke: #15181d; }
-      .d { fill: #1a7f4b; }
-    }
-  </style>
-  <rect class="t" width="64" height="64" rx="14" />
-  <rect class="n" x="13" y="27" width="11" height="11" rx="2.5" />
-  <path class="e" d="M24 32.5h15" fill="none" stroke-width="3" stroke-linecap="round" />
-  <circle class="d" cx="45" cy="32.5" r="6" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 20 480 480">
+  <clipPath id="face">
+    <path d="M256 469C96 469 28 433 28 323C28 255 40 183 58 97C64 53 96 37 124 67L176 129C192 147 208 153 232 153L280 153C306 153 326 150 346 137L414 91C446 71 482 85 480 125C478 193 484 255 484 323C484 433 416 469 256 469Z" />
+  </clipPath>
+  <g clip-path="url(#face)">
+    <rect width="256" height="380" fill="#d81b60" />
+    <rect x="256" width="256" height="380" fill="#0891a0" />
+    <rect y="380" width="256" height="132" fill="#ffb300" />
+    <rect x="256" y="380" width="256" height="132" fill="#e64a19" />
+  </g>
+  <rect x="166" y="230" width="60" height="120" rx="30" fill="#fff" />
+  <rect x="286" y="230" width="60" height="120" rx="30" fill="#fff" />
 </svg>

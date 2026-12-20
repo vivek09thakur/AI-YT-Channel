@@ -3,6 +3,7 @@ import { Suspense, type ReactNode } from "react";
 import { FiGithub } from "react-icons/fi";
 import { getSession } from "@/lib/auth";
 import { docHref, PAGES, type Heading } from "@/lib/docs";
+import { Logo } from "./Logo";
 import { NavMenu } from "./NavMenu";
 import { ThemeToggle } from "./ThemeToggle";
 import { Toc } from "./Toc";
@@ -16,6 +17,7 @@ export function DocsShell({ slug, headings, children }: { slug: string; headings
       <header className="h-[60px] shrink-0 bg-inset border-b border-line text-[15px]">
         <div className="h-full flex items-center gap-3 px-5">
           <Link href="/docs" className="wordmark">
+            <Logo />
             AI YT Channel
           </Link>
           <span className="text-slate">docs</span>
