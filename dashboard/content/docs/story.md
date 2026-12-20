@@ -22,7 +22,7 @@ between second 5 and 10, the average viewer watched 26 to 62 %, and 1,000 views 
 feed stopped handing out even the test audience (837, 621, 146, then 7 to 136 views a Short). The code had not changed
 in between, the uploads were public and Shorts-eligible, so the channel was posting more than its Shorts held: three
 uploads a day, fourteen stories told two or three times within a month. Since 19 Dec the channel's third upload, the
-Meta AI [Mythology video](/docs/mythology), no longer goes to this channel (a median of 13 views against 284 for the folk-art stories; since 20 Dec it posts to Instagram and, once one is set up, to a YouTube channel of its own), and
+Meta AI [Mythology video](/docs/mythology), no longer goes to this channel (a median of 13 views against 284 for the folk-art stories; since 20 Dec it posts to Instagram and to a YouTube channel of its own, VedaVibe), and
 the two folk-art Shorts a day changed:
 
 - **never a story that is on the channel**, whichever workflow or hand uploaded it and however it was worded (step 0);
@@ -104,7 +104,7 @@ can be moved by the [slot tuning](/docs/feedback#slot-tuning) (`--slots story` o
 videos do clearly better in another hour the slot is tried there for 3 days and goes back to the configured time if that
 did not work. A `notes/slots.json` written for other configured due times (`DAILY_TARGET` / `DUE_UTC` changed since) is
 ignored by the guard and the dashboard until the tuner has rewritten it. The [Mythology video](/docs/mythology), the channel's midday
-upload until 19 Dec, now posts to Instagram and to a YouTube channel of its own once one exists, never here; its stories still count as told, so the two workflows do not repeat
+upload until 19 Dec, now posts to Instagram and to a YouTube channel of its own (VedaVibe), never here; its stories still count as told, so the two workflows do not repeat
 each other on the shared Instagram account.
 
 ## Local use

@@ -1,8 +1,8 @@
 # Mythology video
 
 > **Off the story channel since 20 Dec.** The video goes to the Instagram accounts of group `story` and, on YouTube,
-> to a channel of its own (group `mythology`, see [Its own YouTube channel](#its-own-youtube-channel)). Until that
-> channel's secrets exist it is Instagram only.
+> to a channel of its own: VedaVibe (`YT_USER4`, group `mythology`), added on 20 Dec, see
+> [Its own YouTube channel](#its-own-youtube-channel).
 > On the story channel on YouTube these shorts had a median of 13 views over 14 uploads (the folk-art stories 284), five
 > of them retold a story the folk-art workflow had posted within the week, and three uploads a day did not hold the
 > channel's Shorts-feed reach (see [Story video](/docs/story#what-changed-on-19-dec-and-why)), so the workflow was
@@ -11,7 +11,7 @@
 > 13 to 19 Dec, the mythology reels had a median of 11 over 11 reels against 8 over 13 folk-art ones, and the
 > account's best post (41) was one of them.
 
-GitHub Action (`.github/workflows/generate-mythology-video.yml`) that makes a 45-60 s animated Hindu mythology short, 1080x1920, and uploads it as a Reel to **Instagram**: every Instagram account tagged for group **`story`**, the same Instagram account the folk-art story video posts to, and as a Short to **its own YouTube channel**: every channel whose `YT_USERn_FOR` names group **`mythology`** (none yet; never the story channel, where the folk-art story goes). It needs no LLM API key, no video model and no GPU: **Meta AI** (a headless Chrome logged in to meta.ai with your session cookies, driven in-process by `pipeline/mythology/make_video.py` through `pipeline/metaai/server.py`) writes the five-scene plan and paints every picture; ffmpeg does the animation. Its sibling for the fact channel is the [Fact video](/docs/fact). Neither touches the existing daily workflows.
+GitHub Action (`.github/workflows/generate-mythology-video.yml`) that makes a 45-60 s animated Hindu mythology short, 1080x1920, and uploads it as a Reel to **Instagram**: every Instagram account tagged for group **`story`**, the same Instagram account the folk-art story video posts to, and as a Short to **its own YouTube channel**: every channel whose `YT_USERn_FOR` names group **`mythology`** (today VedaVibe, `YT_USER4`; never the story channel, where the folk-art story goes). It needs no LLM API key, no video model and no GPU: **Meta AI** (a headless Chrome logged in to meta.ai with your session cookies, driven in-process by `pipeline/mythology/make_video.py` through `pipeline/metaai/server.py`) writes the five-scene plan and paints every picture; ffmpeg does the animation. Its sibling for the fact channel is the [Fact video](/docs/fact). Neither touches the existing daily workflows.
 
 Look: a serious lineless gouache epic in the style of modern Indian animated features, not a children's cartoon. Tall adult figures (about eight heads high) with elongated angular faces, narrow almond eyes and grave, restrained expressions; low-key cinematic lighting with most of the frame in deep plum, indigo and teal shadow and warm coral / saffron / burnt orange only where the moon, fire, torches or a low sun fall; speckled gouache texture, no black outlines. The planner is told to keep expressions grave (calm, resolute, grieving, cold, awed, fierce) and poses weighty, and a plan whose looks or poses use cartoon words (grin, cute, chibi, goofy...) is sent back to be rewritten. Each scene is an empty painted background with one to three painted character cutouts moving over it (breathing, swaying, flying across, drifting, hopping), a slow push or pan on the background, turning light rays behind a sun or a divine moment, English subtitles in Poppins across the top (three or four words at a time, one word in saffron) and a male English voice (edge-tts `en-US-ChristopherNeural`) underneath; the subtitles follow the spoken words exactly. With a Hindi voice (`en-US-BrianMultilingualNeural`, a multilingual voice that reads Devanagari as natural Hindi, or a hi-IN voice) the narration is Hindi and the English subtitle keeps step with it sentence by sentence, so the saffron word is close to, but not exactly, the word being spoken.
 
@@ -55,24 +55,27 @@ On YouTube (until 19 Dec) the slot was first 7:00 pm, the channel's third upload
    - artifacts: `mythology-final` (`final.mp4`, `thumb.jpg`, `meta.json`, `plan.json`, kept 7 days for the upload job and re-runs) and `mythology-rig` (the plan and every painting and cutout, to see what Meta AI made). The rig is deleted by the publish job as soon as the video is on the videos branch; it stays for 7 days only when a run fails before publishing, so the paintings can be looked at
    - the browser session is closed even when a step fails
 3. **publish** - `publish_mythology.py` copies the files to `mythology/<slug>-<run>/` on the `videos` branch and rebuilds `mythology.json` and `mythology/README.md` (3 push retries).
-4. **upload** - two calls of `upload-video.yml`: group `mythology` with `platforms: youtube` (a Short on every channel tagged `mythology`; while there is none the job finds no account and is skipped) and group `story` with `platforms: instagram` (a Reel on every eligible Instagram account). Nothing goes to the story channel on YouTube. To re-post by hand use **Upload - YouTube / Instagram** with folder `mythology/<slug>-<run>`, video `final.mp4`, and group `story` + `instagram` or group `mythology` + `youtube`.
+4. **upload** - two calls of `upload-video.yml`: group `mythology` with `platforms: youtube` (a Short on every channel tagged `mythology`, today VedaVibe; with no such channel the job finds no account and is skipped) and group `story` with `platforms: instagram` (a Reel on every eligible Instagram account). Nothing goes to the story channel on YouTube. To re-post by hand use **Upload - YouTube / Instagram** with folder `mythology/<slug>-<run>`, video `final.mp4`, and group `story` + `instagram` or group `mythology` + `youtube`.
 5. **report** - failure opens or comments the `pipeline-failure` issue, success closes it.
 
 ## Its own YouTube channel
 
-The video has no YouTube channel until one is tagged for it. Add the channel like any other
-([NotebookLM short > More accounts](/docs/notebooklm#4-more-accounts)) under a free number `n` (1 and 2 are today's
-two channels, 3 is the planned stickman channel on the Board), with `mythology` as its group:
+Since 20 Dec the video has one: **VedaVibe** (`@VedaVibe-x1t`), stored as `YT_USER4` (1 and 2 are the story and
+fact channels, 3 is the planned stickman channel on the Board). It was added like any other channel
+([NotebookLM short > YouTube upload](/docs/notebooklm#3-youtube-upload-optional)): a Personal-mode project and a token
+of the channel's own Google account, with `mythology` as its group:
 
 ```
-YT_USERn_REFRESH_TOKEN = token minted while logged in as the new channel
-YT_USERn_FOR = mythology
-YT_USERn_NAME = the channel's name
+YT_USER4_CLIENT_ID / YT_USER4_CLIENT_SECRET = the OAuth client of the channel's Personal-mode project
+YT_USER4_REFRESH_TOKEN = token minted while logged in as the channel
+YT_USER4_FOR = mythology
+YT_USER4_NAME = VedaVibe
 ```
 
-Mint the token on your PC with `python pipeline/renew_secrets.py --only youtube --yt-user n` (the shared
-`YT_CLIENT_ID` / `YT_CLIENT_SECRET` serve every channel). From the next run on the workflow uploads the video there as
-a Short, with no series tag in the title, next to the Instagram Reel. Nothing else has to change:
+To renew the token later: `python pipeline/renew_secrets.py --only youtube --yt-user 4` (the client is kept in
+`~/.ai-yt-channel/youtube/user4.json`). The workflow uploads the video there as a Short, with no series tag in the
+title, next to the Instagram Reel. A second channel for the same video is one more `YT_USERn_*` set with
+`YT_USERn_FOR = mythology`. How the group behaves:
 
 - `mythology` is an opt-in group: only a channel whose `YT_USERn_FOR` names it gets these videos. A channel added
   without `YT_USERn_FOR` takes every other workflow's uploads (the folk-art stories, the fact Shorts) and not this
@@ -80,9 +83,10 @@ a Short, with no series tag in the title, next to the Instagram Reel. Nothing el
 - The Maintain workflow starts writing `notes/told-mythology.txt` (the channel's titles) and, from the third video
   two days old, `notes/mythology.md` (its own audience notes), which this workflow then reads instead of
   `notes/story.md`; the [slot tuning](/docs/feedback#slot-tuning) judges the due time by this channel's views.
-- On the dashboard the Board draws a `mythology` pill under the story lane: "No YouTube account" until the secrets
-  exist, the channel afterwards. Add the key to the `DASHBOARD_ACCOUNTS` variable with `"for": ["mythology"]` to show
-  its name ([Dashboard](/docs/dashboard#how-accounts-map-to-secrets)).
+- On the dashboard the Board draws a `mythology` pill under the story lane with the channel behind it ("No YouTube
+  account" when no channel is tagged). The channel's name and group come from its entry in the `DASHBOARD_ACCOUNTS`
+  variable, `"YT_USER4": {"name": "VedaVibe", "for": ["mythology"]}`
+  ([Dashboard](/docs/dashboard#how-accounts-map-to-secrets)).
 
 To stop posting there, delete the channel's secrets or take `mythology` out of its `YT_USERn_FOR`.
 

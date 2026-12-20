@@ -193,7 +193,7 @@ Each workflow uploads with a **group** name:
 | Generate - Story video (folk art) | `story` | `shorts.mp4` as YouTube Short + Instagram Reel (the only format the workflow renders) |
 | Generate - Stickman fact reel | `stickman` | `reel.mp4` as YouTube Short + Instagram Reel (2 a day) |
 | Generate - Fact video (Meta AI) | `nlm`, or `fact` once an Instagram page names it | `final.mp4` as YouTube Short + Instagram Reel (one a day, due 11:30 am IST); with a `fact` page, as a Reel on that page only |
-| Generate - Mythology video (Meta AI) | `story` (Instagram) + `mythology` (YouTube) | `final.mp4` as Instagram Reel on the `story` accounts and as YouTube Short on the channels tagged `mythology` (none yet); not on the story channel since 20 Dec (one a day, due 12:30 pm IST) |
+| Generate - Mythology video (Meta AI) | `story` (Instagram) + `mythology` (YouTube) | `final.mp4` as Instagram Reel on the `story` accounts and as YouTube Short on the channels tagged `mythology` (VedaVibe); not on the story channel since 20 Dec (one a day, due 12:30 pm IST) |
 
 An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `story`, `stickman`, or a comma list). Two groups are opt-in and only go to an account that names them: `mythology`, a YouTube channel for the Meta AI mythology video ([how to add it](/docs/mythology#its-own-youtube-channel)), and `fact`, an Instagram page for the Meta AI fact video, which then goes there only ([how to add it](/docs/fact#its-own-instagram-page)). One run = one video = the same file to every account in that group; accounts never receive different videos. Current setup:
 
@@ -205,6 +205,8 @@ An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `s
 | YT_USER2_REFRESH_TOKEN | token minted while logged in as that channel | crocodile.explains |
 | YT_USER2_FOR | `nlm` | |
 | YT_USER3_REFRESH_TOKEN / YT_USER3_FOR | token / `stickman` | third channel (planned) |
+| YT_USER4_CLIENT_ID / YT_USER4_CLIENT_SECRET / YT_USER4_REFRESH_TOKEN | its own Personal-mode client and token | VedaVibe |
+| YT_USER4_FOR | `mythology` | the Meta AI mythology video only |
 | IG_USER1_ID / IG_USER1_TOKEN | Instagram page | crocodile.explains |
 | IG_USER1_FOR | `nlm` | |
 | IG_USER2_ID / IG_USER2_TOKEN / IG_USER2_FOR | page / `story` | Pauranik Katha (planned) |
