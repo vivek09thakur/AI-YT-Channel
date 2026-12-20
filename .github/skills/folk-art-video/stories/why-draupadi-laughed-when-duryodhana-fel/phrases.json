@@ -1,0 +1,532 @@
+{
+ "fps": 30,
+ "duration": 39.45,
+ "total_frames": 1184,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Duryodhana drowns on dry marble floors.",
+   "t0": 0.15,
+   "t1": 2.62,
+   "f0": 4,
+   "f1": 79,
+   "words": [
+    {
+     "w": "Duryodhana",
+     "f": 4
+    },
+    {
+     "w": "drowns",
+     "f": 27
+    },
+    {
+     "w": "on",
+     "f": 40
+    },
+    {
+     "w": "dry",
+     "f": 45
+    },
+    {
+     "w": "marble",
+     "f": 52
+    },
+    {
+     "w": "floors.",
+     "f": 65
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "He hikes his royal robes,",
+   "t0": 3.07,
+   "t1": 4.513,
+   "f0": 92,
+   "f1": 135,
+   "words": [
+    {
+     "w": "He",
+     "f": 92
+    },
+    {
+     "w": "hikes",
+     "f": 96
+    },
+    {
+     "w": "his",
+     "f": 107
+    },
+    {
+     "w": "royal",
+     "f": 114
+    },
+    {
+     "w": "robes,",
+     "f": 125
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "mistaking polished crystal for shimmering water,",
+   "t0": 4.513,
+   "t1": 7.543,
+   "f0": 135,
+   "f1": 226,
+   "words": [
+    {
+     "w": "mistaking",
+     "f": 135
+    },
+    {
+     "w": "polished",
+     "f": 155
+    },
+    {
+     "w": "crystal",
+     "f": 172
+    },
+    {
+     "w": "for",
+     "f": 187
+    },
+    {
+     "w": "shimmering",
+     "f": 194
+    },
+    {
+     "w": "water,",
+     "f": 215
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "but finds only solid stone.",
+   "t0": 7.543,
+   "t1": 9.13,
+   "f0": 226,
+   "f1": 274,
+   "words": [
+    {
+     "w": "but",
+     "f": 226
+    },
+    {
+     "w": "finds",
+     "f": 233
+    },
+    {
+     "w": "only",
+     "f": 244
+    },
+    {
+     "w": "solid",
+     "f": 252
+    },
+    {
+     "w": "stone.",
+     "f": 263
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "Then he walks boldly forward and plunges straight into",
+   "t0": 10.03,
+   "t1": 13.066,
+   "f0": 301,
+   "f1": 392,
+   "words": [
+    {
+     "w": "Then",
+     "f": 301
+    },
+    {
+     "w": "he",
+     "f": 309
+    },
+    {
+     "w": "walks",
+     "f": 313
+    },
+    {
+     "w": "boldly",
+     "f": 323
+    },
+    {
+     "w": "forward",
+     "f": 335
+    },
+    {
+     "w": "and",
+     "f": 348
+    },
+    {
+     "w": "plunges",
+     "f": 354
+    },
+    {
+     "w": "straight",
+     "f": 368
+    },
+    {
+     "w": "into",
+     "f": 384
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "a real pool disguised as a pristine floor.",
+   "t0": 13.066,
+   "t1": 15.31,
+   "f0": 392,
+   "f1": 459,
+   "words": [
+    {
+     "w": "a",
+     "f": 392
+    },
+    {
+     "w": "real",
+     "f": 394
+    },
+    {
+     "w": "pool",
+     "f": 402
+    },
+    {
+     "w": "disguised",
+     "f": 410
+    },
+    {
+     "w": "as",
+     "f": 428
+    },
+    {
+     "w": "a",
+     "f": 432
+    },
+    {
+     "w": "pristine",
+     "f": 434
+    },
+    {
+     "w": "floor.",
+     "f": 449
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "From the high terrace above,",
+   "t0": 16.21,
+   "t1": 17.767,
+   "f0": 486,
+   "f1": 533,
+   "words": [
+    {
+     "w": "From",
+     "f": 486
+    },
+    {
+     "w": "the",
+     "f": 494
+    },
+    {
+     "w": "high",
+     "f": 501
+    },
+    {
+     "w": "terrace",
+     "f": 509
+    },
+    {
+     "w": "above,",
+     "f": 523
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "Draupadi bursts into mocking laughter.",
+   "t0": 17.767,
+   "t1": 20.0,
+   "f0": 533,
+   "f1": 600,
+   "words": [
+    {
+     "w": "Draupadi",
+     "f": 533
+    },
+    {
+     "w": "bursts",
+     "f": 549
+    },
+    {
+     "w": "into",
+     "f": 561
+    },
+    {
+     "w": "mocking",
+     "f": 570
+    },
+    {
+     "w": "laughter.",
+     "f": 584
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "Her cruel words echo through the hall:",
+   "t0": 20.45,
+   "t1": 22.936,
+   "f0": 614,
+   "f1": 688,
+   "words": [
+    {
+     "w": "Her",
+     "f": 614
+    },
+    {
+     "w": "cruel",
+     "f": 621
+    },
+    {
+     "w": "words",
+     "f": 633
+    },
+    {
+     "w": "echo",
+     "f": 645
+    },
+    {
+     "w": "through",
+     "f": 654
+    },
+    {
+     "w": "the",
+     "f": 671
+    },
+    {
+     "w": "hall:",
+     "f": 678
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "a blind man's son is also blind.",
+   "t0": 22.936,
+   "t1": 24.86,
+   "f0": 688,
+   "f1": 746,
+   "words": [
+    {
+     "w": "a",
+     "f": 688
+    },
+    {
+     "w": "blind",
+     "f": 690
+    },
+    {
+     "w": "man's",
+     "f": 703
+    },
+    {
+     "w": "son",
+     "f": 712
+    },
+    {
+     "w": "is",
+     "f": 719
+    },
+    {
+     "w": "also",
+     "f": 724
+    },
+    {
+     "w": "blind.",
+     "f": 734
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "Duryodhana climbs out drenched in cold water,",
+   "t0": 25.76,
+   "t1": 28.304,
+   "f0": 773,
+   "f1": 849,
+   "words": [
+    {
+     "w": "Duryodhana",
+     "f": 773
+    },
+    {
+     "w": "climbs",
+     "f": 793
+    },
+    {
+     "w": "out",
+     "f": 805
+    },
+    {
+     "w": "drenched",
+     "f": 811
+    },
+    {
+     "w": "in",
+     "f": 827
+    },
+    {
+     "w": "cold",
+     "f": 831
+    },
+    {
+     "w": "water,",
+     "f": 839
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "shivering with humiliation.",
+   "t0": 28.304,
+   "t1": 29.91,
+   "f0": 849,
+   "f1": 897,
+   "words": [
+    {
+     "w": "shivering",
+     "f": 849
+    },
+    {
+     "w": "with",
+     "f": 867
+    },
+    {
+     "w": "humiliation.",
+     "f": 875
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "That single laugh lit",
+   "t0": 30.36,
+   "t1": 31.503,
+   "f0": 911,
+   "f1": 945,
+   "words": [
+    {
+     "w": "That",
+     "f": 911
+    },
+    {
+     "w": "single",
+     "f": 918
+    },
+    {
+     "w": "laugh",
+     "f": 930
+    },
+    {
+     "w": "lit",
+     "f": 939
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "text": "the spark for the Kurukshetra war.",
+   "t0": 31.503,
+   "t1": 33.28,
+   "f0": 945,
+   "f1": 998,
+   "words": [
+    {
+     "w": "the",
+     "f": 945
+    },
+    {
+     "w": "spark",
+     "f": 951
+    },
+    {
+     "w": "for",
+     "f": 960
+    },
+    {
+     "w": "the",
+     "f": 966
+    },
+    {
+     "w": "Kurukshetra",
+     "f": 972
+    },
+    {
+     "w": "war.",
+     "f": 993
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 7,
+   "text": "Subscribe for a new story every day.",
+   "t0": 34.18,
+   "t1": 36.45,
+   "f0": 1025,
+   "f1": 1094,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1025
+    },
+    {
+     "w": "for",
+     "f": 1047
+    },
+    {
+     "w": "a",
+     "f": 1054
+    },
+    {
+     "w": "new",
+     "f": 1056
+    },
+    {
+     "w": "story",
+     "f": 1063
+    },
+    {
+     "w": "every",
+     "f": 1075
+    },
+    {
+     "w": "day.",
+     "f": 1086
+    }
+   ]
+  }
+ ]
+}
