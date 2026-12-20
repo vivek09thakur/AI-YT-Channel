@@ -1,0 +1,475 @@
+{
+ "fps": 30,
+ "duration": 42.25,
+ "total_frames": 1268,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Arjuna begs to see God, then screams.",
+   "t0": 0.15,
+   "t1": 2.88,
+   "f0": 4,
+   "f1": 86,
+   "words": [
+    {
+     "w": "Arjuna",
+     "f": 4
+    },
+    {
+     "w": "begs",
+     "f": 21
+    },
+    {
+     "w": "to",
+     "f": 33
+    },
+    {
+     "w": "see",
+     "f": 38
+    },
+    {
+     "w": "God,",
+     "f": 47
+    },
+    {
+     "w": "then",
+     "f": 55
+    },
+    {
+     "w": "screams.",
+     "f": 67
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "Between two armies, Krishna grants him divine sight.",
+   "t0": 3.78,
+   "t1": 7.17,
+   "f0": 113,
+   "f1": 215,
+   "words": [
+    {
+     "w": "Between",
+     "f": 113
+    },
+    {
+     "w": "two",
+     "f": 130
+    },
+    {
+     "w": "armies,",
+     "f": 137
+    },
+    {
+     "w": "Krishna",
+     "f": 151
+    },
+    {
+     "w": "grants",
+     "f": 168
+    },
+    {
+     "w": "him",
+     "f": 182
+    },
+    {
+     "w": "divine",
+     "f": 189
+    },
+    {
+     "w": "sight.",
+     "f": 203
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 2,
+   "text": "The charioteer expands into cosmic fire.",
+   "t0": 7.62,
+   "t1": 10.16,
+   "f0": 229,
+   "f1": 305,
+   "words": [
+    {
+     "w": "The",
+     "f": 229
+    },
+    {
+     "w": "charioteer",
+     "f": 235
+    },
+    {
+     "w": "expands",
+     "f": 258
+    },
+    {
+     "w": "into",
+     "f": 273
+    },
+    {
+     "w": "cosmic",
+     "f": 282
+    },
+    {
+     "w": "fire.",
+     "f": 296
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 3,
+   "text": "Thousands of blazing faces consume the horizon.",
+   "t0": 10.61,
+   "t1": 13.33,
+   "f0": 318,
+   "f1": 400,
+   "words": [
+    {
+     "w": "Thousands",
+     "f": 318
+    },
+    {
+     "w": "of",
+     "f": 337
+    },
+    {
+     "w": "blazing",
+     "f": 341
+    },
+    {
+     "w": "faces",
+     "f": 355
+    },
+    {
+     "w": "consume",
+     "f": 365
+    },
+    {
+     "w": "the",
+     "f": 380
+    },
+    {
+     "w": "horizon.",
+     "f": 386
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 4,
+   "text": "Suns and moons burn in His eyes.",
+   "t0": 14.23,
+   "t1": 16.46,
+   "f0": 427,
+   "f1": 494,
+   "words": [
+    {
+     "w": "Suns",
+     "f": 427
+    },
+    {
+     "w": "and",
+     "f": 438
+    },
+    {
+     "w": "moons",
+     "f": 446
+    },
+    {
+     "w": "burn",
+     "f": 459
+    },
+    {
+     "w": "in",
+     "f": 470
+    },
+    {
+     "w": "His",
+     "f": 475
+    },
+    {
+     "w": "eyes.",
+     "f": 483
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 5,
+   "text": "Countless sharp teeth crush warriors,",
+   "t0": 16.91,
+   "t1": 19.542,
+   "f0": 507,
+   "f1": 586,
+   "words": [
+    {
+     "w": "Countless",
+     "f": 507
+    },
+    {
+     "w": "sharp",
+     "f": 530
+    },
+    {
+     "w": "teeth",
+     "f": 542
+    },
+    {
+     "w": "crush",
+     "f": 554
+    },
+    {
+     "w": "warriors,",
+     "f": 567
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "kings, and heroes into ash.",
+   "t0": 19.542,
+   "t1": 21.27,
+   "f0": 586,
+   "f1": 638,
+   "words": [
+    {
+     "w": "kings,",
+     "f": 586
+    },
+    {
+     "w": "and",
+     "f": 599
+    },
+    {
+     "w": "heroes",
+     "f": 606
+    },
+    {
+     "w": "into",
+     "f": 621
+    },
+    {
+     "w": "ash.",
+     "f": 631
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 6,
+   "text": "Time itself marches down His burning throats.",
+   "t0": 21.72,
+   "t1": 24.35,
+   "f0": 652,
+   "f1": 730,
+   "words": [
+    {
+     "w": "Time",
+     "f": 652
+    },
+    {
+     "w": "itself",
+     "f": 660
+    },
+    {
+     "w": "marches",
+     "f": 672
+    },
+    {
+     "w": "down",
+     "f": 687
+    },
+    {
+     "w": "His",
+     "f": 695
+    },
+    {
+     "w": "burning",
+     "f": 701
+    },
+    {
+     "w": "throats.",
+     "f": 716
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 7,
+   "text": "Arjuna trembles, dropping his weapons in horror.",
+   "t0": 25.25,
+   "t1": 28.12,
+   "f0": 758,
+   "f1": 844,
+   "words": [
+    {
+     "w": "Arjuna",
+     "f": 758
+    },
+    {
+     "w": "trembles,",
+     "f": 770
+    },
+    {
+     "w": "dropping",
+     "f": 788
+    },
+    {
+     "w": "his",
+     "f": 805
+    },
+    {
+     "w": "weapons",
+     "f": 811
+    },
+    {
+     "w": "in",
+     "f": 826
+    },
+    {
+     "w": "horror.",
+     "f": 831
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 8,
+   "text": "He weeps, pleading for his gentle friend to return...",
+   "t0": 28.57,
+   "t1": 31.53,
+   "f0": 857,
+   "f1": 946,
+   "words": [
+    {
+     "w": "He",
+     "f": 857
+    },
+    {
+     "w": "weeps,",
+     "f": 861
+    },
+    {
+     "w": "pleading",
+     "f": 872
+    },
+    {
+     "w": "for",
+     "f": 890
+    },
+    {
+     "w": "his",
+     "f": 896
+    },
+    {
+     "w": "gentle",
+     "f": 903
+    },
+    {
+     "w": "friend",
+     "f": 916
+    },
+    {
+     "w": "to",
+     "f": 929
+    },
+    {
+     "w": "return...",
+     "f": 933
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 9,
+   "text": "He wanted truth, but divinity without mercy is terror.",
+   "t0": 32.78,
+   "t1": 36.08,
+   "f0": 983,
+   "f1": 1082,
+   "words": [
+    {
+     "w": "He",
+     "f": 983
+    },
+    {
+     "w": "wanted",
+     "f": 988
+    },
+    {
+     "w": "truth,",
+     "f": 1001
+    },
+    {
+     "w": "but",
+     "f": 1013
+    },
+    {
+     "w": "divinity",
+     "f": 1019
+    },
+    {
+     "w": "without",
+     "f": 1037
+    },
+    {
+     "w": "mercy",
+     "f": 1053
+    },
+    {
+     "w": "is",
+     "f": 1064
+    },
+    {
+     "w": "terror.",
+     "f": 1069
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 10,
+   "text": "Subscribe for a new story every day.",
+   "t0": 36.98,
+   "t1": 39.25,
+   "f0": 1109,
+   "f1": 1178,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1109
+    },
+    {
+     "w": "for",
+     "f": 1131
+    },
+    {
+     "w": "a",
+     "f": 1138
+    },
+    {
+     "w": "new",
+     "f": 1140
+    },
+    {
+     "w": "story",
+     "f": 1147
+    },
+    {
+     "w": "every",
+     "f": 1159
+    },
+    {
+     "w": "day.",
+     "f": 1170
+    }
+   ]
+  }
+ ]
+}
