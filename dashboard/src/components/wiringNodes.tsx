@@ -1,9 +1,11 @@
 "use client";
 
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
+import type { IconType } from "react-icons";
+import { FiActivity, FiPackage, FiRefreshCw, FiSend, FiServer, FiUploadCloud, FiVideo } from "react-icons/fi";
 import type { Platform } from "@/lib/model";
 import type { FieldState } from "@/lib/state";
-import type { InputDef, OutputDef, Presence, WorkflowNodeDef } from "@/lib/wiring";
+import type { InputDef, OutputDef, Presence, WorkflowKind, WorkflowNodeDef } from "@/lib/wiring";
 import { PlatformIcon } from "./icons";
 import { GroupNodeView, type GroupNode } from "./nodes";
 
@@ -25,12 +27,16 @@ export const CL_HEAD = 30;
 export const CHIP_W = 149;
 export const CHIP_H = 40;
 export const CHIP_GAP = 6;
-export const WF_W = 270;
+// Wide enough for the longest workflow name next to the kind glyph, so no title is cut.
+export const WF_W = 346;
 export const WF_H = 66;
 export const OUT_W = 240;
 export const OUT_H = 50;
 export const CH_W = 250;
 export const CH_H = 56;
+
+/** What a workflow is for, as the glyph at the head of its tile; the colour comes from the `kind-` class. */
+export const KIND_ICON: Record<WorkflowKind, IconType> = { generate: FiVideo, upload: FiUploadCloud, action: FiPackage, check: FiActivity, maintain: FiRefreshCw, deploy: FiSend, service: FiServer };
 
 const hidden = { opacity: 0, pointerEvents: "none" as const };
 
@@ -62,14 +68,20 @@ export function InputNodeView({ data }: NodeProps<InputNode>) {
 
 export function FlowNodeView({ data }: NodeProps<FlowNode>) {
   const { def } = data;
+  const Icon = KIND_ICON[def.kind];
   return (
-    <div className={`tile wire-tile wire-flow is-${def.kind}`} role="button" aria-label={`${def.name}: ${def.when}`}>
+    <div className={`tile wire-tile wire-flow kind-${def.kind}`} role="button" aria-label={`${def.name}: ${def.when}`}>
       <Handle type="target" position={Position.Left} id="in" style={hidden} />
       <Handle type="source" position={Position.Right} id="out" style={hidden} />
       <Handle type="target" position={Position.Right} id="fb" style={hidden} />
-      <span className="leading-5 truncate">{def.name}</span>
-      <span className="wire-meta">
-        <span className="truncate">{def.when}</span>
+      <span className="wire-kind" aria-hidden>
+        <Icon />
+      </span>
+      <span className="wire-text">
+        <span className="leading-5 truncate">{def.name}</span>
+        <span className="wire-meta">
+          <span className="truncate">{def.when}</span>
+        </span>
       </span>
     </div>
   );

@@ -1,13 +1,13 @@
 "use client";
 
 import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useNodesInitialized, useReactFlow, type Edge, type FitViewOptions } from "@xyflow/react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FiExternalLink, FiX } from "react-icons/fi";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { FiExternalLink, FiSidebar, FiX } from "react-icons/fi";
 import type { WiringLive } from "@/lib/state";
 import { GROUPS, OPT_IN, type Group } from "@/lib/model";
 import { ago } from "@/lib/time";
 import { CLUSTERS, EDGES, EDGE_WORDS, INPUTS, KIND_WORDS, OTHER_CLUSTER, OUTPUTS, WORKFLOW_NODES, familyMembers, presenceOf, type EdgeKind, type InputDef, type Presence, type WiringEdge } from "@/lib/wiring";
-import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, GROUP_H, GROUP_W, OUT_H, OUT_W, WF_H, WF_W, wiringNodeTypes, type WiringNode } from "./wiringNodes";
+import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, GROUP_H, GROUP_W, KIND_ICON, OUT_H, OUT_W, WF_H, WF_W, wiringNodeTypes, type WiringNode } from "./wiringNodes";
 import { useHash } from "./useHash";
 
 /** `inputs` opens on the secrets and the workflows that read them (the Secrets page); the default shows the whole map. */
@@ -37,6 +37,32 @@ const EDGE_STYLE: Record<EdgeKind, { stroke: string; type: Edge["type"]; sourceH
 const BACK_WORDS: Record<EdgeKind, string> = { reads: "reads", writes: "written by", calls: "called by", starts: "started by", posts: "receives from", feedback: "reads back", measures: "measured by" };
 
 type Focus = { kind: "node"; id: string } | { kind: "loop" } | null;
+
+// The details panel is optional: hiding it leaves the picked wiring lit, and the choice is kept for the next pick and the next visit.
+const DETAILS_KEY = "wiring-details";
+const DETAILS_EVENT = "wiringdetails";
+let detailsNow: boolean | null = null;
+const subscribeDetails = (cb: () => void) => {
+  window.addEventListener(DETAILS_EVENT, cb);
+  return () => window.removeEventListener(DETAILS_EVENT, cb);
+};
+const readDetails = () => {
+  if (detailsNow !== null) return detailsNow;
+  try {
+    return localStorage.getItem(DETAILS_KEY) !== "off";
+  } catch {
+    return true;
+  }
+};
+function setDetails(on: boolean) {
+  detailsNow = on;
+  try {
+    localStorage.setItem(DETAILS_KEY, on ? "on" : "off");
+  } catch {
+    // Private mode or storage disabled: the choice still holds for this page.
+  }
+  window.dispatchEvent(new Event(DETAILS_EVENT));
+}
 
 const clusterId = (name: string) => `cluster:${name}`;
 
@@ -70,6 +96,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
   // `undefined` until the first click: before that a node id in the URL hash is what is open, so a link can point at one secret or workflow.
   const [picked, setPicked] = useState<Focus | undefined>(undefined);
   const hash = useHash();
+  const details = useSyncExternalStore(subscribeDetails, readDetails, () => true);
   const box = useRef<HTMLDivElement>(null);
 
   // Static layout plus the live overlay. Inputs sit as chips inside one card per cluster; the card carries the edges,
@@ -333,6 +360,17 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
 
   const pick = useCallback((id: string) => setFocus((f) => (f?.kind === "node" && f.id === id ? null : { kind: "node", id })), [setFocus]);
 
+  // Escape puts the map back as it was: nothing picked, nothing lit. Hiding only the panel is the panel's own button.
+  const active = focus !== null;
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFocus(null);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [active, setFocus]);
+
   const selected = focus?.kind === "node" ? focus.id : null;
   const selNode = selected ? baseNodes.find((n) => n.id === selected) : null;
 
@@ -367,6 +405,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
     return members.sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((name) => ({ name, present: true, ...meta.get(name) }));
   }, [selNode, meta, secretNames, variableNames]);
 
+  const KindIcon = selNode?.type === "flow" ? KIND_ICON[selNode.data.def.kind] : null;
   const settings = `https://github.com/${live.repo}/settings/secrets/actions`;
   const variablesUrl = `https://github.com/${live.repo}/settings/variables/actions`;
 
@@ -423,25 +462,35 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
           <Refit container={box} ids={lensIds} />
         </ReactFlow>
 
-        {selNode && detail && (
+        {selNode && detail && !details && (
+          <button type="button" className="btn wire-panel-open" onClick={() => setDetails(true)}>
+            <FiSidebar aria-hidden /> Show details
+          </button>
+        )}
+        {selNode && detail && details && (
         <aside className="wire-panel" aria-label="Connections">
-          <div className="flex items-start justify-between gap-3">
+          <div className="wire-panel-head">
             <div className="min-w-0">
               <h2 className="text-[16px] leading-6 break-words">{names.get(selNode.id)}</h2>
               <p className="text-[12px] text-slate">
                 {selNode.type === "cluster" && selNode.data.summary}
                 {selNode.type === "secret" && `${selNode.data.def.env ? "Vercel environment variable" : selNode.data.def.type === "variable" ? "repository variable" : "repository secret"}, ${selNode.data.presence.label}`}
-                {selNode.type === "flow" && KIND_WORDS[selNode.data.def.kind]}
+                {selNode.type === "flow" && KindIcon && (
+                  <span className={`wire-kind-word kind-${selNode.data.def.kind}`}>
+                    <KindIcon aria-hidden />
+                    {KIND_WORDS[selNode.data.def.kind]}
+                  </span>
+                )}
                 {selNode.type === "out" && selNode.data.def.place}
                 {selNode.type === "channel" && `${selNode.data.platform === "youtube" ? "YouTube channel" : "Instagram account"}, ${selNode.data.configured ? "ready" : "secrets missing"}`}
                 {selNode.type === "upgroup" && `upload group, ${selNode.data.ok ? "taken by the accounts on the right" : "no account takes it yet"}`}
               </p>
             </div>
-            <button type="button" className="btn btn-quiet btn-icon" aria-label="Close" onClick={() => setFocus(null)}>
+            <button type="button" className="btn btn-quiet btn-icon" aria-label="Hide details" title="Hide details, keep the wiring lit" onClick={() => setDetails(false)}>
               <FiX aria-hidden />
             </button>
           </div>
-          <p className="text-[13px] text-ink-soft mt-2">
+          <p className="text-[13px] text-ink-soft">
             {selNode.type === "secret" && selNode.data.def.what}
             {selNode.type === "flow" && `${selNode.data.def.what}. ${selNode.data.def.when}.`}
             {selNode.type === "out" && selNode.data.def.what}
