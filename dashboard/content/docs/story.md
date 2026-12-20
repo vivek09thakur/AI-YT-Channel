@@ -89,14 +89,13 @@ many viewers stay. Judge the change on **% watched** and on **views per Short ov
    `YT_USERn_FOR` / `IG_USERn_FOR` secret contains `story` (today: YT_USER1 IExplainHinduism, IG_USER2 Pauranik Katha;
    see [NotebookLM short, section 4](/docs/notebooklm#4-more-accounts)). The run page shows one `youtube / userN` / `instagram / userN` job per target.
 
-Schedule: stories are due at 7:30 am and 3:30 pm IST. Every story is the 9:16 `shorts.mp4` (YouTube Short + Instagram Reel):
+Schedule: stories are due at 7:30 am and 9:30 am IST (mornings since 21 Dec: over the month before, this channel's Shorts posted from 7 to 8 am had a median of 931 views against 604 for 3 to 4 pm and 16 after 5 pm; see the [Overview](/docs)). Every story is the 9:16 `shorts.mp4` (YouTube Short + Instagram Reel):
 on this channel the 16:9 landscape uploads got a fraction of the Shorts' views, so the workflow no longer renders or uploads
 one (manual runs included). GitHub delays or drops cron slots on the hour / half hour, so every
 slot sits on :17 / :47 and the cron ticks every 30 minutes from 6:47 am to 9:17 pm (the dashboard's `/api/trigger` tries
 every 15 minutes for 2.5 hours after each due time); a tick only runs while a story that is due by then is missing
 (`DUE_UTC`, at most `DAILY_TARGET` = 2 a day, from `videos.json` on the `videos` branch) and the latest due time is
-less than 2.5 hours old (the guard's `--window`; later than that the story is skipped for the day rather than posted in
-the evening, where this channel's uploads flop), so the retries keep going
+less than 2.5 hours old (the guard's `--window`; later than that the story is skipped for the day rather than posted hours away from its slot), so the retries keep going
 until the story is published, the second story is never made before its time and a third is never made. The picker and
 both dedupe checks read `mythology.json` and `notes/told-story.txt` as well as `videos.json`, since everything on the channel counts.
 The due times

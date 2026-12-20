@@ -10,8 +10,10 @@ name: Generate - Story video (folk art)
 
 on:
   schedule:
-    # 2 stories a day, due 7:30 am and 3:30 pm IST by default (9:16 Shorts); the channel's third daily upload, the Meta
-    # AI mythology short, posts to Instagram only since 20 Dec. From 11 to 16 Dec every folk-art Short got about 1,000 Shorts-feed
+    # 2 stories a day, due 7:30 am and 9:30 am IST by default (9:16 Shorts). Mornings since 21 Dec: over the month before, the uploads that went out in the morning had the most views on both
+    # YouTube channels (story channel: a median of 931 views for 7 to 8 am against 604 for 3 to 4 pm and 16 after 5 pm; fact
+    # channel 62 against 44) and the most likes on Instagram, so every post now goes out before 10 am.
+    # The channel's third daily upload, the Meta AI mythology short, left it on 20 Dec. From 11 to 16 Dec every folk-art Short got about 1,000 Shorts-feed
     # views and none grew past that, then the feed stopped handing out even those (7 to 136 views on 18 and 19 Dec), so
     # the stories are now shorter, open on their hook and never repeat what is on the channel. The due times are tuned
     # from the channel's views: the daily slots task of the Maintain workflow (pipeline/tune_slots.py) may move one of
@@ -95,7 +97,7 @@ permissions:
 
 env:
   DAILY_TARGET: '2'   # scheduled videos per day (guard job)
-  DUE_UTC: '02:00 10:00'   # configured due times of the 1st and 2nd story (7:30 am and 3:30 pm IST); the slot tuning in notes/slots.json may move one (guard job, --slots)
+  DUE_UTC: '02:00 04:00'   # configured due times of the 1st and 2nd story (7:30 am and 9:30 am IST); the slot tuning in notes/slots.json may move one (guard job, --slots)
   KIT: .github/skills/folk-art-video
   PYTHONUNBUFFERED: '1'
   # scheduled runs have no inputs: these are the defaults used then

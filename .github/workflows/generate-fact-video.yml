@@ -12,7 +12,7 @@ name: Generate - Fact video (Meta AI)
 # whose IG_USERn_FOR names group "fact" and nowhere else: not to YouTube and not to the fact channel's Instagram (since
 # 20 Dec; until then the video shared group "nlm" with the NotebookLM shorts). "fact" is an opt-in group, so an account
 # without IG_USERn_FOR does not count, and while no page is tagged the scheduled slots make nothing (guard job).
-# Scheduled once a day (late morning, retried through the afternoon if missed): the make job picks its own fact, a
+# Scheduled once a day (early morning, retried for 2.5 hours if missed): the make job picks its own fact, a
 # fandom one every time (Ben 10, Pokemon, MCU by weight, never the franchise that went out last, read from
 # explainer.json on the videos branch: what the fact channel's reels were watched for on Instagram), avoiding what is
 # already there and guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
@@ -50,7 +50,8 @@ on:
         type: boolean
         default: false
   schedule:
-    # One fact video a day, due 11:30 am IST. The slot tuning of the Maintain workflow (pipeline/tune_slots.py,
+    # One fact video a day, due 6:30 am IST, so it is on the page about 7 am: the fact channel's best reels on Instagram
+    # went out between 6:50 and 7:30 am, and since 21 Dec every post goes out in the morning. The slot tuning of the Maintain workflow (pipeline/tune_slots.py,
     # notes/slots.json; the guard reads it) works from YouTube views, where this video does not post, so the due time
     # stays at DUE_UTC. The crons
     # tick every 30 minutes from 6:52 am to 9:22 pm IST (GitHub drops ticks now and then: on 14 Dec a lone 11:37 am slot
@@ -72,7 +73,7 @@ permissions:
 env:
   PYTHONUNBUFFERED: '1'
   DAILY_TARGET: '1'   # scheduled videos per day (guard job)
-  DUE_UTC: '06:00'   # configured due time (11:30 am IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
+  DUE_UTC: '01:00'   # configured due time (6:30 am IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
   FORMAT: short   # always a 1080x1920 Short (make_video.py --format landscape still exists for local use)
   GENRE: ${{ inputs.genre || 'fandom' }}   # the page's lane: a franchise fact every time (make_video.py FANDOM_WEIGHT)
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}

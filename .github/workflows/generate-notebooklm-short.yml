@@ -23,7 +23,10 @@ name: Generate - NotebookLM fact short
 
 on:
   schedule:
-    # 2 shorts a day, due 7:00 am and 3:00 pm IST by default (the second after NotebookLM's quota reset, about 1:30 pm).
+    # 2 shorts a day, due 7:00 am and 9:00 am IST by default. Mornings since 21 Dec: over the month before, the uploads that went out in the morning had the most views on both
+    # YouTube channels (story channel: a median of 931 views for 7 to 8 am against 604 for 3 to 4 pm and 16 after 5 pm; fact
+    # channel 62 against 44) and the most likes on Instagram, so every post now goes out before 10 am.
+    # Both fall in one NotebookLM quota day (it resets about 1:30 pm IST), which the account's few videos a day cover.
     # The due times are tuned from the channel's views: the daily slots task of the Maintain workflow
     # (pipeline/tune_slots.py) may move one of them to the hour that did best in the last 3 days, keeps the move when it
     # worked and comes back to DUE_UTC when it did not (notes/slots.json on the videos branch; the guard reads it). So
@@ -111,7 +114,7 @@ permissions:
 
 env:
   DAILY_TARGET: '2'   # scheduled videos per day (guard job)
-  DUE_UTC: '01:30 09:30'   # configured due times of the 1st and 2nd short (7:00 am and 3:00 pm IST); the slot tuning in notes/slots.json may move one (guard job, --slots)
+  DUE_UTC: '01:30 03:30'   # configured due times of the 1st and 2nd short (7:00 am and 9:00 am IST); the slot tuning in notes/slots.json may move one (guard job, --slots)
   GENRE: ${{ inputs.genre || 'auto' }}
   TOPIC_OVERRIDE: ${{ inputs.topic || '' }}
   # LLM that picks the topic: auto = first working key, free tiers first (gemini, mistral, cerebras, ...); with no key

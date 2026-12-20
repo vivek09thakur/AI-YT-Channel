@@ -16,9 +16,9 @@ The target is --max, or with --due the number of due times that have already pas
 with --due "03:37 09:37" a slot before 03:37 UTC does nothing (a stale cron event GitHub delivered hours late), one
 before 09:37 UTC makes at most 1 video, later slots at most 2, so retry slots never make a video ahead of its time.
 A missing video is pursued for --window minutes (default 150) after the latest due time only: the crons tick all day,
-and a video that could not be made in that time is skipped rather than posted hours later (on the story channel every
-upload after 4:30 pm IST got under 20 views). The next due time opens a new window, and a video missed in the morning
-is made up for in the afternoon window, as the target still counts it.
+and a video that could not be made in that time is skipped rather than posted hours away from its slot (the slots
+are the hours the channels' numbers were best in). The next due time opens a new window, and a video missed in the morning
+is made up for in the window of the next due time, as the target still counts it.
 With --slots <id> the due times come from notes/slots.json on the videos branch instead (the slot tuning of the
 Maintain workflow, pipeline/tune_slots.py) while that file is under 4 days old; --due stays the fallback.
 

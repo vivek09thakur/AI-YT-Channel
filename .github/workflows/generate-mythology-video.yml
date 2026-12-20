@@ -22,7 +22,9 @@ name: Generate - Mythology video (Meta AI)
 
 on:
   schedule:
-    # One mythology Reel a day for Instagram, due 12:30 pm IST. Until 19 Dec the same video also went to the story
+    # One mythology Reel a day, due 8:30 am IST: since 21 Dec every post goes out in the morning (the hours with the
+    # most views and likes over the month before), and 8:30 am puts it an hour after the first folk-art story and an
+    # hour before the second on the Instagram account the three share. Until 19 Dec the same video also went to the story
     # channel on YouTube as a Short: there these shorts had a median of 13 views over 14 uploads (the folk-art stories
     # 284), five of them retold a story the folk-art workflow had posted within the week, and three uploads a day did
     # not keep the channel's Shorts-feed reach, so the workflow was paused on 19 Dec. On Instagram the same reels do
@@ -82,7 +84,7 @@ permissions:
 env:
   PYTHONUNBUFFERED: '1'
   DAILY_TARGET: '1'   # scheduled videos per day (guard job)
-  DUE_UTC: '07:00'   # configured due time (12:30 pm IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
+  DUE_UTC: '03:00'   # configured due time (8:30 am IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 

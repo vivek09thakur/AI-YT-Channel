@@ -38,11 +38,18 @@ class CronAndWorkflowFiles(unittest.TestCase):
     def test_real_workflows(self):
         specs = {s['id']: s for s in ts.load_specs(ROOT / '.github' / 'workflows')}
         self.assertEqual(set(specs), {'story', 'mythology', 'fact', 'nlm'}, 'stickman has its crons commented out, so it is not tuned')
-        self.assertEqual(specs['story']['configured'], ['02:00', '10:00'])
+        self.assertEqual(specs['story']['configured'], ['02:00', '04:00'])
         self.assertEqual((specs['story']['group'], specs['story']['target'], specs['story']['index']), ('story', 2, 'videos.json'))
-        self.assertEqual((specs['mythology']['configured'], specs['mythology']['group']), (['07:00'], 'mythology'))
-        self.assertEqual((specs['nlm']['configured'], specs['nlm']['group']), (['01:30', '09:30'], 'nlm'))
-        self.assertEqual((specs['fact']['configured'], specs['fact']['group'], specs['fact']['index']), (['06:00'], 'fact', 'explainer.json'))
+        self.assertEqual((specs['mythology']['configured'], specs['mythology']['group']), (['03:00'], 'mythology'))
+        self.assertEqual((specs['nlm']['configured'], specs['nlm']['group']), (['01:30', '03:30'], 'nlm'))
+        self.assertEqual((specs['fact']['configured'], specs['fact']['group'], specs['fact']['index']), (['01:00'], 'fact', 'explainer.json'))
+        # every post in the morning, the workflows half an hour apart and a workflow's own two slots two hours apart
+        due = sorted(ts.to_min(t) for s in specs.values() for t in s['configured'])
+        self.assertTrue(all(ts.utc_to_ist(d) < 12 * 60 for d in due), 'a due time after noon IST')
+        self.assertTrue(all(b - a >= ts.SPACING_MIN for a, b in zip(due, due[1:])), 'two workflows due within 30 minutes of each other')
+        for s in specs.values():
+            own = sorted(ts.to_min(t) for t in s['configured'])
+            self.assertTrue(all(b - a >= ts.OWN_SPACING_MIN for a, b in zip(own, own[1:])), s['id'])
         for s in specs.values():
             for due in s['configured']:
                 self.assertTrue(ts.covered(s, ts.to_min(due)), f'{s["id"]} {due} has no retry ticks after it')

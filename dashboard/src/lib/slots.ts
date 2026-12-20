@@ -10,7 +10,7 @@ import type { WorkflowDef } from "./model";
 export const SLOTS_FILE = "notes/slots.json";
 export const SLOTS_MAX_AGE_H = 96;
 /** The trigger keeps retrying this long after a due time (the guard job's --window, published_today.py); the next due
- *  time or the end of the day cuts it short. 2.5 hours: on the story channel every upload after 4:30 pm IST flopped. */
+ *  time or the end of the day cuts it short. 2.5 hours: a video that still fails by then is skipped, not posted hours away from its slot. */
 export const WINDOW_MIN = 150;
 export const DAY_END_IST = "21:00";
 /** The generate crons tick in these UTC hours (6:30 am to 9:29 pm IST), at each workflow's `tickMinutes`. */

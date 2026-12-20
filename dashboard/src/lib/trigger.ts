@@ -38,7 +38,7 @@ export function dueCount(dueIST: string[], nowIST: string, target: number) {
   return Math.max(1, Math.min(target, passed));
 }
 
-/** Inside one of the workflow's [from, to) ranges (morning and afternoon). */
+/** Inside one of the workflow's [from, to) ranges (one per due time). */
 export function inWindow(windowsIST: [string, string][], nowIST: string) {
   const n = toMin(nowIST);
   return windowsIST.some(([from, to]) => n >= toMin(from) && n < toMin(to));

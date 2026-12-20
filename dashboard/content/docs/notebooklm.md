@@ -1,6 +1,6 @@
 # NotebookLM short
 
-Twice a day (due 7:00 am and 3:00 pm IST, tried every 15 to 30 minutes until published, until 11:00 am / 6:00 pm) or by hand, this workflow:
+Twice a day (due 7:00 am and 9:00 am IST, tried every 15 to 30 minutes until published, for 2.5 hours after each due time) or by hand, this workflow:
 
 - asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`). Two lanes: science most of the
   time, pop culture at most one short in four (only when the three newest published shorts were all science). Science
@@ -192,8 +192,8 @@ Each workflow uploads with a **group** name:
 | Generate - NotebookLM fact short | `nlm` | `reel.mp4` as YouTube Short + Instagram Reel (always 9:16: a 16:9 overview is re-framed before upload) |
 | Generate - Story video (folk art) | `story` | `shorts.mp4` as YouTube Short + Instagram Reel (the only format the workflow renders) |
 | Generate - Stickman fact reel | `stickman` | `reel.mp4` as YouTube Short + Instagram Reel (2 a day) |
-| Generate - Fact video (Meta AI) | `fact` | `final.mp4` as Instagram Reel on the page tagged `fact` only (one a day, due 11:30 am IST; DailyWizs) |
-| Generate - Mythology video (Meta AI) | `story` (Instagram) + `mythology` (YouTube) | `final.mp4` as Instagram Reel on the `story` accounts and as YouTube Short on the channels tagged `mythology` (VedaVibe); not on the story channel since 20 Dec (one a day, due 12:30 pm IST) |
+| Generate - Fact video (Meta AI) | `fact` | `final.mp4` as Instagram Reel on the page tagged `fact` only (one a day, due 6:30 am IST; DailyWizs) |
+| Generate - Mythology video (Meta AI) | `story` (Instagram) + `mythology` (YouTube) | `final.mp4` as Instagram Reel on the `story` accounts and as YouTube Short on the channels tagged `mythology` (VedaVibe); not on the story channel since 20 Dec (one a day, due 8:30 am IST) |
 
 An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `story`, `stickman`, or a comma list). Two groups are opt-in and only go to an account that names them: `mythology`, a YouTube channel for the Meta AI mythology video ([how to add it](/docs/mythology#its-own-youtube-channel)), and `fact`, the Instagram page of the Meta AI fact video, which posts nowhere else ([how to add it](/docs/fact#its-own-instagram-page)). One run = one video = the same file to every account in that group; accounts never receive different videos. Current setup:
 
@@ -249,14 +249,14 @@ Change the wording:
 
 | Job | What it checks or does |
 |---|---|
-| Guard | scheduled runs only: skips everything unless a short that is due by now (`DUE_UTC`: 7:00 am / 3:00 pm IST, counted per UTC day) is still missing, so the 30-minute slots keep trying until the short is published and do nothing afterwards |
+| Guard | scheduled runs only: skips everything unless a short that is due by now (`DUE_UTC`: 7:00 am / 9:00 am IST, counted per UTC day) is still missing, so the 30-minute slots keep trying until the short is published and do nothing afterwards |
 | Precheck | at least one upload account (YouTube or Instagram) eligible for group `nlm`, otherwise the run cancels itself here, grey **Cancelled** with the reason in the summary (skipped for manual `upload=off` runs); token present and valid, NotebookLM quota (exhausted = same cancel, not a failure), deletes leftover notebooks whose title is a `topics.json` topic (the make job deletes its own notebook even when it fails, so leftovers are rare; one left by a killed run with an LLM topic is listed as KEEP and can be deleted by hand) |
 | Make | topic (LLM, checked against `nlm.json` for repeats; `topics.json` without a key), research, video (daily Video Overview quota reached = run cancels itself, reason in the summary), trim, title/description, optional 9:16 re-frame, thumbnail, captions |
 | Publish | copies to `videos` branch, updates `nlm.json` |
 | Upload | calls `upload-video.yml` with group `nlm`: detects accounts, one job per account (`instagram / user1` ...); each upload is tried 3 times |
 | Report | on failure opens (or comments on) one issue labelled `pipeline-failure` with the run link; the next good run closes it. Not run for a cancelled run: the expected stops above are not failures |
 
-Schedule: shorts are due at 7:00 am and 3:00 pm IST (the second after the NotebookLM quota reset, about 1:30 pm). GitHub delays or drops cron slots on the hour / half hour, so every tick sits on :07 / :37 and the cron ticks every 30 minutes from 6:37 am to 9:07 pm (`7,37 1-15 * * *`; the dashboard's `/api/trigger` tries every 15 minutes for 2.5 hours after each due time). A tick only runs while a short that is due by then is missing, so the retries keep going until the short is published, the second short is never made before 3:00 pm and a third short is never made. The due times can be moved by the [slot tuning](/docs/feedback#slot-tuning) (`--slots nlm` on the guard line): when the channel's videos do clearly better in another hour, that slot is tried there for 3 days and goes back to its configured time if that did not work.
+Schedule: shorts are due at 7:00 am and 9:00 am IST (mornings since 21 Dec, the hours with the most views over the month before; both fall in one NotebookLM quota day, which resets about 1:30 pm, and the account's few videos a day cover two). GitHub delays or drops cron slots on the hour / half hour, so every tick sits on :07 / :37 and the cron ticks every 30 minutes from 6:37 am to 9:07 pm (`7,37 1-15 * * *`; the dashboard's `/api/trigger` tries every 15 minutes for 2.5 hours after each due time). A tick only runs while a short that is due by then is missing, so the retries keep going until the short is published, the second short is never made before 9:00 am and a third short is never made. The due times can be moved by the [slot tuning](/docs/feedback#slot-tuning) (`--slots nlm` on the guard line): when the channel's videos do clearly better in another hour, that slot is tried there for 3 days and goes back to its configured time if that did not work.
 
 ### Upload an already made video (no NotebookLM quota)
 

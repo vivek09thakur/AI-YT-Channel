@@ -36,9 +36,12 @@ export type WorkflowDef = {
   pausedUntilAccount?: boolean;
 };
 
-// Two videos a day per guarded workflow, due in the morning (7 to 8 am IST) and the afternoon (3 to 4 pm IST), 30 minutes
-// apart so their runs and their pushes to the videos branch do not pile up; the two Meta AI workflows add one video each
-// (fact due 11:30 am, mythology 12:30 pm IST). The mythology video is off the story channel since 20 Dec: on YouTube it
+// Every post goes out in the morning since 21 Dec: over the month before, the morning uploads had the most views on both
+// YouTube channels (story channel: a median of 931 views for 7 to 8 am against 604 for 3 to 4 pm and 16 after 5 pm) and
+// the most likes on Instagram. Two videos a day per guarded workflow, two hours apart (7:00 and 9:00, 7:30 and 9:30 am
+// IST), the workflows 30 minutes apart so their runs and their pushes to the videos branch do not pile up; the two Meta
+// AI workflows add one video each (fact due 6:30 am, mythology 8:30 am IST, an hour from each folk-art story on the
+// Instagram account they share). The mythology video is off the story channel since 20 Dec: on YouTube it
 // was that channel's third upload of the day and got a median of 13 views, on Instagram it gets reach. So it posts to
 // the story group's Instagram accounts and to a YouTube channel of its own, group `mythology` (VedaVibe). The fact
 // video left the fact channel on 20 Dec as well: it posts to an Instagram page of its own, group `fact`, and nowhere
@@ -59,7 +62,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     subtitle: "NotebookLM video overview",
     file: "generate-notebooklm-short.yml",
     index: "nlm.json",
-    dueIST: ["07:00", "15:00"],
+    dueIST: ["07:00", "09:00"],
     tickMinutes: [7, 37],
     target: 2,
     video: "reel.mp4",
@@ -75,7 +78,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     subtitle: "Folk-art narrated Short",
     file: "generate-story-video.yml",
     index: "videos.json",
-    dueIST: ["07:30", "15:30"],
+    dueIST: ["07:30", "09:30"],
     tickMinutes: [17, 47],
     target: 2,
     video: "shorts.mp4",
@@ -92,7 +95,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     subtitle: "Meta AI flat-vector fandom explainer, own Instagram page only",
     file: "generate-fact-video.yml",
     index: "explainer.json",
-    dueIST: ["11:30"],
+    dueIST: ["06:30"],
     tickMinutes: [22, 52],
     target: 1,
     video: "final.mp4",
@@ -115,7 +118,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     subtitle: "Meta AI painted cutouts, Instagram + own YouTube channel",
     file: "generate-mythology-video.yml",
     index: "mythology.json",
-    dueIST: ["12:30"],
+    dueIST: ["08:30"],
     tickMinutes: [22, 52],
     target: 1,
     video: "final.mp4",
@@ -131,7 +134,7 @@ export const WORKFLOWS: WorkflowDef[] = [
     subtitle: "Stick-figure fact reel",
     file: "generate-stickman-reel.yml",
     index: "stickman.json",
-    dueIST: ["08:00", "16:00"],
+    dueIST: ["08:00", "10:00"],
     tickMinutes: [27, 57],
     target: 2,
     video: "reel.mp4",
