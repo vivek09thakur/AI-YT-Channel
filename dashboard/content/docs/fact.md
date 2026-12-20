@@ -1,6 +1,6 @@
 # Fact video
 
-GitHub Action (`.github/workflows/generate-fact-video.yml`) that makes a 60-75 s Kurzgesagt-style flat-vector explainer on a "why / how" fandom fact (Ben 10, Pokemon, MCU) as a 1080x1920 Reel (the local script can also render 1920x1080), and uploads it to **its own Instagram page**: every Instagram account tagged for group **`fact`** (the page is DailyWizs, `@tellingsomefact`) and nowhere else. Until 20 Dec it went to the fact channel together with the NotebookLM short; it is paused until the page's secrets exist (see [Its own Instagram page](#its-own-instagram-page)). Its sibling for the story channel is the [Mythology video](/docs/mythology); both run on the same Meta AI session and neither touches the existing daily workflows. It needs no LLM API key: the planning prompts of the vendored [video-skill](https://github.com/pronovahq/video-skill) (`.github/skills/video-skill/`, MIT) are answered by **Meta AI** through a temporary OpenAI-compatible endpoint that the run starts on its own runner (`pipeline/metaai/server.py`: a headless Chrome logged in to meta.ai with your session cookies). Voice is free edge-tts (`en-US-ChristopherNeural`, deep male, by default), frames are rendered by Playwright Chromium and muxed by ffmpeg.
+GitHub Action (`.github/workflows/generate-fact-video.yml`) that makes a 60-75 s Kurzgesagt-style flat-vector explainer on a "why / how" fandom fact (Ben 10, Pokemon, MCU) as a 1080x1920 Reel (the local script can also render 1920x1080), and uploads it to **its own Instagram page**: every Instagram account tagged for group **`fact`** (the page is DailyWizs, `@tellingsomefact`) and nowhere else. Until 20 Dec it went to the fact channel together with the NotebookLM short (see [Its own Instagram page](#its-own-instagram-page)). Its sibling for the story channel is the [Mythology video](/docs/mythology); both run on the same Meta AI session and neither touches the existing daily workflows. It needs no LLM API key: the planning prompts of the vendored [video-skill](https://github.com/pronovahq/video-skill) (`.github/skills/video-skill/`, MIT) are answered by **Meta AI** through a temporary OpenAI-compatible endpoint that the run starts on its own runner (`pipeline/metaai/server.py`: a headless Chrome logged in to meta.ai with your session cookies). Voice is free edge-tts (`en-US-ChristopherNeural`, deep male, by default), frames are rendered by Playwright Chromium and muxed by ffmpeg.
 
 Look: dark gradient backgrounds (space, warm, ocean or nature palette chosen per topic), one flat SVG illustration per scene with a few bold Poppins labels, word-timed white captions in a dark pill at the bottom (the spoken word in the accent colour), every scene animated (ease-in reveals, drift, orbit, pulse, a slow push-in), subscribe CTA at the end.
 
@@ -67,11 +67,10 @@ Scheduled once a day, due 11:30 am IST. While no Instagram page is tagged `fact`
 ## Its own Instagram page
 
 Since 20 Dec the video posts to an Instagram page of its own and nowhere else: not on YouTube and not on the fact
-channel's Instagram, which keep the two NotebookLM Shorts a day. The page is **DailyWizs** (`@tellingsomefact`), to be
-stored as `IG_USER4` (1 and 2 are today's two pages, 3 is the planned stickman page on the Board). Until its secrets
-exist the workflow is paused: the scheduled slots end in the guard job without making anything, the dashboard shows the
-tile as Paused and its trigger leaves the workflow alone. Add the page like any other
-([NotebookLM short](/docs/notebooklm#2-instagram-upload-optional), sections 2.1, 2.4 and 2.6), with `fact` as its group:
+channel's Instagram, which keep the two NotebookLM Shorts a day. The page is **DailyWizs** (`@tellingsomefact`),
+stored as `IG_USER4` since 20 Dec (1 and 2 are the two older pages, 3 is the planned stickman page on the Board). It
+was added like any other page ([NotebookLM short](/docs/notebooklm#2-instagram-upload-optional), sections 2.1, 2.4
+and 2.6), with `fact` as its group:
 
 ```
 IG_USER4_ID = numeric id of the professional account
@@ -80,7 +79,8 @@ IG_USER4_FOR = fact
 IG_USER4_NAME = DailyWizs
 ```
 
-From the next slot after that the video is made and posted there as a Reel. How it works:
+Without such a page the workflow is paused: the scheduled slots end in the guard job without making anything, the
+dashboard shows the tile as Paused and its trigger leaves the workflow alone. How it works:
 
 - `fact` is an opt-in group: only a page whose `IG_USERn_FOR` names it counts. A page added without `IG_USERn_FOR`
   takes every other workflow's uploads and not this video, so do not leave the secret out.

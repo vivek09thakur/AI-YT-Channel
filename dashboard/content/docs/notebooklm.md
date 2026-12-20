@@ -192,7 +192,7 @@ Each workflow uploads with a **group** name:
 | Generate - NotebookLM fact short | `nlm` | `reel.mp4` as YouTube Short + Instagram Reel (always 9:16: a 16:9 overview is re-framed before upload) |
 | Generate - Story video (folk art) | `story` | `shorts.mp4` as YouTube Short + Instagram Reel (the only format the workflow renders) |
 | Generate - Stickman fact reel | `stickman` | `reel.mp4` as YouTube Short + Instagram Reel (2 a day) |
-| Generate - Fact video (Meta AI) | `fact` | `final.mp4` as Instagram Reel on the page tagged `fact` only (one a day, due 11:30 am IST; paused until that page exists) |
+| Generate - Fact video (Meta AI) | `fact` | `final.mp4` as Instagram Reel on the page tagged `fact` only (one a day, due 11:30 am IST; DailyWizs) |
 | Generate - Mythology video (Meta AI) | `story` (Instagram) + `mythology` (YouTube) | `final.mp4` as Instagram Reel on the `story` accounts and as YouTube Short on the channels tagged `mythology` (VedaVibe); not on the story channel since 20 Dec (one a day, due 12:30 pm IST) |
 
 An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `story`, `stickman`, or a comma list). Two groups are opt-in and only go to an account that names them: `mythology`, a YouTube channel for the Meta AI mythology video ([how to add it](/docs/mythology#its-own-youtube-channel)), and `fact`, the Instagram page of the Meta AI fact video, which posts nowhere else ([how to add it](/docs/fact#its-own-instagram-page)). One run = one video = the same file to every account in that group; accounts never receive different videos. Current setup:
@@ -211,6 +211,8 @@ An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `s
 | IG_USER1_FOR | `nlm` | |
 | IG_USER2_ID / IG_USER2_TOKEN / IG_USER2_FOR | page / `story` | Pauranik Katha (planned) |
 | IG_USER3_ID / IG_USER3_TOKEN / IG_USER3_FOR | page / `stickman` | facts channel (planned) |
+| IG_USER4_ID / IG_USER4_TOKEN | Instagram page | DailyWizs (`@tellingsomefact`) |
+| IG_USER4_FOR | `fact` | the Meta AI fact video only |
 
 How to verify: open any run > **Upload video / targets** job ("Detect upload accounts"). The log lists `upload accounts: youtube/user1, instagram/user1` for the accounts that will be used and `not for group 'nlm': instagram/user2` for skipped ones. The upload jobs that follow are named `youtube / user1`, `instagram / user1` ... so the run page shows exactly where the video went; the optional `*_NAME` label appears in each upload job's summary (never in job names or the detection log, which must stay free of secret values).
 

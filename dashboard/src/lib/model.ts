@@ -42,7 +42,7 @@ export type WorkflowDef = {
 // was that channel's third upload of the day and got a median of 13 views, on Instagram it gets reach. So it posts to
 // the story group's Instagram accounts and to a YouTube channel of its own, group `mythology` (VedaVibe). The fact
 // video left the fact channel on 20 Dec as well: it posts to an Instagram page of its own, group `fact`, and nowhere
-// else, with fandom topics only, and is paused until that page's account exists. Both groups are opt-in (OPT_IN
+// else (DailyWizs), with fandom topics only, and is paused whenever no account is tagged for it. Both groups are opt-in (OPT_IN
 // below): only an account that names them takes them. These are
 // the configured times. Since 19 Dec the Maintain workflow's slot
 // tuning (pipeline/tune_slots.py) may move a due time to the hour the channel's videos did best in and move it back when
@@ -98,8 +98,8 @@ export const WORKFLOWS: WorkflowDef[] = [
     video: "final.mp4",
     needs: "Meta AI cookies",
     trigger: true,
-    // Posts to the Instagram page tagged `fact` and nowhere else; until that page's secrets exist the guard job of
-    // the workflow makes nothing and the trigger leaves it alone.
+    // Posts to the Instagram page tagged `fact` and nowhere else; without such a page the guard job of the workflow
+    // makes nothing and the trigger leaves it alone.
     pausedUntilAccount: true,
   },
   {

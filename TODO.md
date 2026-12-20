@@ -9,7 +9,6 @@ Tokens come from the account owner's login (Instagram: Meta Business account / a
 - [ ] **IG_USER2 - Pauranik Katha (`story`)**: `IG_USER2_ID`, `IG_USER2_TOKEN`, `IG_USER2_FOR=story`, `IG_USER2_NAME=Pauranik Katha`
 - [ ] **YT_USER3 - stickman channel (`stickman`)**: `YT_USER3_REFRESH_TOKEN`, `YT_USER3_FOR=stickman`, `YT_USER3_NAME=<channel name>`
 - [ ] **IG_USER3 - daily fact challenge (`stickman`)**: `IG_USER3_ID`, `IG_USER3_TOKEN`, `IG_USER3_FOR=stickman`, `IG_USER3_NAME=daily fact challenge`
-- [ ] **IG_USER4 - DailyWizs, `@tellingsomefact` (`fact`)**: `IG_USER4_ID`, `IG_USER4_TOKEN`, `IG_USER4_FOR=fact`, `IG_USER4_NAME=DailyWizs`. The only place the Meta AI fact video posts (fandom topics: Ben 10, Pokemon, MCU); the workflow is paused until these exist (docs: Fact video > Its own Instagram page). Needs: professional account, Instagram Tester on the Meta app, token; then add `IG_USER4` to `DASHBOARD_ACCOUNTS`
 - [ ] Test each new account once with Actions > **Upload - YouTube / Instagram** (group = its group, platform = its platform, `yt_privacy=private` first)
 
 ### Repo
@@ -20,6 +19,7 @@ Tokens come from the account owner's login (Instagram: Meta Business account / a
 
 ## Done
 
+- [x] **IG_USER4 - DailyWizs, `@tellingsomefact` (`fact`)**: the only place the Meta AI fact video posts (fandom topics: Ben 10, Pokemon, MCU). `IG_USER4_ID`, `IG_USER4_TOKEN`, `IG_USER4_FOR=fact`, `IG_USER4_NAME=DailyWizs` set on 20 Dec and recorded in `DASHBOARD_ACCOUNTS`. The token was typed into a chat once: generate a new one on the Meta app and replace `IG_USER4_TOKEN` (docs: Fact video > Its own Instagram page)
 - [x] **YT_USER4 - VedaVibe (`mythology`)**: the Meta AI mythology video's own YouTube channel (`@VedaVibe-x1t`). Personal-mode client, token, `YT_USER4_FOR=mythology`, `YT_USER4_NAME=VedaVibe` set on 20 Dec and recorded in `DASHBOARD_ACCOUNTS` (docs: Mythology video > Its own YouTube channel)
 - [x] `VERCEL_TOKEN` repo secret added; Deploy dashboard run 3 deployed `185a176` by itself (Vercel Git integration already disconnected, so the workflow is the only deploy path)
 - [x] Docs moved into the dashboard: `dashboard/content/docs/*.md` rendered at `/docs` (public, no sign-in), section rail, GitHub-compatible anchors; every README is now a title, one line and a link. The Mermaid account map was dropped in favour of the Board
