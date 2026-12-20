@@ -14,13 +14,15 @@ such a workflow as potentially malicious and its scheduled runs never start.
 
 Which workflow may use an account (optional): IG_USERn_FOR / YT_USERn_FOR / IG_FOR / YT_FOR / JSON "for" = comma list
 of groups, e.g. "story" or "nlm,story". Unset or "all" = every workflow. `list --group story` keeps only matching accounts.
+The groups in OPT_IN ("mythology", "fact") are the exception: only an account whose *_FOR names them takes them.
 
   list   --upload auto|off [--group G] [--platforms youtube,instagram]
                                     print {"matrix": ["platform/key", ...], "count": N, "summary": [...]}
-  require [--group G] [--platforms youtube,instagram]
+  require [--group G] [--platforms youtube,instagram] [--or G:PLATFORMS ...]
                                     stop the run (cancelled, reason in the job summary - see pipeline/stop_run.py) when no
                                     YouTube or Instagram account is configured for the group (only the --platforms the
-                                    workflow uploads to count), or when every configured one
+                                    workflow uploads to count; --or adds a second place the same video goes to, e.g.
+                                    --group story --platforms instagram --or mythology:youtube), or when every configured one
                                     is rejected by its platform (expired / revoked token: a YouTube refresh token minted
                                     while the OAuth consent screen is in Testing dies after 7 days). Each account's
                                     credential is tried live (token refresh / Graph API self-lookup); the daily workflows
@@ -65,6 +67,10 @@ NUMBERED = {
                             "privacy": "PRIVACY"}),
     "instagram": ("IG_USER", {"user_id": "ID", "access_token": "TOKEN"}),
 }
+# Groups only an account that names them in its *_FOR takes. Each is the own home of a video that had another one
+# before (mythology = a YouTube channel for the Meta AI mythology video, fact = an Instagram page for the Meta AI fact
+# video), so an account without *_FOR, which takes every other workflow's uploads, must not start receiving these too.
+OPT_IN = {"mythology", "fact"}
 
 
 def warn(msg):
@@ -160,7 +166,22 @@ def accounts():
 
 
 def allowed(x, group):
-    return not group or not x["for"] or group.lower() in x["for"]
+    g = (group or "").lower()
+    if g in OPT_IN:
+        return g in x["for"]
+    return not g or not x["for"] or g in x["for"]
+
+
+def routes(a):
+    """[(group, [platforms])] of a `require` call: --group / --platforms, then every --or GROUP:PLATFORMS."""
+    def plats(raw):
+        want = {s.strip().lower() for s in raw.split(",")}
+        return [p for p in ("youtube", "instagram") if p in want]
+    out = [(a.group, plats(a.platforms))]
+    for spec in a.also:
+        g, _, p = spec.partition(":")
+        out.append((g.strip(), plats(p or "youtube,instagram")))
+    return out
 
 
 def cmd_list(a):
@@ -179,6 +200,8 @@ def cmd_list(a):
     print(json.dumps(res))
     if a.upload == "off":
         print("upload: off (workflow input)", file=sys.stderr)
+    elif not matrix and (a.group or "").lower() in OPT_IN:
+        print(f"::notice::no {' / '.join(platforms)} account names group '{a.group}' in its *_FOR secret yet, so nothing is uploaded here", file=sys.stderr)
     elif not matrix:
         print("::notice::no upload accounts configured (set YT_* / IG_* secrets or YT_ACCOUNTS_JSON / IG_ACCOUNTS_JSON)", file=sys.stderr)
     else:
@@ -236,16 +259,22 @@ FIX = {
 
 def cmd_require(a):
     acc = accounts()
-    group = a.group or "all"
-    platforms = [p for p in ("youtube", "instagram") if p in {s.strip().lower() for s in a.platforms.split(",")}]
-    wanted = [(p, x) for p in platforms for x in acc[p] if allowed(x, a.group)]
+    first = a.group or "all"
+    group = "' / '".join([first] + [g for g, _ in routes(a)[1:]])
+    wanted = []
+    for g, plats in routes(a):
+        wanted += [(p, x) for p in plats for x in acc[p] if allowed(x, g) and (p, x) not in wanted]
+    platforms = routes(a)[0][1]
     if not wanted:
         how = {"youtube": "a YouTube account (YT_CLIENT_ID + YT_CLIENT_SECRET + YT_USERn_REFRESH_TOKEN)",
                "instagram": "an Instagram account (IG_USERn_ID + IG_USERn_TOKEN)"}
         only = "" if len(platforms) == 2 else f" on {' / '.join(platforms)} (the only platform this workflow uploads to)"
-        stop_run.stop(f"No upload account for workflow group '{group}'{only}. Add {' or '.join(how[p] for p in platforms)}; "
+        if a.also:
+            only = f" on {' / '.join(platforms)}, nor for " + ", ".join(f"group '{g}' on {' / '.join(p)}" for g, p in routes(a)[1:])
+        must = "it must name that group" if a.group.lower() in OPT_IN else f"it must include '{first}'"
+        stop_run.stop(f"No upload account for workflow group '{first}'{only}. Add {' or '.join(how[p] for p in platforms)}; "
                       f"when YT_USERn_FOR / IG_USERn_FOR "
-                      f"is set it must include '{group}'. Stopped before making a video that could not be uploaded.")
+                      f"is set {must}. Stopped before making a video that could not be uploaded.")
     alive, dead = [], []
     for p, x in wanted:
         key = f"{p}/{x['name']}"
@@ -294,12 +323,15 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     l = sub.add_parser("list")
     l.add_argument("--upload", default="auto")
-    l.add_argument("--group", default="", help="workflow group (nlm, story ...); accounts with *_FOR not listing it are skipped")
+    l.add_argument("--group", default="", help="workflow group (nlm, story ...); accounts with *_FOR not listing it are skipped, "
+                                               "and for mythology / fact also the accounts without *_FOR")
     l.add_argument("--platforms", default="youtube,instagram")
     l.set_defaults(fn=cmd_list)
     r = sub.add_parser("require")
     r.add_argument("--group", default="")
     r.add_argument("--platforms", default="youtube,instagram", help="the platforms the workflow uploads to; accounts of the others do not count")
+    r.add_argument("--or", dest="also", action="append", default=[], metavar="GROUP:PLATFORMS",
+                   help="a second place the video goes to; an account there is enough for the run to go on (repeatable)")
     r.add_argument("--no-probe", action="store_true", help="only check that accounts are configured, do not try the credentials")
     r.set_defaults(fn=cmd_require)
     s = sub.add_parser("select")

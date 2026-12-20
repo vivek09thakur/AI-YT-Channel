@@ -132,7 +132,7 @@ Free. Takes about 10 minutes. Everything below is on developers.facebook.com unl
 | IG_USER1_ID | the number under the account |
 | IG_USER1_TOKEN | the token |
 | IG_USER1_NAME | optional label, shown in the upload summary (job name stays `user1`) |
-| IG_USER1_FOR | optional: which workflow may post here, `nlm`, `story`, `stickman` or a comma list (unset = all, see section 4) |
+| IG_USER1_FOR | optional: which workflow may post here, `nlm`, `story`, `stickman`, `fact` or a comma list (unset = all but `fact`, see section 4) |
 
 Skip sections 3 (webhooks) and 4 (App Review). Tester accounts can post without review.
 
@@ -162,7 +162,7 @@ One small Google Cloud project per channel, in **Personal mode**: its tokens nev
 | YT_USER1_CLIENT_ID | client ID of channel 1's Personal-mode project |
 | YT_USER1_CLIENT_SECRET | its client secret |
 | YT_USER1_REFRESH_TOKEN | minted by the script while logged in as channel 1 |
-| YT_USER1_FOR | optional: which workflow may post here, `nlm`, `story`, `stickman` or a comma list (unset = all, see section 4) |
+| YT_USER1_FOR | optional: which workflow may post here, `nlm`, `story`, `stickman`, `mythology` or a comma list (unset = all but `mythology`, see section 4) |
 | YT_USER1_PRIVACY | optional: public, unlisted, private |
 | YT_USER1_NAME | optional label, shown in the upload summary |
 
@@ -192,10 +192,10 @@ Each workflow uploads with a **group** name:
 | Generate - NotebookLM fact short | `nlm` | `reel.mp4` as YouTube Short + Instagram Reel (always 9:16: a 16:9 overview is re-framed before upload) |
 | Generate - Story video (folk art) | `story` | `shorts.mp4` as YouTube Short + Instagram Reel (the only format the workflow renders) |
 | Generate - Stickman fact reel | `stickman` | `reel.mp4` as YouTube Short + Instagram Reel (2 a day) |
-| Generate - Fact video (Meta AI) | `nlm` | `final.mp4` as YouTube Short + Instagram Reel (one a day, due 11:30 am IST) |
-| Generate - Mythology video (Meta AI) | `story` | `final.mp4` as Instagram Reel only, not on YouTube since 20 Dec (one a day, due 12:30 pm IST) |
+| Generate - Fact video (Meta AI) | `nlm`, or `fact` once an Instagram page names it | `final.mp4` as YouTube Short + Instagram Reel (one a day, due 11:30 am IST); with a `fact` page, as a Reel on that page only |
+| Generate - Mythology video (Meta AI) | `story` (Instagram) + `mythology` (YouTube) | `final.mp4` as Instagram Reel on the `story` accounts and as YouTube Short on the channels tagged `mythology` (none yet); not on the story channel since 20 Dec (one a day, due 12:30 pm IST) |
 
-An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `story`, `stickman`, or a comma list). One run = one video = the same file to every account in that group; accounts never receive different videos. Current setup:
+An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `story`, `stickman`, or a comma list). Two groups are opt-in and only go to an account that names them: `mythology`, a YouTube channel for the Meta AI mythology video ([how to add it](/docs/mythology#its-own-youtube-channel)), and `fact`, an Instagram page for the Meta AI fact video, which then goes there only ([how to add it](/docs/fact#its-own-instagram-page)). One run = one video = the same file to every account in that group; accounts never receive different videos. Current setup:
 
 | Secret | Value | Account |
 |---|---|---|

@@ -1,13 +1,24 @@
 
 /** Upload group: the value of an account's `*_FOR` secret. Several workflows can post through the same group. */
-export type Group = "nlm" | "story" | "stickman";
+export type Group = "nlm" | "story" | "stickman" | "mythology" | "fact";
 export type WorkflowId = "nlm" | "story" | "stickman" | "fact" | "mythology";
 export type Platform = "youtube" | "instagram";
 
+/** One place a workflow's videos go: the accounts of an upload group, on these platforms (an upload job of the workflow file). */
+export type Route = {
+  group: Group;
+  platforms: Platform[];
+  /** Takes the video alone as soon as an account is tagged for the group; until then the workflow's other routes apply. */
+  takesOver?: boolean;
+};
+
 export type WorkflowDef = {
   id: WorkflowId;
-  /** Which accounts receive its videos (`*_FOR`). The fact video shares `nlm` with the NotebookLM short, the mythology video `story` with the folk-art story. */
+  /** The channel it belongs to: its lane on the Board. Its videos go to every account of this group unless `routes` says otherwise.
+   * The fact video shares `nlm` with the NotebookLM short, the mythology video `story` with the folk-art story. */
   group: Group;
+  /** Where the videos go when that is not simply every account of `group`: the `group:` / `platforms:` of the workflow's upload jobs. */
+  routes?: Route[];
   /** The workflow's name in Actions (issue titles from the report-failure action carry it in brackets). */
   name: string;
   /** The name without its "Generate - " prefix: the tile title on the Board and the section title on Runs. */
@@ -32,8 +43,12 @@ export type WorkflowDef = {
 
 // Two videos a day per guarded workflow, due in the morning (7 to 8 am IST) and the afternoon (3 to 4 pm IST), 30 minutes
 // apart so their runs and their pushes to the videos branch do not pile up; the two Meta AI workflows add one video each
-// (fact due 11:30 am, mythology 12:30 pm IST). The mythology video posts to Instagram only since 20 Dec: on YouTube it
-// was the story channel's third upload of the day and got a median of 13 views, on Instagram it gets reach. These are
+// (fact due 11:30 am, mythology 12:30 pm IST). The mythology video is off the story channel since 20 Dec: on YouTube it
+// was that channel's third upload of the day and got a median of 13 views, on Instagram it gets reach. So it posts to
+// the story group's Instagram accounts and to a YouTube channel of its own, group `mythology`, once one is tagged
+// with it. The fact video gets an Instagram page of its own the same way, group `fact`: while no account is tagged
+// with it the video goes to the fact channel (`nlm`), afterwards to that page only. Both groups are opt-in (OPT_IN
+// below), so nothing changes until such an account exists. These are
 // the configured times. Since 19 Dec the Maintain workflow's slot
 // tuning (pipeline/tune_slots.py) may move a due time to the hour the channel's videos did best in and move it back when
 // that did not work; lib/slots.ts reads its notes/slots.json and gives the trigger and the board the times in force. The
@@ -75,6 +90,10 @@ export const WORKFLOWS: WorkflowDef[] = [
   {
     id: "fact",
     group: "nlm",
+    routes: [
+      { group: "nlm", platforms: ["youtube", "instagram"] },
+      { group: "fact", platforms: ["instagram"], takesOver: true },
+    ],
     name: "Generate - Fact video (Meta AI)",
     title: "Fact video (Meta AI)",
     lane: "Fact",
@@ -91,10 +110,14 @@ export const WORKFLOWS: WorkflowDef[] = [
   {
     id: "mythology",
     group: "story",
+    routes: [
+      { group: "story", platforms: ["instagram"] },
+      { group: "mythology", platforms: ["youtube"] },
+    ],
     name: "Generate - Mythology video (Meta AI)",
     title: "Mythology video (Meta AI)",
     lane: "Mythology",
-    subtitle: "Meta AI painted cutouts, Instagram only",
+    subtitle: "Meta AI painted cutouts, Instagram + own YouTube channel",
     file: "generate-mythology-video.yml",
     index: "mythology.json",
     dueIST: ["12:30"],
@@ -125,7 +148,41 @@ export const WORKFLOWS: WorkflowDef[] = [
   },
 ];
 
-export const GROUPS: Group[] = [...new Set(WORKFLOWS.map((w) => w.group))];
+/** Every group a workflow uploads with, in lane order: a channel's group, then the opt-in group that splits off from it. */
+export const GROUPS: Group[] = ["nlm", "fact", "story", "mythology", "stickman"];
+
+/** Groups only an account whose `*_FOR` names them takes; "unset = every group" leaves them out (OPT_IN in pipeline/notebooklm/upload_accounts.py). */
+export const OPT_IN: Group[] = ["mythology", "fact"];
+
+const EVERY_PLATFORM: Platform[] = ["youtube", "instagram"];
+
+export function routesOf(def: Pick<WorkflowDef, "group" | "routes">): Route[] {
+  return def.routes ?? [{ group: def.group, platforms: EVERY_PLATFORM }];
+}
+
+/** What the routing needs to know of an account. `for`: [] = every group (but the opt-in ones), null = not known yet. */
+export type Taker = { platform: Platform; configured: boolean; for: Group[] | null };
+
+/** Does the account receive the videos of this group? null = it may: its `*_FOR` is set but not known here. */
+export function takes(acc: Pick<Taker, "for">, group: Group): boolean | null {
+  if (acc.for === null) return null;
+  return acc.for.includes(group) || (acc.for.length === 0 && !OPT_IN.includes(group));
+}
+
+/** The routes in force and the take-over routes still waiting for an account. */
+export function splitRoutes(def: Pick<WorkflowDef, "group" | "routes">, accounts: Taker[]): { active: Route[]; waiting: Route[] } {
+  const routes = routesOf(def);
+  const taken = (r: Route) => accounts.some((a) => a.configured && r.platforms.includes(a.platform) && takes(a, r.group) === true);
+  const over = routes.filter((r) => r.takesOver && taken(r));
+  if (over.length) return { active: over, waiting: [] };
+  return { active: routes.filter((r) => !r.takesOver), waiting: routes.filter((r) => r.takesOver) };
+}
+
+/** Is the account one of the places these routes post to? null = it may be (`*_FOR` not known yet). */
+export function receives(routes: Route[], acc: Pick<Taker, "platform" | "for">): boolean | null {
+  const hits = routes.filter((r) => r.platforms.includes(acc.platform)).map((r) => takes(acc, r.group));
+  return hits.includes(true) ? true : hits.includes(null) ? null : false;
+}
 
 export const PLATFORMS: Record<Platform, { label: string; short: string; prefix: string }> = {
   youtube: { label: "YouTube", short: "YT", prefix: "YT_USER" },

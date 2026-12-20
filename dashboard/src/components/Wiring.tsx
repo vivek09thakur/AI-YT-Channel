@@ -4,7 +4,7 @@ import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useNodesIn
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FiExternalLink, FiX } from "react-icons/fi";
 import type { WiringLive } from "@/lib/state";
-import { GROUPS, type Group } from "@/lib/model";
+import { GROUPS, OPT_IN, type Group } from "@/lib/model";
 import { ago } from "@/lib/time";
 import { CLUSTERS, EDGES, EDGE_WORDS, INPUTS, KIND_WORDS, OTHER_CLUSTER, OUTPUTS, WORKFLOW_NODES, familyMembers, presenceOf, type EdgeKind, type InputDef, type Presence, type WiringEdge } from "@/lib/wiring";
 import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, GROUP_H, GROUP_W, OUT_H, OUT_W, WF_H, WF_W, wiringNodeTypes, type WiringNode } from "./wiringNodes";
@@ -22,7 +22,7 @@ const FIT: FitViewOptions = { padding: "3%", maxZoom: 1 };
 
 /** Workflows in canvas order: roughly next to the inputs they read, Maintain and Upload in the middle where the loop closes. */
 const FLOW_ORDER = ["wf:nlm", "wf:story", "wf:stickman", "wf:check", "wf:fact", "wf:mythology", "wf:compilation", "wf:maintain", "wf:upload", "wf:failure", "wf:extend", "wf:watch", "wf:deploy", "wf:dashboard"];
-const OUT_ORDER = ["out:nlm", "out:videos", "out:stickman", "out:explainer", "out:mythology", "out:compilations", "out:notes-nlm", "out:notes-story", "out:analytics", "out:issue", "out:ig-ledger", "out:secrets-feed", "out:site"];
+const OUT_ORDER = ["out:nlm", "out:videos", "out:stickman", "out:explainer", "out:mythology", "out:compilations", "out:notes-nlm", "out:notes-story", "out:notes-mythology", "out:analytics", "out:issue", "out:ig-ledger", "out:secrets-feed", "out:site"];
 
 const EDGE_STYLE: Record<EdgeKind, { stroke: string; type: Edge["type"]; sourceHandle?: string; targetHandle?: string }> = {
   reads: { stroke: "var(--color-edge)", type: "default", sourceHandle: "out", targetHandle: "in" },
@@ -201,13 +201,15 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
       });
 
       // One pill per upload group, level with the accounts that take it. Upload posts to the pill, the pill fans out to its accounts,
-      // so every account is drawn once; a group nobody takes keeps its pill, drawn red.
+      // so every account is drawn once; a group nobody takes keeps its pill, drawn red. An opt-in group (mythology, fact) only has
+      // the accounts that name it, never the every-group ones.
       const shared = accounts.filter((a) => a.for !== null && a.for.length === 0);
       const py = spread(GROUPS.length, GROUP_H);
       let floor = -Infinity;
       GROUPS.forEach((group, i) => {
         const own = accounts.filter((a) => a.for !== null && a.for.includes(group));
-        const takers = own.length ? own : shared;
+        const everyGroup = OPT_IN.includes(group) ? [] : shared;
+        const takers = own.length ? own : everyGroup;
         const mid = takers.length ? takers.reduce((s, a) => s + centre.get(`ch:${a.key}`)!, 0) / takers.length : py(i) + GROUP_H / 2;
         const y = Math.max(Math.round(mid - GROUP_H / 2), floor);
         floor = y + GROUP_H + 12;
@@ -218,7 +220,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
         const post: WiringEdge = { from: "wf:upload", to: id, kind: "posts", note: `the ${group} videos` };
         fine.push(post);
         drawn.push(post);
-        for (const acc of [...own, ...shared]) {
+        for (const acc of [...own, ...everyGroup]) {
           const e: WiringEdge = { from: id, to: `ch:${acc.key}`, kind: "posts", note: acc.for!.length ? undefined : "_FOR unset or all, so every group" };
           fine.push(e);
           drawn.push(e);
@@ -444,7 +446,10 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
             {selNode.type === "flow" && `${selNode.data.def.what}. ${selNode.data.def.when}.`}
             {selNode.type === "out" && selNode.data.def.what}
             {selNode.type === "channel" && `Gets ${selNode.data.groups === "every group" ? "videos of every group" : selNode.data.groups === "not linked yet" ? "nothing recorded yet" : `the ${selNode.data.groups} videos`}.`}
-            {selNode.type === "upgroup" && `Every generator uploads with a group name; an account takes the ${selNode.data.group} videos when its _FOR secret lists ${selNode.data.group}, or is unset or all.`}
+            {selNode.type === "upgroup" &&
+              (OPT_IN.includes(selNode.data.group)
+                ? `Every generator uploads with a group name; ${selNode.data.group} is opt-in: an account takes these videos only when its _FOR secret lists ${selNode.data.group}. ${selNode.data.group === "fact" ? "Once an Instagram account does, the Meta AI fact video goes to it alone; until then to group nlm." : "The Meta AI mythology video posts to YouTube through it, and to Instagram through group story."}`
+                : `Every generator uploads with a group name; an account takes the ${selNode.data.group} videos when its _FOR secret lists ${selNode.data.group}, or is unset or all.`)}
           </p>
           <div className="flex flex-wrap gap-2 mt-3 text-[13px]">
             {(selNode.type === "cluster" || (selNode.type === "secret" && !selNode.data.def.env)) && (

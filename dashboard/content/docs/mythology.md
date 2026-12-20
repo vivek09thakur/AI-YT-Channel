@@ -1,16 +1,17 @@
 # Mythology video
 
-> **Instagram only since 20 Dec.** The Reel goes to the Instagram accounts of group `story` and to no YouTube channel.
+> **Off the story channel since 20 Dec.** The video goes to the Instagram accounts of group `story` and, on YouTube,
+> to a channel of its own (group `mythology`, see [Its own YouTube channel](#its-own-youtube-channel)). Until that
+> channel's secrets exist it is Instagram only.
 > On the story channel on YouTube these shorts had a median of 13 views over 14 uploads (the folk-art stories 284), five
 > of them retold a story the folk-art workflow had posted within the week, and three uploads a day did not hold the
 > channel's Shorts-feed reach (see [Story video](/docs/story#what-changed-on-19-dec-and-why)), so the workflow was
 > paused on 19 Dec. On Instagram the same reels get reach, so it runs daily again with `platforms: instagram` in its
 > upload job. The analytics report cannot show Instagram views (the token lacks the insights permission); by likes,
 > 13 to 19 Dec, the mythology reels had a median of 11 over 11 reels against 8 over 13 folk-art ones, and the
-> account's best post (41) was one of them. To post one to YouTube after all, run **Upload video** by hand with
-> folder `mythology/<slug>-<run>`.
+> account's best post (41) was one of them.
 
-GitHub Action (`.github/workflows/generate-mythology-video.yml`) that makes a 45-60 s animated Hindu mythology short, 1080x1920, and uploads it as a Reel to **Instagram**: every Instagram account tagged for group **`story`**, the same Instagram account the folk-art story video posts to (the folk-art story also goes to YouTube; this one does not). It needs no LLM API key, no video model and no GPU: **Meta AI** (a headless Chrome logged in to meta.ai with your session cookies, driven in-process by `pipeline/mythology/make_video.py` through `pipeline/metaai/server.py`) writes the five-scene plan and paints every picture; ffmpeg does the animation. Its sibling for the fact channel is the [Fact video](/docs/fact). Neither touches the existing daily workflows.
+GitHub Action (`.github/workflows/generate-mythology-video.yml`) that makes a 45-60 s animated Hindu mythology short, 1080x1920, and uploads it as a Reel to **Instagram**: every Instagram account tagged for group **`story`**, the same Instagram account the folk-art story video posts to, and as a Short to **its own YouTube channel**: every channel whose `YT_USERn_FOR` names group **`mythology`** (none yet; never the story channel, where the folk-art story goes). It needs no LLM API key, no video model and no GPU: **Meta AI** (a headless Chrome logged in to meta.ai with your session cookies, driven in-process by `pipeline/mythology/make_video.py` through `pipeline/metaai/server.py`) writes the five-scene plan and paints every picture; ffmpeg does the animation. Its sibling for the fact channel is the [Fact video](/docs/fact). Neither touches the existing daily workflows.
 
 Look: a serious lineless gouache epic in the style of modern Indian animated features, not a children's cartoon. Tall adult figures (about eight heads high) with elongated angular faces, narrow almond eyes and grave, restrained expressions; low-key cinematic lighting with most of the frame in deep plum, indigo and teal shadow and warm coral / saffron / burnt orange only where the moon, fire, torches or a low sun fall; speckled gouache texture, no black outlines. The planner is told to keep expressions grave (calm, resolute, grieving, cold, awed, fierce) and poses weighty, and a plan whose looks or poses use cartoon words (grin, cute, chibi, goofy...) is sent back to be rewritten. Each scene is an empty painted background with one to three painted character cutouts moving over it (breathing, swaying, flying across, drifting, hopping), a slow push or pan on the background, turning light rays behind a sun or a divine moment, English subtitles in Poppins across the top (three or four words at a time, one word in saffron) and a male English voice (edge-tts `en-US-ChristopherNeural`) underneath; the subtitles follow the spoken words exactly. With a Hindi voice (`en-US-BrianMultilingualNeural`, a multilingual voice that reads Devanagari as natural Hindi, or a hi-IN voice) the narration is Hindi and the English subtitle keeps step with it sentence by sentence, so the saffron word is close to, but not exactly, the word being spoken.
 
@@ -20,7 +21,7 @@ Look: a serious lineless gouache epic in the style of modern Indian animated fea
 | Scripts | `pipeline/folk/*.py` | `pipeline/mythology/*.py`, `pipeline/metaai/server.py` | `pipeline/explainer/*.py`, `pipeline/metaai/server.py` |
 | Model | any LLM key | Meta AI session cookies, no key | Meta AI session cookies, no key |
 | Output on `videos` branch | `videos/`, `videos.json` | `mythology/`, `mythology.json`, `mythology/README.md` | `explainer/`, `explainer.json` |
-| Upload group (channel) | `story` (YouTube + Instagram) | `story` (Instagram only) | `nlm` (YouTube + Instagram) |
+| Upload group (channel) | `story` (YouTube + Instagram) | `story` (Instagram) + `mythology` (own YouTube channel) | `nlm` (YouTube + Instagram), or `fact` (own Instagram page) once one exists |
 
 Shared, read-only: `pipeline/upload_accounts.py`, `upload-video.yml`, the `report-failure` action, the Poppins font from `.github/skills/folk-art-video/fonts/`.
 
@@ -32,17 +33,18 @@ The same two cookies as the fact video: `META_AI_DATR` and `META_AI_ECTO_1_SESS`
 
 Actions > **Generate - Mythology video (Meta AI)** > Run workflow:
 
-- `topic` - the episode to tell, e.g. "How Ganesha got his elephant head", "Narasimha and the pillar", "How Ganga came down to Earth"; empty = Meta AI proposes one that is not yet in `videos.json` or `mythology.json` on the `videos` branch nor among the channel's own upload titles (`notes/told-story.txt`). The proposal is checked twice before it is accepted: by `pipeline/dedupe.py` against every earlier topic and title (60 % of the meaningful words shared, or a short line contained in a longer one, counts as the same story) and, when that passes, by one more Meta AI question asking whether it is an earlier episode told in different words (an answer only counts when it quotes a real earlier line). A repeat is sent back with the clashing title and a new episode is asked for, up to three times; the prompt also nudges towards a hero other than the last six
+- `topic` - the episode to tell, e.g. "How Ganesha got his elephant head", "Narasimha and the pillar", "How Ganga came down to Earth"; empty = Meta AI proposes one that is not yet in `videos.json` or `mythology.json` on the `videos` branch nor among the upload titles of the story channel and of its own channel (`notes/told-story.txt`, `notes/told-mythology.txt`). The proposal is checked twice before it is accepted: by `pipeline/dedupe.py` against every earlier topic and title (60 % of the meaningful words shared, or a short line contained in a longer one, counts as the same story) and, when that passes, by one more Meta AI question asking whether it is an earlier episode told in different words (an answer only counts when it quotes a real earlier line). A repeat is sent back with the clashing title and a new episode is asked for, up to three times; the prompt also nudges towards a hero other than the last six
 - `voice` - Christopher (English) by default; Eric, Thomas, Ryan, Andrew, Guy, Prabhat also narrate in English. Brian, Andrew or William multilingual, Madhur (Hindi, male) or Swara (Hindi, female) give Hindi narration with English subtitles. Every voice is read 10 % faster than its own pace (about 155 words a minute; Madhur and Swara start slower and get 20 % / 16 %)
-- `upload` - `auto` = every Instagram account allowed for group `story`; `off` = publish to the `videos` branch only
+- `upload` - `auto` = every Instagram account allowed for group `story` and every YouTube channel tagged `mythology`; `off` = publish to the `videos` branch only
+- `yt_privacy` - `public`, `unlisted`, `private` for the upload to the mythology channel
 
-Scheduled once a day, due 12:30 pm IST, between the 7:30 am and 3:30 pm folk-art stories. The cron ticks every 30 minutes from 6:52 am to 9:22 pm (`22,52 1-15 * * *`; on :22 / :52 so its pushes stay clear of the NotebookLM slots' :07 / :37 and the story slots' :17 / :47); a guard job (`pipeline/published_today.py --slots mythology` on `mythology.json`, target 1) lets a tick work only while the day's video is due and still missing, so a dropped or failed tick is picked up by the next one, nothing runs before the due time and a second video is never made. The [slot tuning](/docs/feedback#slot-tuning) judges hours by YouTube views, where this workflow no longer posts, so in practice the due time stays at 12:30 pm; the guard log says which time applies. The dashboard's `/api/trigger` starts the same run every 15 minutes for 2.5 hours after the due time when GitHub's cron does not. A run that fails on every try is reported by the failure issue. It does not count against the story video's guard. Every run first downloads the earlier topics and titles (both indexes, newest first, then every title on the channel from `notes/told-story.txt`, as `avoid.txt`) and, once the Maintain workflow has written it, `notes/story.md` from the `videos` branch (see [Audience feedback](/docs/feedback)): Meta AI gets those notes while choosing the story, its length and its opening.
+Scheduled once a day, due 12:30 pm IST, between the 7:30 am and 3:30 pm folk-art stories. The cron ticks every 30 minutes from 6:52 am to 9:22 pm (`22,52 1-15 * * *`; on :22 / :52 so its pushes stay clear of the NotebookLM slots' :07 / :37 and the story slots' :17 / :47); a guard job (`pipeline/published_today.py --slots mythology` on `mythology.json`, target 1) lets a tick work only while the day's video is due and still missing, so a dropped or failed tick is picked up by the next one, nothing runs before the due time and a second video is never made. The [slot tuning](/docs/feedback#slot-tuning) judges hours by the YouTube views of group `mythology`, so the due time stays at 12:30 pm until that channel has videos to judge by; the guard log says which time applies. The dashboard's `/api/trigger` starts the same run every 15 minutes for 2.5 hours after the due time when GitHub's cron does not. A run that fails on every try is reported by the failure issue. It does not count against the story video's guard. Every run first downloads the earlier topics and titles (both indexes, newest first, then every title on the story channel and on its own channel from `notes/told-story.txt` and `notes/told-mythology.txt`, as `avoid.txt`) and the audience notes the Maintain workflow has written on the `videos` branch, `notes/mythology.md` once its own channel has three videos two days old and `notes/story.md` until then (see [Audience feedback](/docs/feedback)): Meta AI gets those notes while choosing the story, its length and its opening.
 
 On YouTube (until 19 Dec) the slot was first 7:00 pm, the channel's third upload of the day. That did not work: of the ten Meta AI shorts posted 11 to 16 Dec, the six that went out after 4:30 pm IST got 6 to 16 views each while the four posted between 12:30 and 3:50 pm got 340 to 980, with the same topics, the same metadata and fine retention on the flops (41 to 75 % watched). They were simply never shown in the Shorts feed, the same 2 to 20 views the channel's 16:9 copies get. A midday slot is also the second upload of the day, not the third. Manual runs are not held to the slot, so a run started by hand in the evening will still post in the evening.
 
 ## Pipeline
 
-1. **precheck** - the two cookie secrets exist; at least one Instagram upload account for group `story` (`upload_accounts.py require --platforms instagram`; the run cancels itself, grey, with the reason in the summary when there is none; skipped for `upload=off`).
+1. **precheck** - the two cookie secrets exist; at least one Instagram upload account for group `story` or one YouTube channel tagged `mythology` (`upload_accounts.py require --group story --platforms instagram --or mythology:youtube`; the run cancels itself, grey, with the reason in the summary when there is none; skipped for `upload=off`).
 2. **make** (about 15-20 min)
    - installs `edge-tts`, `Pillow`, `numpy`, `metaai-sdk` and `agent-browser`, plus ffmpeg
    - **plan**: one Meta AI reply in JSON mode, validated and retried up to three times: title, two-line summary, a 5-6 word `one_liner` and up to 12 hashtags for the post, a `cast` (one fixed look per character, a separate entry per form when a character changes, e.g. "Ganesha (boy)" and "Ganesha") and five scenes with caption, a `tone` for the narrator (`calm`, `wonder`, `tense`, `sorrow`, `triumph`), narration (100-130 English words in total, 18-28 a scene, so the short stays under 60 s; shown as the subtitle; the first sentence of scene 1 must be a question to the viewer, and a plan without it is rejected and asked again), `narration_hi` (the same sentences in Hindi, in Devanagari, spoken by the Hindi voice; only written when the voice is Hindi), an empty-background description, camera (`push`, `pan_left`, `pan_right`), optional glow and light-ray position, and one to three layers (which cast members, pose, width, position, motion `breathe` / `sway` / `bob` / `hop` / `fly` / `drift`, flight path). Saved as `plan.json`
@@ -53,8 +55,36 @@ On YouTube (until 19 Dec) the slot was first 7:00 pm, the channel's third upload
    - artifacts: `mythology-final` (`final.mp4`, `thumb.jpg`, `meta.json`, `plan.json`, kept 7 days for the upload job and re-runs) and `mythology-rig` (the plan and every painting and cutout, to see what Meta AI made). The rig is deleted by the publish job as soon as the video is on the videos branch; it stays for 7 days only when a run fails before publishing, so the paintings can be looked at
    - the browser session is closed even when a step fails
 3. **publish** - `publish_mythology.py` copies the files to `mythology/<slug>-<run>/` on the `videos` branch and rebuilds `mythology.json` and `mythology/README.md` (3 push retries).
-4. **upload** - `upload-video.yml` with group `story` and `platforms: instagram`: an Instagram Reel on every eligible Instagram account, nothing on YouTube. To re-post by hand (or to put one on YouTube after all) use **Upload - YouTube / Instagram** with folder `mythology/<slug>-<run>`, video `final.mp4`, group `story`.
+4. **upload** - two calls of `upload-video.yml`: group `mythology` with `platforms: youtube` (a Short on every channel tagged `mythology`; while there is none the job finds no account and is skipped) and group `story` with `platforms: instagram` (a Reel on every eligible Instagram account). Nothing goes to the story channel on YouTube. To re-post by hand use **Upload - YouTube / Instagram** with folder `mythology/<slug>-<run>`, video `final.mp4`, and group `story` + `instagram` or group `mythology` + `youtube`.
 5. **report** - failure opens or comments the `pipeline-failure` issue, success closes it.
+
+## Its own YouTube channel
+
+The video has no YouTube channel until one is tagged for it. Add the channel like any other
+([NotebookLM short > More accounts](/docs/notebooklm#4-more-accounts)) under a free number `n` (1 and 2 are today's
+two channels, 3 is the planned stickman channel on the Board), with `mythology` as its group:
+
+```
+YT_USERn_REFRESH_TOKEN = token minted while logged in as the new channel
+YT_USERn_FOR = mythology
+YT_USERn_NAME = the channel's name
+```
+
+Mint the token on your PC with `python pipeline/renew_secrets.py --only youtube --yt-user n` (the shared
+`YT_CLIENT_ID` / `YT_CLIENT_SECRET` serve every channel). From the next run on the workflow uploads the video there as
+a Short, with no series tag in the title, next to the Instagram Reel. Nothing else has to change:
+
+- `mythology` is an opt-in group: only a channel whose `YT_USERn_FOR` names it gets these videos. A channel added
+  without `YT_USERn_FOR` takes every other workflow's uploads (the folk-art stories, the fact Shorts) and not this
+  one, so do not leave the secret out.
+- The Maintain workflow starts writing `notes/told-mythology.txt` (the channel's titles) and, from the third video
+  two days old, `notes/mythology.md` (its own audience notes), which this workflow then reads instead of
+  `notes/story.md`; the [slot tuning](/docs/feedback#slot-tuning) judges the due time by this channel's views.
+- On the dashboard the Board draws a `mythology` pill under the story lane: "No YouTube account" until the secrets
+  exist, the channel afterwards. Add the key to the `DASHBOARD_ACCOUNTS` variable with `"for": ["mythology"]` to show
+  its name ([Dashboard](/docs/dashboard#how-accounts-map-to-secrets)).
+
+To stop posting there, delete the channel's secrets or take `mythology` out of its `YT_USERn_FOR`.
 
 ## Run or re-render locally
 

@@ -2,6 +2,8 @@ name: Upload - YouTube / Instagram
 
 # Uploads an already-made video to every configured account (IG_USERn_* / YT_USERn_* secrets) that is allowed
 # for the given group (IG_USERn_FOR / YT_USERn_FOR = "nlm", "story", "stickman" or a comma list; unset = all workflows).
+# Two groups are opt-in, only an account that names them takes them: "mythology" (the YouTube channel of the Meta AI
+# mythology video) and "fact" (the Instagram page of the Meta AI fact video).
 # Costs no NotebookLM / LLM quota. Four ways in:
 #   - called by generate-notebooklm-short.yml right after a short is made (group nlm, artifact of the same run)
 #   - called by generate-story-video.yml after a folk-art story is published (group story, shorts.mp4)
@@ -26,7 +28,7 @@ on:
         type: string
         default: reel.mp4
       group:
-        description: 'Which accounts: nlm, story, stickman (accounts whose *_FOR secret does not list it are skipped); empty = all'
+        description: 'Which accounts: nlm, story, stickman (accounts whose *_FOR secret does not list it are skipped), mythology, fact (only accounts whose *_FOR lists it); empty = all'
         type: string
         default: ''
       platforms:
@@ -61,11 +63,11 @@ on:
         default: reel.mp4
         options: [reel.mp4, shorts.mp4, final.mp4]
       group:
-        description: 'Accounts to use: nlm / story / stickman = only accounts whose YT_USERn_FOR / IG_USERn_FOR secret lists that group; all = every account. The run summary shows each account as usern (YT_USERn_NAME / IG_USERn_NAME).'
+        description: 'Accounts to use: nlm / story / stickman = accounts whose YT_USERn_FOR / IG_USERn_FOR secret lists that group or is unset; mythology / fact = only accounts whose secret lists it; all = every account. The run summary shows each account as usern (YT_USERn_NAME / IG_USERn_NAME).'
         required: true
         type: choice
         default: all
-        options: [all, nlm, story, stickman]
+        options: [all, nlm, story, stickman, mythology, fact]
       platforms:
         description: 'Where to upload'
         required: true

@@ -4,7 +4,7 @@
 // files (one line per family: YT_USERn_* stands for YT_USER1_*, YT_USER2_* ...). The Wiring page overlays live data
 // from GitHub (which secrets exist, which accounts are configured) on top of it.
 
-export type WiringGroup = "nlm" | "story" | "stickman";
+export type WiringGroup = "nlm" | "story" | "stickman" | "mythology" | "fact";
 
 export type InputDef = {
   id: string;
@@ -88,7 +88,7 @@ export const INPUTS: InputDef[] = [
   { id: "YT_CLIENT_ID", name: "YT_CLIENT_ID", type: "secret", cluster: "YouTube", what: "Google OAuth client (Desktop app), shared by every channel" },
   { id: "YT_CLIENT_SECRET", name: "YT_CLIENT_SECRET", type: "secret", cluster: "YouTube", what: "Secret of that client" },
   { id: "YT_USERn_REFRESH_TOKEN", name: "YT_USERn_REFRESH_TOKEN", type: "secret", cluster: "YouTube", what: "One per channel, minted on your PC with yt_get_refresh_token.py (upload + analytics scopes)" },
-  { id: "YT_USERn_FOR", name: "YT_USERn_FOR", type: "secret", cluster: "YouTube", what: "Which group posts there: nlm, story, stickman or a comma list; unset = every group", optional: true },
+  { id: "YT_USERn_FOR", name: "YT_USERn_FOR", type: "secret", cluster: "YouTube", what: "Which group posts there: nlm, story, stickman, mythology (the Meta AI mythology video's own channel) or a comma list; unset = every group but mythology, which a channel must name", optional: true },
   { id: "YT_USERn_NAME", name: "YT_USERn_NAME", type: "secret", cluster: "YouTube", what: "Channel name for the job summary and the report", optional: true },
   { id: "YT_USERn_PRIVACY", name: "YT_USERn_PRIVACY", type: "secret", cluster: "YouTube", what: "public, unlisted or private for that channel", optional: true },
   { id: "YT_USERn_CLIENT", name: "YT_USERn_CLIENT_ID / _SECRET", type: "secret", cluster: "YouTube", what: "Own OAuth client for channel n instead of the shared one", optional: true },
@@ -96,7 +96,7 @@ export const INPUTS: InputDef[] = [
 
   { id: "IG_USERn_ID", name: "IG_USERn_ID", type: "secret", cluster: "Instagram", what: "Id of the professional account" },
   { id: "IG_USERn_TOKEN", name: "IG_USERn_TOKEN", type: "secret", cluster: "Instagram", what: "Long-lived token with instagram_business_content_publish" },
-  { id: "IG_USERn_FOR", name: "IG_USERn_FOR", type: "secret", cluster: "Instagram", what: "Which group posts there; unset = every group", optional: true },
+  { id: "IG_USERn_FOR", name: "IG_USERn_FOR", type: "secret", cluster: "Instagram", what: "Which group posts there: nlm, story, stickman, fact (the Meta AI fact video's own page; once a page names it the video goes there only) or a comma list; unset = every group but fact, which a page must name", optional: true },
   { id: "IG_USERn_NAME", name: "IG_USERn_NAME", type: "secret", cluster: "Instagram", what: "Page name for the job summary", optional: true },
   { id: "IG_GRAPH_HOST", name: "IG_GRAPH_HOST", type: "variable", cluster: "Instagram", what: "graph.facebook.com (default) or graph.instagram.com", optional: true },
   { id: "IG_ACCOUNTS_JSON", name: "IG_ACCOUNTS_JSON", type: "secret", cluster: "Instagram", what: "JSON account list instead of numbered secrets", optional: true },
@@ -116,8 +116,8 @@ export const INPUTS: InputDef[] = [
 export const WORKFLOW_NODES: WorkflowNodeDef[] = [
   { id: "wf:nlm", name: "Generate - NotebookLM fact short", file: "generate-notebooklm-short.yml", kind: "generate", group: "nlm", when: "Due 7 am and 3 pm IST (slot tuning may move one), retried every 30 min until posted", what: "NotebookLM video overview on a topic an LLM picks, a science short and a Pokemon / Ben 10 / MCU one in turns; NotebookLM's own 9:16 short format" },
   { id: "wf:story", name: "Generate - Story video (folk art)", file: "generate-story-video.yml", kind: "generate", group: "story", when: "Due 7:30 am and 3:30 pm IST (slot tuning may move one), retried every 30 min until posted", what: "35-45 s folk-art Short: a story not yet on the channel, narration, animation, captions" },
-  { id: "wf:fact", name: "Generate - Fact video (Meta AI)", file: "generate-fact-video.yml", kind: "generate", group: "nlm", when: "Due 11:30 am IST (slot tuning may move it), retried every 30 min until posted", what: "45-60 s flat-vector explainer planned by Meta AI through a temporary endpoint on the runner; a science fact and a Pokemon / Ben 10 / MCU fact in turns" },
-  { id: "wf:mythology", name: "Generate - Mythology video (Meta AI)", file: "generate-mythology-video.yml", kind: "generate", group: "story", when: "Due 12:30 pm IST, retried every 30 min until posted", what: "45-60 s animated mythology Reel: Meta AI plans and paints, ffmpeg animates the cutouts. Uploaded to Instagram only (not to YouTube since 20 Dec)" },
+  { id: "wf:fact", name: "Generate - Fact video (Meta AI)", file: "generate-fact-video.yml", kind: "generate", group: "nlm", when: "Due 11:30 am IST (slot tuning may move it), retried every 30 min until posted", what: "45-60 s flat-vector explainer planned by Meta AI through a temporary endpoint on the runner; a science fact and a Pokemon / Ben 10 / MCU fact in turns. Uploaded to the fact channel's accounts (group nlm) until an Instagram page is tagged fact, then to that page only" },
+  { id: "wf:mythology", name: "Generate - Mythology video (Meta AI)", file: "generate-mythology-video.yml", kind: "generate", group: "story", when: "Due 12:30 pm IST, retried every 30 min until posted", what: "45-60 s animated mythology Reel: Meta AI plans and paints, ffmpeg animates the cutouts. Uploaded to the Instagram accounts of group story and to the YouTube channels tagged mythology (none yet = Instagram only); not to the story channel on YouTube since 20 Dec" },
   { id: "wf:stickman", name: "Generate - Stickman fact reel", file: "generate-stickman-reel.yml", kind: "generate", group: "stickman", when: "Paused until a stickman upload account exists", what: "35 s stick-figure fact reel" },
   { id: "wf:compilation", name: "Generate - Weekly compilation (folk tales)", file: "generate-compilation-video.yml", kind: "generate", group: "story", when: "Sundays 10:00 am IST, or by hand (upload = off builds the artifact only)", what: "The week's best folk-art and mythology Shorts, ranked by the story channel's views, stitched by ffmpeg into one 16:9 video of up to 12 minutes with chapters; a regular YouTube upload (no #Shorts) for the Partner Program's watch-hour gate. No LLM, no image generation" },
   { id: "wf:upload", name: "Upload - YouTube / Instagram", file: "upload-video.yml", kind: "upload", when: "Called by every generator, or by hand for a re-post", what: "Posts one video to every account whose *_FOR allows the group" },
@@ -137,7 +137,8 @@ export const OUTPUTS: OutputDef[] = [
   { id: "out:mythology", name: "mythology/ + mythology.json", place: "videos branch", what: "Mythology videos and their index; the index drives the 1-a-day guard and the story picker" },
   { id: "out:stickman", name: "stickman/ + stickman.json", place: "videos branch", what: "Stickman reels and their index" },
   { id: "out:compilations", name: "compilations/ + compilations.json", place: "videos branch", what: "Per weekly compilation its meta.json (title, chapters, the stories) and thumbnail, and the index; the MP4 itself (over GitHub's 100 MB file limit) lives in the run artifact compilation-final for 14 days" },
-  { id: "out:notes-story", name: "notes/story.md", place: "videos branch", what: "Audience notes for the channels of group story (folk-art story + mythology)" },
+  { id: "out:notes-story", name: "notes/story.md", place: "videos branch", what: "Audience notes for the channels of group story (folk-art story; the mythology video too while its own channel has no notes)" },
+  { id: "out:notes-mythology", name: "notes/mythology.md + told-mythology.txt", place: "videos branch", what: "Audience notes and upload titles of the YouTube channels tagged mythology; written once such a channel exists (the notes from its third video two days old on)" },
   { id: "out:notes-nlm", name: "notes/nlm.md", place: "videos branch", what: "Audience notes for the channels of group nlm (NotebookLM short + fact video)" },
   { id: "out:notes-stickman", name: "notes/stickman.md", place: "videos branch", what: "Audience notes for the channels of group stickman; written once a channel uploads with that group" },
   { id: "out:told-story", name: "notes/told-story.txt", place: "videos branch", what: "The title of every upload on the story channel, newest first. The indexes forget a folk-art story after two weeks and never held manual uploads; with this list a story that is on the channel is not told again. Written by every notes and slots run of Maintain (a told-<group>.txt per upload group)" },
@@ -171,7 +172,7 @@ export const EDGES: WiringEdge[] = [
   { from: "YT_USERn_PRIVACY", to: "wf:upload", kind: "reads" },
   ...fan(["IG_USERn_ID", "IG_USERn_TOKEN", "IG_USERn_FOR", "IG_USERn_NAME", "IG_GRAPH_HOST", "IG_ACCOUNTS_JSON"], ["wf:upload"], "reads"),
   // The generators pass the upload secrets through to the upload workflow and read *_FOR in their precheck to stop early when no account would take the video.
-  ...fan(["YT_USERn_FOR", "IG_USERn_FOR"], GENERATORS, "reads", "precheck: stop before rendering when no account takes this group"),
+  ...fan(["YT_USERn_FOR", "IG_USERn_FOR"], GENERATORS, "reads", "precheck: stop before rendering when no account takes this group; the fact video also decides here whether it goes to its own Instagram page"),
   { from: "VERCEL_TOKEN", to: "wf:deploy", kind: "reads" },
   ...fan(["IG_USERn_ID", "IG_USERn_TOKEN", "IG_USERn_NAME", "IG_ACCOUNTS_JSON", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_USERn_REFRESH_TOKEN", "YT_USERn_NAME", "YT_USERn_CLIENT", "YT_ACCOUNTS_JSON", "META_AI_DATR", "META_AI_ECTO_1_SESS", "NOTEBOOKLM_MASTER_TOKEN_JSON", "BILLING_TOKEN", "SECRETS_WRITE_TOKEN", "VERCEL_TOKEN"], ["wf:watch"], "reads", "probed for expiry; only names and dates leave the run"),
   { from: "wf:watch", to: "out:secrets-feed", kind: "writes" },
@@ -197,6 +198,7 @@ export const EDGES: WiringEdge[] = [
   { from: "wf:maintain", to: "out:notes-story", kind: "writes" },
   { from: "wf:maintain", to: "out:notes-nlm", kind: "writes" },
   { from: "wf:maintain", to: "out:notes-stickman", kind: "writes" },
+  { from: "wf:maintain", to: "out:notes-mythology", kind: "writes" },
   { from: "wf:maintain", to: "out:told-story", kind: "writes", note: "notes and slots tasks: the channel's upload titles" },
   { from: "wf:maintain", to: "out:analytics", kind: "writes", note: "notes and report tasks" },
   { from: "wf:maintain", to: "out:slots", kind: "writes", note: "slots task, daily" },
@@ -213,7 +215,8 @@ export const EDGES: WiringEdge[] = [
   ...fan(["out:videos", "out:mythology"], ["wf:compilation"], "feedback", "the week's stories: last 7 days of the index, same story told twice kept once"),
   { from: "out:compilations", to: "wf:maintain", kind: "feedback", note: "cleanup task: folders older than 14 days are pruned, the index entries marked" },
   { from: "out:notes-story", to: "wf:story", kind: "feedback", note: "audience notes go into the story prompt" },
-  { from: "out:notes-story", to: "wf:mythology", kind: "feedback", note: "audience notes go into the plan prompt" },
+  { from: "out:notes-story", to: "wf:mythology", kind: "feedback", note: "audience notes go into the plan prompt, until notes/mythology.md exists" },
+  { from: "out:notes-mythology", to: "wf:mythology", kind: "feedback", note: "its own channel's notes go into the plan prompt; nothing on the title list is told again" },
   ...fan(["out:told-story"], ["wf:story", "wf:mythology"], "feedback", "picker and dedupe steps: nothing on this list is told again"),
   { from: "out:notes-nlm", to: "wf:nlm", kind: "feedback", note: "audience notes go into the topic prompt" },
   { from: "out:notes-nlm", to: "wf:fact", kind: "feedback", note: "audience notes go into the topic and script prompts" },
@@ -223,6 +226,7 @@ export const EDGES: WiringEdge[] = [
   { from: "out:notes-story", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
   { from: "out:notes-nlm", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
   { from: "out:notes-stickman", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
+  { from: "out:notes-mythology", to: "wf:maintain", kind: "feedback", note: "previous notes, so the new ones build on them" },
   ...fan(["out:slots"], GENERATORS, "feedback", "guard job: the due times in force today"),
   { from: "out:slots", to: "wf:dashboard", kind: "feedback", note: "due times in force, for the trigger and the board" },
   { from: "out:slots", to: "wf:maintain", kind: "feedback", note: "the watch or trial state of every workflow" },

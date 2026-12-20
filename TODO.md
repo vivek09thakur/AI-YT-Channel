@@ -9,6 +9,8 @@ Tokens come from the account owner's login (Instagram: Meta Business account / a
 - [ ] **IG_USER2 - Pauranik Katha (`story`)**: `IG_USER2_ID`, `IG_USER2_TOKEN`, `IG_USER2_FOR=story`, `IG_USER2_NAME=Pauranik Katha`
 - [ ] **YT_USER3 - stickman channel (`stickman`)**: `YT_USER3_REFRESH_TOKEN`, `YT_USER3_FOR=stickman`, `YT_USER3_NAME=<channel name>`
 - [ ] **IG_USER3 - daily fact challenge (`stickman`)**: `IG_USER3_ID`, `IG_USER3_TOKEN`, `IG_USER3_FOR=stickman`, `IG_USER3_NAME=daily fact challenge`
+- [ ] **YT_USER4 - mythology channel (`mythology`)**: `YT_USER4_REFRESH_TOKEN`, `YT_USER4_FOR=mythology`, `YT_USER4_NAME=<channel name>`. The Meta AI mythology video's own YouTube channel; until it exists that video is Instagram only (docs: Mythology video > Its own YouTube channel)
+- [ ] **IG_USER4 - fact page (`fact`)**: `IG_USER4_ID`, `IG_USER4_TOKEN`, `IG_USER4_FOR=fact`, `IG_USER4_NAME=<page name>`. The Meta AI fact video's own Instagram page; from then on that video goes there only, until then to the fact channel (docs: Fact video > Its own Instagram page)
 - [ ] Test each new account once with Actions > **Upload - YouTube / Instagram** (group = its group, platform = its platform, `yt_privacy=private` first)
 
 ### Repo

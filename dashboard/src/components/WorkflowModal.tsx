@@ -1,7 +1,7 @@
 "use client";
 
 import { FiCheck, FiClock, FiX } from "react-icons/fi";
-import { PLATFORMS } from "@/lib/model";
+import { PLATFORMS, receives } from "@/lib/model";
 import type { AccountInfo, Posted, WorkflowInfo } from "@/lib/state";
 import { fmtClock, fmtDay, fmtTime } from "@/lib/time";
 import { Modal } from "./Modal";
@@ -28,7 +28,7 @@ export function UploadChips({ post, accounts }: { post: Posted; accounts: Accoun
 export function WorkflowModal({ open, wf, accounts, onClose }: { open: boolean; wf: WorkflowInfo | null; accounts: AccountInfo[]; onClose: () => void }) {
   if (!wf) return null;
 
-  const receivers = accounts.filter((a) => a.for === null || a.for.length === 0 || a.for.includes(wf.group));
+  const receivers = accounts.filter((a) => receives(wf.routes, a) !== false);
   const unrecorded = receivers.some((a) => a.for === null);
 
   return (

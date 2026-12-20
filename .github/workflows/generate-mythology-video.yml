@@ -5,15 +5,17 @@ name: Generate - Mythology video (Meta AI)
 # pipeline/metaai/server.py) writes the 5-scene plan and paints every background and character; ffmpeg animates the
 # character cutouts (breathe, sway, fly, drift, hop), pans the backgrounds, turns light rays and burns the captions in.
 # Voice = edge-tts: English (Christopher, male) by default; a multilingual or hi-IN voice narrates in Hindi with English subtitles. Companion of the "fact" workflow (generate-fact-video.yml), which uses the
-# same Meta AI session for the fact channel; this one feeds the Instagram account of the story channel (upload group "story").
+# same Meta AI session for the fact channel; this one feeds the Instagram account of the story channel (upload group "story")
+# and its own YouTube channel (upload group "mythology"), once that channel's secrets exist.
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
 # Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to the INSTAGRAM accounts
-# allowed for group "story" (IG_USERn_FOR; unset = every account) and to no YouTube channel, see the note under `on:`.
+# allowed for group "story" (IG_USERn_FOR; unset = every account) and to the YOUTUBE channels whose YT_USERn_FOR names
+# "mythology" (none until such a channel is added; never the story channel), see the note under `on:`.
 # Scheduled once a day: the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
-# branch nor among the YouTube channel's own titles (notes/told-story.txt), guided by the audience notes the Maintain
-# workflow writes (notes/story.md).
+# branch nor among the YouTube channels' own titles (notes/told-story.txt, notes/told-mythology.txt), guided by the
+# audience notes the Maintain workflow writes (notes/mythology.md once the own channel has videos, notes/story.md before).
 #
 # Rough timing on ubuntu-latest: install 2 min, plan 1 min, 10-15 paintings 6-10 min, voice 1 min, render 2-4 min
 # (plates are pre-sized once with Pillow, so ffmpeg only rotates and overlays; 3 scenes render in parallel).
@@ -27,9 +29,12 @@ on:
     # get reach (seen in the app; the upload token has no insights permission, so the analytics report only has
     # likes: 13 to 19 Dec a median of 11 over 11 reels against 8 over 13 folk-art ones, the account's best post among
     # them), so since 20 Dec it runs again and uploads to Instagram only (`platforms: instagram` in the upload job).
+    # On YouTube the video gets a channel of its own instead of the story channel: the upload_yt job posts it as a
+    # Short to every channel whose YT_USERn_FOR names "mythology". That group is opt-in (upload_accounts.OPT_IN), so
+    # while no channel is tagged with it the job finds no account and is skipped, and nothing but Instagram is posted.
     # The slot tuning of the Maintain workflow (pipeline/tune_slots.py, notes/slots.json; the
-    # guard reads it) works from YouTube views, where this workflow no longer posts, so the due time stays at DUE_UTC
-    # in practice. The crons tick every 30 minutes from 6:52 am to 9:22 pm IST and the guard job lets a tick work only
+    # guard reads it) works from the YouTube views of group "mythology", so the due time stays at DUE_UTC until that
+    # channel has videos. The crons tick every 30 minutes from 6:52 am to 9:22 pm IST and the guard job lets a tick work only
     # once the due time has passed and while today's video is still missing. Cron times are UTC (IST minus 5:30), on
     # :22 / :52 so the pushes stay clear of the story slots (:17 / :47) and the NotebookLM short (:07 / :37). The
     # dashboard's /api/trigger starts the same run every 15 min from the due time on, when this cron does not.
@@ -47,11 +52,17 @@ on:
         default: en-US-ChristopherNeural
         options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-US-AndrewNeural, en-US-GuyNeural, en-IN-PrabhatNeural, en-US-BrianMultilingualNeural, en-US-AndrewMultilingualNeural, en-AU-WilliamMultilingualNeural, hi-IN-MadhurNeural, hi-IN-SwaraNeural]
       upload:
-        description: 'Upload after publishing: auto = every Instagram account allowed for group "story" (never YouTube), off = only publish'
+        description: 'Upload after publishing: auto = every Instagram account allowed for group "story" + every YouTube channel tagged "mythology", off = only publish'
         required: true
         type: choice
         default: auto
         options: [auto, 'off']
+      yt_privacy:
+        description: 'YouTube privacy for the upload to the mythology channel'
+        required: true
+        type: choice
+        default: public
+        options: [public, unlisted, private]
       auto:
         description: 'Behave like a scheduled slot (daily target + due-time guard applies). Set by the external trigger; leave off for a real manual run'
         required: false
@@ -111,9 +122,10 @@ jobs:
         run: |
           test -n "$META_AI_DATR" && test -n "$META_AI_ECTO_1_SESS" \
             || { echo "::error::secrets META_AI_DATR and META_AI_ECTO_1_SESS are required (meta.ai cookies, see dashboard docs > Mythology)"; exit 1; }
-      - name: At least one Instagram upload account for group story
+      - name: At least one upload account (Instagram for group story, or a YouTube channel tagged mythology)
         # cancels the run (reason in the summary) before any minutes are spent when nothing could be uploaded; skipped for upload=off runs.
-        # Instagram only (--platforms): this workflow does not post to YouTube, so a YouTube account alone is not enough
+        # The two places this video goes to: Instagram accounts of group story (--platforms: the story channel on
+        # YouTube does not count, the video is not posted there) and YouTube channels that name group mythology (--or)
         if: ${{ env.UPLOAD != 'off' }}
         env:
           # named secrets only, never the whole secrets context serialised as JSON: GitHub holds a workflow that dumps all secrets as potentially malicious
@@ -180,7 +192,7 @@ jobs:
           IG_USER5_FOR: ${{ secrets.IG_USER5_FOR }}
           IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python pipeline/notebooklm/upload_accounts.py require --group story --platforms instagram
+        run: python pipeline/notebooklm/upload_accounts.py require --group story --platforms instagram --or mythology:youtube
 
   make:
     name: Plan, paintings, cutout rig, voice, render
@@ -213,14 +225,15 @@ jobs:
       - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
 
-      - name: Stories already told (videos.json + mythology.json on the videos branch, the channel's own titles)
+      - name: Stories already told (videos.json + mythology.json on the videos branch, the channels' own titles)
         run: |
-          for f in videos.json mythology.json notes/told-story.txt; do
+          for f in videos.json mythology.json notes/told-story.txt notes/told-mythology.txt; do
             curl -fsSL -o "$(basename "$f")" -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
               "https://api.github.com/repos/${{ github.repository }}/contents/$f?ref=videos" || echo "no $f yet"
           done
-          # one line per earlier topic and title, newest first, then every title on the channel itself (the indexes
-          # forget after two weeks and never held the manual uploads): the picker rejects a near repeat of any of them
+          # one line per earlier topic and title, newest first, then every title on the story channel and on the
+          # mythology channel themselves (the indexes forget after two weeks and never held the manual uploads): the
+          # picker rejects a near repeat of any of them
           python - <<'EOF'
           import json, os
           rows = []
@@ -228,19 +241,23 @@ jobs:
               if os.path.isfile(f):
                   rows += [e for e in json.load(open(f, encoding='utf-8')) if isinstance(e, dict)]
           rows.sort(key=lambda e: str(e.get('date') or ''), reverse=True)
-          told = open('told-story.txt', encoding='utf-8').read().splitlines() if os.path.isfile('told-story.txt') else []
+          told = [l for f in ('told-story.txt', 'told-mythology.txt') if os.path.isfile(f) for l in open(f, encoding='utf-8').read().splitlines()]
           seen, lines = set(), []
           for v in [e.get(k) for e in rows for k in ('topic', 'title')] + told:
               v = ' '.join(str(v or '').split())
               if v and v.lower() not in seen:
                   seen.add(v.lower()); lines.append(v)
           open('avoid.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
-          print(f'{len(rows)} earlier stories, {len(told)} titles on the channel, {len(lines)} lines')
+          print(f'{len(rows)} earlier stories, {len(told)} titles on the channels, {len(lines)} lines')
           EOF
-          # audience notes from the Maintain workflow (what worked on this channel lately); absent until its first run
-          curl -fsSL -o feedback.md -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
-            "https://api.github.com/repos/${{ github.repository }}/contents/notes/story.md?ref=videos" \
-            && { echo "audience notes:"; cat feedback.md; } || echo "no audience notes yet (Maintain workflow has not run)"
+          # audience notes from the Maintain workflow (what worked lately): the mythology channel's own once it has
+          # three videos two days old, the story channel's until then; absent until Maintain's first run
+          for n in mythology story; do
+            curl -fsSL -o feedback.md -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github.raw" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/notes/$n.md?ref=videos" && break
+            rm -f feedback.md
+          done
+          if [ -s feedback.md ]; then echo "audience notes (notes/$n.md):"; cat feedback.md; else echo "no audience notes yet (Maintain workflow has not run)"; fi
 
       - name: Make the video
         id: video
@@ -336,9 +353,28 @@ jobs:
             echo "Meta AI's plan is plan.json in that folder. The paintings and cutouts (mythology-rig artifact) were deleted once the video was published; they stay for 7 days only on a run that fails before this point."
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Uploads go to Instagram only: the Instagram accounts allowed for group "story" (IG_USERn_FOR secrets), as a Reel.
-  # No YouTube upload (see the note under `on:`); to post one to YouTube after all, run "Upload video" by hand with
-  # folder mythology/<slug>-<run>, which is also how a failed Instagram upload is repeated.
+  # YouTube: the video's own channel, i.e. every channel whose YT_USERn_FOR names "mythology" (opt-in group: a channel
+  # without YT_USERn_FOR does not count), as a Short. With no such channel the job finds no account and is skipped.
+  # Never the story channel (group "story"), see the note under `on:`. First of the two upload jobs on purpose: the
+  # slot tuning and the audience notes take a workflow's group from its first upload-video.yml call.
+  upload_yt:
+    name: Upload to YouTube
+    needs: [make, publish]
+    if: ${{ inputs.upload != 'off' }}
+    uses: ./.github/workflows/upload-video.yml
+    secrets: inherit
+    with:
+      artifact: mythology-final
+      folder: ${{ format('mythology/{0}-{1}', needs.make.outputs.slug, github.run_number) }}
+      video: final.mp4
+      group: mythology
+      platforms: youtube
+      yt_kind: short
+      upload: ${{ inputs.upload || 'auto' }}
+      yt_privacy: ${{ inputs.yt_privacy || 'public' }}
+
+  # Instagram: the accounts allowed for group "story" (IG_USERn_FOR secrets), as a Reel. To repeat a failed upload run
+  # "Upload video" by hand with folder mythology/<slug>-<run> (group story + instagram, or group mythology + youtube).
   upload:
     name: Upload
     needs: [make, publish]
@@ -355,7 +391,7 @@ jobs:
 
   report:
     name: Report
-    needs: [guard, precheck, make, publish, upload]
+    needs: [guard, precheck, make, publish, upload_yt, upload]
     # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report;
     # not on a slot the guard skipped either
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
@@ -370,4 +406,4 @@ jobs:
         with:
           workflow: Generate - Mythology video (Meta AI)
           status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
-          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}
+          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || (needs.upload_yt.result == 'failure' || needs.upload.result == 'failure') && 'upload' || '' }}

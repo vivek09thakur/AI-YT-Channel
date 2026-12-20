@@ -29,7 +29,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from learn_feedback import fetch_index, norm  # noqa: E402  (same title matching as the audience notes)
+from learn_feedback import OPT_IN, fetch_index, norm  # noqa: E402  (same title matching as the audience notes)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 WATCH_DAYS = 3          # the hours are judged on the videos of the last 3 days
@@ -167,8 +167,9 @@ def load_rows(analytics_dir, specs, indexes_dir, now):
             rows.append({'at': at, 'ist_min': ist.hour * 60 + ist.minute, 'ist_date': ist.date(), 'hour': ist.hour,
                          'age_h': (now - at).total_seconds() / 3600, 'views': int(v.get('public_views') or 0),
                          'wf': tags.get(norm(v.get('title'))), 'title': str(v.get('title') or '')[:60], 'channel': info.get('channel', '')})
-        # a channel without a group receives every workflow's uploads, so its videos count for every group
-        for g in groups or {s['group'] for s in specs}:
+        # a channel without a group receives every workflow's uploads, so its videos count for every group (but for
+        # the opt-in ones, which only go to a channel that names them)
+        for g in groups or {s['group'] for s in specs} - OPT_IN:
             by_group.setdefault(g, []).extend(rows)
     return by_group, skipped
 

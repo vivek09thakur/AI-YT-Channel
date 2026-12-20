@@ -9,7 +9,9 @@ name: Generate - Fact video (Meta AI)
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
 # Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
-# "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel. Scheduled once a day (late morning,
+# "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel - until an Instagram page of its own
+# exists: once an Instagram account names group "fact" in its IG_USERn_FOR, the video goes to that page and nowhere else
+# (decided per run in the precheck job, see the upload jobs). Scheduled once a day (late morning,
 # between the two NotebookLM shorts, retried through the afternoon if missed): the make job picks its own fact, alternating
 # a science one with a pop-culture one (Pokemon / Ben 10 / MCU in rotation, read from explainer.json on the videos branch),
 # avoiding what is already there and guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
@@ -36,7 +38,7 @@ on:
         default: en-US-ChristopherNeural
         options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-US-AndrewNeural, en-US-GuyNeural, en-IN-PrabhatNeural]
       upload:
-        description: 'Upload after publishing: auto = every account allowed for group "nlm", off = only publish'
+        description: 'Upload after publishing: auto = the Instagram page tagged "fact" when one exists, else every account allowed for group "nlm"; off = only publish'
         required: true
         type: choice
         default: auto
@@ -108,6 +110,8 @@ jobs:
     if: needs.guard.outputs.go == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      own: ${{ steps.route.outputs.own }}   # true = an Instagram page tagged "fact" exists and takes the video alone
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -119,8 +123,9 @@ jobs:
         run: |
           test -n "$META_AI_DATR" && test -n "$META_AI_ECTO_1_SESS" \
             || { echo "::error::secrets META_AI_DATR and META_AI_ECTO_1_SESS are required (meta.ai cookies, see dashboard docs > Fact)"; exit 1; }
-      - name: At least one upload account (YouTube or Instagram) for group nlm
+      - name: Where the video goes (own Instagram page, else group nlm) and at least one upload account there
         # cancels the run (reason in the summary) before any minutes are spent when nothing could be uploaded; skipped for upload=off runs
+        id: route
         if: ${{ env.UPLOAD != 'off' }}
         env:
           # named secrets only, never the whole secrets context serialised as JSON: GitHub holds a workflow that dumps all secrets as potentially malicious
@@ -187,7 +192,21 @@ jobs:
           IG_USER5_FOR: ${{ secrets.IG_USER5_FOR }}
           IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: python pipeline/notebooklm/upload_accounts.py require --group nlm
+        run: |
+          # Own page = an Instagram account whose IG_USERn_FOR names "fact" (an opt-in group: an account without
+          # IG_USERn_FOR does not count). With one, the video goes to it alone; without, to the fact channel's accounts
+          # (group nlm) as before. The output is true / false on purpose: the *_FOR values are secrets, and GitHub drops
+          # a job output that contains one, so a group name must never travel between jobs.
+          own=$(python pipeline/notebooklm/upload_accounts.py list --group fact --platforms instagram 2>/dev/null \
+            | python -c "import json, sys; print('true' if json.load(sys.stdin)['count'] else 'false')")
+          echo "own=$own" >> "$GITHUB_OUTPUT"
+          if [ "$own" = true ]; then
+            echo "an Instagram page of its own is configured: the video goes there only"
+            python pipeline/notebooklm/upload_accounts.py require --group fact --platforms instagram
+          else
+            echo "no Instagram page of its own yet: the video goes to the fact channel's accounts"
+            python pipeline/notebooklm/upload_accounts.py require --group nlm
+          fi
 
   make:
     name: Script, storyboard, SVG scenes, voice, render
@@ -348,11 +367,14 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Uploads go to the fact channel: accounts allowed for group "nlm" (YT_USERn_FOR / IG_USERn_FOR secrets), as a YouTube Short +
-  # Instagram Reel. Re-run by hand with "Upload video" and folder explainer/<slug>-<run>.
+  # Instagram Reel - while the video has no Instagram page of its own (precheck output own; see upload_page below).
+  # Re-run by hand with "Upload video" and folder explainer/<slug>-<run>. First of the two upload jobs on purpose: the
+  # slot tuning takes a workflow's group from its first upload-video.yml call, and the fact channel's views are the
+  # only ones it can judge the due time by (an Instagram page has none it can read).
   upload:
     name: Upload
-    needs: [make, publish]
-    if: ${{ inputs.upload != 'off' }}
+    needs: [precheck, make, publish]
+    if: ${{ inputs.upload != 'off' && needs.precheck.outputs.own != 'true' }}
     uses: ./.github/workflows/upload-video.yml
     secrets: inherit
     with:
@@ -365,9 +387,26 @@ jobs:
       upload: ${{ inputs.upload || 'auto' }}
       yt_privacy: ${{ inputs.yt_privacy || 'public' }}
 
+  # The video's own Instagram page: every Instagram account whose IG_USERn_FOR names "fact". Runs instead of the job
+  # above as soon as such an account exists, so the video then goes to that page only (no YouTube, not the fact
+  # channel's Instagram). Remove the page's secrets, or "fact" from its IG_USERn_FOR, and the job above takes over again.
+  upload_page:
+    name: Upload to the fact page
+    needs: [precheck, make, publish]
+    if: ${{ inputs.upload != 'off' && needs.precheck.outputs.own == 'true' }}
+    uses: ./.github/workflows/upload-video.yml
+    secrets: inherit
+    with:
+      artifact: fact-final
+      folder: ${{ format('explainer/{0}-{1}', needs.make.outputs.slug, github.run_number) }}
+      video: final.mp4
+      group: fact
+      platforms: instagram
+      upload: ${{ inputs.upload || 'auto' }}
+
   report:
     name: Report
-    needs: [guard, precheck, make, publish, upload]
+    needs: [guard, precheck, make, publish, upload, upload_page]
     # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report;
     # not on a slot the guard skipped either
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
@@ -382,4 +421,4 @@ jobs:
         with:
           workflow: Generate - Fact video (Meta AI)
           status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
-          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}
+          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || (needs.upload.result == 'failure' || needs.upload_page.result == 'failure') && 'upload' || '' }}

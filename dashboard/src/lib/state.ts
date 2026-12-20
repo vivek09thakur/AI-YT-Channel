@@ -23,12 +23,17 @@ import {
   ACCOUNT_FIELDS,
   ACCOUNT_KEY_RE,
   LEGACY,
+  OPT_IN,
   PLATFORMS,
   SHARED_YT,
   WORKFLOWS,
   parseGroups,
+  routesOf,
+  splitRoutes,
+  takes,
   type Group,
   type Platform,
+  type Route,
   type WorkflowDef,
   type WorkflowId,
 } from "./model";
@@ -109,6 +114,10 @@ export type RunStats = {
 export type WorkflowInfo = {
   id: WorkflowId;
   group: Group;
+  /** Where its videos go today: group and platforms per upload job (a take-over route that has its account replaces the others). */
+  routes: Route[];
+  /** Take-over routes still waiting for an account tagged with their group. */
+  waiting: Route[];
   title: string;
   lane: string;
   subtitle: string;
@@ -154,9 +163,27 @@ export function dailyTotals(workflows: WorkflowInfo[]): { posted: number; target
   };
 }
 
-/** A configured account that would receive this group's videos: tagged for it, or not tagged at all (= every group). */
+/** A configured account known to receive this group's videos: tagged for it, or not tagged at all (= every group but the
+ * opt-in ones). An account whose `*_FOR` is set but not recorded in DASHBOARD_ACCOUNTS does not count: it may belong to
+ * another group (a new channel for the mythology video), and a paused workflow must not start on a guess. */
 export function hasUploadAccount(accounts: AccountInfo[], group: Group): boolean {
-  return accounts.some((a) => a.configured && (a.for === null || a.for.length === 0 || a.for.includes(group)));
+  return accounts.some((a) => a.configured && takes(a, group) === true);
+}
+
+/** The groups an account was seen posting for: per workflow the route of its platform; where two fit (the fact video's
+ * Instagram upload) the group it already has from another workflow, else the opt-in one, since an account of the
+ * channel's group would have posted the channel's other workflow too. */
+export function observedGroups(acc: Pick<AccountInfo, "key" | "platform">, workflows: Pick<WorkflowInfo, "id" | "observedAccounts">[]): Group[] {
+  const seen = new Set<Group>();
+  const open: Group[][] = [];
+  for (const w of workflows) {
+    if (!w.observedAccounts.includes(acc.key)) continue;
+    const groups = routesOf(WORKFLOWS.find((d) => d.id === w.id)!).filter((r) => r.platforms.includes(acc.platform)).map((r) => r.group);
+    if (groups.length === 1) seen.add(groups[0]);
+    else if (groups.length) open.push(groups);
+  }
+  for (const groups of open) if (!groups.some((g) => seen.has(g))) seen.add(groups.find((g) => OPT_IN.includes(g)) ?? groups[0]);
+  return [...seen];
 }
 
 /** Paused while the flag is set and no upload account exists yet; lifts itself when one is added. */
@@ -435,6 +462,8 @@ async function workflowInfo(
   return {
     id: def.id,
     group: def.group,
+    routes: routesOf(def),
+    waiting: [],
     title: def.title,
     lane: def.lane,
     subtitle: def.subtitle,
@@ -501,12 +530,18 @@ export async function loadOverview(): Promise<Overview> {
   );
   for (const acc of accounts) {
     if (acc.forSource !== "unknown") continue;
-    const seen = [...new Set(workflows.filter((w) => w.observedAccounts.includes(acc.key)).map((w) => w.group))];
+    const seen = observedGroups(acc, workflows);
     if (seen.length) {
       acc.for = seen;
       acc.forSource = "observed";
     }
   }
+  // only now: which route is in force depends on the links just filled in
+  workflows.forEach((w, i) => {
+    const { active, waiting } = splitRoutes(WORKFLOWS[i], accounts);
+    w.routes = active;
+    w.waiting = waiting;
+  });
 
   const names = new Set(secrets.map((s) => s.name));
   const notes: string[] = [];

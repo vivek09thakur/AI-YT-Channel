@@ -1,7 +1,7 @@
 "use client";
 
 import { compact, fmtDays, meterFor, nextTier, pct, type MeterChannel, type MeterTier } from "@/lib/meter";
-import { ACCOUNT_FIELDS, LEGACY, WORKFLOWS, type FieldDef } from "@/lib/model";
+import { ACCOUNT_FIELDS, LEGACY, receives, type FieldDef } from "@/lib/model";
 import type { AccountInfo, Overview } from "@/lib/state";
 import { ago } from "@/lib/time";
 import { Modal } from "./Modal";
@@ -12,7 +12,7 @@ export function AccountModal({ open, account, overview, onClose }: { open: boole
   const fields: FieldDef[] = legacy ? LEGACY[platform].fields : ACCOUNT_FIELDS[platform];
   const present = new Map(account.fields.map((f) => [f.suffix, f]));
   const secretName = (suffix: string) => present.get(suffix)?.secretName ?? (legacy ? suffix : `${key}_${suffix}`);
-  const groups = account.for === null ? null : account.for.length === 0 ? WORKFLOWS : WORKFLOWS.filter((w) => account.for!.includes(w.group));
+  const groups = account.for === null ? null : overview.workflows.filter((w) => receives(w.routes, account));
   const meter = meterFor(overview.meter, account);
 
   return (
@@ -53,6 +53,8 @@ export function AccountModal({ open, account, overview, onClose }: { open: boole
           <h3 className="text-[15px] mb-2">Posts videos from</h3>
           {groups === null ? (
             <p className="text-ink-soft">Not recorded yet. No recent run has posted here, and the {secretName("FOR")} value cannot be read back from GitHub.</p>
+          ) : groups.length === 0 ? (
+            <p className="text-ink-soft">No workflow posts here at the moment.</p>
           ) : (
             <ul className="flex flex-wrap gap-1.5">
               {groups.map((w) => (

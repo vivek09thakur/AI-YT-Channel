@@ -6,10 +6,12 @@ name: Maintain - Notes, analytics, cleanup
 #   (pipeline/yt_analytics.py), works out per upload group what got views and what did not (pipeline/learn_feedback.py:
 #   format, length, pipeline, genre, uploads per day, best and worst titles) and lets Meta AI (the free meta.ai browser
 #   session, no LLM tokens) write a short page of notes for the writers. The groups are the ones the channels name in
-#   YT_USERn_FOR (a channel without one receives every workflow's uploads and joins every workflow group), so every
+#   YT_USERn_FOR (a channel without one receives every workflow's uploads and joins every workflow group but the
+#   opt-in ones, mythology and fact, which only a channel that names them takes), so every
 #   channel added through the upload secrets is in the loop with nothing else to set up. The notes land on the videos
 #   branch as notes/<group>.md - today notes/story.md (folk-art story + mythology workflows) and notes/nlm.md
-#   (NotebookLM + fact workflows); notes/stickman.md once a channel uploads for the stickman workflow - and every
+#   (NotebookLM + fact workflows); notes/stickman.md once a channel uploads for the stickman workflow,
+#   notes/mythology.md once the mythology video has a YouTube channel of its own (YT_USERn_FOR = mythology) - and every
 #   generation workflow downloads the file of the group it uploads with and puts it into the topic / script prompt
 #   (pipeline/feedback.py). When Meta AI is unavailable the notes are rule-based, so a note file is always
 #   written. Full numbers in notes/<group>.json and a dated copy under notes/history/. Needs: the YouTube upload

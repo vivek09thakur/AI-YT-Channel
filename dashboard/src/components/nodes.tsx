@@ -2,7 +2,7 @@
 
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
 import { nextTier, pct, type MeterChannel } from "@/lib/meter";
-import { PLATFORMS, type Group, type Platform } from "@/lib/model";
+import { OPT_IN, PLATFORMS, type Group, type Platform } from "@/lib/model";
 import type { AccountInfo, WorkflowInfo } from "@/lib/state";
 import { PlatformIcon } from "./icons";
 import { stateDot, stateText } from "./status";
@@ -99,7 +99,7 @@ export function JunctionNodeView() {
 
 export function GroupNodeView({ data }: NodeProps<GroupNode>) {
   return (
-    <div className={`group-pill${data.ok ? "" : " is-missing"}`} aria-label={`upload group ${data.group}`} title={`Accounts whose _FOR secret lists ${data.group} (or every group)`}>
+    <div className={`group-pill${data.ok ? "" : " is-missing"}`} aria-label={`upload group ${data.group}`} title={OPT_IN.includes(data.group) ? `Only accounts whose _FOR secret lists ${data.group}` : `Accounts whose _FOR secret lists ${data.group} (or every group)`}>
       <Handle type="target" position={Position.Left} id="in" />
       <span className="font-mono">{data.group}</span>
       <Handle type="source" position={Position.Right} id="out" />

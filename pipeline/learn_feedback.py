@@ -16,7 +16,8 @@ The groups come from the channels themselves (--groups auto, the default): every
 names is a group, and a channel without one takes every workflow's uploads, so it joins every group a generation
 workflow uploads with (read from the upload-video.yml calls in .github/workflows). A channel added with FOR=story
 joins the story notes; a channel added with a new group gets its own notes/<group>.md, which is the file the workflow
-that uploads with --group <group> downloads. Nothing here has to change for a new channel.
+that uploads with --group <group> downloads. Nothing here has to change for a new channel. The opt-in groups
+(upload_accounts.OPT_IN: mythology, fact) only count for a channel that names them, as for the uploads themselves.
 
 Meta AI (pipeline/metaai/server.py, the logged-in meta.ai browser session: no API tokens) reads the digest and the
 previous notes and answers with JSON {works, avoid, titles, length, next_topics, summary}; the answer is checked and
@@ -31,6 +32,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / 'metaai'))
+sys.path.insert(0, str(HERE / 'notebooklm'))
+from upload_accounts import OPT_IN  # noqa: E402  groups only a channel that names them takes (mythology, fact)
 
 # index file on the videos branch -> pipeline name shown in the digest (every group is matched against all of them: a
 # title can only come from one pipeline, and a new channel may receive any mix of workflows)
@@ -39,7 +42,8 @@ INDEXES = {'videos.json': 'folk-art story', 'mythology.json': 'Meta-AI mythology
 # what the channel of a group is about, for the Meta AI prompt; a group not listed here is described from its own
 # genres and pipelines (channel_kind)
 CHANNEL_KIND = {'story': 'Indian mythology and folk-tale Shorts', 'nlm': 'pop-culture and science explainer Shorts',
-                'stickman': 'stick-figure "did you know" fact Shorts'}
+                'stickman': 'stick-figure "did you know" fact Shorts',
+                'mythology': 'Hindu mythology Shorts told with painted, animated scenes'}
 # the --group the generation workflows upload with; read from .github/workflows when the checkout is there (workflow_groups)
 DEFAULT_WORKFLOW_GROUPS = ('story', 'nlm', 'stickman')
 LENGTH_BUCKETS = [(0, 45, 'under 45 s'), (45, 60, '45-59 s'), (60, 70, '60-69 s'), (70, 80, '70-79 s'), (80, 10 ** 6, '80 s and longer')]
@@ -108,7 +112,7 @@ def discover_groups(infos, root=HERE.parent):
     so it needs notes under every workflow group."""
     groups = {g.lower() for info in infos for g in (info.get('groups') or [])}
     if any(not info.get('groups') for info in infos):
-        groups |= set(workflow_groups(root))
+        groups |= set(workflow_groups(root)) - OPT_IN
     return sorted(groups)
 
 
@@ -130,7 +134,8 @@ def bucket(seconds):
 
 def accounts_for(group, infos):
     """The analytics files (channels) whose uploads this group receives: a channel with no group takes them all."""
-    return [info for info in infos if not info.get('groups') or group in {g.lower() for g in info['groups']}]
+    return [info for info in infos if group in {g.lower() for g in info.get('groups') or []}
+            or (not info.get('groups') and group not in OPT_IN)]
 
 
 def rows_for(group, infos, tags, min_age, today):

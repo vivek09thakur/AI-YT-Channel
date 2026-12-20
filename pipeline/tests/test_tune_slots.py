@@ -40,7 +40,7 @@ class CronAndWorkflowFiles(unittest.TestCase):
         self.assertEqual(set(specs), {'story', 'mythology', 'fact', 'nlm'}, 'stickman has its crons commented out, so it is not tuned')
         self.assertEqual(specs['story']['configured'], ['02:00', '10:00'])
         self.assertEqual((specs['story']['group'], specs['story']['target'], specs['story']['index']), ('story', 2, 'videos.json'))
-        self.assertEqual((specs['mythology']['configured'], specs['mythology']['group']), (['07:00'], 'story'))
+        self.assertEqual((specs['mythology']['configured'], specs['mythology']['group']), (['07:00'], 'mythology'))
         self.assertEqual((specs['nlm']['configured'], specs['nlm']['group']), (['01:30', '09:30'], 'nlm'))
         self.assertEqual((specs['fact']['configured'], specs['fact']['group'], specs['fact']['index']), (['06:00'], 'nlm', 'explainer.json'))
         for s in specs.values():
