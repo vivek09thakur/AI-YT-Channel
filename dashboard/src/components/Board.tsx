@@ -13,8 +13,8 @@ import { WorkflowModal } from "./WorkflowModal";
 // Three columns: the workflows, the upload group they post through (the value of an account's *_FOR secret), the accounts.
 // One lane per group, every account drawn once; an account tagged for every group gets its own lane and a line from each group.
 // A workflow sits in the lane of its channel's group. One that also posts through a second group (the mythology video's
-// own YouTube channel, the fact video's own Instagram page) gets a line to that group's pill in the lane below, and one
-// that uses only some of a group's accounts (the mythology video: Instagram only of group story) a line straight to them.
+// own YouTube channel) gets a line to that group's pill in the lane below, and one that uses only some of a group's
+// accounts (the mythology video: Instagram only of group story) a line straight to them.
 const WF_X = 0;
 const COL_GAP = 72;
 const GROUP_X = WF_W + COL_GAP;
@@ -84,7 +84,7 @@ function BoardInner({ overview }: { overview: Overview }) {
       // an opt-in group only has the accounts that name it: the every-group ones do not take it
       const everyGroup = OPT_IN.includes(group) ? [] : shared;
       const wfs = overview.workflows.filter((w) => w.group === group);
-      const posts = overview.workflows.flatMap((w) => [...w.routes.map((route) => ({ w, route, waiting: false })), ...w.waiting.map((route) => ({ w, route, waiting: true }))]).filter((x) => x.route.group === group);
+      const posts = overview.workflows.flatMap((w) => w.routes.map((route) => ({ w, route }))).filter((x) => x.route.group === group);
       const own = overview.accounts.filter((a) => a.for !== null && a.for.includes(group));
       const slots: Slot[] = [];
       for (const p of platforms) {
@@ -105,13 +105,13 @@ function BoardInner({ overview }: { overview: Overview }) {
         nodes.push({ id: `wf:${wf.id}`, type: "workflow", position: { x: WF_X, y: wy + i * (WF_H + GAP) }, data: { wf }, draggable: false });
       });
       const takers = [...own, ...everyGroup];
-      for (const { w, route, waiting } of posts) {
+      for (const { w, route } of posts) {
         const mine = takers.filter((a) => route.platforms.includes(a.platform));
         // through the pill, unless the pill also leads to accounts this workflow does not post to
         if (mine.length && mine.length < takers.length) {
           for (const acc of mine) edges.push({ id: `e:wf:${w.id}:acc:${acc.key}`, source: `wf:${w.id}`, target: `acc:${acc.key}`, ...curve, ...solid });
         } else {
-          edges.push({ id: `e:wf:${w.id}:${group}`, source: `wf:${w.id}`, target: pill, ...curve, ...(mine.length && !waiting ? solid : missing) });
+          edges.push({ id: `e:wf:${w.id}:${group}`, source: `wf:${w.id}`, target: pill, ...curve, ...(mine.length ? solid : missing) });
         }
       }
 

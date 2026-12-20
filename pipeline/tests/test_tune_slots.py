@@ -42,7 +42,7 @@ class CronAndWorkflowFiles(unittest.TestCase):
         self.assertEqual((specs['story']['group'], specs['story']['target'], specs['story']['index']), ('story', 2, 'videos.json'))
         self.assertEqual((specs['mythology']['configured'], specs['mythology']['group']), (['07:00'], 'mythology'))
         self.assertEqual((specs['nlm']['configured'], specs['nlm']['group']), (['01:30', '09:30'], 'nlm'))
-        self.assertEqual((specs['fact']['configured'], specs['fact']['group'], specs['fact']['index']), (['06:00'], 'nlm', 'explainer.json'))
+        self.assertEqual((specs['fact']['configured'], specs['fact']['group'], specs['fact']['index']), (['06:00'], 'fact', 'explainer.json'))
         for s in specs.values():
             for due in s['configured']:
                 self.assertTrue(ts.covered(s, ts.to_min(due)), f'{s["id"]} {due} has no retry ticks after it')

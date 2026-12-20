@@ -9,7 +9,7 @@ Tokens come from the account owner's login (Instagram: Meta Business account / a
 - [ ] **IG_USER2 - Pauranik Katha (`story`)**: `IG_USER2_ID`, `IG_USER2_TOKEN`, `IG_USER2_FOR=story`, `IG_USER2_NAME=Pauranik Katha`
 - [ ] **YT_USER3 - stickman channel (`stickman`)**: `YT_USER3_REFRESH_TOKEN`, `YT_USER3_FOR=stickman`, `YT_USER3_NAME=<channel name>`
 - [ ] **IG_USER3 - daily fact challenge (`stickman`)**: `IG_USER3_ID`, `IG_USER3_TOKEN`, `IG_USER3_FOR=stickman`, `IG_USER3_NAME=daily fact challenge`
-- [ ] **IG_USER4 - DailyWizs, `@tellingsomefact` (`fact`)**: `IG_USER4_ID`, `IG_USER4_TOKEN`, `IG_USER4_FOR=fact`, `IG_USER4_NAME=DailyWizs`. The Meta AI fact video's own Instagram page; from then on that video goes there only, with fandom topics only (Ben 10, Pokemon, MCU), until then to the fact channel (docs: Fact video > Its own Instagram page). Needs: professional account, Instagram Tester on the Meta app, token
+- [ ] **IG_USER4 - DailyWizs, `@tellingsomefact` (`fact`)**: `IG_USER4_ID`, `IG_USER4_TOKEN`, `IG_USER4_FOR=fact`, `IG_USER4_NAME=DailyWizs`. The only place the Meta AI fact video posts (fandom topics: Ben 10, Pokemon, MCU); the workflow is paused until these exist (docs: Fact video > Its own Instagram page). Needs: professional account, Instagram Tester on the Meta app, token; then add `IG_USER4` to `DASHBOARD_ACCOUNTS`
 - [ ] Test each new account once with Actions > **Upload - YouTube / Instagram** (group = its group, platform = its platform, `yt_privacy=private` first)
 
 ### Repo

@@ -5,17 +5,12 @@ export type WorkflowId = "nlm" | "story" | "stickman" | "fact" | "mythology";
 export type Platform = "youtube" | "instagram";
 
 /** One place a workflow's videos go: the accounts of an upload group, on these platforms (an upload job of the workflow file). */
-export type Route = {
-  group: Group;
-  platforms: Platform[];
-  /** Takes the video alone as soon as an account is tagged for the group; until then the workflow's other routes apply. */
-  takesOver?: boolean;
-};
+export type Route = { group: Group; platforms: Platform[] };
 
 export type WorkflowDef = {
   id: WorkflowId;
   /** The channel it belongs to: its lane on the Board. Its videos go to every account of this group unless `routes` says otherwise.
-   * The fact video shares `nlm` with the NotebookLM short, the mythology video `story` with the folk-art story. */
+   * The mythology video shares `story` with the folk-art story; the fact video has a group of its own, `fact`. */
   group: Group;
   /** Where the videos go when that is not simply every account of `group`: the `group:` / `platforms:` of the workflow's upload jobs. */
   routes?: Route[];
@@ -36,7 +31,7 @@ export type WorkflowDef = {
   needs: string;
   /** Started by /api/trigger inside its windows (the workflow has a guard job and an `auto` input). False = GitHub's cron only. */
   trigger: boolean;
-  /** Skipped by the schedule and the trigger while no configured upload account is tagged for this group; lifts itself
+  /** Skipped by the schedule and the trigger while no configured upload account takes its videos; lifts itself
    * once one exists. Shown as paused on the dashboard and left out of the daily totals until then. Manual runs still work. */
   pausedUntilAccount?: boolean;
 };
@@ -45,10 +40,10 @@ export type WorkflowDef = {
 // apart so their runs and their pushes to the videos branch do not pile up; the two Meta AI workflows add one video each
 // (fact due 11:30 am, mythology 12:30 pm IST). The mythology video is off the story channel since 20 Dec: on YouTube it
 // was that channel's third upload of the day and got a median of 13 views, on Instagram it gets reach. So it posts to
-// the story group's Instagram accounts and to a YouTube channel of its own, group `mythology`, once one is tagged
-// with it. The fact video gets an Instagram page of its own the same way, group `fact`: while no account is tagged
-// with it the video goes to the fact channel (`nlm`), afterwards to that page only. Both groups are opt-in (OPT_IN
-// below), so nothing changes until such an account exists. These are
+// the story group's Instagram accounts and to a YouTube channel of its own, group `mythology` (VedaVibe). The fact
+// video left the fact channel on 20 Dec as well: it posts to an Instagram page of its own, group `fact`, and nowhere
+// else, with fandom topics only, and is paused until that page's account exists. Both groups are opt-in (OPT_IN
+// below): only an account that names them takes them. These are
 // the configured times. Since 19 Dec the Maintain workflow's slot
 // tuning (pipeline/tune_slots.py) may move a due time to the hour the channel's videos did best in and move it back when
 // that did not work; lib/slots.ts reads its notes/slots.json and gives the trigger and the board the times in force. The
@@ -89,15 +84,12 @@ export const WORKFLOWS: WorkflowDef[] = [
   },
   {
     id: "fact",
-    group: "nlm",
-    routes: [
-      { group: "nlm", platforms: ["youtube", "instagram"] },
-      { group: "fact", platforms: ["instagram"], takesOver: true },
-    ],
+    group: "fact",
+    routes: [{ group: "fact", platforms: ["instagram"] }],
     name: "Generate - Fact video (Meta AI)",
     title: "Fact video (Meta AI)",
     lane: "Fact",
-    subtitle: "Meta AI flat-vector explainer",
+    subtitle: "Meta AI flat-vector fandom explainer, own Instagram page only",
     file: "generate-fact-video.yml",
     index: "explainer.json",
     dueIST: ["11:30"],
@@ -106,6 +98,9 @@ export const WORKFLOWS: WorkflowDef[] = [
     video: "final.mp4",
     needs: "Meta AI cookies",
     trigger: true,
+    // Posts to the Instagram page tagged `fact` and nowhere else; until that page's secrets exist the guard job of
+    // the workflow makes nothing and the trigger leaves it alone.
+    pausedUntilAccount: true,
   },
   {
     id: "mythology",
@@ -167,15 +162,6 @@ export type Taker = { platform: Platform; configured: boolean; for: Group[] | nu
 export function takes(acc: Pick<Taker, "for">, group: Group): boolean | null {
   if (acc.for === null) return null;
   return acc.for.includes(group) || (acc.for.length === 0 && !OPT_IN.includes(group));
-}
-
-/** The routes in force and the take-over routes still waiting for an account. */
-export function splitRoutes(def: Pick<WorkflowDef, "group" | "routes">, accounts: Taker[]): { active: Route[]; waiting: Route[] } {
-  const routes = routesOf(def);
-  const taken = (r: Route) => accounts.some((a) => a.configured && r.platforms.includes(a.platform) && takes(a, r.group) === true);
-  const over = routes.filter((r) => r.takesOver && taken(r));
-  if (over.length) return { active: over, waiting: [] };
-  return { active: routes.filter((r) => !r.takesOver), waiting: routes.filter((r) => r.takesOver) };
 }
 
 /** Is the account one of the places these routes post to? null = it may be (`*_FOR` not known yet). */

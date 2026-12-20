@@ -28,9 +28,8 @@ import {
   SHARED_YT,
   WORKFLOWS,
   parseGroups,
+  receives,
   routesOf,
-  splitRoutes,
-  takes,
   type Group,
   type Platform,
   type Route,
@@ -114,10 +113,8 @@ export type RunStats = {
 export type WorkflowInfo = {
   id: WorkflowId;
   group: Group;
-  /** Where its videos go today: group and platforms per upload job (a take-over route that has its account replaces the others). */
+  /** Where its videos go: group and platforms per upload job of the workflow. */
   routes: Route[];
-  /** Take-over routes still waiting for an account tagged with their group. */
-  waiting: Route[];
   title: string;
   lane: string;
   subtitle: string;
@@ -163,16 +160,15 @@ export function dailyTotals(workflows: WorkflowInfo[]): { posted: number; target
   };
 }
 
-/** A configured account known to receive this group's videos: tagged for it, or not tagged at all (= every group but the
- * opt-in ones). An account whose `*_FOR` is set but not recorded in DASHBOARD_ACCOUNTS does not count: it may belong to
- * another group (a new channel for the mythology video), and a paused workflow must not start on a guess. */
-export function hasUploadAccount(accounts: AccountInfo[], group: Group): boolean {
-  return accounts.some((a) => a.configured && takes(a, group) === true);
+/** A configured account known to receive this workflow's videos: on a platform it posts to and tagged for the group, or
+ * not tagged at all (= every group but the opt-in ones). An account whose `*_FOR` is set but not recorded in
+ * DASHBOARD_ACCOUNTS does not count: it may belong to another group, and a paused workflow must not start on a guess. */
+export function hasUploadAccount(accounts: AccountInfo[], def: Pick<WorkflowDef, "group" | "routes">): boolean {
+  return accounts.some((a) => a.configured && receives(routesOf(def), a) === true);
 }
 
-/** The groups an account was seen posting for: per workflow the route of its platform; where two fit (the fact video's
- * Instagram upload) the group it already has from another workflow, else the opt-in one, since an account of the
- * channel's group would have posted the channel's other workflow too. */
+/** The groups an account was seen posting for: per workflow the route of its platform; should two routes of a workflow
+ * fit, the group the account already has from another workflow, else the opt-in one. */
 export function observedGroups(acc: Pick<AccountInfo, "key" | "platform">, workflows: Pick<WorkflowInfo, "id" | "observedAccounts">[]): Group[] {
   const seen = new Set<Group>();
   const open: Group[][] = [];
@@ -188,7 +184,7 @@ export function observedGroups(acc: Pick<AccountInfo, "key" | "platform">, workf
 
 /** Paused while the flag is set and no upload account exists yet; lifts itself when one is added. */
 export function isPaused(def: WorkflowDef, accounts: AccountInfo[]): boolean {
-  return def.pausedUntilAccount === true && !hasUploadAccount(accounts, def.group);
+  return def.pausedUntilAccount === true && !hasUploadAccount(accounts, def);
 }
 
 export type Overview = {
@@ -463,7 +459,6 @@ async function workflowInfo(
     id: def.id,
     group: def.group,
     routes: routesOf(def),
-    waiting: [],
     title: def.title,
     lane: def.lane,
     subtitle: def.subtitle,
@@ -536,12 +531,6 @@ export async function loadOverview(): Promise<Overview> {
       acc.forSource = "observed";
     }
   }
-  // only now: which route is in force depends on the links just filled in
-  workflows.forEach((w, i) => {
-    const { active, waiting } = splitRoutes(WORKFLOWS[i], accounts);
-    w.routes = active;
-    w.waiting = waiting;
-  });
 
   const names = new Set(secrets.map((s) => s.name));
   const notes: string[] = [];

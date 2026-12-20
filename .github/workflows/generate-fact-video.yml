@@ -1,21 +1,21 @@
 name: Generate - Fact video (Meta AI)
 
-# Kurzgesagt-style animated fact explainer for the fact channel (same accounts as the NotebookLM shorts, upload group "nlm"),
-# free end to end: no LLM API key. Companion of generate-mythology-video.yml (story channel). The prompts of the vendored video-skill
+# Kurzgesagt-style animated fact explainer for its own Instagram page (upload group "fact"; not the fact channel, where the
+# NotebookLM shorts go), free end to end: no LLM API key. Companion of generate-mythology-video.yml (story channel). The prompts of the vendored video-skill
 # (.github/skills/video-skill) run through a temporary Meta AI endpoint started ON THIS RUNNER (pipeline/metaai/server.py:
 # a headless Chrome logged in to meta.ai with your cookies). Voice = edge-tts (deep male Christopher by default), render =
 # Playwright Chromium + ffmpeg (pipeline/explainer/make_video.py; published under explainer/ on the videos branch).
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
-# Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to accounts allowed for group
-# "nlm" (YT_USERn_FOR / IG_USERn_FOR; unset = every account), i.e. the fact channel - until an Instagram page of its own
-# exists: once an Instagram account names group "fact" in its IG_USERn_FOR, the video goes to that page and nowhere else
-# (decided per run in the precheck job, see the upload jobs), and every auto-picked topic is then a fandom one (Ben 10,
-# Pokemon, MCU: what the fact channel's reels were watched for on Instagram). Scheduled once a day (late morning,
-# between the two NotebookLM shorts, retried through the afternoon if missed): the make job picks its own fact, alternating
-# a science one with a pop-culture one (Pokemon / Ben 10 / MCU in rotation, read from explainer.json on the videos branch),
-# avoiding what is already there and guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
+# Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to the Instagram accounts
+# whose IG_USERn_FOR names group "fact" and nowhere else: not to YouTube and not to the fact channel's Instagram (since
+# 20 Dec; until then the video shared group "nlm" with the NotebookLM shorts). "fact" is an opt-in group, so an account
+# without IG_USERn_FOR does not count, and while no page is tagged the scheduled slots make nothing (guard job).
+# Scheduled once a day (late morning, retried through the afternoon if missed): the make job picks its own fact, a
+# fandom one every time (Ben 10, Pokemon, MCU by weight, never the franchise that went out last, read from
+# explainer.json on the videos branch: what the fact channel's reels were watched for on Instagram), avoiding what is
+# already there and guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
 #
 # Rough timing on ubuntu-latest: endpoint + browser install 2 min, 13 Meta AI prompts 6-8 min, voice 1 min, render 5-8 min.
 
@@ -27,11 +27,11 @@ on:
         required: false
         type: string
       genre:
-        description: 'Lane for an auto-picked topic: auto = a science fact, a pop-culture one at most one in four (fandom only once the video has its own Instagram page); fandom = Ben 10 / Pokemon / MCU every time'
+        description: 'Lane for an auto-picked topic: fandom = Ben 10 / Pokemon / MCU every time (what the schedule uses); pokemon / ben10 / mcu = that franchise; science = a science fact; auto = science, a franchise at most one in four'
         required: true
         type: choice
-        default: auto
-        options: [auto, science, fandom, pokemon, ben10, mcu]
+        default: fandom
+        options: [fandom, pokemon, ben10, mcu, science, auto]
       voice:
         description: 'Neural voice (Christopher = deep male default, Eric / Thomas also deep)'
         required: true
@@ -39,30 +39,23 @@ on:
         default: en-US-ChristopherNeural
         options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-US-AndrewNeural, en-US-GuyNeural, en-IN-PrabhatNeural]
       upload:
-        description: 'Upload after publishing: auto = the Instagram page tagged "fact" when one exists, else every account allowed for group "nlm"; off = only publish'
+        description: 'Upload after publishing: auto = every Instagram page tagged "fact" (nothing else), off = only publish'
         required: true
         type: choice
         default: auto
         options: [auto, 'off']
-      yt_privacy:
-        description: 'YouTube privacy for uploads'
-        required: true
-        type: choice
-        default: public
-        options: [public, unlisted, private]
       auto:
         description: 'Behave like a scheduled slot (daily target + due-time guard applies). Set by the external trigger; leave off for a real manual run'
         required: false
         type: boolean
         default: false
   schedule:
-    # One fact video a day, due 11:30 am IST by default: the fact channel's midday upload between the 7 am / 3 pm
-    # NotebookLM shorts. The due time is tuned from the channel's views: the daily slots task of the Maintain workflow
-    # (pipeline/tune_slots.py) may move it to the hour that did best in the last 3 days, keeps the move when it worked
-    # and comes back to DUE_UTC when it did not (notes/slots.json on the videos branch; the guard reads it). So the crons
+    # One fact video a day, due 11:30 am IST. The slot tuning of the Maintain workflow (pipeline/tune_slots.py,
+    # notes/slots.json; the guard reads it) works from YouTube views, where this video does not post, so the due time
+    # stays at DUE_UTC. The crons
     # tick every 30 minutes from 6:52 am to 9:22 pm IST (GitHub drops ticks now and then: on 14 Dec a lone 11:37 am slot
     # never fired) and the guard job lets a tick work only once the due time has passed and while today's video is
-    # still missing, so a second video is never made. On :22 / :52 so its pushes to the videos branch stay clear of the
+    # still missing, so a second video is never made (and nothing at all while no Instagram page is tagged "fact"). On :22 / :52 so its pushes to the videos branch stay clear of the
     # NotebookLM (:07 / :37) and story (:17 / :47) slots. Cron times are UTC (IST minus 5:30). The dashboard's
     # /api/trigger starts the same run every 15 min from the due time on, when this cron does not.
     - cron: '22,52 1-15 * * *'   # 6:52 am ... 9:22 pm IST, every 30 min; a tick before the due time does nothing
@@ -81,7 +74,7 @@ env:
   DAILY_TARGET: '1'   # scheduled videos per day (guard job)
   DUE_UTC: '06:00'   # configured due time (11:30 am IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
   FORMAT: short   # always a 1080x1920 Short (make_video.py --format landscape still exists for local use)
-  GENRE: ${{ inputs.genre || 'auto' }}
+  GENRE: ${{ inputs.genre || 'fandom' }}   # the page's lane: a franchise fact every time (make_video.py FANDOM_WEIGHT)
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 
@@ -89,7 +82,9 @@ jobs:
   # Daily target: a scheduled slot (or a run the external trigger dispatched with auto=true) only does work while today's
   # video is still missing, judged from explainer.json on the videos branch AND today's runs of this workflow whose make
   # job succeeded (the higher count wins), so a dropped or failed slot is picked up by the next retry and a second video
-  # is never made. Manual runs always go. Same job as in generate-notebooklm-short.yml.
+  # is never made. Manual runs always go. Same job as in generate-notebooklm-short.yml, plus one question first: is
+  # there an Instagram page for the video? It posts to the accounts tagged "fact" only, so while there is none a
+  # scheduled slot ends here, quietly, instead of starting a run every half hour that the precheck would cancel.
   guard:
     name: Daily target reached?
     runs-on: ubuntu-24.04
@@ -101,8 +96,35 @@ jobs:
       - id: g
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # the Instagram accounts (named secrets only, as in the precheck block below): which of them is tagged "fact"
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_FOR: ${{ secrets.IG_FOR }}
+          IG_ACCOUNTS_JSON: ${{ secrets.IG_ACCOUNTS_JSON }}
+          IG_USER1_ID: ${{ secrets.IG_USER1_ID }}
+          IG_USER1_TOKEN: ${{ secrets.IG_USER1_TOKEN }}
+          IG_USER1_FOR: ${{ secrets.IG_USER1_FOR }}
+          IG_USER2_ID: ${{ secrets.IG_USER2_ID }}
+          IG_USER2_TOKEN: ${{ secrets.IG_USER2_TOKEN }}
+          IG_USER2_FOR: ${{ secrets.IG_USER2_FOR }}
+          IG_USER3_ID: ${{ secrets.IG_USER3_ID }}
+          IG_USER3_TOKEN: ${{ secrets.IG_USER3_TOKEN }}
+          IG_USER3_FOR: ${{ secrets.IG_USER3_FOR }}
+          IG_USER4_ID: ${{ secrets.IG_USER4_ID }}
+          IG_USER4_TOKEN: ${{ secrets.IG_USER4_TOKEN }}
+          IG_USER4_FOR: ${{ secrets.IG_USER4_FOR }}
+          IG_USER5_ID: ${{ secrets.IG_USER5_ID }}
+          IG_USER5_TOKEN: ${{ secrets.IG_USER5_TOKEN }}
+          IG_USER5_FOR: ${{ secrets.IG_USER5_FOR }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "manual run - go"; exit 0; fi
+          pages=$(python pipeline/notebooklm/upload_accounts.py list --group fact --platforms instagram 2>/dev/null \
+            | python -c "import json, sys; print(json.load(sys.stdin)['count'])")
+          if [ "$pages" = 0 ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No Instagram page is tagged for this video yet (IG_USERn_ID + IG_USERn_TOKEN with IG_USERn_FOR = fact), so nothing is made. It starts by itself once the page's secrets exist."
+            exit 0
+          fi
           python pipeline/published_today.py --repo "${{ github.repository }}" --index explainer.json --max "${DAILY_TARGET:-1}" --due "$DUE_UTC" --slots fact
 
   precheck:
@@ -111,8 +133,6 @@ jobs:
     if: needs.guard.outputs.go == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    outputs:
-      own: ${{ steps.route.outputs.own }}   # true = an Instagram page tagged "fact" exists and takes the video alone
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -124,9 +144,9 @@ jobs:
         run: |
           test -n "$META_AI_DATR" && test -n "$META_AI_ECTO_1_SESS" \
             || { echo "::error::secrets META_AI_DATR and META_AI_ECTO_1_SESS are required (meta.ai cookies, see dashboard docs > Fact)"; exit 1; }
-      - name: Where the video goes (own Instagram page, else group nlm) and at least one upload account there
-        # cancels the run (reason in the summary) before any minutes are spent when nothing could be uploaded; skipped for upload=off runs
-        id: route
+      - name: At least one Instagram page tagged fact
+        # cancels the run (reason in the summary) before any minutes are spent when nothing could be uploaded; skipped for upload=off runs.
+        # Instagram only (--platforms) and group fact only: the video goes to no YouTube channel and to no other page
         if: ${{ env.UPLOAD != 'off' }}
         env:
           # named secrets only, never the whole secrets context serialised as JSON: GitHub holds a workflow that dumps all secrets as potentially malicious
@@ -193,21 +213,7 @@ jobs:
           IG_USER5_FOR: ${{ secrets.IG_USER5_FOR }}
           IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          # Own page = an Instagram account whose IG_USERn_FOR names "fact" (an opt-in group: an account without
-          # IG_USERn_FOR does not count). With one, the video goes to it alone; without, to the fact channel's accounts
-          # (group nlm) as before. The output is true / false on purpose: the *_FOR values are secrets, and GitHub drops
-          # a job output that contains one, so a group name must never travel between jobs.
-          own=$(python pipeline/notebooklm/upload_accounts.py list --group fact --platforms instagram 2>/dev/null \
-            | python -c "import json, sys; print('true' if json.load(sys.stdin)['count'] else 'false')")
-          echo "own=$own" >> "$GITHUB_OUTPUT"
-          if [ "$own" = true ]; then
-            echo "an Instagram page of its own is configured: the video goes there only"
-            python pipeline/notebooklm/upload_accounts.py require --group fact --platforms instagram
-          else
-            echo "no Instagram page of its own yet: the video goes to the fact channel's accounts"
-            python pipeline/notebooklm/upload_accounts.py require --group nlm
-          fi
+        run: python pipeline/notebooklm/upload_accounts.py require --group fact --platforms instagram
 
   make:
     name: Script, storyboard, SVG scenes, voice, render
@@ -283,12 +289,9 @@ jobs:
         id: video
         env:
           TOPIC: ${{ inputs.topic }}
-          OWN_PAGE: ${{ needs.precheck.outputs.own }}
         run: |
-          # The video's own Instagram page gets fandom topics only: on Instagram the fact channel's Ben 10 and Pokemon
-          # reels drew a median of 35 likes against 2 for the science ones (make_video.py FANDOM_WEIGHT). While the video
-          # still goes to the fact channel (YouTube + Instagram) auto stays science first, which is what YouTube watches.
-          if [ "$GENRE" = auto ] && [ "$OWN_PAGE" = true ]; then GENRE=fandom; echo "own Instagram page: fandom lane"; fi
+          # GENRE is fandom unless a manual run chose another lane: on Instagram the fact channel's Ben 10 and Pokemon
+          # reels drew a median of 35 likes against 2 for the science ones (make_video.py FANDOM_WEIGHT)
           python pipeline/explainer/make_video.py --topic "$TOPIC" --genre "$GENRE" --index explainer.json --avoid avoid.txt \
             --feedback feedback.md --format "$FORMAT" --voice "$VOICE" --out work
           ls -la work
@@ -372,34 +375,13 @@ jobs:
             echo "Design package (script.md, storyboard.md, design-spec.md, scenes/*.svg) is the fact-package artifact of this run."
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Uploads go to the fact channel: accounts allowed for group "nlm" (YT_USERn_FOR / IG_USERn_FOR secrets), as a YouTube Short +
-  # Instagram Reel - while the video has no Instagram page of its own (precheck output own; see upload_page below).
-  # Re-run by hand with "Upload video" and folder explainer/<slug>-<run>. First of the two upload jobs on purpose: the
-  # slot tuning takes a workflow's group from its first upload-video.yml call, and the fact channel's views are the
-  # only ones it can judge the due time by (an Instagram page has none it can read).
+  # Uploads go to the video's own Instagram page and nowhere else: every Instagram account whose IG_USERn_FOR names
+  # "fact", as a Reel. No YouTube upload and nothing on the fact channel's Instagram (group "nlm" keeps the NotebookLM
+  # shorts). Re-run by hand with "Upload video" and folder explainer/<slug>-<run>, group fact, platforms instagram.
   upload:
     name: Upload
-    needs: [precheck, make, publish]
-    if: ${{ inputs.upload != 'off' && needs.precheck.outputs.own != 'true' }}
-    uses: ./.github/workflows/upload-video.yml
-    secrets: inherit
-    with:
-      artifact: fact-final
-      folder: ${{ format('explainer/{0}-{1}', needs.make.outputs.slug, github.run_number) }}
-      video: final.mp4
-      group: nlm
-      platforms: youtube,instagram
-      yt_kind: short
-      upload: ${{ inputs.upload || 'auto' }}
-      yt_privacy: ${{ inputs.yt_privacy || 'public' }}
-
-  # The video's own Instagram page: every Instagram account whose IG_USERn_FOR names "fact". Runs instead of the job
-  # above as soon as such an account exists, so the video then goes to that page only (no YouTube, not the fact
-  # channel's Instagram). Remove the page's secrets, or "fact" from its IG_USERn_FOR, and the job above takes over again.
-  upload_page:
-    name: Upload to the fact page
-    needs: [precheck, make, publish]
-    if: ${{ inputs.upload != 'off' && needs.precheck.outputs.own == 'true' }}
+    needs: [make, publish]
+    if: ${{ inputs.upload != 'off' }}
     uses: ./.github/workflows/upload-video.yml
     secrets: inherit
     with:
@@ -412,7 +394,7 @@ jobs:
 
   report:
     name: Report
-    needs: [guard, precheck, make, publish, upload, upload_page]
+    needs: [guard, precheck, make, publish, upload]
     # not on a cancelled run: an expected stop (no upload account - see pipeline/stop_run.py) is not a failure to report;
     # not on a slot the guard skipped either
     if: ${{ !cancelled() && needs.guard.outputs.go == 'true' }}
@@ -427,4 +409,4 @@ jobs:
         with:
           workflow: Generate - Fact video (Meta AI)
           status: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
-          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || (needs.upload.result == 'failure' || needs.upload_page.result == 'failure') && 'upload' || '' }}
+          detail: ${{ needs.precheck.result == 'failure' && 'precheck' || needs.make.result == 'failure' && 'make' || needs.publish.result == 'failure' && 'publish' || needs.upload.result == 'failure' && 'upload' || '' }}

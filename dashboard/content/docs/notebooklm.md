@@ -192,10 +192,10 @@ Each workflow uploads with a **group** name:
 | Generate - NotebookLM fact short | `nlm` | `reel.mp4` as YouTube Short + Instagram Reel (always 9:16: a 16:9 overview is re-framed before upload) |
 | Generate - Story video (folk art) | `story` | `shorts.mp4` as YouTube Short + Instagram Reel (the only format the workflow renders) |
 | Generate - Stickman fact reel | `stickman` | `reel.mp4` as YouTube Short + Instagram Reel (2 a day) |
-| Generate - Fact video (Meta AI) | `nlm`, or `fact` once an Instagram page names it | `final.mp4` as YouTube Short + Instagram Reel (one a day, due 11:30 am IST); with a `fact` page, as a Reel on that page only |
+| Generate - Fact video (Meta AI) | `fact` | `final.mp4` as Instagram Reel on the page tagged `fact` only (one a day, due 11:30 am IST; paused until that page exists) |
 | Generate - Mythology video (Meta AI) | `story` (Instagram) + `mythology` (YouTube) | `final.mp4` as Instagram Reel on the `story` accounts and as YouTube Short on the channels tagged `mythology` (VedaVibe); not on the story channel since 20 Dec (one a day, due 12:30 pm IST) |
 
-An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `story`, `stickman`, or a comma list). Two groups are opt-in and only go to an account that names them: `mythology`, a YouTube channel for the Meta AI mythology video ([how to add it](/docs/mythology#its-own-youtube-channel)), and `fact`, an Instagram page for the Meta AI fact video, which then goes there only ([how to add it](/docs/fact#its-own-instagram-page)). One run = one video = the same file to every account in that group; accounts never receive different videos. Current setup:
+An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `story`, `stickman`, or a comma list). Two groups are opt-in and only go to an account that names them: `mythology`, a YouTube channel for the Meta AI mythology video ([how to add it](/docs/mythology#its-own-youtube-channel)), and `fact`, the Instagram page of the Meta AI fact video, which posts nowhere else ([how to add it](/docs/fact#its-own-instagram-page)). One run = one video = the same file to every account in that group; accounts never receive different videos. Current setup:
 
 | Secret | Value | Account |
 |---|---|---|

@@ -68,8 +68,9 @@ NUMBERED = {
     "instagram": ("IG_USER", {"user_id": "ID", "access_token": "TOKEN"}),
 }
 # Groups only an account that names them in its *_FOR takes. Each is the own home of a video that had another one
-# before (mythology = a YouTube channel for the Meta AI mythology video, fact = an Instagram page for the Meta AI fact
-# video), so an account without *_FOR, which takes every other workflow's uploads, must not start receiving these too.
+# before (mythology = a YouTube channel for the Meta AI mythology video, fact = the Instagram page of the Meta AI fact
+# video, which posts nowhere else), so an account without *_FOR, which takes every other workflow's uploads, must not
+# start receiving these too.
 OPT_IN = {"mythology", "fact"}
 
 

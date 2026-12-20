@@ -68,10 +68,10 @@ class FandomLane(unittest.TestCase):
         self.assertGreater(n['pokemon'], n['mcu'])
         self.assertGreater(n['mcu'], 60, 'the weakest franchise still comes round')
 
-    def test_workflow_uses_it_only_for_the_own_page(self):
+    def test_workflow_schedule_uses_it(self):
         text = (ROOT / '.github' / 'workflows' / 'generate-fact-video.yml').read_text(encoding='utf-8')
-        self.assertIn('if [ "$GENRE" = auto ] && [ "$OWN_PAGE" = true ]; then GENRE=fandom;', text)
-        self.assertIn('OWN_PAGE: ${{ needs.precheck.outputs.own }}', text)
+        self.assertIn("GENRE: ${{ inputs.genre || 'fandom' }}", text)
+        self.assertIn('        default: fandom\n', text.replace('\r\n', '\n'), 'the trigger dispatches with defaults')
 
 
 class TitleCase(unittest.TestCase):

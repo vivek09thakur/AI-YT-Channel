@@ -448,7 +448,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
             {selNode.type === "channel" && `Gets ${selNode.data.groups === "every group" ? "videos of every group" : selNode.data.groups === "not linked yet" ? "nothing recorded yet" : `the ${selNode.data.groups} videos`}.`}
             {selNode.type === "upgroup" &&
               (OPT_IN.includes(selNode.data.group)
-                ? `Every generator uploads with a group name; ${selNode.data.group} is opt-in: an account takes these videos only when its _FOR secret lists ${selNode.data.group}. ${selNode.data.group === "fact" ? "Once an Instagram account does, the Meta AI fact video goes to it alone; until then to group nlm." : "The Meta AI mythology video posts to YouTube through it, and to Instagram through group story."}`
+                ? `Every generator uploads with a group name; ${selNode.data.group} is opt-in: an account takes these videos only when its _FOR secret lists ${selNode.data.group}. ${selNode.data.group === "fact" ? "The Meta AI fact video posts to Instagram through it and nowhere else; with no account it is paused." : "The Meta AI mythology video posts to YouTube through it, and to Instagram through group story."}`
                 : `Every generator uploads with a group name; an account takes the ${selNode.data.group} videos when its _FOR secret lists ${selNode.data.group}, or is unset or all.`)}
           </p>
           <div className="flex flex-wrap gap-2 mt-3 text-[13px]">

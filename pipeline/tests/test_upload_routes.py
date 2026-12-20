@@ -56,7 +56,7 @@ class Accounts(unittest.TestCase):
             self.assertEqual(listed('mythology', 'youtube'), [])
             self.assertEqual(listed('fact', 'instagram'), [])
             self.assertTrue(required('story', 'instagram', ['mythology:youtube']), 'the mythology video still has its Instagram account')
-            self.assertFalse(required('fact', 'instagram'))
+            self.assertFalse(required('fact', 'instagram'), 'the fact video has no page yet: its runs stop before making anything')
 
     def test_new_accounts_take_only_their_own_video(self):
         with secrets(TODAY, NEW):
@@ -112,10 +112,15 @@ class Workflows(unittest.TestCase):
 
     def test_fact_video(self):
         jobs = upload_jobs('generate-fact-video.yml')
-        self.assertEqual([(j['group'], j['platforms']) for j in jobs.values()], [('nlm', 'youtube,instagram'), ('fact', 'instagram')])
-        shared, own = jobs.values()
-        self.assertIn("needs.precheck.outputs.own != 'true'", shared['if'])
-        self.assertIn("needs.precheck.outputs.own == 'true'", own['if'], 'exactly one of the two jobs runs')
+        self.assertEqual([(j['group'], j['platforms']) for j in jobs.values()], [('fact', 'instagram')],
+                         'its own Instagram page and nowhere else: not the fact channel, not YouTube')
+        text = (ROOT / '.github' / 'workflows' / 'generate-fact-video.yml').read_text(encoding='utf-8')
+        self.assertIn('upload_accounts.py require --group fact --platforms instagram', text)
+        self.assertNotIn('--group nlm', text)
+        # a scheduled slot makes nothing while no page is tagged: the guard asks before the daily-target check
+        guard = text[text.index('  guard:'):text.index('  precheck:')]
+        self.assertLess(guard.index('upload_accounts.py list --group fact --platforms instagram'), guard.index('published_today.py'))
+        self.assertIn('echo "go=false" >> "$GITHUB_OUTPUT"', guard)
 
     def test_every_generator_is_reported(self):
         for name in ('generate-mythology-video.yml', 'generate-fact-video.yml'):

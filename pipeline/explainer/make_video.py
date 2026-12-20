@@ -13,8 +13,8 @@ data-enter / data-at / data-loop attributes, screenshotted frame by frame with P
 Without --topic Meta AI picks one. Two lanes, read from the newest entries of --index (explainer.json on the videos
 branch): science (physics and everyday mechanics first) most of the time, and pop culture (Pokemon, Ben 10 or the MCU,
 rotating so the same franchise is not repeated) at most one video in four, only when the three newest entries are all
-science; --genre forces a lane. --genre fandom makes every pick a pop-culture one (the lane of the video's own Instagram
-page, see FANDOM_WEIGHT). The genre goes into meta.json for the index and the hashtags.
+science; --genre forces a lane. --genre fandom makes every pick a pop-culture one (what the workflow uses: the video
+goes to its own Instagram page, see FANDOM_WEIGHT). The genre goes into meta.json for the index and the hashtags.
 
 Outputs in --out: final.mp4, thumb.jpg, meta.json (title / description / hashtags for upload-video.yml) + the design package.
 Phase outputs are cached as JSON in the output folder; --fresh redoes the LLM phases. --feedback is the audience-notes
@@ -51,8 +51,8 @@ POP = {
 POP_COMMON = ('Only what the official games, films, series or guides actually show or say: no leaks, rumours or fan theories, '
               'nothing released in the last six months, nothing that only matters as a spoiler.')
 POP_EVERY = 4  # pop culture at most one video in four: only when the newest POP_EVERY - 1 index entries are all science
-# The fandom lane (--genre fandom): every video a franchise one. It is what the video's own Instagram page gets, because
-# on Instagram that is what was watched: of the fact channel's 40 reels up to 18 Dec the 4 fandom ones had a median of
+# The fandom lane (--genre fandom): every video a franchise one. It is the workflow's lane since the video goes to its
+# own Instagram page only (20 Dec), because on Instagram that is what was watched: of the fact channel's 40 reels up to 18 Dec the 4 fandom ones had a median of
 # 35 likes (Ben 10 80 and 56, Pokemon 14, MCU 1) against 2 for the 36 science ones, almost half of all likes. The weights
 # follow those numbers; the franchise that went out last is left out, so no two days in a row are the same.
 FANDOM_WEIGHT = {'ben10': 3, 'pokemon': 2, 'mcu': 1}

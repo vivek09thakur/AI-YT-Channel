@@ -5,7 +5,7 @@ name: Generate - Mythology video (Meta AI)
 # pipeline/metaai/server.py) writes the 5-scene plan and paints every background and character; ffmpeg animates the
 # character cutouts (breathe, sway, fly, drift, hop), pans the backgrounds, turns light rays and burns the captions in.
 # Voice = edge-tts: English (Christopher, male) by default; a multilingual or hi-IN voice narrates in Hindi with English subtitles. Companion of the "fact" workflow (generate-fact-video.yml), which uses the
-# same Meta AI session for the fact channel; this one feeds the Instagram account of the story channel (upload group "story")
+# same Meta AI session for its own Instagram page; this one feeds the Instagram account of the story channel (upload group "story")
 # and its own YouTube channel (upload group "mythology": VedaVibe, YT_USER4, since 20 Dec).
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,

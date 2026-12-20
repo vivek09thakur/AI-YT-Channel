@@ -70,7 +70,7 @@ async function handle(req: NextRequest) {
         results.push({ ...decide(def, times, { nowIST: ist, publishedToday: 0 }), ...tag });
         continue;
       }
-      const uploadAccount = !def.pausedUntilAccount || hasUploadAccount(accounts, def.group);
+      const uploadAccount = !def.pausedUntilAccount || hasUploadAccount(accounts, def);
       if (!uploadAccount) {
         results.push({ ...decide(def, times, { nowIST: ist, publishedToday: 0, uploadAccount }), ...tag });
         continue;
