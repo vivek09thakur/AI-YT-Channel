@@ -40,7 +40,7 @@ pose held under a label. So the **first 10 seconds** changed again (steps 2 to 4
 - **the first frame is complete**: the hook caption stands on frame 0 (it used to wait for the voice), the pop title
   of shot 1 has to be there at full size, and no flash is drawn over the first frames;
 - **shot 1 is a close-up**: a shot of the opening that holds one figure in place is framed on its head and chest, the
-  face four times larger than before, and close and full framing alternate from cut to cut;
+  face about twice as tall as before, and close and full framing alternate from cut to cut;
 - **something happens every 2 to 3 seconds**: four shots start in the first 10 seconds and the figures never hold
   still for 3 seconds (a new pose, expression or prop, a figure entering or moving, or a cut).
 
