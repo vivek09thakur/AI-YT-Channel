@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-21 | **Why Bhishma Refused to Die on the Battlefield** | Why Bhishma Refused to Die on the Battlefield | 0:34 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-bhishma-refused-to-die-on-the-battle-35/shorts.mp4) (4 MB) | [#35](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50725529250) |
 | 2026-12-21 | **Why Krishna Kept His Eyes Closed During the Great War** | Why Krishna Kept His Eyes Closed During the Great War | 0:36 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-krishna-kept-his-eyes-closed-during--34/shorts.mp4) (3 MB) | [#34](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50711768115) |
 | 2026-12-20 | **Why Krishna Showed Arjuna His Terrifying Form** | Why Krishna Showed Arjuna His Terrifying Form | 0:42 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-krishna-showed-arjuna-his-terrifying-31/shorts.mp4) (7 MB) | [#31](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50611158410) |
 | 2026-12-20 | **Why Draupadi Laughed at Duryodhana** | Why Draupadi Laughed When Duryodhana Fell | 0:39 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-draupadi-laughed-when-duryodhana-fel-29/shorts.mp4) (5 MB) | [#29](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50568366743) |
