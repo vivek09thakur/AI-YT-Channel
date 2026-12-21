@@ -67,12 +67,15 @@ transcript of 158 of them, and the first 10 seconds of 76, ours among them, fram
 
 So the story and its words changed (steps 0, 1 and 4):
 
-- **125 to 145 words, 55 to 65 seconds**, spoken a tenth faster (`tts.py --rate +10%`; the voice was at the slow end
-  of the channels compared), in 6 to 8 short scenes;
+- **135 to 155 words, 55 to 60 seconds**, spoken a tenth faster (`tts.py --rate +10%`; the voice was at the slow end
+  of the channels compared), in 6 to 8 short scenes of plain spoken sentences (13 words a sentence on average at most);
 - **the opening is a claim, not a question**: a fact about the main character and the twist on it, complete in the
   first 12 to 26 words ("Hanuman never married, yet one day his own son stood at a gate and would not let him pass.");
-- **what most people have not heard**, with the source of the telling named (`pick.json` `source`), because a
-  lesser-known fact is where a model invents one;
+- **what most people have not heard**, with the source of the telling named (`pick.json` `source`). A lesser-known
+  fact is where a model invents one: the first script written this way opened on a demon who "demanded to fuse his
+  body with Shiva", which no Purana tells. So a script that passes every other check is read once more by the LLM as
+  a reader of that source, and what it finds unfounded goes back to the writer. That reader is a model too; it
+  catches a bent story, it does not replace someone who knows the texts;
 - **titles change form**: a third title in a row may not start with the word the two before it start with (all 31
   titles of December began with "Why"), and the Short is published under the picker's title, word for word;
 - **the words on screen are the renderer's**: the headline (`pick.json` `card`) in capitals at the top of the frame
@@ -94,11 +97,14 @@ not on a single upload.
    for the next story - always a self-contained episode a first-time viewer can follow (no saga continuation, no
    part / episode numbers, no teaser ending), from a tradition not used by the last two stories, something most people
    have not heard about a figure they know, with the source of the telling named -
-   and writes the 125-145 word narration (55-65 s with the spoken subscribe line and the end card; `work/script.txt`,
+   and writes the 135-155 word narration (55-60 s with the spoken subscribe line and the end card; `work/script.txt`,
    `work/pick.json`, which also holds the `card`, the headline of the first frame, and the `source`). The opening is
    one claim, complete in the first 12 to 26 words (one sentence, or two short ones): no question, no "...", no
-   scene-setting ("Once", "In the kingdom of"). A script that misses the word budget, the opening or the source is sent
-   back, and so is a title that starts with the word the two newest titles on the channel start with. `theme` input steers it. When the
+   scene-setting ("Once", "In the kingdom of"). A script that misses the word budget, the opening or the source, or whose sentences average more
+   than 13 words, is sent back, and so is a title that starts with the word the two newest titles on the channel start
+   with. A script that passes is then read against its source by the LLM ("what does this state that the source does
+   not tell?"); its objections go back to the writer, and when the attempts run out on those objections alone the
+   script with the fewest goes out with a `Story source` warning on the run. `theme` input steers it. When the
    Maintain workflow has written
    `notes/story.md` on the `videos` branch (see [Audience feedback](/docs/feedback)) the workflow downloads it and passes
    it as `--feedback`; the notes go into the same prompt as advice on subjects, angles and hooks, and the log says

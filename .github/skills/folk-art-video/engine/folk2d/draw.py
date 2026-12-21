@@ -392,6 +392,9 @@ class Canvas:
         ol, olw = resolve_ol(None, ol, olw)          # text keeps a dark edge for legibility, just thinner
         kd = 1.0
         if par == 0 and self.faces and size >= 48: py, kd = self._dodge_faces(str(s), px, py, size * k * SS, bold)
+        if par == 0 and size >= 48:                  # a screen title wider than the frame is shrunk to fit it, not cut at both ends
+            wide = font(size * k * SS * kd, bold).getlength(str(s))
+            if wide > 0.9 * OW * SS: kd *= 0.9 * OW * SS / wide
         self._blit_text(str(s), px, py, size * k * SS * kd, fill, ol, olw * k * SS * kd, scale, alpha, bold, glow)
     def mark_face(self, pts, par=1.0):
         """record a keep-out box (world points -> screen px) round a character's head; screen-glued titles (par == 0) move off it"""

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pick the next folk-art story and write its 55-65 second narration, looking at what is already on the channel.
+"""Pick the next folk-art story and write its 55-60 second narration, looking at what is already on the channel.
 
 usage: pick_story.py --out work [--used site/videos.json --used site/mythology.json] [--told site/told.txt]
                      [--provider auto --model X] [--theme "Ramayana"] [--notes "..."] [--feedback notes/story.md]
@@ -13,7 +13,7 @@ repeats a line by word overlap (pipeline/dedupe.py) and again when an LLM confir
 other words; the LLM is then asked for another subject.
 
 The story: always a self-contained episode a first-time viewer can follow (never a saga continuation or a numbered
-part), from a tradition not covered lately, told in 125-145 words (55-65 seconds with the spoken subscribe line and
+part), from a tradition not covered lately, told in 135-155 words (55-60 seconds with the spoken subscribe line and
 the end card). What it tells and how it opens follow a comparison made on 21 Dec 2026 with 25 channels that tell the
 same stories in the same flat animation. Thirteen of them typically pass 10,000 views a Short, some within weeks of
 their first upload, while this channel stayed near 1,000 on every one. Their title wording made no difference (1,314
@@ -22,9 +22,14 @@ Shorts: no pattern moved views by more than 1.2x). What they share, and this cha
   - an opening that states one complete, impossible-sounding claim in its first 12-26 words (a fact and the twist on
     it), where ours asked "Why ...?" in 8 words;
   - a fact the viewer has not heard about a figure the viewer loves, where ours retold the famous episode as known.
-So the picker asks for that, names the source of the telling (a lesser-known fact is where a model invents), keeps
-three titles in a row from starting with the same word (all 31 titles of December began with "Why") and writes the
-headline of the first frame ("card"). --feedback is the audience-notes file the Maintain workflow writes from YouTube
+So the picker asks for that, keeps three titles in a row from starting with the same word (all 31 titles of December
+began with "Why") and writes the headline of the first frame ("card"). A lesser-known fact is where a model invents:
+the first script written this way opened on "a demon demanded to fuse his body with Shiva, and the god agreed", which
+no Purana tells. So the script names its source, and a script that passes every other check is read once more by the
+LLM as a reader of that source; what it finds unfounded goes back to the writer. That reader is a model too: it
+catches a bent story, it does not replace someone who knows the texts. When the attempts run out on its objections
+alone, the script with the fewest goes out with a `Story source` warning on the run, so the check cannot cost the
+day's video. --feedback is the audience-notes file the Maintain workflow writes from YouTube
 analytics (what worked lately); it goes into the prompt as is. Writes <out>/script.txt and <out>/pick.json and puts
 topic / notes / card into $GITHUB_OUTPUT. Exit 1 when no LLM could produce a usable script.
 """
@@ -39,9 +44,10 @@ from make_meta import parse_answer  # noqa: E402
 import feedback  # noqa: E402
 from dedupe import confirmed_match, earlier_lines, find_duplicate, load_index, same_episode_prompt, told_entries  # noqa: E402
 
-# 55-65 s: at the workflow's --rate +10% this voice takes about 0.42 s a word with its pauses, and the spoken subscribe
-# line (7 words), the lead-in and the end card come on top (139 words made 62 s at +2%).
-WORDS = (125, 145)
+# 55-60 s: at the workflow's --rate +10% this voice speaks about three words a second and rests 0.4 s after a sentence;
+# the spoken subscribe line (7 words) comes on top (145 words in 8 long sentences made 54 s).
+WORDS = (135, 155)
+SENTENCE = 13        # words a sentence may have on average: the script is spoken, a breath after every thought
 OPENING = (12, 26)   # words of the opening claim: the first sentence, or the first two when the first is shorter
 CARD = (2, 6)        # words of the headline the renderer shows on the first frame (folk2d/overlay.py)
 CARD_CHARS = 36
@@ -54,7 +60,7 @@ TRADITIONS = ['Ramayana', 'Mahabharata', 'Shiva Purana', 'Devi Bhagavata / Durga
               'Regional folk tales (Bengal, Rajasthan, Kerala, Tamil, Himalayan)', 'Hanuman tales',
               'Rivers, mountains and sacred places (Ganga, Kailash, Varanasi)', 'Festivals and their origin stories']
 SYSTEM = ('You are the head writer of a faceless YouTube Shorts channel that tells Indian mythology and folk tales as '
-          '55-65 second animated folk-art films. Reply with ONE JSON object only, no markdown fences.')
+          '55-60 second animated folk-art films. Reply with ONE JSON object only, no markdown fences.')
 PROMPT = '''Already on the channel (newest first). None of these may be told again:
 {history}
 
@@ -79,15 +85,18 @@ Choose the NEXT story. Rules:
   Purana, a Bengali folk telling ...). When the telling is regional or later than the epic, say so in the narration in
   a few words ("a Tamil telling says", "in the Krittivasi Ramayana"). Never invent a fact, a verse or a number; when
   you are not sure a detail is in the source, leave it out.
-- Write the narration: {lo}-{hi} words, present tense, spoken the way a good storyteller talks to a friend: short plain
-  sentences, concrete things, names and numbers, no ornate adjectives, no stage directions, no hashtags, no title inside
-  it. Separate paragraphs (scenes) with a blank line; 6-8 paragraphs. Use "..." for a pause at most twice, never in the
-  first paragraph.
+- Write the narration: {lo}-{hi} words, present tense, spoken the way a good storyteller talks to a friend: plain
+  sentences of 6 to 12 words, two or three to a paragraph, never one long sentence that carries a whole scene. Concrete
+  things, names and numbers, no ornate adjectives ("terrifying strength", "divine grace"), no stage directions, no
+  hashtags, no title inside it. Separate paragraphs (scenes) with a blank line; 6-8 paragraphs. Use "..." for a pause
+  at most twice, never in the first paragraph.
 - The opening decides whether a stranger stays. It is ONE claim that sounds impossible, said completely in the first
   {olo}-{ohi} words (one sentence, or two short ones): a fact about the main character and the twist that contradicts
   what the viewer expects, for example "Hanuman never married, yet one day his own son stood at a gate and would not
   let him pass." or "Lakshmana does not sleep for fourteen years. Someone else sleeps every one of those nights for
-  him.". It is a statement, not a question, and it does not hide the fact behind a teaser. No scene-setting ("Once",
+  him.". The claim is literally true in the source: something that happens in the story exactly as it is told.
+  Choose a story whose real facts are surprising; never bend a story or add a wish, a deal or an ending to make it
+  sound surprising. It is a statement, not a question, and it does not hide the fact behind a teaser. No scene-setting ("Once",
   "Long ago", "In the kingdom of", "On Mount Kailash"), no introduction of who someone is. The sentence after it is
   already the story in motion: who does what.
 - Every paragraph moves the story and leaves something the viewer wants answered; nothing is described that does not
@@ -103,6 +112,23 @@ Choose the NEXT story. Rules:
 Return JSON: {{"topic": "<title>", "card": "<headline>", "tradition": "<one of the traditions>",
 "source": "<the text or tradition this telling comes from>",
 "script": "<narration>", "notes": "<one line for the illustrator: characters with their look and colours, key moments>"}}
+'''
+VERIFY_SYSTEM = ('You are a careful reader of the Hindu epics, the Puranas and the folk traditions of India. '
+                 'Reply with ONE JSON object only, no markdown fences.')
+VERIFY = '''A script for a short video says it retells this source: {source}
+
+Title: {topic}
+Headline shown on the first frame: {card}
+Narration:
+{script}
+
+Check it against what that source, or the tradition it names, really tells. A retelling may shorten and may use simple
+words. It may not change who did what, invent an event, a wish, a deal, a boon, a number or an ending, or state as fact
+what no telling says. Look hardest at the first sentence and at the headline: they were written to sound surprising.
+
+Return JSON: {{"faithful": true or false, "wrong": ["<one line for each statement the source does not tell: the words of
+the script or the headline, then what the source tells instead>"]}}
+When you do not know the source well enough to judge, return {{"faithful": true, "wrong": []}}.
 '''
 SERIAL = re.compile(r'\b(ep|episode|part|chapter|pt)\b\.?\s*[0-9ivx]+|\b[0-9]+\s*(st|nd|rd|th)\s+part\b|:\s*part\b', re.I)
 TEASER = re.compile(r'\b(next (part|episode|time|video|chapter)|to be continued|stay tuned|in part [0-9ivx]+)\b', re.I)
@@ -164,6 +190,10 @@ def check(ans, used=()):
         problems.append(f'script has {n} words, need {WORDS[0]}-{WORDS[1]}')
     if script.count('\n\n') < 5:
         problems.append('split the narration into 6-8 paragraphs separated by blank lines')
+    sentences = [s for s in re.split(r'(?<=[.!?\u2026])\s+', ' '.join(script.split())) if s]
+    if sentences and n / len(sentences) > SENTENCE:
+        problems.append(f'the sentences average {n / len(sentences):.0f} words; this is spoken: say it in plain sentences of 6 to 12 words, '
+                        'two or three to a paragraph, never one long sentence for a whole scene')
     if '#' in script or re.search(r'\[.*?\]|\(.*?\)', script):
         problems.append('no hashtags, brackets or stage directions inside the narration')
     if TEASER.search(script):
@@ -212,6 +242,22 @@ def retold(topic, used, provider, model):
     return confirmed_match(parse_answer(text), earlier)
 
 
+def unfounded(ans, provider, model):
+    """What the script states that its source does not tell: one line each, [] when the reader finds nothing. No
+    answer (every LLM down) and an answer without a list are no objection: the script has passed every other check."""
+    prompt = VERIFY.format(source=' '.join(str(ans.get('source') or '').split()), topic=' '.join(str(ans.get('topic') or '').split()),
+                           card=card_for(ans, ' '.join(str(ans.get('topic') or '').split())), script=str(ans.get('script') or '').strip())
+    try:
+        text, *_ = call_with_fallback(provider, model, VERIFY_SYSTEM, [{'role': 'user', 'content': prompt}], 1500)
+    except SystemExit:
+        return []
+    res = parse_answer(text)
+    wrong = res.get('wrong') if isinstance(res, dict) else None
+    if not isinstance(wrong, list) or res.get('faithful') is True:
+        return []
+    return [' '.join(str(w).split())[:300] for w in wrong if str(w).strip()][:5]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
@@ -240,6 +286,7 @@ def main():
                            lo=WORDS[0], hi=WORDS[1], olo=OPENING[0], ohi=OPENING[1], run=RUN, clo=CARD[0], chi=CARD[1], cchars=CARD_CHARS)
     messages = [{'role': 'user', 'content': prompt}]
     ans = {}
+    kept = None   # (objections, answer, provider, model): the script the reader of the source objected to least
     for i in range(1, a.attempts + 1):
         text, _usage, p, m = call_with_fallback(provider, model, SYSTEM, messages, 2500)
         ans = parse_answer(text)
@@ -249,13 +296,25 @@ def main():
             if same:
                 problems = [f'already on the channel: this is the story of "{same}" told in other words; choose a different story, not another title for it']
         if not problems:
+            wrong = unfounded(ans, provider, model)
+            if wrong:
+                if kept is None or len(wrong) < len(kept[0]):
+                    kept = (wrong, ans, p, m)
+                problems = ['a reader of the source finds statements in the script that the source does not tell: ' + ' | '.join(wrong) +
+                            '. Rewrite the opening, the headline and those lines so that every statement is one the source really tells; '
+                            'when the real story is not surprising enough, choose another story']
+        if not problems:
             print(f'story picked by {p} {m} (attempt {i})')
             break
         print(f'attempt {i}: ' + '; '.join(problems), file=sys.stderr)
         messages += [{'role': 'assistant', 'content': text},
                      {'role': 'user', 'content': 'Fix these and return the full JSON again: ' + '; '.join(problems)}]
     else:
-        sys.exit('::error::could not get a usable story script from the LLM')
+        if not kept:
+            sys.exit('::error::could not get a usable story script from the LLM')
+        wrong, ans, p, m = kept
+        print('::warning title=Story source::the reader of the source still objects to this script (it goes out, the other attempts were no better): '
+              + ' | '.join(wrong)[:900], flush=True)
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)

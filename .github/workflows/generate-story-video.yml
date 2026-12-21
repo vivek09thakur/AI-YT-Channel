@@ -1,7 +1,7 @@
 name: Generate - Story video (folk art)
 
 # Daily: an LLM looks at the stories already on the channel, picks the next one (a self-contained episode from a
-# tradition not covered lately; never a saga continuation, never a repeat), writes the 55-65 s narration, then renders,
+# tradition not covered lately; never a saga continuation, never a repeat), writes the 55-60 s narration, then renders,
 # publishes and uploads it (group "story"). A subject that is already on the channel stops the run before rendering.
 # Every run makes one 9:16 Short, nothing else: the 16:9 uploads got 0-43 views a video against 100-1000 for the same
 # stories as Shorts, so landscape was dropped (render one locally with render_folk.py --aspect landscape if ever needed).
@@ -214,7 +214,7 @@ jobs:
       - name: Estimate Actions minutes for this run
         id: need
         run: |
-          # author ~15 min + ~24 min for the Short render (55-65 s video) + publish ~3 min
+          # author ~15 min + ~24 min for the Short render (55-60 s video) + publish ~3 min
           echo "minutes=42" >> "$GITHUB_OUTPUT"
       - name: Check quotas
         id: check

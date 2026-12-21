@@ -67,6 +67,32 @@ class Claim(unittest.TestCase):
         self.assertEqual(ps.check(answer(CLAIM), used), [])
         self.assertEqual(ps.check(answer(CLAIM, 'Why Hanuman Fought His Own Son'), used[1:]), [])
 
+    def test_one_long_sentence_a_scene_is_sent_back(self):
+        long = ('Andhaka, born blind and abandoned at birth, grew to rule the dark worlds with terrifying strength and armies of shadow.\n\n'
+                'When he marched upon Mount Kailash to claim Goddess Parvati, Shiva stepped forward with his trident to strike him down.\n\n'
+                'Every drop of blood that fell from his wounds touched the earth and immediately spawned a thousand new demons just like him.\n\n'
+                'Seeing the endless army, Shiva unleashed the mother goddess Kali to drink every single drop of falling blood before it hit the ground.\n\n'
+                'Defeated and humbled by the divine grace, Andhaka suddenly saw the truth and begged Shiva for forgiveness and eternal closeness.\n\n'
+                'Shiva granted him passage into his own divine family, making the repentant demon a permanent part of his heavenly household forever.')
+        problems = ps.check(answer('Andhaka attacks Shiva with an army that grows with every drop of his own blood, and still ends as his servant.', body=long))
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn('sentences average', problems[0])
+
+    def test_reader_of_the_source_objects_only_with_a_list(self):
+        real = ps.call_with_fallback
+        self.addCleanup(lambda: setattr(ps, 'call_with_fallback', real))
+        ps.call_with_fallback = lambda *a, **k: ('{"faithful": false, "wrong": ["\\"demanded to fuse his body with Shiva\\": the Purana has him impaled and forgiven"]}', {}, 'p', 'm')
+        self.assertEqual(ps.unfounded(answer(CLAIM), 'p', 'm'), ['"demanded to fuse his body with Shiva": the Purana has him impaled and forgiven'])
+        ps.call_with_fallback = lambda *a, **k: ('{"faithful": true, "wrong": []}', {}, 'p', 'm')
+        self.assertEqual(ps.unfounded(answer(CLAIM), 'p', 'm'), [])
+        ps.call_with_fallback = lambda *a, **k: ('not json', {}, 'p', 'm')
+        self.assertEqual(ps.unfounded(answer(CLAIM), 'p', 'm'), [])
+
+        def down(*a, **k):
+            raise SystemExit('no LLM could answer')
+        ps.call_with_fallback = down
+        self.assertEqual(ps.unfounded(answer(CLAIM), 'p', 'm'), [])
+
     def test_card_is_the_models_when_short_else_the_title(self):
         self.assertEqual(ps.card_for({'card': 'Hanuman had a son.'}, 'T'), 'Hanuman had a son')
         self.assertEqual(ps.card_for({'card': 'The son that Hanuman never knew he had until that day'}, 'Hanuman Had a Son He Never Knew'), 'Hanuman Had a Son He Never Knew')
