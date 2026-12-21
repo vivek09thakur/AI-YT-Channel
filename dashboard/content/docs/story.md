@@ -7,6 +7,7 @@ The workflow renders the 1080x1920 Short; the same story code also renders a 192
 ```
 engine/folk2d/      draw.py (canvas, camera, aspect, fonts)  world.py (skies, set pieces, fx)  cast.py (characters, poses, props)
                     animals.py  timeline.py (phrases.json lookup)  fit.py (portrait fill: every shot zoomed in on its cast)
+                    overlay.py (the words of a Short: the headline of the first seconds, the spoken words low in the frame)
 engine/render.py    frames "0-N" --story story.py --out frames --workers N     (errors -> previous frame, never aborts)
 engine/audio/       audio.py (music + sfx stems from CUES/MUSIC)  mix.py  finish_audio.py  dsp.py  instruments.py
 example/            story_ramayan.py = the exemplar the LLM copies; story_karna.py = original kit example
@@ -27,8 +28,10 @@ the two folk-art Shorts a day changed:
 
 - **never a story that is on the channel**, whichever workflow or hand uploaded it and however it was worded (step 0);
 - **the hook in the first two seconds**: the first sentence has at most 8 words and states the strangest fact of the
-  story, the voice starts at 0.15 s instead of 0.6 s, and the first shot shows that fact from frame 0 (step 2);
-- **35 to 45 seconds** (70 to 85 words) instead of 45 to 60, with a new picture every 3 to 5 seconds;
+  story, the voice starts at 0.15 s instead of 0.6 s, and the first shot shows that fact from frame 0 (step 2; the
+  8 words were replaced on 21 Dec, see below);
+- **35 to 45 seconds** (70 to 85 words) instead of 45 to 60, with a new picture every 3 to 5 seconds (reversed on
+  21 Dec, see below);
 - **the figures fill the frame**: the renderer zooms every shot in on its cast (`engine/folk2d/fit.py`, below).
 
 On 21 Dec the analytics report started to show, per video, how many of the plays went past the first frame
@@ -37,16 +40,50 @@ people the feed showed a story to swiped it away on its first frame, and of thos
 4 and 10. The first frame was a small standing figure on a dark sky with no words yet, and the seconds after it one
 pose held under a label. So the **first 10 seconds** changed again (steps 2 to 4):
 
-- **the first frame is complete**: the hook caption stands on frame 0 (it used to wait for the voice), the pop title
-  of shot 1 has to be there at full size, and no flash is drawn over the first frames;
+- **the first frame is complete**: the words stand on frame 0 (they used to wait for the voice) and no flash is
+  drawn over the first frames;
 - **shot 1 is a close-up**: a shot of the opening that holds one figure in place is framed on its head and chest, the
   face about twice as tall as before, and close and full framing alternate from cut to cut;
 - **something happens every 2 to 3 seconds**: four shots start in the first 10 seconds and the figures never hold
   still for 3 seconds (a new pose, expression or prop, a figure entering or moving, or a cut).
 
+## What changed after the comparison of 21 Dec
+
+The same day the channel was laid next to 25 channels that tell the same stories as Shorts, most of them in the same
+flat 2D animation. Public data only: every Short of each channel with its views (1,314 Shorts), the length, date and
+transcript of 158 of them, and the first 10 seconds of 76, ours among them, frame by frame.
+
+- **Neither the animation nor the age of the channel explains 1,000 views.** Thirteen of the 25 typically pass 10,000
+  views a Short with this kind of picture, and several were weeks old: one began on 8 Nov and got 1.2 million views on
+  its first Short, one began on 24 Nov and typically gets 200,000. Three sat near 1,000 on every Short, like this one.
+- **The wording of the title makes no difference.** Inside a channel no title pattern (a question, a number, "secret",
+  "never") moved views by more than 1.2x. The figure does: Krishna 1.7x, Vishnu and his avatars 1.5x, Rama 1.3x,
+  Hanuman and Shiva 1.2x, the Mahabharata cast 1.0x.
+- **What the channels above 10,000 share and this one did not have:** room for a story (134 to 488 words in 49 to 177
+  seconds; ours, at 70 to 85 words, were the shortest of all); an opening that states one complete, impossible-sounding
+  claim in its first 15 to 25 words, where ours asked "Why ...?" in 8; a fact the viewer has not heard about a figure
+  the viewer loves, where ours retold the famous episode as everybody knows it; and on screen a headline of that claim
+  on the first frame and the spoken words low in the frame, two or three at a time, never a keyword across the figure.
+
+So the story and its words changed (steps 0, 1 and 4):
+
+- **125 to 145 words, 55 to 65 seconds**, spoken a tenth faster (`tts.py --rate +10%`; the voice was at the slow end
+  of the channels compared), in 6 to 8 short scenes;
+- **the opening is a claim, not a question**: a fact about the main character and the twist on it, complete in the
+  first 12 to 26 words ("Hanuman never married, yet one day his own son stood at a gate and would not let him pass.");
+- **what most people have not heard**, with the source of the telling named (`pick.json` `source`), because a
+  lesser-known fact is where a model invents one;
+- **titles change form**: a third title in a row may not start with the word the two before it start with (all 31
+  titles of December began with "Why"), and the Short is published under the picker's title, word for word;
+- **the words on screen are the renderer's**: the headline (`pick.json` `card`) in capitals at the top of the frame
+  from frame 0 for 3.2 seconds, the spoken words across the lower third, the word being spoken in gold. The caption
+  plate at the top and the gold keyword across the figure are gone.
+
 None of this guarantees reach: whether a Short is shown beyond its test audience is YouTube's decision, made on how
-many viewers stay. Judge the change on **% watched** and on **views per Short over a week** in the
-[analytics report](/docs/feedback), not on a single upload.
+many viewers stay, and one of the three channels that sit near 1,000 has openings of this kind and Shorts of 55 to 84
+seconds. Even the channels above 10,000 swing a hundredfold from one Short to the next. Judge the change on
+**Chose to view**, **% watched** and **views per Short over two weeks** in the [analytics report](/docs/feedback),
+not on a single upload.
 
 ## Pipeline (`pipeline/folk/`)
 
@@ -55,10 +92,13 @@ many viewers stay. Judge the change on **% watched** and on **views per Short ov
    the title of every upload on the channel, which the Maintain workflow writes from the YouTube API
    (`pipeline/told.py`; the indexes forget a story after two weeks and never held the manual uploads). It asks the LLM
    for the next story - always a self-contained episode a first-time viewer can follow (no saga continuation, no
-   part / episode numbers, no teaser ending), from a tradition not used by the last two stories, with a curiosity-hook title -
-   and writes the 70-85 word narration (35-45 s with the spoken subscribe line and the end card; `work/script.txt`,
-   `work/pick.json`). The first sentence is the hook: 4 to 8 words, no "...", no scene-setting opening ("Once", "In the
-   kingdom of"); a script that misses the word budget or the hook is sent back. `theme` input steers it. When the
+   part / episode numbers, no teaser ending), from a tradition not used by the last two stories, something most people
+   have not heard about a figure they know, with the source of the telling named -
+   and writes the 125-145 word narration (55-65 s with the spoken subscribe line and the end card; `work/script.txt`,
+   `work/pick.json`, which also holds the `card`, the headline of the first frame, and the `source`). The opening is
+   one claim, complete in the first 12 to 26 words (one sentence, or two short ones): no question, no "...", no
+   scene-setting ("Once", "In the kingdom of"). A script that misses the word budget, the opening or the source is sent
+   back, and so is a title that starts with the word the two newest titles on the channel start with. `theme` input steers it. When the
    Maintain workflow has written
    `notes/story.md` on the `videos` branch (see [Audience feedback](/docs/feedback)) the workflow downloads it and passes
    it as `--feedback`; the notes go into the same prompt as advice on subjects, angles and hooks, and the log says
@@ -73,23 +113,25 @@ many viewers stay. Judge the change on **% watched** and on **views per Short ov
    The workflow then adds the `cta` line (default `Subscribe for a new story every day.`) as the last paragraph of the
    script, its own short closing scene, unless the script already asks for the subscribe: the channel turned 0.13 % of
    its viewers into subscribers, and a spoken ask is the one lever a Short has for that.
-1. `tts.py --lead-in 0.15` narration (the first word at 0.15 s) -> `phrases.py` splits it into <= 9-word phrases with frame timings -> `work/phrases.json`
+1. `tts.py --lead-in 0.15 --rate +10%` narration (the first word at 0.15 s) -> `phrases.py --card` splits it into <= 9-word phrases with frame timings and stores the headline -> `work/phrases.json`
 2. `generate_folk.py` sends `prompt/CONTRACT_FOLK.md` + the example + the phrase brief to the LLM, parses `story.py`/`meta.json`,
    runs `check_story.py` and feeds the problems back (4 attempts, provider fallback via `generate_story.call_with_fallback`).
-   The contract asks for 8 to 11 shots, none longer than 6 seconds, and a cast that stands together so the fill can
-   zoom in on it. Its section "The first 10 seconds" asks for a first frame that already shows the hook complete (the
-   main character alone and in the act, the pop title on frame 0), shots that alternate one figure and a group, four
-   shots in the first 10 seconds, and a change in the figures at every phrase: show what the words say instead of
-   labelling it.
+   The contract asks for 12 to 15 shots, none longer than 6 seconds, and a cast that stands together so the fill can
+   zoom in on it. Its section "The first 10 seconds" asks for a first frame that already shows the claim happening
+   (the main character alone and in the act), shots that alternate one figure and a group, four shots in the first
+   10 seconds, and a change in the figures at every phrase: show what the words say instead of labelling it. The
+   scene writer draws no words (rule 7): pop titles are dropped by the renderer, except in the last shot. With
+   `--keep-title` (set when the picker chose the story) the Short is published under the picker's title, not under
+   the one the scene writer puts in `meta.json`.
 3. `check_story.py`: AST whitelist (only math/random/folk2d, no files/env/subprocess), then a subprocess with API keys scrubbed
    renders ~600 sampled frames in both aspects, the portrait ones with the fill as the renderer draws them: shots join 0..total, every shot draws a character, no exceptions, no blank
    frames, unknown outfit/pose/prop/animal/cue names, CUES/MUSIC sanity, `stories/<slug>/sheet.jpg`. It also enforces the
    cast canon: a character the title or narration names (`--topic`, `FOLK_TOPIC`) must be drawn with its own outfit
    (`narasimha` not `bhairava`, `garuda` not `warrior`), so animal-headed gods get their real faces; the rules live in
    `engine/folk2d/cast.py` (`CANON`, `STRICT`, `SATISFIES`).
-   **The opening rules** (portrait pass, first 10 seconds): a title on frame 0; four shots starting inside them; no
+   **The opening rules** (portrait pass, first 10 seconds): four shots starting inside them; no
    stretch longer than 3 seconds in which nothing about the figures changes (a cut, a pose / expression / prop, a
-   figure entering, leaving or moving; a title, sparks or the camera alone do not count). They never cost the day's
+   figure entering, leaving or moving; sparks or the camera alone do not count). They never cost the day's
    video: while a story has real problems the LLM hears about those alone, the opening rules are sent back only once
    a story renders, that story is kept, and it goes out, with a `Story opening` warning on the run, when the attempts
    run out or the livelier version breaks something. `check_story.py --soft-pacing` reports them as warnings.
@@ -97,7 +139,7 @@ many viewers stay. Judge the change on **% watched** and on **views per Short ov
    **Portrait fill** (`engine/folk2d/fit.py`): the stories compose with the figures at about a third of the frame height.
    Before a shot is drawn its frames run once in a dry pass that draws nothing and records where every main-plane
    character and animal lands; the shot then gets one zoom (up to 1.5x) and shift on top of the story's own camera so
-   the cast fills the room between the caption plate and the strip the Shorts player covers with its own text. The
+   the cast fills the room between the headline of the first seconds and the strip the Shorts player covers with its own text. The
    zoomed window always lies inside the frame the story composed, so nothing is revealed and no figure that was in
    frame is cut; a shot whose cast already spans the frame (or walks in from outside it) stays as it is. Over the 55
    stories in the repository the tallest figure of a frame grows from a median 48 % to 56 % of the frame height, two
@@ -105,11 +147,17 @@ many viewers stay. Judge the change on **% watched** and on **views per Short ov
    **Close-ups**: a standing figure fills that room at about 1.15x, with a face of 7 % of the frame height. A shot that
    starts in the first 10 seconds and holds one figure whose head stays in place is therefore framed on the head
    instead: the head box (crown and halo included) gets 45 % of the frame height, up to 2.5x, the top of the figure
-   just under the caption plate, the legs out of the picture, and a screen title moves under the head. The shot after
+   just under the headline, the legs out of the picture. The shot after
    a close-up keeps the full-figure fit, so the opening alternates; two figures in a frame, a figure that walks, and
    every shot after second 10 are never close-ups. Over the 59 stories in the repository 26 open on a close-up (zoom
-   1.3x to 2.5x, median 2.2x). `FOLK_CLOSE=1` turns them off. The renderer also puts the first caption on frame 0 and
-   draws no flash in the first 12 frames.
+   1.3x to 2.5x, median 2.2x). `FOLK_CLOSE=1` turns them off. The renderer draws no flash in the first 12 frames.
+   **Words** (`engine/folk2d/overlay.py`): the renderer writes a Short's words on the finished frame, after the colour
+   grade. The headline (`phrases.json` `card`) stands in capitals at the top from frame 0 for 3.2 seconds. The phrase
+   being spoken is shown across the lower third in groups of at most 3 words that end where the voice pauses, the
+   spoken word in gold, the first group up from frame 0. The story's own caption plate is not drawn, and its screen
+   titles of size 48 or more are dropped in every shot but the last (the subscribe line and its button). Over the 59
+   stories in the repository none of the frames sampled (eight a story) fails with it. `FOLK_WORDS=0` gives the old plate and keywords back; landscape
+   keeps the plate.
 5. `captions.py` adds `description`, `hashtags`, `caption_youtube`, `caption_instagram` and `comment` to `meta.json` (LLM, falls back to the story
    description; the story's own tags first, then the folk-tale trending set from `pipeline/social.py`: `#shorts` + 14 on YouTube,
    `#reels` + 29 on Instagram; `comment` is one question to the viewers about the story plus the `cta` line, which the

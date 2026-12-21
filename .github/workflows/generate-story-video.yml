@@ -1,7 +1,7 @@
 name: Generate - Story video (folk art)
 
 # Daily: an LLM looks at the stories already on the channel, picks the next one (a self-contained episode from a
-# tradition not covered lately; never a saga continuation, never a repeat), writes the 35-45 s narration, then renders,
+# tradition not covered lately; never a saga continuation, never a repeat), writes the 55-65 s narration, then renders,
 # publishes and uploads it (group "story"). A subject that is already on the channel stops the run before rendering.
 # Every run makes one 9:16 Short, nothing else: the 16:9 uploads got 0-43 views a video against 100-1000 for the same
 # stories as Shorts, so landscape was dropped (render one locally with render_folk.py --aspect landscape if ever needed).
@@ -214,8 +214,8 @@ jobs:
       - name: Estimate Actions minutes for this run
         id: need
         run: |
-          # author ~15 min + ~15 min for the Short render (35-45 s video) + publish ~3 min
-          echo "minutes=35" >> "$GITHUB_OUTPUT"
+          # author ~15 min + ~24 min for the Short render (55-65 s video) + publish ~3 min
+          echo "minutes=42" >> "$GITHUB_OUTPUT"
       - name: Check quotas
         id: check
         run: python pipeline/precheck.py --need-minutes "${{ steps.need.outputs.minutes }}" --prefer "$PROVIDER" --model "$MODEL" --voice "$VOICE"
@@ -336,20 +336,26 @@ jobs:
           SCRIPT_INPUT: ${{ inputs.script }}
           SCRIPT_FILE: ${{ inputs.script_file }}
       - name: Voice (neural TTS)
-        # --lead-in: the first word at 0.15 s instead of 0.6 s; the hook has to land inside the first two seconds
-        run: python pipeline/tts.py --script work/script.txt --voice "$VOICE" --out work --lead-in 0.15
+        # --lead-in: the first word at 0.15 s instead of 0.6 s; the opening claim starts at once
+        # --rate: at +2% the voice spoke 2.25 words a second, the slow end of the channels compared on 21 Dec 2026 (2.2-3.5)
+        run: python pipeline/tts.py --script work/script.txt --voice "$VOICE" --out work --lead-in 0.15 --rate "+10%"
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
       - name: Phrase timeline
-        run: python pipeline/folk/phrases.py --narration work/narration.json --out work/phrases.json
+        # --card: the headline the renderer writes on the first frame (the picker's; the topic for a story given by hand)
+        run: python pipeline/folk/phrases.py --narration work/narration.json --out work/phrases.json --card "$CARD"
+        env:
+          CARD: ${{ steps.pick.outputs.card || steps.topic.outputs.topic }}
       - name: Scene code (LLM, validated by rendering sample frames in both aspects)
         run: |
           python pipeline/folk/generate_folk.py --topic "$TOPIC" --narration work/narration.json --phrases work/phrases.json --kit "$KIT" \
-            --slug "${{ steps.slug.outputs.slug }}" --provider "${{ needs.precheck.outputs.provider }}" --model "${{ needs.precheck.outputs.model }}" --notes "$NOTES"
+            --slug "${{ steps.slug.outputs.slug }}" --provider "${{ needs.precheck.outputs.provider }}" --model "${{ needs.precheck.outputs.model }}" --notes "$NOTES" $KEEP_TITLE
         env:
           CI: 'true'
           TOPIC: ${{ steps.topic.outputs.topic }}
+          # a picked story is published under the picker's title (chosen against the titles already on the channel)
+          KEEP_TITLE: ${{ steps.pick.outputs.topic != '' && '--keep-title' || '' }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

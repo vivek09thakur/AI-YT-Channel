@@ -3,9 +3,10 @@ Prints one JSON line: {"problems": [...], "warnings": [...], "pacing": [...], "f
 
 "pacing" is the opening (the first OPEN frames, 10 s), checked on its own in the portrait pass because that is where a
 Short is kept or swiped away: on the story channel 62 % of the plays left at the first frame and half of the rest
-between second 4 and 10, over shots that held one pose under a label. Three rules: a title on the very first frame,
-OPEN_SHOTS shots starting inside the opening, and no stretch longer than STILL frames in which nothing about the
-figures changes (a cut, a pose / expression / prop, a figure entering, leaving or moving). They are kept apart from
+between second 4 and 10, over shots that held one pose under a label. Two rules: OPEN_SHOTS shots starting inside the
+opening, and no stretch longer than STILL frames in which nothing about the figures changes (a cut, a pose /
+expression / prop, a figure entering, leaving or moving). The words of the first frame are not the story's to get
+right: the renderer writes the headline and the captions itself (folk2d/overlay.py). They are kept apart from
 "problems" so the caller can decide: check_story.py counts them as problems unless asked not to, generate_folk.py lets a
 story that only misses these go out when the model cannot do better."""
 import argparse, importlib.util, json, os, sys, traceback
@@ -96,8 +97,8 @@ elif str(M.get('mood', 'bright')).lower() not in ('bright', 'dark', 'calm'): pro
 
 # ---- count characters per frame by wrapping the drawing functions the story sees; remember which outfits / animals were actually drawn
 COUNT = {'n': 0}; DRAWN, BEASTS = set(), set()
-SIG, TITLES = [], []                                 # the cast of the frame being drawn (who, where, how large, which pose) and its screen titles
-real_char, real_animal, real_act, real_text = cast.draw_char, animals.draw_animal, cast.act, D.Canvas.text
+SIG = []                                             # the cast of the frame being drawn: who, where, how large, which pose
+real_char, real_animal, real_act = cast.draw_char, animals.draw_animal, cast.act
 def _arg(args, kw, i, name, default=None): return kw.get(name, args[i] if len(args) > i else default)
 def _cell(v, step):
     try: return round(float(v) / step)
@@ -119,12 +120,6 @@ def wrap_act(f, name='stand', seed=0, flip=False, **over):
     try: SIG.append(('pose', cast.pose_name(name), *(str(over.get(k)) for k in ('expr', 'hold', 'holdL', 'view'))))
     except Exception: pass
     return real_act(f, name, seed, flip, **over)
-def wrap_text(self, s, x, y, size, *args, **kw):
-    try:
-        if str(s).strip() and float(size) >= 48 and not kw.get('par', 0.0) and float(kw.get('scale', 1.0)) >= 0.9 and float(kw.get('alpha', 1.0)) >= 0.9: TITLES.append(str(s))
-    except Exception: pass
-    return real_text(self, s, x, y, size, *args, **kw)
-D.Canvas.text = wrap_text
 for mod in (S, cast, animals, folk2d):
     if getattr(mod, 'draw_char', None) is real_char: mod.draw_char = wrap_char
     if getattr(mod, 'draw_animal', None) is real_animal: mod.draw_animal = wrap_animal
@@ -153,16 +148,13 @@ def opening():
     D.FIT, D.MEASURE = None, True
     try:
         for f in range(0, end, 3):
-            del SIG[:], TITLES[:]
+            del SIG[:]
             try: S.render_frame(f)
             except Exception: pass                                                 # reported by the sampled render below
             sig[f] = tuple(sorted(SIG))
-            if f == 0 and not TITLES:
-                out.append('frame 0 shows no title. The 2-3 word pop title of shot 1 must stand on the very first frame at full size, because that frame is '
-                           'what a viewer swipes past: start it before frame 0, `title(c, "CANNOT LIFT IT", f, -4)`, and do not fade it in.')
     finally:
         D.FIT, D.MEASURE = keep
-        del SIG[:], TITLES[:], D.FIGURES[:]
+        del SIG[:], D.FIGURES[:]
     inside = [x for x in starts if x < end]
     need = min(OPEN_SHOTS, 1 + len(cuts))
     if len(inside) < need:
@@ -182,7 +174,7 @@ def opening():
     if frozen:
         out.append(f'the figures hold still for more than {STILL / 30:.0f} seconds in the opening: ' + ', '.join(frozen) + '. In the first 10 seconds something about the '
                    'figures must change at least that often, at a phrase start or a word: another pose, expression or prop (`"shout" if f >= T.start("...") else "stand"`, '
-                   '`T.word("...", 3)`), a second figure brought in with pop(), a figure moved with lerp / prog, or a cut to a new shot. A title, sparks or the camera alone do not count.')
+                   '`T.word("...", 3)`), a second figure brought in with pop(), a figure moved with lerp / prog, or a cut to a new shot. Sparks or the camera alone do not count.')
     return out
 
 if ASPECT == 'shorts':

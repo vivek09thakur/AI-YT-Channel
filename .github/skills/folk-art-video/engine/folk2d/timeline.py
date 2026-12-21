@@ -17,6 +17,7 @@ class Timeline:
             raise FileNotFoundError(f"phrases file not found: {path} (set FOLK_PHRASES or run pipeline/folk/phrases.py first)")
         d = json.load(open(path, encoding="utf-8"))
         self.fps = d["fps"]; self.total = d["total_frames"]; self.ph = d["phrases"]; self.duration = d["duration"]
+        self.card = d.get("card") or ""          # the headline of the first frame (folk2d/overlay.py); "" for a story without one
         self._norm = [_norm(p["text"]) for p in self.ph]
         self.misses = []
     def idx(self, sub):

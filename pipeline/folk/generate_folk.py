@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """generate_folk.py --topic T --narration work/narration.json --phrases work/phrases.json --kit .github/skills/folk-art-video --slug x
-                    [--provider gemini --model ... --notes ... --attempts 3]
+                    [--provider gemini --model ... --notes ... --attempts 3 --keep-title]
 
 Asks the LLM for story.py (+ meta.json) following prompt/CONTRACT_FOLK.md, validates it with folk/check_story.py and feeds the
-problems back until it passes. The opening rules (check_story's "pacing": a title on frame 0, four shots and no frozen
+problems back until it passes. --keep-title publishes under the topic instead of the title the scene writer puts in
+meta.json: the picker chose that title against the ones already on the channel, and the scene writer reworded a third
+of them. The opening rules (check_story's "pacing": four shots and no frozen
 figures in the first 10 s) never cost the video: they are only sent back once a story renders, that story is kept, and
 it goes out when the attempts run out or the livelier version breaks something. While a story has real problems the
 model hears about those alone (the scene code is usually written by a small fallback model, and asked to fix the
@@ -50,6 +52,7 @@ def main():
     ap.add_argument('--kit', required=True); ap.add_argument('--slug', required=True)
     ap.add_argument('--provider', default='gemini', choices=list(DEFAULT_MODEL)); ap.add_argument('--model', default='')
     ap.add_argument('--notes', default=''); ap.add_argument('--attempts', type=int, default=4); ap.add_argument('--step', type=int, default=15)
+    ap.add_argument('--keep-title', action='store_true', help='publish under the topic, not under the title the scene writer gives')
     a = ap.parse_args()
     model = a.model or DEFAULT_MODEL[a.provider]
     kit = Path(a.kit).resolve(); narr = json.loads(read(a.narration)); ph = json.loads(read(a.phrases))
@@ -67,7 +70,7 @@ def main():
         if res is None:   # an earlier attempt goes out: check it again, which also draws its contact sheet
             res = check_story.check(sdir / 'story.py', sdir / 'phrases.json', kit, a.step, sdir / 'sheet.jpg', topic=a.topic, soft_pacing=True)
             if res['problems']: sys.exit('the story kept from attempt %d no longer passes: %s' % (attempt, '; '.join(res['problems'])[:600]))
-        title = ' '.join(str(meta['title']).split())
+        title = ' '.join(str(a.topic if a.keep_title and a.topic.strip() else meta['title']).split())
         (sdir / 'meta.json').write_text(json.dumps({**meta, 'title': title, 'topic': a.topic, 'voice': narr.get('voice'), 'duration': narr['duration'],
                                                     'engine': 'folk-art-video', 'provider': provider, 'model': used}, indent=1, ensure_ascii=False), encoding='utf-8')
         (sdir / 'tokens.json').write_text(json.dumps({'attempts': attempt, 'input_tokens': total_in, 'output_tokens': total_out}), encoding='utf-8')

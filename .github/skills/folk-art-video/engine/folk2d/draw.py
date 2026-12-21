@@ -31,7 +31,9 @@ UX0, UX1 = W / 2 - OW / 2 / UZ, W / 2 + OW / 2 / UZ
 # story's camera for the shot being drawn, None = as composed. MEASURE = fit's dry pass: nothing is rasterised and the
 # screen box of every main-plane character / animal is collected in FIGURES. CLEAN = the first frames of the video
 # (fit.Renderer sets it): a flash is not drawn there, because the first frame is what a viewer swipes past or stays on.
-FIT = None; MEASURE = False; FIGURES = []; CLEAN = False
+# NO_PLATE / NO_TITLES = a Short whose words the renderer writes itself (folk2d/overlay.py): the story's caption plate
+# and its screen titles (par == 0, size >= 48: the keyword across the figure) are not drawn.
+FIT = None; MEASURE = False; FIGURES = []; CLEAN = False; NO_PLATE = False; NO_TITLES = False
 class _NoDraw:
     def __getattr__(self, name): return lambda *a, **k: None
 _NODRAW = _NoDraw()
@@ -384,7 +386,7 @@ class Canvas:
         self.alpha_mark(tx + tmp.width / 2, ty + tmp.height / 2, tmp.width / 2, tmp.height / 2)     # paste(tmp, mask=tmp) leaves alpha < 255 on the anti-aliased edges
         self.img.paste(tmp, (tx, ty), tmp)
     def text(self, s, x, y, size, fill=(255, 240, 210), ol=INK, olw=6, scale=1.0, alpha=1.0, par=0.0, bold=True, anchor="mm", glow=True):
-        if MEASURE: return
+        if MEASURE or (NO_TITLES and par == 0 and size >= 48): return
         k = self.Z(par)
         px, py = self.T(x, y, par)
         ol, olw = resolve_ol(None, ol, olw)          # text keeps a dark edge for legibility, just thinner
@@ -436,7 +438,7 @@ class Canvas:
     def subtitle(self, s, t=1.0, top=150, size=64, maxw=900):
         """Compact, readable caption plate in SCREEN space; prefer 1 line, max 2.
         shorts: plate near the top (top=150 px); landscape: plate anchored above the bottom edge."""
-        if not s or MEASURE: return
+        if not s or MEASURE or NO_PLATE: return
         s = str(s).strip()
         if ASPECT == "landscape":
             size = int(size * 0.72); maxw = max(maxw, 1500)

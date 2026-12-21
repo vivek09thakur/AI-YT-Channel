@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pick the next folk-art story and write its 35-45 second narration, looking at what is already on the channel.
+"""Pick the next folk-art story and write its 55-65 second narration, looking at what is already on the channel.
 
 usage: pick_story.py --out work [--used site/videos.json --used site/mythology.json] [--told site/told.txt]
                      [--provider auto --model X] [--theme "Ramayana"] [--notes "..."] [--feedback notes/story.md]
@@ -13,11 +13,20 @@ repeats a line by word overlap (pipeline/dedupe.py) and again when an LLM confir
 other words; the LLM is then asked for another subject.
 
 The story: always a self-contained episode a first-time viewer can follow (never a saga continuation or a numbered
-part), from a tradition not covered lately, told in 70-85 words (35-45 seconds with the spoken subscribe line and the
-end card). The first sentence is the hook, at most 8 words: on this channel half the viewers of a Short were gone
-between second 5 and 10, before a slow opening had made its point. --feedback is the audience-notes file the Maintain
-workflow writes from YouTube analytics (what worked lately); it goes into the prompt as is. Writes <out>/script.txt
-and <out>/pick.json and puts topic / notes into $GITHUB_OUTPUT. Exit 1 when no LLM could produce a usable script.
+part), from a tradition not covered lately, told in 125-145 words (55-65 seconds with the spoken subscribe line and
+the end card). What it tells and how it opens follow a comparison made on 21 Dec 2026 with 25 channels that tell the
+same stories in the same flat animation. Thirteen of them typically pass 10,000 views a Short, some within weeks of
+their first upload, while this channel stayed near 1,000 on every one. Their title wording made no difference (1,314
+Shorts: no pattern moved views by more than 1.2x). What they share, and this channel did not have:
+  - room for a story: 134-488 words in 49-177 seconds, where ours had 70-85 words in 35-45 seconds;
+  - an opening that states one complete, impossible-sounding claim in its first 12-26 words (a fact and the twist on
+    it), where ours asked "Why ...?" in 8 words;
+  - a fact the viewer has not heard about a figure the viewer loves, where ours retold the famous episode as known.
+So the picker asks for that, names the source of the telling (a lesser-known fact is where a model invents), keeps
+three titles in a row from starting with the same word (all 31 titles of December began with "Why") and writes the
+headline of the first frame ("card"). --feedback is the audience-notes file the Maintain workflow writes from YouTube
+analytics (what worked lately); it goes into the prompt as is. Writes <out>/script.txt and <out>/pick.json and puts
+topic / notes / card into $GITHUB_OUTPUT. Exit 1 when no LLM could produce a usable script.
 """
 import argparse, json, os, re, sys
 from pathlib import Path
@@ -30,10 +39,13 @@ from make_meta import parse_answer  # noqa: E402
 import feedback  # noqa: E402
 from dedupe import confirmed_match, earlier_lines, find_duplicate, load_index, same_episode_prompt, told_entries  # noqa: E402
 
-# 35-45 s: this voice takes 0.41 s a word with its pauses, and the spoken subscribe line (7 words) plus the lead-in and
-# the 3 s end card add about 6.5 s. Every Short of 45-60 s lost half its viewers by second 16 at the latest.
-WORDS = (70, 85)
-HOOK_WORDS = 8   # the first sentence, shown as one caption from the first frame and spoken by second 3
+# 55-65 s: at the workflow's --rate +10% this voice takes about 0.42 s a word with its pauses, and the spoken subscribe
+# line (7 words), the lead-in and the end card come on top (139 words made 62 s at +2%).
+WORDS = (125, 145)
+OPENING = (12, 26)   # words of the opening claim: the first sentence, or the first two when the first is shorter
+CARD = (2, 6)        # words of the headline the renderer shows on the first frame (folk2d/overlay.py)
+CARD_CHARS = 36
+RUN = 2              # this many titles in a row may start with the same word
 HISTORY = 200    # lines of earlier stories shown to the LLM
 SLOW_START = re.compile(r'^(once\b|long ago|a long time|in (the|a|an|ancient)\b|on (mount|the)\b|deep (in|within)\b|high (on|in|above)\b|'
                         r'before\b|there (was|is|lived|once)\b|many (years|ages)\b|it (is|was) (said|told)\b)', re.I)
@@ -42,7 +54,7 @@ TRADITIONS = ['Ramayana', 'Mahabharata', 'Shiva Purana', 'Devi Bhagavata / Durga
               'Regional folk tales (Bengal, Rajasthan, Kerala, Tamil, Himalayan)', 'Hanuman tales',
               'Rivers, mountains and sacred places (Ganga, Kailash, Varanasi)', 'Festivals and their origin stories']
 SYSTEM = ('You are the head writer of a faceless YouTube Shorts channel that tells Indian mythology and folk tales as '
-          '35-45 second animated folk-art films. Reply with ONE JSON object only, no markdown fences.')
+          '55-65 second animated folk-art films. Reply with ONE JSON object only, no markdown fences.')
 PROMPT = '''Already on the channel (newest first). None of these may be told again:
 {history}
 
@@ -55,25 +67,41 @@ Choose the NEXT story. Rules:
 - Never repeat a story from the list above, in any wording: the same event, the same question or the same answer is a
   repeat even under a new title ("Why Garuda Stole the Nectar of Immortality" after "Why Garuda Stole the Amrita from the
   Gods" is the same story, and so is the same event seen from another character). Another episode of a character who
-  is on the list is fine. Do not use the tradition of the last two stories. Ramayana, Mahabharata and Krishna episodes
-  may return about twice as often as the other traditions.
-- Prefer the moments people wonder and argue about: a mistake, a curse, a boon, a promise, a hidden reason, a little-known
-  detail of a famous event. 2-3 characters, visually strong.
-- Write the narration: {lo}-{hi} words, present tense, cinematic, short sentences, no stage directions, no hashtags, no
-  title inside it. Separate paragraphs (scenes) with a blank line; 4-5 paragraphs. Use "..." for a pause at most twice,
-  never in the first paragraph.
-- The first sentence is the hook and decides whether a stranger stays: at most {hook} words, complete in itself, naming
-  the main character and the strangest fact of the story as a contradiction or a question, for example "Ravana lifts
-  mountains but cannot lift this bow." or "Why would Shiva run from his own devotee?". No scene-setting ("Once", "Long
-  ago", "In the kingdom of", "On Mount Kailash"), no introduction of who someone is. The second sentence is already the
-  story in motion: who does what.
-- Every paragraph moves the story; nothing is described that does not happen. Close with one short line: the answer to
-  the hook, as the twist or the moral.
-- Title: under 60 characters, a curiosity hook that still names the character and the event, for example
-  "Why Rama's arrow could not kill Ravana" or "The one mistake Ravana made on day one". No "Part", "EP", "Chapter",
+  is on the list is fine. Do not use the tradition of the last two stories. Stories of Krishna, of Vishnu and his
+  avatars, of Rama, Hanuman and Shiva may return about twice as often as the other traditions: on channels like this
+  one they are watched 1.2 to 1.7 times as much as the rest.
+- The viewer grew up with these stories and swipes away from one that is told the way everybody knows it (Bhishma on
+  the bed of arrows, Vamana's three steps, Draupadi's laughter). Tell what most people have NOT heard about a figure
+  they love: a lesser-known episode, a detail the television serials leave out, what an old text tells differently
+  from the popular version, the story behind a custom, a temple or a festival people keep today. 2-3 characters,
+  visually strong.
+- Tell only what a source really tells and name it in "source" (Valmiki Ramayana, Mahabharata Vana Parva, Shiva
+  Purana, a Bengali folk telling ...). When the telling is regional or later than the epic, say so in the narration in
+  a few words ("a Tamil telling says", "in the Krittivasi Ramayana"). Never invent a fact, a verse or a number; when
+  you are not sure a detail is in the source, leave it out.
+- Write the narration: {lo}-{hi} words, present tense, spoken the way a good storyteller talks to a friend: short plain
+  sentences, concrete things, names and numbers, no ornate adjectives, no stage directions, no hashtags, no title inside
+  it. Separate paragraphs (scenes) with a blank line; 6-8 paragraphs. Use "..." for a pause at most twice, never in the
+  first paragraph.
+- The opening decides whether a stranger stays. It is ONE claim that sounds impossible, said completely in the first
+  {olo}-{ohi} words (one sentence, or two short ones): a fact about the main character and the twist that contradicts
+  what the viewer expects, for example "Hanuman never married, yet one day his own son stood at a gate and would not
+  let him pass." or "Lakshmana does not sleep for fourteen years. Someone else sleeps every one of those nights for
+  him.". It is a statement, not a question, and it does not hide the fact behind a teaser. No scene-setting ("Once",
+  "Long ago", "In the kingdom of", "On Mount Kailash"), no introduction of who someone is. The sentence after it is
+  already the story in motion: who does what.
+- Every paragraph moves the story and leaves something the viewer wants answered; nothing is described that does not
+  happen. The last paragraph answers the opening claim, as the twist or the meaning, in one or two short sentences.
+- Title: under 60 characters, naming the character and the strange fact. Change its form from video to video: a
+  statement ("Hanuman Had a Son He Never Knew"), a contradiction ("The Demon Shiva Could Not Refuse"), a number ("The
+  14 Years Lakshmana Never Slept"), a question ("Who Fed Four Million Soldiers at Kurukshetra?"). Never start it with
+  the first word of the {run} newest titles on the list above when those start alike. No "Part", "EP", "Chapter",
   hashtags, emojis or ALL CAPS.
+- Card: the claim as a headline of {clo}-{chi} words for the first frame of the video, at most {cchars} characters, for
+  example "Hanuman had a son" or "The god who is in debt".
 
-Return JSON: {{"topic": "<title>", "tradition": "<one of the traditions>",
+Return JSON: {{"topic": "<title>", "card": "<headline>", "tradition": "<one of the traditions>",
+"source": "<the text or tradition this telling comes from>",
 "script": "<narration>", "notes": "<one line for the illustrator: characters with their look and colours, key moments>"}}
 '''
 SERIAL = re.compile(r'\b(ep|episode|part|chapter|pt)\b\.?\s*[0-9ivx]+|\b[0-9]+\s*(st|nd|rd|th)\s+part\b|:\s*part\b', re.I)
@@ -103,25 +131,54 @@ def first_sentence(script):
     return re.split(r'(?<=[.!?\u2026])\s+', ' '.join(str(script).split()), maxsplit=1)[0]
 
 
+def opening(script):
+    """The opening claim: the first sentence, or the first two when the first alone is too short to carry a fact and
+    its twist ("Lakshmana does not sleep for fourteen years. Someone else sleeps every one of those nights for him.")."""
+    parts = re.split(r'(?<=[.!?\u2026])\s+', ' '.join(str(script).split()), maxsplit=2)
+    return ' '.join(parts[:2]) if len(parts[0].split()) < OPENING[0] and len(parts) > 1 else parts[0]
+
+
+def opener(title):
+    """The word a title starts with, lower case without punctuation."""
+    return re.sub(r'[^a-z0-9]', '', (str(title).split() or [''])[0].lower())
+
+
+def worn_opener(topic, used, run=RUN):
+    """The word `topic` starts with when the `run` newest titles on the channel start with it too, else ''."""
+    recent = [str(e.get('title') or e.get('topic') or '') for e in used if e.get('date')][:run]
+    word = opener(topic)
+    return word if word and len(recent) == run and all(opener(t) == word for t in recent) else ''
+
+
+def card_for(ans, topic):
+    """The headline of the first frame: the model's card when it is a short one, else the title without its end mark."""
+    card = ' '.join(str(ans.get('card') or '').split()).strip(' .!"')
+    return card if CARD[0] <= len(card.split()) <= CARD[1] and len(card) <= CARD_CHARS else topic.rstrip(' .!')
+
+
 def check(ans, used=()):
     problems = []
     script = str(ans.get('script') or '').strip()
     n = len(script.split())
     if not (WORDS[0] <= n <= WORDS[1]):
         problems.append(f'script has {n} words, need {WORDS[0]}-{WORDS[1]}')
-    if script.count('\n\n') < 3:
-        problems.append('split the narration into 4-5 paragraphs separated by blank lines')
+    if script.count('\n\n') < 5:
+        problems.append('split the narration into 6-8 paragraphs separated by blank lines')
     if '#' in script or re.search(r'\[.*?\]|\(.*?\)', script):
         problems.append('no hashtags, brackets or stage directions inside the narration')
     if TEASER.search(script):
         problems.append('the video stands alone: end with the moral or the twist, not a teaser for a next part')
-    hook = first_sentence(script)
-    n_hook = len(hook.split())
-    if script and (not 4 <= n_hook <= HOOK_WORDS or '...' in hook or '\u2026' in hook):
-        problems.append(f'the first sentence is the hook: 4-{HOOK_WORDS} words, one complete sentence without "...", '
-                        f'stating the strangest fact of the story (it has {n_hook} words: "{hook[:80]}")')
-    elif SLOW_START.match(hook):
-        problems.append(f'the first sentence sets a scene ("{hook[:60]}"); open with the contradiction or the question itself, naming the main character')
+    claim = opening(script)
+    n_claim = len(claim.split())
+    if script and (not OPENING[0] <= n_claim <= OPENING[1] or '...' in claim or '\u2026' in claim):
+        problems.append(f'the opening claim takes the first {OPENING[0]}-{OPENING[1]} words, one sentence or two short ones without "...": '
+                        f'a fact about the main character and the twist on it (it has {n_claim} words: "{claim[:120]}")')
+    elif SLOW_START.match(claim):
+        problems.append(f'the opening sets a scene ("{claim[:60]}"); open with the impossible-sounding fact itself, naming the main character')
+    elif first_sentence(script).endswith('?'):
+        problems.append(f'the opening asks a question ("{first_sentence(script)[:80]}"); state the fact and its twist instead, the viewer stays for a claim')
+    if not str(ans.get('source') or '').strip():
+        problems.append('name the "source": the text or tradition this telling really comes from')
     topic = ' '.join(str(ans.get('topic') or '').split())
     if not topic:
         problems.append('missing topic')
@@ -133,6 +190,10 @@ def check(ans, used=()):
         dup = find_duplicate(used, topic, topic)
         if dup:
             problems.append(f'already on the channel: {dup}; choose a different subject')
+        worn = worn_opener(topic, used)
+        if worn:
+            problems.append(f'the {RUN} newest titles on the channel also start with "{worn.capitalize()}"; give this title another form '
+                            '(a statement, a contradiction, a number), keeping the character and the strange fact in it')
     return problems
 
 
@@ -176,7 +237,7 @@ def main():
                            theme=f'Requested theme for this one: {a.theme}\n' if a.theme else '',
                            notes=f'Extra notes: {a.notes}\n' if a.notes else '',
                            feedback=feedback.block(a.feedback, 'choosing the story and writing it'),
-                           lo=WORDS[0], hi=WORDS[1], hook=HOOK_WORDS)
+                           lo=WORDS[0], hi=WORDS[1], olo=OPENING[0], ohi=OPENING[1], run=RUN, clo=CARD[0], chi=CARD[1], cchars=CARD_CHARS)
     messages = [{'role': 'user', 'content': prompt}]
     ans = {}
     for i in range(1, a.attempts + 1):
@@ -202,13 +263,14 @@ def main():
     (out / 'script.txt').write_text(script, encoding='utf-8')
     topic = ' '.join(str(ans['topic']).split())
     notes = ' '.join(str(ans.get('notes') or '').split())
-    pick = {'topic': topic, 'tradition': ans.get('tradition', ''), 'notes': notes,
+    card = card_for(ans, topic)
+    pick = {'topic': topic, 'card': card, 'tradition': ans.get('tradition', ''), 'source': ' '.join(str(ans.get('source') or '').split()), 'notes': notes,
             'words': len(script.split()), 'provider': p, 'model': m, 'previous': len(history)}
     (out / 'pick.json').write_text(json.dumps(pick, indent=1, ensure_ascii=False), encoding='utf-8')
     print(json.dumps(pick, ensure_ascii=False))
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
-            f.write(f'topic={topic}\nnotes={notes}\n')
+            f.write(f'topic={topic}\nnotes={notes}\ncard={card}\n')
 
 
 if __name__ == '__main__':

@@ -1,7 +1,8 @@
-"""The story channel's rules: the hook and length of a picked story, never retelling what is on the channel
-(pipeline/folk/pick_story.py, pipeline/dedupe.py, pipeline/told.py), the guard's reading of notes/slots.json after
-a schedule change (pipeline/published_today.py), the portrait fill and the close-ups of the folk-art engine
-(folk2d/fit.py), and the opening rules of a story (pipeline/folk/_probe.py, check_story.py, generate_folk.py).
+"""The story channel's rules: the opening claim, length and title of a picked story, never retelling what is on the
+channel (pipeline/folk/pick_story.py, pipeline/dedupe.py, pipeline/told.py), the guard's reading of notes/slots.json
+after a schedule change (pipeline/published_today.py), the portrait fill and the close-ups of the folk-art engine
+(folk2d/fit.py), the words the renderer writes on a Short (folk2d/overlay.py), and the opening rules of a story
+(pipeline/folk/_probe.py, check_story.py, generate_folk.py).
 
     .venv\\Scripts\\python -m unittest pipeline.tests.test_story_channel -v     (from the repository root)
 """
@@ -19,36 +20,57 @@ import generate_folk as gf  # noqa: E402
 import pick_story as ps  # noqa: E402
 import published_today as pt  # noqa: E402
 import told  # noqa: E402
-from folk2d import fit  # noqa: E402
+from folk2d import draw as D, fit, overlay  # noqa: E402
+from PIL import Image  # noqa: E402
 
-BODY = ('He grips it with twenty hands and pulls until the earth cracks.\n\n'
-        'The bow does not move. Kings laugh behind their sleeves. Sita watches in silence.\n\n'
-        'Then a young prince steps forward, calm, barefoot, unknown to the court of Janaka.\n\n'
-        'Rama lifts it with one hand and it snaps like a reed. Strength bows to grace. '
-        'That day pride loses and a quiet prince wins a queen.')
+CLAIM = 'Hanuman never married, yet one day his own son stood at a gate and would not let him pass.'
+BODY = ('A Bengali telling of the Ramayana sets it in the underworld. Ahiravana has carried Rama and Lakshmana away '
+        'in their sleep, and Hanuman goes down after them.\n\n'
+        'At the gate stands a young guard, half monkey, half fish. He will not step aside.\n\n'
+        'They fight, and the guard matches him blow for blow. Hanuman stops and asks who his father is.\n\n'
+        'The guard answers: Hanuman. A drop of his sweat fell into the sea when he burned Lanka, and a fish swallowed it.\n\n'
+        'Hanuman has never seen him. He cannot kill him and he cannot turn back.\n\n'
+        'So he ties his own son to the gate and walks past. Duty comes first, even before the child he did not know he had.')
 
 
-def answer(hook, topic='Why Ravana Could Not Lift the Bow of Janaka'):
-    return {'topic': topic, 'script': f'{hook} {BODY}'}
+def answer(claim, topic='Hanuman Had a Son He Never Knew', body=BODY):
+    return {'topic': topic, 'source': 'Krittivasi Ramayana', 'script': f'{claim}\n\n{body}'}
 
 
-class Hook(unittest.TestCase):
-    def test_short_hook_and_budget_pass(self):
-        self.assertEqual(ps.check(answer('Ravana lifts mountains but not this bow.')), [])
+class Claim(unittest.TestCase):
+    """The opening of a picked story is one complete claim of 12-26 words, and the story has room to tell it."""
 
-    def test_long_or_trailing_hook_is_sent_back(self):
-        long = ps.check(answer('Ten heads, twenty arms and the strength to shake every mountain cannot lift it.'))
-        self.assertTrue(any('first sentence is the hook' in p for p in long), long)
-        trailing = ps.check(answer('Ten heads, twenty arms... yet he fails.'))
-        self.assertTrue(any('first sentence is the hook' in p for p in trailing), trailing)
+    def test_claim_and_budget_pass(self):
+        self.assertEqual(ps.check(answer(CLAIM)), [])
+        two = 'Lakshmana does not sleep for fourteen years. Someone else sleeps every one of those nights for him.'
+        self.assertEqual(ps.opening(two + ' Her name is Urmila.'), two)
 
-    def test_scene_setting_opening_is_sent_back(self):
-        problems = ps.check(answer('In the court of Janaka lies a bow.'))
-        self.assertTrue(any('sets a scene' in p for p in problems), problems)
+    def test_teaser_question_or_long_opening_is_sent_back(self):
+        for claim, needle in (('Hanuman has a son. Nobody knows.', 'opening claim takes the first'),
+                              ('Hanuman never married... yet one day his own son stood at a gate and stopped him.', 'opening claim takes the first'),
+                              ('Hanuman, who never married and never looked at a woman in all his long life, one day found his own son standing at a gate, a guard who would not let him pass.', 'opening claim takes the first'),
+                              ('Why would Hanuman fight his own son at the gate of the underworld one night?', 'asks a question'),
+                              ('In the underworld a young guard stands at a gate and stops Hanuman from passing.', 'sets a scene')):
+            problems = ps.check(answer(claim))
+            self.assertTrue(any(needle in p for p in problems), (claim, problems))
 
-    def test_old_length_is_too_long(self):
-        problems = ps.check({'topic': 'Why Ravana Could Not Lift the Bow of Janaka', 'script': 'Ravana cannot lift this bow. ' + BODY + '\n\n' + BODY})
-        self.assertTrue(any(f'need {ps.WORDS[0]}-{ps.WORDS[1]}' in p for p in problems), problems)
+    def test_old_length_and_missing_source_are_sent_back(self):
+        short = ps.check(answer(CLAIM, body='\n\n'.join(BODY.split('\n\n')[:3])))
+        self.assertTrue(any(f'need {ps.WORDS[0]}-{ps.WORDS[1]}' in p for p in short), short)
+        self.assertTrue(any('"source"' in p for p in ps.check({**answer(CLAIM), 'source': ''})))
+
+    def test_third_title_with_the_same_first_word_is_sent_back(self):
+        used = [{'title': 'Why Bhishma Refused to Die', 'date': '2026-12-21'}, {'title': 'Why Krishna Kept His Eyes Closed', 'date': '2026-12-21'},
+                {'title': 'The Demon Shiva Could Not Refuse', 'date': '2026-12-20'}]
+        worn = ps.check(answer(CLAIM, 'Why Hanuman Fought His Own Son'), used)
+        self.assertTrue(any('also start with "Why"' in p for p in worn), worn)
+        self.assertEqual(ps.check(answer(CLAIM), used), [])
+        self.assertEqual(ps.check(answer(CLAIM, 'Why Hanuman Fought His Own Son'), used[1:]), [])
+
+    def test_card_is_the_models_when_short_else_the_title(self):
+        self.assertEqual(ps.card_for({'card': 'Hanuman had a son.'}, 'T'), 'Hanuman had a son')
+        self.assertEqual(ps.card_for({'card': 'The son that Hanuman never knew he had until that day'}, 'Hanuman Had a Son He Never Knew'), 'Hanuman Had a Son He Never Knew')
+        self.assertEqual(ps.card_for({}, 'Hanuman Had a Son He Never Knew'), 'Hanuman Had a Son He Never Knew')
 
 
 class NeverTwice(unittest.TestCase):
@@ -139,7 +161,7 @@ class CloseUp(unittest.TestCase):
         self.assertGreaterEqual(k, fit.CLOSE_MIN)
         self.assertAlmostEqual(400 * k, fit.HEAD_SHARE * 1920, delta=2)
         peak = 960 + (820 - 960) * k + ty
-        self.assertAlmostEqual(peak, fit.HEAD_TOP + 20, delta=2)                  # the top of the figure sits just under the caption plate
+        self.assertAlmostEqual(peak, fit.HEAD_TOP + 20, delta=2)                  # the top of the figure sits just under the card
         self.assertLessEqual(abs(tx), (k - 1) * 540)
         self.assertLessEqual(abs(ty), (k - 1) * 960)
 
@@ -161,6 +183,42 @@ class CloseUp(unittest.TestCase):
         self.assertEqual(r.fits[1], fit.fit_for([figure(380, 800, 700, 1480)]))
 
 
+class Words(unittest.TestCase):
+    """A Short's words are the renderer's: the card of the first seconds, the spoken words low in the frame."""
+
+    def test_groups_end_at_a_pause_and_are_shared_out_evenly(self):
+        self.assertEqual(overlay.groups('Krishna watched the war with closed eyes.'.split()), [(0, 3), (3, 5), (5, 7)])
+        self.assertEqual(overlay.groups('Sure, they look alike.'.split()), [(0, 1), (1, 4)])
+        self.assertEqual(overlay.groups('Hiranyakashipu commanded everything'.split()), [(0, 1), (1, 3)])   # too many letters for one line
+
+    def test_first_group_is_up_before_the_voice_and_the_spoken_word_moves(self):
+        T = type('T', (), {'total': 300, 'ph': [{'text': 'Hanuman never married,', 'f0': 4, 'f1': 50, 'words': [{'w': 'Hanuman', 'f': 4}, {'w': 'never', 'f': 22}, {'w': 'married,', 'f': 34}]},
+                                                {'text': 'yet his own son stood there.', 'f0': 80, 'f1': 150}]})()
+        self.assertEqual(overlay.spoken(T, 0)[1:4], (0, 3, 0))
+        self.assertEqual(overlay.spoken(T, 30)[1:4], (0, 3, 1))
+        self.assertIsNone(overlay.spoken(T, 70))                                  # the pause between the phrases
+        self.assertEqual(overlay.spoken(T, 82)[:3], ('yet his own son stood there.'.split(), 0, 3))
+        self.assertEqual(overlay.spoken(T, 140)[1:4], (3, 6, 5))                  # no word times in the file: shared out over the phrase
+
+    def test_renderer_writes_card_and_words_and_drops_the_storys_own(self):
+        seen = []
+        T = type('T', (), {'total': 300, 'card': 'Hanuman had a son', 'ph': [{'text': 'Hanuman never married,', 'f0': 4, 'f1': 50}]})()
+
+        def render_frame(f):
+            seen.append((D.NO_PLATE, D.NO_TITLES))
+            return Image.new('RGB', (D.OW, D.OH), (40, 30, 60))
+        r = fit.Renderer(type('S', (), {'SHOTS': [('a', 0, 150), ('b', 150, 300)], 'T': T, 'render_frame': staticmethod(render_frame)}))
+        r.on = False
+        flat = lambda im, y0, y1: all(lo == hi for lo, hi in im.crop((0, y0, D.OW, y1)).getextrema())
+        first, later, last = r(0), r(120), r(200)
+        self.assertFalse(flat(first, 150, 370))                                   # the card, on the very first frame
+        self.assertFalse(flat(first, 1300, 1450))                                 # and the first words under the figure
+        self.assertTrue(flat(first, 500, 1200))                                   # nothing across the figure
+        self.assertTrue(flat(later, 0, D.OH))                                     # the card is gone after 3.2 s, no words in a pause
+        self.assertEqual(seen, [(True, True), (True, True), (True, False)])       # the last shot keeps its title and button
+        self.assertEqual((D.NO_PLATE, D.NO_TITLES), (False, False))
+
+
 STORY = '''import math
 from folk2d import *
 from folk2d.timeline import Timeline
@@ -172,7 +230,6 @@ POSES = ["raise", "point", "bless", "namaste", "hips"]
 def shot(c, f, i):
     sky(c, ["dawn", "day", "dusk", "fire", "heaven"][i]); ground(c, GY, (150, 110, 70))
     draw_char(c, 540, GY, 1.6, "rama", act(f, POSES[i] if %(lively)r else "stand", 1, hold="bow"))
-    if f >= %(title)d: c.text("THE BOW", 540, 620, 110, GOLD)
 FN = {n: (lambda c, f, lf, n_, i=i: shot(c, f, i)) for i, (n, _) in enumerate(SHOT_DEFS)}
 def render_frame(f):
     c = Canvas(); i = max(k for k, (n, a, b) in enumerate(SHOTS) if a <= f)
@@ -188,7 +245,7 @@ PHRASES = ['Rama lifts the bow nobody could.', 'Kings laugh behind their sleeves
 
 
 class Opening(unittest.TestCase):
-    """The first 10 seconds of a story: a title on frame 0, four shots, the figures never still for 3 seconds."""
+    """The first 10 seconds of a story: four shots, the figures never still for 3 seconds."""
 
     @classmethod
     def setUpClass(cls):
@@ -198,32 +255,32 @@ class Opening(unittest.TestCase):
         (cls.tmp / 'phrases.json').write_text(json.dumps({'fps': 30, 'total_frames': 400, 'duration': 13.3, 'phrases': ph}), encoding='utf-8')
         cls.kit = ROOT / '.github' / 'skills' / 'folk-art-video'
 
-    def check(self, name, shots, lively, title, **kw):
+    def check(self, name, shots, lively, **kw):
         p = self.tmp / f'{name}.py'
-        p.write_text(STORY % {'shots': shots, 'lively': lively, 'title': title}, encoding='utf-8')
+        p.write_text(STORY % {'shots': shots, 'lively': lively}, encoding='utf-8')
         return check_story.check(p, self.tmp / 'phrases.json', self.kit, 60, None, ('shorts',), 'Why Rama Lifted the Bow', **kw)
 
-    def test_held_pose_late_title_and_two_shots_are_sent_back(self):
-        res = self.check('still', [('a', PHRASES[0]), ('b', PHRASES[2]), ('c', PHRASES[4])], False, 4)
-        self.assertEqual(len(res['pacing']), 3, res)
+    def test_held_pose_and_two_shots_are_sent_back(self):
+        res = self.check('still', [('a', PHRASES[0]), ('b', PHRASES[2]), ('c', PHRASES[4])], False)
+        self.assertEqual(len(res['pacing']), 2, res)
         self.assertEqual(res['problems'], res['pacing'])
-        for needle in ('frame 0 shows no title', 'only 2 shot(s) start', 'hold still'):
+        for needle in ('only 2 shot(s) start', 'hold still'):
             self.assertTrue(any(needle in p for p in res['pacing']), (needle, res['pacing']))
 
     def test_cut_or_pose_change_every_three_seconds_passes(self):
-        res = self.check('lively', [(n, t) for n, t in zip('abcde', PHRASES)], True, -4)
+        res = self.check('lively', [(n, t) for n, t in zip('abcde', PHRASES)], True)
         self.assertEqual((res['problems'], res['pacing']), ([], []), res)
 
     def test_soft_pacing_only_warns(self):
         real = check_story.dynamic_check
         self.addCleanup(lambda: setattr(check_story, 'dynamic_check', real))
-        check_story.dynamic_check = lambda *a, **k: {'problems': [], 'warnings': [], 'pacing': ['[shorts] frame 0 shows no title'], 'frames': 9}
+        check_story.dynamic_check = lambda *a, **k: {'problems': [], 'warnings': [], 'pacing': ['[shorts] hold still'], 'frames': 9}
         story = self.tmp / 'any.py'
-        story.write_text(STORY % {'shots': [('a', PHRASES[0])], 'lively': True, 'title': -4}, encoding='utf-8')
+        story.write_text(STORY % {'shots': [('a', PHRASES[0])], 'lively': True}, encoding='utf-8')
         hard = check_story.check(story, self.tmp / 'phrases.json', self.kit, aspects=('shorts',))
         soft = check_story.check(story, self.tmp / 'phrases.json', self.kit, aspects=('shorts',), soft_pacing=True)
-        self.assertEqual(hard['problems'], ['[shorts] frame 0 shows no title'])
-        self.assertEqual((soft['problems'], soft['warnings']), ([], ['[shorts] frame 0 shows no title']))
+        self.assertEqual(hard['problems'], ['[shorts] hold still'])
+        self.assertEqual((soft['problems'], soft['warnings']), ([], ['[shorts] hold still']))
 
 
 class OpeningNeverCostsTheVideo(unittest.TestCase):

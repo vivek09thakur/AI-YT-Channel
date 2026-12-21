@@ -20,10 +20,15 @@ opening alternates close and full framing; shots with two or more figures, a fig
 the opening are never close-ups. FOLK_CLOSE=1 turns them off. The first CLEAN_FRAMES frames of the video are drawn
 without a flash (draw.CLEAN): a story that flashes its first cut would open on a washed-out picture.
 
+Words: a Short's words are written by the renderer on the finished frame (folk2d/overlay.py: the headline of the
+first seconds at the top, the spoken words low in the frame). The story's own caption plate is not drawn, and neither
+are its keywords across the figure, except in the last shot (the spoken subscribe line with its button).
+
     render = Renderer(story_module);  img = render(f)        # instead of story_module.render_frame(f)
 """
 import os
 from . import draw as D
+from . import overlay
 
 FILL_MAX = float(os.environ.get("FOLK_FILL", "1.5"))
 CLOSE_MAX = float(os.environ.get("FOLK_CLOSE", "2.5"))   # largest zoom of a close-up; 1 = no close-ups
@@ -35,7 +40,7 @@ CLOSE_MIN = 1.3                       # a close-up that would zoom less than thi
 OPENING = 300                         # frames (10 s): a shot that starts before this can be a close-up
 CLEAN_FRAMES = 12                     # the first frames of the video carry no flash
 SIDE = 30                             # output px kept free left and right of the cast
-HEAD_TOP = 370                        # heads (crown and halo included) stay below this line: the caption plate ends at about 345
+HEAD_TOP = 370                        # heads (crown and halo included) stay below this line: the card of the first seconds ends at about 365
 EDGE_TOP = 40                         # the highest point of the cast (a raised weapon, a trident tip) stays this far from the top edge
 FEET = 1650                           # the cast rests on this line at most: the Shorts player writes its own text below it
 REST = 0.25                           # share of the spare height left under the feet when the cast is shorter than the room it has
@@ -131,6 +136,7 @@ class Renderer:
     def __init__(self, S):
         self.S = S; self.fits = {}; self.close = {}
         self.on = D.ASPECT == "shorts" and FILL_MAX > 1.0
+        self.words = D.ASPECT == "shorts" and overlay.ON
         try: self.shots = [(int(a), int(b)) for _, a, b in S.SHOTS]
         except Exception: self.shots = []
 
@@ -153,5 +159,7 @@ class Renderer:
 
     def __call__(self, f):
         D.FIT = self.fit(f); D.CLEAN = f < CLEAN_FRAMES
-        try: return self.S.render_frame(f)
-        finally: D.FIT = None; D.CLEAN = False
+        D.NO_PLATE = self.words; D.NO_TITLES = self.words and not (self.shots and f >= self.shots[-1][0])
+        try: img = self.S.render_frame(f)
+        finally: D.FIT = None; D.CLEAN = False; D.NO_PLATE = D.NO_TITLES = False
+        return overlay.draw(img, getattr(self.S, "T", None), f) if self.words else img

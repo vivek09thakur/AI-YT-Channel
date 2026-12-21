@@ -5,7 +5,7 @@ Validates an LLM-written folk2d story without trusting it:
   1. static: only whitelisted imports / no file, process, network or env access (AST), required module names present
   2. dynamic (subprocess per aspect, API keys scrubbed from the env, FOLK_SS=1): import, shot coverage, every shot draws a
      character or animal, sampled frames render without exceptions and are not flat, unknown outfit/pose/prop/animal/cue
-     names, CUES / MUSIC sanity, the opening rules of _probe.py (a title on frame 0, four shots and no frozen figures in
+     names, CUES / MUSIC sanity, the opening rules of _probe.py (four shots and no frozen figures in
      the first 10 seconds; returned as "pacing" too, and --soft-pacing reports them as warnings), contact sheet of shot midpoints.
 Prints the problems and exits 1 if there are any (so the generator can feed them back to the model)."""
 import argparse, ast, json, os, subprocess, sys, time
@@ -94,7 +94,7 @@ def main():
     ap.add_argument('--story', required=True); ap.add_argument('--phrases', required=True); ap.add_argument('--kit', required=True)
     ap.add_argument('--sheet', default=None); ap.add_argument('--json', default=None); ap.add_argument('--step', type=int, default=15)
     ap.add_argument('--aspects', default='shorts,landscape'); ap.add_argument('--topic', default='', help='video title/topic; named characters must be drawn with their own outfit')
-    ap.add_argument('--soft-pacing', action='store_true', help='report the opening rules (title on frame 0, shots and movement in the first 10 s) as warnings')
+    ap.add_argument('--soft-pacing', action='store_true', help='report the opening rules (shots and movement in the first 10 s) as warnings')
     a = ap.parse_args()
     t = time.time()
     res = check(a.story, a.phrases, a.kit, a.step, a.sheet, tuple(x for x in a.aspects.split(',') if x), a.topic, a.soft_pacing)
