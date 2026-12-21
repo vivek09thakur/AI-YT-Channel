@@ -1,0 +1,474 @@
+{
+ "fps": 30,
+ "duration": 34.32,
+ "total_frames": 1030,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Why does invincible Bhishma refuse to die?",
+   "t0": 0.15,
+   "t1": 2.49,
+   "f0": 4,
+   "f1": 75,
+   "words": [
+    {
+     "w": "Why",
+     "f": 4
+    },
+    {
+     "w": "does",
+     "f": 11
+    },
+    {
+     "w": "invincible",
+     "f": 19
+    },
+    {
+     "w": "Bhishma",
+     "f": 39
+    },
+    {
+     "w": "refuse",
+     "f": 53
+    },
+    {
+     "w": "to",
+     "f": 65
+    },
+    {
+     "w": "die?",
+     "f": 69
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "Countless arrows pierce his ancient armor on the battlefield,",
+   "t0": 3.39,
+   "t1": 6.78,
+   "f0": 102,
+   "f1": 203,
+   "words": [
+    {
+     "w": "Countless",
+     "f": 102
+    },
+    {
+     "w": "arrows",
+     "f": 119
+    },
+    {
+     "w": "pierce",
+     "f": 131
+    },
+    {
+     "w": "his",
+     "f": 143
+    },
+    {
+     "w": "ancient",
+     "f": 149
+    },
+    {
+     "w": "armor",
+     "f": 162
+    },
+    {
+     "w": "on",
+     "f": 172
+    },
+    {
+     "w": "the",
+     "f": 176
+    },
+    {
+     "w": "battlefield,",
+     "f": 182
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "yet breath refuses to leave.",
+   "t0": 6.78,
+   "t1": 8.28,
+   "f0": 203,
+   "f1": 248,
+   "words": [
+    {
+     "w": "yet",
+     "f": 203
+    },
+    {
+     "w": "breath",
+     "f": 209
+    },
+    {
+     "w": "refuses",
+     "f": 221
+    },
+    {
+     "w": "to",
+     "f": 235
+    },
+    {
+     "w": "leave.",
+     "f": 239
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "The grand patriarch of Kuru collapses onto",
+   "t0": 9.18,
+   "t1": 11.799,
+   "f0": 275,
+   "f1": 354,
+   "words": [
+    {
+     "w": "The",
+     "f": 275
+    },
+    {
+     "w": "grand",
+     "f": 282
+    },
+    {
+     "w": "patriarch",
+     "f": 293
+    },
+    {
+     "w": "of",
+     "f": 313
+    },
+    {
+     "w": "Kuru",
+     "f": 317
+    },
+    {
+     "w": "collapses",
+     "f": 326
+    },
+    {
+     "w": "onto",
+     "f": 345
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "a deadly bed of sharp shafts,",
+   "t0": 11.799,
+   "t1": 13.472,
+   "f0": 354,
+   "f1": 404,
+   "words": [
+    {
+     "w": "a",
+     "f": 354
+    },
+    {
+     "w": "deadly",
+     "f": 356
+    },
+    {
+     "w": "bed",
+     "f": 369
+    },
+    {
+     "w": "of",
+     "f": 376
+    },
+    {
+     "w": "sharp",
+     "f": 380
+    },
+    {
+     "w": "shafts,",
+     "f": 391
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "smiling at the winter sun.",
+   "t0": 13.472,
+   "t1": 15.0,
+   "f0": 404,
+   "f1": 450,
+   "words": [
+    {
+     "w": "smiling",
+     "f": 404
+    },
+    {
+     "w": "at",
+     "f": 419
+    },
+    {
+     "w": "the",
+     "f": 424
+    },
+    {
+     "w": "winter",
+     "f": 430
+    },
+    {
+     "w": "sun.",
+     "f": 443
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "A rare childhood boon granted him absolute control over",
+   "t0": 15.9,
+   "t1": 19.063,
+   "f0": 477,
+   "f1": 572,
+   "words": [
+    {
+     "w": "A",
+     "f": 477
+    },
+    {
+     "w": "rare",
+     "f": 479
+    },
+    {
+     "w": "childhood",
+     "f": 487
+    },
+    {
+     "w": "boon",
+     "f": 505
+    },
+    {
+     "w": "granted",
+     "f": 513
+    },
+    {
+     "w": "him",
+     "f": 527
+    },
+    {
+     "w": "absolute",
+     "f": 534
+    },
+    {
+     "w": "control",
+     "f": 550
+    },
+    {
+     "w": "over",
+     "f": 564
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "his final hour.",
+   "t0": 19.063,
+   "t1": 19.87,
+   "f0": 572,
+   "f1": 596,
+   "words": [
+    {
+     "w": "his",
+     "f": 572
+    },
+    {
+     "w": "final",
+     "f": 578
+    },
+    {
+     "w": "hour.",
+     "f": 588
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "He waits patiently for",
+   "t0": 20.32,
+   "t1": 21.49,
+   "f0": 610,
+   "f1": 645,
+   "words": [
+    {
+     "w": "He",
+     "f": 610
+    },
+    {
+     "w": "waits",
+     "f": 613
+    },
+    {
+     "w": "patiently",
+     "f": 623
+    },
+    {
+     "w": "for",
+     "f": 639
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "the auspicious sun to turn northward.",
+   "t0": 21.49,
+   "t1": 23.4,
+   "f0": 645,
+   "f1": 702,
+   "words": [
+    {
+     "w": "the",
+     "f": 645
+    },
+    {
+     "w": "auspicious",
+     "f": 650
+    },
+    {
+     "w": "sun",
+     "f": 669
+    },
+    {
+     "w": "to",
+     "f": 674
+    },
+    {
+     "w": "turn",
+     "f": 678
+    },
+    {
+     "w": "northward.",
+     "f": 685
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "Even death must wait",
+   "t0": 24.3,
+   "t1": 25.391,
+   "f0": 729,
+   "f1": 762,
+   "words": [
+    {
+     "w": "Even",
+     "f": 729
+    },
+    {
+     "w": "death",
+     "f": 737
+    },
+    {
+     "w": "must",
+     "f": 746
+    },
+    {
+     "w": "wait",
+     "f": 754
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "for permission when destiny bends to an eternal vow.",
+   "t0": 25.391,
+   "t1": 28.15,
+   "f0": 762,
+   "f1": 844,
+   "words": [
+    {
+     "w": "for",
+     "f": 762
+    },
+    {
+     "w": "permission",
+     "f": 768
+    },
+    {
+     "w": "when",
+     "f": 787
+    },
+    {
+     "w": "destiny",
+     "f": 794
+    },
+    {
+     "w": "bends",
+     "f": 808
+    },
+    {
+     "w": "to",
+     "f": 818
+    },
+    {
+     "w": "an",
+     "f": 821
+    },
+    {
+     "w": "eternal",
+     "f": 825
+    },
+    {
+     "w": "vow.",
+     "f": 839
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "Subscribe for a new story every day.",
+   "t0": 29.05,
+   "t1": 31.32,
+   "f0": 872,
+   "f1": 940,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 872
+    },
+    {
+     "w": "for",
+     "f": 893
+    },
+    {
+     "w": "a",
+     "f": 900
+    },
+    {
+     "w": "new",
+     "f": 902
+    },
+    {
+     "w": "story",
+     "f": 909
+    },
+    {
+     "w": "every",
+     "f": 921
+    },
+    {
+     "w": "day.",
+     "f": 933
+    }
+   ]
+  }
+ ]
+}
