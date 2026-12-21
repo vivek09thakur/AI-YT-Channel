@@ -29,8 +29,9 @@ XPAD = max(0, int((OW / LZ - W) / 2 * 1.25))
 UX0, UX1 = W / 2 - OW / 2 / UZ, W / 2 + OW / 2 / UZ
 # Portrait fill (folk2d/fit.py). FIT = (k, tx, ty): zoom about the frame centre and shift (output px) applied on top of the
 # story's camera for the shot being drawn, None = as composed. MEASURE = fit's dry pass: nothing is rasterised and the
-# screen box of every main-plane character / animal is collected in FIGURES.
-FIT = None; MEASURE = False; FIGURES = []
+# screen box of every main-plane character / animal is collected in FIGURES. CLEAN = the first frames of the video
+# (fit.Renderer sets it): a flash is not drawn there, because the first frame is what a viewer swipes past or stays on.
+FIT = None; MEASURE = False; FIGURES = []; CLEAN = False
 class _NoDraw:
     def __getattr__(self, name): return lambda *a, **k: None
 _NODRAW = _NoDraw()
@@ -161,6 +162,7 @@ class Canvas:
         self.cam = dict(x=W / 2, y=H / 2, zoom=1.0, roll=0.0)
         self.faces = []                                                           # screen-px keep-out boxes round character heads (see mark_face / text)
         self._fig = None                                                          # MEASURE: running screen box of the figure being drawn
+        self._figtop = None; self._marking = False                                # ... and the highest point it really draws (its head box left out)
     def _set_img(self, im):
         self._img = im; self._d = _NODRAW if MEASURE else ImageDraw.Draw(im, "RGBA")
     @property
@@ -206,6 +208,7 @@ class Canvas:
     def set_cam(self, x=W / 2, y=H / 2, zoom=1.0, roll=0.0): self.cam.update(x=x, y=y, zoom=zoom, roll=roll)
     def _reach(self, px, py, r):
         b = self._fig
+        if not self._marking and py - r < self._figtop: self._figtop = py - r
         if px - r < b[0]: b[0] = px - r
         if py - r < b[1]: b[1] = py - r
         if px + r > b[2]: b[2] = px + r
@@ -213,11 +216,13 @@ class Canvas:
     def fig_begin(self, par=1.0):
         """fit's dry pass: start collecting the screen box of one main-plane figure; True when this call opened it"""
         if not MEASURE or par < 0.9 or self._fig is not None: return False
-        self._fig = [1e9, 1e9, -1e9, -1e9]; self._figface = None; return True
+        self._fig = [1e9, 1e9, -1e9, -1e9]; self._figface = None; self._figtop = 1e9; return True
     def fig_end(self):
         b, self._fig = self._fig, None
-        if b and b[2] > b[0] and b[3] > b[1]:                                    # (x0, y0, x1, y1, top of the head box): props and raised arms reach above the last one
-            FIGURES.append((b[0] / SS, b[1] / SS, b[2] / SS, b[3] / SS, (b[1] if self._figface is None else self._figface) / SS))
+        if b and b[2] > b[0] and b[3] > b[1]:                                    # (x0, y0, x1, y1, top of the head box[, the head box itself, the highest point drawn]): props and raised arms reach above the head
+            fb = self._figface
+            FIGURES.append((b[0] / SS, b[1] / SS, b[2] / SS, b[3] / SS, (b[1] if fb is None else fb[1]) / SS)
+                           + ((*(v / SS for v in fb), min(self._figtop, b[3]) / SS) if fb else ()))
 
     # ----- background
     def gradient(self, stops):
@@ -255,7 +260,7 @@ class Canvas:
     def flash(self, a, color=(255, 255, 255)):
         # ImageDraw does not alpha-blend onto an RGBA image (it would overwrite with a translucent white that finish() flattens to pure white)
         a = min(clamp(a), 0.55)                                                                                                            # never a blank white frame; stories tend to ask for ~0.85
-        if a <= 0.01 or MEASURE: return
+        if a <= 0.01 or MEASURE or CLEAN: return
         m = _memo(_FLASH, int(255 * a), lambda: Image.new("L", (OW * SS, OH * SS), int(255 * a)), 8)
         self.img.paste(_solid(self.img.size, color), (0, 0), m)
 
@@ -388,9 +393,11 @@ class Canvas:
         self._blit_text(str(s), px, py, size * k * SS * kd, fill, ol, olw * k * SS * kd, scale, alpha, bold, glow)
     def mark_face(self, pts, par=1.0):
         """record a keep-out box (world points -> screen px) round a character's head; screen-glued titles (par == 0) move off it"""
-        xs, ys = zip(*[self.T(qx, qy, par) for qx, qy in pts])
+        self._marking = True                                                      # the keep-out box is roomier than the head: it does not count as drawn
+        try: xs, ys = zip(*[self.T(qx, qy, par) for qx, qy in pts])
+        finally: self._marking = False
         self.faces.append((min(xs), min(ys), max(xs), max(ys)))
-        if self._fig is not None: self._figface = min(ys)
+        if self._fig is not None: self._figface = (min(xs), min(ys), max(xs), max(ys))
     def _dodge_faces(self, s, px, py, size_px, bold):
         """keep a screen-space title off every marked face: nearest clear spot up (sky) or down, a modest shrink counting as extra travel; returns (py, size factor)"""
         f = font(size_px, bold); w = f.getlength(s) + size_px * 0.5; h = size_px * 1.3
@@ -400,6 +407,9 @@ class Canvas:
             x0, y0, x1, y1 = px - w * kk / 2, y - h * kk / 2, px + w * kk / 2, y + h * kk / 2
             return sum(max(0.0, min(x1, b[2]) - max(x0, b[0])) * max(0.0, min(y1, b[3]) - max(y0, b[1])) for b in self.faces)
         if hit(py, 1.0) <= 0: return py, 1.0
+        big = max(self.faces, key=lambda b: b[3] - b[1])
+        if big[3] - big[1] > 0.35 * OH * SS:                                      # a close-up (folk2d/fit.py): the head has the upper half, so the title sits on the chest under it and stays there
+            return min(big[3] + h / 2 + 12 * SS, bot - h / 2), 1.0
         step = 6 * SS * UZ; best = None; least = (hit(py, 1.0), py, 1.0)
         for kk in (1.0, 0.86, 0.74):
             for sgn in (-1, 1):

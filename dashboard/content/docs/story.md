@@ -31,6 +31,19 @@ the two folk-art Shorts a day changed:
 - **35 to 45 seconds** (70 to 85 words) instead of 45 to 60, with a new picture every 3 to 5 seconds;
 - **the figures fill the frame**: the renderer zooms every shot in on its cast (`engine/folk2d/fit.py`, below).
 
+On 21 Dec the analytics report started to show, per video, how many of the plays went past the first frame
+("Chose to view", Studio's "Viewed vs swiped away"). On this channel it was 38 % on a typical Short: six in ten of the
+people the feed showed a story to swiped it away on its first frame, and of those who stayed, half left between second
+4 and 10. The first frame was a small standing figure on a dark sky with no words yet, and the seconds after it one
+pose held under a label. So the **first 10 seconds** changed again (steps 2 to 4):
+
+- **the first frame is complete**: the hook caption stands on frame 0 (it used to wait for the voice), the pop title
+  of shot 1 has to be there at full size, and no flash is drawn over the first frames;
+- **shot 1 is a close-up**: a shot of the opening that holds one figure in place is framed on its head and chest, the
+  face four times larger than before, and close and full framing alternate from cut to cut;
+- **something happens every 2 to 3 seconds**: four shots start in the first 10 seconds and the figures never hold
+  still for 3 seconds (a new pose, expression or prop, a figure entering or moving, or a cut).
+
 None of this guarantees reach: whether a Short is shown beyond its test audience is YouTube's decision, made on how
 many viewers stay. Judge the change on **% watched** and on **views per Short over a week** in the
 [analytics report](/docs/feedback), not on a single upload.
@@ -63,15 +76,23 @@ many viewers stay. Judge the change on **% watched** and on **views per Short ov
 1. `tts.py --lead-in 0.15` narration (the first word at 0.15 s) -> `phrases.py` splits it into <= 9-word phrases with frame timings -> `work/phrases.json`
 2. `generate_folk.py` sends `prompt/CONTRACT_FOLK.md` + the example + the phrase brief to the LLM, parses `story.py`/`meta.json`,
    runs `check_story.py` and feeds the problems back (3 attempts, provider fallback via `generate_story.call_with_fallback`).
-   The contract asks for 7 to 10 shots, none longer than 6 seconds, a first shot that shows the hook from frame 0 (the
-   main character big and in the act, a pop title with the contradiction by frame 6) and a cast that stands together
-   so the fill can zoom in on it.
+   The contract asks for 8 to 11 shots, none longer than 6 seconds, and a cast that stands together so the fill can
+   zoom in on it. Its section "The first 10 seconds" asks for a first frame that already shows the hook complete (the
+   main character alone and in the act, the pop title on frame 0), shots that alternate one figure and a group, four
+   shots in the first 10 seconds, and a change in the figures at every phrase: show what the words say instead of
+   labelling it.
 3. `check_story.py`: AST whitelist (only math/random/folk2d, no files/env/subprocess), then a subprocess with API keys scrubbed
    renders ~600 sampled frames in both aspects, the portrait ones with the fill as the renderer draws them: shots join 0..total, every shot draws a character, no exceptions, no blank
    frames, unknown outfit/pose/prop/animal/cue names, CUES/MUSIC sanity, `stories/<slug>/sheet.jpg`. It also enforces the
    cast canon: a character the title or narration names (`--topic`, `FOLK_TOPIC`) must be drawn with its own outfit
    (`narasimha` not `bhairava`, `garuda` not `warrior`), so animal-headed gods get their real faces; the rules live in
    `engine/folk2d/cast.py` (`CANON`, `STRICT`, `SATISFIES`).
+   **The opening rules** (portrait pass, first 10 seconds): a title on frame 0; four shots starting inside them; no
+   stretch longer than 3 seconds in which nothing about the figures changes (a cut, a pose / expression / prop, a
+   figure entering, leaving or moving; a title, sparks or the camera alone do not count). They are sent back to the
+   LLM like every other problem, but they never cost the day's video: a story that only misses these is kept, and it
+   goes out, with a `Story opening` warning on the run, when the attempts run out or a later attempt breaks something
+   else. `check_story.py --soft-pacing` reports them as warnings.
 4. `render_folk.py --aspect shorts` (the workflow; `landscape` works locally): all frames on all cores -> stems -> mix -> `-14 LUFS` -> H.264 mp4 -> QA.
    **Portrait fill** (`engine/folk2d/fit.py`): the stories compose with the figures at about a third of the frame height.
    Before a shot is drawn its frames run once in a dry pass that draws nothing and records where every main-plane
@@ -81,6 +102,14 @@ many viewers stay. Judge the change on **% watched** and on **views per Short ov
    frame is cut; a shot whose cast already spans the frame (or walks in from outside it) stays as it is. Over the 55
    stories in the repository the tallest figure of a frame grows from a median 48 % to 56 % of the frame height, two
    shots in three are zoomed, none of 15,000 measured figures is cut. `FOLK_FILL=1` turns it off; landscape is untouched.
+   **Close-ups**: a standing figure fills that room at about 1.15x, with a face of 7 % of the frame height. A shot that
+   starts in the first 10 seconds and holds one figure whose head stays in place is therefore framed on the head
+   instead: the head box (crown and halo included) gets 45 % of the frame height, up to 2.5x, the top of the figure
+   just under the caption plate, the legs out of the picture, and a screen title moves under the head. The shot after
+   a close-up keeps the full-figure fit, so the opening alternates; two figures in a frame, a figure that walks, and
+   every shot after second 10 are never close-ups. Over the 59 stories in the repository 26 open on a close-up (zoom
+   1.3x to 2.5x, median 2.2x). `FOLK_CLOSE=1` turns them off. The renderer also puts the first caption on frame 0 and
+   draws no flash in the first 12 frames.
 5. `captions.py` adds `description`, `hashtags`, `caption_youtube`, `caption_instagram` and `comment` to `meta.json` (LLM, falls back to the story
    description; the story's own tags first, then the folk-tale trending set from `pipeline/social.py`: `#shorts` + 14 on YouTube,
    `#reels` + 29 on Instagram; `comment` is one question to the viewers about the story plus the `cta` line, which the
@@ -117,6 +146,6 @@ python pipeline/folk/render_folk.py --story .github/skills/folk-art-video/storie
 ```
 
 Env knobs: `FOLK_ASPECT` (shorts|landscape), `FOLK_SS` (supersampling, 2 = production, 1 = quick), `FOLK_PHRASES` (path),
-`FOLK_LZ` (landscape world scale, 0.7), `FOLK_FILL` (largest portrait zoom on the cast, 1.5; 1 = off), `FOLK_STRICT=1` (frame errors fatal), `FOLK_DEVANAGARI=1` (require a Devanagari-capable font).
+`FOLK_LZ` (landscape world scale, 0.7), `FOLK_FILL` (largest portrait zoom on the cast, 1.5; 1 = off), `FOLK_CLOSE` (largest zoom of an opening close-up, 2.5; 1 = off), `FOLK_STRICT=1` (frame errors fatal), `FOLK_DEVANAGARI=1` (require a Devanagari-capable font).
 
 Speed: about 0.25 s per frame per core at `FOLK_SS=2`; a 40 s video (1200 frames) takes ~5 min on 10 cores, ~13 min on a 4-core runner.

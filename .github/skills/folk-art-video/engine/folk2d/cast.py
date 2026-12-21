@@ -375,7 +375,7 @@ def draw_char(c, x, y, s=1.0, o="karna", p=None, flip=False, par=1.0):
     if v == "auto": v = "front" if g['fem'] else "side"
     fig = c.fig_begin(par) if hasattr(c, 'fig_begin') else False                                                                          # folk2d.fit measures where the figure lands
     if hasattr(c, 'mark_face'):                                                                                                           # keep-out box for screen titles: head + crown/halo, wider for multi-headed figures
-        hw = 76 + 40 * (int(g['o'].get('heads', 1)) // 2) + (30 if g['o'].get('head') == 'lion' else 0); b = -g['p']['bob']                  # bob removed so the title does not breathe with the head
+        hw = 76 + 40 * (int(g['o'].get('heads', 1)) // 2) + (30 if g['o'].get('head') == 'lion' else 0); b = SEAT_BOB.get(g['p'].get('seat'), 0) - g['p']['bob']   # the idle bob removed so the title does not breathe with the head; a seated figure's head is lower by its seat
         c.mark_face([g['U'](-hw, -540 + b), g['U'](hw, -540 + b), g['U'](hw, -330 + b), g['U'](-hw, -330 + b)], par)
     (_draw_front if v == "front" else _draw_side)(c, g, par)
     if fig: c.fig_end()

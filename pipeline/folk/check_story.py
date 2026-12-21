@@ -5,7 +5,8 @@ Validates an LLM-written folk2d story without trusting it:
   1. static: only whitelisted imports / no file, process, network or env access (AST), required module names present
   2. dynamic (subprocess per aspect, API keys scrubbed from the env, FOLK_SS=1): import, shot coverage, every shot draws a
      character or animal, sampled frames render without exceptions and are not flat, unknown outfit/pose/prop/animal/cue
-     names, CUES / MUSIC sanity, contact sheet of shot midpoints.
+     names, CUES / MUSIC sanity, the opening rules of _probe.py (a title on frame 0, four shots and no frozen figures in
+     the first 10 seconds; returned as "pacing" too, and --soft-pacing reports them as warnings), contact sheet of shot midpoints.
 Prints the problems and exits 1 if there are any (so the generator can feed them back to the model)."""
 import argparse, ast, json, os, subprocess, sys, time
 from pathlib import Path
@@ -71,18 +72,21 @@ def dynamic_check(story, phrases, kit, aspect, step, sheet, topic=''):
     return {'problems': [f'[{aspect}] probe crashed (exit {r.returncode}):\n' + '\n'.join(tail)], 'warnings': [], 'frames': 0}
 
 
-def check(story, phrases, kit, step=15, sheet=None, aspects=('shorts', 'landscape'), topic=''):
+def check(story, phrases, kit, step=15, sheet=None, aspects=('shorts', 'landscape'), topic='', soft_pacing=False):
     story = Path(story).resolve(); src = story.read_text(encoding='utf-8')
     problems = static_check(src)
-    if problems: return {'problems': problems, 'warnings': [], 'frames': 0}
-    warnings = []; frames = 0
+    if problems: return {'problems': problems, 'warnings': [], 'pacing': [], 'frames': 0}
+    warnings = []; pacing = []; frames = 0
     for aspect in aspects:
         res = dynamic_check(story, Path(phrases).resolve(), Path(kit).resolve(), aspect, step, sheet if aspect == 'shorts' else None, topic)
         problems += [p for p in res.get('problems', []) if p not in problems]
         warnings += [w for w in res.get('warnings', []) if w not in warnings]
+        pacing += [p for p in res.get('pacing', []) if p not in pacing]
         frames += res.get('frames', 0)
         if res.get('problems') and aspect == 'shorts' and any('import' in p or 'crashed' in p for p in res['problems']): break   # no point rendering landscape
-    return {'problems': problems, 'warnings': warnings, 'frames': frames}
+    # the opening rules: problems like the rest unless the caller only wants to hear about them
+    (warnings if soft_pacing else problems).extend(pacing)
+    return {'problems': problems, 'warnings': warnings, 'pacing': pacing, 'frames': frames}
 
 
 def main():
@@ -90,9 +94,10 @@ def main():
     ap.add_argument('--story', required=True); ap.add_argument('--phrases', required=True); ap.add_argument('--kit', required=True)
     ap.add_argument('--sheet', default=None); ap.add_argument('--json', default=None); ap.add_argument('--step', type=int, default=15)
     ap.add_argument('--aspects', default='shorts,landscape'); ap.add_argument('--topic', default='', help='video title/topic; named characters must be drawn with their own outfit')
+    ap.add_argument('--soft-pacing', action='store_true', help='report the opening rules (title on frame 0, shots and movement in the first 10 s) as warnings')
     a = ap.parse_args()
     t = time.time()
-    res = check(a.story, a.phrases, a.kit, a.step, a.sheet, tuple(x for x in a.aspects.split(',') if x), a.topic)
+    res = check(a.story, a.phrases, a.kit, a.step, a.sheet, tuple(x for x in a.aspects.split(',') if x), a.topic, a.soft_pacing)
     res['seconds'] = round(time.time() - t, 1)
     if a.json: Path(a.json).write_text(json.dumps(res, indent=1), encoding='utf-8')
     for w in res['warnings']: print('  warning:', w)

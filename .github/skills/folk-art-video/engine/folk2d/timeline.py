@@ -59,8 +59,10 @@ class Timeline:
         n = max(0, min(int(n), len(p["words"]) - 1)); return p["words"][n]["f"]
     def text(self, sub): return self.ph[self.idx(sub)]["text"]
     def sub(self, f, hold=10):
-        """(text, pop progress 0..1) of the subtitle at frame f"""
+        """(text, pop progress 0..1) of the subtitle at frame f. The first caption is the hook: it stands on the very
+        first frame at full size, before the voice starts, because that frame is what a viewer swipes past or stays on."""
         for i, p in enumerate(self.ph):
             nxt = self.ph[i + 1]["f0"] if i + 1 < len(self.ph) else self.total
+            if i == 0 and f < min(nxt, p["f1"] + hold): return p["text"], 1.0
             if p["f0"] <= f < min(nxt, p["f1"] + hold): return p["text"], min(1.0, (f - p["f0"]) / 6.0)
         return None, 0.0

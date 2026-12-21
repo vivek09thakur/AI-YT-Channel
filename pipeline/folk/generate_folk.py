@@ -3,7 +3,9 @@
                     [--provider gemini --model ... --notes ... --attempts 3]
 
 Asks the LLM for story.py (+ meta.json) following prompt/CONTRACT_FOLK.md, validates it with folk/check_story.py and feeds the
-problems back until it passes. Writes <kit>/stories/<slug>/{story.py, meta.json, phrases.json, narration.json, sheet.jpg, tokens.json}.
+problems back until it passes. The opening rules (check_story's "pacing": a title on frame 0, four shots and no frozen
+figures in the first 10 s) are sent back like any other problem, but they never cost the video: a story that only
+misses those is kept, and it goes out when the attempts run out or a later attempt breaks something else. Writes <kit>/stories/<slug>/{story.py, meta.json, phrases.json, narration.json, sheet.jpg, tokens.json}.
 Exit 1 only when the model could not produce a passing story (or no LLM could answer)."""
 import argparse, json, shutil, sys
 from pathlib import Path
@@ -56,6 +58,21 @@ def main():
     system += '\n```python\n' + read(kit / 'example' / 'story_ramayan.py') + '```\n'
     messages = [{'role': 'user', 'content': brief(a.topic, narr, ph, a.notes)}]
     files = {}; total_in = total_out = 0
+    kept = None   # (story.py, meta, provider, model, attempt, pacing) of the last story that only missed the opening rules
+
+    def finish(story, meta, provider, used, attempt, pacing, res=None):
+        (sdir / 'story.py').write_text(story, encoding='utf-8')
+        if res is None:   # an earlier attempt goes out: check it again, which also draws its contact sheet
+            res = check_story.check(sdir / 'story.py', sdir / 'phrases.json', kit, a.step, sdir / 'sheet.jpg', topic=a.topic, soft_pacing=True)
+            if res['problems']: sys.exit('the story kept from attempt %d no longer passes: %s' % (attempt, '; '.join(res['problems'])[:600]))
+        title = ' '.join(str(meta['title']).split())
+        (sdir / 'meta.json').write_text(json.dumps({**meta, 'title': title, 'topic': a.topic, 'voice': narr.get('voice'), 'duration': narr['duration'],
+                                                    'engine': 'folk-art-video', 'provider': provider, 'model': used}, indent=1, ensure_ascii=False), encoding='utf-8')
+        (sdir / 'tokens.json').write_text(json.dumps({'attempts': attempt, 'input_tokens': total_in, 'output_tokens': total_out}), encoding='utf-8')
+        for p in pacing: print(f'::warning title=Story opening::{p[:900]}', flush=True)
+        print(f"OK: stories/{a.slug}/story.py passes ({res['frames']} sampled frames" + (f', attempt {attempt}; {len(pacing)} opening rule(s) not met' if pacing else '')
+              + f"). tokens total in {total_in} out {total_out}")
+
     for attempt in range(1, a.attempts + 1):
         print(f'--- attempt {attempt}/{a.attempts} ({a.provider} {model})', flush=True)
         text, usage, used_provider, used_model = call_with_fallback(a.provider, model, system, messages, 16000)
@@ -70,22 +87,24 @@ def main():
             (sdir / 'story.py').write_text(files['story.py'], encoding='utf-8')
             res = check_story.check(sdir / 'story.py', sdir / 'phrases.json', kit, a.step, sdir / 'sheet.jpg', topic=a.topic)
             for w in res['warnings']: print('    warning:', w, flush=True)
-            errs += res['problems']
-            if meta_errs and not errs:
+            pacing = res.get('pacing', [])
+            hard = [p for p in res['problems'] if p not in pacing]
+            if meta_errs and not hard:
                 # story passes; a bad meta.json is not worth another full attempt - fall back to the topic
                 print('    warning: ' + '; '.join(meta_errs) + ' -> using topic as title/description', flush=True)
                 meta = {**(meta or {}), 'title': str((meta or {}).get('title') or a.topic), 'description': str((meta or {}).get('description') or a.topic)}
-            errs += meta_errs if errs else []
-            if not errs:
-                title = ' '.join(str(meta['title']).split())
-                (sdir / 'meta.json').write_text(json.dumps({**meta, 'title': title, 'topic': a.topic, 'voice': narr.get('voice'), 'duration': narr['duration'],
-                                                            'engine': 'folk-art-video', 'provider': used_provider, 'model': used_model}, indent=1, ensure_ascii=False), encoding='utf-8')
-                (sdir / 'tokens.json').write_text(json.dumps({'attempts': attempt, 'input_tokens': total_in, 'output_tokens': total_out}), encoding='utf-8')
-                print(f"OK: stories/{a.slug}/story.py passes ({res['frames']} sampled frames). tokens total in {total_in} out {total_out}")
-                return
+                meta_errs = []
+            errs += res['problems'] + meta_errs
+            if not hard:
+                if not pacing or attempt == a.attempts:
+                    return finish(files['story.py'], meta, used_provider, used_model, attempt, pacing, res)
+                kept = (files['story.py'], meta, used_provider, used_model, attempt, pacing)
         print('    problems:\n' + '\n'.join(f'      {e[:600]}' for e in errs), flush=True)
         messages += [{'role': 'assistant', 'content': text},
                      {'role': 'user', 'content': 'The validator reported these problems. Fix them and return BOTH files again (meta.json, story.py), each complete inside its own `=== FILE: name ===` block, no prose:\n\n' + '\n'.join(errs)}]
+    if kept:
+        print(f'    attempt {kept[4]} only missed the opening rules and later attempts did not pass: using it', flush=True)
+        return finish(*kept)
     sys.exit(f'gave up after {a.attempts} attempts; last files are in stories/{a.slug} for inspection')
 
 
