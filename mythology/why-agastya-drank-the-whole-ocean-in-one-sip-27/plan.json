@@ -1,0 +1,240 @@
+{
+ "title": "Why Agastya Drank the Whole Ocean in One Sip",
+ "hook": "He Swallowed The Ocean",
+ "one_liner": "A tiny sage emptied the sea",
+ "hashtags": [
+  "#agastya",
+  "#indra",
+  "#kaleya",
+  "#mahabharata",
+  "#hindumythology",
+  "#sageagastya",
+  "#ocean",
+  "#devas",
+  "#asuras",
+  "#hindustories",
+  "#mythology"
+ ],
+ "summary": "Demons hide beneath the ocean where no god can reach them, so Indra seeks Sage Agastya. In one calm sip, Agastya empties the sea and exposes evil to defeat.",
+ "cast": {
+  "Agastya": "Warm brown skin, small elderly frame, white hair in topknot, long white beard, saffron robes with cream sash, wooden staff and kamandalu water pot in hands",
+  "Indra": "Warm golden skin, tall muscular build, dark hair under ornate gold crown, coral, cream royal garments with gold armlets",
+  "Kaleya Demons": "Deep plum skin, fierce muscular bodies, wild black hair, dark plum and burnt orange garments, gold earrings, carrying curved swords and heavy iron spears together"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "The Ocean Hides Them",
+   "narration": "Why would a tiny sage swallow the entire ocean? Gods stand helpless... Demons hide beneath endless waves... No weapon can reach them there.",
+   "tone": "wonder",
+   "bg": "Vast ocean shore at dawn, towering dark teal waves under a deep plum sky, low saffron sun on the horizon, wet black rocks, white foam, heavy mist, grand empty seascape with deep shadow",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.5,
+    0.28
+   ],
+   "layers": [
+    {
+     "id": "indra_helpless",
+     "cast": [
+      "Indra"
+     ],
+     "prompt": "One full-body figure standing in profile on wet rock, shoulders lowered, thunderbolt hanging unused, grave helpless expression, staring toward towering waves, coral garments windblown",
+     "w": 0.35,
+     "x": 0.32,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "demons_in_waves",
+     "cast": [
+      "Kaleya Demons"
+     ],
+     "prompt": "One tight group of fierce demons half-hidden among waves, clutching swords and spears, cold defiant expressions, bodies turned sideways, plum garments soaked and clinging",
+     "w": 0.42,
+     "x": 0.72,
+     "y": 0.62,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Indra Begs Agastya",
+   "narration": "Indra kneels before Agastya... He begs for help against the Kaleyas. They strike heaven, then vanish into deep water. Only the ocean protects them.",
+   "tone": "tense",
+   "bg": "Quiet forest hermitage at dusk, ancient stone steps, small fire pit with low flames, tall dark trees, deep indigo shadow, warm coral firelight on earthen walls, empty woven mats and clay pots",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "agastya_listening",
+     "cast": [
+      "Agastya"
+     ],
+     "prompt": "One full-body elderly sage seated in profile, staff resting beside him, hands folded calmly, grave attentive expression, saffron robes draped over crossed legs, listening intently",
+     "w": 0.55,
+     "x": 0.38,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "indra_kneeling",
+     "cast": [
+      "Indra"
+     ],
+     "prompt": "One full-body figure kneeling with head bowed, palms pressed together in plea, thunderbolt laid aside, weary resolute expression, gold crown catching warm firelight",
+     "w": 0.5,
+     "x": 0.7,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "One Impossible Sip",
+   "narration": "Agastya walks calmly to the shore. He cups his hands... He bends low. In one sip, the vast ocean begins to disappear.",
+   "tone": "wonder",
+   "bg": "Empty shoreline under a vast twilight sky, immense curling teal wave frozen above dark sand, low burnt orange sun, scattered shells and wet stones, deep plum shadows stretching across the beach",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.78,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "agastya_drinking",
+     "cast": [
+      "Agastya"
+     ],
+     "prompt": "One full-body small sage bending deeply toward water, cupped hands raised to lips, eyes closed in calm concentration, saffron robes pulled by wind, staff planted in sand",
+     "w": 0.68,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Demons Stand Exposed",
+   "narration": "Waves shrink. Wet sand stretches to the horizon. The hidden demons stand exposed, stunned and trembling. Indra raises his thunderbolt at last.",
+   "tone": "tense",
+   "bg": "Drained ocean floor at midday, endless cracked wet sand to a far horizon, stranded dark rocks and broken shells, harsh pale sun, deep teal pools shrinking in shadowed hollows, empty vast basin",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.22
+   ],
+   "layers": [
+    {
+     "id": "demons_exposed",
+     "cast": [
+      "Kaleya Demons"
+     ],
+     "prompt": "One tight group of demons standing exposed on wet sand, weapons lowered, stunned fearful expressions, bodies recoiling backward together, plum garments dripping, looking upward",
+     "w": 0.45,
+     "x": 0.35,
+     "y": 0.72,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "indra_arriving",
+     "cast": [
+      "Indra"
+     ],
+     "prompt": "One full-body figure descending through air with thunderbolt raised high, fierce resolute expression, coral garments streaming behind him, other arm extended toward exposed demons below",
+     "w": 0.4,
+     "x": 0.72,
+     "y": 0.55,
+     "motion": "drift",
+     "from": [
+      1.15,
+      0.38
+     ],
+     "to": [
+      0.72,
+      0.55
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Empty What Protects Evil",
+   "narration": "The gods win because one sage removes the hiding place. Sometimes victory needs no greater weapon... only the courage to empty what protects evil.",
+   "tone": "triumph",
+   "bg": "Calm empty shoreline at golden dawn, thin sheet of returning water over smooth sand, soft saffron light on distant rocks, vast clear plum and peach sky, quiet horizon, deep gentle shadow",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.5,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "agastya_calm",
+     "cast": [
+      "Agastya"
+     ],
+     "prompt": "One full-body elderly sage walking away in profile, staff in hand, kamandalu at his side, calm weary expression, saffron robes moving slowly, head held steady",
+     "w": 0.6,
+     "x": 0.42,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "indra_grateful",
+     "cast": [
+      "Indra"
+     ],
+     "prompt": "One full-body figure standing behind with palms joined, thunderbolt lowered, awed grateful expression, head bowed toward the sage, coral and cream garments still",
+     "w": 0.38,
+     "x": 0.74,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Agastya Drank the Whole Ocean in One Sip"
+}

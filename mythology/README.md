@@ -4,6 +4,7 @@ Newest first. 2D animated cutout retellings (Meta AI plan + paintings, ffmpeg ri
 
 | Date | Title | Story | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-21 | **Why Agastya Drank the Whole Ocean in One Sip** | Why Agastya Drank the Whole Ocean in One Sip | 0:46 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-agastya-drank-the-whole-ocean-in-one-sip-27/final.mp4) (25 MB) | [#27](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50718647062) |
 | 2026-12-20 | **Why Lakshmana Never Slept for Fourteen Years** | Why Lakshmana never slept for fourteen years | 0:48 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-lakshmana-never-slept-for-fourteen-years-24/final.mp4) (28 MB) | [#24](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50602606111) |
 | 2026-12-19 | **Why Annapurna Made Shiva Beg Her for Food** | Why Annapurna Made Shiva Beg Her for Food | 0:49 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-annapurna-made-shiva-beg-her-for-food-21/final.mp4) (28 MB) | [#21](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50457818520) |
 | 2026-12-18 | **Why Indra Hid Inside a Lotus Stem** | Why Indra Hid Inside a Lotus Stem for a Thousand Years | 0:44 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-indra-hid-inside-a-lotus-stem-for-a-thousand-y-18/final.mp4) (23 MB) | [#18](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50272456025) |
