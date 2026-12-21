@@ -1,0 +1,924 @@
+{
+ "fps": 30,
+ "duration": 58.87,
+ "total_frames": 1766,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Indra brings a glowing golden chariot",
+   "t0": 0.15,
+   "t1": 2.106,
+   "f0": 4,
+   "f1": 63,
+   "words": [
+    {
+     "w": "Indra",
+     "f": 4
+    },
+    {
+     "w": "brings",
+     "f": 14
+    },
+    {
+     "w": "a",
+     "f": 25
+    },
+    {
+     "w": "glowing",
+     "f": 27
+    },
+    {
+     "w": "golden",
+     "f": 39
+    },
+    {
+     "w": "chariot",
+     "f": 50
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "for the last Pandava king.",
+   "t0": 2.106,
+   "t1": 3.39,
+   "f0": 63,
+   "f1": 102,
+   "words": [
+    {
+     "w": "for",
+     "f": 63
+    },
+    {
+     "w": "the",
+     "f": 69
+    },
+    {
+     "w": "last",
+     "f": 74
+    },
+    {
+     "w": "Pandava",
+     "f": 82
+    },
+    {
+     "w": "king.",
+     "f": 94
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Yudhishthira points down and firmly refuses to step inside.",
+   "t0": 3.84,
+   "t1": 7.22,
+   "f0": 115,
+   "f1": 217,
+   "words": [
+    {
+     "w": "Yudhishthira",
+     "f": 115
+    },
+    {
+     "w": "points",
+     "f": 140
+    },
+    {
+     "w": "down",
+     "f": 152
+    },
+    {
+     "w": "and",
+     "f": 160
+    },
+    {
+     "w": "firmly",
+     "f": 166
+    },
+    {
+     "w": "refuses",
+     "f": 178
+    },
+    {
+     "w": "to",
+     "f": 192
+    },
+    {
+     "w": "step",
+     "f": 196
+    },
+    {
+     "w": "inside.",
+     "f": 204
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "A stray dog has followed him through",
+   "t0": 8.12,
+   "t1": 9.79,
+   "f0": 244,
+   "f1": 294,
+   "words": [
+    {
+     "w": "A",
+     "f": 244
+    },
+    {
+     "w": "stray",
+     "f": 245
+    },
+    {
+     "w": "dog",
+     "f": 254
+    },
+    {
+     "w": "has",
+     "f": 259
+    },
+    {
+     "w": "followed",
+     "f": 264
+    },
+    {
+     "w": "him",
+     "f": 277
+    },
+    {
+     "w": "through",
+     "f": 282
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "the freezing mountain snow.",
+   "t0": 9.79,
+   "t1": 11.07,
+   "f0": 294,
+   "f1": 332,
+   "words": [
+    {
+     "w": "the",
+     "f": 294
+    },
+    {
+     "w": "freezing",
+     "f": 299
+    },
+    {
+     "w": "mountain",
+     "f": 312
+    },
+    {
+     "w": "snow.",
+     "f": 325
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "The king vows",
+   "t0": 11.52,
+   "t1": 12.165,
+   "f0": 346,
+   "f1": 365,
+   "words": [
+    {
+     "w": "The",
+     "f": 346
+    },
+    {
+     "w": "king",
+     "f": 351
+    },
+    {
+     "w": "vows",
+     "f": 358
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "to leave heaven rather than abandon this beast.",
+   "t0": 12.165,
+   "t1": 14.45,
+   "f0": 365,
+   "f1": 434,
+   "words": [
+    {
+     "w": "to",
+     "f": 365
+    },
+    {
+     "w": "leave",
+     "f": 368
+    },
+    {
+     "w": "heaven",
+     "f": 377
+    },
+    {
+     "w": "rather",
+     "f": 388
+    },
+    {
+     "w": "than",
+     "f": 398
+    },
+    {
+     "w": "abandon",
+     "f": 405
+    },
+    {
+     "w": "this",
+     "f": 418
+    },
+    {
+     "w": "beast.",
+     "f": 425
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "Indra warns that animals hold no place",
+   "t0": 15.35,
+   "t1": 17.308,
+   "f0": 460,
+   "f1": 519,
+   "words": [
+    {
+     "w": "Indra",
+     "f": 460
+    },
+    {
+     "w": "warns",
+     "f": 470
+    },
+    {
+     "w": "that",
+     "f": 479
+    },
+    {
+     "w": "animals",
+     "f": 486
+    },
+    {
+     "w": "hold",
+     "f": 499
+    },
+    {
+     "w": "no",
+     "f": 506
+    },
+    {
+     "w": "place",
+     "f": 510
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "in the celestial realm.",
+   "t0": 17.308,
+   "t1": 18.47,
+   "f0": 519,
+   "f1": 554,
+   "words": [
+    {
+     "w": "in",
+     "f": 519
+    },
+    {
+     "w": "the",
+     "f": 523
+    },
+    {
+     "w": "celestial",
+     "f": 528
+    },
+    {
+     "w": "realm.",
+     "f": 545
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "He urges the monarch",
+   "t0": 18.92,
+   "t1": 19.911,
+   "f0": 568,
+   "f1": 597,
+   "words": [
+    {
+     "w": "He",
+     "f": 568
+    },
+    {
+     "w": "urges",
+     "f": 571
+    },
+    {
+     "w": "the",
+     "f": 580
+    },
+    {
+     "w": "monarch",
+     "f": 585
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "to abandon the wretched creature right now.",
+   "t0": 19.911,
+   "t1": 22.01,
+   "f0": 597,
+   "f1": 660,
+   "words": [
+    {
+     "w": "to",
+     "f": 597
+    },
+    {
+     "w": "abandon",
+     "f": 601
+    },
+    {
+     "w": "the",
+     "f": 613
+    },
+    {
+     "w": "wretched",
+     "f": 618
+    },
+    {
+     "w": "creature",
+     "f": 632
+    },
+    {
+     "w": "right",
+     "f": 646
+    },
+    {
+     "w": "now.",
+     "f": 655
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "Yudhishthira explains that forsaking",
+   "t0": 22.91,
+   "t1": 24.844,
+   "f0": 687,
+   "f1": 745,
+   "words": [
+    {
+     "w": "Yudhishthira",
+     "f": 687
+    },
+    {
+     "w": "explains",
+     "f": 708
+    },
+    {
+     "w": "that",
+     "f": 722
+    },
+    {
+     "w": "forsaking",
+     "f": 730
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "a devoted friend brings ultimate ruin.",
+   "t0": 24.844,
+   "t1": 26.72,
+   "f0": 745,
+   "f1": 802,
+   "words": [
+    {
+     "w": "a",
+     "f": 745
+    },
+    {
+     "w": "devoted",
+     "f": 747
+    },
+    {
+     "w": "friend",
+     "f": 759
+    },
+    {
+     "w": "brings",
+     "f": 770
+    },
+    {
+     "w": "ultimate",
+     "f": 780
+    },
+    {
+     "w": "ruin.",
+     "f": 795
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "No righteous soul turns away",
+   "t0": 27.17,
+   "t1": 28.539,
+   "f0": 815,
+   "f1": 856,
+   "words": [
+    {
+     "w": "No",
+     "f": 815
+    },
+    {
+     "w": "righteous",
+     "f": 819
+    },
+    {
+     "w": "soul",
+     "f": 834
+    },
+    {
+     "w": "turns",
+     "f": 841
+    },
+    {
+     "w": "away",
+     "f": 849
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 7,
+   "text": "someone who seeks their protection.",
+   "t0": 28.539,
+   "t1": 30.25,
+   "f0": 856,
+   "f1": 908,
+   "words": [
+    {
+     "w": "someone",
+     "f": 856
+    },
+    {
+     "w": "who",
+     "f": 868
+    },
+    {
+     "w": "seeks",
+     "f": 873
+    },
+    {
+     "w": "their",
+     "f": 882
+    },
+    {
+     "w": "protection.",
+     "f": 890
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 8,
+   "text": "The king stands firm against",
+   "t0": 31.15,
+   "t1": 32.631,
+   "f0": 934,
+   "f1": 979,
+   "words": [
+    {
+     "w": "The",
+     "f": 934
+    },
+    {
+     "w": "king",
+     "f": 940
+    },
+    {
+     "w": "stands",
+     "f": 947
+    },
+    {
+     "w": "firm",
+     "f": 959
+    },
+    {
+     "w": "against",
+     "f": 966
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 8,
+   "text": "the mighty ruler of the gods.",
+   "t0": 32.631,
+   "t1": 34.05,
+   "f0": 979,
+   "f1": 1021,
+   "words": [
+    {
+     "w": "the",
+     "f": 979
+    },
+    {
+     "w": "mighty",
+     "f": 984
+    },
+    {
+     "w": "ruler",
+     "f": 996
+    },
+    {
+     "w": "of",
+     "f": 1005
+    },
+    {
+     "w": "the",
+     "f": 1009
+    },
+    {
+     "w": "gods.",
+     "f": 1014
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 9,
+   "text": "He chooses eternal exile over",
+   "t0": 34.5,
+   "t1": 36.245,
+   "f0": 1035,
+   "f1": 1087,
+   "words": [
+    {
+     "w": "He",
+     "f": 1035
+    },
+    {
+     "w": "chooses",
+     "f": 1039
+    },
+    {
+     "w": "eternal",
+     "f": 1054
+    },
+    {
+     "w": "exile",
+     "f": 1068
+    },
+    {
+     "w": "over",
+     "f": 1079
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 9,
+   "text": "a betrayal of simple trust.",
+   "t0": 36.245,
+   "t1": 37.78,
+   "f0": 1087,
+   "f1": 1133,
+   "words": [
+    {
+     "w": "a",
+     "f": 1087
+    },
+    {
+     "w": "betrayal",
+     "f": 1089
+    },
+    {
+     "w": "of",
+     "f": 1106
+    },
+    {
+     "w": "simple",
+     "f": 1110
+    },
+    {
+     "w": "trust.",
+     "f": 1123
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 10,
+   "text": "Suddenly the thin stray dog sheds",
+   "t0": 38.68,
+   "t1": 40.514,
+   "f0": 1160,
+   "f1": 1215,
+   "words": [
+    {
+     "w": "Suddenly",
+     "f": 1160
+    },
+    {
+     "w": "the",
+     "f": 1176
+    },
+    {
+     "w": "thin",
+     "f": 1182
+    },
+    {
+     "w": "stray",
+     "f": 1190
+    },
+    {
+     "w": "dog",
+     "f": 1200
+    },
+    {
+     "w": "sheds",
+     "f": 1206
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 10,
+   "text": "its ordinary mortal form.",
+   "t0": 40.514,
+   "t1": 41.89,
+   "f0": 1215,
+   "f1": 1257,
+   "words": [
+    {
+     "w": "its",
+     "f": 1215
+    },
+    {
+     "w": "ordinary",
+     "f": 1221
+    },
+    {
+     "w": "mortal",
+     "f": 1237
+    },
+    {
+     "w": "form.",
+     "f": 1249
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 11,
+   "text": "Lord Dharma stands tall in",
+   "t0": 42.34,
+   "t1": 43.684,
+   "f0": 1270,
+   "f1": 1311,
+   "words": [
+    {
+     "w": "Lord",
+     "f": 1270
+    },
+    {
+     "w": "Dharma",
+     "f": 1278
+    },
+    {
+     "w": "stands",
+     "f": 1289
+    },
+    {
+     "w": "tall",
+     "f": 1300
+    },
+    {
+     "w": "in",
+     "f": 1307
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 11,
+   "text": "its place with radiant light.",
+   "t0": 43.684,
+   "t1": 45.15,
+   "f0": 1311,
+   "f1": 1354,
+   "words": [
+    {
+     "w": "its",
+     "f": 1311
+    },
+    {
+     "w": "place",
+     "f": 1316
+    },
+    {
+     "w": "with",
+     "f": 1325
+    },
+    {
+     "w": "radiant",
+     "f": 1333
+    },
+    {
+     "w": "light.",
+     "f": 1345
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 12,
+   "text": "The god of justice smiles",
+   "t0": 46.05,
+   "t1": 47.483,
+   "f0": 1382,
+   "f1": 1425,
+   "words": [
+    {
+     "w": "The",
+     "f": 1382
+    },
+    {
+     "w": "god",
+     "f": 1388
+    },
+    {
+     "w": "of",
+     "f": 1394
+    },
+    {
+     "w": "justice",
+     "f": 1398
+    },
+    {
+     "w": "smiles",
+     "f": 1412
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 12,
+   "text": "at his son's absolute devotion.",
+   "t0": 47.483,
+   "t1": 49.19,
+   "f0": 1425,
+   "f1": 1476,
+   "words": [
+    {
+     "w": "at",
+     "f": 1425
+    },
+    {
+     "w": "his",
+     "f": 1429
+    },
+    {
+     "w": "son's",
+     "f": 1435
+    },
+    {
+     "w": "absolute",
+     "f": 1443
+    },
+    {
+     "w": "devotion.",
+     "f": 1459
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 13,
+   "text": "Yudhishthira passes the final test",
+   "t0": 49.64,
+   "t1": 51.578,
+   "f0": 1489,
+   "f1": 1547,
+   "words": [
+    {
+     "w": "Yudhishthira",
+     "f": 1489
+    },
+    {
+     "w": "passes",
+     "f": 1512
+    },
+    {
+     "w": "the",
+     "f": 1524
+    },
+    {
+     "w": "final",
+     "f": 1530
+    },
+    {
+     "w": "test",
+     "f": 1540
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 13,
+   "text": "of virtue without a flaw.",
+   "t0": 51.578,
+   "t1": 52.87,
+   "f0": 1547,
+   "f1": 1586,
+   "words": [
+    {
+     "w": "of",
+     "f": 1547
+    },
+    {
+     "w": "virtue",
+     "f": 1551
+    },
+    {
+     "w": "without",
+     "f": 1563
+    },
+    {
+     "w": "a",
+     "f": 1576
+    },
+    {
+     "w": "flaw.",
+     "f": 1578
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "line": 14,
+   "text": "Subscribe for a new story every day.",
+   "t0": 53.77,
+   "t1": 55.87,
+   "f0": 1613,
+   "f1": 1676,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1613
+    },
+    {
+     "w": "for",
+     "f": 1633
+    },
+    {
+     "w": "a",
+     "f": 1639
+    },
+    {
+     "w": "new",
+     "f": 1641
+    },
+    {
+     "w": "story",
+     "f": 1648
+    },
+    {
+     "w": "every",
+     "f": 1659
+    },
+    {
+     "w": "day.",
+     "f": 1670
+    }
+   ]
+  }
+ ],
+ "card": "Refusing heaven for a dog"
+}
