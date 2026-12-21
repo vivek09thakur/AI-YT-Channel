@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-21 | physics | **Why Does a Curveball Curve Sideways?** | 1:12 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-curveball-curves-sideways-in-the-a-42/reel.mp4) (8 MB) | [#42](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50708447185) |
 | 2026-12-20 | technology | **How Do Noise-Canceling Headphones Erase Sound Waves?** | 1:23 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/how-noise-cancelling-headphones-erase-so-39/reel.mp4) (8 MB) | [#39](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50608307291) |
 | 2026-12-20 | pokemon | **Why Does Ditto Always Keep Its Face?** | 1:11 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-ditto-always-keeps-its-face-when-tra-37/reel.mp4) (5 MB) | [#37](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50568363348) |
 | 2026-12-19 | physics | **Why Do Moving Bikes Stay Upright?** | 1:09 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-you-can-balance-on-a-moving-bicycle-33/reel.mp4) (7 MB) | [#33](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50471464016) |
