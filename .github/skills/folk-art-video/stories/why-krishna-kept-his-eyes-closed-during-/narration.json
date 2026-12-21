@@ -1,0 +1,49 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 36.09,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Krishna watched the war with closed eyes.",
+   "t0": 0.15,
+   "t1": 2.54,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "He swore an absolute oath to carry no weapon into the deadliest battle of the age.",
+   "t0": 3.44,
+   "t1": 7.87,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "Arjuna stares in mounting terror as millions clash around their completely silent, motionless golden chariot.",
+   "t0": 8.77,
+   "t1": 14.73,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "Every thunderous strike of the enemy army threatens to shatter the fragile balance of the entire cosmos.",
+   "t0": 15.63,
+   "t1": 21.03,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "Only an unbreakable divine promise holds back his terrible cosmic wrath, while absolute stillness decides every single mortal fate on the field.",
+   "t0": 21.93,
+   "t1": 29.93,
+   "para": true
+  },
+  {
+   "i": 5,
+   "text": "Subscribe for a new story every day.",
+   "t0": 30.83,
+   "t1": 33.09,
+   "para": true
+  }
+ ]
+}
