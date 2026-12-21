@@ -270,7 +270,7 @@ def main():
     ap.add_argument('--theme', default='', help='steer the pick toward a tradition or a subject, e.g. "Ramayana" or "Hanuman"')
     ap.add_argument('--notes', default='')
     ap.add_argument('--feedback', default='', help='audience-notes file from the Maintain workflow (notes/story.md)')
-    ap.add_argument('--attempts', type=int, default=6)
+    ap.add_argument('--attempts', type=int, default=8)   # the first two often go on length and sentences, the next on the reader's objections
     a = ap.parse_args()
 
     used = load_used(a.used, a.told)
