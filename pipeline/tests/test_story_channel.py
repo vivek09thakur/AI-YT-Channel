@@ -235,13 +235,17 @@ class OpeningNeverCostsTheVideo(unittest.TestCase):
         (kit / 'example' / 'story_ramayan.py').write_text('# example\n', encoding='utf-8')
         (tmp / 'narration.json').write_text(json.dumps({'voice': 'v', 'duration': 11.0}), encoding='utf-8')
         (tmp / 'phrases.json').write_text(json.dumps({'total_frames': 330, 'duration': 11.0, 'phrases': [{'i': 0, 'f0': 4, 'f1': 60, 'text': 'x'}]}), encoding='utf-8')
-        replies = iter(range(1, 10)); checks = iter(results)
+        replies = iter(range(1, 10)); checks = iter(results); self.asked = []
         keep = gf.call_with_fallback, gf.check_story.check, sys.argv
         self.addCleanup(lambda: (setattr(gf, 'call_with_fallback', keep[0]), setattr(gf.check_story, 'check', keep[1]), setattr(sys, 'argv', keep[2])))
-        gf.call_with_fallback = lambda *a, **k: ('=== FILE: meta.json ===\n{"title": "T", "description": "D"}\n=== FILE: story.py ===\n# attempt %d\n' % next(replies), {}, 'p', 'm')
+
+        def llm(provider, model, system, messages, max_tokens):
+            self.asked.append(messages[-1]['content'])
+            return '=== FILE: meta.json ===\n{"title": "T", "description": "D"}\n=== FILE: story.py ===\n# attempt %d\n' % next(replies), {}, 'p', 'm'
+        gf.call_with_fallback = llm
         gf.check_story.check = lambda *a, **k: next(checks)
         sys.argv = ['generate_folk.py', '--topic', 'T', '--narration', str(tmp / 'narration.json'), '--phrases', str(tmp / 'phrases.json'),
-                    '--kit', str(kit), '--slug', 's', '--attempts', '3']
+                    '--kit', str(kit), '--slug', 's', '--attempts', '3']   # the workflow's default is 4
         with contextlib.redirect_stdout(io.StringIO()):
             gf.main()
         return (kit / 'stories' / 's' / 'story.py').read_text(encoding='utf-8'), json.loads((kit / 'stories' / 's' / 'meta.json').read_text(encoding='utf-8'))
@@ -253,6 +257,17 @@ class OpeningNeverCostsTheVideo(unittest.TestCase):
         story, meta = self.run_generator([slow, broken, broken, ok])
         self.assertEqual(story, '# attempt 1\n')
         self.assertEqual(meta['title'], 'T')
+
+    def test_opening_is_only_raised_once_the_story_renders(self):
+        both = {'problems': ["unknown outfit 'shani'", '[shorts] hold still'], 'warnings': [], 'pacing': ['[shorts] hold still'], 'frames': 9}
+        slow = {'problems': ['[shorts] hold still'], 'warnings': [], 'pacing': ['[shorts] hold still'], 'frames': 9}
+        fine = {'problems': [], 'warnings': [], 'pacing': [], 'frames': 9}
+        story, _ = self.run_generator([both, slow, fine])
+        self.assertEqual(story, '# attempt 3\n')
+        self.assertIn("unknown outfit 'shani'", self.asked[1])
+        self.assertNotIn('hold still', self.asked[1])                 # a broken story hears about what broke it, nothing else
+        self.assertIn('hold still', self.asked[2])
+        self.assertIn('keep every other shot', self.asked[2])
 
     def test_a_broken_story_still_stops_the_run(self):
         broken = {'problems': ['render_frame raised'], 'warnings': [], 'pacing': [], 'frames': 9}

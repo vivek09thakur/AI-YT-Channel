@@ -75,7 +75,7 @@ many viewers stay. Judge the change on **% watched** and on **views per Short ov
    its viewers into subscribers, and a spoken ask is the one lever a Short has for that.
 1. `tts.py --lead-in 0.15` narration (the first word at 0.15 s) -> `phrases.py` splits it into <= 9-word phrases with frame timings -> `work/phrases.json`
 2. `generate_folk.py` sends `prompt/CONTRACT_FOLK.md` + the example + the phrase brief to the LLM, parses `story.py`/`meta.json`,
-   runs `check_story.py` and feeds the problems back (3 attempts, provider fallback via `generate_story.call_with_fallback`).
+   runs `check_story.py` and feeds the problems back (4 attempts, provider fallback via `generate_story.call_with_fallback`).
    The contract asks for 8 to 11 shots, none longer than 6 seconds, and a cast that stands together so the fill can
    zoom in on it. Its section "The first 10 seconds" asks for a first frame that already shows the hook complete (the
    main character alone and in the act, the pop title on frame 0), shots that alternate one figure and a group, four
@@ -89,10 +89,10 @@ many viewers stay. Judge the change on **% watched** and on **views per Short ov
    `engine/folk2d/cast.py` (`CANON`, `STRICT`, `SATISFIES`).
    **The opening rules** (portrait pass, first 10 seconds): a title on frame 0; four shots starting inside them; no
    stretch longer than 3 seconds in which nothing about the figures changes (a cut, a pose / expression / prop, a
-   figure entering, leaving or moving; a title, sparks or the camera alone do not count). They are sent back to the
-   LLM like every other problem, but they never cost the day's video: a story that only misses these is kept, and it
-   goes out, with a `Story opening` warning on the run, when the attempts run out or a later attempt breaks something
-   else. `check_story.py --soft-pacing` reports them as warnings.
+   figure entering, leaving or moving; a title, sparks or the camera alone do not count). They never cost the day's
+   video: while a story has real problems the LLM hears about those alone, the opening rules are sent back only once
+   a story renders, that story is kept, and it goes out, with a `Story opening` warning on the run, when the attempts
+   run out or the livelier version breaks something. `check_story.py --soft-pacing` reports them as warnings.
 4. `render_folk.py --aspect shorts` (the workflow; `landscape` works locally): all frames on all cores -> stems -> mix -> `-14 LUFS` -> H.264 mp4 -> QA.
    **Portrait fill** (`engine/folk2d/fit.py`): the stories compose with the figures at about a third of the frame height.
    Before a shot is drawn its frames run once in a dry pass that draws nothing and records where every main-plane

@@ -244,7 +244,10 @@ POSES = {
 POSE_ALIASES = {"idle": "stand", "standing": "stand", "pray": "namaste", "praying": "namaste", "greet": "namaste", "offer": "give", "pointing": "point", "arms_up": "raise",
                 "cheer": "raise", "victory": "raise", "angry": "hips", "proud": "hips", "attack": "strike", "thinking": "think", "beg": "plead", "blessing": "bless",
                 "walking": "walk", "running": "run", "kneeling": "kneel", "sitting": "sit", "throne": "sit", "seated": "sit", "lotus": "meditate", "dhyana": "meditate", "yoga": "meditate", "tapas": "meditate", "penance": "meditate",
-                "archer": "aim", "shoot": "aim", "weep": "cry", "sad": "cry", "flying": "fly", "leap": "fly", "jump": "fly", "carry": "cradle", "cradling": "cradle"}
+                "archer": "aim", "shoot": "aim", "weep": "cry", "sad": "cry", "flying": "fly", "leap": "fly", "jump": "fly", "carry": "cradle", "cradling": "cradle",
+                # expression names given as a pose (the two lists sit side by side in the contract): the pose that wears that expression
+                "shock": "shout", "shocked": "shout", "surprise": "shout", "surprised": "shout", "scared": "shout", "fear": "shout", "terror": "shout", "scream": "shout",
+                "stern": "hips", "smile": "stand", "neutral": "stand", "closed": "stand", "calm": "stand"}
 def pose_name(name):
     if not isinstance(name, str): return "stand"
     k = name.strip().lower(); k = POSE_ALIASES.get(k, k)

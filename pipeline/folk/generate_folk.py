@@ -4,8 +4,10 @@
 
 Asks the LLM for story.py (+ meta.json) following prompt/CONTRACT_FOLK.md, validates it with folk/check_story.py and feeds the
 problems back until it passes. The opening rules (check_story's "pacing": a title on frame 0, four shots and no frozen
-figures in the first 10 s) are sent back like any other problem, but they never cost the video: a story that only
-misses those is kept, and it goes out when the attempts run out or a later attempt breaks something else. Writes <kit>/stories/<slug>/{story.py, meta.json, phrases.json, narration.json, sheet.jpg, tokens.json}.
+figures in the first 10 s) never cost the video: they are only sent back once a story renders, that story is kept, and
+it goes out when the attempts run out or the livelier version breaks something. While a story has real problems the
+model hears about those alone (the scene code is usually written by a small fallback model, and asked to fix the
+opening and an unknown outfit at once it broke a third thing). Writes <kit>/stories/<slug>/{story.py, meta.json, phrases.json, narration.json, sheet.jpg, tokens.json}.
 Exit 1 only when the model could not produce a passing story (or no LLM could answer)."""
 import argparse, json, shutil, sys
 from pathlib import Path
@@ -47,7 +49,7 @@ def main():
     ap.add_argument('--topic', required=True); ap.add_argument('--narration', required=True); ap.add_argument('--phrases', required=True)
     ap.add_argument('--kit', required=True); ap.add_argument('--slug', required=True)
     ap.add_argument('--provider', default='gemini', choices=list(DEFAULT_MODEL)); ap.add_argument('--model', default='')
-    ap.add_argument('--notes', default=''); ap.add_argument('--attempts', type=int, default=3); ap.add_argument('--step', type=int, default=15)
+    ap.add_argument('--notes', default=''); ap.add_argument('--attempts', type=int, default=4); ap.add_argument('--step', type=int, default=15)
     a = ap.parse_args()
     model = a.model or DEFAULT_MODEL[a.provider]
     kit = Path(a.kit).resolve(); narr = json.loads(read(a.narration)); ph = json.loads(read(a.phrases))
@@ -94,14 +96,18 @@ def main():
                 print('    warning: ' + '; '.join(meta_errs) + ' -> using topic as title/description', flush=True)
                 meta = {**(meta or {}), 'title': str((meta or {}).get('title') or a.topic), 'description': str((meta or {}).get('description') or a.topic)}
                 meta_errs = []
-            errs += res['problems'] + meta_errs
+            errs += (hard + meta_errs) if hard else pacing
             if not hard:
                 if not pacing or attempt == a.attempts:
                     return finish(files['story.py'], meta, used_provider, used_model, attempt, pacing, res)
                 kept = (files['story.py'], meta, used_provider, used_model, attempt, pacing)
-        print('    problems:\n' + '\n'.join(f'      {e[:600]}' for e in errs), flush=True)
+        only_opening = bool(errs) and kept is not None and kept[4] == attempt
+        print(('    the story renders; its opening can be livelier:\n' if only_opening else '    problems:\n') + '\n'.join(f'      {e[:600]}' for e in errs), flush=True)
+        ask = ('The story renders and is valid. Only its first 10 seconds need work. Change only shot 1 to shot 4 for the points below and keep every other shot, '
+               'every name and every phrase substring exactly as it is; use only poses, expressions and props from the lists in the contract. '
+               if only_opening else 'The validator reported these problems. Fix them and ')
         messages += [{'role': 'assistant', 'content': text},
-                     {'role': 'user', 'content': 'The validator reported these problems. Fix them and return BOTH files again (meta.json, story.py), each complete inside its own `=== FILE: name ===` block, no prose:\n\n' + '\n'.join(errs)}]
+                     {'role': 'user', 'content': ask + ('Return' if only_opening else 'return') + ' BOTH files again (meta.json, story.py), each complete inside its own `=== FILE: name ===` block, no prose:\n\n' + '\n'.join(errs)}]
     if kept:
         print(f'    attempt {kept[4]} only missed the opening rules and later attempts did not pass: using it', flush=True)
         return finish(*kept)
