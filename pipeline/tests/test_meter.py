@@ -1,5 +1,5 @@
 """pipeline/yt_analytics.py monetization meter: progress toward the Partner Program tiers, pace and days-to-gate maths,
-and the public-counts fallback shape.
+and the public-counts fallback shape; the share of plays that went past the first frame ("Viewed vs swiped away").
 
     .venv\\Scripts\\python -m unittest pipeline.tests.test_meter -v     (from the repository root)
 """
@@ -101,6 +101,33 @@ class Meter(unittest.TestCase):
         self.assertIn('| Subscribers | 35 | 500 (7 %) | 1,000 (4 %) | 1,000 (4 %) |', text)
         self.assertIn('| Shorts views, 90 days | 50,000 | 3.0M (2 %) | 10M (0 %) | 20M (0 %) |', text)
         self.assertIn('33k Shorts views/day', text)
+
+
+class ChoseToView(unittest.TestCase):
+    """engagedViews / views per video, and a report that does not offer engagedViews still returns the other numbers."""
+
+    def setUp(self):
+        self.real = ya.query
+        self.addCleanup(lambda: setattr(ya, 'query', self.real))
+
+    def test_share_of_plays_past_the_first_frame(self):
+        ya.query = lambda token, start, end, **p: [{'video': 'a', 'views': 1000, 'engagedViews': 620}, {'video': 'b', 'views': 0, 'engagedViews': 0}]
+        stats = ya.video_stats('t', '2026-12-01', '2026-12-20', ['a', 'b'])
+        self.assertEqual(ya.chose_to_view(stats['a']['views'], stats['a']['engagedViews']), 62.0)
+        self.assertIsNone(ya.chose_to_view(stats['b']['views'], stats['b']['engagedViews']))
+
+    def test_report_without_the_metric_keeps_the_rest(self):
+        asked = []
+        def query(token, start, end, **p):
+            asked.append(p['metrics'])
+            if 'engagedViews' in p['metrics']:
+                raise ya.ApiError('HTTP 400 INVALID_ARGUMENT: Unknown identifier (engagedViews) given in field parameters.metrics.')
+            return [{'video': 'a', 'views': 1000}]
+        ya.query = query
+        stats = ya.video_stats('t', '2026-12-01', '2026-12-20', ['a'])
+        self.assertEqual(stats['a']['views'], 1000)
+        self.assertEqual(asked, [ya.VIDEO_METRICS + ',engagedViews', ya.VIDEO_METRICS])
+        self.assertIsNone(ya.chose_to_view(1000, stats['a'].get('engagedViews')))
 
 
 if __name__ == '__main__':

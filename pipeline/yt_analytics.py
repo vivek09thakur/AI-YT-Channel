@@ -5,8 +5,10 @@ Reads the same account secrets as the uploads (pipeline/notebooklm/upload_accoun
 yt_get_refresh_token.py carry the yt-analytics.readonly scope) and asks, per channel:
   - YouTube Data API      : the last --videos uploads (title, published, length, public counts)
   - YouTube Analytics API : per video views, watch time, average view duration and % viewed, likes, shares, subscribers
-                            gained; the audience retention curve of each video (where half the viewers are gone, how
-                            many survive the first 3 s); traffic sources (Shorts feed vs browse / suggested / search)
+                            gained; the share of plays that went past the first frame instead of being swiped away
+                            (engagedViews / views, Studio's "Viewed vs swiped away"); the audience retention curve of
+                            each video (where half the viewers are gone, how many survive the first 3 s); traffic
+                            sources (Shorts feed vs browse / suggested / search)
 and writes a Markdown report (stdout + $GITHUB_STEP_SUMMARY) and a JSON file per channel under --out. Standard library
 only. Impressions and click-through rate are Studio-only, the API does not expose them; analytics lag 2-3 days.
 
@@ -28,6 +30,10 @@ import upload_accounts  # noqa: E402
 DATA = 'https://www.googleapis.com/youtube/v3'
 ANALYTICS = 'https://youtubeanalytics.googleapis.com/v2/reports'
 VIDEO_METRICS = 'views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,shares,comments,subscribersGained'
+# a Short's `views` count every time it starts to play in the feed; engagedViews only the plays that went past the first
+# frame. Their ratio is what Studio shows as "Viewed vs swiped away". Asked for on top of VIDEO_METRICS and dropped again
+# when a report does not offer it, so the rest of the numbers never depend on it.
+ENGAGED = 'engagedViews'
 # Studio names for the API's traffic source types (SUBSCRIBER is what Studio calls "Browse features")
 SOURCE_NAMES = {'SHORTS': 'Shorts feed', 'YT_SEARCH': 'YouTube search', 'SUBSCRIBER': 'Browse features', 'RELATED_VIDEO': 'Suggested videos',
                 'NO_LINK_OTHER': 'Direct / unknown', 'EXT_URL': 'External', 'YT_CHANNEL': 'Channel pages', 'NOTIFICATION': 'Notifications',
@@ -130,6 +136,29 @@ def query(token, start, end, **params):
     r = get(ANALYTICS, token, p)
     cols = [c['name'] for c in r.get('columnHeaders', [])]
     return [dict(zip(cols, row)) for row in r.get('rows', [])]
+
+
+def chose_to_view(views, engaged):
+    """Percent of a video's plays that went past the first frame (Studio: "Viewed vs swiped away"), None when unknown."""
+    if engaged is None or not views:
+        return None
+    return round(min(100.0, 100 * engaged / views), 1)
+
+
+def video_stats(token, start, end, ids):
+    """Analytics rows of the given videos keyed by video id, with engagedViews when the report offers that metric."""
+    stats, metrics = {}, f'{VIDEO_METRICS},{ENGAGED}'
+    for k in range(0, len(ids), 200):
+        params = dict(dimensions='video', filters='video==' + ','.join(ids[k:k + 200]), sort='-views', maxResults=200)
+        try:
+            rows = query(token, start, end, metrics=metrics, **params)
+        except ApiError:
+            if metrics == VIDEO_METRICS:
+                raise
+            metrics = VIDEO_METRICS
+            rows = query(token, start, end, metrics=metrics, **params)
+        stats.update({r['video']: r for r in rows})
+    return stats
 
 
 def retention(token, start, end, vid, seconds):
@@ -314,18 +343,15 @@ def analyse(acc, days, max_videos):
     info.update({'account': acc['name'], 'label': acc['label'], 'groups': sorted(acc.get('for') or []), 'start': start, 'end': end,
                  'sources': [], 'daily': [], 'generated': datetime.now(timezone.utc).isoformat(timespec='minutes')})
     for v in videos:
-        v.update({'views': 0, 'minutes': 0, 'avg_view': 0, 'pct_viewed': 0, 'likes': 0, 'shares': 0, 'comments': 0, 'subs': 0, 'retention': None})
+        v.update({'views': 0, 'minutes': 0, 'avg_view': 0, 'pct_viewed': 0, 'likes': 0, 'shares': 0, 'comments': 0, 'subs': 0,
+                  'chose_to_view': None, 'retention': None})
     try:
         info['ypp'], info['ypp_rows'] = ypp_numbers(token, videos, info['subscribers'], first)
     except ApiError as e:
         info['ypp'] = ypp_public(videos, info['subscribers'], first, str(e))
     info['meter'] = meter(info['ypp'])
     try:
-        stats = {}
-        for k in range(0, len(videos), 200):
-            ids = [v['id'] for v in videos[k:k + 200]]
-            for r in query(token, start, end, dimensions='video', metrics=VIDEO_METRICS, filters='video==' + ','.join(ids), sort='-views', maxResults=200):
-                stats[r['video']] = r
+        stats = video_stats(token, start, end, [v['id'] for v in videos])
     except ApiError as e:
         # Analytics API disabled / no access: keep the public counts from the Data API so the report still says something
         info['analytics_error'] = str(e)
@@ -335,7 +361,8 @@ def analyse(acc, days, max_videos):
         v.update({'views': int(r.get('views', 0)), 'minutes': round(float(r.get('estimatedMinutesWatched', 0)), 1),
                   'avg_view': round(float(r.get('averageViewDuration', 0)), 1), 'pct_viewed': round(float(r.get('averageViewPercentage', 0)), 1),
                   'likes': int(r.get('likes', 0)), 'shares': int(r.get('shares', 0)), 'comments': int(r.get('comments', 0)),
-                  'subs': int(r.get('subscribersGained', 0))})
+                  'subs': int(r.get('subscribersGained', 0)),
+                  'chose_to_view': chose_to_view(int(r.get('views', 0)), int(r[ENGAGED]) if r.get(ENGAGED) is not None else None)})
         v['retention'] = retention(token, start, end, v['id'], v['seconds']) if v['views'] >= 20 else None
     sources = query(token, start, end, dimensions='insightTrafficSourceType', metrics='views,estimatedMinutesWatched', sort='-views')
     total = sum(int(s['views']) for s in sources) or 1
@@ -388,6 +415,12 @@ def findings(info):
         med = statistics.median(pct)
         out.append(f'Median {med:.0f} % of a video is watched (average view {mmss(statistics.median(v["avg_view"] for v in vids))}). '
                    + ('Below 50 % is where Shorts stall; aim for 70 %+.' if med < 50 else 'Above 50 %, which is healthy for 60-80 s Shorts.' if med < 70 else 'Strong.'))
+    stay = sorted((v for v in vids if v.get('chose_to_view') is not None and v['views'] >= 50), key=lambda v: v['chose_to_view'])
+    if stay:
+        out.append(f'{statistics.median(v["chose_to_view"] for v in stay):.0f} % of the plays went past the first frame on a typical video, the rest '
+                   'were swiped away (Studio: "Viewed vs swiped away")'
+                   + (f'; from {stay[0]["chose_to_view"]:.0f} % ("{stay[0]["title"][:50]}") to {stay[-1]["chose_to_view"]:.0f} % ("{stay[-1]["title"][:50]}")' if len(stay) > 1 else '')
+                   + '. The first frame decides this number, the rest of the video the % watched.')
     buckets = {}
     for v in vids:
         if v['pct_viewed']:
@@ -423,11 +456,12 @@ def markdown(info):
         return '\n'.join(lines + meter_markdown(info)) + '\n'
     lines += ['', '### Where the views came from', '', '| Source | Views | Share | Watch min |', '|---|---:|---:|---:|']
     lines += [f'| {s["source"]} | {s["views"]} | {s["share"]} % | {s["minutes"]} |' for s in info['sources']] or ['| (no data yet) | | | |']
-    lines += ['', '### Videos', '', '| Published | Video | Length | Views | Avg view | Watched | Likes | Shares | Subs | Still at 3 s | Half gone by |',
-              '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
+    lines += ['', '### Videos', '', '| Published | Video | Length | Views | Chose to view | Avg view | Watched | Likes | Shares | Subs | Still at 3 s | Half gone by |',
+              '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for v in vids:
         r = v.get('retention') or {}
-        lines.append(f'| {v["published"]} | [{v["title"][:60]}](https://youtube.com/shorts/{v["id"]}) | {mmss(v["seconds"])} | {v["views"]} | {mmss(v["avg_view"])} | '
+        stayed = f'{v["chose_to_view"]:.0f} %' if v.get('chose_to_view') is not None else '-'
+        lines.append(f'| {v["published"]} | [{v["title"][:60]}](https://youtube.com/shorts/{v["id"]}) | {mmss(v["seconds"])} | {v["views"]} | {stayed} | {mmss(v["avg_view"])} | '
                      f'{v["pct_viewed"]:.0f} % | {v["likes"]} | {v["shares"]} | {v["subs"]:+d} | '
                      f'{(str(round(100 * r["at3s"])) + " %") if r else "-"} | {mmss(r["half_at"]) if r.get("half_at") is not None else "-"} |')
     return '\n'.join(lines + meter_markdown(info)) + '\n'

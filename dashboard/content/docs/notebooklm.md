@@ -2,7 +2,11 @@
 
 Twice a day (due 7:00 am and 9:00 am IST, tried every 15 to 30 minutes until published, for 2.5 hours after each due time) or by hand, this workflow:
 
-- asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`). Two lanes: science most of the
+- asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`) and at every title on the channel
+  itself (`notes/told-nlm.txt`, written by the Maintain workflow): the index only knows this workflow's shorts, and the
+  channel asked the curveball question on 20 and 21 Dec because the first one came from the fact video. A pick that
+  shares 60 % of its meaningful words with a title on the channel, or is contained in one, is sent back; one that passes
+  is shown to the LLM once more with the question "is this one of these, asked in other words?". Two lanes: science most of the
   time, pop culture at most one short in four (only when the three newest published shorts were all science). Science
   lane: physics and the mechanics of everyday things first (this channel's breakouts, 900-1150 views, are all physics
   "Why ..." shorts), then space and body science; technology and ai at most one in five and never when one of them went
@@ -251,7 +255,7 @@ Change the wording:
 |---|---|
 | Guard | scheduled runs only: skips everything unless a short that is due by now (`DUE_UTC`: 7:00 am / 9:00 am IST, counted per UTC day) is still missing, so the 30-minute slots keep trying until the short is published and do nothing afterwards |
 | Precheck | at least one upload account (YouTube or Instagram) eligible for group `nlm`, otherwise the run cancels itself here, grey **Cancelled** with the reason in the summary (skipped for manual `upload=off` runs); token present and valid, NotebookLM quota (exhausted = same cancel, not a failure), deletes leftover notebooks whose title is a `topics.json` topic (the make job deletes its own notebook even when it fails, so leftovers are rare; one left by a killed run with an LLM topic is listed as KEEP and can be deleted by hand) |
-| Make | topic (LLM, checked against `nlm.json` for repeats; `topics.json` without a key), research, video (daily Video Overview quota reached = run cancels itself, reason in the summary), trim, title/description, optional 9:16 re-frame, thumbnail, captions |
+| Make | topic (LLM, checked against `nlm.json` and the channel's own titles in `notes/told-nlm.txt` for repeats; `topics.json` without a key), research, video (daily Video Overview quota reached = run cancels itself, reason in the summary), trim, title/description, optional 9:16 re-frame, thumbnail, captions |
 | Publish | copies to `videos` branch, updates `nlm.json` |
 | Upload | calls `upload-video.yml` with group `nlm`: detects accounts, one job per account (`instagram / user1` ...); each upload is tried 3 times |
 | Report | on failure opens (or comments on) one issue labelled `pipeline-failure` with the run link; the next good run closes it. Not run for a cancelled run: the expected stops above are not failures |

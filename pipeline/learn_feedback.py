@@ -158,6 +158,8 @@ def rows_for(group, infos, tags, min_age, today):
                    'pipeline': tag.get('pipeline') or 'earlier / manual upload', 'genre': tag.get('genre') or '', 'channel': info.get('channel', '')}
             if not info.get('analytics_error') and v.get('views'):
                 row.update({'pct_viewed': v.get('pct_viewed'), 'avg_view': v.get('avg_view'), 'period_views': v.get('views')})
+                if v.get('chose_to_view') is not None:
+                    row['chose_to_view'] = v['chose_to_view']
                 r = v.get('retention') or {}
                 if isinstance(r, dict):
                     for k in ('still_at_3s', 'half_gone_by', 'steepest_drop'):
@@ -218,6 +220,8 @@ def fmt_row(r):
         s += f", likes {r['like_rate']} %"
     if r.get('pct_viewed') is not None:
         s += f", {r['pct_viewed']} % watched"
+    if r.get('chose_to_view') is not None:
+        s += f", {r['chose_to_view']} % chose to view instead of swiping away"
     return f"- \"{r['title']}\" ({r['published']}): {s}"
 
 

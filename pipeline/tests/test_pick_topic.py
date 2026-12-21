@@ -1,5 +1,5 @@
 """pipeline/notebooklm/pick_topic.py and pipeline/explainer/make_video.py: the fact channel's lane rule (pop culture at
-most one short in four) and the Title Case rule for topics / titles.
+most one short in four), the Title Case rule for topics / titles, and no question asked twice on the channel.
 
     .venv\\Scripts\\python -m unittest pipeline.tests.test_pick_topic -v     (from the repository root)
 """
@@ -72,6 +72,28 @@ class FandomLane(unittest.TestCase):
         text = (ROOT / '.github' / 'workflows' / 'generate-fact-video.yml').read_text(encoding='utf-8')
         self.assertIn("GENRE: ${{ inputs.genre || 'fandom' }}", text)
         self.assertIn('        default: fandom\n', text.replace('\r\n', '\n'), 'the trigger dispatches with defaults')
+
+
+class Repeats(unittest.TestCase):
+    """The channel's own titles (notes/told-nlm.txt) count as published: on 20 and 21 Dec 2026 the fact-video workflow
+    and this one both asked the curveball question, on 18 and 19 Dec the bridge-gaps one."""
+    TOLD = [{'title': 'Why Does a Curveball Curve Sideways?'}, {'title': 'Why Do Bridges Have Gaps in Them?'}]
+
+    def test_question_already_on_the_channel_is_refused(self):
+        for topic in ('Why a Curveball Curves Sideways in the Air', 'Why Bridges Have Gaps Between Their Road Sections'):
+            problems = pt.check({'genre': 'physics', 'topic': topic}, [], '', self.TOLD)
+            self.assertTrue(any('already on the channel' in p for p in problems), (topic, problems))
+        self.assertEqual(pt.check({'genre': 'physics', 'topic': 'Why Ice Floats on Water'}, [], '', self.TOLD), [])
+
+    def test_list_fallback_skips_it_too(self):
+        topics = {'physics': ['Why a curveball curves sideways', 'Why the sky is blue']}
+        for _ in range(10):
+            self.assertEqual(pt.pick_from_list(topics, [], 'physics', self.TOLD)['topic'], 'Why the sky is blue')
+
+    def test_workflow_hands_the_channel_titles_to_the_picker(self):
+        text = (ROOT / '.github' / 'workflows' / 'generate-notebooklm-short.yml').read_text(encoding='utf-8')
+        self.assertIn('/videos/notes/told-nlm.txt" -o told.txt', text)
+        self.assertIn('--used nlm.json --told told.txt', text)
 
 
 class TitleCase(unittest.TestCase):
