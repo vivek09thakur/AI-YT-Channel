@@ -1,0 +1,485 @@
+{
+ "fps": 30,
+ "duration": 35.55,
+ "total_frames": 1066,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Shiva made his loyal sage a sacred bull.",
+   "t0": 0.15,
+   "t1": 2.63,
+   "f0": 4,
+   "f1": 79,
+   "words": [
+    {
+     "w": "Shiva",
+     "f": 4
+    },
+    {
+     "w": "made",
+     "f": 16
+    },
+    {
+     "w": "his",
+     "f": 25
+    },
+    {
+     "w": "loyal",
+     "f": 32
+    },
+    {
+     "w": "sage",
+     "f": 44
+    },
+    {
+     "w": "a",
+     "f": 53
+    },
+    {
+     "w": "sacred",
+     "f": 56
+    },
+    {
+     "w": "bull.",
+     "f": 70
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "Sage Shilada performs intense penance",
+   "t0": 3.08,
+   "t1": 5.28,
+   "f0": 92,
+   "f1": 158,
+   "words": [
+    {
+     "w": "Sage",
+     "f": 92
+    },
+    {
+     "w": "Shilada",
+     "f": 100
+    },
+    {
+     "w": "performs",
+     "f": 114
+    },
+    {
+     "w": "intense",
+     "f": 130
+    },
+    {
+     "w": "penance",
+     "f": 144
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "for an immortal divine child.",
+   "t0": 5.28,
+   "t1": 6.88,
+   "f0": 158,
+   "f1": 206,
+   "words": [
+    {
+     "w": "for",
+     "f": 158
+    },
+    {
+     "w": "an",
+     "f": 164
+    },
+    {
+     "w": "immortal",
+     "f": 168
+    },
+    {
+     "w": "divine",
+     "f": 184
+    },
+    {
+     "w": "child.",
+     "f": 196
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Lord Shiva appears from the sacred flames,",
+   "t0": 7.78,
+   "t1": 10.36,
+   "f0": 233,
+   "f1": 311,
+   "words": [
+    {
+     "w": "Lord",
+     "f": 233
+    },
+    {
+     "w": "Shiva",
+     "f": 242
+    },
+    {
+     "w": "appears",
+     "f": 253
+    },
+    {
+     "w": "from",
+     "f": 269
+    },
+    {
+     "w": "the",
+     "f": 278
+    },
+    {
+     "w": "sacred",
+     "f": 284
+    },
+    {
+     "w": "flames,",
+     "f": 298
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "granting his deep wish.",
+   "t0": 10.36,
+   "t1": 11.76,
+   "f0": 311,
+   "f1": 353,
+   "words": [
+    {
+     "w": "granting",
+     "f": 311
+    },
+    {
+     "w": "his",
+     "f": 328
+    },
+    {
+     "w": "deep",
+     "f": 335
+    },
+    {
+     "w": "wish.",
+     "f": 344
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "The blessed boy grows up destined",
+   "t0": 12.21,
+   "t1": 14.07,
+   "f0": 366,
+   "f1": 422,
+   "words": [
+    {
+     "w": "The",
+     "f": 366
+    },
+    {
+     "w": "blessed",
+     "f": 372
+    },
+    {
+     "w": "boy",
+     "f": 386
+    },
+    {
+     "w": "grows",
+     "f": 392
+    },
+    {
+     "w": "up",
+     "f": 402
+    },
+    {
+     "w": "destined",
+     "f": 406
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "for a very short life.",
+   "t0": 14.07,
+   "t1": 15.2,
+   "f0": 422,
+   "f1": 456,
+   "words": [
+    {
+     "w": "for",
+     "f": 422
+    },
+    {
+     "w": "a",
+     "f": 428
+    },
+    {
+     "w": "very",
+     "f": 430
+    },
+    {
+     "w": "short",
+     "f": 438
+    },
+    {
+     "w": "life.",
+     "f": 448
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "Heartbroken, the father begs",
+   "t0": 16.1,
+   "t1": 17.816,
+   "f0": 483,
+   "f1": 534,
+   "words": [
+    {
+     "w": "Heartbroken,",
+     "f": 483
+    },
+    {
+     "w": "the",
+     "f": 507
+    },
+    {
+     "w": "father",
+     "f": 513
+    },
+    {
+     "w": "begs",
+     "f": 526
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "the cosmic destroyer to save his son.",
+   "t0": 17.816,
+   "t1": 19.96,
+   "f0": 534,
+   "f1": 599,
+   "words": [
+    {
+     "w": "the",
+     "f": 534
+    },
+    {
+     "w": "cosmic",
+     "f": 541
+    },
+    {
+     "w": "destroyer",
+     "f": 554
+    },
+    {
+     "w": "to",
+     "f": 573
+    },
+    {
+     "w": "save",
+     "f": 577
+    },
+    {
+     "w": "his",
+     "f": 586
+    },
+    {
+     "w": "son.",
+     "f": 592
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "Shiva grants eternal life by fusing",
+   "t0": 20.41,
+   "t1": 22.505,
+   "f0": 612,
+   "f1": 675,
+   "words": [
+    {
+     "w": "Shiva",
+     "f": 612
+    },
+    {
+     "w": "grants",
+     "f": 623
+    },
+    {
+     "w": "eternal",
+     "f": 635
+    },
+    {
+     "w": "life",
+     "f": 650
+    },
+    {
+     "w": "by",
+     "f": 658
+    },
+    {
+     "w": "fusing",
+     "f": 663
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "the boy with Nandi's form forever.",
+   "t0": 22.505,
+   "t1": 24.39,
+   "f0": 675,
+   "f1": 732,
+   "words": [
+    {
+     "w": "the",
+     "f": 675
+    },
+    {
+     "w": "boy",
+     "f": 681
+    },
+    {
+     "w": "with",
+     "f": 688
+    },
+    {
+     "w": "Nandi's",
+     "f": 696
+    },
+    {
+     "w": "form",
+     "f": 709
+    },
+    {
+     "w": "forever.",
+     "f": 717
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "True devotion transcends mortal limits",
+   "t0": 25.29,
+   "t1": 27.429,
+   "f0": 759,
+   "f1": 823,
+   "words": [
+    {
+     "w": "True",
+     "f": 759
+    },
+    {
+     "w": "devotion",
+     "f": 766
+    },
+    {
+     "w": "transcends",
+     "f": 781
+    },
+    {
+     "w": "mortal",
+     "f": 800
+    },
+    {
+     "w": "limits",
+     "f": 812
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "to create an eternal divine guardian.",
+   "t0": 27.429,
+   "t1": 29.38,
+   "f0": 823,
+   "f1": 881,
+   "words": [
+    {
+     "w": "to",
+     "f": 823
+    },
+    {
+     "w": "create",
+     "f": 827
+    },
+    {
+     "w": "an",
+     "f": 838
+    },
+    {
+     "w": "eternal",
+     "f": 842
+    },
+    {
+     "w": "divine",
+     "f": 855
+    },
+    {
+     "w": "guardian.",
+     "f": 866
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "Subscribe for a new story every day.",
+   "t0": 30.28,
+   "t1": 32.55,
+   "f0": 908,
+   "f1": 976,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 908
+    },
+    {
+     "w": "for",
+     "f": 930
+    },
+    {
+     "w": "a",
+     "f": 937
+    },
+    {
+     "w": "new",
+     "f": 939
+    },
+    {
+     "w": "story",
+     "f": 946
+    },
+    {
+     "w": "every",
+     "f": 958
+    },
+    {
+     "w": "day.",
+     "f": 969
+    }
+   ]
+  }
+ ]
+}
