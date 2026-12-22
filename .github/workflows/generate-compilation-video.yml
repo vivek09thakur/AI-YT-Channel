@@ -62,7 +62,7 @@ concurrency:
 permissions:
   contents: write
   issues: write
-  actions: write   # the upload workflow asks for its failed legs to be run again (resume-uploads.yml)
+  actions: write   # the upload workflow asks for its failed legs to be run again (maintain.yml, task resume)
 
 env:
   PYTHONUNBUFFERED: '1'

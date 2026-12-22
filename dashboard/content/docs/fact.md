@@ -22,7 +22,7 @@ Secret | Where it comes from
 `META_AI_ECTO_1_SESS` | same place, cookie `ecto_1_sess`
 `META_AI_ABRA_SESS` | optional, cookie `abra_sess` when it exists
 
-These are the same names as `.env` of the local MetaAI-Endpoint project, so the values can be copied from there. They are session cookies: they stop working when you log out of meta.ai in that browser or after some weeks. When a run says `logged-out page` or `Meta AI cookies expired`, renew them in one command on your PC (a browser window opens, you log in, the three secrets are pushed with `gh` and the Check workflow tests them; nothing to copy):
+These are the same names as `.env` of the local MetaAI-Endpoint project, so the values can be copied from there. They are session cookies: they stop working when you log out of meta.ai in that browser or after some weeks. When a run says `logged-out page` or `Meta AI cookies expired`, renew them in one command on your PC (a browser window opens, you log in, the three secrets are pushed with `gh` and the Meta AI check tests them; nothing to copy):
 
 ```bash
 python pipeline/renew_secrets.py --only meta
@@ -34,7 +34,7 @@ Meta AI is unofficial automation of the meta.ai website: there is no SLA, the pa
 
 ## Smoke test first
 
-Actions > **Check - Keys, minutes, Meta AI** > Run workflow with `what` = metaai (about 3 min). It installs the endpoint on a runner, checks the cookies (`server.py --check`), starts the endpoint, sends one chat completion through the HTTP API and prints the reply and timing in the run summary. Run it after adding or refreshing the cookie secrets and before the first fact or mythology run; it costs no quota and uploads nothing.
+Actions > **Maintain** > Run workflow with `task` = check-metaai (about 3 min). It installs the endpoint on a runner, checks the cookies (`server.py --check`), starts the endpoint, sends one chat completion through the HTTP API and prints the reply and timing in the run summary. Run it after adding or refreshing the cookie secrets and before the first fact or mythology run; it costs no quota and uploads nothing.
 
 If it fails, the summary says which stage: cookies rejected (copy them again), logged-out page (session expired), browser could not start (runner image problem, rerun), or no reply in time (meta.ai slow or blocking the runner's IP; rerun once, then try later).
 
@@ -89,8 +89,8 @@ dashboard shows the tile as Paused and its trigger leaves the workflow alone. Ho
   18 Dec the 4 fandom ones had a median of 35 likes (the two Ben 10 Omnitrix reels 80 and 56, Pikachu 14, Captain
   America's shield 1) against 2 for the 36 science ones, almost half of all likes from a tenth of the reels. Likes,
   because the tokens of that time could not read views.
-- A page whose token is rejected stops the run in the precheck (grey, reason in the summary); the Secrets workflow
-  keeps Instagram tokens alive and reports the ones that expire.
+- A page whose token is rejected stops the run in the precheck (grey, reason in the summary); the secrets task of
+  the Maintain workflow keeps Instagram tokens alive and reports the ones that expire.
 - The audience notes stay `notes/nlm.md` (hook and length) and the earlier topics `explainer.json`: an Instagram page
   has no numbers the notes or the slot tuning read today.
 - On the dashboard the Board draws the workflow in a lane of its own with a `fact` pill: "No Instagram account" until

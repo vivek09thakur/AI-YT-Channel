@@ -14,7 +14,7 @@ Tokens come from the account owner's login (Instagram: Meta Business account / a
 ### Repo
 
 - [ ] Fill the `DASHBOARD_ACCOUNTS` repo variable with each account's name and workflow groups so the board draws solid arrows (`gh variable set DASHBOARD_ACCOUNTS`, format in `dashboard/content/docs/dashboard.md`)
-- [ ] Rotate the dashboard credentials: new fine-grained PAT (`Actions` read and write for the trigger; read-only `Secrets`, `Variables`, `Contents`, `Issues`) and a new `DASHBOARD_USERS` password; update `dashboard/.env.local` and the Vercel project (`vercel env add GITHUB_TOKEN production --sensitive --force`, same for `DASHBOARD_USERS`), then revoke the old PAT. Mint `SECRETS_WRITE_TOKEN` (this repo only, `Secrets` read and write, nothing else) as its own token for the extend job of **Secrets - Renew and watch** at the same time, so the write permission stops living in the dashboard's token
+- [ ] Rotate the dashboard credentials: new fine-grained PAT (`Actions` read and write for the trigger; read-only `Secrets`, `Variables`, `Contents`, `Issues`) and a new `DASHBOARD_USERS` password; update `dashboard/.env.local` and the Vercel project (`vercel env add GITHUB_TOKEN production --sensitive --force`, same for `DASHBOARD_USERS`), then revoke the old PAT. Mint `SECRETS_WRITE_TOKEN` (this repo only, `Secrets` read and write, nothing else) as its own token for the extend job of **Maintain** (task secrets) at the same time, so the write permission stops living in the dashboard's token
 - [ ] Regenerate any other tokens that were ever pasted into chat or committed
 
 ## Done

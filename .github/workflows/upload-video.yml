@@ -11,8 +11,8 @@ name: Upload - YouTube / Instagram
 #   - run manually (Actions > this workflow > Run workflow) with the folder name on the videos branch,
 #     e.g. nlm/how-do-ai-detectors-spot-deepfake-seams-5, videos/the-birth-of-sati-12 or stickman/which-planet-spins-backwards-3 -
 #     useful when a previous run made the video but the upload failed or was skipped.
-# A leg that still fails after its own three tries is run again by itself: the last job here asks the "Resume uploads"
-# workflow (resume-uploads.yml, pipeline/resume_uploads.py) to re-run the failed legs of this run 10 minutes after it
+# A leg that still fails after its own three tries is run again by itself: the last job here asks the Maintain workflow
+# (maintain.yml, task resume; pipeline/resume_uploads.py) to re-run the failed legs of this run 10 minutes after it
 # ends and, if they fail again, once more 30 minutes later. Legs that worked are not touched, and a video Instagram
 # refused is not sent again. Every workflow that calls this one must grant `actions: write` for that job.
 
@@ -452,7 +452,7 @@ jobs:
     permissions:
       actions: write
     steps:
-      - name: Ask the Resume uploads workflow
+      - name: Ask the Maintain workflow (task resume)
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -460,7 +460,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           ATTEMPT: ${{ github.run_attempt }}
         run: |
-          if gh workflow run resume-uploads.yml --repo "$REPO" --ref "$BRANCH" -f run_id="$RUN_ID" -f attempt="$ATTEMPT"; then
+          if gh workflow run maintain.yml --repo "$REPO" --ref "$BRANCH" -f task=resume -f run_id="$RUN_ID" -f attempt="$ATTEMPT"; then
             echo "The failed upload legs of this run are run again by themselves after it ends (attempt $ATTEMPT of 3)." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "::warning::could not ask for the failed uploads to be run again - run 'Upload - YouTube / Instagram' by hand with the folder"

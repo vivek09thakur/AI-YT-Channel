@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Watch job of "Secrets - Renew and watch": check every login the pipeline depends on that can
+"""Watch job of the Maintain workflow (task secrets): check every login the pipeline depends on that can
 expire and publish what has to be renewed, when, and how, as one small JSON feed (status/secrets.json on the videos
 branch). GWUA (the Google-Workspace-Update-Automation Apps Script) reads the feed and puts the items into the morning
 brief / Chat with the renewal steps; anything else can read it too. Values never leave the run: the feed carries names,
@@ -19,7 +19,8 @@ What is checked, and how
   YT_USERn_REFRESH_TOKEN       one token refresh. Personal-mode tokens do not expire, and the daily refresh counts as
                                use, so Google's six-months-unused rule never applies either.
   META_AI_DATR + ECTO_1_SESS   no cheap probe exists (meta.ai needs a browser), so the latest finished run of each
-                               workflow that uses the cookies is the evidence: a failed step whose log says the cookies
+                               workflow that uses the cookies (of Maintain: its latest notes or check run) is the evidence: a
+                               failed step whose log says the cookies
                                expired = expired; otherwise the last green run is the last proof they work.
   NOTEBOOKLM_MASTER_TOKEN_JSON `notebooklm auth check --test` when notebooklm-py is installed (the workflow installs
                                it), else the same run evidence from the NotebookLM workflow.
@@ -78,7 +79,7 @@ TEMPLATES = {
             'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update, paste the token',
             'Check: run "Upload - YouTube / Instagram" by hand with platforms=instagram, or wait for the next daily run '
             '(its precheck tries the token first)',
-            'From then on the extend job of "Secrets - Renew and watch" (daily, 6:05 am IST) keeps '
+            'From then on the extend job of "Maintain" (task secrets, daily 6:05 am IST) keeps '
             'it alive: a Facebook-login user token is swapped once for the connected Page token (no expiry date), an '
             'Instagram-login token is refreshed before it can expire; make sure its latest run is green (a warning '
             '"Check-only" in its summary = the secret SECRETS_WRITE_TOKEN is missing)',
@@ -101,7 +102,7 @@ TEMPLATES = {
         'steps': [
             'On your PC, in the repo checkout: {command}',
             'Log in to meta.ai in the window that opens (Facebook or Instagram login)',
-            'The command pushes META_AI_DATR and META_AI_ECTO_1_SESS and starts "Check - Keys, minutes, Meta AI" to test them',
+            'The command pushes META_AI_DATR and META_AI_ECTO_1_SESS and starts the Meta AI check ("Maintain", task check-metaai) to test them',
         ],
         'command': 'python pipeline/renew_secrets.py --only meta',
         'docs': '{docs}#when-a-login-dies-1-command',
@@ -133,7 +134,7 @@ TEMPLATES = {
             'github.com > Settings > Developer settings > Fine-grained tokens > the token > Regenerate, or Generate new '
             'token: Only select repositories = this repo, Repository permissions > Secrets: Read and write (expiry up to 1 year)',
             'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update',
-            'Check: run "Secrets - Renew and watch" by hand (only = extend); without this token '
+            'Check: run "Maintain" by hand (task = secrets-extend); without this token '
             'the extend job only probes (warning "Check-only") and the Instagram tokens have to be renewed by hand every '
             '60 days again',
         ],
@@ -145,16 +146,18 @@ TEMPLATES = {
         'steps': [
             'vercel.com > Account settings > Tokens > Create, scoped to the team that owns the dashboard project',
             'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update',
-            'Check: run "Deploy dashboard" by hand',
+            'Check: run "Maintain" by hand (task = deploy)',
         ],
         'command': '',
         'docs': '{docs}#all-secrets-and-variables',
     },
 }
 
-# workflows whose latest run is the evidence for logins without a cheap probe, and what their logs say when it died
+# workflows whose latest run is the evidence for logins without a cheap probe, and what their logs say when it died.
+# Maintain runs many tasks and names each run after its task: only the ones that open meta.ai count, so a green
+# deploy or slots run is not taken as proof that the cookies work. (file, pattern the run's title must match in full)
 EVIDENCE = {
-    'meta_ai': (['generate-fact-video.yml', 'generate-mythology-video.yml', 'maintain.yml'],
+    'meta_ai': (['generate-fact-video.yml', 'generate-mythology-video.yml', ('maintain.yml', r'notes|check|check-metaai')],
                 re.compile(r'Meta AI cookies expired|logged-out page|Meta AI logged out|cookies expired or meta\.ai blocks', re.I)),
     'notebooklm': (['generate-notebooklm-short.yml'], re.compile(r'NotebookLM auth failed', re.I)),
 }
@@ -290,11 +293,14 @@ class Evidence:
         return ''
 
     def latest_run(self, workflow):
-        """Latest finished run that ended green or red (cancelled / skipped runs prove nothing)."""
+        """Latest finished run that ended green or red (cancelled / skipped runs prove nothing). `workflow` is a file
+        name, or (file name, title pattern) for a workflow of which only the runs with such a title count."""
         if workflow in self.cache:
             return self.cache[workflow]
-        data = self.api(f'/repos/{self.repo}/actions/workflows/{workflow}/runs?status=completed&per_page=6') or {}
-        run = next((r for r in data.get('workflow_runs', []) if r.get('conclusion') in ('success', 'failure')), None)
+        file, title = workflow if isinstance(workflow, tuple) else (workflow, None)
+        data = self.api(f'/repos/{self.repo}/actions/workflows/{file}/runs?status=completed&per_page={60 if title else 6}') or {}
+        run = next((r for r in data.get('workflow_runs', []) if r.get('conclusion') in ('success', 'failure')
+                    and (not title or re.fullmatch(title, r.get('display_title') or ''))), None)
         self.cache[workflow] = run
         return run
 
@@ -323,7 +329,7 @@ class Evidence:
             text = self.failure_text(run)
             m = pattern.search(text)
             if m:
-                hits.append((day, run.get('name') or wf, run.get('html_url', ''), m.group(0)))
+                hits.append((day, run.get('name') or str(wf), run.get('html_url', ''), m.group(0)))
             elif run.get('conclusion') == 'success' and day and (not last_ok or day > last_ok):
                 last_ok = day
         if hits:
@@ -375,7 +381,7 @@ def ig_check(acc):
 
 
 IG_LEDGER = 'status/instagram.json'
-IG_EXTENDER = 'the extend job of "Secrets - Renew and watch"'
+IG_EXTENDER = 'the secrets task of Maintain (extend job)'
 
 
 def ig_ledger(ev):
@@ -517,7 +523,7 @@ def build(args):
             day = since + dt.timedelta(days=IG_TOKEN_DAYS)
             detail += f'; set {"about " if approx else ""}{iso(since)}, so it ends around {iso(day)}'
             if ledger:
-                detail += f' (the "{IG_EXTENDER}" ledger does not date this value yet)'
+                detail += f' (the ledger of {IG_EXTENDER} does not date this value yet)'
         item = {'id': key, 'kind': 'instagram', 'name': name, 'label': f'Instagram token of {acc["label"]}',
                 'used_by': f'every Instagram upload of {acc["label"]}', 'estimated': estimated, 'since': iso(since), 'since_approx': approx,
                 'detail': detail, 'renew': renew('instagram', args.docs, name=name, label=acc['label'], n=n)}
@@ -576,7 +582,7 @@ def build(args):
         since, approx = st.since(name, env(name))
         state, day, detail = vercel_check(env(name))
         item = {'id': 'vercel_token', 'kind': 'vercel', 'name': name, 'label': 'Vercel token for the dashboard deploy',
-                'used_by': 'Deploy dashboard workflow', 'estimated': False, 'since': iso(since), 'since_approx': approx,
+                'used_by': 'Maintain workflow, deploy task', 'estimated': False, 'since': iso(since), 'since_approx': approx,
                 'detail': detail, 'renew': renew('vercel', args.docs, name=name, label='Vercel', n='')}
         items.append(finish(item, state, day, args.warn_days, st, name))
 

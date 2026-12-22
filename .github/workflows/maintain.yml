@@ -1,6 +1,22 @@
-name: Maintain - Notes, analytics, cleanup
+name: Maintain - Notes, secrets, checks, dashboard
 
-# The housekeeping of the channels in one workflow, four tasks:
+# the run is named after its task, so the run list reads notes, slots, secrets, deploy ... (pipeline/secret_watch.py reads these names)
+run-name: ${{ github.event_name == 'push' && 'deploy' || github.event.schedule == '23 22 */2 * *' && 'notes' || github.event.schedule == '53 22 * * *' && 'slots' || github.event.schedule == '30 20 * * 0' && 'cleanup' || github.event.schedule == '35 0 * * *' && 'secrets' || inputs.task == 'resume' && format('resume {0}', inputs.run_id) || inputs.task }}
+
+# Everything that keeps the channels running but makes no video, in one workflow. What started the run decides which
+# jobs run - a cron line, a push that changes dashboard/, or the `task` input by hand - and the other jobs show as
+# skipped. Until 22 Dec 2026 these were five workflows (Maintain, Secrets - Renew and watch, Check - Keys, minutes,
+# Meta AI, Resume uploads, Deploy - Dashboard); the jobs are the same ones.
+#
+#   task      started by                                               jobs
+#   notes     3:53 am IST every other day, or by hand                  notes
+#   slots     4:23 am IST daily, or by hand                            notes (the slots steps)
+#   report    by hand                                                  notes (the analytics steps)
+#   cleanup   Mondays 2:00 am IST, or by hand                          cleanup
+#   secrets   6:05 am IST daily, or by hand                            extend, then watch (secrets-extend, secrets-watch: one of them)
+#   check     by hand                                                  quotas and metaai (check-quotas, check-metaai: one of them)
+#   resume    the upload workflow when an upload fails, or by hand     resume
+#   deploy    a push to main that changes dashboard/, or by hand       deploy
 #
 # notes (every other day, or by hand): reads what the videos did on every configured YouTube channel
 #   (pipeline/yt_analytics.py), works out per upload group what got views and what did not (pipeline/learn_feedback.py:
@@ -54,18 +70,98 @@ name: Maintain - Notes, analytics, cleanup
 #   so the script keeps the date it first saw each path in .first-seen.json on the branch. Runs when nothing else does (the
 #   publish windows end at 9 pm, notes start at 3:53 am) and the publish steps clone with --depth 1, so the rewrite
 #   is invisible to them. Never touches main, story code or the generate workflows.
+#
+# secrets (6:05 am IST daily, before the 8 am brief of Google-Workspace-Update-Automation, or by hand): two jobs in
+# order:
+#
+#   extend   A long-lived Instagram token dies after 60 days. This keeps each one alive: a Facebook-login user token is
+#            swapped once for the token of the Page connected to the Instagram account (Meta's publishing endpoints
+#            accept it, and it has no expiry date - "permanent" from then on); an Instagram-login token is refreshed
+#            with Meta (another 60 days from today). A new token is checked and written back into the repo secret
+#            (IG_USERn_TOKEN / IG_ACCESS_TOKEN / the entry in IG_ACCOUNTS_JSON). Nothing has to be renewed by hand any
+#            more as long as this job stays green. Ledger (names, states and dates only):
+#            https://raw.githubusercontent.com/<owner>/<repo>/videos/status/instagram.json
+#            Details: pipeline/extend_instagram.py.
+#
+#   watch    Checks every login the pipeline depends on that can expire and publishes what has to be renewed, when and
+#            how, as one small JSON feed: https://raw.githubusercontent.com/<owner>/<repo>/videos/status/secrets.json
+#            The feed carries secret NAMES, states, dates and renewal steps - never values. GWUA reads it (Script
+#            Property EXPIRY_FEEDS) and puts "Secrets to renew" into the morning brief / Google Chat; the job summary
+#            shows the same table. Checked: Instagram tokens (exact expiry from the extend job's ledger of the same
+#            morning, or from the Graph API - always when the optional secrets META_APP_ID + META_APP_SECRET are set -
+#            else estimated 60 days from when the value was set), YouTube refresh tokens (live refresh), Meta AI cookies
+#            and the NotebookLM master token (NotebookLM: real auth check; Meta AI: the latest run of the workflows that
+#            use the cookies), BILLING_TOKEN, SECRETS_WRITE_TOKEN and VERCEL_TOKEN (expiry dates from GitHub / Vercel).
+#            Details: pipeline/secret_watch.py.
+#
+# Why one run: the watcher wants the ledger the extend job wrote the same morning, so the two used to sit half an
+# hour apart on two cron slots that GitHub delays or drops independently. Here `needs` fixes the order, one slot serves
+# both, and the watch job runs whatever the extend job ended with (red = a token needs a human, and the feed must say
+# so). By hand, task = secrets-extend or secrets-watch runs a single job; dry_run makes the extend job probe and report
+# only.
+#
+# Safe by order (extend): the current token is probed first (a dead one cannot be extended - the job turns red and the
+# feed carries the renewal steps), a NEW token is probed (a Page token must also pass content_publishing_limit) before
+# it is stored, and a failed write never breaks uploads because the old token keeps working. Token values are never
+# printed or published.
+#
+# Secrets: SECRETS_WRITE_TOKEN = fine-grained GitHub token, this repo only, Repository permissions Secrets: Read and
+# write (Metadata: Read-only is added automatically). Without it the extend job only probes and publishes the ledger
+# (check-only, a warning in the summary; Meta is not asked for a token that could not be stored) and the watch job
+# reports the token as missing. Optional: META_APP_ID + META_APP_SECRET (the Meta app's App ID and App secret, App
+# settings > Basic). With them debug_token answers for every token of that app: exact dates in the ledger and the feed,
+# and a Page token that Meta dates (the user token pasted was a short-lived one) is refused instead of stored.
+#
+# The watcher's private memory (salted fingerprints to notice a changed value, first/last ok dates) lives in the Actions
+# cache only. First run: pass seed dates ("IG_USER1_TOKEN=2026-11-21 IG_USER2_TOKEN=2026-12-13") so the estimates start
+# right - the dates GitHub shows under Settings > Secrets and variables > Actions ("Updated ...").
+#
+# check (by hand): the two manual probes.
+#
+#   check-quotas  just the quota gate the generators run first (AI keys, Actions minutes, TTS) without generating
+#                 anything. ~1 minute.
+#   check-metaai  checks that the free Meta AI endpoint (pipeline/metaai/server.py: a headless Chrome logged in to
+#                 meta.ai with your cookies) works from a GitHub runner, before relying on it in generate-fact-video.yml /
+#                 generate-mythology-video.yml. Uses no API key: it needs the two meta.ai cookies as secrets,
+#                 META_AI_DATR and META_AI_ECTO_1_SESS (plus optional META_AI_ABRA_SESS), copied from the browser where
+#                 you are logged in to meta.ai (same names as in MetaAI-Endpoint/.env). Cookies expire after some weeks:
+#                 a failure here with "logged-out page" means refresh the two secrets. ~5 minutes: 2 text prompts and 1
+#                 picture.
+#   check         the two jobs side by side.
+#
+# resume (started by the upload workflow, or by hand): runs the failed upload legs of a finished run again, so a video
+#   that reached YouTube reaches Instagram too (or the other way round). Started by the upload workflow itself when a
+#   leg fails (upload-video.yml, job "Try the failed uploads again later"); nobody has to start it by hand. It waits
+#   until that run is over, waits 10 minutes more (30 after a second failure) and tells GitHub to re-run the failed
+#   jobs of the run: the same video and captions, only the legs that failed. A run is tried three times in all. Nothing
+#   is re-run when more than an upload failed, when Instagram refused the video, when the run was re-run by someone
+#   else meanwhile, or when it is more than 6 hours old. The rules are in pipeline/resume_uploads.py. By hand: task =
+#   resume and run_id = the number in the run's URL; dry_run only says what would be done.
+#
+# deploy (a push to main that changes dashboard/, or by hand): deploys dashboard/ to Vercel (production). Vercel's own
+#   Git integration is NOT connected to this repo on purpose: it reacts to every push on every branch, and the daily
+#   workflows push to main and videos several times a day, so each of those showed up as a failed or skipped
+#   deployment. This job is the only thing that deploys. Needs the VERCEL_TOKEN repo secret (Vercel > Account settings
+#   > Tokens). The project ids in the job's env are not secrets; they are the same values the Vercel CLI writes to
+#   .vercel/project.json when you run `vercel link` in dashboard/. Vercel project settings that must stay as they are:
+#   Root Directory = dashboard, Framework = Next.js, the four environment variables from
+#   dashboard/content/docs/dashboard.md (and CRON_SECRET for the schedule).
 
 on:
   schedule:
     - cron: '23 22 */2 * *'   # 3:53 am IST every other day, before the day's first generation slots (7 am IST): notes
     - cron: '53 22 * * *'     # 4:23 am IST daily: slots (tune the publishing times from the last 3 days of views)
     - cron: '30 20 * * 0'     # Mondays 2:00 am IST (Sunday 8:30 pm UTC): cleanup + branch rewrite, nothing else runs then
+    - cron: '35 0 * * *'      # 6:05 am IST daily: secrets (extend, then watch); well before the 8 am brief
+  push:
+    branches: [main]
+    paths: ['dashboard/**']   # deploy
   workflow_dispatch:
     inputs:
       task:
         description: 'What to run'
         type: choice
-        options: [notes, report, slots, cleanup]
+        options: [notes, report, slots, cleanup, secrets, secrets-extend, secrets-watch, check, check-quotas, check-metaai, resume, deploy]
         default: notes
       days:
         description: 'notes / report / slots: analytics period in days, ending yesterday (0 = since the first upload)'
@@ -88,17 +184,36 @@ on:
         type: number
         default: 14
       dry_run:
-        description: 'cleanup: only report what would be removed'
+        description: 'cleanup: only report what would be removed. secrets: the extend job only probes the tokens and publishes the ledger, no refresh, no secret written. resume: only say what would be done'
         type: boolean
         default: false
+      warn_days:
+        description: 'secrets: the watch job reports "expiring" this many days ahead'
+        type: number
+        default: 14
+      seed:
+        description: 'secrets, first run only: NAME=YYYY-MM-DD pairs (space separated) = the day a secret was last set'
+        type: string
+        default: ''
+      run_id:
+        description: 'resume: id of the run whose failed uploads are run again (the number in its URL: .../actions/runs/<id>)'
+        type: string
+        default: ''
+      attempt:
+        description: 'resume: set by the run that asks, the attempt it was on. Leave empty by hand'
+        type: string
+        default: ''
 
-# Every task but report pushes to the videos branch, so they take turns.
+# notes, slots, report and cleanup take turns (all but report push to the videos branch); so do the secrets runs; a
+# newer deploy replaces the one in progress; one resume request per run at a time (a second request for the same
+# attempt finds the run already re-run and ends); the checks run as they come.
 concurrency:
-  group: maintain
-  cancel-in-progress: false
+  group: ${{ (github.event_name == 'push' || inputs.task == 'deploy') && 'deploy-dashboard' || (github.event.schedule == '35 0 * * *' || startsWith(inputs.task, 'secrets')) && 'secrets' || inputs.task == 'resume' && format('resume-uploads-{0}', inputs.run_id) || startsWith(inputs.task, 'check') && format('check-{0}', github.run_id) || 'maintain' }}
+  cancel-in-progress: ${{ github.event_name == 'push' || inputs.task == 'deploy' }}
 
+# what a job needs beyond this is on the job
 permissions:
-  contents: write
+  contents: read
 
 env:
   PYTHONUNBUFFERED: '1'
@@ -110,7 +225,9 @@ env:
 jobs:
   notes:
     name: Analytics, audience notes, publishing slots (task report = analytics only)
-    if: ${{ (github.event_name == 'schedule' && github.event.schedule != '30 20 * * 0') || (github.event_name == 'workflow_dispatch' && inputs.task != 'cleanup') }}
+    if: ${{ github.event.schedule == '23 22 */2 * *' || github.event.schedule == '53 22 * * *' || inputs.task == 'notes' || inputs.task == 'report' || inputs.task == 'slots' }}
+    permissions:
+      contents: write   # notes and slots go to the videos branch
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -269,7 +386,9 @@ jobs:
 
   cleanup:
     name: Cleanup old videos and rewrite the branch (keep_days, default 14)
-    if: ${{ (github.event_name == 'schedule' && github.event.schedule == '30 20 * * 0') || inputs.task == 'cleanup' }}
+    if: ${{ github.event.schedule == '30 20 * * 0' || inputs.task == 'cleanup' }}
+    permissions:
+      contents: write   # rewrites the videos branch
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -328,3 +447,392 @@ jobs:
           for d in r['removed']:
               print(f'- `{d}`')
           PY
+
+  extend:
+    name: Keep every Instagram token alive and publish status/instagram.json
+    if: ${{ github.event.schedule == '35 0 * * *' || inputs.task == 'secrets' || inputs.task == 'secrets-extend' }}
+    permissions:
+      contents: write   # publish the ledger to the videos branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+
+      - name: Refresh the tokens
+        run: |
+          if [ -z "$CHECK_ONLY" ] && [ -z "$SECRETS_WRITE_TOKEN" ]; then
+            # not a reason to stop the run: the watch job still has to publish its feed, so this job only reports
+            msg="the secret SECRETS_WRITE_TOKEN is not set, so a refreshed token could not be stored: the tokens were only probed today, nothing was refreshed. Add a fine-grained GitHub token with Secrets: read and write on this repo as SECRETS_WRITE_TOKEN (Settings > Secrets and variables > Actions)."
+            echo "::warning title=Secrets, extend::$msg"
+            printf '### Check-only\n\n%s\n\n' "$msg" >> "$GITHUB_STEP_SUMMARY"
+            CHECK_ONLY=1
+          fi
+          python pipeline/extend_instagram.py --out status/instagram.json --repo "${{ github.repository }}" \
+            ${CHECK_ONLY:+--check}
+        env:
+          CHECK_ONLY: ${{ inputs.dry_run == true && '1' || '' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SECRETS_WRITE_TOKEN: ${{ secrets.SECRETS_WRITE_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNTS_JSON: ${{ secrets.IG_ACCOUNTS_JSON }}
+          IG_USER1_ID: ${{ secrets.IG_USER1_ID }}
+          IG_USER1_TOKEN: ${{ secrets.IG_USER1_TOKEN }}
+          IG_USER1_NAME: ${{ secrets.IG_USER1_NAME }}
+          IG_USER2_ID: ${{ secrets.IG_USER2_ID }}
+          IG_USER2_TOKEN: ${{ secrets.IG_USER2_TOKEN }}
+          IG_USER2_NAME: ${{ secrets.IG_USER2_NAME }}
+          IG_USER3_ID: ${{ secrets.IG_USER3_ID }}
+          IG_USER3_TOKEN: ${{ secrets.IG_USER3_TOKEN }}
+          IG_USER3_NAME: ${{ secrets.IG_USER3_NAME }}
+          IG_USER4_ID: ${{ secrets.IG_USER4_ID }}
+          IG_USER4_TOKEN: ${{ secrets.IG_USER4_TOKEN }}
+          IG_USER4_NAME: ${{ secrets.IG_USER4_NAME }}
+          IG_USER5_ID: ${{ secrets.IG_USER5_ID }}
+          IG_USER5_TOKEN: ${{ secrets.IG_USER5_TOKEN }}
+          IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
+
+      - name: Publish the ledger to the videos branch
+        if: ${{ !cancelled() }}   # also after a red Refresh step: the watch job needs the states
+        run: |
+          test -s status/instagram.json || { echo "::warning::no ledger written"; exit 0; }
+          git clone --depth 1 --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site 2>/dev/null \
+            || { git init site && cd site && git checkout -b videos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd ..; }
+          mkdir -p site/status && cp status/instagram.json site/status/instagram.json
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A status
+          git diff --cached --quiet && { echo "ledger unchanged"; exit 0; }
+          git commit -q -m "status: instagram $(date -u +%F)"
+          # a generation workflow may publish to the videos branch at the same time
+          ok=0
+          for i in 1 2 3; do
+            if timeout 120 git push origin videos; then ok=1; break; fi
+            git pull --rebase origin videos || true; sleep 5
+          done
+          test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
+          echo "ledger: https://raw.githubusercontent.com/${{ github.repository }}/videos/status/instagram.json"
+
+  watch:
+    name: Check every login and publish status/secrets.json
+    needs: extend
+    # after the extend job whatever it ended with (green, red, or skipped by the task): the feed must go out every morning
+    if: ${{ !cancelled() && (github.event.schedule == '35 0 * * *' || inputs.task == 'secrets' || inputs.task == 'secrets-watch') }}
+    permissions:
+      contents: write   # publish the feed to the videos branch
+      actions: read     # latest runs + logs of the Meta AI / NotebookLM workflows
+      checks: read      # their failure annotations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+
+      - name: Install notebooklm-py (real auth check of the master token)
+        run: pip install -q "notebooklm-py[headless]>=0.8.7,<0.9"
+
+      - name: Restore the watcher's private memory
+        uses: actions/cache/restore@v4
+        with:
+          path: .watch
+          key: secret-watch-${{ github.run_id }}
+          restore-keys: secret-watch-
+
+      - name: Check the logins
+        run: |
+          seeds=""
+          for s in $SEED; do seeds="$seeds --seed $s"; done
+          python pipeline/secret_watch.py --out status/secrets.json --state .watch/state.json \
+            --repo "${{ github.repository }}" --warn-days "${WARN_DAYS:-14}" $seeds
+        env:
+          SEED: ${{ inputs.seed }}
+          WARN_DAYS: ${{ inputs.warn_days }}
+          GITHUB_TOKEN: ${{ github.token }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCOUNTS_JSON: ${{ secrets.IG_ACCOUNTS_JSON }}
+          IG_USER1_ID: ${{ secrets.IG_USER1_ID }}
+          IG_USER1_TOKEN: ${{ secrets.IG_USER1_TOKEN }}
+          IG_USER1_NAME: ${{ secrets.IG_USER1_NAME }}
+          IG_USER2_ID: ${{ secrets.IG_USER2_ID }}
+          IG_USER2_TOKEN: ${{ secrets.IG_USER2_TOKEN }}
+          IG_USER2_NAME: ${{ secrets.IG_USER2_NAME }}
+          IG_USER3_ID: ${{ secrets.IG_USER3_ID }}
+          IG_USER3_TOKEN: ${{ secrets.IG_USER3_TOKEN }}
+          IG_USER3_NAME: ${{ secrets.IG_USER3_NAME }}
+          IG_USER4_ID: ${{ secrets.IG_USER4_ID }}
+          IG_USER4_TOKEN: ${{ secrets.IG_USER4_TOKEN }}
+          IG_USER4_NAME: ${{ secrets.IG_USER4_NAME }}
+          IG_USER5_ID: ${{ secrets.IG_USER5_ID }}
+          IG_USER5_TOKEN: ${{ secrets.IG_USER5_TOKEN }}
+          IG_USER5_NAME: ${{ secrets.IG_USER5_NAME }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_ACCOUNTS_JSON: ${{ secrets.YT_ACCOUNTS_JSON }}
+          YT_USER1_REFRESH_TOKEN: ${{ secrets.YT_USER1_REFRESH_TOKEN }}
+          YT_USER1_CLIENT_ID: ${{ secrets.YT_USER1_CLIENT_ID }}
+          YT_USER1_CLIENT_SECRET: ${{ secrets.YT_USER1_CLIENT_SECRET }}
+          YT_USER1_NAME: ${{ secrets.YT_USER1_NAME }}
+          YT_USER2_REFRESH_TOKEN: ${{ secrets.YT_USER2_REFRESH_TOKEN }}
+          YT_USER2_CLIENT_ID: ${{ secrets.YT_USER2_CLIENT_ID }}
+          YT_USER2_CLIENT_SECRET: ${{ secrets.YT_USER2_CLIENT_SECRET }}
+          YT_USER2_NAME: ${{ secrets.YT_USER2_NAME }}
+          YT_USER3_REFRESH_TOKEN: ${{ secrets.YT_USER3_REFRESH_TOKEN }}
+          YT_USER3_CLIENT_ID: ${{ secrets.YT_USER3_CLIENT_ID }}
+          YT_USER3_CLIENT_SECRET: ${{ secrets.YT_USER3_CLIENT_SECRET }}
+          YT_USER3_NAME: ${{ secrets.YT_USER3_NAME }}
+          YT_USER4_REFRESH_TOKEN: ${{ secrets.YT_USER4_REFRESH_TOKEN }}
+          YT_USER4_CLIENT_ID: ${{ secrets.YT_USER4_CLIENT_ID }}
+          YT_USER4_CLIENT_SECRET: ${{ secrets.YT_USER4_CLIENT_SECRET }}
+          YT_USER4_NAME: ${{ secrets.YT_USER4_NAME }}
+          YT_USER5_REFRESH_TOKEN: ${{ secrets.YT_USER5_REFRESH_TOKEN }}
+          YT_USER5_CLIENT_ID: ${{ secrets.YT_USER5_CLIENT_ID }}
+          YT_USER5_CLIENT_SECRET: ${{ secrets.YT_USER5_CLIENT_SECRET }}
+          YT_USER5_NAME: ${{ secrets.YT_USER5_NAME }}
+          META_AI_DATR: ${{ secrets.META_AI_DATR }}
+          META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+          NOTEBOOKLM_MASTER_TOKEN_JSON: ${{ secrets.NOTEBOOKLM_MASTER_TOKEN_JSON }}
+          BILLING_TOKEN: ${{ secrets.BILLING_TOKEN }}
+          SECRETS_WRITE_TOKEN: ${{ secrets.SECRETS_WRITE_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Keep the watcher's private memory
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .watch
+          key: secret-watch-${{ github.run_id }}
+
+      - name: Publish the feed to the videos branch
+        run: |
+          test -s status/secrets.json || { echo "::error::no feed written"; exit 1; }
+          git clone --depth 1 --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site 2>/dev/null \
+            || { git init site && cd site && git checkout -b videos && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" && cd ..; }
+          mkdir -p site/status && cp status/secrets.json site/status/secrets.json
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A status
+          git diff --cached --quiet && { echo "feed unchanged"; exit 0; }
+          git commit -q -m "status: secrets $(date -u +%F)"
+          # a generation workflow may publish to the videos branch at the same time
+          ok=0
+          for i in 1 2 3; do
+            if timeout 120 git push origin videos; then ok=1; break; fi
+            git pull --rebase origin videos || true; sleep 5
+          done
+          test "$ok" = 1 || { echo "::error::could not push to the videos branch after 3 tries"; exit 1; }
+          echo "feed: https://raw.githubusercontent.com/${{ github.repository }}/videos/status/secrets.json"
+
+  quotas:
+    name: Quotas (AI keys, runner minutes, TTS)
+    if: ${{ inputs.task == 'check' || inputs.task == 'check-quotas' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q -r pipeline/requirements.txt
+      - name: Check quotas
+        # 55 = a story Short run with margin (author ~15 + render ~20 + publish ~3 + uploads)
+        run: python pipeline/precheck.py --need-minutes 55 --prefer auto --voice en-US-ChristopherNeural --no-cancel
+        env:
+          BILLING_TOKEN: ${{ secrets.BILLING_TOKEN }}
+          ACTIONS_INCLUDED_MINUTES: ${{ vars.ACTIONS_INCLUDED_MINUTES }}
+          ACTIONS_ALLOW_OVERAGE: ${{ vars.ACTIONS_ALLOW_OVERAGE }}
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          META_AI_API: ${{ secrets.META_AI_API }}
+
+  metaai:
+    name: Meta AI endpoint (start it, ask one question, paint one picture)
+    if: ${{ inputs.task == 'check' || inputs.task == 'check-metaai' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      META_AI_DATR: ${{ secrets.META_AI_DATR }}
+      META_AI_ECTO_1_SESS: ${{ secrets.META_AI_ECTO_1_SESS }}
+      META_AI_ABRA_SESS: ${{ secrets.META_AI_ABRA_SESS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      # the test picture is converted with ffmpeg, which is no longer on every ubuntu-24.04 image (the probe failed on that alone)
+      - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
+
+      - name: Secrets present
+        run: |
+          test -n "$META_AI_DATR" || { echo "::error::secret META_AI_DATR is not set"; exit 1; }
+          test -n "$META_AI_ECTO_1_SESS" || { echo "::error::secret META_AI_ECTO_1_SESS is not set"; exit 1; }
+          echo "cookies: datr ${#META_AI_DATR} chars, ecto_1_sess ${#META_AI_ECTO_1_SESS} chars, abra_sess ${#META_AI_ABRA_SESS} chars"
+
+      - name: Install the Meta AI stack (metaai-sdk + agent-browser with its Chrome)
+        run: |
+          pip install -q -r pipeline/metaai/requirements.txt -r pipeline/mythology/requirements.txt
+          npm install -g --silent agent-browser@0.45.0
+          agent-browser install --with-deps
+          agent-browser --version
+
+      - name: Direct check (server.py --check, one prompt)
+        id: check
+        run: |
+          start=$(date +%s)
+          python pipeline/metaai/server.py --check
+          echo "seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
+
+      - name: Endpoint round trip (HTTP server + chat completion, as the video pipeline uses it)
+        id: http
+        run: |
+          python pipeline/metaai/server.py --port 8011 > endpoint.log 2>&1 &
+          echo $! > endpoint.pid
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8011/healthz >/dev/null 2>&1 && break
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:8011/healthz || { echo "::error::endpoint did not come up"; cat endpoint.log; exit 1; }
+          start=$(date +%s)
+          curl -sS --max-time 240 http://127.0.0.1:8011/v1/chat/completions \
+            -H 'Content-Type: application/json' \
+            -d '{"model":"meta-ai","messages":[{"role":"user","content":"Reply with exactly one word: READY"}]}' > reply.json
+          secs=$(( $(date +%s) - start ))
+          python - <<'PY'
+          import json, sys
+          r = json.load(open('reply.json'))
+          text = r['choices'][0]['message']['content'].strip()
+          print('reply:', text)
+          sys.exit(0 if 'READY' in text.upper() else 1)
+          PY
+          echo "seconds=$secs" >> "$GITHUB_OUTPUT"
+          curl -s http://127.0.0.1:8011/healthz
+
+      - name: Stop endpoint
+        if: always()
+        run: |
+          [ -f endpoint.pid ] && kill "$(cat endpoint.pid)" 2>/dev/null || true
+          agent-browser --session metaai close 2>/dev/null || true
+
+      - name: Paint one test image (the way generate-mythology-video.yml asks for its plates)
+        id: paint
+        if: always()
+        run: |
+          start=$(date +%s)
+          mkdir -p debug
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'pipeline/mythology')
+          import make_video as mv
+          m = mv.Meta(debug_dir='debug')
+          try:
+              img = m.paint('a single red apple on a wooden table, soft daylight, vertical portrait 9:16', timeout=180, tag='apple')
+              print(f"image: {img['w']}x{img['h']}")
+              mv.download(img['s'], Path('debug/apple.png'))
+          finally:
+              m.stop()
+          PY
+          echo "seconds=$(( $(date +%s) - start ))" >> "$GITHUB_OUTPUT"
+
+      - name: Close browser
+        if: always()
+        run: agent-browser --session metaai close 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: metaai-image-probe
+          path: debug
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Meta AI endpoint from a GitHub runner"
+            echo
+            echo "- direct check: ${{ steps.check.outcome }} (${{ steps.check.outputs.seconds || '-' }} s)"
+            echo "- HTTP round trip: ${{ steps.http.outcome }} (${{ steps.http.outputs.seconds || '-' }} s)"
+            echo "- image generation: ${{ steps.paint.outcome }} (${{ steps.paint.outputs.seconds || '-' }} s; picture or failure screenshot in the metaai-image-probe artifact)"
+            echo
+            if [ "${{ steps.http.outcome }}" = success ] && [ "${{ steps.paint.outcome }}" = success ]; then
+              echo "Meta AI accepts the session from GitHub's IP for text and pictures. generate-fact-video.yml and generate-mythology-video.yml can use it."
+            elif [ "${{ steps.http.outcome }}" = success ]; then
+              echo "Text works but no picture came back: open the screenshot in the metaai-image-probe artifact to see what meta.ai showed. generate-fact-video.yml works, generate-mythology-video.yml (paintings) does not."
+            else
+              echo "Failed. If the log says logged-out page / cookies expired: copy fresh datr + ecto_1_sess cookies from meta.ai into the secrets."
+              echo "If it is a timeout or a checkpoint page: Meta is blocking the datacenter IP; run generate-fact-video.yml / generate-mythology-video.yml on a self-hosted runner instead."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f endpoint.log ]; then echo "--- endpoint.log (last 40 lines)"; tail -40 endpoint.log; fi
+
+  resume:
+    name: Run the failed uploads again
+    if: ${{ inputs.task == 'resume' }}
+    permissions:
+      contents: read
+      actions: write   # re-run the failed jobs of the run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120   # up to 25 minutes for the run to end, the 10 or 30 minutes the platform is given, up to 45 for the workflow's other runs to end
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: pipeline }
+      - name: Wait, then re-run the failed upload legs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ inputs.run_id }}
+          ATTEMPT: ${{ inputs.attempt }}
+          DRY: ${{ inputs.dry_run && '--dry' || '' }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 pipeline/resume_uploads.py --repo "$REPO" --run-id "$RUN_ID" --attempt "$ATTEMPT" $DRY
+
+  deploy:
+    name: Deploy to Vercel (production)
+    if: ${{ github.event_name == 'push' || inputs.task == 'deploy' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      VERCEL_ORG_ID: team_UKqCyolgYQMQPXLsWhvLwffy
+      VERCEL_PROJECT_ID: prj_KW6HjVlMKEAhAjv9oIKcK3lrPyCX
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          [ -n "$VERCEL_TOKEN" ] || { echo "::error::VERCEL_TOKEN repo secret is missing. Create a token at vercel.com > Account settings > Tokens and add it under Settings > Secrets and variables > Actions."; exit 1; }
+          npm install -g vercel@69 >/dev/null 2>&1   # major pinned: a CLI rewrite must not break the daily deploy
+          # run from the repo root: the project's Root Directory is dashboard/, and .vercelignore keeps the upload
+          # to that folder only (the build itself happens on Vercel, with the environment variables stored there)
+          url=$(vercel deploy --prod --yes --token="$VERCEL_TOKEN")
+          echo "deployed $url"
+          {
+            echo "### Dashboard deployed"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Commit | \`${GITHUB_SHA::7}\` |"
+            echo "| URL | $url |"
+          } >> "$GITHUB_STEP_SUMMARY"

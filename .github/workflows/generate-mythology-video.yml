@@ -10,7 +10,7 @@ name: Generate - Mythology video (Meta AI)
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
-# Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to the INSTAGRAM accounts
+# Test them first with the Meta AI check (maintain.yml, task = check-metaai). Uploads go to the INSTAGRAM accounts
 # allowed for group "story" (IG_USERn_FOR; unset = every account) and to the YOUTUBE channels whose YT_USERn_FOR names
 # "mythology" (VedaVibe; never the story channel), see the note under `on:`.
 # Scheduled once a day: the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos

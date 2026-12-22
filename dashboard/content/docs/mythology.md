@@ -27,7 +27,7 @@ Shared, read-only: `pipeline/upload_accounts.py`, `upload-video.yml`, the `repor
 
 ## Secrets
 
-The same two cookies as the fact video: `META_AI_DATR` and `META_AI_ECTO_1_SESS` (optional `META_AI_ABRA_SESS`), see [Fact video > Secrets](/docs/fact#secrets). Test them with **Check - Keys, minutes, Meta AI** (`what` = metaai) before the first run.
+The same two cookies as the fact video: `META_AI_DATR` and `META_AI_ECTO_1_SESS` (optional `META_AI_ABRA_SESS`), see [Fact video > Secrets](/docs/fact#secrets). Test them with the Meta AI check (Actions > **Maintain**, `task` = check-metaai) before the first run.
 
 ## Run it by hand
 

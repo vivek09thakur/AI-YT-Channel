@@ -1,6 +1,6 @@
 # Audience feedback
 
-The **notes** task of the **Maintain - Notes, analytics, cleanup** workflow closes the loop between what the channels publish and what the writers plan next. Every other day it reads the YouTube analytics of every upload channel, works out which kinds of videos kept viewers and which did not, lets **Meta AI** (the same free meta.ai browser session the fact and mythology videos use, so no LLM tokens) write a short page of notes per channel, and stores the notes on the `videos` branch. The next generation runs download their channel's notes and put them into the topic and script prompts. The notes are advice to the model: the word budgets, formats and voices stay as they are. The one thing the loop changes by itself is the **publishing time**: the daily **slots** task below moves a workflow's due time to the hour its channel's videos did best in, and moves it back when that did not work.
+The **notes** task of the **Maintain** workflow closes the loop between what the channels publish and what the writers plan next. Every other day it reads the YouTube analytics of every upload channel, works out which kinds of videos kept viewers and which did not, lets **Meta AI** (the same free meta.ai browser session the fact and mythology videos use, so no LLM tokens) write a short page of notes per channel, and stores the notes on the `videos` branch. The next generation runs download their channel's notes and put them into the topic and script prompts. The notes are advice to the model: the word budgets, formats and voices stay as they are. The one thing the loop changes by itself is the **publishing time**: the daily **slots** task below moves a workflow's due time to the hour its channel's videos did best in, and moves it back when that did not work.
 
 ## What it does, step by step
 
@@ -82,7 +82,7 @@ A group named by a channel that no workflow uploads with gets its notes anyway (
 
 Notes are scheduled at 3:53 am IST every other day (`23 22 */2 * *`), a few hours before the first generation slot of the day, so new notes are in place before the 7 am videos; the slot tuning runs daily at 4:23 am IST (`53 22 * * *`), a notes run does the slots as well. Notes take about 6 minutes with Meta AI (installing the browser stack is most of it) and about 1 minute without; a slots-only run about 1 minute.
 
-By hand (Actions > Maintain - Notes, analytics, cleanup > Run workflow, `task` = notes; `task` = slots runs the slot tuning only; `task` = report gives the analytics only, read-only, nothing written to the `videos` branch):
+By hand (Actions > Maintain > Run workflow, `task` = notes; `task` = slots runs the slot tuning only; `task` = report gives the analytics only, read-only, nothing written to the `videos` branch):
 
 | Input | Default | What |
 |---|---|---|

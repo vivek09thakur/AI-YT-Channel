@@ -90,15 +90,15 @@ npm start
 
 The app lives in `dashboard/` on `main`, next to the pipeline. `vercel.json` pins the Next.js preset and the Mumbai region (`bom1`, change if you are elsewhere) and declares the schedule that calls `/api/trigger`.
 
-Vercel's Git integration is **not** connected to the repo. It would react to every push on every branch, and the workflows push to `main` (story and fact files) and to `videos` several times a day; each of those showed up as a failed or skipped deployment. Instead the **Deploy - Dashboard** workflow (`.github/workflows/deploy-dashboard.yml`) uploads this folder with the Vercel CLI and lets Vercel build it. It runs when a push to `main` changes something under `dashboard/`, or by hand from Actions → Deploy - Dashboard → Run workflow. The root `.vercelignore` limits the upload to `dashboard/` (minus `node_modules`, `.next`, `.env*`).
+Vercel's Git integration is **not** connected to the repo. It would react to every push on every branch, and the workflows push to `main` (story and fact files) and to `videos` several times a day; each of those showed up as a failed or skipped deployment. Instead the **deploy** task of the **Maintain** workflow (`.github/workflows/maintain.yml`) uploads this folder with the Vercel CLI and lets Vercel build it. It runs when a push to `main` changes something under `dashboard/`, or by hand from Actions → Maintain → Run workflow with `task` = deploy. The root `.vercelignore` limits the upload to `dashboard/` (minus `node_modules`, `.next`, `.env*`).
 
 One-time setup:
 
 1. Vercel → Add New → Project → Create without a Git repository (or import the repo once, then Settings → Git → Disconnect). Framework preset: Next.js. Root Directory: `dashboard`.
 2. Settings → Environment Variables: the four required ones above (and any optional ones, plus `CRON_SECRET` for the schedule), for Production.
-3. `cd dashboard && npx vercel link` on your PC, pick the project. Copy `orgId` and `projectId` from the `.vercel/project.json` it writes into the `env` block at the top of `deploy-dashboard.yml` (they are ids, not secrets).
+3. `cd dashboard && npx vercel link` on your PC, pick the project. Copy `orgId` and `projectId` from the `.vercel/project.json` it writes into the `env` block of the `deploy` job in `maintain.yml` (they are ids, not secrets).
 4. Vercel → Account settings → Tokens → Create, scoped to the team that owns the project. Add it to the repo as the `VERCEL_TOKEN` secret (Settings → Secrets and variables → Actions). The workflow stops with a clear error when it is missing.
-5. Actions → Deploy - Dashboard → Run workflow. The run's summary shows the deployment URL; Vercel points the project domain at it.
+5. Actions → Maintain → Run workflow with `task` = deploy. The run's summary shows the deployment URL; Vercel points the project domain at it.
 
 Build errors show on Vercel (the CLI prints the inspect URL in the run log), so run `npm run lint` and `npm run build` before pushing. The free Hobby plan is enough; the app makes a handful of GitHub API calls per page load (well under the 5,000/hour token limit even with the one-minute refresh).
 
@@ -119,7 +119,7 @@ Request: `GET` or `POST https://<your-dashboard>/api/trigger` with header `Autho
 Setup:
 
 1. Vercel → Settings → Environment Variables → add `CRON_SECRET` (any random string, 16+ characters) for Production. Make sure the `GITHUB_TOKEN` there has **Actions: read and write**, and give it **no expiration** (a fine-grained token with an expiry date takes the trigger down with it on that day; GitHub removes a token only after a year of no use, and this one is used every 15 minutes).
-2. Run the Deploy dashboard workflow (or Redeploy on Vercel). Vercel reads `CRON_SECRET` at build time and creates the schedule from `vercel.json`; it appears under the project's **Schedules** tab with its execution history, and can be paused or run now from there.
+2. Run the deploy task (Actions → Maintain → Run workflow, `task` = deploy), or Redeploy on Vercel. Vercel reads `CRON_SECRET` at build time and creates the schedule from `vercel.json`; it appears under the project's **Schedules** tab with its execution history, and can be paused or run now from there.
 3. Test: open `https://<your-dashboard>/api/trigger?dry=1&key=<CRON_SECRET>` in a browser; the response says what would start and why not. Or press "Run now" on the schedule and look at the execution history.
 
 Changing `CRON_SECRET` later needs a redeploy (Vercel sends the value the current deployment was built with). To use another scheduler as well or instead, for example [cron-job.org](https://cron-job.org) every 10 minutes 9 am to 10 pm `Asia/Kolkata`, set `TRIGGER_SECRET` and send it as `Authorization: Bearer <TRIGGER_SECRET>`; the route only starts a run when one is due, so two schedulers calling it do no harm.
@@ -155,4 +155,4 @@ Upload results come from the job names of each run (`Upload shorts / Upload yout
 | `src/components/` | Board (React Flow) and tiles, account and workflow modals, Runs page, the Wiring map used by the Wiring and Secrets pages, top bar with the menu, docs shell and Markdown renderer. |
 | `src/app/icon.svg`, `src/components/Logo.tsx`, `brand/` | The logo: a flat cat face in four colour blocks (pink, teal, yellow, orange) with two white pill eyes, one ear up and one turned out. `icon.svg` is the drawing and the browser tab icon; `Logo.tsx` is the same drawing inline for the top bar and the sign-in page, where it blinks now and then. To change it, edit both, then run `python brand/make.py` (needs Pillow and Edge or Chrome) to rebuild `favicon.ico`, `apple-icon.png` and the link preview picture `opengraph-image.png`; the layout of that picture is `brand/og.html`. |
 | `src/lib/docs.ts`, `src/app/docs/` | The docs pages: page list, Markdown loading and section list, the `/docs` and `/docs/[slug]` routes. |
-| `content/docs/`, `public/guide/` | The Markdown sources of these pages and the screenshots they use. Edit the `.md` files and push; the deploy workflow republishes them. |
+| `content/docs/`, `public/guide/` | The Markdown sources of these pages and the screenshots they use. Edit the `.md` files and push; the deploy task republishes them. |

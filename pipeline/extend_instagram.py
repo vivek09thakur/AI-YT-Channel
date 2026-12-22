@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extend job of "Secrets - Renew and watch": keep every Instagram upload token alive without a
+"""Extend job of the Maintain workflow (task secrets): keep every Instagram upload token alive without a
 human, and write any new value back to the repo secret, so an Instagram login never has to be renewed by hand.
 
 Two kinds of token upload to Instagram, and each stops expiring in its own way:
@@ -67,7 +67,7 @@ import stop_run  # noqa: E402
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 GRAPH = 'https://graph.facebook.com/v21.0'
 REFRESH_URL = 'https://graph.instagram.com/refresh_access_token'
-WORKFLOW = 'Secrets - Renew and watch'
+WORKFLOW = 'Secrets - extend (Instagram tokens)'
 NEEDS_HUMAN = ('expired', 'not_written')
 
 
@@ -398,7 +398,7 @@ def main():
         stop_run.stop(f'{WORKFLOW}: the secret SECRETS_WRITE_TOKEN is not set, so a refreshed token could not be '
                       'stored - nothing was refreshed. Add a fine-grained GitHub token with Secrets: read and write on '
                       'this repo as SECRETS_WRITE_TOKEN (Settings > Secrets and variables > Actions), or run with '
-                      'check_only.')
+                      'dry_run.')
     if not a.check and not a.repo:
         print('::error::--repo owner/repo is needed to write the secrets back', file=sys.stderr)
         sys.exit(2)

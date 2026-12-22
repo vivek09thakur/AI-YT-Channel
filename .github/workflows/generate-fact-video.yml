@@ -8,7 +8,7 @@ name: Generate - Fact video (Meta AI)
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
-# Test them first with "Check - Keys, minutes, Meta AI" (check.yml, what = metaai). Uploads go to the Instagram accounts
+# Test them first with the Meta AI check (maintain.yml, task = check-metaai). Uploads go to the Instagram accounts
 # whose IG_USERn_FOR names group "fact" and nowhere else: not to YouTube and not to the fact channel's Instagram (since
 # 20 Dec; until then the video shared group "nlm" with the NotebookLM shorts). "fact" is an opt-in group, so an account
 # without IG_USERn_FOR does not count, and while no page is tagged the scheduled slots make nothing (guard job).

@@ -22,7 +22,7 @@ YouTube: the Google sign-in in a browser window with channel n's own Desktop OAu
 of docs > NotebookLM guide > section 3; tokens of such a project never expire), then asks YouTube which channel the
 token belongs to and names it, so a wrong account is caught before anything is pushed.
 Then every value goes to the repo with `gh secret set` (origin remote of this checkout, or --repo) and, for Meta AI,
-the "Check - Keys, minutes, Meta AI" workflow is started so the new cookies are tested on a runner. No value is printed.
+the Meta AI check (Maintain workflow, task check-metaai) is started so the new cookies are tested on a runner. No value is printed.
 
 When to run it: the failure issue or run log says "Meta AI cookies expired" / "Meta AI logged out" / "NotebookLM auth
 failed - re-mint the master token" / YouTube "invalid_grant" (token revoked, or still one of the old 7-day tokens).
@@ -208,7 +208,7 @@ def main():
     ap.add_argument('--browser-timeout', type=int, default=300, help='seconds to wait for the meta.ai login')
     ap.add_argument('--repo', default='', help='owner/name (default: origin remote of this checkout)')
     ap.add_argument('--out', default='', help='write NAME=value lines to this file instead of pushing (then: setup.ps1 -Secrets FILE)')
-    ap.add_argument('--no-check', action='store_true', help='do not start the Check workflow after pushing Meta AI cookies')
+    ap.add_argument('--no-check', action='store_true', help='do not start the Meta AI check after pushing Meta AI cookies')
     a = ap.parse_args()
     if a.only == 'youtube' and not (a.yt_user and 1 <= a.yt_user <= 5):
         ap.error('--only youtube needs --yt-user N (1-5): which YT_USERn_* secrets to renew')
@@ -239,8 +239,8 @@ def main():
     if failed:
         raise SystemExit(f'{len(failed)} secret(s) not set: {", ".join(failed)}')
     if 'META_AI_DATR' in values and not a.no_check:
-        r = subprocess.run(['gh', 'workflow', 'run', 'check.yml', '--repo', repo, '-f', 'what=metaai'], capture_output=True, text=True)
-        print('Check - Keys, minutes, Meta AI:', 'started, see https://github.com/%s/actions/workflows/check.yml' % repo if r.returncode == 0 else 'not started: ' + r.stderr.strip())
+        r = subprocess.run(['gh', 'workflow', 'run', 'maintain.yml', '--repo', repo, '-f', 'task=check-metaai'], capture_output=True, text=True)
+        print('Meta AI check (Maintain, task check-metaai):', 'started, see https://github.com/%s/actions/workflows/maintain.yml' % repo if r.returncode == 0 else 'not started: ' + r.stderr.strip())
     if 'NOTEBOOKLM_MASTER_TOKEN_JSON' in values:
         print('NotebookLM: the next "Generate - NotebookLM fact short" run checks the token in its first job.')
     if a.only == 'youtube':

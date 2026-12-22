@@ -5,7 +5,7 @@ An upload leg ("Upload instagram/user2") tries three times, 90 seconds apart, an
 was the end of it: the video was on YouTube and never on Instagram (or the other way round) unless someone ran the
 upload workflow by hand, because the day's guard counts the video as delivered and no later slot touches it. Now the
 upload workflow asks for this script when a leg fails (job "Try the failed uploads again later" in upload-video.yml
-starts resume-uploads.yml). It waits until the run is over, waits DELAY_MIN more, and tells GitHub to re-run the failed
+starts maintain.yml with task resume). It waits until the run is over, waits DELAY_MIN more, and tells GitHub to re-run the failed
 jobs of that run: the same video, the same captions, only the legs that failed. A run gets MAX_ATTEMPTS attempts in
 all, so two more tries: 10 minutes after the first failure and 30 minutes after the second.
 A re-run joins its workflow's concurrency group again. Behind a run that is in progress it would wait as "pending",
