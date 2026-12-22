@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-22 | physics | **Why Do Heavy Steel Ships Float on Water?** | 1:16 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-do-heavy-steel-ships-float-on-water-48/reel.mp4) (7 MB) | [#48](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50964389340) |
 | 2026-12-22 | ben10 | **Why Does Heatblast Melt Rocks Without Burning Himself?** | 1:13 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-heatblast-melts-his-surroundings-wit-47/reel.mp4) (5 MB) | [#47](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50950584665) |
 | 2026-12-21 | science | **Why Do Airplanes Leave White Trails in the Sky?** | 1:06 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-airplanes-leave-white-trails-in-the-43/reel.mp4) (5 MB) | [#43](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50722177064) |
 | 2026-12-21 | physics | **Why Does a Curveball Curve Sideways?** | 1:12 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-curveball-curves-sideways-in-the-a-42/reel.mp4) (8 MB) | [#42](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50708447185) |
