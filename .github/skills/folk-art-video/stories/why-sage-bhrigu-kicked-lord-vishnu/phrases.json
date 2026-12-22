@@ -1,0 +1,903 @@
+{
+ "fps": 30,
+ "duration": 56.68,
+ "total_frames": 1700,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "A sage walked straight up to the preserver",
+   "t0": 0.15,
+   "t1": 2.025,
+   "f0": 4,
+   "f1": 61,
+   "words": [
+    {
+     "w": "A",
+     "f": 4
+    },
+    {
+     "w": "sage",
+     "f": 6
+    },
+    {
+     "w": "walked",
+     "f": 13
+    },
+    {
+     "w": "straight",
+     "f": 22
+    },
+    {
+     "w": "up",
+     "f": 35
+    },
+    {
+     "w": "to",
+     "f": 38
+    },
+    {
+     "w": "the",
+     "f": 41
+    },
+    {
+     "w": "preserver",
+     "f": 46
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "of the universe and kicked him in the chest.",
+   "t0": 2.025,
+   "t1": 3.9,
+   "f0": 61,
+   "f1": 117,
+   "words": [
+    {
+     "w": "of",
+     "f": 61
+    },
+    {
+     "w": "the",
+     "f": 64
+    },
+    {
+     "w": "universe",
+     "f": 69
+    },
+    {
+     "w": "and",
+     "f": 82
+    },
+    {
+     "w": "kicked",
+     "f": 86
+    },
+    {
+     "w": "him",
+     "f": 96
+    },
+    {
+     "w": "in",
+     "f": 101
+    },
+    {
+     "w": "the",
+     "f": 104
+    },
+    {
+     "w": "chest.",
+     "f": 109
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Three great gods sit on high thrones",
+   "t0": 4.8,
+   "t1": 6.759,
+   "f0": 144,
+   "f1": 203,
+   "words": [
+    {
+     "w": "Three",
+     "f": 144
+    },
+    {
+     "w": "great",
+     "f": 154
+    },
+    {
+     "w": "gods",
+     "f": 164
+    },
+    {
+     "w": "sit",
+     "f": 171
+    },
+    {
+     "w": "on",
+     "f": 177
+    },
+    {
+     "w": "high",
+     "f": 181
+    },
+    {
+     "w": "thrones",
+     "f": 189
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "to rule the cosmic worlds.",
+   "t0": 6.759,
+   "t1": 8.13,
+   "f0": 203,
+   "f1": 244,
+   "words": [
+    {
+     "w": "to",
+     "f": 203
+    },
+    {
+     "w": "rule",
+     "f": 207
+    },
+    {
+     "w": "the",
+     "f": 215
+    },
+    {
+     "w": "cosmic",
+     "f": 220
+    },
+    {
+     "w": "worlds.",
+     "f": 232
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "A council of sages argues over which god holds",
+   "t0": 8.58,
+   "t1": 11.008,
+   "f0": 257,
+   "f1": 330,
+   "words": [
+    {
+     "w": "A",
+     "f": 257
+    },
+    {
+     "w": "council",
+     "f": 259
+    },
+    {
+     "w": "of",
+     "f": 273
+    },
+    {
+     "w": "sages",
+     "f": 277
+    },
+    {
+     "w": "argues",
+     "f": 286
+    },
+    {
+     "w": "over",
+     "f": 298
+    },
+    {
+     "w": "which",
+     "f": 305
+    },
+    {
+     "w": "god",
+     "f": 315
+    },
+    {
+     "w": "holds",
+     "f": 321
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "the purest quality of goodness.",
+   "t0": 11.008,
+   "t1": 12.67,
+   "f0": 330,
+   "f1": 380,
+   "words": [
+    {
+     "w": "the",
+     "f": 330
+    },
+    {
+     "w": "purest",
+     "f": 336
+    },
+    {
+     "w": "quality",
+     "f": 348
+    },
+    {
+     "w": "of",
+     "f": 361
+    },
+    {
+     "w": "goodness.",
+     "f": 365
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "Sage Bhrigu takes",
+   "t0": 13.57,
+   "t1": 14.558,
+   "f0": 407,
+   "f1": 437,
+   "words": [
+    {
+     "w": "Sage",
+     "f": 407
+    },
+    {
+     "w": "Bhrigu",
+     "f": 415
+    },
+    {
+     "w": "takes",
+     "f": 427
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "the task upon himself to test them all.",
+   "t0": 14.558,
+   "t1": 16.6,
+   "f0": 437,
+   "f1": 498,
+   "words": [
+    {
+     "w": "the",
+     "f": 437
+    },
+    {
+     "w": "task",
+     "f": 443
+    },
+    {
+     "w": "upon",
+     "f": 451
+    },
+    {
+     "w": "himself",
+     "f": 458
+    },
+    {
+     "w": "to",
+     "f": 472
+    },
+    {
+     "w": "test",
+     "f": 476
+    },
+    {
+     "w": "them",
+     "f": 484
+    },
+    {
+     "w": "all.",
+     "f": 492
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "He visits Brahma first,",
+   "t0": 17.05,
+   "t1": 18.235,
+   "f0": 512,
+   "f1": 547,
+   "words": [
+    {
+     "w": "He",
+     "f": 512
+    },
+    {
+     "w": "visits",
+     "f": 515
+    },
+    {
+     "w": "Brahma",
+     "f": 526
+    },
+    {
+     "w": "first,",
+     "f": 538
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "but the creator ignores his proud greeting.",
+   "t0": 18.235,
+   "t1": 20.48,
+   "f0": 547,
+   "f1": 614,
+   "words": [
+    {
+     "w": "but",
+     "f": 547
+    },
+    {
+     "w": "the",
+     "f": 553
+    },
+    {
+     "w": "creator",
+     "f": 558
+    },
+    {
+     "w": "ignores",
+     "f": 571
+    },
+    {
+     "w": "his",
+     "f": 584
+    },
+    {
+     "w": "proud",
+     "f": 590
+    },
+    {
+     "w": "greeting.",
+     "f": 599
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "Next, Bhrigu finds Shiva,",
+   "t0": 21.38,
+   "t1": 22.836,
+   "f0": 641,
+   "f1": 685,
+   "words": [
+    {
+     "w": "Next,",
+     "f": 641
+    },
+    {
+     "w": "Bhrigu",
+     "f": 650
+    },
+    {
+     "w": "finds",
+     "f": 663
+    },
+    {
+     "w": "Shiva,",
+     "f": 674
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "who laughs off the sage's deliberate insults.",
+   "t0": 22.836,
+   "t1": 25.53,
+   "f0": 685,
+   "f1": 766,
+   "words": [
+    {
+     "w": "who",
+     "f": 685
+    },
+    {
+     "w": "laughs",
+     "f": 692
+    },
+    {
+     "w": "off",
+     "f": 705
+    },
+    {
+     "w": "the",
+     "f": 711
+    },
+    {
+     "w": "sage's",
+     "f": 718
+    },
+    {
+     "w": "deliberate",
+     "f": 729
+    },
+    {
+     "w": "insults.",
+     "f": 751
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "Finally, the angry sage reaches",
+   "t0": 25.98,
+   "t1": 27.625,
+   "f0": 779,
+   "f1": 829,
+   "words": [
+    {
+     "w": "Finally,",
+     "f": 779
+    },
+    {
+     "w": "the",
+     "f": 793
+    },
+    {
+     "w": "angry",
+     "f": 798
+    },
+    {
+     "w": "sage",
+     "f": 808
+    },
+    {
+     "w": "reaches",
+     "f": 815
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "text": "Vaikuntha where Lord Vishnu rests asleep.",
+   "t0": 27.625,
+   "t1": 29.84,
+   "f0": 829,
+   "f1": 895,
+   "words": [
+    {
+     "w": "Vaikuntha",
+     "f": 829
+    },
+    {
+     "w": "where",
+     "f": 846
+    },
+    {
+     "w": "Lord",
+     "f": 855
+    },
+    {
+     "w": "Vishnu",
+     "f": 863
+    },
+    {
+     "w": "rests",
+     "f": 874
+    },
+    {
+     "w": "asleep.",
+     "f": 884
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 7,
+   "text": "Bhrigu raises his foot",
+   "t0": 30.74,
+   "t1": 31.77,
+   "f0": 922,
+   "f1": 953,
+   "words": [
+    {
+     "w": "Bhrigu",
+     "f": 922
+    },
+    {
+     "w": "raises",
+     "f": 932
+    },
+    {
+     "w": "his",
+     "f": 942
+    },
+    {
+     "w": "foot",
+     "f": 947
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 7,
+   "text": "and strikes the divine chest without warning.",
+   "t0": 31.77,
+   "t1": 33.83,
+   "f0": 953,
+   "f1": 1015,
+   "words": [
+    {
+     "w": "and",
+     "f": 953
+    },
+    {
+     "w": "strikes",
+     "f": 958
+    },
+    {
+     "w": "the",
+     "f": 969
+    },
+    {
+     "w": "divine",
+     "f": 974
+    },
+    {
+     "w": "chest",
+     "f": 984
+    },
+    {
+     "w": "without",
+     "f": 992
+    },
+    {
+     "w": "warning.",
+     "f": 1004
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 8,
+   "text": "Vishnu wakes up immediately from",
+   "t0": 34.28,
+   "t1": 35.913,
+   "f0": 1028,
+   "f1": 1077,
+   "words": [
+    {
+     "w": "Vishnu",
+     "f": 1028
+    },
+    {
+     "w": "wakes",
+     "f": 1039
+    },
+    {
+     "w": "up",
+     "f": 1048
+    },
+    {
+     "w": "immediately",
+     "f": 1051
+    },
+    {
+     "w": "from",
+     "f": 1070
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 8,
+   "text": "his deep slumber on the cosmic serpent.",
+   "t0": 35.913,
+   "t1": 37.78,
+   "f0": 1077,
+   "f1": 1133,
+   "words": [
+    {
+     "w": "his",
+     "f": 1077
+    },
+    {
+     "w": "deep",
+     "f": 1083
+    },
+    {
+     "w": "slumber",
+     "f": 1090
+    },
+    {
+     "w": "on",
+     "f": 1102
+    },
+    {
+     "w": "the",
+     "f": 1105
+    },
+    {
+     "w": "cosmic",
+     "f": 1111
+    },
+    {
+     "w": "serpent.",
+     "f": 1121
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 9,
+   "text": "Instead of burning the sage to ashes,",
+   "t0": 38.68,
+   "t1": 40.797,
+   "f0": 1160,
+   "f1": 1224,
+   "words": [
+    {
+     "w": "Instead",
+     "f": 1160
+    },
+    {
+     "w": "of",
+     "f": 1175
+    },
+    {
+     "w": "burning",
+     "f": 1179
+    },
+    {
+     "w": "the",
+     "f": 1194
+    },
+    {
+     "w": "sage",
+     "f": 1201
+    },
+    {
+     "w": "to",
+     "f": 1209
+    },
+    {
+     "w": "ashes,",
+     "f": 1213
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 9,
+   "text": "the god kneels down softly.",
+   "t0": 40.797,
+   "t1": 42.35,
+   "f0": 1224,
+   "f1": 1270,
+   "words": [
+    {
+     "w": "the",
+     "f": 1224
+    },
+    {
+     "w": "god",
+     "f": 1230
+    },
+    {
+     "w": "kneels",
+     "f": 1237
+    },
+    {
+     "w": "down",
+     "f": 1249
+    },
+    {
+     "w": "softly.",
+     "f": 1258
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 10,
+   "text": "Vishnu massages the sage's foot",
+   "t0": 42.8,
+   "t1": 44.466,
+   "f0": 1284,
+   "f1": 1334,
+   "words": [
+    {
+     "w": "Vishnu",
+     "f": 1284
+    },
+    {
+     "w": "massages",
+     "f": 1296
+    },
+    {
+     "w": "the",
+     "f": 1311
+    },
+    {
+     "w": "sage's",
+     "f": 1317
+    },
+    {
+     "w": "foot",
+     "f": 1326
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 10,
+   "text": "and asks if his hard chest hurt him.",
+   "t0": 44.466,
+   "t1": 46.26,
+   "f0": 1334,
+   "f1": 1388,
+   "words": [
+    {
+     "w": "and",
+     "f": 1334
+    },
+    {
+     "w": "asks",
+     "f": 1340
+    },
+    {
+     "w": "if",
+     "f": 1347
+    },
+    {
+     "w": "his",
+     "f": 1351
+    },
+    {
+     "w": "hard",
+     "f": 1357
+    },
+    {
+     "w": "chest",
+     "f": 1365
+    },
+    {
+     "w": "hurt",
+     "f": 1374
+    },
+    {
+     "w": "him.",
+     "f": 1382
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 11,
+   "text": "That is why the mark",
+   "t0": 47.16,
+   "t1": 48.181,
+   "f0": 1415,
+   "f1": 1445,
+   "words": [
+    {
+     "w": "That",
+     "f": 1415
+    },
+    {
+     "w": "is",
+     "f": 1422
+    },
+    {
+     "w": "why",
+     "f": 1426
+    },
+    {
+     "w": "the",
+     "f": 1432
+    },
+    {
+     "w": "mark",
+     "f": 1438
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 11,
+   "text": "of Bhrigu's foot stays on Vishnu's chest forever.",
+   "t0": 48.181,
+   "t1": 50.67,
+   "f0": 1445,
+   "f1": 1520,
+   "words": [
+    {
+     "w": "of",
+     "f": 1445
+    },
+    {
+     "w": "Bhrigu's",
+     "f": 1449
+    },
+    {
+     "w": "foot",
+     "f": 1463
+    },
+    {
+     "w": "stays",
+     "f": 1470
+    },
+    {
+     "w": "on",
+     "f": 1480
+    },
+    {
+     "w": "Vishnu's",
+     "f": 1484
+    },
+    {
+     "w": "chest",
+     "f": 1497
+    },
+    {
+     "w": "forever.",
+     "f": 1507
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 12,
+   "text": "Subscribe for a new story every day.",
+   "t0": 51.57,
+   "t1": 53.68,
+   "f0": 1547,
+   "f1": 1610,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1547
+    },
+    {
+     "w": "for",
+     "f": 1567
+    },
+    {
+     "w": "a",
+     "f": 1573
+    },
+    {
+     "w": "new",
+     "f": 1575
+    },
+    {
+     "w": "story",
+     "f": 1582
+    },
+    {
+     "w": "every",
+     "f": 1593
+    },
+    {
+     "w": "day.",
+     "f": 1604
+    }
+   ]
+  }
+ ],
+ "card": "A sage kicked Vishnu"
+}
