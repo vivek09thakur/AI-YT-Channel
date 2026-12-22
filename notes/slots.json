@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21T01:37:39+00:00",
- "date": "2026-12-21",
+ "generated": "2026-12-22T03:37:20+00:00",
+ "date": "2026-12-22",
  "version": 1,
  "about": "Publishing slots chosen from the channels' views by pipeline/tune_slots.py (Maintain, task slots). active = UTC due times the guard uses while this file is under 4 days old; configured = DUE_UTC of the workflow file.",
  "workflows": {
@@ -96,9 +96,13 @@
     {
      "date": "2026-12-21",
      "event": "stays at 7:30 am: the best usable hour of the last 3 days is its own (7 am, median 356.0 views over 2)"
+    },
+    {
+     "date": "2026-12-22",
+     "event": "stays at 9:30 am: only 0 of its own videos in that slot in the last 3 days, nothing to compare 3 pm with yet"
     }
    ],
-   "summary": "stays at 7:30 am: the best usable hour of the last 3 days is its own (7 am, median 356.0 views over 2)"
+   "summary": "stays at 9:30 am: only 0 of its own videos in that slot in the last 3 days, nothing to compare 3 pm with yet"
   }
  }
 }
