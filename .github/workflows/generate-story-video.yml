@@ -343,10 +343,7 @@ jobs:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
       - name: Phrase timeline
-        # --card: the headline the renderer writes on the first frame (the picker's; the topic for a story given by hand)
-        run: python pipeline/folk/phrases.py --narration work/narration.json --out work/phrases.json --card "$CARD"
-        env:
-          CARD: ${{ steps.pick.outputs.card || steps.topic.outputs.topic }}
+        run: python pipeline/folk/phrases.py --narration work/narration.json --out work/phrases.json
       - name: Scene code (LLM, validated by rendering sample frames in both aspects)
         run: |
           python pipeline/folk/generate_folk.py --topic "$TOPIC" --narration work/narration.json --phrases work/phrases.json --kit "$KIT" \

@@ -3,18 +3,16 @@
 Until Dec 2026 a story wrote its own words: the spoken phrase on a plate at the top of the frame and a 1-3 word keyword
 in gold across the figure. On 21 Dec 2026 the first 10 seconds of the channel's Shorts were laid next to those of the
 channels that tell the same stories in the same flat animation and typically get 10,000 to 200,000 views a Short. None
-of them writes a keyword over the figure. They open on a headline that states the claim of the story, and they show
-the spoken words low in the frame, two or three at a time, the word being spoken in another colour. So for a Short the
-renderer (fit.Renderer) switches the story's own plate and keywords off (draw.NO_PLATE, draw.NO_TITLES) and writes:
+of them writes a keyword over the figure; they show the spoken words low in the frame, two or three at a time, the
+word being spoken in another colour. So for a Short the renderer (fit.Renderer) switches the story's own plate and
+keywords off (draw.NO_PLATE, draw.NO_TITLES) and writes the phrase being spoken in groups of at most GROUP words,
+centred at WORDS_Y of the frame height, the spoken word in gold; the first group stands on frame 0, before the voice
+starts. That is the only text of the video (the channel owner's choice of 22 Dec: one subtitle, no headline at the
+top, no name over the last shot); the Follow button of the last shot keeps its label.
 
-  the card     phrases.json "card" (pipeline/folk/pick_story.py -> phrases.py), in capitals at the top of the frame
-               from frame 0 for CARD_FRAMES frames: what a viewer reads before deciding to stay
-  the words    the phrase being spoken in groups of at most GROUP words, centred at WORDS_Y of the frame height, the
-               spoken word in gold; the first group stands on frame 0, before the voice starts
-
-Both go on after the colour grade, so they keep their own colours. Word times inside a phrase are shared out by letter
-count (pipeline/folk/phrases.py), close enough for the highlight. Landscape renders keep the plate; FOLK_WORDS=0 gives
-a Short its old plate and keywords back.
+The words go on after the colour grade, so they keep their own colours. Word times inside a phrase are shared out by
+letter count (pipeline/folk/phrases.py), close enough for the highlight. Landscape renders keep the plate;
+FOLK_WORDS=0 gives a Short its old plate and keywords back.
 
     img = overlay.draw(img, story.T, f)
 """
@@ -23,9 +21,6 @@ from PIL import Image, ImageDraw
 from . import draw as D
 
 ON = os.environ.get("FOLK_WORDS", "1") != "0"
-CARD_FRAMES, CARD_FADE = 96, 8        # the card stands for the first 3.2 s and goes over the last 8 frames of them
-CARD_Y = 0.135                        # its centre, as a share of the frame height: under the player's top bar, above the heads (fit.HEAD_TOP)
-CARD_SIZE, CARD_MIN, CARD_W = 96, 50, 0.88
 WORDS_Y = 0.715                       # centre of the spoken words: over the legs of a standing figure, above the player's own text
 WORDS_SIZE, WORDS_MIN, WORDS_W = 84, 52, 0.78      # the like and comment buttons of the player take the right edge
 GROUP, GROUP_CHARS = 3, 22            # words and letters a group holds at most
@@ -73,18 +68,6 @@ def spoken(T, f):
     return None
 
 
-def card_lines(text, maxw):
-    """(lines, size): the card on one line when it fits at full size, else on its two most even lines, shrunk until they fit."""
-    words = text.split(); f = D.font(CARD_SIZE)
-    if len(words) < 2 or f.getlength(text) <= maxw: lines = [text]
-    else:
-        m = min(range(1, len(words)), key=lambda j: max(f.getlength(" ".join(words[:j])), f.getlength(" ".join(words[j:]))))
-        lines = [" ".join(words[:m]), " ".join(words[m:])]
-    size = CARD_SIZE
-    while size > CARD_MIN and max(D.font(size).getlength(l) for l in lines) > maxw: size -= 4
-    return lines, size
-
-
 def _sprite(rows, size):
     """Rows of (word, colour) lists as one RGBA sprite on a soft dark halo: every edge first, then every fill, so the
     edge of one word never cuts into its neighbour."""
@@ -117,11 +100,6 @@ def _put(img, sp, cy, alpha=1.0, scale=1.0):
     img.paste(sp, (round(D.OW / 2 - sp.width / 2), round(cy - sp.height / 2)), sp)
 
 
-def card_sprite(text):
-    lines, size = card_lines(" ".join(str(text).upper().split()), D.OW * CARD_W)
-    return _sprite([[(w, GOLD) for w in line.split()] for line in lines], size)
-
-
 def words_sprite(words, hi):
     size = WORDS_SIZE
     while size > WORDS_MIN and D.font(size).getlength(" ".join(words)) > D.OW * WORDS_W: size -= 4
@@ -129,11 +107,8 @@ def words_sprite(words, hi):
 
 
 def draw(img, T, f):
-    """The finished frame f with its words on it: the card of the first seconds and the group being spoken."""
+    """The finished frame f with the group of words being spoken on it."""
     if img is None or not hasattr(img, "paste") or T is None: return img
-    card = str(getattr(T, "card", "") or "").strip()
-    if card and f < CARD_FRAMES:
-        _put(img, _memo(("card", card), lambda: card_sprite(card)), D.OH * CARD_Y, min(1.0, (CARD_FRAMES - f) / CARD_FADE))
     now = spoken(T, f)
     if now:
         words, a, b, k, age = now

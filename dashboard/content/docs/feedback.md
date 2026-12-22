@@ -19,7 +19,7 @@ Once the topic is decided, the script prompt gets the notes without the `Try nex
 
 What each one does with them:
 
-- **Story video (folk art):** `pick_story.py` reads them when choosing the next tale and writing the script. Its length (135-155 words) and its opening rule (one complete claim in the first 12 to 26 words, not a question) are fixed in the picker and win over a length the notes suggest.
+- **Story video (folk art):** `pick_story.py` reads them when choosing the next tale and writing the script. Its length (135-155 words) and its opening rule (the first sentence is one question of 6 to 18 words) are fixed in the picker and win over a length the notes suggest.
 - **Mythology video:** `make_video.py` reads them when choosing the story; the plan gets them without the ideas list and is checked against the story.
 - **NotebookLM short:** `pick_topic.py` reads them when choosing the topic (on top of the genre weights: physics, space and science 3, technology and ai 1).
 - **Fact video:** `make_video.py` reads them when choosing the topic; the script gets them without the ideas list and is checked against the topic.

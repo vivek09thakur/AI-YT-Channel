@@ -23,7 +23,7 @@ import told  # noqa: E402
 from folk2d import draw as D, fit, overlay  # noqa: E402
 from PIL import Image  # noqa: E402
 
-CLAIM = 'Hanuman never married, yet one day his own son stood at a gate and would not let him pass.'
+CLAIM = 'How did Hanuman, who never married, come to have a son who blocked his way?'
 BODY = ('A Bengali telling of the Ramayana sets it in the underworld. Ahiravana has carried Rama and Lakshmana away '
         'in their sleep, and Hanuman goes down after them.\n\n'
         'At the gate stands a young guard, half monkey, half fish. He will not step aside.\n\n'
@@ -38,19 +38,17 @@ def answer(claim, topic='Hanuman Had a Son He Never Knew', body=BODY):
 
 
 class Claim(unittest.TestCase):
-    """The opening of a picked story is one complete claim of 12-26 words, and the story has room to tell it."""
+    """A picked story opens with one question to the viewer and has room to answer it."""
 
-    def test_claim_and_budget_pass(self):
+    def test_question_and_budget_pass(self):
         self.assertEqual(ps.check(answer(CLAIM)), [])
-        two = 'Lakshmana does not sleep for fourteen years. Someone else sleeps every one of those nights for him.'
-        self.assertEqual(ps.opening(two + ' Her name is Urmila.'), two)
 
-    def test_teaser_question_or_long_opening_is_sent_back(self):
-        for claim, needle in (('Hanuman has a son. Nobody knows.', 'opening claim takes the first'),
-                              ('Hanuman never married... yet one day his own son stood at a gate and stopped him.', 'opening claim takes the first'),
-                              ('Hanuman, who never married and never looked at a woman in all his long life, one day found his own son standing at a gate, a guard who would not let him pass.', 'opening claim takes the first'),
-                              ('Why would Hanuman fight his own son at the gate of the underworld one night?', 'asks a question'),
-                              ('In the underworld a young guard stands at a gate and stops Hanuman from passing.', 'sets a scene')):
+    def test_statement_teaser_or_long_question_is_sent_back(self):
+        for claim, needle in (('Hanuman never married, yet one day his own son stood at a gate and would not let him pass.', 'one question to the viewer'),
+                              ('Why Hanuman?', 'one question to the viewer'),
+                              ('Why did Hanuman... fight his own son at the gate of the underworld?', 'one question to the viewer'),
+                              ('How did Hanuman, who never married and never looked at a woman in all his long life, come to find his own son standing guard at a gate?', 'one question to the viewer'),
+                              ('In the underworld, why does a young guard stop Hanuman at a gate?', 'sets a scene')):
             problems = ps.check(answer(claim))
             self.assertTrue(any(needle in p for p in problems), (claim, problems))
 
@@ -74,7 +72,7 @@ class Claim(unittest.TestCase):
                 'Seeing the endless army, Shiva unleashed the mother goddess Kali to drink every single drop of falling blood before it hit the ground.\n\n'
                 'Defeated and humbled by the divine grace, Andhaka suddenly saw the truth and begged Shiva for forgiveness and eternal closeness.\n\n'
                 'Shiva granted him passage into his own divine family, making the repentant demon a permanent part of his heavenly household forever.')
-        problems = ps.check(answer('Andhaka attacks Shiva with an army that grows with every drop of his own blood, and still ends as his servant.', body=long))
+        problems = ps.check(answer('Why did Andhaka, whose every drop of blood became a demon, end as the servant of Shiva?', body=long))
         self.assertEqual(len(problems), 1, problems)
         self.assertIn('sentences average', problems[0])
 
@@ -93,10 +91,6 @@ class Claim(unittest.TestCase):
         ps.call_with_fallback = down
         self.assertEqual(ps.unfounded(answer(CLAIM), 'p', 'm'), [])
 
-    def test_card_is_the_models_when_short_else_the_title(self):
-        self.assertEqual(ps.card_for({'card': 'Hanuman had a son.'}, 'T'), 'Hanuman had a son')
-        self.assertEqual(ps.card_for({'card': 'The son that Hanuman never knew he had until that day'}, 'Hanuman Had a Son He Never Knew'), 'Hanuman Had a Son He Never Knew')
-        self.assertEqual(ps.card_for({}, 'Hanuman Had a Son He Never Knew'), 'Hanuman Had a Son He Never Knew')
 
 
 class NeverTwice(unittest.TestCase):
@@ -276,7 +270,7 @@ class CloseUp(unittest.TestCase):
 
 
 class Words(unittest.TestCase):
-    """A Short's words are the renderer's: the card of the first seconds, the spoken words low in the frame."""
+    """A Short has one text, written by the renderer: the spoken words low in the frame."""
 
     def test_groups_end_at_a_pause_and_are_shared_out_evenly(self):
         self.assertEqual(overlay.groups('Krishna watched the war with closed eyes.'.split()), [(0, 3), (3, 5), (5, 7)])
@@ -292,22 +286,29 @@ class Words(unittest.TestCase):
         self.assertEqual(overlay.spoken(T, 82)[:3], ('yet his own son stood there.'.split(), 0, 3))
         self.assertEqual(overlay.spoken(T, 140)[1:4], (3, 6, 5))                  # no word times in the file: shared out over the phrase
 
-    def test_renderer_writes_card_and_words_and_drops_the_storys_own(self):
+    def test_renderer_writes_the_words_and_drops_every_other_text(self):
         seen = []
-        T = type('T', (), {'total': 300, 'card': 'Hanuman had a son', 'ph': [{'text': 'Hanuman never married,', 'f0': 4, 'f1': 50}]})()
+        T = type('T', (), {'total': 300, 'ph': [{'text': 'Hanuman never married,', 'f0': 4, 'f1': 50}]})()
 
         def render_frame(f):
             seen.append((D.NO_PLATE, D.NO_TITLES))
-            return Image.new('RGB', (D.OW, D.OH), (40, 30, 60))
+            c = D.Canvas()
+            c.text('HANUMAN', 540, 700, 110)                                      # a keyword, or the name over the last shot
+            c.text('Follow', 540, 1700, 62, label=True)                           # the wording of the Follow button
+            return c.finish()
         r = fit.Renderer(type('S', (), {'SHOTS': [('a', 0, 150), ('b', 150, 300)], 'T': T, 'render_frame': staticmethod(render_frame)}))
         r.on = False
+        grade = D.GRADE
+        self.addCleanup(lambda: setattr(D, 'GRADE', grade))
+        D.GRADE = 'none'                                                          # no grain: an empty canvas is one colour
         flat = lambda im, y0, y1: all(lo == hi for lo, hi in im.crop((0, y0, D.OW, y1)).getextrema())
         first, later, last = r(0), r(120), r(200)
-        self.assertFalse(flat(first, 150, 370))                                   # the card, on the very first frame
-        self.assertFalse(flat(first, 1300, 1450))                                 # and the first words under the figure
-        self.assertTrue(flat(first, 500, 1200))                                   # nothing across the figure
-        self.assertTrue(flat(later, 0, D.OH))                                     # the card is gone after 3.2 s, no words in a pause
-        self.assertEqual(seen, [(True, True), (True, True), (True, False)])       # the last shot keeps its title and button
+        self.assertFalse(flat(first, 1300, 1450))                                 # the first words, before the voice starts
+        self.assertTrue(flat(first, 0, 1200))                                     # no headline at the top, nothing across the figure
+        self.assertTrue(flat(later, 0, 1600))                                     # a pause: no words at all
+        self.assertTrue(flat(last, 0, 1600))                                      # the last shot has no name either
+        self.assertFalse(flat(last, 1640, 1760))                                  # its Follow button keeps its label
+        self.assertEqual(seen, [(True, True)] * 3)
         self.assertEqual((D.NO_PLATE, D.NO_TITLES), (False, False))
 
 

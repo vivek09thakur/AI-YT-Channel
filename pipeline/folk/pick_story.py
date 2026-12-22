@@ -22,8 +22,10 @@ Shorts: no pattern moved views by more than 1.2x). What they share, and this cha
   - an opening that states one complete, impossible-sounding claim in its first 12-26 words (a fact and the twist on
     it), where ours asked "Why ...?" in 8 words;
   - a fact the viewer has not heard about a figure the viewer loves, where ours retold the famous episode as known.
-So the picker asks for that, keeps three titles in a row from starting with the same word (all 31 titles of December
-began with "Why") and writes the headline of the first frame ("card"). A lesser-known fact is where a model invents:
+So the picker asks for room and for the lesser-known fact, and keeps three titles in a row from starting with the same
+word (all 31 titles of December began with "Why"). The opening is the channel owner's choice of 22 Dec: the story
+starts with a question to the viewer, as it did before, not with the claim the comparison suggested, and the only
+words on screen are the spoken ones (no headline). A lesser-known fact is where a model invents:
 the first script written this way opened on "a demon demanded to fuse his body with Shiva, and the god agreed", which
 no Purana tells. So the script names its source, and a script that passes every other check is read once more by the
 LLM as a reader of that source; what it finds unfounded goes back to the writer. That reader is a model too: it
@@ -31,7 +33,7 @@ catches a bent story, it does not replace someone who knows the texts. When the 
 alone, the script with the fewest goes out with a `Story source` warning on the run, so the check cannot cost the
 day's video. --feedback is the audience-notes file the Maintain workflow writes from YouTube
 analytics (what worked lately); it goes into the prompt as is. Writes <out>/script.txt and <out>/pick.json and puts
-topic / notes / card into $GITHUB_OUTPUT. Exit 1 when no LLM could produce a usable script.
+topic / notes into $GITHUB_OUTPUT. Exit 1 when no LLM could produce a usable script.
 """
 import argparse, json, os, re, sys
 from pathlib import Path
@@ -48,9 +50,7 @@ from dedupe import confirmed_match, earlier_lines, find_duplicate, load_index, s
 # the spoken subscribe line (7 words) comes on top (145 words in 8 long sentences made 54 s).
 WORDS = (135, 155)
 SENTENCE = 13        # words a sentence may have on average: the script is spoken, a breath after every thought
-OPENING = (12, 26)   # words of the opening claim: the first sentence, or the first two when the first is shorter
-CARD = (2, 6)        # words of the headline the renderer shows on the first frame (folk2d/overlay.py)
-CARD_CHARS = 36
+QUESTION = (6, 18)   # words of the opening question, the first sentence
 RUN = 2              # this many titles in a row may start with the same word
 HISTORY = 200    # lines of earlier stories shown to the LLM
 SLOW_START = re.compile(r'^(once\b|long ago|a long time|in (the|a|an|ancient)\b|on (mount|the)\b|deep (in|within)\b|high (on|in|above)\b|'
@@ -90,26 +90,22 @@ Choose the NEXT story. Rules:
   things, names and numbers, no ornate adjectives ("terrifying strength", "divine grace"), no stage directions, no
   hashtags, no title inside it. Separate paragraphs (scenes) with a blank line; 6-8 paragraphs. Use "..." for a pause
   at most twice, never in the first paragraph.
-- The opening decides whether a stranger stays. It is ONE claim that sounds impossible, said completely in the first
-  {olo}-{ohi} words (one sentence, or two short ones): a fact about the main character and the twist that contradicts
-  what the viewer expects, for example "Hanuman never married, yet one day his own son stood at a gate and would not
-  let him pass." or "Lakshmana does not sleep for fourteen years. Someone else sleeps every one of those nights for
-  him.". The claim is literally true in the source: something that happens in the story exactly as it is told.
-  Choose a story whose real facts are surprising; never bend a story or add a wish, a deal or an ending to make it
-  sound surprising. It is a statement, not a question, and it does not hide the fact behind a teaser. No scene-setting ("Once",
-  "Long ago", "In the kingdom of", "On Mount Kailash"), no introduction of who someone is. The sentence after it is
-  already the story in motion: who does what.
+- The opening decides whether a stranger stays. The first sentence is ONE question put to the viewer, {qlo}-{qhi}
+  words, that names the main character and the strangest true fact of the story, for example "Why did a sage kick Lord
+  Vishnu in the chest?" or "How did Hanuman come to have a son he never knew?". What the question says happened is
+  literally true in the source: something that happens in the story exactly as it is told. Choose a story whose real
+  facts are surprising; never bend a story or add a wish, a deal or an ending to make the question sound surprising.
+  No scene-setting ("Once", "Long ago", "In the kingdom of", "On Mount Kailash"), no introduction of who someone is.
+  The sentence after the question is already the story in motion: who does what.
 - Every paragraph moves the story and leaves something the viewer wants answered; nothing is described that does not
-  happen. The last paragraph answers the opening claim, as the twist or the meaning, in one or two short sentences.
+  happen. The last paragraph answers the opening question, as the twist or the meaning, in one or two short sentences.
 - Title: under 60 characters, naming the character and the strange fact. Change its form from video to video: a
   statement ("Hanuman Had a Son He Never Knew"), a contradiction ("The Demon Shiva Could Not Refuse"), a number ("The
   14 Years Lakshmana Never Slept"), a question ("Who Fed Four Million Soldiers at Kurukshetra?"). Never start it with
   the first word of the {run} newest titles on the list above when those start alike. No "Part", "EP", "Chapter",
   hashtags, emojis or ALL CAPS.
-- Card: the claim as a headline of {clo}-{chi} words for the first frame of the video, at most {cchars} characters, for
-  example "Hanuman had a son" or "The god who is in debt".
 
-Return JSON: {{"topic": "<title>", "card": "<headline>", "tradition": "<one of the traditions>",
+Return JSON: {{"topic": "<title>", "tradition": "<one of the traditions>",
 "source": "<the text or tradition this telling comes from>",
 "script": "<narration>", "notes": "<one line for the illustrator: characters with their look and colours, key moments>"}}
 '''
@@ -118,17 +114,17 @@ VERIFY_SYSTEM = ('You are a careful reader of the Hindu epics, the Puranas and t
 VERIFY = '''A script for a short video says it retells this source: {source}
 
 Title: {topic}
-Headline shown on the first frame: {card}
 Narration:
 {script}
 
 Check it against what that source, or the tradition it names, really tells. A retelling may shorten and may use simple
 words. It may not change who did what, invent an event, a wish, a deal, a boon, a number or an ending, or state as fact
-what no telling says. Look hardest at the title, the first sentence and the headline: they were written to sound
-surprising, and each must be true as it stands (a title that has the dog refuse heaven is wrong when the king did).
+what no telling says. Look hardest at the title and the first sentence, a question: they were written to sound
+surprising, and what each says happened must be true as it stands (a title that has the dog refuse heaven is wrong
+when the king did; "Why did Krishna fight his own son?" is wrong when he never did).
 
 Return JSON: {{"faithful": true or false, "wrong": ["<one line for each statement the source does not tell: the words of
-the script or the headline, then what the source tells instead>"]}}
+the script or the title, then what the source tells instead>"]}}
 When you do not know the source well enough to judge, return {{"faithful": true, "wrong": []}}.
 '''
 SERIAL = re.compile(r'\b(ep|episode|part|chapter|pt)\b\.?\s*[0-9ivx]+|\b[0-9]+\s*(st|nd|rd|th)\s+part\b|:\s*part\b', re.I)
@@ -158,13 +154,6 @@ def first_sentence(script):
     return re.split(r'(?<=[.!?\u2026])\s+', ' '.join(str(script).split()), maxsplit=1)[0]
 
 
-def opening(script):
-    """The opening claim: the first sentence, or the first two when the first alone is too short to carry a fact and
-    its twist ("Lakshmana does not sleep for fourteen years. Someone else sleeps every one of those nights for him.")."""
-    parts = re.split(r'(?<=[.!?\u2026])\s+', ' '.join(str(script).split()), maxsplit=2)
-    return ' '.join(parts[:2]) if len(parts[0].split()) < OPENING[0] and len(parts) > 1 else parts[0]
-
-
 def opener(title):
     """The word a title starts with, lower case without punctuation."""
     return re.sub(r'[^a-z0-9]', '', (str(title).split() or [''])[0].lower())
@@ -177,10 +166,6 @@ def worn_opener(topic, used, run=RUN):
     return word if word and len(recent) == run and all(opener(t) == word for t in recent) else ''
 
 
-def card_for(ans, topic):
-    """The headline of the first frame: the model's card when it is a short one, else the title without its end mark."""
-    card = ' '.join(str(ans.get('card') or '').split()).strip(' .!"')
-    return card if CARD[0] <= len(card.split()) <= CARD[1] and len(card) <= CARD_CHARS else topic.rstrip(' .!')
 
 
 def check(ans, used=()):
@@ -199,15 +184,13 @@ def check(ans, used=()):
         problems.append('no hashtags, brackets or stage directions inside the narration')
     if TEASER.search(script):
         problems.append('the video stands alone: end with the moral or the twist, not a teaser for a next part')
-    claim = opening(script)
-    n_claim = len(claim.split())
-    if script and (not OPENING[0] <= n_claim <= OPENING[1] or '...' in claim or '\u2026' in claim):
-        problems.append(f'the opening claim takes the first {OPENING[0]}-{OPENING[1]} words, one sentence or two short ones without "...": '
-                        f'a fact about the main character and the twist on it (it has {n_claim} words: "{claim[:120]}")')
-    elif SLOW_START.match(claim):
-        problems.append(f'the opening sets a scene ("{claim[:60]}"); open with the impossible-sounding fact itself, naming the main character')
-    elif first_sentence(script).endswith('?'):
-        problems.append(f'the opening asks a question ("{first_sentence(script)[:80]}"); state the fact and its twist instead, the viewer stays for a claim')
+    question = first_sentence(script)
+    n_q = len(question.split())
+    if script and (not question.endswith('?') or not QUESTION[0] <= n_q <= QUESTION[1] or '...' in question or '\u2026' in question):
+        problems.append(f'the first sentence is one question to the viewer, {QUESTION[0]}-{QUESTION[1]} words ending in "?", that names the main '
+                        f'character and the strangest fact of the story (it is {n_q} words: "{question[:120]}")')
+    elif SLOW_START.match(question):
+        problems.append(f'the opening sets a scene ("{question[:60]}"); ask about the strange fact itself, naming the main character')
     if not str(ans.get('source') or '').strip():
         problems.append('name the "source": the text or tradition this telling really comes from')
     topic = ' '.join(str(ans.get('topic') or '').split())
@@ -247,7 +230,7 @@ def unfounded(ans, provider, model):
     """What the script states that its source does not tell: one line each, [] when the reader finds nothing. No
     answer (every LLM down) and an answer without a list are no objection: the script has passed every other check."""
     prompt = VERIFY.format(source=' '.join(str(ans.get('source') or '').split()), topic=' '.join(str(ans.get('topic') or '').split()),
-                           card=card_for(ans, ' '.join(str(ans.get('topic') or '').split())), script=str(ans.get('script') or '').strip())
+                           script=str(ans.get('script') or '').strip())
     try:
         text, *_ = call_with_fallback(provider, model, VERIFY_SYSTEM, [{'role': 'user', 'content': prompt}], 1500)
     except SystemExit:
@@ -284,7 +267,7 @@ def main():
                            theme=f'Requested theme for this one: {a.theme}\n' if a.theme else '',
                            notes=f'Extra notes: {a.notes}\n' if a.notes else '',
                            feedback=feedback.block(a.feedback, 'choosing the story and writing it'),
-                           lo=WORDS[0], hi=WORDS[1], olo=OPENING[0], ohi=OPENING[1], run=RUN, clo=CARD[0], chi=CARD[1], cchars=CARD_CHARS)
+                           lo=WORDS[0], hi=WORDS[1], qlo=QUESTION[0], qhi=QUESTION[1], run=RUN)
     messages = [{'role': 'user', 'content': prompt}]
     ans = {}
     kept = None   # (objections, answer, provider, model): the script the reader of the source objected to least
@@ -302,7 +285,7 @@ def main():
                 if kept is None or len(wrong) < len(kept[0]):
                     kept = (wrong, ans, p, m)
                 problems = ['a reader of the source finds statements in the script that the source does not tell: ' + ' | '.join(wrong) +
-                            '. Rewrite the opening, the headline and those lines so that every statement is one the source really tells; '
+                            '. Rewrite the title, the opening question and those lines so that every statement is one the source really tells; '
                             'when the real story is not surprising enough, choose another story']
         if not problems:
             print(f'story picked by {p} {m} (attempt {i})')
@@ -323,14 +306,13 @@ def main():
     (out / 'script.txt').write_text(script, encoding='utf-8')
     topic = ' '.join(str(ans['topic']).split())
     notes = ' '.join(str(ans.get('notes') or '').split())
-    card = card_for(ans, topic)
-    pick = {'topic': topic, 'card': card, 'tradition': ans.get('tradition', ''), 'source': ' '.join(str(ans.get('source') or '').split()), 'notes': notes,
+    pick = {'topic': topic, 'tradition': ans.get('tradition', ''), 'source': ' '.join(str(ans.get('source') or '').split()), 'notes': notes,
             'words': len(script.split()), 'provider': p, 'model': m, 'previous': len(history)}
     (out / 'pick.json').write_text(json.dumps(pick, indent=1, ensure_ascii=False), encoding='utf-8')
     print(json.dumps(pick, ensure_ascii=False))
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
-            f.write(f'topic={topic}\nnotes={notes}\ncard={card}\n')
+            f.write(f'topic={topic}\nnotes={notes}\n')
 
 
 if __name__ == '__main__':

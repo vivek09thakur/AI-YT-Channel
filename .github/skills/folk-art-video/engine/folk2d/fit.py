@@ -28,9 +28,9 @@ close-up when the first is the full figure, the full figure when the first is th
 heads). The viewer gets a cut at least every three seconds whatever the story does; Renderer.cuts() lists the frames,
 and the opening check (pipeline/folk/_probe.py) counts them.
 
-Words: a Short's words are written by the renderer on the finished frame (folk2d/overlay.py: the headline of the
-first seconds at the top, the spoken words low in the frame). The story's own caption plate is not drawn, and neither
-are its keywords across the figure, except in the last shot (the spoken subscribe line with its button).
+Words: a Short's words are written by the renderer on the finished frame (folk2d/overlay.py: the spoken words low in
+the frame, nothing else). The story's own caption plate is not drawn, and neither are its screen titles in any shot;
+the Follow button of the last shot keeps its label.
 
     render = Renderer(story_module);  img = render(f)        # instead of story_module.render_frame(f)
 """
@@ -52,7 +52,7 @@ PUNCH = 1.28                          # the second framing of a shot without a c
 DISTINCT = 1.15                       # two framings read as a cut when their zooms differ by at least this factor
 CLEAN_FRAMES = 12                     # the first frames of the video carry no flash
 SIDE = 30                             # output px kept free left and right of the cast
-HEAD_TOP = 370                        # heads (crown and halo included) stay below this line: the card of the first seconds ends at about 365
+HEAD_TOP = 370                        # heads (crown and halo included) stay below this line: the Shorts player lays its own bar over the top of the frame
 EDGE_TOP = 40                         # the highest point of the cast (a raised weapon, a trident tip) stays this far from the top edge
 FEET = 1650                           # the cast rests on this line at most: the Shorts player writes its own text below it
 REST = 0.25                           # share of the spare height left under the feet when the cast is shorter than the room it has
@@ -228,7 +228,7 @@ class Renderer:
 
     def __call__(self, f):
         D.FIT = self.fit(f); D.CLEAN = f < CLEAN_FRAMES
-        D.NO_PLATE = self.words; D.NO_TITLES = self.words and not (self.shots and f >= self.shots[-1][0])
+        D.NO_PLATE = D.NO_TITLES = self.words
         try: img = self.S.render_frame(f)
         finally: D.FIT = None; D.CLEAN = False; D.NO_PLATE = D.NO_TITLES = False
         return overlay.draw(img, getattr(self.S, "T", None), f) if self.words else img

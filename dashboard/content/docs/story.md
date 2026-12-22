@@ -7,7 +7,7 @@ The workflow renders the 1080x1920 Short; the same story code also renders a 192
 ```
 engine/folk2d/      draw.py (canvas, camera, aspect, fonts)  world.py (skies, set pieces, fx)  cast.py (characters, poses, props)
                     animals.py  timeline.py (phrases.json lookup)  fit.py (portrait fill: every shot zoomed in on its cast)
-                    overlay.py (the words of a Short: the headline of the first seconds, the spoken words low in the frame)
+                    overlay.py (the words of a Short: the spoken words low in the frame, its only text)
 engine/render.py    frames "0-N" --story story.py --out frames --workers N     (errors -> previous frame, never aborts)
 engine/audio/       audio.py (music + sfx stems from CUES/MUSIC)  mix.py  finish_audio.py  dsp.py  instruments.py
 example/            story_ramayan.py = the exemplar the LLM copies; story_karna.py = original kit example
@@ -69,8 +69,10 @@ So the story and its words changed (steps 0, 1 and 4):
 
 - **135 to 155 words, 55 to 60 seconds**, spoken a tenth faster (`tts.py --rate +10%`; the voice was at the slow end
   of the channels compared), in 6 to 8 short scenes of plain spoken sentences (13 words a sentence on average at most);
-- **the opening is a claim, not a question**: a fact about the main character and the twist on it, complete in the
-  first 12 to 26 words ("Hanuman never married, yet one day his own son stood at a gate and would not let him pass.");
+- **the opening**: the comparison pointed to a claim ("Hanuman never married, yet one day his own son stood at a gate
+  and would not let him pass."), and one day of Shorts opened that way. On 22 Dec the channel owner chose the question
+  the channel had always opened on: the first sentence is one question to the viewer, 6 to 18 words, naming the main
+  character and the strangest true fact ("Why did a sage kick Lord Vishnu in the chest?");
 - **what most people have not heard**, with the source of the telling named (`pick.json` `source`). A lesser-known
   fact is where a model invents one: the first script written this way opened on a demon who "demanded to fuse his
   body with Shiva", which no Purana tells. So a script that passes every other check is read once more by the LLM as
@@ -78,9 +80,10 @@ So the story and its words changed (steps 0, 1 and 4):
   catches a bent story, it does not replace someone who knows the texts;
 - **titles change form**: a third title in a row may not start with the word the two before it start with (all 31
   titles of December began with "Why"), and the Short is published under the picker's title, word for word;
-- **the words on screen are the renderer's**: the headline (`pick.json` `card`) in capitals at the top of the frame
-  from frame 0 for 3.2 seconds, the spoken words across the lower third, the word being spoken in gold. The caption
-  plate at the top and the gold keyword across the figure are gone.
+- **one subtitle, written by the renderer**: the spoken words across the lower third, two or three at a time, the word
+  being spoken in gold. The caption plate at the top and the gold keyword across the figure are gone. For one day
+  (22 Dec) a headline also stood at the top for the first 3 seconds and a name over the last shot; the channel owner
+  had both removed the same day: one subtitle, nothing else.
 
 None of this guarantees reach: whether a Short is shown beyond its test audience is YouTube's decision, made on how
 many viewers stay, and one of the three channels that sit near 1,000 has openings of this kind and Shorts of 55 to 84
@@ -98,8 +101,8 @@ not on a single upload.
    part / episode numbers, no teaser ending), from a tradition not used by the last two stories, something most people
    have not heard about a figure they know, with the source of the telling named -
    and writes the 135-155 word narration (55-60 s with the spoken subscribe line and the end card; `work/script.txt`,
-   `work/pick.json`, which also holds the `card`, the headline of the first frame, and the `source`). The opening is
-   one claim, complete in the first 12 to 26 words (one sentence, or two short ones): no question, no "...", no
+   `work/pick.json`, which also holds the `source`). The opening is
+   one question to the viewer, 6 to 18 words ending in "?": no "...", no
    scene-setting ("Once", "In the kingdom of"). A script that misses the word budget, the opening or the source, or whose sentences average more
    than 13 words, is sent back, and so is a title that starts with the word the two newest titles on the channel start
    with. A script that passes is then read against its source by the LLM ("what does this state that the source does
@@ -119,14 +122,14 @@ not on a single upload.
    The workflow then adds the `cta` line (default `Subscribe for a new story every day.`) as the last paragraph of the
    script, its own short closing scene, unless the script already asks for the subscribe: the channel turned 0.13 % of
    its viewers into subscribers, and a spoken ask is the one lever a Short has for that.
-1. `tts.py --lead-in 0.15 --rate +10%` narration (the first word at 0.15 s) -> `phrases.py --card` splits it into <= 9-word phrases with frame timings and stores the headline -> `work/phrases.json`
+1. `tts.py --lead-in 0.15 --rate +10%` narration (the first word at 0.15 s) -> `phrases.py` splits it into <= 9-word phrases with frame timings -> `work/phrases.json`
 2. `generate_folk.py` sends `prompt/CONTRACT_FOLK.md` + the example + the phrase brief to the LLM, parses `story.py`/`meta.json`,
    runs `check_story.py` and feeds the problems back (4 attempts, provider fallback via `generate_story.call_with_fallback`).
    The contract asks for 12 to 15 shots, none longer than 6 seconds, and a cast that stands together so the fill can
-   zoom in on it. Its section "The first 10 seconds" asks for a first frame that already shows the claim happening
+   zoom in on it. Its section "The first 10 seconds" asks for a first frame that already shows what the opening question asks about
    (the main character alone and in the act), shots that alternate one figure and a group, four shots in the first
    10 seconds, and a change in the figures at every phrase: show what the words say instead of labelling it. The
-   scene writer draws no words (rule 7): pop titles are dropped by the renderer, except in the last shot. With
+   scene writer draws no words (rule 7): its screen titles are dropped by the renderer in every shot. With
    `--keep-title` (set when the picker chose the story) the Short is published under the picker's title, not under
    the one the scene writer puts in `meta.json`.
 3. `check_story.py`: AST whitelist (only math/random/folk2d, no files/env/subprocess), then a subprocess with API keys scrubbed
@@ -147,7 +150,7 @@ not on a single upload.
    **Portrait fill** (`engine/folk2d/fit.py`): the stories compose with the figures at about a third of the frame height.
    Before a shot is drawn its frames run once in a dry pass that draws nothing and records where every main-plane
    character and animal lands; the shot then gets one zoom (up to 1.5x) and shift on top of the story's own camera so
-   the cast fills the room between the headline of the first seconds and the strip the Shorts player covers with its own text. The
+   the cast fills the room between the bar the Shorts player lays over the top of the frame and the strip it covers with its own text. The
    zoomed window always lies inside the frame the story composed, so nothing is revealed and no figure that was in
    frame is cut; a shot whose cast already spans the frame (or walks in from outside it) stays as it is. Over the 55
    stories in the repository the tallest figure of a frame grows from a median 48 % to 56 % of the frame height, two
@@ -155,7 +158,7 @@ not on a single upload.
    **Close-ups**: a standing figure fills that room at about 1.15x, with a face of 7 % of the frame height. A shot that
    starts in the first 10 seconds and holds one figure whose head stays in place is therefore framed on the head
    instead: the head box (crown and halo included) gets 45 % of the frame height, up to 2.5x, the top of the figure
-   just under the headline, the legs out of the picture. The shot after
+   just under that top bar, the legs out of the picture. The shot after
    a close-up keeps the full-figure fit, so the opening alternates; two figures in a frame, a figure that walks, and
    every shot after second 10 are never close-ups. Over the 59 stories in the repository 26 open on a close-up (zoom
    1.3x to 2.5x, median 2.2x). `FOLK_CLOSE=1` turns them off. The renderer draws no flash in the first 12 frames.
@@ -167,12 +170,11 @@ not on a single upload.
    closer on the heads). Over the 60 stories in the repository that is 223 cuts, every one a zoom change of at least
    1.15x, none failing to render.
    **Words** (`engine/folk2d/overlay.py`): the renderer writes a Short's words on the finished frame, after the colour
-   grade. The headline (`phrases.json` `card`) stands in capitals at the top from frame 0 for 3.2 seconds. The phrase
-   being spoken is shown across the lower third in groups of at most 3 words that end where the voice pauses, the
-   spoken word in gold, the first group up from frame 0. The story's own caption plate is not drawn, and its screen
-   titles of size 48 or more are dropped in every shot but the last (the subscribe line and its button). Over the 59
-   stories in the repository none of the frames sampled (eight a story) fails with it. `FOLK_WORDS=0` gives the old plate and keywords back; landscape
-   keeps the plate.
+   grade. The phrase being spoken is shown across the lower third in groups of at most 3 words that end where the
+   voice pauses, the spoken word in gold, the first group up from frame 0. That is the only text of the video: the
+   story's own caption plate is not drawn and its screen titles of size 48 or more are dropped in every shot; the
+   Follow button of the last shot keeps its label. Over the stories in the repository none of the frames sampled
+   (eight a story) fails with it. `FOLK_WORDS=0` gives the old plate and keywords back; landscape keeps the plate.
 5. `captions.py` adds `description`, `hashtags`, `caption_youtube`, `caption_instagram` and `comment` to `meta.json` (LLM, falls back to the story
    description; the story's own tags first, then the folk-tale trending set from `pipeline/social.py`: `#shorts` + 14 on YouTube,
    `#reels` + 29 on Instagram; `comment` is one question to the viewers about the story plus the `cta` line, which the

@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""phrases.py --narration work/narration.json --out work/phrases.json [--fps 30] [--max-words 9] [--card "Hanuman had a son"]
+"""phrases.py --narration work/narration.json --out work/phrases.json [--fps 30] [--max-words 9]
 
 Turns the exact per-line timings written by pipeline/tts.py into the phrases.json the folk engine's Timeline reads:
-  {fps, duration, total_frames, card, phrases:[{i, text, t0, t1, f0, f1, words:[{w, f}]}]}
-`card` is the headline the renderer shows on the first frame of a Short (folk2d/overlay.py): the picker's card, or the
-topic when the story was given by hand.
+  {fps, duration, total_frames, phrases:[{i, text, t0, t1, f0, f1, words:[{w, f}]}]}
 Every narration line keeps its measured [t0, t1]; long lines are split into caption-sized phrases at commas / clause
 breaks (<= max-words words each) and the line's time is shared between the pieces by character weight.
 The phrase text is always the exact narration text, so subtitles match the voice word for word.
@@ -53,9 +51,8 @@ def build(narr, fps=30, max_words=9):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--narration", default="work/narration.json"); ap.add_argument("--out", default="work/phrases.json")
-    ap.add_argument("--fps", type=int, default=30); ap.add_argument("--max-words", type=int, default=9); ap.add_argument("--card", default=""); a = ap.parse_args()
+    ap.add_argument("--fps", type=int, default=30); ap.add_argument("--max-words", type=int, default=9); a = ap.parse_args()
     narr = json.load(open(a.narration, encoding="utf-8")); d = build(narr, a.fps, a.max_words)
-    if a.card.strip(): d["card"] = " ".join(a.card.split())
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(d, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{d['duration']:.2f}s = {d['total_frames']} frames @ {a.fps}fps, {len(d['phrases'])} phrases from {len(narr['lines'])} lines")

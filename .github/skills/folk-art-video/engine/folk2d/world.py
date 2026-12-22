@@ -177,7 +177,7 @@ def follow_button(c, x, y, t, label="Follow", done="Following", par=0.0):
     k = prog(t, 0.55, 0.75); lab = done if k > 0.5 else label
     col = mixc((255, 130, 60), (60, 190, 120), ease_io(k)); sc = 1 + 0.08 * math.sin(k * math.pi)
     c.rrect(x - 190 * sc, y - 64 * sc, x + 190 * sc, y + 64 * sc, 60 * sc, col, INK, 6, par)
-    c.text(lab, x, y, 62 * sc, (255, 250, 236), INK, 4)
+    c.text(lab, x, y, 62 * sc, (255, 250, 236), INK, 4, label=True)
 
 # ---------- extra set pieces ----------
 def river(c, y, h=120, f=0, par=1.0, col=(60, 140, 210), foam=(200, 230, 255)):

@@ -8,7 +8,7 @@ opening, and no stretch longer than STILL frames in which nothing about the figu
 expression / prop, a figure entering, leaving or moving). The renderer cuts a long opening shot into two framings by
 itself (folk2d/fit.py, Renderer.cuts()); those cuts count here like the story's own, so with the portrait fill on
 both rules are met whatever the scene writer does, and no attempt is spent on them. The words of the first frame are not the story's to get
-right: the renderer writes the headline and the captions itself (folk2d/overlay.py). They are kept apart from
+right: the renderer writes the captions itself (folk2d/overlay.py). They are kept apart from
 "problems" so the caller can decide: check_story.py counts them as problems unless asked not to, generate_folk.py lets a
 story that only misses these go out when the model cannot do better."""
 import argparse, importlib.util, json, os, sys, traceback
