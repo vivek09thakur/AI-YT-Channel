@@ -2,7 +2,8 @@
 """precheck.py --need-minutes N [--prefer auto --model X --voice en-US-ChristopherNeural] [--no-cancel]
 
 Pre-run gate for the video workflows. Checks, in order:
-  1. AI quota      - every LLM provider key is probed with a 1-token request (check_keys.check_llm); picks the provider.
+  1. AI quota      - every LLM provider key is probed with a 1-token request (check_keys.check_llm); picks the provider
+                     and the first of its models that answers (a model out of quota is passed over for the next one).
                      A probe that only times out is retried, and if nothing better answers the run still goes ahead
                      with a warning: generation retries and falls back across keys on its own, so a slow network
                      must not fail the run before it starts. Rejected or exhausted keys still fail it.

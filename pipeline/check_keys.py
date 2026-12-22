@@ -44,7 +44,9 @@ def _probe(provider, model, key):
         url, _, extra = OPENAI_COMPAT[provider]
         body = {'model': model, 'max_tokens': 5, 'messages': PROBE_MSG}
         if provider in REASONING_BODY:
-            body.update(REASONING_BODY[provider], reasoning_effort='minimal', max_tokens=64)
+            # the provider's own reasoning field, as generation sends it: OpenRouter answers 400 to reasoning_effort next to reasoning.effort
+            body.update(REASONING_BODY[provider], max_tokens=64)
+            if 'reasoning_effort' in body: body['reasoning_effort'] = 'minimal'   # the cheapest probe where that is the field
         r = requests.post(url, timeout=PROBE_TIMEOUT, headers={'Authorization': f'Bearer {key}', **extra}, json=body)
     state, note = classify(r.status_code, r.text)
     if state == 'ok' and 'error' in r.text[:200] and '"choices"' not in r.text:
@@ -66,28 +68,36 @@ def probe_once(provider, model, key):
 
 
 def probe(provider, model, allow_fallback=True):
+    """The first model of the provider that can be used: the given one, else its fallback models in the order generation
+    tries them. A model out of quota is passed over like a missing one: every model has a quota of its own, and
+    generation moves on to the next model the same way (on 22 Dec 2026 two story runs were stopped here because
+    gemini-3.8-flash was out of free quota, while gemini-3.5-flash-lite, which wrote that day's stories, was never asked)."""
     key = os.environ.get(KEY_ENV[provider], '')
     if not key:
         return None
     candidates = [model] + [m for m in FALLBACK_MODELS.get(provider, []) if m != model] if allow_fallback else [model]
-    tried = []; first_busy = None
+    tried = []; first_busy = None; spent = None
     for m in candidates:
         state, note = probe_once(provider, m, key)
         if state == 'busy' and first_busy is None:
             first_busy = (m, note)
-        if state not in ('nomodel', 'busy'):
+        if state == 'exhausted' and spent is None:
+            spent = (m, note)
+        if state not in ('nomodel', 'busy', 'exhausted'):
             break
         tried.append(m)
     else:
-        # every candidate was missing or busy: a busy model is still usable (generate_story retries + falls back)
+        # every candidate was missing, busy or out of quota: a busy model is still usable (generate_story retries + falls back)
         if first_busy:
             m, note = first_busy; state = 'busy'; tried = [t for t in tried if t != m]
+        elif spent:
+            m, note = spent; state = 'exhausted'; tried = [t for t in tried if t != m]
     if state == 'ok' and first_busy:
         # keep the (busy) default: generate_story retries it and falls back on its own; the key itself is proven good
         note = f'key valid; {first_busy[0]} busy right now (503), {m} answered - generation retries then falls back'
         m = first_busy[0]; tried = [t for t in tried if t != m]
     if tried and state not in ('nomodel', 'busy'):
-        note += f" (skipped unavailable or busy: {', '.join(tried)})"
+        note += f" (skipped unavailable, busy or out of quota: {', '.join(tried)})"
     return {'provider': provider, 'model': m, 'state': state, 'note': note, 'credits': credits(provider, key)}
 
 

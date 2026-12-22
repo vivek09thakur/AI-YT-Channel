@@ -83,7 +83,12 @@ def call_gemini(model, system, messages, max_tokens):
         for line in r.iter_lines(decode_unicode=True):
             if not line or not line.startswith('data:'):
                 continue
-            chunk = json.loads(line[5:].strip())
+            try:
+                chunk = json.loads(line[5:].strip())
+            except ValueError:
+                # a chunk cut off inside its JSON: the connection broke mid-answer (seen in a 503 storm on 22 Dec 2026, where it
+                # crashed the story picker). A request error, so call_llm waits and asks the same model again.
+                raise requests.ConnectionError('Gemini stream broke off inside a chunk')
             for cand in chunk.get('candidates', []):
                 finish = cand.get('finishReason', finish)
                 for part in cand.get('content', {}).get('parts', []):
