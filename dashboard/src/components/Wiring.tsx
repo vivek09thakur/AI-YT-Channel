@@ -1,6 +1,6 @@
 "use client";
 
-import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useNodesInitialized, useReactFlow, type Edge, type FitViewOptions } from "@xyflow/react";
+import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useReactFlow, type Edge, type FitViewOptions } from "@xyflow/react";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { FiExternalLink, FiSidebar, FiX } from "react-icons/fi";
 import type { WiringLive } from "@/lib/state";
@@ -80,11 +80,12 @@ const clusterId = (name: string) => `cluster:${name}`;
 
 type Meta = { type: "secret" | "variable"; updatedAt: string; value?: string };
 
+// Fits the view (to `ids` when a lens names them) once the tiles are measured and again whenever the box changes size. fitView is asked for directly:
+// React Flow holds the request until every node is measured. useNodesInitialized cannot be the gate here, because
+// it only turns true when the node list changes after measuring, and these pages never change it.
 function Refit({ container, ids }: { container: React.RefObject<HTMLDivElement | null>; ids: string[] | null }) {
   const { fitView } = useReactFlow();
-  const ready = useNodesInitialized();
   useEffect(() => {
-    if (!ready) return;
     const opts: FitViewOptions = ids ? { ...FIT, nodes: ids.map((id) => ({ id })) } : FIT;
     fitView(opts);
     const el = container.current;
@@ -92,7 +93,7 @@ function Refit({ container, ids }: { container: React.RefObject<HTMLDivElement |
     const ro = new ResizeObserver(() => fitView(opts));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ready, fitView, container, ids]);
+  }, [fitView, container, ids]);
   return null;
 }
 

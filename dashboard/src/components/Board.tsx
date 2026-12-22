@@ -1,6 +1,6 @@
 "use client";
 
-import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useNodesInitialized, useReactFlow, type BuiltInEdge, type CoordinateExtent, type FitViewOptions } from "@xyflow/react";
+import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useReactFlow, type BuiltInEdge, type CoordinateExtent, type FitViewOptions } from "@xyflow/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GROUPS, OPT_IN, PLATFORMS, type Group, type Platform } from "@/lib/model";
 import { meterFor } from "@/lib/meter";
@@ -44,18 +44,19 @@ function stack(n: number, h: number) {
   return n ? n * h + (n - 1) * GAP : 0;
 }
 
+// Fits the view once the tiles are measured and again whenever the box changes size. fitView is asked for directly:
+// React Flow holds the request until every node is measured. useNodesInitialized cannot be the gate here, because
+// it only turns true when the node list changes after measuring, and these pages never change it.
 function Refit({ container }: { container: React.RefObject<HTMLDivElement | null> }) {
   const { fitView } = useReactFlow();
-  const ready = useNodesInitialized();
   useEffect(() => {
-    if (!ready) return;
     fitView(FIT);
     const el = container.current;
     if (!el) return;
     const ro = new ResizeObserver(() => fitView(FIT));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [ready, fitView, container]);
+  }, [fitView, container]);
   return null;
 }
 
