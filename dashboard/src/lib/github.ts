@@ -2,7 +2,7 @@ import "server-only";
 import { Agent, fetch as fetchWith } from "undici";
 import { env } from "./env";
 import { METER_FILE, parseMeter, type MeterFile } from "./meter";
-import { SLOTS_FILE, type SlotsFile } from "./slots";
+import { RETRY_FILE, SLOTS_FILE, type RetryNote, type SlotsFile } from "./slots";
 
 const API = "https://api.github.com";
 
@@ -164,6 +164,18 @@ export async function readSlots(): Promise<SlotsFile | null> {
   try {
     const data = JSON.parse(text);
     return data && typeof data === "object" && !Array.isArray(data) && typeof data.workflows === "object" ? (data as SlotsFile) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** notes/retry.json on the videos branch (when a stopped workflow is worth starting again), or null when absent or unreadable. */
+export async function readRetry(): Promise<RetryNote | null> {
+  const text = await gh<string | null>(`/contents/${RETRY_FILE}?ref=${env.videosBranch()}`, { raw: true, allow404: true });
+  if (!text) return null;
+  try {
+    const data = JSON.parse(text);
+    return data && typeof data === "object" && !Array.isArray(data) ? (data as RetryNote) : null;
   } catch {
     return null;
   }

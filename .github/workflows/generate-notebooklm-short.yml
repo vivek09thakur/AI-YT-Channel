@@ -154,7 +154,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.auto }}" != "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "manual run - go"; exit 0; fi
-          python pipeline/published_today.py --repo "${{ github.repository }}" --index nlm.json --max "${DAILY_TARGET:-2}" --due "$DUE_UTC" --slots nlm
+          python pipeline/published_today.py --repo "${{ github.repository }}" --index nlm.json --max "${DAILY_TARGET:-2}" --due "$DUE_UTC" --slots nlm --retry nlm
 
   precheck:
     name: Precheck (upload accounts, token, quota, leftovers)
@@ -285,6 +285,16 @@ jobs:
               print(f"{w['kind']}: {w.get('used_percent', 0):.1f}% used, resets {w.get('resets_at')}")
           if d.get('is_exhausted'):
               resets = ', '.join(str(w.get('resets_at')) for w in d.get('windows', []) if w.get('resets_at'))
+              # The retries stop 150 minutes after the due time; the five-hour allowance can come back later than that.
+              # The moment is written to notes/retry.json, and the guard job and the trigger open the window again then.
+              try:
+                  import os, retry_note
+                  after = retry_note.quota_reset(d)
+                  if after:
+                      retry_note.write(os.environ['GITHUB_REPOSITORY'], 'videos', 'nlm', after, 'the NotebookLM quota stop', os.environ.get('GITHUB_TOKEN', ''))
+                      print(f'noted in {retry_note.FILE}: worth another try after {after}')
+              except Exception as e:
+                  print(f"::warning::could not note when the quota comes back ({e}) - the window of today is not opened again")
               stop_run.stop('NotebookLM compute quota exhausted for this account' + (f' (resets {resets})' if resets else '') + '. Nothing to do until it resets.')
           PY
 

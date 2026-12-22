@@ -11,6 +11,10 @@ name: Upload - YouTube / Instagram
 #   - run manually (Actions > this workflow > Run workflow) with the folder name on the videos branch,
 #     e.g. nlm/how-do-ai-detectors-spot-deepfake-seams-5, videos/the-birth-of-sati-12 or stickman/which-planet-spins-backwards-3 -
 #     useful when a previous run made the video but the upload failed or was skipped.
+# A leg that still fails after its own three tries is run again by itself: the last job here asks the "Resume uploads"
+# workflow (resume-uploads.yml, pipeline/resume_uploads.py) to re-run the failed legs of this run 10 minutes after it
+# ends and, if they fail again, once more 30 minutes later. Legs that worked are not touched, and a video Instagram
+# refused is not sent again. Every workflow that calls this one must grant `actions: write` for that job.
 
 on:
   workflow_call:
@@ -402,11 +406,16 @@ jobs:
             python pipeline/notebooklm/upload_instagram.py --video-url "$url" ${cover:+--cover-url "$cover"} --meta final/meta.json --out ig.json && break
             rc=$?
             [ -f ig.json ] && break
-            [ "$rc" = 3 ] && { echo "::error::Instagram rejected the video or the request - not retrying"; exit 1; }
+            [ "$rc" = 3 ] && { echo "refused=true" >> "$GITHUB_OUTPUT"; echo "::error::Instagram rejected the video or the request - not retrying"; exit 1; }
             [ "$i" = 3 ] && { echo "::error::Instagram upload failed 3 times"; exit 1; }
             echo "attempt $i failed (exit $rc), retrying in 90s"; sleep 90
           done
           echo "url=$(python -c "import json;print(json.load(open('ig.json')).get('permalink',''))")" >> "$GITHUB_OUTPUT"
+
+      # Read by pipeline/resume_uploads.py (REFUSED_STEP): a leg in which this step ran is not run again later.
+      - name: Refused by Instagram (not tried again)
+        if: ${{ failure() && steps.ig.outputs.refused == 'true' }}
+        run: echo "Instagram refused this video or request. The same file is refused the same way, so no later try is made for this account."
 
       - name: Remove credentials
         if: always()
@@ -430,3 +439,29 @@ jobs:
             python -c "import json;m=json.load(open('final/meta.json'));print(m.get('caption_${{ steps.t.outputs.platform }}') or m.get('description') or m.get('title',''))"
             echo '```'; echo "</details>"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # A leg that failed after its own three tries (the platform down for longer than a few minutes, the video URL not
+  # answering) is run again once this run is over: see the note at the top and pipeline/resume_uploads.py. The request
+  # carries the attempt, so a run someone re-ran by hand meanwhile is left alone. Not on a cancelled run.
+  resume:
+    name: Try the failed uploads again later
+    needs: upload
+    if: ${{ always() && needs.upload.result == 'failure' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Ask the Resume uploads workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.repository.default_branch || 'main' }}
+          RUN_ID: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          if gh workflow run resume-uploads.yml --repo "$REPO" --ref "$BRANCH" -f run_id="$RUN_ID" -f attempt="$ATTEMPT"; then
+            echo "The failed upload legs of this run are run again by themselves after it ends (attempt $ATTEMPT of 3)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::could not ask for the failed uploads to be run again - run 'Upload - YouTube / Instagram' by hand with the folder"
+          fi

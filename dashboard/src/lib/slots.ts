@@ -73,6 +73,24 @@ export function windowsFor(due: string[]): [string, string][] {
   });
 }
 
+export const RETRY_FILE = "notes/retry.json";
+export type RetryNote = Record<string, { seen?: string; after?: string; why?: string } | undefined>;
+
+/** The [from, to) range in IST that notes/retry.json opens once more today for one workflow, or null. The note says
+ *  when what stopped the earlier tries has ended (pipeline/retry_note.py: NotebookLM's five-hour allowance coming back
+ *  after the window had closed); the guard job reads the same note (published_today.py --retry). */
+export function reopened(note: RetryNote | null, id: string, now: Date): [string, string] | null {
+  const entry = note?.[id];
+  const seen = entry?.seen ? Date.parse(entry.seen) : NaN;
+  const after = entry?.after ? Date.parse(entry.after) : NaN;
+  if (!Number.isFinite(seen) || !Number.isFinite(after)) return null;
+  const utcDay = (t: number) => new Date(t).toISOString().slice(0, 10);
+  if (utcDay(seen) !== utcDay(now.getTime()) || utcDay(after) !== utcDay(now.getTime())) return null;
+  const from = toMin(utcToIst(new Date(after).toISOString().slice(11, 16)));
+  const to = Math.min(from + WINDOW_MIN, toMin(DAY_END_IST));
+  return to > from ? [toClock(from), toClock(to)] : null;
+}
+
 export function ticksIst(tickMinutes: number[]): string[] {
   const out: string[] = [];
   for (let h = TICK_UTC_HOURS[0]; h <= TICK_UTC_HOURS[1]; h++) for (const m of tickMinutes) out.push(utcToIst(toClock(h * 60 + m)));

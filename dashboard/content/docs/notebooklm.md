@@ -1,6 +1,6 @@
 # NotebookLM short
 
-Twice a day (due 7:00 am and 9:00 am IST, tried every 15 to 30 minutes until published, for 2.5 hours after each due time) or by hand, this workflow:
+Twice a day (due 7:00 am and 9:00 am IST, tried every 15 to 30 minutes until published, for 2.5 hours after each due time, and once more for 2.5 hours from the moment NotebookLM's five-hour allowance comes back if that stopped the tries) or by hand, this workflow:
 
 - asks an LLM for a fresh topic, looking at the shorts already published (`nlm.json`) and at every title on the channel
   itself (`notes/told-nlm.txt`, written by the Maintain workflow): the index only knows this workflow's shorts, and the

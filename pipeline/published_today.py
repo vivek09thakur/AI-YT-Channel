@@ -16,6 +16,9 @@ A finished run whose video reached no channel (the render, the publish step or e
 was made) is NOT counted, and neither is its entry in the index when it got that far: until 22 Dec it was, so a story
 whose script was written and whose render then failed used up the slot, and two of those left the day without a
 video while every later slot skipped green. (Uploading such a video by hand later puts the day one over the target.)
+One exception: a run whose uploads all failed and that asked for them to be run again (pipeline/resume_uploads.py:
+10 minutes later, and once more 30 minutes after that) keeps its slot until that re-run has had its time, so the
+video that exists is uploaded instead of a second one being made.
 
 The target is --max, or with --due the number of due times that have already passed today (never more than --max):
 with --due "03:37 09:37" a slot before 03:37 UTC does nothing (a stale cron event GitHub delivered hours late), one
@@ -26,9 +29,11 @@ are the hours the channels' numbers were best in). The next due time opens a new
 is made up for in the window of the next due time, as the target still counts it.
 With --slots <id> the due times come from notes/slots.json on the videos branch instead (the slot tuning of the
 Maintain workflow, pipeline/tune_slots.py) while that file is under 4 days old; --due stays the fallback.
+With --retry <id> a closed window opens once more when notes/retry.json says that what stopped the earlier tries has
+ended today (pipeline/retry_note.py: NotebookLM's five-hour allowance coming back after the window had closed).
 
 usage: published_today.py --repo owner/name --index nlm.json|videos.json [--branch videos] [--max 2] [--due "HH:MM HH:MM"]
-                          [--window 150] [--slots mythology] [--workflow generate-notebooklm-short.yml] [--made-job REGEX]
+                          [--window 150] [--slots mythology] [--retry nlm] [--workflow generate-notebooklm-short.yml] [--made-job REGEX]
                           [--today YYYY-MM-DD]
 env: GITHUB_TOKEN (reads the index and the run list), GITHUB_WORKFLOW_REF (default for --workflow),
      GITHUB_RUN_ID (the current run is never counted), GITHUB_OUTPUT (gets go=true|false, count=N and target=N)
@@ -37,11 +42,14 @@ Prints the decision; exit code is always 0.
 """
 import argparse, datetime, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
+import resume_uploads
+import retry_note
+
 # the job that produces the video in each workflow (name as shown in the Actions UI)
 MADE_JOBS = (r'^(Research \+ Video Overview|Voice \+ scene code|Fact \+ voice \+ scene code'
              r'|Script, storyboard, SVG scenes, voice, render|Plan, paintings, cutout rig, voice, render)$')
 # a job of upload-video.yml that put the video on a channel, as the caller's run lists it ("Upload shorts / Upload youtube/user1")
-UPLOAD_JOBS = r'Upload (youtube|instagram)/'
+UPLOAD_JOBS = resume_uploads.UPLOAD_JOBS
 API = 'https://api.github.com'
 SLOTS_FILE = 'notes/slots.json'
 SLOTS_MAX_AGE_H = 96   # an older file means Maintain stopped writing it: the configured due times apply again
@@ -157,10 +165,13 @@ def tuned_due(repo, branch, key, token, configured, now):
                     f'instead of the configured {fallback}')
 
 
-def runs_today(repo, workflow, made_job, token, today, self_id):
+def runs_today(repo, workflow, made_job, token, today, self_id, now=None):
     """Today's other runs of this workflow as (done, running, lost): the video is on a channel (an upload job
-    succeeded), the run is still going with its video-making job running or done, or the run is over and its video
-    reached no channel (render, publish or every upload failed), which frees the slot."""
+    succeeded), the run is still going with its video-making job running or done (or it is over and a re-run of its
+    failed uploads is still to come), or the run is over and its video reached no channel (render, publish or every
+    upload failed), which frees the slot. A run whose failed jobs were re-run lists a job once per attempt; each job
+    counts as it last ran."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
     q = urllib.parse.urlencode({'created': f'>={today}', 'per_page': 100})
     try:
         runs = api(f'{API}/repos/{repo}/actions/workflows/{workflow}/runs?{q}', token).get('workflow_runs', [])
@@ -171,7 +182,7 @@ def runs_today(repo, workflow, made_job, token, today, self_id):
         if str(r.get('id')) == str(self_id) or not str(r.get('created_at', '')).startswith(today):
             continue
         try:
-            jobs = api(f"{API}/repos/{repo}/actions/runs/{r['id']}/jobs?per_page=100", token).get('jobs', [])
+            jobs = resume_uploads.latest(api(f"{API}/repos/{repo}/actions/runs/{r['id']}/jobs?filter=all&per_page=100", token).get('jobs', []))
         except NotFound:
             continue
         made = next((j for j in jobs if re.search(made_job, j.get('name') or '')), None)
@@ -179,10 +190,13 @@ def runs_today(repo, workflow, made_job, token, today, self_id):
             continue
         tag = f"#{r.get('run_number')}"
         if made.get('conclusion') == 'success':
-            if r.get('status') != 'completed':
+            # a job without a conclusion in a run listed as completed: its failed jobs were re-run between the two reads
+            if r.get('status') != 'completed' or any(j.get('status') in ('queued', 'in_progress', 'waiting', 'pending') for j in jobs):
                 running.append(tag)   # rendering, publishing or uploading right now
             elif any(re.search(UPLOAD_JOBS, j.get('name') or '') and j.get('conclusion') == 'success' for j in jobs):
                 done.append(tag)
+            elif resume_uploads.pending(r, jobs, now):
+                running.append(tag)   # its failed uploads are about to be run again
             else:
                 lost.append(tag)
         elif made.get('status') in ('queued', 'in_progress'):
@@ -213,6 +227,8 @@ def main():
                     help=f'minutes after the latest due time during which a missing video is still made (default {WINDOW_MIN}; 0 = all day)')
     ap.add_argument('--slots', default='', metavar='ID',
                     help=f'this workflow\'s key in {SLOTS_FILE} on the videos branch; its active due times replace --due while the file is fresh')
+    ap.add_argument('--retry', default='', metavar='ID',
+                    help=f'this workflow\'s key in {retry_note.FILE} on the videos branch; a closed window opens again when the note says so')
     ap.add_argument('--workflow', default=workflow_from_env(),
                     help='workflow file whose runs are cross-checked (default: the running workflow, from GITHUB_WORKFLOW_REF)')
     ap.add_argument('--made-job', default=MADE_JOBS, help='regex of the job that produces the video (default covers all five generators)')
@@ -230,6 +246,15 @@ def main():
     if a.due:
         print(f'{target} of {a.max} due by {now:%H:%M} UTC (due at {", ".join(a.due)} UTC)')
         closed = '' if a.today else window_closed(a.due, now_hhmm, a.window)
+        if closed and a.retry:
+            try:
+                again = retry_note.reopened(retry_note.read(a.repo, a.branch, token), a.retry, now, a.window)
+            except Exception as e:   # the note can only open a window; unreadable, the window stays closed
+                again = ''
+                print(f'::warning::{retry_note.FILE} unreadable ({e}) - the window stays closed')
+            if again:
+                print(f'the window had closed ({closed.split(" - ")[0]}), but it is {again}')
+                closed = ''
         if closed:
             print(closed)
             write_output(False, -1, target)
