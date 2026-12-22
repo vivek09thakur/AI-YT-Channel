@@ -8,11 +8,13 @@ import { AutoRefresh } from "./AutoRefresh";
 import { DaySchedule } from "./DaySchedule";
 import { RunsShell, type RunsSection } from "./RunsShell";
 import { RunState, StateChip, runEvent } from "./status";
+import { STREAM_ICON } from "./stream";
 
 export function Runs({ overview, actionsUrl }: { overview: Overview; actionsUrl: string }) {
   const today: RunsSection = { key: "today", label: "Today", node: <TodayView overview={overview} /> };
   const workflows: RunsSection[] = overview.workflows.map((wf) => ({
     key: wf.id,
+    stream: wf.id,
     label: wf.title,
     dot: wf.state === "failed" || wf.state === "missed" ? "bad" : wf.state === "running" ? "run" : undefined,
     node: <WorkflowView wf={wf} overview={overview} />,
@@ -236,7 +238,8 @@ function WorkflowCard({ wf, overview, headless }: { wf: WorkflowInfo; overview: 
     <section className="rounded-[10px] border border-line bg-card" aria-labelledby={headless ? undefined : `wf-${wf.id}`} aria-label={headless ? "Today's videos" : undefined}>
       {!headless && (
         <header className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 pt-5">
-          <h2 id={`wf-${wf.id}`} className="text-[18px]">
+          <h2 id={`wf-${wf.id}`} className="flex items-center gap-2.5 text-[18px]">
+            <StreamSocket wf={wf} />
             {wf.title}
           </h2>
           <StateChip wf={wf} long />
@@ -293,11 +296,24 @@ function WorkflowCard({ wf, overview, headless }: { wf: WorkflowInfo; overview: 
   );
 }
 
+/** The stream's glyph in its hue, as on the workflow's tile on the Board. */
+function StreamSocket({ wf }: { wf: WorkflowInfo }) {
+  const Icon = STREAM_ICON[wf.id];
+  return (
+    <span className={`tile-socket is-small stream-${wf.id}`} aria-hidden>
+      <Icon />
+    </span>
+  );
+}
+
 function WorkflowView({ wf, overview }: { wf: WorkflowInfo; overview: Overview }) {
   return (
     <>
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h1 className="text-[24px]">{wf.title}</h1>
+        <h1 className="flex items-center gap-3 text-[24px]">
+          <StreamSocket wf={wf} />
+          {wf.title}
+        </h1>
         <StateChip wf={wf} long />
         <WorkflowLinks wf={wf} />
       </header>

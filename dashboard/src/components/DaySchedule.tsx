@@ -46,6 +46,7 @@ export function DaySchedule({ overview, only }: { overview: Overview; only?: str
             <span className="sched-name text-ink-soft">Today</span>
           ) : (
             <a href={`#${wf.id}`} className={`sched-name${wf.paused ? " is-paused" : ""}`}>
+              <span className={`stream-mark stream-${wf.id}`} aria-hidden />
               {wf.title}
             </a>
           )}

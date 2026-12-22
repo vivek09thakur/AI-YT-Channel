@@ -38,6 +38,8 @@ export type OutputDef = {
   id: string;
   name: string;
   place: "videos branch" | "artifact" | "issue" | "vercel";
+  /** The stream of videos the file belongs to, when it belongs to one: it takes that stream's hue on the map. */
+  stream?: WiringGroup;
   what: string;
 };
 
@@ -130,16 +132,16 @@ export const WORKFLOW_NODES: WorkflowNodeDef[] = [
 ];
 
 export const OUTPUTS: OutputDef[] = [
-  { id: "out:nlm", name: "nlm/ + nlm.json", place: "videos branch", what: "NotebookLM shorts and their index; the index drives the 2-a-day guard and the topic picker" },
-  { id: "out:videos", name: "videos/ + videos.json", place: "videos branch", what: "Folk-art stories and their index; guard and story picker read it" },
-  { id: "out:explainer", name: "explainer/ + explainer.json", place: "videos branch", what: "Fact videos and their index; the index drives the 1-a-day guard and the topic picker" },
-  { id: "out:mythology", name: "mythology/ + mythology.json", place: "videos branch", what: "Mythology videos and their index; the index drives the 1-a-day guard and the story picker" },
-  { id: "out:stickman", name: "stickman/ + stickman.json", place: "videos branch", what: "Stickman reels and their index" },
-  { id: "out:notes-story", name: "notes/story.md", place: "videos branch", what: "Audience notes for the channels of group story (folk-art story; the mythology video too while its own channel has no notes)" },
-  { id: "out:notes-mythology", name: "notes/mythology.md + told-mythology.txt", place: "videos branch", what: "Audience notes and upload titles of the YouTube channels tagged mythology; written once such a channel exists (the notes from its third video two days old on)" },
-  { id: "out:notes-nlm", name: "notes/nlm.md", place: "videos branch", what: "Audience notes for the channels of group nlm (the NotebookLM short; the fact video still reads them for hook and length)" },
-  { id: "out:notes-stickman", name: "notes/stickman.md", place: "videos branch", what: "Audience notes for the channels of group stickman; written once a channel uploads with that group" },
-  { id: "out:told-story", name: "notes/told-story.txt", place: "videos branch", what: "The title of every upload on the story channel, newest first. The indexes forget a folk-art story after two weeks and never held manual uploads; with this list a story that is on the channel is not told again. Written by every notes and slots run of Maintain (a told-<group>.txt per upload group)" },
+  { id: "out:nlm", stream: "nlm", name: "nlm/ + nlm.json", place: "videos branch", what: "NotebookLM shorts and their index; the index drives the 2-a-day guard and the topic picker" },
+  { id: "out:videos", stream: "story", name: "videos/ + videos.json", place: "videos branch", what: "Folk-art stories and their index; guard and story picker read it" },
+  { id: "out:explainer", stream: "fact", name: "explainer/ + explainer.json", place: "videos branch", what: "Fact videos and their index; the index drives the 1-a-day guard and the topic picker" },
+  { id: "out:mythology", stream: "mythology", name: "mythology/ + mythology.json", place: "videos branch", what: "Mythology videos and their index; the index drives the 1-a-day guard and the story picker" },
+  { id: "out:stickman", stream: "stickman", name: "stickman/ + stickman.json", place: "videos branch", what: "Stickman reels and their index" },
+  { id: "out:notes-story", stream: "story", name: "notes/story.md", place: "videos branch", what: "Audience notes for the channels of group story (folk-art story; the mythology video too while its own channel has no notes)" },
+  { id: "out:notes-mythology", stream: "mythology", name: "notes/mythology.md + told-mythology.txt", place: "videos branch", what: "Audience notes and upload titles of the YouTube channels tagged mythology; written once such a channel exists (the notes from its third video two days old on)" },
+  { id: "out:notes-nlm", stream: "nlm", name: "notes/nlm.md", place: "videos branch", what: "Audience notes for the channels of group nlm (the NotebookLM short; the fact video still reads them for hook and length)" },
+  { id: "out:notes-stickman", stream: "stickman", name: "notes/stickman.md", place: "videos branch", what: "Audience notes for the channels of group stickman; written once a channel uploads with that group" },
+  { id: "out:told-story", stream: "story", name: "notes/told-story.txt", place: "videos branch", what: "The title of every upload on the story channel, newest first. The indexes forget a folk-art story after two weeks and never held manual uploads; with this list a story that is on the channel is not told again. Written by every notes and slots run of Maintain (a told-<group>.txt per upload group)" },
   { id: "out:slots", name: "notes/slots.json", place: "videos branch", what: "The publishing slots in force: per workflow the configured and the active due times, watch or trial phase, and why. Written daily by Maintain (slots), read by every guard job and the dashboard trigger" },
   { id: "out:meter", name: "notes/meter.json", place: "videos branch", what: "The monetization meter: per YouTube channel the subscribers, public uploads and Shorts views of the last 90 days, long-form watch hours of the last 365 days, the 28-day pace and the distance to every Partner Program tier. Written by every notes and slots run of Maintain, shown on the dashboard's YouTube account tiles" },
   { id: "out:analytics", name: "analytics artifact", place: "artifact", what: "One JSON per channel: uploads with views, watch time, retention, traffic sources (30 days)" },

@@ -7,6 +7,8 @@ import { setHash, useHash } from "./useHash";
 export type RunsSection = {
   key: string;
   label: string;
+  /** The stream of videos the section is about: its mark leads the label. */
+  stream?: string;
   /** Red when the workflow failed today, blue while it is running; nothing otherwise. */
   dot?: "bad" | "run";
   node: ReactNode;
@@ -25,6 +27,7 @@ export function RunsShell({ today, workflows, actionsUrl }: { today: RunsSection
   const item = (s: RunsSection) => (
     <li key={s.key}>
       <button type="button" className="rail-item" aria-current={s.key === sel.key ? "true" : undefined} onClick={() => setHash(s.key)}>
+        {s.stream && <span className={`stream-mark stream-${s.stream}`} aria-hidden />}
         <span className="truncate">{s.label}</span>
         {s.dot === "bad" && <span className="dot dot-bad rail-dot" role="img" aria-label="Failed today" />}
         {s.dot === "run" && <span className="dot dot-run rail-dot" role="img" aria-label="Running now" />}

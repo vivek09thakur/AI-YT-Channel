@@ -7,7 +7,8 @@ import type { WiringLive } from "@/lib/state";
 import { GROUPS, OPT_IN, type Group } from "@/lib/model";
 import { ago } from "@/lib/time";
 import { CLUSTERS, EDGES, EDGE_WORDS, INPUTS, KIND_WORDS, OTHER_CLUSTER, OUTPUTS, WORKFLOW_NODES, familyMembers, presenceOf, type EdgeKind, type InputDef, type Presence, type WiringEdge } from "@/lib/wiring";
-import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, GROUP_H, GROUP_W, KIND_ICON, OUT_H, OUT_W, WF_H, WF_W, wiringNodeTypes, type WiringNode } from "./wiringNodes";
+import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, GROUP_H, GROUP_W, KIND_ICON, OUT_H, OUT_W, WF_H, WF_W, streamOfFlow, wiringNodeTypes, type WiringNode } from "./wiringNodes";
+import { STREAM_ICON, streamColor } from "./stream";
 import { useHash } from "./useHash";
 
 /** `inputs` opens on the secrets and the workflows that read them (the Secrets page); the default shows the whole map. */
@@ -33,6 +34,17 @@ const EDGE_STYLE: Record<EdgeKind, { stroke: string; type: Edge["type"]; sourceH
   feedback: { stroke: "var(--color-sindoor)", type: "default", sourceHandle: "back", targetHandle: "fb" },
   measures: { stroke: "var(--color-sky)", type: "default", sourceHandle: "back", targetHandle: "fb" },
 };
+
+// A generator is a stream of videos. The lines of its own circuit are drawn in the stream's hue: what it reads, what it
+// writes, its call to Upload, what it reads back (dashed, since that line joins the same two tiles as the write), and
+// the group its videos are posted through. Lines between the machinery keep the colours of the legend.
+const GENERATORS = new Set(WORKFLOW_NODES.filter((w) => w.kind === "generate").map((w) => w.id));
+function streamOf(e: WiringEdge): Group | null {
+  if (e.kind === "posts") return (e.to.startsWith("grp:") ? e.to : e.from).slice(4) as Group;
+  if (GENERATORS.has(e.from) && (e.kind === "writes" || (e.kind === "calls" && e.to === "wf:upload"))) return e.from.slice(3) as Group;
+  if (GENERATORS.has(e.to) && (e.kind === "reads" || e.kind === "feedback")) return e.to.slice(3) as Group;
+  return null;
+}
 
 const BACK_WORDS: Record<EdgeKind, string> = { reads: "reads", writes: "written by", calls: "called by", starts: "started by", posts: "receives from", feedback: "reads back", measures: "measured by" };
 
@@ -151,7 +163,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
       }
       const rows = col === 0 ? row : row + 1;
       const height = CL_HEAD + rows * (CHIP_H + CHIP_GAP) - CHIP_GAP + CL_PAD;
-      nodes.push({ id: cid, type: "cluster", position: { x: COL.input, y }, style: { width: CL_W, height }, data: { word: cluster, summary: summary(set, missing) }, draggable: false });
+      nodes.push({ id: cid, type: "cluster", position: { x: COL.input, y }, style: { width: CL_W, height }, data: { word: cluster, summary: summary(set, missing), tone: missing ? "bad" : set > 0 && set === items.length ? "ok" : undefined }, draggable: false });
       names.set(cid, cluster);
       nodes.push(...chips);
 
@@ -218,7 +230,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
         const id = `ch:${acc.key}`;
         centre.set(id, cy(i) + CH_H / 2);
         const groups = acc.for === null ? "not linked yet" : acc.for.length === 0 ? "every group" : acc.for.join(", ");
-        nodes.push({ id, type: "channel", position: { x: COL.channel, y: cy(i) }, data: { key: acc.key, name: acc.name, platform: acc.platform, configured: acc.configured, groups, fields: acc.fields }, draggable: false });
+        nodes.push({ id, type: "channel", position: { x: COL.channel, y: cy(i) }, data: { key: acc.key, name: acc.name, platform: acc.platform, configured: acc.configured, groups, stream: acc.for?.length === 1 ? acc.for[0] : null, fields: acc.fields }, draggable: false });
         names.set(id, acc.name);
         if (acc.platform === "youtube") {
           const m: WiringEdge = { from: id, to: "wf:maintain", kind: "measures", note: "views, watch time, retention per video" };
@@ -341,6 +353,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
     () =>
       drawn.map((e, i) => {
         const s = EDGE_STYLE[e.kind];
+        const stream = streamOf(e);
         const on = lit ? lit.edges.has(i) : false;
         const off = lit ? !on : false;
         return {
@@ -352,7 +365,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
           type: s.type,
           pathOptions: s.type === "smoothstep" ? { borderRadius: 12 } : undefined,
           zIndex: on ? 10 : 0,
-          style: { stroke: missing.has(e.to) ? "var(--color-sindoor)" : s.stroke, strokeWidth: on ? 2 : 1.25, opacity: off ? 0.06 : on ? 1 : e.kind === "reads" ? 0.45 : 0.7 },
+          style: { stroke: missing.has(e.to) ? "var(--color-sindoor)" : stream ? streamColor(stream) : s.stroke, strokeWidth: on ? 2 : stream ? 1.5 : 1.25, strokeDasharray: stream && e.kind === "feedback" ? "5 4" : undefined, opacity: off ? 0.06 : on ? 1 : e.kind === "reads" ? (stream ? 0.6 : 0.45) : stream ? 0.9 : 0.7 },
         } as Edge;
       }),
     [drawn, lit, missing],
@@ -405,7 +418,8 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
     return members.sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((name) => ({ name, present: true, ...meta.get(name) }));
   }, [selNode, meta, secretNames, variableNames]);
 
-  const KindIcon = selNode?.type === "flow" ? KIND_ICON[selNode.data.def.kind] : null;
+  const selStream = selNode?.type === "flow" ? streamOfFlow(selNode.data.def) : null;
+  const KindIcon = selNode?.type === "flow" ? (selStream ? STREAM_ICON[selStream] : KIND_ICON[selNode.data.def.kind]) : null;
   const settings = `https://github.com/${live.repo}/settings/secrets/actions`;
   const variablesUrl = `https://github.com/${live.repo}/settings/variables/actions`;
 
@@ -431,6 +445,13 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
           <li>
             <i style={{ borderColor: "var(--color-sky)" }} /> measured
           </li>
+        </ul>
+        <ul className="wire-keys" aria-label="Streams of videos">
+          {GROUPS.map((g) => (
+            <li key={g} className={`stream-${g}`}>
+              <span className="stream-mark" aria-hidden /> {g}
+            </li>
+          ))}
         </ul>
       </div>
       <div ref={box} className="wire-canvas relative flex-1 min-h-[420px]">
@@ -476,7 +497,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
                 {selNode.type === "cluster" && selNode.data.summary}
                 {selNode.type === "secret" && `${selNode.data.def.env ? "Vercel environment variable" : selNode.data.def.type === "variable" ? "repository variable" : "repository secret"}, ${selNode.data.presence.label}`}
                 {selNode.type === "flow" && KindIcon && (
-                  <span className={`wire-kind-word kind-${selNode.data.def.kind}`}>
+                  <span className={`wire-kind-word kind-${selNode.data.def.kind}${selStream ? ` stream-${selStream}` : ""}`}>
                     <KindIcon aria-hidden />
                     {KIND_WORDS[selNode.data.def.kind]}
                   </span>

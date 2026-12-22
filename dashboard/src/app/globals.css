@@ -32,6 +32,13 @@
   --color-amber-tint: light-dark(#fbf4e3, #261d0b);
   --color-sky: light-dark(#0969da, #58a6ff);
   --color-sky-tint: light-dark(#e3effc, #142033);
+  /* One hue per stream of videos: the logo's peacock, rani pink, saffron and turmeric, plus indigo. None of them is
+     the red, green or blue that says failed, done or running. */
+  --color-mor: light-dark(#0b8a93, #2fd0c8);
+  --color-rani: light-dark(#c9258f, #f57bcf);
+  --color-kesari: light-dark(#e2660a, #ff9d42);
+  --color-neel: light-dark(#4a50e0, #9197ff);
+  --color-haldi: light-dark(#b98a00, #f4c430);
   --color-focus: light-dark(#6f3ff5, #e8eaed);
   --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
   --font-mono: var(--font-roboto-mono), "Roboto Mono", ui-monospace, monospace;
@@ -41,6 +48,11 @@
 
 :root {
   color-scheme: light dark;
+  --stream-nlm: var(--color-mor);
+  --stream-fact: var(--color-rani);
+  --stream-story: var(--color-kesari);
+  --stream-mythology: var(--color-neel);
+  --stream-stickman: var(--color-haldi);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -349,6 +361,9 @@ a {
 }
 .sched-name.is-paused {
   color: var(--color-slate);
+}
+.sched-name > .stream-mark {
+  margin-right: 8px;
 }
 a.sched-name:hover {
   text-decoration: underline;
@@ -829,14 +844,87 @@ dialog.sheet[open] {
   background: var(--color-card-hover);
   border-color: var(--color-slate);
 }
+/*
+ * A stream of videos (nlm, fact, story, mythology, stickman) keeps one hue all the way: the socket at the head of its
+ * workflow tile, the upload group's pill, the lines, the accounts it reaches and the band of its lane. On the wiring
+ * page the same hue marks the stream's generator, its files on the videos branch and its channels.
+ */
+.stream-nlm {
+  --stream: var(--stream-nlm);
+}
+.stream-fact {
+  --stream: var(--stream-fact);
+}
+.stream-story {
+  --stream: var(--stream-story);
+}
+.stream-mythology {
+  --stream: var(--stream-mythology);
+}
+.stream-stickman {
+  --stream: var(--stream-stickman);
+}
+.tile-stream {
+  border-color: color-mix(in srgb, var(--stream) 42%, var(--color-line));
+  background: color-mix(in srgb, var(--stream) 6%, var(--color-card));
+}
+.react-flow__node:hover .tile-stream {
+  border-color: var(--stream);
+  background: color-mix(in srgb, var(--stream) 11%, var(--color-card));
+}
 .tile-workflow,
 .tile-account {
-  width: 260px;
   height: 80px;
-  padding: 14px 16px;
+  padding: 0 16px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tile-workflow {
+  width: 290px;
+}
+.tile-account {
+  width: 272px;
+}
+.tile-body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+}
+/* What the tile is, at its head: the stream's glyph on a workflow, the platform's on an account. */
+.tile-socket {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--stream, var(--color-slate)) 17%, transparent);
+  color: var(--stream, var(--color-slate));
+  font-size: 17px;
+}
+.tile-socket.is-small {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+/* Today's videos as squares, one per video due, filled once it is posted. Square, so they are not taken for a state dot. */
+.pips {
+  display: inline-flex;
+  gap: 3px;
+}
+.pips > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1.5px solid var(--stream, var(--color-slate));
+}
+.pips > i.on {
+  background: var(--stream, var(--color-slate));
 }
 /* Paused workflow: drawn like the empty slots, so the eye reads it as switched off rather than late. */
 .tile-paused {
@@ -844,8 +932,12 @@ dialog.sheet[open] {
   background: transparent;
   color: var(--color-ink-soft);
 }
+.tile-paused .tile-socket {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stream, var(--color-slate)) 50%, transparent);
+}
 .tile-ghost {
-  width: 260px;
+  width: 272px;
   height: 80px;
   padding: 14px 16px;
   display: flex;
@@ -911,14 +1003,15 @@ dialog.sheet[open] {
   width: 96px;
   height: 28px;
   border-radius: 14px;
-  border: 1px solid var(--color-line);
-  background: var(--color-sunken);
-  color: var(--color-ink-soft);
+  border: 1.5px solid var(--stream, var(--color-line));
+  background: color-mix(in srgb, var(--stream, var(--color-slate)) 18%, var(--color-card));
+  color: color-mix(in srgb, var(--stream, var(--color-slate)) 55%, var(--color-ink));
   font-size: 12px;
   cursor: default;
 }
 .group-pill.is-missing {
   border-color: var(--color-sindoor);
+  background: var(--color-sindoor-tint);
   color: var(--color-sindoor);
 }
 /* On the wiring page the pill is a node you can pick, like the tiles. */
@@ -926,9 +1019,21 @@ dialog.sheet[open] {
   cursor: pointer;
 }
 .wire-canvas .react-flow__node:hover > .group-pill {
-  border-color: var(--color-slate);
-  background: var(--color-card-hover);
+  background: color-mix(in srgb, var(--stream, var(--color-slate)) 30%, var(--color-card));
 }
+/* The lane of a stream on the Board: a wash of its hue behind the workflow, the pill and the accounts. */
+.lane-band {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--stream, var(--color-slate)) 18%, transparent);
+  background: color-mix(in srgb, var(--stream, var(--color-slate)) 7%, transparent);
+}
+.lane-band.is-paused {
+  border-style: dashed;
+  background: transparent;
+}
+.react-flow__node-band,
 .react-flow__node-lane,
 .react-flow__node-junction,
 .react-flow__node-label {
@@ -954,6 +1059,12 @@ dialog.sheet[open] {
   font-size: 11.5px;
   color: var(--color-slate);
 }
+.wire-meta.is-ok {
+  color: var(--color-leaf);
+}
+.wire-meta.is-bad {
+  color: var(--color-sindoor);
+}
 .wire-flow {
   width: 346px;
   height: 66px;
@@ -971,8 +1082,9 @@ dialog.sheet[open] {
   min-width: 0;
 }
 /*
- * What a workflow is for: a glyph in a socket at the head of the tile, coloured by kind. The tile's edge carries no
- * colour of its own, so hover, lit and picked read the same on every tile. Red is left out: on this map it means missing.
+ * What a workflow is for: a glyph in a socket at the head of the tile. A generator takes the glyph and the hue of its
+ * stream, as on the Board; the tasks of the Maintain workflow share amber; Upload and the rest stay neutral. Red is left
+ * out: on this map it means missing.
  */
 .wire-kind {
   display: grid;
@@ -996,7 +1108,11 @@ dialog.sheet[open] {
   color: var(--kind, var(--color-slate));
 }
 .kind-generate {
-  --kind: var(--color-leaf);
+  --kind: var(--stream, var(--color-leaf));
+}
+.kind-check,
+.kind-deploy {
+  --kind: var(--color-amber);
 }
 .kind-upload {
   --kind: var(--color-ink);
@@ -1011,6 +1127,25 @@ dialog.sheet[open] {
   width: 240px;
   height: 50px;
   background: var(--color-sunken);
+}
+.wire-out.tile-stream {
+  background: color-mix(in srgb, var(--stream) 10%, var(--color-card));
+}
+.react-flow__node:hover .wire-out.tile-stream {
+  background: color-mix(in srgb, var(--stream) 16%, var(--color-card));
+}
+/* A stream's mark where there is no room for a socket: on its files, in a legend, next to its name in a list. */
+.stream-mark {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--stream, var(--color-slate));
+}
+.stream-glyph {
+  display: inline-flex;
+  color: var(--stream, inherit);
 }
 .wire-channel {
   width: 250px;

@@ -2,12 +2,13 @@
 
 import { Background, BackgroundVariant, ReactFlow, ReactFlowProvider, useNodesInitialized, useReactFlow, type BuiltInEdge, type CoordinateExtent, type FitViewOptions } from "@xyflow/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { GROUPS, OPT_IN, PLATFORMS, type Platform } from "@/lib/model";
+import { GROUPS, OPT_IN, PLATFORMS, type Group, type Platform } from "@/lib/model";
 import { meterFor } from "@/lib/meter";
 import type { AccountInfo, Overview } from "@/lib/state";
 import { AccountModal } from "./AccountModal";
 import { AutoRefresh } from "./AutoRefresh";
 import { ACC_H, ACC_W, GROUP_H, GROUP_W, WF_H, WF_W, nodeTypes, type BoardNode } from "./nodes";
+import { streamColor } from "./stream";
 import { WorkflowModal } from "./WorkflowModal";
 
 // Three columns: the workflows, the upload group they post through (the value of an account's *_FOR secret), the accounts.
@@ -21,6 +22,9 @@ const GROUP_X = WF_W + COL_GAP;
 const ACC_X = GROUP_X + GROUP_W + COL_GAP;
 const GAP = 16;
 const LANE_PAD = 28;
+// The band behind a lane: how far it reaches past the tiles, and how far it stays from the lanes above and below.
+const BAND_X = 28;
+const BAND_Y = 8;
 /** How far past the outermost tiles the canvas may be panned. */
 const EXTENT_PAD = 80;
 
@@ -29,8 +33,10 @@ type Slot = { acc: AccountInfo } | { ghost: Platform };
 
 const inert = { draggable: false, selectable: false, focusable: false, connectable: false } as const;
 const FIT: FitViewOptions = { padding: "6%", maxZoom: 1 };
-const solid = { style: { stroke: "var(--color-edge)" } };
-const missing = { style: { stroke: "var(--color-sindoor)" } };
+// A line carries the hue of the upload group it posts through. A missing link is dashed as well as red, so it is not
+// taken for one of the warm stream hues.
+const flow = (group: Group) => ({ style: { stroke: streamColor(group), strokeWidth: 1.6 } });
+const missing = { style: { stroke: "var(--color-sindoor)", strokeWidth: 1.4, strokeDasharray: "5 4" } };
 // Curved edges, the same line the wiring page draws.
 const curve = { type: "default" } as const;
 
@@ -98,6 +104,7 @@ function BoardInner({ overview }: { overview: Overview }) {
       const centerY = top + h / 2;
       const ok = slots.some((s) => "acc" in s) || everyGroup.length > 0;
       const pill = `grp:${group}`;
+      nodes.push({ id: `band:${group}`, type: "band", position: { x: WF_X - BAND_X, y: top + BAND_Y }, style: { width: ACC_X + ACC_W + BAND_X * 2, height: h - BAND_Y * 2 }, zIndex: -1, data: { group, paused: wfs.length > 0 && wfs.every((w) => w.paused) }, ...inert });
       nodes.push({ id: pill, type: "upgroup", position: { x: GROUP_X, y: centerY - GROUP_H / 2 }, data: { group, ok }, ...inert });
 
       const wy = top + (h - stack(wfs.length, WF_H)) / 2;
@@ -109,9 +116,9 @@ function BoardInner({ overview }: { overview: Overview }) {
         const mine = takers.filter((a) => route.platforms.includes(a.platform));
         // through the pill, unless the pill also leads to accounts this workflow does not post to
         if (mine.length && mine.length < takers.length) {
-          for (const acc of mine) edges.push({ id: `e:wf:${w.id}:acc:${acc.key}`, source: `wf:${w.id}`, target: `acc:${acc.key}`, ...curve, ...solid });
+          for (const acc of mine) edges.push({ id: `e:wf:${w.id}:acc:${acc.key}`, source: `wf:${w.id}`, target: `acc:${acc.key}`, ...curve, ...flow(group) });
         } else {
-          edges.push({ id: `e:wf:${w.id}:${group}`, source: `wf:${w.id}`, target: pill, ...curve, ...(mine.length ? solid : missing) });
+          edges.push({ id: `e:wf:${w.id}:${group}`, source: `wf:${w.id}`, target: pill, ...curve, ...(mine.length ? flow(group) : missing) });
         }
       }
 
@@ -120,8 +127,8 @@ function BoardInner({ overview }: { overview: Overview }) {
         const y = sy + j * (ACC_H + GAP);
         if ("acc" in slot) {
           const id = `acc:${slot.acc.key}`;
-          nodes.push({ id, type: "account", position: { x: ACC_X, y }, data: { acc: slot.acc, meter: meterFor(overview.meter, slot.acc) }, draggable: false });
-          edges.push({ id: `e:${pill}:${id}`, source: pill, target: id, ...curve, ...solid });
+          nodes.push({ id, type: "account", position: { x: ACC_X, y }, data: { acc: slot.acc, meter: meterFor(overview.meter, slot.acc), stream: group }, draggable: false });
+          edges.push({ id: `e:${pill}:${id}`, source: pill, target: id, ...curve, ...flow(group) });
         } else {
           const id = `ghost:${slot.ghost}@${group}`;
           nodes.push({ id, type: "ghost", position: { x: ACC_X, y }, data: { platform: slot.ghost, lane: wfs[0]?.lane ?? group }, ...inert });
@@ -135,15 +142,17 @@ function BoardInner({ overview }: { overview: Overview }) {
     if (shared.length) {
       const list = [...byPlatform(shared, "youtube"), ...byPlatform(shared, "instagram")];
       const h = LANE_PAD * 2 + stack(list.length, ACC_H);
+      nodes.push({ id: "band:shared", type: "band", position: { x: WF_X - BAND_X, y: top + BAND_Y }, style: { width: ACC_X + ACC_W + BAND_X * 2, height: h - BAND_Y * 2 }, zIndex: -1, data: {}, ...inert });
       nodes.push({ id: "lane:shared", type: "lane", position: { x: WF_X, y: top + h / 2 - 20 }, data: { word: "Every group", hint: "_FOR is empty or all: gets the videos of every workflow." }, ...inert });
       placeAccounts(list, top, h);
-      for (const acc of list) for (const group of GROUPS) if (!OPT_IN.includes(group) && nodes.some((n) => n.id === `grp:${group}`)) edges.push({ id: `e:grp:${group}:acc:${acc.key}`, source: `grp:${group}`, target: `acc:${acc.key}`, ...curve, ...solid });
+      for (const acc of list) for (const group of GROUPS) if (!OPT_IN.includes(group) && nodes.some((n) => n.id === `grp:${group}`)) edges.push({ id: `e:grp:${group}:acc:${acc.key}`, source: `grp:${group}`, target: `acc:${acc.key}`, ...curve, ...flow(group) });
       top += h;
     }
 
     if (unlinked.length) {
       const list = [...byPlatform(unlinked, "youtube"), ...byPlatform(unlinked, "instagram")];
       const h = LANE_PAD * 2 + stack(list.length, ACC_H);
+      nodes.push({ id: "band:unlinked", type: "band", position: { x: WF_X - BAND_X, y: top + BAND_Y }, style: { width: ACC_X + ACC_W + BAND_X * 2, height: h - BAND_Y * 2 }, zIndex: -1, data: {}, ...inert });
       nodes.push({ id: "lane:unlinked", type: "lane", position: { x: WF_X, y: top + h / 2 - 20 }, data: { word: "Not linked yet", hint: "No recent run has posted here." }, ...inert });
       placeAccounts(list, top, h);
       top += h;
