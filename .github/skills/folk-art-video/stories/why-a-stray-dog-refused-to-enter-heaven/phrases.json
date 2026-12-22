@@ -1,0 +1,847 @@
+{
+ "fps": 30,
+ "duration": 58.36,
+ "total_frames": 1751,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "King Yudhishthira reached the very gates of heaven.",
+   "t0": 0.15,
+   "t1": 2.65,
+   "f0": 4,
+   "f1": 80,
+   "words": [
+    {
+     "w": "King",
+     "f": 4
+    },
+    {
+     "w": "Yudhishthira",
+     "f": 11
+    },
+    {
+     "w": "reached",
+     "f": 32
+    },
+    {
+     "w": "the",
+     "f": 45
+    },
+    {
+     "w": "very",
+     "f": 50
+    },
+    {
+     "w": "gates",
+     "f": 57
+    },
+    {
+     "w": "of",
+     "f": 66
+    },
+    {
+     "w": "heaven.",
+     "f": 69
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "Yet he refused",
+   "t0": 3.1,
+   "t1": 3.925,
+   "f0": 93,
+   "f1": 118,
+   "words": [
+    {
+     "w": "Yet",
+     "f": 93
+    },
+    {
+     "w": "he",
+     "f": 99
+    },
+    {
+     "w": "refused",
+     "f": 103
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "to step inside without a stray dog.",
+   "t0": 3.925,
+   "t1": 5.85,
+   "f0": 118,
+   "f1": 176,
+   "words": [
+    {
+     "w": "to",
+     "f": 118
+    },
+    {
+     "w": "step",
+     "f": 122
+    },
+    {
+     "w": "inside",
+     "f": 130
+    },
+    {
+     "w": "without",
+     "f": 142
+    },
+    {
+     "w": "a",
+     "f": 157
+    },
+    {
+     "w": "stray",
+     "f": 159
+    },
+    {
+     "w": "dog.",
+     "f": 169
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Lord Indra greeted the weary king with open arms.",
+   "t0": 6.75,
+   "t1": 9.43,
+   "f0": 202,
+   "f1": 283,
+   "words": [
+    {
+     "w": "Lord",
+     "f": 202
+    },
+    {
+     "w": "Indra",
+     "f": 211
+    },
+    {
+     "w": "greeted",
+     "f": 221
+    },
+    {
+     "w": "the",
+     "f": 235
+    },
+    {
+     "w": "weary",
+     "f": 241
+    },
+    {
+     "w": "king",
+     "f": 251
+    },
+    {
+     "w": "with",
+     "f": 259
+    },
+    {
+     "w": "open",
+     "f": 267
+    },
+    {
+     "w": "arms.",
+     "f": 275
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "He told him to abandon the poor animal outside.",
+   "t0": 9.88,
+   "t1": 12.37,
+   "f0": 296,
+   "f1": 371,
+   "words": [
+    {
+     "w": "He",
+     "f": 296
+    },
+    {
+     "w": "told",
+     "f": 300
+    },
+    {
+     "w": "him",
+     "f": 308
+    },
+    {
+     "w": "to",
+     "f": 314
+    },
+    {
+     "w": "abandon",
+     "f": 318
+    },
+    {
+     "w": "the",
+     "f": 332
+    },
+    {
+     "w": "poor",
+     "f": 338
+    },
+    {
+     "w": "animal",
+     "f": 346
+    },
+    {
+     "w": "outside.",
+     "f": 357
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "Yudhishthira stood firm against the mighty ruler of gods.",
+   "t0": 13.27,
+   "t1": 16.38,
+   "f0": 398,
+   "f1": 491,
+   "words": [
+    {
+     "w": "Yudhishthira",
+     "f": 398
+    },
+    {
+     "w": "stood",
+     "f": 421
+    },
+    {
+     "w": "firm",
+     "f": 431
+    },
+    {
+     "w": "against",
+     "f": 439
+    },
+    {
+     "w": "the",
+     "f": 453
+    },
+    {
+     "w": "mighty",
+     "f": 458
+    },
+    {
+     "w": "ruler",
+     "f": 470
+    },
+    {
+     "w": "of",
+     "f": 480
+    },
+    {
+     "w": "gods.",
+     "f": 484
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "He said true loyalty means never leaving",
+   "t0": 16.83,
+   "t1": 19.009,
+   "f0": 505,
+   "f1": 570,
+   "words": [
+    {
+     "w": "He",
+     "f": 505
+    },
+    {
+     "w": "said",
+     "f": 509
+    },
+    {
+     "w": "true",
+     "f": 516
+    },
+    {
+     "w": "loyalty",
+     "f": 524
+    },
+    {
+     "w": "means",
+     "f": 538
+    },
+    {
+     "w": "never",
+     "f": 547
+    },
+    {
+     "w": "leaving",
+     "f": 557
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "a follower behind.",
+   "t0": 19.009,
+   "t1": 19.97,
+   "f0": 570,
+   "f1": 599,
+   "words": [
+    {
+     "w": "a",
+     "f": 570
+    },
+    {
+     "w": "follower",
+     "f": 572
+    },
+    {
+     "w": "behind.",
+     "f": 588
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 6,
+   "text": "Indra warned him that heaven",
+   "t0": 20.87,
+   "t1": 22.331,
+   "f0": 626,
+   "f1": 670,
+   "words": [
+    {
+     "w": "Indra",
+     "f": 626
+    },
+    {
+     "w": "warned",
+     "f": 635
+    },
+    {
+     "w": "him",
+     "f": 646
+    },
+    {
+     "w": "that",
+     "f": 652
+    },
+    {
+     "w": "heaven",
+     "f": 659
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 6,
+   "text": "holds no place for beasts.",
+   "t0": 22.331,
+   "t1": 23.61,
+   "f0": 670,
+   "f1": 708,
+   "words": [
+    {
+     "w": "holds",
+     "f": 670
+    },
+    {
+     "w": "no",
+     "f": 679
+    },
+    {
+     "w": "place",
+     "f": 683
+    },
+    {
+     "w": "for",
+     "f": 692
+    },
+    {
+     "w": "beasts.",
+     "f": 697
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 7,
+   "text": "The righteous king must enter the golden halls alone.",
+   "t0": 24.06,
+   "t1": 26.57,
+   "f0": 722,
+   "f1": 797,
+   "words": [
+    {
+     "w": "The",
+     "f": 722
+    },
+    {
+     "w": "righteous",
+     "f": 727
+    },
+    {
+     "w": "king",
+     "f": 742
+    },
+    {
+     "w": "must",
+     "f": 749
+    },
+    {
+     "w": "enter",
+     "f": 756
+    },
+    {
+     "w": "the",
+     "f": 765
+    },
+    {
+     "w": "golden",
+     "f": 770
+    },
+    {
+     "w": "halls",
+     "f": 780
+    },
+    {
+     "w": "alone.",
+     "f": 789
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 8,
+   "text": "But Yudhishthira turned his back on the celestial doors.",
+   "t0": 27.47,
+   "t1": 30.39,
+   "f0": 824,
+   "f1": 912,
+   "words": [
+    {
+     "w": "But",
+     "f": 824
+    },
+    {
+     "w": "Yudhishthira",
+     "f": 830
+    },
+    {
+     "w": "turned",
+     "f": 852
+    },
+    {
+     "w": "his",
+     "f": 863
+    },
+    {
+     "w": "back",
+     "f": 869
+    },
+    {
+     "w": "on",
+     "f": 876
+    },
+    {
+     "w": "the",
+     "f": 880
+    },
+    {
+     "w": "celestial",
+     "f": 886
+    },
+    {
+     "w": "doors.",
+     "f": 902
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 9,
+   "text": "He chose",
+   "t0": 30.84,
+   "t1": 31.278,
+   "f0": 925,
+   "f1": 938,
+   "words": [
+    {
+     "w": "He",
+     "f": 925
+    },
+    {
+     "w": "chose",
+     "f": 929
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 9,
+   "text": "to walk away rather than break a sacred promise.",
+   "t0": 31.278,
+   "t1": 33.72,
+   "f0": 938,
+   "f1": 1012,
+   "words": [
+    {
+     "w": "to",
+     "f": 938
+    },
+    {
+     "w": "walk",
+     "f": 942
+    },
+    {
+     "w": "away",
+     "f": 950
+    },
+    {
+     "w": "rather",
+     "f": 957
+    },
+    {
+     "w": "than",
+     "f": 968
+    },
+    {
+     "w": "break",
+     "f": 976
+    },
+    {
+     "w": "a",
+     "f": 985
+    },
+    {
+     "w": "sacred",
+     "f": 987
+    },
+    {
+     "w": "promise.",
+     "f": 998
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 10,
+   "text": "He declared he would rather face the darkest hell.",
+   "t0": 34.62,
+   "t1": 36.98,
+   "f0": 1039,
+   "f1": 1109,
+   "words": [
+    {
+     "w": "He",
+     "f": 1039
+    },
+    {
+     "w": "declared",
+     "f": 1042
+    },
+    {
+     "w": "he",
+     "f": 1056
+    },
+    {
+     "w": "would",
+     "f": 1059
+    },
+    {
+     "w": "rather",
+     "f": 1068
+    },
+    {
+     "w": "face",
+     "f": 1078
+    },
+    {
+     "w": "the",
+     "f": 1085
+    },
+    {
+     "w": "darkest",
+     "f": 1090
+    },
+    {
+     "w": "hell.",
+     "f": 1102
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 11,
+   "text": "He could not abandon a creature who trusted him.",
+   "t0": 37.43,
+   "t1": 39.68,
+   "f0": 1123,
+   "f1": 1190,
+   "words": [
+    {
+     "w": "He",
+     "f": 1123
+    },
+    {
+     "w": "could",
+     "f": 1126
+    },
+    {
+     "w": "not",
+     "f": 1135
+    },
+    {
+     "w": "abandon",
+     "f": 1140
+    },
+    {
+     "w": "a",
+     "f": 1152
+    },
+    {
+     "w": "creature",
+     "f": 1154
+    },
+    {
+     "w": "who",
+     "f": 1168
+    },
+    {
+     "w": "trusted",
+     "f": 1173
+    },
+    {
+     "w": "him.",
+     "f": 1185
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 12,
+   "text": "Suddenly, the humble dog vanished into thin air.",
+   "t0": 40.58,
+   "t1": 43.34,
+   "f0": 1217,
+   "f1": 1300,
+   "words": [
+    {
+     "w": "Suddenly,",
+     "f": 1217
+    },
+    {
+     "w": "the",
+     "f": 1234
+    },
+    {
+     "w": "humble",
+     "f": 1241
+    },
+    {
+     "w": "dog",
+     "f": 1253
+    },
+    {
+     "w": "vanished",
+     "f": 1260
+    },
+    {
+     "w": "into",
+     "f": 1277
+    },
+    {
+     "w": "thin",
+     "f": 1285
+    },
+    {
+     "w": "air.",
+     "f": 1294
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 13,
+   "text": "The radiant god of justice stood in its place.",
+   "t0": 43.79,
+   "t1": 46.15,
+   "f0": 1314,
+   "f1": 1384,
+   "words": [
+    {
+     "w": "The",
+     "f": 1314
+    },
+    {
+     "w": "radiant",
+     "f": 1319
+    },
+    {
+     "w": "god",
+     "f": 1333
+    },
+    {
+     "w": "of",
+     "f": 1339
+    },
+    {
+     "w": "justice",
+     "f": 1342
+    },
+    {
+     "w": "stood",
+     "f": 1356
+    },
+    {
+     "w": "in",
+     "f": 1365
+    },
+    {
+     "w": "its",
+     "f": 1369
+    },
+    {
+     "w": "place.",
+     "f": 1375
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 14,
+   "text": "Dharma tested his own eldest son at the end.",
+   "t0": 47.05,
+   "t1": 49.4,
+   "f0": 1412,
+   "f1": 1482,
+   "words": [
+    {
+     "w": "Dharma",
+     "f": 1412
+    },
+    {
+     "w": "tested",
+     "f": 1424
+    },
+    {
+     "w": "his",
+     "f": 1436
+    },
+    {
+     "w": "own",
+     "f": 1442
+    },
+    {
+     "w": "eldest",
+     "f": 1448
+    },
+    {
+     "w": "son",
+     "f": 1460
+    },
+    {
+     "w": "at",
+     "f": 1466
+    },
+    {
+     "w": "the",
+     "f": 1470
+    },
+    {
+     "w": "end.",
+     "f": 1476
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 15,
+   "text": "True compassion proved greater than heaven itself.",
+   "t0": 49.85,
+   "t1": 52.35,
+   "f0": 1496,
+   "f1": 1570,
+   "words": [
+    {
+     "w": "True",
+     "f": 1496
+    },
+    {
+     "w": "compassion",
+     "f": 1502
+    },
+    {
+     "w": "proved",
+     "f": 1520
+    },
+    {
+     "w": "greater",
+     "f": 1530
+    },
+    {
+     "w": "than",
+     "f": 1543
+    },
+    {
+     "w": "heaven",
+     "f": 1550
+    },
+    {
+     "w": "itself.",
+     "f": 1560
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 16,
+   "text": "Subscribe for a new story every day.",
+   "t0": 53.25,
+   "t1": 55.36,
+   "f0": 1598,
+   "f1": 1661,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1598
+    },
+    {
+     "w": "for",
+     "f": 1617
+    },
+    {
+     "w": "a",
+     "f": 1624
+    },
+    {
+     "w": "new",
+     "f": 1626
+    },
+    {
+     "w": "story",
+     "f": 1632
+    },
+    {
+     "w": "every",
+     "f": 1643
+    },
+    {
+     "w": "day.",
+     "f": 1654
+    }
+   ]
+  }
+ ],
+ "card": "The dog at heaven's gate"
+}
