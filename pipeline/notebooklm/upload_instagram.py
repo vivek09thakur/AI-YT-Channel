@@ -13,13 +13,14 @@ env: IG_USER_ID       Instagram professional (Business / Creator) account id
      IG_GRAPH_HOST    optional: graph.facebook.com (default) or graph.instagram.com for Instagram-Login tokens
 
 The API downloads the video itself, so --video-url MUST be publicly reachable. Flow: create REELS container -> poll
-until FINISHED -> media_publish -> read permalink. Writes {"id", "permalink"} to --out.
+until FINISHED -> media_publish -> read permalink. Writes {"id", "permalink"} to --out as soon as the Reel is published
+(the workflow reads the file as "published, do not publish again"); the permalink is "" when it could not be read.
 
 Exit codes: 0 published; 2 transient trouble (network, 5xx, Instagram's documented "try again" subcodes) - the caller
 may retry; 3 Instagram rejected the request or could not process this video - retrying with the same file and URL
 only adds more failed attempts to the account (which is what Instagram's spam detection looks at), so do not.
 """
-import argparse, json, os, re, sys, time
+import argparse, contextlib, io, json, os, re, sys, time
 import urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -111,10 +112,20 @@ def main():
     mid = pub.get('id')
     if not mid:
         fail(TRANSIENT, f'publish returned no media id: {pub}')
-    info = call(host, mid, {'fields': 'permalink', 'access_token': token})
-    link = info.get('permalink', '')
+    # written now, not after the permalink: the workflow publishes again when the script fails and there is no ig.json,
+    # which would put the same Reel on the account twice
+    Path(a.out).write_text(json.dumps({'id': mid, 'permalink': ''}), encoding='utf-8')
+    link, said = '', io.StringIO()
+    try:
+        # call() ends the script with an ::error:: line when the request fails; the Reel is up, so here that is a warning
+        with contextlib.redirect_stderr(said):
+            link = call(host, mid, {'fields': 'permalink', 'access_token': token}).get('permalink') or ''
+    except (Exception, SystemExit) as e:
+        why = said.getvalue().replace('::error::', '').strip() or f'{type(e).__name__}: {e}'
+        print(f'::warning::Reel {mid} is published, but its permalink could not be read: {why}')
+    if link:
+        Path(a.out).write_text(json.dumps({'id': mid, 'permalink': link}), encoding='utf-8')
     print(f'published: {link or mid}')
-    Path(a.out).write_text(json.dumps({'id': mid, 'permalink': link}), encoding='utf-8')
 
 
 if __name__ == '__main__':

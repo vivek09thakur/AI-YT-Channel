@@ -5,12 +5,17 @@ picked up by the next one and nothing is produced beyond the daily target.
 
 Two sources are read and the HIGHER count wins:
   1. the index on the videos branch (nlm.json / videos.json / stickman.json / explainer.json / mythology.json): entries dated today;
-  2. this workflow's runs created today (Actions API): every other run whose "video made" job (--made-job) succeeded
-     or is still running counts as a video, whether or not it ever reached the index.
+  2. this workflow's runs created today (Actions API): every other run that is still going with its "video made" job
+     (--made-job) running or done, and every finished run in which an upload job put the video on a channel, counts
+     as a video, whether or not it ever reached the index.
 Source 2 is the failsafe. On 27 Nov one publish step hung and cron runs never published at all, so the index stayed
 at 1/2 and every following slot made one more video (six Shorts in one day). Any read error now stops the slot
 (go=false) instead of assuming "nothing published yet"; the next 30-minute slot simply tries again. Only a 404 on
 the index (first ever run) counts as empty.
+A finished run whose video reached no channel (the render, the publish step or every upload failed after the video
+was made) is NOT counted, and neither is its entry in the index when it got that far: until 22 Dec it was, so a story
+whose script was written and whose render then failed used up the slot, and two of those left the day without a
+video while every later slot skipped green. (Uploading such a video by hand later puts the day one over the target.)
 
 The target is --max, or with --due the number of due times that have already passed today (never more than --max):
 with --due "03:37 09:37" a slot before 03:37 UTC does nothing (a stale cron event GitHub delivered hours late), one
@@ -35,6 +40,8 @@ import argparse, datetime, json, os, re, sys, urllib.error, urllib.parse, urllib
 # the job that produces the video in each workflow (name as shown in the Actions UI)
 MADE_JOBS = (r'^(Research \+ Video Overview|Voice \+ scene code|Fact \+ voice \+ scene code'
              r'|Script, storyboard, SVG scenes, voice, render|Plan, paintings, cutout rig, voice, render)$')
+# a job of upload-video.yml that put the video on a channel, as the caller's run lists it ("Upload shorts / Upload youtube/user1")
+UPLOAD_JOBS = r'Upload (youtube|instagram)/'
 API = 'https://api.github.com'
 SLOTS_FILE = 'notes/slots.json'
 SLOTS_MAX_AGE_H = 96   # an older file means Maintain stopped writing it: the configured due times apply again
@@ -151,13 +158,15 @@ def tuned_due(repo, branch, key, token, configured, now):
 
 
 def runs_today(repo, workflow, made_job, token, today, self_id):
-    """Today's other runs of this workflow in which the video-making job succeeded (done) or is still going (running)."""
+    """Today's other runs of this workflow as (done, running, lost): the video is on a channel (an upload job
+    succeeded), the run is still going with its video-making job running or done, or the run is over and its video
+    reached no channel (render, publish or every upload failed), which frees the slot."""
     q = urllib.parse.urlencode({'created': f'>={today}', 'per_page': 100})
     try:
         runs = api(f'{API}/repos/{repo}/actions/workflows/{workflow}/runs?{q}', token).get('workflow_runs', [])
     except NotFound:
         raise Unreadable(f'workflow {workflow} not found in {repo}')
-    done, running = [], []
+    done, running, lost = [], [], []
     for r in runs:
         if str(r.get('id')) == str(self_id) or not str(r.get('created_at', '')).startswith(today):
             continue
@@ -165,15 +174,20 @@ def runs_today(repo, workflow, made_job, token, today, self_id):
             jobs = api(f"{API}/repos/{repo}/actions/runs/{r['id']}/jobs?per_page=100", token).get('jobs', [])
         except NotFound:
             continue
-        for j in jobs:
-            if not re.search(made_job, j.get('name') or ''):
-                continue
-            if j.get('conclusion') == 'success':
-                done.append(f"#{r.get('run_number')}")
-            elif j.get('status') in ('queued', 'in_progress'):
-                running.append(f"#{r.get('run_number')}")
-            break
-    return done, running
+        made = next((j for j in jobs if re.search(made_job, j.get('name') or '')), None)
+        if not made:
+            continue
+        tag = f"#{r.get('run_number')}"
+        if made.get('conclusion') == 'success':
+            if r.get('status') != 'completed':
+                running.append(tag)   # rendering, publishing or uploading right now
+            elif any(re.search(UPLOAD_JOBS, j.get('name') or '') and j.get('conclusion') == 'success' for j in jobs):
+                done.append(tag)
+            else:
+                lost.append(tag)
+        elif made.get('status') in ('queued', 'in_progress'):
+            running.append(tag)
+    return done, running, lost
 
 
 def workflow_from_env():
@@ -236,13 +250,19 @@ def main():
         print('no workflow to cross-check (not running in Actions and no --workflow) - index only')
         count = len(in_index)
     else:
-        done, running = made
-        print(f'{len(done)} other run(s) of {a.workflow} made a video today: {", ".join(done) or "-"}')
+        done, running, lost = made
+        print(f'{len(done)} other run(s) of {a.workflow} put a video on a channel today: {", ".join(done) or "-"}')
         if running:
-            print(f'{len(running)} run(s) still making one: {", ".join(running)} - counted as made')
+            print(f'{len(running)} run(s) still making or uploading one: {", ".join(running)} - counted as made')
+        if lost:
+            # the publish step may have listed the video before every upload failed: that entry is no video on a channel either
+            unposted = [e for e in in_index if f"#{e.get('run')}" in lost]
+            in_index = [e for e in in_index if e not in unposted]
+            print(f'::warning::{len(lost)} run(s) made a video today that reached no channel ({", ".join(lost)}: the render, the publish step '
+                  f'or every upload failed) - not counted' + (f', nor {len(unposted)} entry(ies) of theirs in {a.index}' if unposted else '') + '; the slot is still open')
         count = max(len(in_index), len(done) + len(running))
         if len(done) > len(in_index):
-            print(f'::warning::{len(done)} finished run(s) made a video today but {a.index} lists {len(in_index)} - a publish step failed or was skipped; counting {len(done)}')
+            print(f'::warning::{len(done)} finished run(s) uploaded a video today but {a.index} lists {len(in_index)} - a publish step failed or was skipped; counting {len(done)}')
 
     go = count < target
     if go:

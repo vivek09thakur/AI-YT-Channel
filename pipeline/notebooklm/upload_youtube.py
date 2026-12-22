@@ -17,12 +17,16 @@ is done), with the re-mint hint. --no-comment skips it.
 env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN  (mint the refresh token once with yt_get_refresh_token.py)
 deps: pip install google-api-python-client google-auth
 
-Title / description / tags come from meta.json (title, caption_youtube, hashtags). Writes {"id", "url", "comment"} to --out.
+Title / description / tags come from meta.json (title, caption_youtube, hashtags). Writes {"id", "url", "comment"} to --out
+as soon as the video is up, before the thumbnail and the comment (the workflow reads the file as "uploaded, do not upload
+again"), and once more when the comment has an id.
 Note: YouTube forces videos uploaded by an UNVERIFIED Google Cloud OAuth app to private; see dashboard/content/docs/notebooklm.md.
 """
-import argparse, json, os, re, sys, time
+import argparse, http.client, json, os, re, sys, time
 from pathlib import Path
 
+import httplib2
+from google.auth.exceptions import TransportError
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
@@ -37,6 +41,9 @@ CATEGORY_EDUCATION = '27'
 CATEGORIES = {'education': '27', 'entertainment': '24', 'film': '1', 'people': '22'}
 COMMENT_FALLBACK = 'Which one should we cover next? Tell us below, and subscribe so you do not miss it.'
 TITLE_MAX = 100
+# the network failing, as opposed to YouTube answering with an error: sockets and TLS (OSError), http.client, httplib2,
+# and google-auth's wrapper around those two when it refreshes the token
+NETWORK_ERRORS = (OSError, http.client.HTTPException, httplib2.HttpLib2Error, TransportError)
 
 
 def creds_from_env():
@@ -135,10 +142,23 @@ def main():
                 time.sleep(wait)
                 continue
             sys.exit(f'::error::YouTube upload failed: {e}')
+        except NETWORK_ERRORS as e:
+            # as retryable as a 5xx: the next next_chunk() asks YouTube how much of the file it has and goes on from there
+            if attempt < 5:
+                attempt += 1
+                wait = 2 ** attempt
+                print(f'network error ({type(e).__name__}: {e}), retrying in {wait}s')
+                time.sleep(wait)
+                continue
+            sys.exit(f'::error::YouTube upload failed: {type(e).__name__}: {e}')
 
     vid = resp['id']
     url = f'https://youtube.com/shorts/{vid}' if a.kind == 'short' else f'https://youtu.be/{vid}'
     print(f'uploaded: {url} (privacy {resp.get("status", {}).get("privacyStatus", a.privacy)})')
+    # written now, not at the end: the workflow uploads again when the script fails and there is no yt.json, so a failure
+    # in the thumbnail or the comment would put the same video on the channel twice. Neither may fail the run from here on.
+    result = {'id': vid, 'url': url, 'privacy': a.privacy, 'title': title, 'comment': ''}
+    Path(a.out).write_text(json.dumps(result), encoding='utf-8')
 
     thumb = Path(a.video).with_name('thumb.jpg')
     if thumb.exists():
@@ -147,10 +167,17 @@ def main():
             print('thumbnail set')
         except HttpError as e:
             print(f'::warning::thumbnail not set ({e.resp.status}) - custom thumbnails need a phone-verified channel')
+        except Exception as e:
+            print(f'::warning::thumbnail not set ({type(e).__name__}: {e})')
 
-    comment_id = '' if a.no_comment else post_comment(yt, vid, meta.get('comment') or COMMENT_FALLBACK)
-
-    Path(a.out).write_text(json.dumps({'id': vid, 'url': url, 'privacy': a.privacy, 'title': title, 'comment': comment_id}), encoding='utf-8')
+    if not a.no_comment:
+        try:
+            result['comment'] = post_comment(yt, vid, meta.get('comment') or COMMENT_FALLBACK)
+        except Exception as e:
+            # not tried again: the request may have reached YouTube, and a second one would leave two comments
+            print(f'::warning::comment not posted ({type(e).__name__}: {e})')
+    if result['comment']:
+        Path(a.out).write_text(json.dumps(result), encoding='utf-8')
 
 
 if __name__ == '__main__':

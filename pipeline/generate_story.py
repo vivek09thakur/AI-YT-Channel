@@ -53,6 +53,15 @@ class Unavailable(Exception):
     pass
 
 
+def reply_text(text, why):
+    """`text` when the model really answered. A 200 reply without text ("choices": [], "content": null, a stream that
+    stops with nothing in it) is Unavailable, so call_with_fallback asks the next model instead of crashing here or in
+    the caller's parser."""
+    if not isinstance(text, str) or not text.strip():
+        raise Unavailable(f'reply has no text ({why})')
+    return text
+
+
 FILE_RE = re.compile(r'^=== FILE: (\S+) ===\s*$', re.M)
 
 
@@ -103,7 +112,7 @@ def call_gemini(model, system, messages, max_tokens):
             raise Unavailable('Gemini stream ended without a finishReason (connection dropped mid-answer)')
         if finish not in ('STOP', 'MAX_TOKENS'):
             raise Unavailable(f'Gemini stopped with finishReason={finish}')
-        return ''.join(text), usage
+        return reply_text(''.join(text), f'finishReason={finish}'), usage
     raise RuntimeError('unreachable')
 
 
@@ -124,9 +133,14 @@ def call_llm(provider, model, system, messages, max_tokens):
                 r = requests.post(url, timeout=LLM_TIMEOUT,
                                   headers={'Authorization': f'Bearer {os.environ[key]}', **extra}, json=body)
                 r.raise_for_status(); j = r.json()
-                if 'error' in j:
+                if isinstance(j, dict) and 'error' in j:
                     raise Unavailable(f'LLM error: {json.dumps(j["error"])[:500]}')
-                return j['choices'][0]['message']['content'], j.get('usage', {})
+                content = why = None
+                try:
+                    choice = j['choices'][0]; why = choice.get('finish_reason'); content = choice['message']['content']
+                except (LookupError, TypeError, AttributeError):   # "choices": [], or a body of another shape
+                    pass
+                return reply_text(content, f'finish_reason={why}'), j.get('usage') or {}
             if provider == 'anthropic':
                 if not os.environ.get('ANTHROPIC_API_KEY'):
                     raise Unavailable('ANTHROPIC_API_KEY is not set')
@@ -134,8 +148,14 @@ def call_llm(provider, model, system, messages, max_tokens):
                                   headers={'x-api-key': os.environ['ANTHROPIC_API_KEY'], 'anthropic-version': '2023-06-01'},
                                   json={'model': model, 'max_tokens': max_tokens, 'temperature': 0.4, 'system': system, 'messages': messages})
                 r.raise_for_status(); j = r.json()
-                u = j.get('usage', {})
-                return ''.join(b.get('text', '') for b in j['content']), {'prompt_tokens': u.get('input_tokens'), 'completion_tokens': u.get('output_tokens')}
+                content = why = None
+                try:
+                    why = j.get('stop_reason'); content = ''.join(b.get('text', '') for b in j['content'])
+                except (LookupError, TypeError, AttributeError):
+                    pass
+                text = reply_text(content, f'stop_reason={why}')
+                u = j.get('usage') or {}
+                return text, {'prompt_tokens': u.get('input_tokens'), 'completion_tokens': u.get('output_tokens')}
             raise Unavailable(f'unknown provider {provider}')
         except requests.HTTPError as e:
             body = e.response.text[:500]

@@ -361,14 +361,23 @@ jobs:
           # fetch from tmpfiles.org (27 Nov, status "2207085"), so that fallback is now only for a private repo, where
           # the raw URL cannot work. On a public repo a run whose publish step failed or was skipped does not post to
           # Instagram at all (YouTube and the artifact are unaffected) instead of hammering the account with attempts.
+          # A published video whose URL does not answer is another matter: one failed or hanging probe used to end the
+          # step green with nothing posted. The probe is tried 5 times, and the step fails if the URL still is not there.
+          reachable() {   # URL [tries]
+            for n in $(seq 1 "${2:-5}"); do
+              curl -fsSLI --connect-timeout 10 --max-time 30 -o /dev/null "$1" && return 0
+              [ "$n" = "${2:-5}" ] || sleep 10
+            done
+            return 1
+          }
           url=""; cover=""
           if [ -n "$FOLDER" ]; then
             raw="https://github.com/${{ github.repository }}/raw/videos/${FOLDER#/}/$VIDEO"
-            curl -fsSLI -o /dev/null "$raw" && url="$raw" && echo "using repo raw URL"
+            reachable "$raw" && url="$raw" && echo "using repo raw URL"
             # the poster published next to the video becomes the Reel cover (otherwise Instagram picks a frame)
             if [ -n "$url" ]; then
               c="https://github.com/${{ github.repository }}/raw/videos/${FOLDER#/}/thumb.jpg"
-              curl -fsSLI -o /dev/null "$c" && cover="$c" && echo "cover: thumb.jpg from the videos branch"
+              reachable "$c" 2 && cover="$c" && echo "cover: thumb.jpg from the videos branch"   # optional: a folder without one costs 10 s, not 40
             fi
           fi
           if [ -z "$url" ]; then
@@ -376,6 +385,9 @@ jobs:
             if [ "$private" = "true" ]; then
               url=$(curl -fsS -F "file=@final/$VIDEO" https://tmpfiles.org/api/v1/upload | python -c "import json,sys;u=json.load(sys.stdin)['data']['url'];print(u.replace('tmpfiles.org/','tmpfiles.org/dl/',1))")
               echo "using temporary public host (private repo)"
+            elif [ -n "$FOLDER" ]; then
+              echo "::error::$raw did not answer in 5 tries although '$FOLDER' was published to the videos branch - nothing was posted to Instagram. Re-run this job to post it."
+              exit 1
             else
               echo "::warning::video is not on the videos branch (publish skipped or failed, folder='$FOLDER') - Instagram upload skipped; not posting from a temporary host"
               echo "url=" >> "$GITHUB_OUTPUT"

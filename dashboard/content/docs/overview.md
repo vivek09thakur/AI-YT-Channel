@@ -110,6 +110,18 @@ Each generation workflow checks this in its first job (Pre-run check / Precheck)
 
 The same applies to the other expected stops: NotebookLM daily video quota used up, or (with `BILLING_TOKEN`) not enough Actions minutes left. Only real problems (bad token, no usable LLM key, render or upload error) stay red and open the issue.
 
+What a run recovers from by itself (after the failures of 22 Dec 2026 and a review of every generator the same day):
+
+- **an LLM model out of quota, busy, cut off mid-reply or answering with nothing**: the pre-run check and every generator move on to the provider's next model, then to the next provider (Gemini first, OpenRouter's free models second);
+- **Google failing a NotebookLM video** (`GENERATION_FAILED`): the video is asked for once more in the same notebook;
+- **a video that was made but reached no channel** (the render, the publish step or every upload failed): the guard does not count it, so the next slot makes the day's video. A video that is on a channel is never made again, whether or not it reached the index;
+- **an upload whose follow-up request fails** (thumbnail, owner comment, Reel permalink): the upload is recorded the moment the video is on the platform, so the retry never posts it twice;
+- **the video's public URL not answering** when Instagram should fetch it: probed five times; if it still does not answer the job fails red instead of ending green with nothing posted;
+- **a slow or silent LLM in the caption step**: fallback captions after 150 seconds, so a rendered story is always published;
+- **one failed voice probe, a push that loses a race on `main`, a malformed plan or hashtags from the model**: tried again, or given a safe default, instead of costing the video.
+
+What still stops a day's video: every LLM provider down or out of quota at once, the meta.ai cookies or the NotebookLM master token expired (renew them, above), NotebookLM's daily video quota, or a failure that lasts through the whole 2.5-hour retry window after a due time.
+
 | Workflow | Group | File(s) | Goes to |
 |---|---|---|---|
 | Generate - NotebookLM fact short | `nlm` | `reel.mp4` (9:16 = YT Short + IG Reel; a 16:9 overview is re-framed first) | every eligible YT / IG account (`_FOR` lists `nlm`, or unset / `all`) |

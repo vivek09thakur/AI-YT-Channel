@@ -353,6 +353,9 @@ jobs:
             --slug "${{ steps.slug.outputs.slug }}" --provider "${{ needs.precheck.outputs.provider }}" --model "${{ needs.precheck.outputs.model }}" --notes "$NOTES" $KEEP_TITLE
         env:
           CI: 'true'
+          # the default of 600 s lets one stalled model (it is asked 4 times) take 40 of this job's 60 minutes. Not lower
+          # than 300: for the providers that are not streamed (OpenRouter) this is the time for the whole scene code
+          LLM_TIMEOUT: '300'
           TOPIC: ${{ steps.topic.outputs.topic }}
           # a picked story is published under the picker's title (chosen against the titles already on the channel)
           KEEP_TITLE: ${{ steps.pick.outputs.topic != '' && '--keep-title' || '' }}
@@ -385,7 +388,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$KIT/stories/${{ steps.slug.outputs.slug }}"
           git commit -m "story: ${{ steps.slug.outputs.slug }} (run ${{ github.run_number }})" || { echo "nothing to commit"; exit 0; }
-          git pull --rebase origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}"
+          # a push by anyone else between the pull and the push (the stickman workflow commits to this branch too) is
+          # tried again. The render and publish jobs take the story from the "story" artifact, not from this commit, so
+          # a push that still fails is a warning and the video is made all the same.
+          ok=0
+          for i in 1 2 3 4; do
+            if git pull --rebase origin "${{ github.ref_name }}" && timeout 120 git push origin HEAD:"${{ github.ref_name }}"; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          test "$ok" = 1 || echo "::warning::story code not pushed to ${{ github.ref_name }} after 4 tries; the video is still made, and the code is in the 'story' artifact of this run for 7 days"
 
   render:
     name: Render shorts

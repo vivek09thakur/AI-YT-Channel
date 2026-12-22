@@ -4,20 +4,24 @@
 usage: captions.py --meta final/meta.json [--script work/script.txt] [--topic T] [--cta "..."] [--provider auto --model ...]
 
 Asks the LLM (same fallback chain as the story writer) for a YouTube description + hashtags + a comment question from
-the narration; falls back to the meta.json description / topic words when no LLM answers. The story's own tags come
+the narration; falls back to the meta.json description / topic words when no LLM answers in time. The story's own tags come
 first, then the --niche trending list (pipeline/social.py): 15 hashtags on YouTube, 30 on Instagram. Writes into meta.json:
   description, hashtags, cta, caption_youtube, caption_instagram, comment, slug, format
 and caption_youtube.txt / caption_instagram.txt next to it. `comment` (the question + the CTA) is what upload_youtube.py
 posts as the channel's first comment under the video. Never fails the run.
 """
-import argparse, json, re, sys
+import argparse, json, sys, threading
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / 'notebooklm'))
 import social  # noqa: E402
-from make_meta import build_caption, owner_comment, parse_answer  # noqa: E402
+from make_meta import answer_tags, build_caption, owner_comment, parse_answer  # noqa: E402
+
+# seconds for the whole fallback chain. The publish job has 15 minutes and stalled models can hold call_with_fallback
+# far longer (4 requests of LLM_TIMEOUT each, per model), so a video that is already rendered would never be published.
+LLM_DEADLINE = 150
 
 SYSTEM = 'You write YouTube metadata. Reply with ONE JSON object only, no markdown.'
 PROMPT = '''Title: {title}
@@ -38,14 +42,25 @@ def ask_llm(provider, model, title, script):
     if provider in ('', 'auto'):
         provider = 'gemini'
     model = model or DEFAULT_MODEL.get(provider, '')
-    try:
-        text, _usage, p, m = call_with_fallback(provider, model, SYSTEM,
-                                                [{'role': 'user', 'content': PROMPT.format(title=title, script=script[:6000])}], 800)
-        print(f'captions by {p} {m}')
-        return parse_answer(text)
-    except SystemExit as e:
-        print(f'::warning::no LLM for captions ({str(e)[:200]}); using fallback', file=sys.stderr)
+    got = {}
+
+    def ask():
+        try:
+            got['reply'] = call_with_fallback(provider, model, SYSTEM,
+                                              [{'role': 'user', 'content': PROMPT.format(title=title, script=script[:6000])}], 800)
+        except (Exception, SystemExit) as e:   # SystemExit: no model answered
+            got['error'] = str(e) if isinstance(e, SystemExit) else f'{type(e).__name__}: {e}'
+
+    # a daemon thread: a request that still hangs after the deadline must not keep the script alive either
+    t = threading.Thread(target=ask, daemon=True)
+    t.start(); t.join(LLM_DEADLINE)
+    if 'reply' not in got:
+        why = got.get('error', f'no answer within {LLM_DEADLINE} s')[:200]
+        print(f'::warning::no LLM for captions ({why}); using fallback', file=sys.stderr)
         return {}
+    text, _usage, p, m = got['reply']
+    print(f'captions by {p} {m}')
+    return parse_answer(text)
 
 
 def main():
@@ -69,10 +84,7 @@ def main():
 
     ans = ask_llm(a.provider, a.model, title, script or meta.get('description', ''))
     description = str(ans.get('description') or meta.get('description') or a.topic or title).strip()
-    tags = ans.get('hashtags') or ans.get('tags') or []
-    if isinstance(tags, str):
-        tags = re.findall(r'#?\w+', tags)
-    tags = social.tags(tags) or social.topic_tags(title)
+    tags = answer_tags(ans, title)
     yt_tags, ig_tags = social.tag_lists(tags, a.niche, extra=base_tags)
 
     cta = a.cta.strip()

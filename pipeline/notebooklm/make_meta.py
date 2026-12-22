@@ -48,6 +48,8 @@ def find_text(obj):
 
 
 def parse_answer(text):
+    if not isinstance(text, str):
+        return {}
     m = re.search(r'\{.*\}', text, re.S)
     if not m:
         return {}
@@ -57,6 +59,15 @@ def parse_answer(text):
     except json.JSONDecodeError:
         return {}
     return d if isinstance(d, dict) else {}
+
+
+def answer_tags(ans, topic):
+    """The answer's hashtags, cleaned; the topic's own words when it gave none that can be used. Only a string or a
+    list counts: "hashtags": 12 or true is valid JSON too, and social.tags() cannot iterate it."""
+    tags = next((t for t in (ans.get('hashtags'), ans.get('tags')) if t and isinstance(t, (str, list))), [])
+    if isinstance(tags, str):
+        tags = re.findall(r'#?\w+', tags)
+    return social.tags(tags) or social.topic_tags(topic)
 
 
 def main():
@@ -75,10 +86,7 @@ def main():
     ans = parse_answer(find_text(load(a.ask) or {}))
     title = str(ans.get('title') or a.topic).strip()[:100]
     description = str(ans.get('description') or a.topic).strip()
-    tags = ans.get('hashtags') or ans.get('tags') or []
-    if isinstance(tags, str):
-        tags = re.findall(r'#?\w+', tags)
-    tags = social.tags(tags) or social.topic_tags(a.topic)
+    tags = answer_tags(ans, a.topic)
     yt_tags, ig_tags = social.tag_lists(tags, social.niche_of(a.genre), kind='short' if a.format == 'short' else 'video')
 
     sources = []

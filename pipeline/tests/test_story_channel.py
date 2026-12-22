@@ -155,6 +155,50 @@ class Guard(unittest.TestCase):
             pt.api = real
 
 
+class Delivered(unittest.TestCase):
+    """The guard counts a run of today as a video only while it is still going or once an upload put it on a channel."""
+
+    def runs(self, *runs):
+        real = pt.api
+        self.addCleanup(lambda: setattr(pt, 'api', real))
+        listing = {'workflow_runs': [{'id': i, 'run_number': i, 'created_at': '2026-12-22T02:05:00Z', 'status': status} for i, (status, _) in enumerate(runs, 1)]}
+        jobs = {i: {'jobs': [{'name': n, 'status': s, 'conclusion': c} for n, s, c in js]} for i, (_, js) in enumerate(runs, 1)}
+        pt.api = lambda url, token, raw=False: jobs[int(url.split('/runs/')[1].split('/')[0])] if '/jobs' in url else listing
+        return pt.runs_today('o/r', 'generate-story-video.yml', pt.MADE_JOBS, '', '2026-12-22', 99)
+
+    def test_render_or_upload_failure_frees_the_slot(self):
+        author = ('Voice + scene code', 'completed', 'success')
+        done, running, lost = self.runs(
+            ('completed', [author, ('Render shorts', 'completed', 'failure')]),
+            ('completed', [author, ('Render shorts', 'completed', 'success'), ('Upload shorts / Upload youtube/user1', 'completed', 'failure')]),
+            ('completed', [author, ('Upload shorts / Upload youtube/user1', 'completed', 'failure'), ('Upload shorts / Upload instagram/user2', 'completed', 'success')]),
+            ('in_progress', [author, ('Render shorts', 'in_progress', None)]),
+            ('in_progress', [('Voice + scene code', 'in_progress', None)]),
+            ('completed', [('Voice + scene code', 'completed', 'failure')]))
+        self.assertEqual((done, running, lost), (['#3'], ['#4', '#5'], ['#1', '#2']))
+
+    def decide(self, uploads):
+        """The guard's verdict for a target of 1 when run 7 wrote its video into the index and its uploads ended as given."""
+        keep = pt.api, sys.argv
+        self.addCleanup(lambda: (setattr(pt, 'api', keep[0]), setattr(sys, 'argv', keep[1])))
+        jobs = [{'name': 'Voice + scene code', 'status': 'completed', 'conclusion': 'success'}] + [
+            {'name': f'Upload shorts / Upload {n}', 'status': 'completed', 'conclusion': c} for n, c in uploads]
+
+        def api(url, token, raw=False):
+            if raw: return [{'date': '2026-12-22', 'run': '7', 'title': 'T'}]
+            return {'jobs': jobs} if '/jobs' in url else {'workflow_runs': [{'id': 7, 'run_number': 7, 'created_at': '2026-12-22T02:05:00Z', 'status': 'completed'}]}
+        pt.api = api
+        sys.argv = ['published_today.py', '--repo', 'o/r', '--index', 'videos.json', '--max', '1', '--workflow', 'generate-story-video.yml', '--today', '2026-12-22']
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            pt.main()
+        return out.getvalue().strip().splitlines()[-1]
+
+    def test_published_video_whose_uploads_all_failed_does_not_hold_the_slot(self):
+        self.assertEqual(self.decide([('youtube/user1', 'failure'), ('instagram/user2', 'failure')]), '0/1 -> go')
+        self.assertEqual(self.decide([('youtube/user1', 'success'), ('instagram/user2', 'failure')]), '1/1 -> daily target reached - skip')
+
+
 class Fill(unittest.TestCase):
     def test_small_cast_is_zoomed_and_stays_in_frame(self):
         k, tx, ty = fit.fit_for([(380, 800, 700, 1480, 830)], kmax=1.5)

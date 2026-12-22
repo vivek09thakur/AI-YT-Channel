@@ -412,7 +412,9 @@ jobs:
           made=""
           for try in 1 2; do
             if notebooklm generate video "$prompt" "${args[@]}" 2> >(tee generate.err >&2) | tee generate.json; then made=1; break; fi
-            if grep -q 'RateLimitError' generate.err; then
+            # generate.json is the final result; generate.err also holds the tries that --retry 3 recovered from, so a
+            # RateLimitError in it means the quota only when the final result is not GENERATION_FAILED
+            if ! grep -q 'GENERATION_FAILED' generate.json && grep -q 'RateLimitError' generate.err; then
               python pipeline/stop_run.py "NotebookLM daily Video Overview quota reached for this account (RateLimitError on CREATE_ARTIFACT). It resets daily around 1:30 pm IST; the next slot after that makes the short. No video was made, nothing to upload."
               exit 1
             fi

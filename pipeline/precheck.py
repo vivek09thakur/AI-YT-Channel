@@ -10,12 +10,12 @@ Pre-run gate for the video workflows. Checks, in order:
   2. runner quota  - GitHub Actions minutes used this month vs the plan's included minutes (needs BILLING_TOKEN,
                      a fine-grained PAT with Account permissions -> Plan: read; ACTIONS_INCLUDED_MINUTES defaults to 2000).
                      Skipped as "free" in a public repository: standard hosted runners are not billed there.
-  3. TTS quota     - Azure Speech if AZURE_SPEECH_KEY is set (tiny synth), else an edge-tts probe (free, no quota)
+  3. TTS quota     - Azure Speech if AZURE_SPEECH_KEY is set (tiny synth), else an edge-tts probe (free, no quota; up to 3 tries)
 Writes a summary table to GITHUB_STEP_SUMMARY, provider/model to GITHUB_OUTPUT, exits 1 when the run cannot succeed.
 Out of Actions minutes is not an error but a budget condition: the run then cancels itself (stop_run) instead of failing,
 unless --no-cancel is given (the check-only workflow, which should just show the result).
 """
-import argparse, asyncio, datetime, html, json, os, sys, tempfile
+import argparse, asyncio, datetime, html, json, os, sys, tempfile, time
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -123,13 +123,18 @@ def tts(voice):
     except ImportError:
         return 'fail', 'edge-tts not installed', 'pip install edge-tts'
     tmp = Path(tempfile.mkdtemp()) / 'probe.mp3'
-    try:
-        asyncio.run(edge_tts.Communicate('ok', voice).save(str(tmp)))
-        if tmp.exists() and tmp.stat().st_size > 0:
-            return 'ok', f'edge-tts `{voice}`', 'free service, no quota; probe synthesised'
-        return 'fail', 'edge-tts returned empty audio', 'service may be blocking the runner right now'
-    except Exception as e:
-        return 'fail', 'edge-tts probe failed', f'{type(e).__name__}: {e}'[:160]
+    # pipeline/tts.py retries a synthesis that fails and falls back to other voices, so one failed probe says little
+    for attempt in range(3):
+        if attempt:
+            time.sleep(5)
+        try:
+            asyncio.run(edge_tts.Communicate('ok', voice).save(str(tmp)))
+            if tmp.exists() and tmp.stat().st_size > 0:
+                return 'ok', f'edge-tts `{voice}`', 'free service, no quota; probe synthesised'
+            failure = 'fail', 'edge-tts returned empty audio', 'service may be blocking the runner right now'
+        except Exception as e:
+            failure = 'fail', 'edge-tts probe failed', f'{type(e).__name__}: {e}'[:160]
+    return failure
 
 
 def main():

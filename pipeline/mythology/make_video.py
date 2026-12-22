@@ -374,6 +374,22 @@ def opens_with_question(text):
     return bool(m) and m.group() == '?'
 
 
+def as_text(v):
+    """A plan field as text, '' when it is not a string: str(None) is 'None', one word that passed the word counts."""
+    return v if isinstance(v, str) else ''
+
+
+def is_xy(v):
+    """True for [x, y]: exactly two values normalise can read as numbers (it takes "0.2" as well as 0.2). It and the
+    renderer index both."""
+    if not (isinstance(v, list) and len(v) == 2) or any(isinstance(c, bool) for c in v):
+        return False
+    try:
+        return all(float(c) == float(c) for c in v)   # not NaN
+    except (TypeError, ValueError):
+        return False
+
+
 def check_plan(o, lang='en', topic=''):
     sc = o.get('scenes')
     if not isinstance(sc, list) or not 4 <= len(sc) <= 6:
@@ -381,7 +397,10 @@ def check_plan(o, lang='en', topic=''):
     cast = o.get('cast')
     if not isinstance(cast, dict) or not cast:
         return 'cast must be an object with at least one character'
-    if not str(o.get('title', '')).strip():
+    for name, look in cast.items():
+        if not as_text(look).strip():
+            return f'cast entry {name} needs its look as one line of text'
+    if not as_text(o.get('title')).strip():
         return 'title missing'
     drift = feedback.off_topic(topic, ' '.join([str(o.get('title', '')), str(o.get('summary', ''))]
                                               + [str(s.get('narration', '')) for s in sc if isinstance(s, dict)]))
@@ -390,29 +409,29 @@ def check_plan(o, lang='en', topic=''):
     words = 0
     for i, s in enumerate(sc):
         s['id'] = f's{i + 1}'
-        n = len(str(s.get('narration', '')).split())
+        n = len(as_text(s.get('narration')).split())
         words += n
         if not 12 <= n <= 34:
             return f"scene {s['id']} narration must be 18 to 28 words (has {n})"
         if lang == 'hi':
-            hi = str(s.get('narration_hi', ''))
+            hi = as_text(s.get('narration_hi'))
             if not speech.is_hindi(hi):
                 return f"scene {s['id']} needs narration_hi: the same narration in Hindi, written in Devanagari"
             if not 10 <= len(hi.split()) <= 48:
                 return f"scene {s['id']} narration_hi must say the same as narration, in about the same length (has {len(hi.split())} words)"
-        if not 1 <= len(str(s.get('caption', '')).split()) <= 7:
+        if not 1 <= len(as_text(s.get('caption')).split()) <= 7:
             return f"scene {s['id']} caption must be 2 to 5 words"
-        if len(str(s.get('bg', '')).split()) < 10:
+        if len(as_text(s.get('bg')).split()) < 10:
             return f"scene {s['id']} bg too short"
         ls = s.get('layers')
-        if not isinstance(ls, list) or not 1 <= len(ls) <= 3:
+        if not isinstance(ls, list) or not 1 <= len(ls) <= 3 or not all(isinstance(l, dict) for l in ls):
             return f"scene {s['id']} needs 1 to 3 layers"
         for l in ls:
             if l.get('motion') not in MOTIONS:
                 return f"scene {s['id']} layer motion must be one of {', '.join(MOTIONS)}"
-            if l['motion'] in ('fly', 'drift') and not (isinstance(l.get('from'), list) and isinstance(l.get('to'), list)):
-                return f"scene {s['id']} layer {l.get('id')} with motion {l['motion']} needs from and to"
-            if len(str(l.get('prompt', '')).split()) < 6:
+            if l['motion'] in ('fly', 'drift') and not (is_xy(l.get('from')) and is_xy(l.get('to'))):
+                return f"scene {s['id']} layer {l.get('id')} with motion {l['motion']} needs from and to, each [x, y] with exactly two numbers"
+            if len(as_text(l.get('prompt')).split()) < 6:
                 return f"scene {s['id']} layer {l.get('id')} prompt too short"
             for name in l.get('cast') or []:
                 if name not in cast:
@@ -463,8 +482,10 @@ def normalise(plan):
             return d
     plan['cast'] = {n: no_glow(look) for n, look in plan['cast'].items()}
     plan['hook'] = ' '.join(str(plan.get('hook') or '').split()).strip(' .!?,')[:28]
+    plan['summary'] = as_text(plan.get('summary')).strip()  # optional: null or a list is no summary, as when the key is missing
     plan['one_liner'] = social.one_liner(plan.get('one_liner'))
-    plan['hashtags'] = social.tags(plan.get('hashtags'))[:12]
+    tags = plan.get('hashtags')  # only a string or a list counts: 12 or true is valid JSON too, and social.tags() cannot iterate it
+    plan['hashtags'] = social.tags(tags if isinstance(tags, (str, list)) else [])[:12]
     for i, s in enumerate(plan['scenes']):
         s['caption'] = ' '.join(str(s['caption']).split())[:40]
         s['narration'] = ' '.join(str(s['narration']).split())
