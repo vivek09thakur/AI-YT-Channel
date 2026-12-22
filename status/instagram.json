@@ -1,37 +1,37 @@
 {
- "generated_at": "2026-12-22T06:58:05Z",
+ "generated_at": "2026-12-22T11:31:00Z",
  "repo": "vivek09thakur/AI-YT-Channel",
- "check_only": false,
+ "check_only": true,
  "items": [
   {
    "id": "instagram/user1",
    "name": "IG_USER1_TOKEN",
    "label": "crocodile.explains",
-   "state": "unsupported",
+   "state": "unchanged",
    "expires_on": null,
    "days_left": null,
    "checked_on": "2026-12-22",
-   "detail": "60-day user token, debug_token gave no date (the token itself: code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token (the login lists no Page at all (granted permissions: ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap) - log in again on the Meta app before it ends"
+   "detail": "check only: 60-day user token, debug_token gave no date (the token itself: code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token: the login lists no Page at all (granted permissions: ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap"
   },
   {
    "id": "instagram/user2",
    "name": "IG_USER2_TOKEN",
    "label": "pauranik.kathaaa",
-   "state": "unsupported",
+   "state": "unchanged",
    "expires_on": null,
    "days_left": null,
    "checked_on": "2026-12-22",
-   "detail": "60-day user token, debug_token gave no date (the token itself: code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token (the login lists no Page at all (granted permissions: ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap) - log in again on the Meta app before it ends"
+   "detail": "check only: 60-day user token, debug_token gave no date (the token itself: code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token: the login lists no Page at all (granted permissions: ads_management, ads_read, instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap"
   },
   {
    "id": "instagram/user4",
    "name": "IG_USER4_TOKEN",
    "label": "DailyWizs",
-   "state": "unsupported",
+   "state": "unchanged",
    "expires_on": null,
    "days_left": null,
    "checked_on": "2026-12-22",
-   "detail": "60-day user token, debug_token gave no date (the token itself: code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token (the login lists no Page at all (granted permissions: instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap) - log in again on the Meta app before it ends"
+   "detail": "check only: 60-day user token, debug_token gave no date (the token itself: code 100: (#100) You must provide an app access token, or a user access token that is an owner or developer of the app); it cannot be swapped for a Page token: the login lists no Page at all (granted permissions: instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, public_profile); a login that also grants pages_show_list for the connected Page is needed for the swap"
   }
  ]
 }
