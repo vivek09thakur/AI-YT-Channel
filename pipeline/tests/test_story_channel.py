@@ -268,6 +268,57 @@ class CloseUp(unittest.TestCase):
         self.assertLessEqual(abs(tight[2]), (tight[0] - 1) * 960)
         self.assertEqual(r.fit(300), r.fit(599))                                  # after the opening a shot keeps one framing
 
+    def test_second_framing_never_cuts_a_face_it_can_keep(self):
+        """22 Dec: the step closer zoomed on the middle of the cast and left the faces half outside the frame, or under
+        the spoken words when one figure sat (the Karna story, second 10)."""
+        low = 1920 * fit.overlay.WORDS_Y - fit.WORDS_CLEAR
+        def shown(framing, head):
+            k, tx, ty = framing
+            return [540 + (head[0] - 540) * k + tx, 960 + (head[1] - 960) * k + ty, 540 + (head[2] - 540) * k + tx, 960 + (head[3] - 960) * k + ty]
+        # one sits, one stands: the old step closer put the seated face under the words, the new one keeps both above them
+        seated, standing = (394, 542, 791, 1501, 869, 394, 869, 671, 1246, 542), (666, 714, 942, 1486, 714, 718, 714, 937, 1014, 766)
+        frames = [[seated, standing]] * 4; first = fit.fit_for(frames[0]); heads = fit.faces(frames)
+        self.assertFalse(fit.whole(fit.crop_for(frames, first), heads))
+        closer = fit.second_for(frames, first)
+        self.assertTrue(fit.whole(closer, heads))
+        self.assertGreaterEqual(fit.zoom(closer) / fit.zoom(first), fit.DISTINCT)
+        self.assertLessEqual(max(shown(closer, h)[3] for h in heads), low + 1)
+        # two figures at the edges of the frame, as composed: no zoom on the middle keeps both faces, so it is a close-up of one
+        left, right = figure(0, 700, 260, 1480, 300), figure(820, 700, 1080, 1480, 300)
+        frames = [[left, right]] * 4
+        self.assertIsNone(fit.fit_for(frames[0])); self.assertIsNone(fit.punch_for(frames, None))
+        single = fit.second_for(frames, None)
+        self.assertGreaterEqual(fit.zoom(single), fit.CLOSE_MIN)
+        own, other = shown(single, left[5:9]), shown(single, right[5:9])
+        self.assertTrue(0 <= own[0] and own[2] <= 1080 and fit.HEAD_TOP <= own[1] and own[3] <= low, own)
+        self.assertGreaterEqual(other[0], 1080)                                   # the other face is not in the picture at all
+        # a figure that pops in halfway cannot be followed: the old step closer is all that is left
+        frames = [[left, right], [left, right], [left], [left]]
+        self.assertEqual(fit.second_for(frames, None), fit.crop_for(frames, None))
+        # a shot fitted on a small cast whose heads move too far apart for a closer framing cuts to a step wider
+        a, b = figure(200, 800, 500, 1480), figure(600, 800, 900, 1480)
+        frames = [[a, b], [figure(60, 800, 360, 1480), figure(740, 800, 1040, 1480)]]; first = fit.fit_for(frames[0])
+        wider = fit.second_for(frames, first)
+        self.assertGreaterEqual(fit.zoom(first) / fit.zoom(wider), fit.DISTINCT)
+        self.assertTrue(all(0 <= shown(wider or (1, 0, 0), h)[0] and shown(wider or (1, 0, 0), h)[2] <= 1080 for h in fit.faces(frames)))
+
+
+class Cues(unittest.TestCase):
+    def test_every_cue_takes_its_gain_and_can_be_heard(self):
+        """Until 22 Dec a ("bell", 0.8) cue rang at 0.8 Hz and a rumble or swell took its gain for its length."""
+        import numpy as np
+        sys.path.insert(0, str(ROOT / '.github' / 'skills' / 'folk-art-video' / 'engine' / 'audio'))
+        import instruments as I
+        for name, make in I.LIB.items():
+            loud, soft = make(1.0), make(0.5)
+            self.assertEqual(len(loud), len(soft), name)                                             # the gain is not the length
+            self.assertAlmostEqual(np.abs(soft).max() / np.abs(loud).max(), 0.5, delta=0.01, msg=name)
+            spec = np.abs(np.fft.rfft(loud)) ** 2; hz = np.fft.rfftfreq(len(loud), 1 / I.SR)
+            self.assertGreater(spec[hz >= 20].sum() / spec.sum(), 0.5, name)                         # ... nor the pitch
+        self.assertAlmostEqual(len(I.LIB['rumble'](0.8)) / I.SR, 1.6, delta=0.01)
+        self.assertAlmostEqual(len(I.LIB['swell'](0.8)) / I.SR, 2.4, delta=0.01)
+        self.assertAlmostEqual(len(I.LIB['bell'](0.8)) / I.SR, 3.0, delta=0.01)
+
 
 class Words(unittest.TestCase):
     """A Short has one text, written by the renderer: the spoken words low in the frame."""

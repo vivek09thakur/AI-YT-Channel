@@ -27,6 +27,13 @@ is cut into equal parts of at most PART frames that alternate two framings, the 
 close-up when the first is the full figure, the full figure when the first is the close-up, else a step closer on the
 heads). The viewer gets a cut at least every three seconds whatever the story does; Renderer.cuts() lists the frames,
 and the opening check (pipeline/folk/_probe.py) counts them.
+The step closer keeps every face whole: until 22 Dec 2026 it zoomed PUNCH times on the middle of the cast, which in 40
+of the 227 cuts of the 61 stories told so far put a face half outside the frame, and under the spoken words when one
+figure sat and the other stood. Now the zoom is taken back until every head box lies inside the frame, under the top
+bar and above the words; when no closer framing that still reads as a cut does that, the shot cuts to a step wider
+instead, and a shot whose cast spans the frame as composed (two figures facing each other from its edges) cuts to a
+close-up of one of them that shows no half face of another. Only a shot that leaves none of these gets the old step
+closer.
 
 Words: a Short's words are written by the renderer on the finished frame (folk2d/overlay.py: the spoken words low in
 the frame, nothing else). The story's own caption plate is not drawn, and neither are its screen titles in any shot;
@@ -49,6 +56,7 @@ OPENING = 300                         # frames (10 s): a shot that starts before
 STILL = 90                            # frames an opening shot may hold one framing; a longer one is cut into parts
 PART = 84                             # ... of at most this many frames (the opening check looks at every third frame)
 PUNCH = 1.28                          # the second framing of a shot without a close-up: this much closer, turned to the heads
+WORDS_CLEAR = 70                      # px above the centre of the spoken words (overlay.WORDS_Y) a face stays clear of in that framing
 DISTINCT = 1.15                       # two framings read as a cut when their zooms differ by at least this factor
 CLEAN_FRAMES = 12                     # the first frames of the video carry no flash
 SIDE = 30                             # output px kept free left and right of the cast
@@ -141,10 +149,51 @@ def distinct(one, other):
     return max(zoom(one), zoom(other)) / min(zoom(one), zoom(other)) >= DISTINCT
 
 
+def faces(frames, ow=D.OW, oh=D.OH):
+    """The head boxes (crown and halo included) of the figures a shot shows, clipped to the composed frame: what lies
+    outside it no framing can show. `frames` is measure()'s list; animals have no head box."""
+    out = []
+    for fr in frames:
+        for b in fr:
+            if len(b) < 10 or not visible([b], ow, oh): continue
+            x0, y0, x1, y1 = max(b[5], 0), max(b[6], 0), min(b[7], ow), min(b[8], oh)
+            if x1 > x0 and y1 > y0: out.append((x0, y0, x1, y1))
+    return out
+
+
+def whole(framing, heads, ow=D.OW, oh=D.OH):
+    """True when the framing shows every head box whole: inside the frame, under the top bar, above the spoken words."""
+    k, tx, ty = framing or (1.0, 0.0, 0.0)
+    cx, cy = ow / 2, oh / 2; low = oh * overlay.WORDS_Y - WORDS_CLEAR
+    for x0, y0, x1, y1 in heads:
+        if cx + (x0 - cx) * k + tx < -1 or cx + (x1 - cx) * k + tx > ow + 1: return False
+        if cy + (y0 - cy) * k + ty < HEAD_TOP - 1 or cy + (y1 - cy) * k + ty > low + 1: return False
+    return True
+
+
 def punch_for(frames, base=None, ow=D.OW, oh=D.OH):
-    """(k, tx, ty) a step closer than `base` (None = as composed): PUNCH times its zoom, the middle of the cast at
-    head height brought to the upper part of the frame. Zooming in never leaves the frame the story composed.
-    `frames` is measure()'s list."""
+    """(k, tx, ty) a step closer than `base` (None = as composed) that shows every face whole, or None when there is
+    none: up to PUNCH times its zoom, taken back until the head boxes of the whole shot fit between the side margins
+    and between the top bar and the spoken words, and at least DISTINCT times its zoom so that it still reads as a cut.
+    The heads sit in the upper part of that room. Zooming in never leaves the frame the story composed. A shot without
+    a head box (animals only) has nothing to cut and gets crop_for(). `frames` is measure()'s list."""
+    heads = faces(frames, ow, oh)
+    if not heads: return crop_for(frames, base, ow, oh)
+    x0, y0, x1, y1 = min(h[0] for h in heads), min(h[1] for h in heads), max(h[2] for h in heads), max(h[3] for h in heads)
+    cx, cy = ow / 2, oh / 2; room = oh * overlay.WORDS_Y - WORDS_CLEAR - HEAD_TOP
+    k = min(zoom(base) * PUNCH, (ow - 2 * SIDE) / max(1.0, x1 - x0), room / max(1.0, y1 - y0))
+    while k >= zoom(base) * DISTINCT:
+        tx = min(max(cx - (cx + ((x0 + x1) / 2 - cx) * k), -(k - 1) * cx), (k - 1) * cx)
+        ty = min(max(HEAD_TOP + 0.3 * (room - (y1 - y0) * k) - (cy + (y0 - cy) * k), -(k - 1) * cy), (k - 1) * cy)
+        framing = (round(k, 4), round(tx, 1), round(ty, 1))
+        if whole(framing, heads, ow, oh): return framing
+        k -= 0.02
+    return None
+
+
+def crop_for(frames, base=None, ow=D.OW, oh=D.OH):
+    """(k, tx, ty) PUNCH times closer than `base` on the middle of the cast at head height, whatever that cuts: the
+    second framing of a shot that has no other (see second_for)."""
     k = zoom(base) * PUNCH
     seen = [b for fr in frames for b in visible(fr, ow, oh)]
     cx, cy = ow / 2, oh / 2
@@ -156,6 +205,48 @@ def punch_for(frames, base=None, ow=D.OW, oh=D.OH):
     tx = min(max(cx - (cx + (px - cx) * k), -(k - 1) * cx), (k - 1) * cx)
     ty = min(max(0.40 * oh - (cy + (py - cy) * k), -(k - 1) * cy), (k - 1) * cy)
     return (round(k, 4), round(tx, 1), round(ty, 1))
+
+
+def single_for(frames, first=None, ow=D.OW, oh=D.OH):
+    """(k, tx, ty) of a close-up on one figure of a shot that shows several, or None: the figure with the largest head
+    that can be framed with its own face whole (wherever the head goes during the shot, its box up to HEAD_SHARE of
+    the frame height, just under the top bar) and every other face whole or not in the picture at all. The zoom is
+    taken back until that holds, down to CLOSE_MIN and to what still reads as a cut from `first`. The figures are told
+    apart by the order they are drawn in, so a shot whose cast changes has none."""
+    n = len(frames[0]) if frames else 0
+    if n < 2 or any(len(fr) != n for fr in frames): return None
+    cx, cy = ow / 2, oh / 2
+    heads = [faces([[fr[j]] for fr in frames], ow, oh) for j in range(n)]
+    def size(j):
+        return max((h[2] - h[0]) * (h[3] - h[1]) for h in heads[j]) if len(heads[j]) == len(frames) else 0
+    def unseen(framing, h):
+        k, tx, ty = framing
+        return (cx + (h[2] - cx) * k + tx <= 1 or cx + (h[0] - cx) * k + tx >= ow - 1
+                or cy + (h[3] - cy) * k + ty <= 1 or cy + (h[1] - cy) * k + ty >= oh - 1)
+    for j in sorted(range(n), key=lambda j: -size(j)):
+        if not size(j): continue
+        x0, y0, x1, y1 = min(h[0] for h in heads[j]), min(h[1] for h in heads[j]), max(h[2] for h in heads[j]), max(h[3] for h in heads[j])
+        rest = [h for q in range(n) if q != j for h in heads[q]]
+        k = min(CLOSE_MAX, HEAD_SHARE * oh / max(1.0, y1 - y0), (ow - 2 * SIDE) / max(1.0, x1 - x0))
+        while k >= max(CLOSE_MIN, zoom(first) * DISTINCT):
+            tx = min(max(cx - (cx + ((x0 + x1) / 2 - cx) * k), -(k - 1) * cx), (k - 1) * cx)
+            ty = min(max(HEAD_TOP + 20 - (cy + (y0 - cy) * k), -(k - 1) * cy), (k - 1) * cy)
+            framing = (round(k, 4), round(tx, 1), round(ty, 1))
+            if whole(framing, heads[j], ow, oh) and all(unseen(framing, h) or whole(framing, [h], ow, oh) for h in rest): return framing
+            k -= 0.05
+    return None
+
+
+def second_for(frames, first, ow=D.OW, oh=D.OH):
+    """The framing a long opening shot without a close-up cuts to: a step closer with every face whole, else a step
+    wider (the fill held to 1 / PUNCH of the first framing's zoom, which cuts nothing the first one shows), else a
+    close-up of one figure with no half face of another in it, else the step closer that may cut a face. Always one
+    that reads as a cut."""
+    closer = punch_for(frames, first, ow, oh)
+    if closer: return closer
+    wider = fit_for([x for fr in frames for x in fr], max(1.0, zoom(first) / PUNCH), ow, oh)
+    if distinct(first, wider): return wider
+    return single_for(frames, first, ow, oh) or crop_for(frames, first, ow, oh)
 
 
 def measure(S, a, b):
@@ -200,7 +291,7 @@ class Renderer:
             starts = parts(a, b); other = first
             if len(starts) > 1:
                 other = full if closeup else near
-                if other is None and not closeup or not distinct(first, other): other = punch_for(frames, first)
+                if other is None and not closeup or not distinct(first, other): other = second_for(frames, first)
             self.alts[i] = [(s, other if j % 2 else first) for j, s in enumerate(starts)][1:]
             self.close[i] = closeup
             self.ends_close[i] = near is not None and (other if len(starts) % 2 == 0 else first) == near

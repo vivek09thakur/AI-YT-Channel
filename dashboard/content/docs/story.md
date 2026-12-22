@@ -169,6 +169,23 @@ not on a single upload.
    close-up when the first is the full figure, the full figure when the first is the close-up, otherwise a step
    closer on the heads). Over the 60 stories in the repository that is 223 cuts, every one a zoom change of at least
    1.15x, none failing to render.
+   **Faces stay whole in those cuts** (22 Dec, after the owner's sample): the step closer used to zoom 1.28x on the
+   middle of the cast, which cut a face at the edge of the frame for at least half of the part in 39 of the 224 cuts
+   of the 61 stories, and put a seated figure's face under the spoken words. The zoom is now taken back until every
+   head box lies inside the frame, under the top bar and above the words. When no closer framing that still reads as
+   a cut does that, the shot cuts to a step wider instead; when the cast spans the frame as composed (two figures
+   facing each other from its edges) it cuts to a close-up of one figure that shows no half face of another. Only a
+   shot that leaves none of these keeps the old step closer. Of the 224 cuts 4 still cut a face that long: figures
+   that fly out of the frame by themselves, and one shot composed with a face at the edge.
+   **Sound cues** (`engine/audio/instruments.py`): until 22 Dec four of the cue names were wired to functions whose
+   first parameter is not the gain. A `("bell", 0.8)` or `chime` cue rang at 0.8 Hz, which nobody can hear but which
+   is as large as a real bell, so the limiter on the effects pulled down the cues next to it; a `rumble` or `swell`
+   lasted 0.8 seconds instead of 1.6 and 2.4. That was 452 of the 1,055 cues of the 61 stories. Every cue now takes its
+   gain. The four that ring for two to three seconds under the narration are held well below it (`TRIM`): measured on
+   three published stories at the mix's own levels, the loudest half second of a bell, chime or swell sits about 10 dB
+   under the speaking voice and a rumble about where its short form was; the short hits (thunk, dhol, whoosh) come
+   out 1 to 3 dB louder than before because nothing pulls them down any more. Stories rendered from 23 Dec sound
+   fuller than the ones before; the voice is untouched.
    **Words** (`engine/folk2d/overlay.py`): the renderer writes a Short's words on the finished frame, after the colour
    grade. The phrase being spoken is shown across the lower third in groups of at most 3 words that end where the
    voice pauses, the spoken word in gold, the first group up from frame 0. That is the only text of the video: the

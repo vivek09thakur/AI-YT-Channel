@@ -56,5 +56,15 @@ def click(gain=1.0):
     t = t_(0.05); return bandpass(noise(len(t), 9), 1800, 6000) * np.exp(-t * 90) * gain
 def drip(gain=1.0):
     t = t_(0.3); return np.sin(2 * np.pi * (900 - 500 * t) * t) * np.exp(-t * 16) * 0.6 * gain
-LIB = dict(whoosh=lambda g=1: whoosh(0.7, False, g), riser=lambda g=1: whoosh(1.1, True, g), thunk=thunk, chime=chime, bell=bell, sparkle=sparkle, slice=slice_, dhol=dhol,
-           rumble=rumble, swell=swell, heart=heart, pop=pop, click=click, drip=drip)
+# The cue library: every entry takes the cue's gain and nothing else. Until 22 Dec 2026 chime, bell, rumble and swell stood
+# here as the bare functions, whose first parameter is not the gain: a cue ("bell", 0.8) rang at 0.8 Hz (nothing to hear, but a
+# wave as large as a real bell, which made the SFX limiter in mix.py duck the cues next to it) and a rumble or swell lasted
+# 0.8 s instead of 1.6 / 2.4 s. That was 452 of the 1,055 cues of the 61 stories told until then.
+# TRIM: these four last two to three seconds under the narration, so they stay well below it. Measured on three published
+# stories with mix.py's levels, loudest half second against the speaking voice: bell and chime about -10 dB, swell about
+# -10 dB, rumble about where its short form was (-3 to -6 dB); the short hits (thunk, dhol, whoosh) sit at -1 to -4 dB.
+TRIM = dict(bell=0.3, chime=0.3, swell=0.5, rumble=0.7)
+LIB = dict(whoosh=lambda g=1: whoosh(0.7, False, g), riser=lambda g=1: whoosh(1.1, True, g), thunk=thunk, sparkle=sparkle, slice=slice_, dhol=dhol,
+           chime=lambda g=1: chime(gain=g * TRIM["chime"]), bell=lambda g=1: bell(gain=g * TRIM["bell"]),
+           rumble=lambda g=1: rumble(gain=g * TRIM["rumble"]), swell=lambda g=1: swell(gain=g * TRIM["swell"]),
+           heart=heart, pop=pop, click=click, drip=drip)
