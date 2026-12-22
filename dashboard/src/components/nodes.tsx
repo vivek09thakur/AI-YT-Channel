@@ -15,8 +15,7 @@ export type GhostNode = Node<{ platform: Platform; lane: string }, "ghost">;
 export type LaneNode = Node<{ word: string; hint?: string }, "lane">;
 export type JunctionNode = Node<Record<string, never>, "junction">;
 export type GroupNode = Node<{ group: Group; ok: boolean }, "upgroup">;
-export type BandNode = Node<{ group?: Group; paused?: boolean }, "band">;
-export type BoardNode = WfNode | AccNode | GhostNode | LaneNode | JunctionNode | GroupNode | BandNode;
+export type BoardNode = WfNode | AccNode | GhostNode | LaneNode | JunctionNode | GroupNode;
 
 export const WF_W = 290;
 export const WF_H = 80;
@@ -127,8 +126,4 @@ export function GroupNodeView({ data }: NodeProps<GroupNode>) {
   );
 }
 
-export function BandNodeView({ data }: NodeProps<BandNode>) {
-  return <div className={`lane-band${data.group ? ` stream-${data.group}` : ""}${data.paused ? " is-paused" : ""}`} aria-hidden="true" />;
-}
-
-export const nodeTypes = { workflow: WorkflowNode, account: AccountNode, ghost: GhostSlotNode, lane: LaneLabelNode, junction: JunctionNodeView, upgroup: GroupNodeView, band: BandNodeView };
+export const nodeTypes = { workflow: WorkflowNode, account: AccountNode, ghost: GhostSlotNode, lane: LaneLabelNode, junction: JunctionNodeView, upgroup: GroupNodeView };

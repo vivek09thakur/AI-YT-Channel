@@ -22,9 +22,6 @@ const GROUP_X = WF_W + COL_GAP;
 const ACC_X = GROUP_X + GROUP_W + COL_GAP;
 const GAP = 16;
 const LANE_PAD = 28;
-// The band behind a lane: how far it reaches past the tiles, and how far it stays from the lanes above and below.
-const BAND_X = 28;
-const BAND_Y = 8;
 /** How far past the outermost tiles the canvas may be panned. */
 const EXTENT_PAD = 80;
 
@@ -105,7 +102,6 @@ function BoardInner({ overview }: { overview: Overview }) {
       const centerY = top + h / 2;
       const ok = slots.some((s) => "acc" in s) || everyGroup.length > 0;
       const pill = `grp:${group}`;
-      nodes.push({ id: `band:${group}`, type: "band", position: { x: WF_X - BAND_X, y: top + BAND_Y }, style: { width: ACC_X + ACC_W + BAND_X * 2, height: h - BAND_Y * 2 }, zIndex: -1, data: { group, paused: wfs.length > 0 && wfs.every((w) => w.paused) }, ...inert });
       nodes.push({ id: pill, type: "upgroup", position: { x: GROUP_X, y: centerY - GROUP_H / 2 }, data: { group, ok }, ...inert });
 
       const wy = top + (h - stack(wfs.length, WF_H)) / 2;
@@ -143,7 +139,6 @@ function BoardInner({ overview }: { overview: Overview }) {
     if (shared.length) {
       const list = [...byPlatform(shared, "youtube"), ...byPlatform(shared, "instagram")];
       const h = LANE_PAD * 2 + stack(list.length, ACC_H);
-      nodes.push({ id: "band:shared", type: "band", position: { x: WF_X - BAND_X, y: top + BAND_Y }, style: { width: ACC_X + ACC_W + BAND_X * 2, height: h - BAND_Y * 2 }, zIndex: -1, data: {}, ...inert });
       nodes.push({ id: "lane:shared", type: "lane", position: { x: WF_X, y: top + h / 2 - 20 }, data: { word: "Every group", hint: "_FOR is empty or all: gets the videos of every workflow." }, ...inert });
       placeAccounts(list, top, h);
       for (const acc of list) for (const group of GROUPS) if (!OPT_IN.includes(group) && nodes.some((n) => n.id === `grp:${group}`)) edges.push({ id: `e:grp:${group}:acc:${acc.key}`, source: `grp:${group}`, target: `acc:${acc.key}`, ...curve, ...flow(group) });
@@ -153,7 +148,6 @@ function BoardInner({ overview }: { overview: Overview }) {
     if (unlinked.length) {
       const list = [...byPlatform(unlinked, "youtube"), ...byPlatform(unlinked, "instagram")];
       const h = LANE_PAD * 2 + stack(list.length, ACC_H);
-      nodes.push({ id: "band:unlinked", type: "band", position: { x: WF_X - BAND_X, y: top + BAND_Y }, style: { width: ACC_X + ACC_W + BAND_X * 2, height: h - BAND_Y * 2 }, zIndex: -1, data: {}, ...inert });
       nodes.push({ id: "lane:unlinked", type: "lane", position: { x: WF_X, y: top + h / 2 - 20 }, data: { word: "Not linked yet", hint: "No recent run has posted here." }, ...inert });
       placeAccounts(list, top, h);
       top += h;
