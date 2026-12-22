@@ -1,55 +1,55 @@
 {
  "group": "nlm",
- "date": "2026-12-20",
+ "date": "2026-12-22",
  "source": "Meta AI",
  "channels": [
   "Crocodile Explains"
  ],
  "videos": 57,
  "works": [
-  "9:16 Shorts: median 46 views over 50 vs 4 views over 7 landscape videos.",
-  "45-59s Shorts: median 83 views over 5, vs 48.5 at 60-69s over 14 and 38 at 70-79s over 23.",
-  "Earlier/manual: median 154 views over 5; Meta-AI explainer 83 over 9; NotebookLM fact 38 over 36.",
-  "Top views are 70-76s NotebookLM physics/space: 1151, 916, 322 and 313 views, despite lower 70-79s median.",
-  "Recent pop titles per day: Pikachu 322 views at 107.3/day, Captain America shield 262 at 87.3/day; genre data thin.",
-  "Technology median 50 over 6 and physics 43.5 over 10; gap under 30%, data thin for a genre lead."
+  "9:16 Shorts: median 45 views over 50 vs 4 views over 7 landscape videos.",
+  "45-59s Shorts: median 85.5 views over 6, vs 46 at 60-69s over 14 and 42 at 70-79s over 21.",
+  "Meta-AI explainer: median 83 views over 9 vs NotebookLM fact 38 over 32 and manual 45 over 9.",
+  "Top hits are 70-76s: spacecraft 1151, Ditto 995, lightning 916, Pikachu 329, tops 327 views.",
+  "Ditto: 995 views at 497.5/day, 141.3% watched, 5.7% likes; pop-culture data thin, pokemon n=1, mcu n=2.",
+  "Shorts feed is 92.4% of traffic; search 5.1%, browse 0.9%, suggested 0.3%."
  ],
  "avoid": [
-  "16:9 landscape: median 4 views over 7; worst list includes landscape at 2, 3 and 3 views.",
-  "80s-plus: median 38.5 views over 6, best 220; no median advantage over 70-79s at 38 over 23.",
-  "AI, Ben 10, science and space medians 33-38 over 3, 3, 9 and 6; differences under 30%, data thin.",
+  "16:9 landscape: median 4 views over 7; worst list includes landscape at 2, 3 and 4 views.",
+  "80s-plus: median 38 views over 7, best 222; no advantage over 70-79s median 42 over 21.",
+  "Technology median 28 over 5 vs science 38 over 8 and space 39 over 5; gaps near 30%, data thin.",
   "High retention did not get views: 1 view at 90.8% watched, 2 views at 99.6% and 98.5% watched.",
-  "3+ uploads/day median 47.5 over 26 vs 40.5 over 24 for 1-2; gap under 30%, data thin."
+  "3+ uploads/day median 47 over 29 vs 39 over 21 for 1-2; gap under 30%, data thin."
  ],
  "titles": [
-  "Winners: Why Do Spacecraft Need an Exact Re-Entry Angle? 1151 views, 63.4% watched.",
-  "Why Does Lightning Strike From the Ground Up? 916 views, 5.0% likes, 82.1% watched.",
-  "Why did Ash's Pikachu refuse to evolve into Raichu? 322 views in 3 days, 43.1% watched.",
-  "Concrete Why/How puzzle titles also fill worst list at 1-2 views; title form alone is not enough."
+  "Winner: Why Does Ditto Always Keep Its Face? 995 views in 2 days, 141.3% watched.",
+  "Winner: Why Do Spacecraft Need an Exact Re-Entry Angle? 1151 views, 63.4% watched.",
+  "Winner: Why Does Lightning Strike From the Ground Up? 916 views, 82.1% watched, 5.0% likes.",
+  "Same Why/How puzzle form fills worst list at 1-2 views; title form alone is not enough."
  ],
  "next_topics": [
-  "Why Does a Curveball Curve Sideways in the Air?",
-  "How Do Noise-Cancelling Headphones Erase Sound?",
-  "Why Does Iron Man's Suit Not Crush Tony Stark?",
-  "Why Do Airplanes Leave White Trails Behind Them?",
-  "How Does Spider-Man Stick to Walls Without Glue?",
-  "Why Does a Boomerang Come Back to You?"
+  "Why Does Eevee Evolve Into So Many Forms?",
+  "Why Does Thor's Hammer Only Lift for the Worthy?",
+  "Why Do Mirrors Flip Left and Right, Not Up?",
+  "How Does a Thermos Keep Drinks Hot and Cold?",
+  "Why Does Spider-Man's Web Not Snap Mid-Swing?",
+  "Why Do Ice Cubes Crack When You Add Water?"
  ],
- "length": "Aim 45-59s: median 83 views over 5 vs 48.5 at 60-69s and 38 at 70-79s; under 45s data thin at 2 videos.",
- "summary": "Make 45-59s 9:16 Why/How puzzles; landscape is dead, genre and upload-count gaps are thin, retention alone did not create views.",
+ "length": "Aim 45-59s: median 85.5 views over 6 vs 46 at 60-69s and 42 at 70-79s; under 45s thin at n=2.",
+ "summary": "Make 45-59s 9:16 Meta-AI explainers, but note every 900+ view hit was a 70-72s concrete pop or physics puzzle.",
  "digest": {
-  "period": "2026-11-25 to 2026-12-18",
+  "period": "2026-11-27 to 2026-12-20",
   "has_retention": true,
   "format": {
    "16:9 landscape": {
     "n": 7,
     "median_views": 4,
-    "median_like_rate": 10.0
+    "median_like_rate": 9.1
    },
    "Short 9:16": {
     "n": 50,
-    "median_views": 46.0,
-    "median_like_rate": 2.5
+    "median_views": 45.0,
+    "median_like_rate": 2.6
    }
   },
   "length": {
@@ -60,28 +60,28 @@
     "median_like_rate": 2.4
    },
    "45-59 s": {
-    "n": 5,
-    "median_views": 83,
+    "n": 6,
+    "median_views": 85.5,
     "best": 262,
-    "median_like_rate": 2.0
+    "median_like_rate": 1.9
    },
    "60-69 s": {
     "n": 14,
-    "median_views": 48.5,
-    "best": 405,
-    "median_like_rate": 2.9
+    "median_views": 46.0,
+    "best": 313,
+    "median_like_rate": 3.3
    },
    "70-79 s": {
-    "n": 23,
-    "median_views": 38,
+    "n": 21,
+    "median_views": 42,
     "best": 1151,
-    "median_like_rate": 2.1
+    "median_like_rate": 2.6
    },
    "80 s and longer": {
-    "n": 6,
-    "median_views": 38.5,
-    "best": 220,
-    "median_like_rate": 2.9
+    "n": 7,
+    "median_views": 38,
+    "best": 222,
+    "median_like_rate": 3.2
    }
   },
   "pipeline": {
@@ -91,25 +91,25 @@
     "best": 262
    },
    "NotebookLM fact": {
-    "n": 36,
+    "n": 32,
     "median_views": 38.0,
     "best": 1151
    },
    "earlier / manual upload": {
-    "n": 5,
-    "median_views": 154,
-    "best": 405
+    "n": 9,
+    "median_views": 45,
+    "best": 995
    }
   },
   "genre": {
    "ai": {
-    "n": 3,
-    "median_views": 37,
+    "n": 2,
+    "median_views": 31.5,
     "best": 62
    },
    "ben10": {
     "n": 3,
-    "median_views": 33,
+    "median_views": 34,
     "best": 41
    },
    "mcu": {
@@ -124,33 +124,33 @@
    },
    "pokemon": {
     "n": 1,
-    "median_views": 322,
-    "best": 322
+    "median_views": 329,
+    "best": 329
    },
    "science": {
-    "n": 9,
-    "median_views": 38,
+    "n": 8,
+    "median_views": 38.0,
     "best": 121
    },
    "space": {
-    "n": 6,
-    "median_views": 37.5,
+    "n": 5,
+    "median_views": 39,
     "best": 1151
    },
    "technology": {
-    "n": 6,
-    "median_views": 50.0,
-    "best": 220
+    "n": 5,
+    "median_views": 28,
+    "best": 222
    }
   },
   "uploads_per_day": {
    "1-2 uploads that day": {
-    "n": 24,
-    "median_views": 40.5
+    "n": 21,
+    "median_views": 39
    },
    "3+ uploads that day": {
-    "n": 26,
-    "median_views": 47.5
+    "n": 29,
+    "median_views": 47
    }
   }
  },
@@ -161,23 +161,23 @@
    "seconds": 71
   },
   {
+   "title": "Why Does Ditto Always Keep Its Face? | Explained in 60 Seconds",
+   "views": 995,
+   "seconds": 72
+  },
+  {
    "title": "Why Does Lightning Strike From the Ground Up?",
    "views": 916,
    "seconds": 70
   },
   {
-   "title": "Why Do Bike Gears Make Climbing Hills So Easy?",
-   "views": 405,
-   "seconds": 62
-  },
-  {
    "title": "Why did Ash's Pikachu refuse to evolve into Raichu?",
-   "views": 322,
+   "views": 329,
    "seconds": 72
   },
   {
    "title": "Why Don't Spinning Tops Fall Over?",
-   "views": 322,
+   "views": 327,
    "seconds": 76
   },
   {
@@ -223,10 +223,10 @@
    "seconds": 78
   },
   {
-   "title": "Why does a whip make a cracking sound?",
-   "views": 3,
-   "seconds": 61
+   "title": "How does AI clone your voice?",
+   "views": 4,
+   "seconds": 86
   }
  ],
- "generated": "2026-12-20T01:09+00:00"
+ "generated": "2026-12-22T03:26+00:00"
 }

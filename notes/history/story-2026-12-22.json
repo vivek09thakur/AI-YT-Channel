@@ -1,0 +1,190 @@
+{
+ "group": "story",
+ "date": "2026-12-22",
+ "source": "Meta AI",
+ "channels": [
+  "IExplainHinduism"
+ ],
+ "videos": 57,
+ "works": [
+  "Short 9:16 median 184 views, 2.0% likes, vs 16:9 median 8 views, 0.0% likes.",
+  "Folk-art story Shorts median 922.5 views, best 1151, vs manual 182.5 and Meta-AI 14.",
+  "Top 5 Shorts are folk-art Why titles at 1013 to 1151 views, all 50 to 68 seconds.",
+  "Yashoda/Krishna 1151 views at 191.8/day and 56.1% chose to view is fastest Short.",
+  "3+ uploads/day median 228 views vs 157.5 for 1-2/day, across 35 vs 8 videos.",
+  "Under 45s median 583 views, but only 4 videos and 1.2% likes, data is thin."
+ ],
+ "avoid": [
+  "16:9 median 8 views, 0.0% likes; 5 of 7 worst are 16:9 at 0 to 5 views.",
+  "Meta-AI mythology median 14 views in 11 videos, despite one 993-view outlier.",
+  "80s+ median 16 views, best 17, but only 2 videos, data is thin.",
+  "70-79s like rate 0.9% vs 2.4% at 45-59s and 2.7% at 60-69s."
+ ],
+ "titles": [
+  "'Why Yashoda Saw the Universe Inside Krishna's Mouth' got 1151 views, 62s.",
+  "'Why Ganesha Circled His Parents' got 1072 views, 58.5% watched, 68s.",
+  "'Why Hanuman Forgot His Own Divine Powers' got 1061 views, forgotten-power angle.",
+  "'Why Sita Asked for the Golden Deer' got 1027 views, desire for impossible thing."
+ ],
+ "next_topics": [
+  "Why Lakshmana cut a line Sita was told never to cross",
+  "Why Bhishma chose to lie on a bed of arrows",
+  "Why Agastya drank the whole ocean in one sip",
+  "Why Indra hid inside a lotus stem from fear",
+  "Why Krishna accepted Gandhari's curse without anger",
+  "Why Arjuna lived a year disguised as a dance teacher"
+ ],
+ "length": "Aim 50-68 seconds: top 5 Shorts sit there; 45-79s medians 177-228 differ under 30%, data is thin.",
+ "summary": "Make folk-art 9:16 Why Shorts at 50-68 seconds; 16:9 and Meta-AI medians are near zero.",
+ "digest": {
+  "period": "2026-12-01 to 2026-12-20",
+  "has_retention": true,
+  "format": {
+   "16:9 landscape": {
+    "n": 14,
+    "median_views": 8.0,
+    "median_like_rate": 0.0
+   },
+   "Short 9:16": {
+    "n": 43,
+    "median_views": 184,
+    "median_like_rate": 2.0
+   }
+  },
+  "length": {
+   "under 45 s": {
+    "n": 4,
+    "median_views": 583.0,
+    "best": 971,
+    "median_like_rate": 1.2
+   },
+   "45-59 s": {
+    "n": 17,
+    "median_views": 228,
+    "best": 1061,
+    "median_like_rate": 2.4
+   },
+   "60-69 s": {
+    "n": 9,
+    "median_views": 184,
+    "best": 1151,
+    "median_like_rate": 2.7
+   },
+   "70-79 s": {
+    "n": 11,
+    "median_views": 177,
+    "best": 993,
+    "median_like_rate": 0.9
+   },
+   "80 s and longer": {
+    "n": 2,
+    "median_views": 16.0,
+    "best": 17,
+    "median_like_rate": 6.7
+   }
+  },
+  "pipeline": {
+   "Meta-AI mythology": {
+    "n": 11,
+    "median_views": 14,
+    "best": 993
+   },
+   "earlier / manual upload": {
+    "n": 14,
+    "median_views": 182.5,
+    "best": 763
+   },
+   "folk-art story": {
+    "n": 18,
+    "median_views": 922.5,
+    "best": 1151
+   }
+  },
+  "genre": {},
+  "uploads_per_day": {
+   "1-2 uploads that day": {
+    "n": 8,
+    "median_views": 157.5
+   },
+   "3+ uploads that day": {
+    "n": 35,
+    "median_views": 228
+   }
+  }
+ },
+ "top": [
+  {
+   "title": "#thesanatanilegend #historicalmyths #history #jaishreeram",
+   "views": 1207,
+   "seconds": 11
+  },
+  {
+   "title": "Why Yashoda Saw the Universe Inside Krishna's Mouth",
+   "views": 1151,
+   "seconds": 62
+  },
+  {
+   "title": "Why Ganesha Circled His Parents",
+   "views": 1072,
+   "seconds": 68
+  },
+  {
+   "title": "Why Hanuman Forgot His Own Divine Powers",
+   "views": 1061,
+   "seconds": 51
+  },
+  {
+   "title": "Why Sita Asked for the Golden Deer",
+   "views": 1027,
+   "seconds": 50
+  },
+  {
+   "title": "Why Garuda Stole the Nectar of Immortality",
+   "views": 1013,
+   "seconds": 58
+  },
+  {
+   "title": "Why Krishna broke his vow and picked up a weapon",
+   "views": 993,
+   "seconds": 72
+  }
+ ],
+ "bottom": [
+  {
+   "title": "Why Rama Hid Behind a Tree to Kill Vali",
+   "views": 0,
+   "seconds": 67
+  },
+  {
+   "title": "Why Karna Cut Away His Own Skin for a Beggar",
+   "views": 1,
+   "seconds": 73
+  },
+  {
+   "title": "Why Krishna Stole the Butter He Already Owned",
+   "views": 2,
+   "seconds": 70
+  },
+  {
+   "title": "Why Shiva Cut Off Brahma's Fifth Head",
+   "views": 3,
+   "seconds": 56
+  },
+  {
+   "title": "Why Krishna Lifted Govardhan Hill on One Finger",
+   "views": 4,
+   "seconds": 70
+  },
+  {
+   "title": "Why Kumbhakarna Slept for Six Months",
+   "views": 5,
+   "seconds": 74
+  },
+  {
+   "title": "Why Kartikeya Lost the Race to Ganesha",
+   "views": 5,
+   "seconds": 57
+  }
+ ],
+ "generated": "2026-12-22T03:26+00:00"
+}
