@@ -124,7 +124,8 @@ Narration:
 
 Check it against what that source, or the tradition it names, really tells. A retelling may shorten and may use simple
 words. It may not change who did what, invent an event, a wish, a deal, a boon, a number or an ending, or state as fact
-what no telling says. Look hardest at the first sentence and at the headline: they were written to sound surprising.
+what no telling says. Look hardest at the title, the first sentence and the headline: they were written to sound
+surprising, and each must be true as it stands (a title that has the dog refuse heaven is wrong when the king did).
 
 Return JSON: {{"faithful": true or false, "wrong": ["<one line for each statement the source does not tell: the words of
 the script or the headline, then what the source tells instead>"]}}
