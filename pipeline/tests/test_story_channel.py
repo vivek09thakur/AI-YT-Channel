@@ -6,7 +6,7 @@ after a schedule change (pipeline/published_today.py), the portrait fill and the
 
     .venv\\Scripts\\python -m unittest pipeline.tests.test_story_channel -v     (from the repository root)
 """
-import contextlib, io, json, sys, tempfile, unittest
+import contextlib, io, json, os, sys, tempfile, unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -207,6 +207,28 @@ class CloseUp(unittest.TestCase):
         for i in range(len(shots)): r.shot_fit(i)
         self.assertEqual([r.close[i] for i in range(len(shots))], [True, False, True, False])
         self.assertEqual(r.fits[1], fit.fit_for([figure(380, 800, 700, 1480)]))
+        self.assertEqual(r.cuts(), [])                                            # no shot is longer than 3 s: nothing to cut
+
+    def test_long_opening_shot_is_cut_into_two_framings(self):
+        self.assertEqual(fit.parts(0, 90), [0])
+        self.assertEqual(fit.parts(0, 160), [0, 80])
+        self.assertEqual(fit.parts(100, 370), [100, 168, 235, 302])
+        self.assertEqual(fit.parts(330, 600), [330])                              # starts after the opening
+        shots = [('a', 0, 160), ('b', 160, 300), ('c', 300, 600)]
+        r = fit.Renderer(type('S', (), {'SHOTS': shots})); r.on = True
+        real = fit.measure
+        self.addCleanup(lambda: setattr(fit, 'measure', real))
+        lone, pair = [[figure(380, 800, 700, 1480)]], [[figure(200, 800, 500, 1480), figure(600, 800, 900, 1480)]]
+        fit.measure = lambda S, a, b: lone if a == 0 else pair
+        self.assertEqual(r.cuts(), [80, 230])
+        close, full = fit.close_for(lone), fit.fit_for(lone[0])
+        self.assertEqual((r.fit(0), r.fit(79), r.fit(80), r.fit(159)), (close, close, full, full))   # one figure: close-up, then the full figure
+        wide, tight = r.fit(160), r.fit(230)                                      # two figures: as fitted, then a step closer on the heads
+        self.assertEqual(wide, fit.fit_for(pair[0]))
+        self.assertGreaterEqual(fit.zoom(tight) / fit.zoom(wide), fit.DISTINCT)
+        self.assertLessEqual(abs(tight[1]), (tight[0] - 1) * 540)                 # still inside the frame the story composed
+        self.assertLessEqual(abs(tight[2]), (tight[0] - 1) * 960)
+        self.assertEqual(r.fit(300), r.fit(599))                                  # after the opening a shot keeps one framing
 
 
 class Words(unittest.TestCase):
@@ -286,12 +308,19 @@ class Opening(unittest.TestCase):
         p.write_text(STORY % {'shots': shots, 'lively': lively}, encoding='utf-8')
         return check_story.check(p, self.tmp / 'phrases.json', self.kit, 60, None, ('shorts',), 'Why Rama Lifted the Bow', **kw)
 
-    def test_held_pose_and_two_shots_are_sent_back(self):
+    def test_held_pose_and_two_shots_are_sent_back_without_the_renderers_cuts(self):
+        keep = os.environ.get('FOLK_FILL')
+        self.addCleanup(lambda: os.environ.pop('FOLK_FILL', None) if keep is None else os.environ.__setitem__('FOLK_FILL', keep))
+        os.environ['FOLK_FILL'] = '1'                                             # the portrait fill off: the story is on its own
         res = self.check('still', [('a', PHRASES[0]), ('b', PHRASES[2]), ('c', PHRASES[4])], False)
         self.assertEqual(len(res['pacing']), 2, res)
         self.assertEqual(res['problems'], res['pacing'])
         for needle in ('only 2 shot(s) start', 'hold still'):
             self.assertTrue(any(needle in p for p in res['pacing']), (needle, res['pacing']))
+
+    def test_renderer_cuts_a_held_opening_so_no_short_goes_out_frozen(self):
+        res = self.check('still', [('a', PHRASES[0]), ('b', PHRASES[2]), ('c', PHRASES[4])], False)
+        self.assertEqual((res['problems'], res['pacing']), ([], []), res)
 
     def test_cut_or_pose_change_every_three_seconds_passes(self):
         res = self.check('lively', [(n, t) for n, t in zip('abcde', PHRASES)], True)

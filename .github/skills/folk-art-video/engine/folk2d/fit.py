@@ -20,6 +20,14 @@ opening alternates close and full framing; shots with two or more figures, a fig
 the opening are never close-ups. FOLK_CLOSE=1 turns them off. The first CLEAN_FRAMES frames of the video are drawn
 without a flash (draw.CLEAN): a story that flashes its first cut would open on a washed-out picture.
 
+Cuts in the opening: on 22 Dec 2026 a Short went out with one pose held for 3.2 s in its first 10 seconds. The scene
+writer had been asked twice to liven that shot and broke the shot order both times. A model cannot be made to get
+this right every time, so the renderer does it: a shot that starts in the opening and lasts longer than STILL frames
+is cut into equal parts of at most PART frames that alternate two framings, the shot's own and a second one (the
+close-up when the first is the full figure, the full figure when the first is the close-up, else a step closer on the
+heads). The viewer gets a cut at least every three seconds whatever the story does; Renderer.cuts() lists the frames,
+and the opening check (pipeline/folk/_probe.py) counts them.
+
 Words: a Short's words are written by the renderer on the finished frame (folk2d/overlay.py: the headline of the
 first seconds at the top, the spoken words low in the frame). The story's own caption plate is not drawn, and neither
 are its keywords across the figure, except in the last shot (the spoken subscribe line with its button).
@@ -38,6 +46,10 @@ FACE_LOW = 0.56                       # the face stays above this share of the f
 REACH = 0.4                           # a raised hand or a prop is kept up to this share of the head box above the box; what is higher is cut
 CLOSE_MIN = 1.3                       # a close-up that would zoom less than this is not one: the full-figure fit is used
 OPENING = 300                         # frames (10 s): a shot that starts before this can be a close-up
+STILL = 90                            # frames an opening shot may hold one framing; a longer one is cut into parts
+PART = 84                             # ... of at most this many frames (the opening check looks at every third frame)
+PUNCH = 1.28                          # the second framing of a shot without a close-up: this much closer, turned to the heads
+DISTINCT = 1.15                       # two framings read as a cut when their zooms differ by at least this factor
 CLEAN_FRAMES = 12                     # the first frames of the video carry no flash
 SIDE = 30                             # output px kept free left and right of the cast
 HEAD_TOP = 370                        # heads (crown and halo included) stay below this line: the card of the first seconds ends at about 365
@@ -113,6 +125,39 @@ def fit_for(boxes, kmax=None, ow=D.OW, oh=D.OH):
     return (round(k, 4), round(tx, 1), round(ty, 1))
 
 
+def parts(a, b):
+    """First frames of the parts of the shot a..b: [a] unless it starts in the opening and is longer than STILL frames."""
+    n = b - a
+    if a >= OPENING or n <= STILL: return [a]
+    m = -(-n // PART)
+    return [a + round(n * j / m) for j in range(m)]
+
+
+def zoom(framing):
+    return framing[0] if framing else 1.0
+
+
+def distinct(one, other):
+    return max(zoom(one), zoom(other)) / min(zoom(one), zoom(other)) >= DISTINCT
+
+
+def punch_for(frames, base=None, ow=D.OW, oh=D.OH):
+    """(k, tx, ty) a step closer than `base` (None = as composed): PUNCH times its zoom, the middle of the cast at
+    head height brought to the upper part of the frame. Zooming in never leaves the frame the story composed.
+    `frames` is measure()'s list."""
+    k = zoom(base) * PUNCH
+    seen = [b for fr in frames for b in visible(fr, ow, oh)]
+    cx, cy = ow / 2, oh / 2
+    if seen:
+        px = (min(b[0] for b in seen) + max(b[2] for b in seen)) / 2
+        head = min(b[4] for b in seen); py = head + 0.12 * (max(b[3] for b in seen) - head)
+    else:
+        px, py = cx, cy
+    tx = min(max(cx - (cx + (px - cx) * k), -(k - 1) * cx), (k - 1) * cx)
+    ty = min(max(0.40 * oh - (cy + (py - cy) * k), -(k - 1) * cy), (k - 1) * cy)
+    return (round(k, 4), round(tx, 1), round(ty, 1))
+
+
 def measure(S, a, b):
     """Figure boxes of the frames a..b-1 of one shot (every STEP-th and the last), drawn without the fill: one list a frame."""
     frames = []
@@ -134,28 +179,52 @@ class Renderer:
     """story.render_frame with the fill of the frame's shot applied; the fits are worked out on first use, per shot."""
 
     def __init__(self, S):
-        self.S = S; self.fits = {}; self.close = {}
+        self.S = S; self.fits = {}; self.close = {}; self.alts = {}; self.ends_close = {}
         self.on = D.ASPECT == "shorts" and FILL_MAX > 1.0
         self.words = D.ASPECT == "shorts" and overlay.ON
         try: self.shots = [(int(a), int(b)) for _, a, b in S.SHOTS]
         except Exception: self.shots = []
 
     def shot_fit(self, i):
-        """The fit of shot i, worked out once. An opening shot looks at the one before it: two close-ups never follow each other."""
+        """The framing shot i starts on, worked out once. An opening shot looks at the one before it: two close-ups
+        never follow each other. A long opening shot gets its later parts in self.alts[i] as (first frame, framing),
+        alternating a second framing with the first."""
         if i not in self.fits:
             a, b = self.shots[i]
             frames = measure(self.S, a, b)
+            full = fit_for([x for fr in frames for x in fr])
             near = close_for(frames) if a < OPENING else None
-            if near and i: self.shot_fit(i - 1); near = None if self.close[i - 1] else near
-            self.close[i] = near is not None
-            self.fits[i] = near or fit_for([x for fr in frames for x in fr])
+            if near and i: self.shot_fit(i - 1)
+            closeup = near is not None and not (i and self.ends_close[i - 1])
+            first = near if closeup else full
+            starts = parts(a, b); other = first
+            if len(starts) > 1:
+                other = full if closeup else near
+                if other is None and not closeup or not distinct(first, other): other = punch_for(frames, first)
+            self.alts[i] = [(s, other if j % 2 else first) for j, s in enumerate(starts)][1:]
+            self.close[i] = closeup
+            self.ends_close[i] = near is not None and (other if len(starts) % 2 == 0 else first) == near
+            self.fits[i] = first
         return self.fits[i]
 
     def fit(self, f):
         if not self.on: return None
         for i, (a, b) in enumerate(self.shots):
-            if a <= f < b: return self.shot_fit(i)
+            if a <= f < b:
+                framing = self.shot_fit(i)
+                for start, alt in self.alts[i]:
+                    if f >= start: framing = alt
+                return framing
         return None
+
+    def cuts(self):
+        """Frames where the renderer cuts inside a shot (the later parts of long opening shots); [] with the fill off."""
+        if not self.on: return []
+        out = []
+        for i in range(len(self.shots)):
+            self.shot_fit(i)
+            out += [start for start, _ in self.alts[i]]
+        return out
 
     def __call__(self, f):
         D.FIT = self.fit(f); D.CLEAN = f < CLEAN_FRAMES

@@ -5,7 +5,9 @@ Prints one JSON line: {"problems": [...], "warnings": [...], "pacing": [...], "f
 Short is kept or swiped away: on the story channel 62 % of the plays left at the first frame and half of the rest
 between second 4 and 10, over shots that held one pose under a label. Two rules: OPEN_SHOTS shots starting inside the
 opening, and no stretch longer than STILL frames in which nothing about the figures changes (a cut, a pose /
-expression / prop, a figure entering, leaving or moving). The words of the first frame are not the story's to get
+expression / prop, a figure entering, leaving or moving). The renderer cuts a long opening shot into two framings by
+itself (folk2d/fit.py, Renderer.cuts()); those cuts count here like the story's own, so with the portrait fill on
+both rules are met whatever the scene writer does, and no attempt is spent on them. The words of the first frame are not the story's to get
 right: the renderer writes the headline and the captions itself (folk2d/overlay.py). They are kept apart from
 "problems" so the caller can decide: check_story.py counts them as problems unless asked not to, generate_folk.py lets a
 story that only misses these go out when the model cannot do better."""
@@ -139,9 +141,9 @@ except Exception:
     pass
 
 # ---- the opening (portrait pass only): a dry pass over its frames records what the cast looks like, nothing is rasterised
-def opening():
+def opening(punch=()):
     out = []; end = min(OPEN, total); secs = lambda f: f'{f / 30:.1f} s'
-    starts = [x for _, x, _ in shots]
+    starts = sorted({x for _, x, _ in shots} | set(punch))                         # the story's cuts and the renderer's own
     cuts = [p['f0'] for p in T.ph if 30 < p['f0'] < end - 15]                       # where the narration lets a shot start
     def phrases_in(a, b): return [p['text'] for p in T.ph if a + 15 < p['f0'] < b - 15 and p['f0'] not in starts][:3]
     sig = {}; keep = D.FIT, D.MEASURE
@@ -177,8 +179,9 @@ def opening():
                    '`T.word("...", 3)`), a second figure brought in with pop(), a figure moved with lerp / prog, or a cut to a new shot. Sparks or the camera alone do not count.')
     return out
 
+render = fit.Renderer(S)                                                                    # frames as the renderer draws them: portrait shots zoomed in on their cast
 if ASPECT == 'shorts':
-    try: pacing += [TAG + p for p in opening()]
+    try: pacing += [TAG + p for p in opening(render.cuts())]
     except Exception as e: warnings.append('opening check skipped: ' + tb(e).splitlines()[-1][:200])
 
 # ---- sample frames
@@ -194,7 +197,6 @@ for n, x, y in shots:
 chars = {n: [] for n, _, _ in shots}
 errors = {}; flat = []; slow = []; mids = {}
 import time
-render = fit.Renderer(S)                                                                    # frames as the renderer draws them: portrait shots zoomed in on their cast
 for _, x, _ in shots: render.fit(x)                                                         # measured up front, so the dry pass does not count as characters drawn below
 for f in sample:
     COUNT['n'] = 0; t0 = time.time()

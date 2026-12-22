@@ -137,7 +137,9 @@ not on a single upload.
    `engine/folk2d/cast.py` (`CANON`, `STRICT`, `SATISFIES`).
    **The opening rules** (portrait pass, first 10 seconds): four shots starting inside them; no
    stretch longer than 3 seconds in which nothing about the figures changes (a cut, a pose / expression / prop, a
-   figure entering, leaving or moving; sparks or the camera alone do not count). They never cost the day's
+   figure entering, leaving or moving; sparks or the camera alone do not count). The renderer's own cuts count too
+   (step 4, "Cuts in the opening"), so with the portrait fill on both rules are met whatever the scene writer does and
+   no attempt is spent on them; they are only reported for a render with the fill off (`FOLK_FILL=1`). They never cost the day's
    video: while a story has real problems the LLM hears about those alone, the opening rules are sent back only once
    a story renders, that story is kept, and it goes out, with a `Story opening` warning on the run, when the attempts
    run out or the livelier version breaks something. `check_story.py --soft-pacing` reports them as warnings.
@@ -157,6 +159,13 @@ not on a single upload.
    a close-up keeps the full-figure fit, so the opening alternates; two figures in a frame, a figure that walks, and
    every shot after second 10 are never close-ups. Over the 59 stories in the repository 26 open on a close-up (zoom
    1.3x to 2.5x, median 2.2x). `FOLK_CLOSE=1` turns them off. The renderer draws no flash in the first 12 frames.
+   **Cuts in the opening**: on 22 Dec a Short went out with one pose held for 3.2 seconds in its first 10 (the scene
+   writer was asked twice to liven the shot and broke the shot order both times). A model cannot be made to get this
+   right every time, so the renderer does it: a shot that starts in the first 10 seconds and lasts longer than 3 is
+   cut into equal parts of at most 2.8 seconds that alternate two framings, the shot's own and a second one (the
+   close-up when the first is the full figure, the full figure when the first is the close-up, otherwise a step
+   closer on the heads). Over the 60 stories in the repository that is 223 cuts, every one a zoom change of at least
+   1.15x, none failing to render.
    **Words** (`engine/folk2d/overlay.py`): the renderer writes a Short's words on the finished frame, after the colour
    grade. The headline (`phrases.json` `card`) stands in capitals at the top from frame 0 for 3.2 seconds. The phrase
    being spoken is shown across the lower third in groups of at most 3 words that end where the voice pauses, the
