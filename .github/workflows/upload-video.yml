@@ -329,6 +329,8 @@ jobs:
           . "$RUNNER_TEMP/creds.sh"
           kind="$YT_KIND"
           if [ "$kind" = auto ]; then
+            # without ffprobe a portrait file was taken for a landscape video; it is no longer on every ubuntu-24.04 image
+            command -v ffprobe >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
             IFS=, read -r w h < <(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "final/$VIDEO")
             kind=video; [ "${h:-0}" -gt "${w:-0}" ] && kind=short
             echo "${w}x${h} -> YouTube $kind"

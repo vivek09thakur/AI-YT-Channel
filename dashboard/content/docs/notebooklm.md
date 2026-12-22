@@ -284,6 +284,7 @@ A grey **Cancelled** run is not an error: the pipeline stopped itself for an exp
 | NotebookLM auth failed | Section 1 again, token expired |
 | quota exhausted (run Cancelled) | wait for the reset time printed in the log |
 | daily Video Overview quota reached (RateLimitError on CREATE_ARTIFACT) (run Cancelled) | the free account only gets a few videos per day; wait for the daily reset (about 1:30 pm IST) or use another throwaway account. The schedule already makes 2 videos per day, extra manual runs eat into this |
+| `notebooklm generate video failed` with `GENERATION_FAILED` in the log | Google gave up on the video after two or three minutes (15, 20 and 22 Dec 2026). The run asks for the video once more in the same notebook (a `NotebookLM` warning on the run) and only fails when that fails too; the next 30-minute slot then starts over |
 | research imported no sources | re-run, or pick another topic |
 | no public URL for the video | private repo and tmpfiles.org down, re-run |
 | Instagram upload skipped; not posting from a temporary host (warning) | the publish step failed or was skipped, so the video is not on the videos branch; fix the publish failure, the YouTube upload was not affected |

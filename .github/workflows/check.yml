@@ -67,6 +67,9 @@ jobs:
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
+      # the test picture is converted with ffmpeg, which is no longer on every ubuntu-24.04 image (the probe failed on that alone)
+      - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
 
       - name: Secrets present
         run: |

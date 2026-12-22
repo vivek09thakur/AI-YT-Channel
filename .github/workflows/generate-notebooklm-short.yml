@@ -405,15 +405,25 @@ jobs:
           echo "format $FORMAT, style ${STYLE} ${STYLE_PROMPT:+(custom prompt)}"
           set -o pipefail
           # RateLimitError on CREATE_ARTIFACT = the account's daily Video Overview quota is used up; retrying for minutes cannot help,
-          # and it is not a fault: the run cancels itself (reason in the summary) and the next 30-minute slot tries again
-          if ! notebooklm generate video "$prompt" "${args[@]}" 2> >(tee generate.err >&2) | tee generate.json; then
+          # and it is not a fault: the run cancels itself (reason in the summary) and the next 30-minute slot tries again.
+          # GENERATION_FAILED = Google gave up on the video after two or three minutes (15, 20 and 22 Dec 2026; each time the
+          # next slot's run made the short). The notebook and its sources are fine, so the video is asked for once more
+          # here instead of failing the run and doing the research again half an hour later.
+          made=""
+          for try in 1 2; do
+            if notebooklm generate video "$prompt" "${args[@]}" 2> >(tee generate.err >&2) | tee generate.json; then made=1; break; fi
             if grep -q 'RateLimitError' generate.err; then
               python pipeline/stop_run.py "NotebookLM daily Video Overview quota reached for this account (RateLimitError on CREATE_ARTIFACT). It resets daily around 1:30 pm IST; the next slot after that makes the short. No video was made, nothing to upload."
-            else
-              echo "::error::notebooklm generate video failed - see log above"
+              exit 1
             fi
-            exit 1
-          fi
+            if [ "$try" = 1 ] && grep -q 'GENERATION_FAILED' generate.json generate.err; then
+              echo "::warning title=NotebookLM::Google failed to generate the video (GENERATION_FAILED); asking once more in the same notebook"
+              sleep 60
+              continue
+            fi
+            break
+          done
+          if [ -z "$made" ]; then echo "::error::notebooklm generate video failed - see log above"; exit 1; fi
           python - <<'PY'
           import json
           d = json.load(open('generate.json'))
