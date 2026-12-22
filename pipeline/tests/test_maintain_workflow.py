@@ -136,13 +136,14 @@ DEFAULTS = dict(task='notes', days=28, videos=60, use_meta=True, reset_slots=Fal
 
 # cron line -> the jobs that run, the run's name, its concurrency group
 CRON = {'23 22 */2 * *': ({'notes'}, 'notes', 'maintain'), '53 22 * * *': ({'notes'}, 'slots', 'maintain'),
-        '30 20 * * 0': ({'cleanup'}, 'cleanup', 'maintain'), '35 0 * * *': ({'extend', 'watch'}, 'secrets', 'secrets')}
+        '30 20 * * 0': ({'cleanup'}, 'cleanup', 'maintain'), '35 0 * * *': ({'extend', 'watch'}, 'secrets', 'secrets'),
+        '32 6-12 * * *': ({'reupload'}, 'reupload', 'reupload')}
 # task by hand -> the jobs that run, the run's concurrency group
 TASK = {'notes': ({'notes'}, 'maintain'), 'report': ({'notes'}, 'maintain'), 'slots': ({'notes'}, 'maintain'),
         'cleanup': ({'cleanup'}, 'maintain'), 'secrets': ({'extend', 'watch'}, 'secrets'),
         'secrets-extend': ({'extend'}, 'secrets'), 'secrets-watch': ({'watch'}, 'secrets'),
         'check': ({'quotas', 'metaai'}, 'check-99'), 'check-quotas': ({'quotas'}, 'check-99'), 'check-metaai': ({'metaai'}, 'check-99'),
-        'resume': ({'resume'}, 'resume-uploads-555'), 'deploy': ({'deploy'}, 'deploy-dashboard')}
+        'resume': ({'resume'}, 'resume-uploads-555'), 'deploy': ({'deploy'}, 'deploy-dashboard'), 'reupload': ({'reupload'}, 'reupload')}
 
 
 def started(event, schedule=None, **inputs):

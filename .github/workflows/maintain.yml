@@ -1,7 +1,7 @@
 name: Maintain - Notes, secrets, checks, dashboard
 
 # the run is named after its task, so the run list reads notes, slots, secrets, deploy ... (pipeline/secret_watch.py reads these names)
-run-name: ${{ github.event_name == 'push' && 'deploy' || github.event.schedule == '23 22 */2 * *' && 'notes' || github.event.schedule == '53 22 * * *' && 'slots' || github.event.schedule == '30 20 * * 0' && 'cleanup' || github.event.schedule == '35 0 * * *' && 'secrets' || inputs.task == 'resume' && format('resume {0}', inputs.run_id) || inputs.task }}
+run-name: ${{ github.event_name == 'push' && 'deploy' || github.event.schedule == '23 22 */2 * *' && 'notes' || github.event.schedule == '53 22 * * *' && 'slots' || github.event.schedule == '30 20 * * 0' && 'cleanup' || github.event.schedule == '35 0 * * *' && 'secrets' || github.event.schedule == '32 6-12 * * *' && 'reupload' || inputs.task == 'resume' && format('resume {0}', inputs.run_id) || inputs.task }}
 
 # Everything that keeps the channels running but makes no video, in one workflow. What started the run decides which
 # jobs run - a cron line, a push that changes dashboard/, or the `task` input by hand - and the other jobs show as
@@ -17,6 +17,7 @@ run-name: ${{ github.event_name == 'push' && 'deploy' || github.event.schedule =
 #   check     by hand                                                  quotas and metaai (check-quotas, check-metaai: one of them)
 #   resume    the upload workflow when an upload fails, or by hand     resume
 #   deploy    a push to main that changes dashboard/, or by hand       deploy
+#   reupload  every hour from 12:02 to 6:02 pm IST, or by hand         reupload
 #
 # notes (every other day, or by hand): reads what the videos did on every configured YouTube channel
 #   (pipeline/yt_analytics.py), works out per upload group what got views and what did not (pipeline/learn_feedback.py:
@@ -146,6 +147,17 @@ run-name: ${{ github.event_name == 'push' && 'deploy' || github.event.schedule =
 #   .vercel/project.json when you run `vercel link` in dashboard/. Vercel project settings that must stay as they are:
 #   Root Directory = dashboard, Framework = Next.js, the four environment variables from
 #   dashboard/content/docs/dashboard.md (and CRON_SECRET for the schedule).
+#
+# reupload (every hour from 12:02 to 6:02 pm IST, or by hand): gives a Short the Shorts feed never showed one more upload
+#   (pipeline/reupload.py). A pipeline Short that is 1 to 3 days old and still under 100 public views is deleted from
+#   its YouTube channel and the same file is uploaded again, with the same title, description, thumbnail and owner
+#   comment. Deleted first, because YouTube rejects a file the channel already holds as a duplicate; nothing is deleted
+#   before the video's folder is in hand, and a second copy that could not be uploaded is owed and tried again by the
+#   following runs. Each video once, at most 2 per channel and day, only after the day's own videos are out, never at
+#   or after 7 pm IST, and at a random time of its own per channel between noon and 6 pm (the first hourly tick after
+#   it acts; a run by hand does not wait). Videos uploaded by hand are in no index and are never touched. The log is
+#   notes/reuploads.json on the videos branch: first copy's views against the second copy's. dry_run only says what
+#   would be done. Repository variable REUPLOAD=off switches it off.
 
 on:
   schedule:
@@ -153,6 +165,7 @@ on:
     - cron: '53 22 * * *'     # 4:23 am IST daily: slots (tune the publishing times from the last 3 days of views)
     - cron: '30 20 * * 0'     # Mondays 2:00 am IST (Sunday 8:30 pm UTC): cleanup + branch rewrite, nothing else runs then
     - cron: '35 0 * * *'      # 6:05 am IST daily: secrets (extend, then watch); well before the 8 am brief
+    - cron: '32 6-12 * * *'    # 12:02 pm to 6:02 pm IST, every hour: reupload (acts at most twice a day per channel)
   push:
     branches: [main]
     paths: ['dashboard/**']   # deploy
@@ -161,7 +174,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [notes, report, slots, cleanup, secrets, secrets-extend, secrets-watch, check, check-quotas, check-metaai, resume, deploy]
+        options: [notes, report, slots, cleanup, secrets, secrets-extend, secrets-watch, check, check-quotas, check-metaai, resume, deploy, reupload]
         default: notes
       days:
         description: 'notes / report / slots: analytics period in days, ending yesterday (0 = since the first upload)'
@@ -184,7 +197,7 @@ on:
         type: number
         default: 14
       dry_run:
-        description: 'cleanup: only report what would be removed. secrets: the extend job only probes the tokens and publishes the ledger, no refresh, no secret written. resume: only say what would be done'
+        description: 'cleanup: only report what would be removed. secrets: the extend job only probes the tokens and publishes the ledger, no refresh, no secret written. resume and reupload: only say what would be done'
         type: boolean
         default: false
       warn_days:
@@ -206,9 +219,9 @@ on:
 
 # notes, slots, report and cleanup take turns (all but report push to the videos branch); so do the secrets runs; a
 # newer deploy replaces the one in progress; one resume request per run at a time (a second request for the same
-# attempt finds the run already re-run and ends); the checks run as they come.
+# attempt finds the run already re-run and ends); the re-uploads take turns among themselves; the checks run as they come.
 concurrency:
-  group: ${{ (github.event_name == 'push' || inputs.task == 'deploy') && 'deploy-dashboard' || (github.event.schedule == '35 0 * * *' || startsWith(inputs.task, 'secrets')) && 'secrets' || inputs.task == 'resume' && format('resume-uploads-{0}', inputs.run_id) || startsWith(inputs.task, 'check') && format('check-{0}', github.run_id) || 'maintain' }}
+  group: ${{ (github.event_name == 'push' || inputs.task == 'deploy') && 'deploy-dashboard' || (github.event.schedule == '35 0 * * *' || startsWith(inputs.task, 'secrets')) && 'secrets' || inputs.task == 'resume' && format('resume-uploads-{0}', inputs.run_id) || (github.event.schedule == '32 6-12 * * *' || inputs.task == 'reupload') && 'reupload' || startsWith(inputs.task, 'check') && format('check-{0}', github.run_id) || 'maintain' }}
   cancel-in-progress: ${{ github.event_name == 'push' || inputs.task == 'deploy' }}
 
 # what a job needs beyond this is on the job
@@ -836,3 +849,81 @@ jobs:
             echo "| Commit | \`${GITHUB_SHA::7}\` |"
             echo "| URL | $url |"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  reupload:
+    name: Upload low-view Shorts again (the first copy is deleted first)
+    if: ${{ github.event.schedule == '32 6-12 * * *' || inputs.task == 'reupload' }}
+    permissions:
+      contents: write   # the log of re-uploads goes to the videos branch
+      actions: read     # is a generator making or posting a video right now
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Checkout videos branch (the indexes and the log; a video's folder is fetched when it is needed)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse --branch videos "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
+          git -C site sparse-checkout set notes
+      - name: Delete the first copy, upload the second
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REUPLOAD: ${{ vars.REUPLOAD }}
+          DRY: ${{ inputs.dry_run && '--dry' || '' }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' && '--manual' || '' }}
+          # named secrets only, never the whole secrets context (same block as upload-video.yml, YouTube part)
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_ACCOUNT_PRIVACY: ${{ secrets.YT_ACCOUNT_PRIVACY }}
+          YT_FOR: ${{ secrets.YT_FOR }}
+          YT_ACCOUNTS_JSON: ${{ secrets.YT_ACCOUNTS_JSON }}
+          YT_USER1_REFRESH_TOKEN: ${{ secrets.YT_USER1_REFRESH_TOKEN }}
+          YT_USER1_CLIENT_ID: ${{ secrets.YT_USER1_CLIENT_ID }}
+          YT_USER1_CLIENT_SECRET: ${{ secrets.YT_USER1_CLIENT_SECRET }}
+          YT_USER1_PRIVACY: ${{ secrets.YT_USER1_PRIVACY }}
+          YT_USER1_FOR: ${{ secrets.YT_USER1_FOR }}
+          YT_USER1_NAME: ${{ secrets.YT_USER1_NAME }}
+          YT_USER2_REFRESH_TOKEN: ${{ secrets.YT_USER2_REFRESH_TOKEN }}
+          YT_USER2_CLIENT_ID: ${{ secrets.YT_USER2_CLIENT_ID }}
+          YT_USER2_CLIENT_SECRET: ${{ secrets.YT_USER2_CLIENT_SECRET }}
+          YT_USER2_PRIVACY: ${{ secrets.YT_USER2_PRIVACY }}
+          YT_USER2_FOR: ${{ secrets.YT_USER2_FOR }}
+          YT_USER2_NAME: ${{ secrets.YT_USER2_NAME }}
+          YT_USER3_REFRESH_TOKEN: ${{ secrets.YT_USER3_REFRESH_TOKEN }}
+          YT_USER3_CLIENT_ID: ${{ secrets.YT_USER3_CLIENT_ID }}
+          YT_USER3_CLIENT_SECRET: ${{ secrets.YT_USER3_CLIENT_SECRET }}
+          YT_USER3_PRIVACY: ${{ secrets.YT_USER3_PRIVACY }}
+          YT_USER3_FOR: ${{ secrets.YT_USER3_FOR }}
+          YT_USER3_NAME: ${{ secrets.YT_USER3_NAME }}
+          YT_USER4_REFRESH_TOKEN: ${{ secrets.YT_USER4_REFRESH_TOKEN }}
+          YT_USER4_CLIENT_ID: ${{ secrets.YT_USER4_CLIENT_ID }}
+          YT_USER4_CLIENT_SECRET: ${{ secrets.YT_USER4_CLIENT_SECRET }}
+          YT_USER4_PRIVACY: ${{ secrets.YT_USER4_PRIVACY }}
+          YT_USER4_FOR: ${{ secrets.YT_USER4_FOR }}
+          YT_USER4_NAME: ${{ secrets.YT_USER4_NAME }}
+          YT_USER5_REFRESH_TOKEN: ${{ secrets.YT_USER5_REFRESH_TOKEN }}
+          YT_USER5_CLIENT_ID: ${{ secrets.YT_USER5_CLIENT_ID }}
+          YT_USER5_CLIENT_SECRET: ${{ secrets.YT_USER5_CLIENT_SECRET }}
+          YT_USER5_PRIVACY: ${{ secrets.YT_USER5_PRIVACY }}
+          YT_USER5_FOR: ${{ secrets.YT_USER5_FOR }}
+          YT_USER5_NAME: ${{ secrets.YT_USER5_NAME }}
+        run: python pipeline/reupload.py --repo "${{ github.repository }}" --site site --workflows .github/workflows $DRY $MANUAL
+      - name: Publish the log of re-uploads (safety net; the script pushes it itself after every step that matters)
+        if: ${{ !cancelled() }}
+        run: |
+          cd site
+          git add notes/reuploads.json 2>/dev/null || true
+          git diff --cached --quiet || {
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "notes: re-uploads $(date -u +%F)"
+          }
+          [ -z "$(git log origin/videos..HEAD --oneline 2>/dev/null)" ] && { echo "log already on the videos branch"; exit 0; }
+          ok=0
+          for i in 1 2 3; do
+            if timeout 120 git push origin HEAD:videos; then ok=1; break; fi
+            git pull --rebase origin videos || true; sleep 5
+          done
+          test "$ok" = 1 || { echo "::error::could not push notes/reuploads.json to the videos branch after 3 tries"; exit 1; }

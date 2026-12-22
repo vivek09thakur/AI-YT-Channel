@@ -22,8 +22,8 @@ const CL_GAP = 16;
 const FIT: FitViewOptions = { padding: "3%", maxZoom: 1 };
 
 /** Workflows in canvas order: roughly next to the inputs they read, Maintain and Upload in the middle where the loop closes. */
-const FLOW_ORDER = ["wf:nlm", "wf:story", "wf:stickman", "wf:check", "wf:fact", "wf:mythology", "wf:maintain", "wf:upload", "wf:failure", "wf:extend", "wf:watch", "wf:deploy", "wf:dashboard"];
-const OUT_ORDER = ["out:nlm", "out:videos", "out:stickman", "out:explainer", "out:mythology", "out:notes-nlm", "out:notes-story", "out:notes-mythology", "out:analytics", "out:issue", "out:ig-ledger", "out:secrets-feed", "out:site"];
+const FLOW_ORDER = ["wf:nlm", "wf:story", "wf:stickman", "wf:check", "wf:fact", "wf:mythology", "wf:maintain", "wf:upload", "wf:reupload", "wf:failure", "wf:extend", "wf:watch", "wf:deploy", "wf:dashboard"];
+const OUT_ORDER = ["out:nlm", "out:videos", "out:stickman", "out:explainer", "out:mythology", "out:notes-nlm", "out:notes-story", "out:notes-mythology", "out:reuploads", "out:analytics", "out:issue", "out:ig-ledger", "out:secrets-feed", "out:site"];
 
 const EDGE_STYLE: Record<EdgeKind, { stroke: string; type: Edge["type"]; sourceHandle?: string; targetHandle?: string }> = {
   reads: { stroke: "var(--color-edge)", type: "default", sourceHandle: "out", targetHandle: "in" },
@@ -237,6 +237,9 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
           const m: WiringEdge = { from: id, to: "wf:maintain", kind: "measures", note: "views, watch time, retention per video" };
           fine.push(m);
           drawn.push(m);
+          const again: WiringEdge = { from: id, to: "wf:reupload", kind: "measures", note: "public views of its Shorts of the last 3 days; one under 100 is deleted and uploaded again" };
+          fine.push(again);
+          drawn.push(again);
         }
       });
 
