@@ -4,6 +4,7 @@ Newest first. Kurzgesagt-style animated explainers (video-skill + Meta AI), 1920
 
 | Date | Title | Genre | Format | Length | Video | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-22 | **Why Does Iron Man's Suit Not Crush Him?** | mcu | short | 0:54 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-iron-man-s-suit-not-crush-tony-stark-short-30/final.mp4) (11 MB) | [#30](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50941234164) |
 | 2026-12-21 | **Why Can't Ben Stay an Alien Forever?** | ben10 | short | 0:56 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-can-t-ben-stay-an-alien-forever-short-27/final.mp4) (12 MB) | [#27](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50705093515) |
 | 2026-12-20 | **Why Does a Curveball Curve Sideways?** | science | short | 0:59 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-a-curveball-curve-sideways-in-the-air-short-21/final.mp4) (14 MB) | [#21](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50589206494) |
 | 2026-12-19 | **Why Do Bridges Have Gaps in Them?** | science | short | 0:54 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-do-bridges-have-gaps-between-their-sections-short-17/final.mp4) (10 MB) | [#17](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50452316073) |
