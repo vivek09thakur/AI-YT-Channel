@@ -97,13 +97,33 @@ async def edge_line(text, voice, rate, path):
 FALLBACK_VOICES = {
     # deep male voices first so a fallback stays close to the default narrator
     'en': ['en-US-ChristopherNeural', 'en-US-EricNeural', 'en-GB-ThomasNeural', 'en-US-AndrewNeural', 'en-GB-RyanNeural', 'en-US-GuyNeural'],
+    # an Indian English narrator falls back to the other Indian English voice before any other accent
+    'en-IN': ['en-IN-PrabhatNeural', 'en-IN-NeerjaNeural'],
     'hi': ['hi-IN-MadhurNeural', 'hi-IN-SwaraNeural'],
 }
+# How much slower than en-US-ChristopherNeural a voice speaks at the same --rate (one 160-word story at +10%, 23 Dec 2026:
+# Christopher 47.9 s of speech, Prabhat 55.8 s, Neerja 51.5 s). Its rate is raised by that much, so a --rate means the
+# same pace whichever voice reads.
+VOICE_PACE = {'en-IN-PrabhatNeural': 1.16, 'en-IN-NeerjaNeural': 1.08}
 
 
 def voice_chain(voice):
-    chain = [voice] + [v for v in FALLBACK_VOICES.get(voice.split('-')[0], []) if v != voice]
+    parts = voice.split('-')
+    chain = [voice]
+    for v in FALLBACK_VOICES.get('-'.join(parts[:2]), []) + FALLBACK_VOICES.get(parts[0], []):
+        if v not in chain:
+            chain.append(v)
     return chain
+
+
+def paced(rate, voice):
+    """The --rate to ask this voice for: '+10%' stays '+10%' for the reference narrator and is '+28%' for one that speaks
+    16 % slower. A rate that is not a percentage is passed on as it is."""
+    factor = VOICE_PACE.get(voice, 1.0)
+    m = re.fullmatch(r'\s*([+-]?\d+(?:\.\d+)?)\s*%\s*', str(rate))
+    if not m or factor == 1.0:
+        return rate
+    return f'{round(((1 + float(m.group(1)) / 100) * factor - 1) * 100):+d}%'
 
 
 def synth_line(engine, text, voice, rate, path, line_no):
@@ -115,9 +135,9 @@ def synth_line(engine, text, voice, rate, path, line_no):
             attempts += 1
             try:
                 if engine == 'azure':
-                    azure_line(text, v, rate, path)
+                    azure_line(text, v, paced(rate, v), path)
                 else:
-                    asyncio.run(edge_line(text, v, rate, path))
+                    asyncio.run(edge_line(text, v, paced(rate, v), path))
                 if path.exists() and path.stat().st_size > 0:
                     if v != voice:
                         print(f'  line {line_no}: used fallback voice {v}', file=sys.stderr)
@@ -184,7 +204,7 @@ def synth_whole(lines, voice, rate, out):
         for k, base in enumerate((3, 8, 20, 40)):
             attempts += 1
             try:
-                words = asyncio.run(edge_whole(text, v, rate, path))
+                words = asyncio.run(edge_whole(text, v, paced(rate, v), path))
                 bounds = map_words_to_lines(words, lines)
                 pcm = to_pcm(path)
                 total = len(pcm) / 2 / SR

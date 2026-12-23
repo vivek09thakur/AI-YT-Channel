@@ -1,8 +1,8 @@
 """The story channel's rules: the opening claim, length and title of a picked story, never retelling what is on the
 channel (pipeline/folk/pick_story.py, pipeline/dedupe.py, pipeline/told.py), the guard's reading of notes/slots.json
 after a schedule change (pipeline/published_today.py), the portrait fill and the close-ups of the folk-art engine
-(folk2d/fit.py), the words the renderer writes on a Short (folk2d/overlay.py), and the opening rules of a story
-(pipeline/folk/_probe.py, check_story.py, generate_folk.py).
+(folk2d/fit.py), the words the renderer writes on a Short (folk2d/overlay.py), the opening rules of a story
+(pipeline/folk/_probe.py, check_story.py, generate_folk.py), and the narrator's fallback and pace (pipeline/tts.py).
 
     .venv\\Scripts\\python -m unittest pipeline.tests.test_story_channel -v     (from the repository root)
 """
@@ -20,6 +20,7 @@ import generate_folk as gf  # noqa: E402
 import pick_story as ps  # noqa: E402
 import published_today as pt  # noqa: E402
 import told  # noqa: E402
+import tts  # noqa: E402
 from folk2d import draw as D, fit, overlay  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -481,6 +482,24 @@ class OpeningNeverCostsTheVideo(unittest.TestCase):
         broken = {'problems': ['render_frame raised'], 'warnings': [], 'pacing': [], 'frames': 9}
         with self.assertRaises(SystemExit):
             self.run_generator([broken, broken, broken])
+
+
+class Narrator(unittest.TestCase):
+    """The story is read by an Indian English voice: a fallback keeps the accent, and --rate is one pace for every voice."""
+
+    def test_an_indian_narrator_falls_back_to_the_other_indian_voice_first(self):
+        chain = tts.voice_chain('en-IN-PrabhatNeural')
+        self.assertEqual(chain[:2], ['en-IN-PrabhatNeural', 'en-IN-NeerjaNeural'])
+        self.assertIn('en-US-ChristopherNeural', chain[2:])
+        self.assertEqual(len(chain), len(set(chain)))
+        self.assertEqual(tts.voice_chain('en-US-ChristopherNeural')[:2], ['en-US-ChristopherNeural', 'en-US-EricNeural'])
+        self.assertEqual(tts.voice_chain('hi-IN-SwaraNeural'), ['hi-IN-SwaraNeural', 'hi-IN-MadhurNeural'])
+
+    def test_a_slower_voice_is_asked_for_more_to_keep_the_pace(self):
+        self.assertEqual(tts.paced('+10%', 'en-IN-PrabhatNeural'), '+28%')
+        self.assertEqual(tts.paced('-6%', 'en-IN-PrabhatNeural'), '+9%')
+        self.assertEqual(tts.paced('+10%', 'en-US-ChristopherNeural'), '+10%')
+        self.assertEqual(tts.paced('fast', 'en-IN-PrabhatNeural'), 'fast')
 
 
 if __name__ == '__main__':

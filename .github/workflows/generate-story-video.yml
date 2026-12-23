@@ -44,11 +44,11 @@ on:
         required: false
         type: string
       voice:
-        description: 'Narration voice (neural; Christopher = deep male default, Eric / Thomas also deep)'
+        description: 'Narration voice (neural; Prabhat = Indian English male, the default since 23 Dec 2026; Christopher / Eric / Thomas = deep American and British male)'
         required: true
         type: choice
-        default: en-US-ChristopherNeural
-        options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-GB-SoniaNeural, en-US-AndrewNeural, en-US-GuyNeural, en-US-AvaNeural, en-IN-PrabhatNeural, en-IN-NeerjaNeural]
+        default: en-IN-PrabhatNeural
+        options: [en-IN-PrabhatNeural, en-IN-NeerjaNeural, en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-GB-SoniaNeural, en-US-AndrewNeural, en-US-GuyNeural, en-US-AvaNeural]
       provider:
         description: 'LLM that writes the scene code (auto = first working key, free tiers first)'
         required: true
@@ -101,7 +101,9 @@ env:
   KIT: .github/skills/folk-art-video
   PYTHONUNBUFFERED: '1'
   # scheduled runs have no inputs: these are the defaults used then
-  VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
+  # Indian English since 23 Dec 2026: 56 % of the channel's Shorts views came from India and 19 % from the United States
+  # (Studio, 24 Nov to 21 Dec), and the American narrator was the one part of the video not made for those viewers
+  VOICE: ${{ inputs.voice || 'en-IN-PrabhatNeural' }}
   PROVIDER: ${{ inputs.provider || 'auto' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
   YT_PRIVACY: ${{ inputs.yt_privacy || 'public' }}
@@ -337,7 +339,8 @@ jobs:
           SCRIPT_FILE: ${{ inputs.script_file }}
       - name: Voice (neural TTS)
         # --lead-in: the first word at 0.15 s instead of 0.6 s; the opening claim starts at once
-        # --rate: at +2% the voice spoke 2.25 words a second, the slow end of the channels compared on 21 Dec 2026 (2.2-3.5)
+        # --rate: at +2% the voice spoke 2.25 words a second, the slow end of the channels compared on 21 Dec 2026 (2.2-3.5).
+        #         It means the same pace for every voice: tts.py asks a slower voice for more (VOICE_PACE, Prabhat +28%)
         run: python pipeline/tts.py --script work/script.txt --voice "$VOICE" --out work --lead-in 0.15 --rate "+10%"
         env:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
