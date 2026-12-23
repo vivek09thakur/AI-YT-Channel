@@ -44,11 +44,11 @@ on:
         required: false
         type: string
       voice:
-        description: 'Narration voice (neural; Prabhat = Indian English male, the default since 23 Dec 2026; Christopher / Eric / Thomas = deep American and British male)'
+        description: 'Narration voice (neural; Christopher = deep male default, Eric / Thomas also deep; Prabhat / Neerja = Indian English)'
         required: true
         type: choice
-        default: en-IN-PrabhatNeural
-        options: [en-IN-PrabhatNeural, en-IN-NeerjaNeural, en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-GB-SoniaNeural, en-US-AndrewNeural, en-US-GuyNeural, en-US-AvaNeural]
+        default: en-US-ChristopherNeural
+        options: [en-US-ChristopherNeural, en-US-EricNeural, en-GB-ThomasNeural, en-GB-RyanNeural, en-GB-SoniaNeural, en-US-AndrewNeural, en-US-GuyNeural, en-US-AvaNeural, en-IN-PrabhatNeural, en-IN-NeerjaNeural]
       provider:
         description: 'LLM that writes the scene code (auto = first working key, free tiers first)'
         required: true
@@ -101,9 +101,10 @@ env:
   KIT: .github/skills/folk-art-video
   PYTHONUNBUFFERED: '1'
   # scheduled runs have no inputs: these are the defaults used then
-  # Indian English since 23 Dec 2026: 56 % of the channel's Shorts views came from India and 19 % from the United States
-  # (Studio, 24 Nov to 21 Dec), and the American narrator was the one part of the video not made for those viewers
-  VOICE: ${{ inputs.voice || 'en-IN-PrabhatNeural' }}
+  # An Indian English narrator (en-IN-PrabhatNeural) was the default for a few hours on 23 Dec 2026, because 56 % of the
+  # channel's Shorts views came from India (Studio, 24 Nov to 21 Dec). The channel owner heard one story in both voices
+  # and kept Christopher; no Short went out with the other. The Indian English voices stay in the voice input above.
+  VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   PROVIDER: ${{ inputs.provider || 'auto' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
   YT_PRIVACY: ${{ inputs.yt_privacy || 'public' }}

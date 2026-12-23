@@ -69,12 +69,13 @@ So the story and its words changed (steps 0, 1 and 4):
 
 - **135 to 155 words, 55 to 60 seconds**, spoken a tenth faster (`tts.py --rate +10%`; the voice was at the slow end
   of the channels compared), in 6 to 8 short scenes of plain spoken sentences (13 words a sentence on average at most);
-- **an Indian English narrator** since 23 Dec 2026 (`en-IN-PrabhatNeural`, male; the workflow's `voice` input offers
-  the others): 56 % of the channel's Shorts views came from India and 19 % from the United States (Studio, 24 Nov to
-  21 Dec), and the American `en-US-ChristopherNeural` was the one part of the video not made for those viewers. Whether
-  it holds them longer is not known yet. Prabhat speaks 16 % slower at the same rate, so `tts.py` asks a slower voice
-  for more (`VOICE_PACE`: `--rate +10%` becomes +28 % for Prabhat) and the story keeps its pace and length; when the
-  voice cannot be reached, the other Indian English voice (`en-IN-NeerjaNeural`) reads before any other accent does;
+- **the narrator stays `en-US-ChristopherNeural`**. An Indian English voice was the default for a few hours on
+  23 Dec 2026, because 56 % of the channel's Shorts views came from India and 19 % from the United States (Studio,
+  24 Nov to 21 Dec); the channel owner heard one story in both voices and kept the American one, and no Short went out
+  with the other. The Indian English voices stay in the workflow's `voice` input (`en-IN-PrabhatNeural`,
+  `en-IN-NeerjaNeural`). They speak 16 % and 8 % slower at the same rate, so `tts.py` asks a slower voice for more
+  (`VOICE_PACE`: `--rate +10%` becomes +28 % for Prabhat) and a story keeps its pace and length whichever voice reads;
+  when one of them cannot be reached, the other reads before any other accent does;
 - **the opening**: the comparison pointed to a claim ("Hanuman never married, yet one day his own son stood at a gate
   and would not let him pass."), and one day of Shorts opened that way. On 22 Dec the channel owner chose the question
   the channel had always opened on: the first sentence is one question to the viewer, 6 to 18 words, naming the main
@@ -227,7 +228,7 @@ each other on the shared Instagram account.
 
 ```powershell
 $env:PYTHONPATH = ".github/skills/folk-art-video/engine"
-python pipeline/tts.py --script my_script.txt --voice en-IN-PrabhatNeural --out work --lead-in 0.15 --rate +10%   # past scripts: videos branch, scripts/
+python pipeline/tts.py --script my_script.txt --voice en-US-ChristopherNeural --out work --lead-in 0.15 --rate +10%   # past scripts: videos branch, scripts/
 python pipeline/folk/phrases.py --narration work/narration.json --out work/phrases.json
 python pipeline/folk/check_story.py --story stories/x/story.py --phrases work/phrases.json --kit .github/skills/folk-art-video --sheet work/sheet.jpg --topic "video title"
 python pipeline/folk/render_folk.py --story .github/skills/folk-art-video/stories/x --voice work/voice.wav --aspect shorts --out out
