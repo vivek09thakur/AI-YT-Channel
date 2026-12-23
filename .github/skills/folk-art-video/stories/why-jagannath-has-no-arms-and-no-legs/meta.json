@@ -1,0 +1,10 @@
+{
+ "title": "Why Jagannath Has No Arms and No Legs",
+ "description": "The origin of Jagannath's limbless form: King Indradyumna's dream, a secret tribal worship, a divine carpenter's 21-day vow, and the sky's command to install the unfinished idols.",
+ "topic": "Why Jagannath Has No Arms and No Legs",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 63.25,
+ "engine": "folk-art-video",
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}

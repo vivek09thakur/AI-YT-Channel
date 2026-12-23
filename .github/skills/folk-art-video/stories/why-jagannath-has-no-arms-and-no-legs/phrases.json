@@ -1,0 +1,933 @@
+{
+ "fps": 30,
+ "duration": 63.25,
+ "total_frames": 1898,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Why do Jagannath's idols have no arms",
+   "t0": 0.15,
+   "t1": 2.404,
+   "f0": 4,
+   "f1": 72,
+   "words": [
+    {
+     "w": "Why",
+     "f": 4
+    },
+    {
+     "w": "do",
+     "f": 11
+    },
+    {
+     "w": "Jagannath's",
+     "f": 16
+    },
+    {
+     "w": "idols",
+     "f": 38
+    },
+    {
+     "w": "have",
+     "f": 50
+    },
+    {
+     "w": "no",
+     "f": 59
+    },
+    {
+     "w": "arms",
+     "f": 63
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "and no legs?",
+   "t0": 2.404,
+   "t1": 3.08,
+   "f0": 72,
+   "f1": 92,
+   "words": [
+    {
+     "w": "and",
+     "f": 72
+    },
+    {
+     "w": "no",
+     "f": 79
+    },
+    {
+     "w": "legs?",
+     "f": 83
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "King Indradyumna rules ancient Odisha.",
+   "t0": 3.98,
+   "t1": 6.15,
+   "f0": 119,
+   "f1": 184,
+   "words": [
+    {
+     "w": "King",
+     "f": 119
+    },
+    {
+     "w": "Indradyumna",
+     "f": 127
+    },
+    {
+     "w": "rules",
+     "f": 149
+    },
+    {
+     "w": "ancient",
+     "f": 159
+    },
+    {
+     "w": "Odisha.",
+     "f": 173
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "He dreams of a blue god named Nila Madhava.",
+   "t0": 6.6,
+   "t1": 9.07,
+   "f0": 198,
+   "f1": 272,
+   "words": [
+    {
+     "w": "He",
+     "f": 198
+    },
+    {
+     "w": "dreams",
+     "f": 202
+    },
+    {
+     "w": "of",
+     "f": 215
+    },
+    {
+     "w": "a",
+     "f": 220
+    },
+    {
+     "w": "blue",
+     "f": 222
+    },
+    {
+     "w": "god",
+     "f": 231
+    },
+    {
+     "w": "named",
+     "f": 237
+    },
+    {
+     "w": "Nila",
+     "f": 248
+    },
+    {
+     "w": "Madhava.",
+     "f": 257
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "He sends a priest to find him.",
+   "t0": 9.52,
+   "t1": 11.02,
+   "f0": 286,
+   "f1": 331,
+   "words": [
+    {
+     "w": "He",
+     "f": 286
+    },
+    {
+     "w": "sends",
+     "f": 290
+    },
+    {
+     "w": "a",
+     "f": 299
+    },
+    {
+     "w": "priest",
+     "f": 301
+    },
+    {
+     "w": "to",
+     "f": 313
+    },
+    {
+     "w": "find",
+     "f": 317
+    },
+    {
+     "w": "him.",
+     "f": 325
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "The priest meets",
+   "t0": 11.47,
+   "t1": 12.318,
+   "f0": 344,
+   "f1": 370,
+   "words": [
+    {
+     "w": "The",
+     "f": 344
+    },
+    {
+     "w": "priest",
+     "f": 350
+    },
+    {
+     "w": "meets",
+     "f": 360
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "a tribal chief who worships the god secretly.",
+   "t0": 12.318,
+   "t1": 14.56,
+   "f0": 370,
+   "f1": 437,
+   "words": [
+    {
+     "w": "a",
+     "f": 370
+    },
+    {
+     "w": "tribal",
+     "f": 371
+    },
+    {
+     "w": "chief",
+     "f": 382
+    },
+    {
+     "w": "who",
+     "f": 391
+    },
+    {
+     "w": "worships",
+     "f": 397
+    },
+    {
+     "w": "the",
+     "f": 411
+    },
+    {
+     "w": "god",
+     "f": 417
+    },
+    {
+     "w": "secretly.",
+     "f": 422
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "The king builds a grand temple in Puri.",
+   "t0": 15.46,
+   "t1": 17.47,
+   "f0": 464,
+   "f1": 524,
+   "words": [
+    {
+     "w": "The",
+     "f": 464
+    },
+    {
+     "w": "king",
+     "f": 470
+    },
+    {
+     "w": "builds",
+     "f": 477
+    },
+    {
+     "w": "a",
+     "f": 489
+    },
+    {
+     "w": "grand",
+     "f": 491
+    },
+    {
+     "w": "temple",
+     "f": 501
+    },
+    {
+     "w": "in",
+     "f": 512
+    },
+    {
+     "w": "Puri.",
+     "f": 516
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 6,
+   "text": "He calls the divine architect Vishwakarma.",
+   "t0": 17.92,
+   "t1": 20.11,
+   "f0": 538,
+   "f1": 603,
+   "words": [
+    {
+     "w": "He",
+     "f": 538
+    },
+    {
+     "w": "calls",
+     "f": 541
+    },
+    {
+     "w": "the",
+     "f": 550
+    },
+    {
+     "w": "divine",
+     "f": 556
+    },
+    {
+     "w": "architect",
+     "f": 567
+    },
+    {
+     "w": "Vishwakarma.",
+     "f": 583
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 7,
+   "text": "An old carpenter arrives and accepts the task.",
+   "t0": 20.56,
+   "t1": 23.12,
+   "f0": 617,
+   "f1": 694,
+   "words": [
+    {
+     "w": "An",
+     "f": 617
+    },
+    {
+     "w": "old",
+     "f": 621
+    },
+    {
+     "w": "carpenter",
+     "f": 627
+    },
+    {
+     "w": "arrives",
+     "f": 645
+    },
+    {
+     "w": "and",
+     "f": 659
+    },
+    {
+     "w": "accepts",
+     "f": 665
+    },
+    {
+     "w": "the",
+     "f": 679
+    },
+    {
+     "w": "task.",
+     "f": 686
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 8,
+   "text": "He demands twenty-one days of total privacy.",
+   "t0": 23.57,
+   "t1": 26.04,
+   "f0": 707,
+   "f1": 781,
+   "words": [
+    {
+     "w": "He",
+     "f": 707
+    },
+    {
+     "w": "demands",
+     "f": 711
+    },
+    {
+     "w": "twenty-one",
+     "f": 726
+    },
+    {
+     "w": "days",
+     "f": 744
+    },
+    {
+     "w": "of",
+     "f": 752
+    },
+    {
+     "w": "total",
+     "f": 756
+    },
+    {
+     "w": "privacy.",
+     "f": 767
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 9,
+   "text": "The king seals the workshop doors.",
+   "t0": 26.49,
+   "t1": 28.43,
+   "f0": 795,
+   "f1": 853,
+   "words": [
+    {
+     "w": "The",
+     "f": 795
+    },
+    {
+     "w": "king",
+     "f": 801
+    },
+    {
+     "w": "seals",
+     "f": 809
+    },
+    {
+     "w": "the",
+     "f": 820
+    },
+    {
+     "w": "workshop",
+     "f": 826
+    },
+    {
+     "w": "doors.",
+     "f": 843
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 10,
+   "text": "Fifteen days pass.",
+   "t0": 29.33,
+   "t1": 30.7,
+   "f0": 880,
+   "f1": 921,
+   "words": [
+    {
+     "w": "Fifteen",
+     "f": 880
+    },
+    {
+     "w": "days",
+     "f": 899
+    },
+    {
+     "w": "pass.",
+     "f": 910
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 11,
+   "text": "The queen grows impatient.",
+   "t0": 31.15,
+   "t1": 32.67,
+   "f0": 934,
+   "f1": 980,
+   "words": [
+    {
+     "w": "The",
+     "f": 934
+    },
+    {
+     "w": "queen",
+     "f": 941
+    },
+    {
+     "w": "grows",
+     "f": 951
+    },
+    {
+     "w": "impatient.",
+     "f": 961
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 12,
+   "text": "She begs the king to open the doors.",
+   "t0": 33.12,
+   "t1": 35.14,
+   "f0": 994,
+   "f1": 1054,
+   "words": [
+    {
+     "w": "She",
+     "f": 994
+    },
+    {
+     "w": "begs",
+     "f": 1000
+    },
+    {
+     "w": "the",
+     "f": 1009
+    },
+    {
+     "w": "king",
+     "f": 1015
+    },
+    {
+     "w": "to",
+     "f": 1024
+    },
+    {
+     "w": "open",
+     "f": 1028
+    },
+    {
+     "w": "the",
+     "f": 1037
+    },
+    {
+     "w": "doors.",
+     "f": 1043
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 13,
+   "text": "The king breaks the seal and enters.",
+   "t0": 35.59,
+   "t1": 37.52,
+   "f0": 1068,
+   "f1": 1126,
+   "words": [
+    {
+     "w": "The",
+     "f": 1068
+    },
+    {
+     "w": "king",
+     "f": 1074
+    },
+    {
+     "w": "breaks",
+     "f": 1082
+    },
+    {
+     "w": "the",
+     "f": 1094
+    },
+    {
+     "w": "seal",
+     "f": 1100
+    },
+    {
+     "w": "and",
+     "f": 1108
+    },
+    {
+     "w": "enters.",
+     "f": 1114
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 14,
+   "text": "The workshop is empty.",
+   "t0": 37.97,
+   "t1": 39.21,
+   "f0": 1139,
+   "f1": 1176,
+   "words": [
+    {
+     "w": "The",
+     "f": 1139
+    },
+    {
+     "w": "workshop",
+     "f": 1145
+    },
+    {
+     "w": "is",
+     "f": 1162
+    },
+    {
+     "w": "empty.",
+     "f": 1166
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 15,
+   "text": "The carpenter has vanished.",
+   "t0": 39.66,
+   "t1": 41.1,
+   "f0": 1190,
+   "f1": 1233,
+   "words": [
+    {
+     "w": "The",
+     "f": 1190
+    },
+    {
+     "w": "carpenter",
+     "f": 1195
+    },
+    {
+     "w": "has",
+     "f": 1212
+    },
+    {
+     "w": "vanished.",
+     "f": 1218
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 16,
+   "text": "Three wooden forms lie on the floor.",
+   "t0": 42.0,
+   "t1": 43.94,
+   "f0": 1260,
+   "f1": 1318,
+   "words": [
+    {
+     "w": "Three",
+     "f": 1260
+    },
+    {
+     "w": "wooden",
+     "f": 1270
+    },
+    {
+     "w": "forms",
+     "f": 1282
+    },
+    {
+     "w": "lie",
+     "f": 1292
+    },
+    {
+     "w": "on",
+     "f": 1298
+    },
+    {
+     "w": "the",
+     "f": 1302
+    },
+    {
+     "w": "floor.",
+     "f": 1308
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 17,
+   "text": "They have round eyes and smiling faces.",
+   "t0": 44.39,
+   "t1": 46.65,
+   "f0": 1332,
+   "f1": 1400,
+   "words": [
+    {
+     "w": "They",
+     "f": 1332
+    },
+    {
+     "w": "have",
+     "f": 1340
+    },
+    {
+     "w": "round",
+     "f": 1349
+    },
+    {
+     "w": "eyes",
+     "f": 1359
+    },
+    {
+     "w": "and",
+     "f": 1368
+    },
+    {
+     "w": "smiling",
+     "f": 1374
+    },
+    {
+     "w": "faces.",
+     "f": 1389
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 18,
+   "text": "But they have no arms and no legs.",
+   "t0": 47.1,
+   "t1": 49.15,
+   "f0": 1413,
+   "f1": 1474,
+   "words": [
+    {
+     "w": "But",
+     "f": 1413
+    },
+    {
+     "w": "they",
+     "f": 1420
+    },
+    {
+     "w": "have",
+     "f": 1430
+    },
+    {
+     "w": "no",
+     "f": 1439
+    },
+    {
+     "w": "arms",
+     "f": 1444
+    },
+    {
+     "w": "and",
+     "f": 1453
+    },
+    {
+     "w": "no",
+     "f": 1460
+    },
+    {
+     "w": "legs.",
+     "f": 1465
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 19,
+   "text": "A voice from the sky commands",
+   "t0": 49.6,
+   "t1": 51.063,
+   "f0": 1488,
+   "f1": 1532,
+   "words": [
+    {
+     "w": "A",
+     "f": 1488
+    },
+    {
+     "w": "voice",
+     "f": 1490
+    },
+    {
+     "w": "from",
+     "f": 1499
+    },
+    {
+     "w": "the",
+     "f": 1506
+    },
+    {
+     "w": "sky",
+     "f": 1512
+    },
+    {
+     "w": "commands",
+     "f": 1517
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 19,
+   "text": "the king to install them as they are.",
+   "t0": 51.063,
+   "t1": 52.83,
+   "f0": 1532,
+   "f1": 1585,
+   "words": [
+    {
+     "w": "the",
+     "f": 1532
+    },
+    {
+     "w": "king",
+     "f": 1537
+    },
+    {
+     "w": "to",
+     "f": 1545
+    },
+    {
+     "w": "install",
+     "f": 1548
+    },
+    {
+     "w": "them",
+     "f": 1561
+    },
+    {
+     "w": "as",
+     "f": 1568
+    },
+    {
+     "w": "they",
+     "f": 1572
+    },
+    {
+     "w": "are.",
+     "f": 1579
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 20,
+   "text": "The Skanda Purana tells this origin",
+   "t0": 53.73,
+   "t1": 55.616,
+   "f0": 1612,
+   "f1": 1668,
+   "words": [
+    {
+     "w": "The",
+     "f": 1612
+    },
+    {
+     "w": "Skanda",
+     "f": 1618
+    },
+    {
+     "w": "Purana",
+     "f": 1629
+    },
+    {
+     "w": "tells",
+     "f": 1640
+    },
+    {
+     "w": "this",
+     "f": 1650
+    },
+    {
+     "w": "origin",
+     "f": 1657
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 20,
+   "text": "of Jagannath's unfinished form.",
+   "t0": 55.616,
+   "t1": 57.25,
+   "f0": 1668,
+   "f1": 1718,
+   "words": [
+    {
+     "w": "of",
+     "f": 1668
+    },
+    {
+     "w": "Jagannath's",
+     "f": 1672
+    },
+    {
+     "w": "unfinished",
+     "f": 1691
+    },
+    {
+     "w": "form.",
+     "f": 1710
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 21,
+   "text": "Subscribe for a new story every day.",
+   "t0": 58.15,
+   "t1": 60.25,
+   "f0": 1744,
+   "f1": 1808,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1744
+    },
+    {
+     "w": "for",
+     "f": 1764
+    },
+    {
+     "w": "a",
+     "f": 1771
+    },
+    {
+     "w": "new",
+     "f": 1773
+    },
+    {
+     "w": "story",
+     "f": 1779
+    },
+    {
+     "w": "every",
+     "f": 1790
+    },
+    {
+     "w": "day.",
+     "f": 1801
+    }
+   ]
+  }
+ ]
+}
