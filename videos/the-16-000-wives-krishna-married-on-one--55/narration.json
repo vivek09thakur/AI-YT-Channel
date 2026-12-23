@@ -1,0 +1,119 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 58.97,
+ "lines": [
+  {
+   "i": 0,
+   "text": "How did Krishna marry sixteen thousand women on the exact same night?",
+   "t0": 0.15,
+   "t1": 3.6,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "Sage Narada visits Dwarka to check the vast royal palace.",
+   "t0": 4.5,
+   "t1": 7.82,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "He wants to test the clever lord of the city.",
+   "t0": 8.27,
+   "t1": 10.38,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "He walks into the first grand hall.",
+   "t0": 11.28,
+   "t1": 13.11,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "Krishna is playing happily with his young children right there.",
+   "t0": 13.56,
+   "t1": 16.36,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "Narada rushes to the next open room.",
+   "t0": 17.26,
+   "t1": 19.23,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "Krishna is sitting quietly and meditating deeply on inner peace.",
+   "t0": 19.68,
+   "t1": 23.07,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "In every single home across the crowded city, Krishna is present.",
+   "t0": 23.97,
+   "t1": 27.52,
+   "para": true
+  },
+  {
+   "i": 8,
+   "text": "He talks to a different queen in every single room.",
+   "t0": 27.97,
+   "t1": 30.47,
+   "para": false
+  },
+  {
+   "i": 9,
+   "text": "He hosts royal guests here and rocks a cradle elsewhere.",
+   "t0": 31.37,
+   "t1": 34.41,
+   "para": true
+  },
+  {
+   "i": 10,
+   "text": "Narada runs through thousands of doors in total shock.",
+   "t0": 34.86,
+   "t1": 37.68,
+   "para": false
+  },
+  {
+   "i": 11,
+   "text": "Krishna multiplies his single divine form into thousands of glowing bodies.",
+   "t0": 38.58,
+   "t1": 42.41,
+   "para": true
+  },
+  {
+   "i": 12,
+   "text": "A defeated demon had imprisoned all these helpless women.",
+   "t0": 42.86,
+   "t1": 45.64,
+   "para": false
+  },
+  {
+   "i": 13,
+   "text": "They had no homes left to return to safely.",
+   "t0": 46.54,
+   "t1": 48.85,
+   "para": true
+  },
+  {
+   "i": 14,
+   "text": "So Krishna married them all to completely restore their lost family honor.",
+   "t0": 49.3,
+   "t1": 52.96,
+   "para": false
+  },
+  {
+   "i": 15,
+   "text": "Subscribe for a new story every day.",
+   "t0": 53.86,
+   "t1": 55.97,
+   "para": true
+  }
+ ]
+}
