@@ -1,0 +1,909 @@
+{
+ "fps": 30,
+ "duration": 58.97,
+ "total_frames": 1769,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "How did Krishna marry sixteen thousand women",
+   "t0": 0.15,
+   "t1": 2.45,
+   "f0": 4,
+   "f1": 73,
+   "words": [
+    {
+     "w": "How",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "Krishna",
+     "f": 15
+    },
+    {
+     "w": "marry",
+     "f": 28
+    },
+    {
+     "w": "sixteen",
+     "f": 37
+    },
+    {
+     "w": "thousand",
+     "f": 50
+    },
+    {
+     "w": "women",
+     "f": 64
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "on the exact same night?",
+   "t0": 2.45,
+   "t1": 3.6,
+   "f0": 73,
+   "f1": 108,
+   "words": [
+    {
+     "w": "on",
+     "f": 73
+    },
+    {
+     "w": "the",
+     "f": 77
+    },
+    {
+     "w": "exact",
+     "f": 83
+    },
+    {
+     "w": "same",
+     "f": 92
+    },
+    {
+     "w": "night?",
+     "f": 99
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Sage Narada visits Dwarka",
+   "t0": 4.5,
+   "t1": 6.054,
+   "f0": 135,
+   "f1": 182,
+   "words": [
+    {
+     "w": "Sage",
+     "f": 135
+    },
+    {
+     "w": "Narada",
+     "f": 143
+    },
+    {
+     "w": "visits",
+     "f": 156
+    },
+    {
+     "w": "Dwarka",
+     "f": 169
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "to check the vast royal palace.",
+   "t0": 6.054,
+   "t1": 7.82,
+   "f0": 182,
+   "f1": 235,
+   "words": [
+    {
+     "w": "to",
+     "f": 182
+    },
+    {
+     "w": "check",
+     "f": 186
+    },
+    {
+     "w": "the",
+     "f": 196
+    },
+    {
+     "w": "vast",
+     "f": 203
+    },
+    {
+     "w": "royal",
+     "f": 211
+    },
+    {
+     "w": "palace.",
+     "f": 222
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "He wants to test",
+   "t0": 8.27,
+   "t1": 9.054,
+   "f0": 248,
+   "f1": 272,
+   "words": [
+    {
+     "w": "He",
+     "f": 248
+    },
+    {
+     "w": "wants",
+     "f": 252
+    },
+    {
+     "w": "to",
+     "f": 261
+    },
+    {
+     "w": "test",
+     "f": 264
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "the clever lord of the city.",
+   "t0": 9.054,
+   "t1": 10.38,
+   "f0": 272,
+   "f1": 311,
+   "words": [
+    {
+     "w": "the",
+     "f": 272
+    },
+    {
+     "w": "clever",
+     "f": 277
+    },
+    {
+     "w": "lord",
+     "f": 288
+    },
+    {
+     "w": "of",
+     "f": 295
+    },
+    {
+     "w": "the",
+     "f": 299
+    },
+    {
+     "w": "city.",
+     "f": 304
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "He walks into the first grand hall.",
+   "t0": 11.28,
+   "t1": 13.11,
+   "f0": 338,
+   "f1": 393,
+   "words": [
+    {
+     "w": "He",
+     "f": 338
+    },
+    {
+     "w": "walks",
+     "f": 342
+    },
+    {
+     "w": "into",
+     "f": 352
+    },
+    {
+     "w": "the",
+     "f": 360
+    },
+    {
+     "w": "first",
+     "f": 366
+    },
+    {
+     "w": "grand",
+     "f": 376
+    },
+    {
+     "w": "hall.",
+     "f": 385
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "Krishna is playing happily with",
+   "t0": 13.56,
+   "t1": 14.986,
+   "f0": 407,
+   "f1": 450,
+   "words": [
+    {
+     "w": "Krishna",
+     "f": 407
+    },
+    {
+     "w": "is",
+     "f": 418
+    },
+    {
+     "w": "playing",
+     "f": 421
+    },
+    {
+     "w": "happily",
+     "f": 432
+    },
+    {
+     "w": "with",
+     "f": 443
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "his young children right there.",
+   "t0": 14.986,
+   "t1": 16.36,
+   "f0": 450,
+   "f1": 491,
+   "words": [
+    {
+     "w": "his",
+     "f": 450
+    },
+    {
+     "w": "young",
+     "f": 454
+    },
+    {
+     "w": "children",
+     "f": 462
+    },
+    {
+     "w": "right",
+     "f": 475
+    },
+    {
+     "w": "there.",
+     "f": 483
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 5,
+   "text": "Narada rushes to the next open room.",
+   "t0": 17.26,
+   "t1": 19.23,
+   "f0": 518,
+   "f1": 577,
+   "words": [
+    {
+     "w": "Narada",
+     "f": 518
+    },
+    {
+     "w": "rushes",
+     "f": 530
+    },
+    {
+     "w": "to",
+     "f": 542
+    },
+    {
+     "w": "the",
+     "f": 546
+    },
+    {
+     "w": "next",
+     "f": 552
+    },
+    {
+     "w": "open",
+     "f": 561
+    },
+    {
+     "w": "room.",
+     "f": 569
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 6,
+   "text": "Krishna is sitting quietly",
+   "t0": 19.68,
+   "t1": 21.124,
+   "f0": 590,
+   "f1": 634,
+   "words": [
+    {
+     "w": "Krishna",
+     "f": 590
+    },
+    {
+     "w": "is",
+     "f": 604
+    },
+    {
+     "w": "sitting",
+     "f": 607
+    },
+    {
+     "w": "quietly",
+     "f": 621
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 6,
+   "text": "and meditating deeply on inner peace.",
+   "t0": 21.124,
+   "t1": 23.07,
+   "f0": 634,
+   "f1": 692,
+   "words": [
+    {
+     "w": "and",
+     "f": 634
+    },
+    {
+     "w": "meditating",
+     "f": 639
+    },
+    {
+     "w": "deeply",
+     "f": 658
+    },
+    {
+     "w": "on",
+     "f": 670
+    },
+    {
+     "w": "inner",
+     "f": 673
+    },
+    {
+     "w": "peace.",
+     "f": 683
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 7,
+   "text": "In every single home across the crowded city,",
+   "t0": 23.97,
+   "t1": 26.448,
+   "f0": 719,
+   "f1": 793,
+   "words": [
+    {
+     "w": "In",
+     "f": 719
+    },
+    {
+     "w": "every",
+     "f": 723
+    },
+    {
+     "w": "single",
+     "f": 733
+    },
+    {
+     "w": "home",
+     "f": 745
+    },
+    {
+     "w": "across",
+     "f": 753
+    },
+    {
+     "w": "the",
+     "f": 765
+    },
+    {
+     "w": "crowded",
+     "f": 771
+    },
+    {
+     "w": "city,",
+     "f": 785
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 7,
+   "text": "Krishna is present.",
+   "t0": 26.448,
+   "t1": 27.52,
+   "f0": 793,
+   "f1": 826,
+   "words": [
+    {
+     "w": "Krishna",
+     "f": 793
+    },
+    {
+     "w": "is",
+     "f": 808
+    },
+    {
+     "w": "present.",
+     "f": 812
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 8,
+   "text": "He talks to a different queen",
+   "t0": 27.97,
+   "t1": 29.433,
+   "f0": 839,
+   "f1": 883,
+   "words": [
+    {
+     "w": "He",
+     "f": 839
+    },
+    {
+     "w": "talks",
+     "f": 843
+    },
+    {
+     "w": "to",
+     "f": 852
+    },
+    {
+     "w": "a",
+     "f": 856
+    },
+    {
+     "w": "different",
+     "f": 857
+    },
+    {
+     "w": "queen",
+     "f": 874
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 8,
+   "text": "in every single room.",
+   "t0": 29.433,
+   "t1": 30.47,
+   "f0": 883,
+   "f1": 914,
+   "words": [
+    {
+     "w": "in",
+     "f": 883
+    },
+    {
+     "w": "every",
+     "f": 887
+    },
+    {
+     "w": "single",
+     "f": 896
+    },
+    {
+     "w": "room.",
+     "f": 907
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 9,
+   "text": "He hosts royal guests here",
+   "t0": 31.37,
+   "t1": 32.824,
+   "f0": 941,
+   "f1": 985,
+   "words": [
+    {
+     "w": "He",
+     "f": 941
+    },
+    {
+     "w": "hosts",
+     "f": 945
+    },
+    {
+     "w": "royal",
+     "f": 955
+    },
+    {
+     "w": "guests",
+     "f": 965
+    },
+    {
+     "w": "here",
+     "f": 977
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 9,
+   "text": "and rocks a cradle elsewhere.",
+   "t0": 32.824,
+   "t1": 34.41,
+   "f0": 985,
+   "f1": 1032,
+   "words": [
+    {
+     "w": "and",
+     "f": 985
+    },
+    {
+     "w": "rocks",
+     "f": 991
+    },
+    {
+     "w": "a",
+     "f": 1001
+    },
+    {
+     "w": "cradle",
+     "f": 1003
+    },
+    {
+     "w": "elsewhere.",
+     "f": 1014
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 10,
+   "text": "Narada runs through thousands of doors in total shock.",
+   "t0": 34.86,
+   "t1": 37.68,
+   "f0": 1046,
+   "f1": 1130,
+   "words": [
+    {
+     "w": "Narada",
+     "f": 1046
+    },
+    {
+     "w": "runs",
+     "f": 1057
+    },
+    {
+     "w": "through",
+     "f": 1065
+    },
+    {
+     "w": "thousands",
+     "f": 1078
+    },
+    {
+     "w": "of",
+     "f": 1095
+    },
+    {
+     "w": "doors",
+     "f": 1098
+    },
+    {
+     "w": "in",
+     "f": 1108
+    },
+    {
+     "w": "total",
+     "f": 1112
+    },
+    {
+     "w": "shock.",
+     "f": 1121
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 11,
+   "text": "Krishna multiplies",
+   "t0": 38.58,
+   "t1": 39.597,
+   "f0": 1157,
+   "f1": 1188,
+   "words": [
+    {
+     "w": "Krishna",
+     "f": 1157
+    },
+    {
+     "w": "multiplies",
+     "f": 1170
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 11,
+   "text": "his single divine form into thousands of glowing bodies.",
+   "t0": 39.597,
+   "t1": 42.41,
+   "f0": 1188,
+   "f1": 1272,
+   "words": [
+    {
+     "w": "his",
+     "f": 1188
+    },
+    {
+     "w": "single",
+     "f": 1193
+    },
+    {
+     "w": "divine",
+     "f": 1204
+    },
+    {
+     "w": "form",
+     "f": 1215
+    },
+    {
+     "w": "into",
+     "f": 1222
+    },
+    {
+     "w": "thousands",
+     "f": 1229
+    },
+    {
+     "w": "of",
+     "f": 1245
+    },
+    {
+     "w": "glowing",
+     "f": 1249
+    },
+    {
+     "w": "bodies.",
+     "f": 1262
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 12,
+   "text": "A defeated demon had imprisoned all these helpless women.",
+   "t0": 42.86,
+   "t1": 45.64,
+   "f0": 1286,
+   "f1": 1369,
+   "words": [
+    {
+     "w": "A",
+     "f": 1286
+    },
+    {
+     "w": "defeated",
+     "f": 1288
+    },
+    {
+     "w": "demon",
+     "f": 1301
+    },
+    {
+     "w": "had",
+     "f": 1310
+    },
+    {
+     "w": "imprisoned",
+     "f": 1315
+    },
+    {
+     "w": "all",
+     "f": 1333
+    },
+    {
+     "w": "these",
+     "f": 1338
+    },
+    {
+     "w": "helpless",
+     "f": 1347
+    },
+    {
+     "w": "women.",
+     "f": 1361
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 13,
+   "text": "They had no homes left to return to safely.",
+   "t0": 46.54,
+   "t1": 48.85,
+   "f0": 1396,
+   "f1": 1466,
+   "words": [
+    {
+     "w": "They",
+     "f": 1396
+    },
+    {
+     "w": "had",
+     "f": 1404
+    },
+    {
+     "w": "no",
+     "f": 1410
+    },
+    {
+     "w": "homes",
+     "f": 1415
+    },
+    {
+     "w": "left",
+     "f": 1425
+    },
+    {
+     "w": "to",
+     "f": 1433
+    },
+    {
+     "w": "return",
+     "f": 1437
+    },
+    {
+     "w": "to",
+     "f": 1449
+    },
+    {
+     "w": "safely.",
+     "f": 1453
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 14,
+   "text": "So Krishna married them all",
+   "t0": 49.3,
+   "t1": 50.658,
+   "f0": 1479,
+   "f1": 1520,
+   "words": [
+    {
+     "w": "So",
+     "f": 1479
+    },
+    {
+     "w": "Krishna",
+     "f": 1483
+    },
+    {
+     "w": "married",
+     "f": 1495
+    },
+    {
+     "w": "them",
+     "f": 1507
+    },
+    {
+     "w": "all",
+     "f": 1514
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 14,
+   "text": "to completely restore their lost family honor.",
+   "t0": 50.658,
+   "t1": 52.96,
+   "f0": 1520,
+   "f1": 1589,
+   "words": [
+    {
+     "w": "to",
+     "f": 1520
+    },
+    {
+     "w": "completely",
+     "f": 1523
+    },
+    {
+     "w": "restore",
+     "f": 1541
+    },
+    {
+     "w": "their",
+     "f": 1553
+    },
+    {
+     "w": "lost",
+     "f": 1562
+    },
+    {
+     "w": "family",
+     "f": 1569
+    },
+    {
+     "w": "honor.",
+     "f": 1580
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 15,
+   "text": "Subscribe for a new story every day.",
+   "t0": 53.86,
+   "t1": 55.97,
+   "f0": 1616,
+   "f1": 1679,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1616
+    },
+    {
+     "w": "for",
+     "f": 1635
+    },
+    {
+     "w": "a",
+     "f": 1642
+    },
+    {
+     "w": "new",
+     "f": 1644
+    },
+    {
+     "w": "story",
+     "f": 1651
+    },
+    {
+     "w": "every",
+     "f": 1662
+    },
+    {
+     "w": "day.",
+     "f": 1673
+    }
+   ]
+  }
+ ]
+}
