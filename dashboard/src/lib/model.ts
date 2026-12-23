@@ -140,8 +140,8 @@ export const WORKFLOWS: WorkflowDef[] = [
     video: "reel.mp4",
     needs: "one LLM key",
     trigger: true,
-    // No upload account for this group yet (YT_USER3 / IG_USER3), so every run cancelled itself. The pause lifts on its
-    // own once one is configured; the cron in .github/workflows/generate-stickman-reel.yml still has to be uncommented.
+    // Without an upload account for this group every run cancelled itself; the pause lifted on its own on 23 Dec 2026,
+    // when IG_USER3 was configured. The cron in .github/workflows/generate-stickman-reel.yml is still commented out.
     pausedUntilAccount: true,
   },
 ];

@@ -214,7 +214,7 @@ An account takes every group unless its `*_FOR` secret says otherwise (`nlm`, `s
 | IG_USER1_ID / IG_USER1_TOKEN | Instagram page | crocodile.explains |
 | IG_USER1_FOR | `nlm` | |
 | IG_USER2_ID / IG_USER2_TOKEN / IG_USER2_FOR | page / `story` | Pauranik Katha (planned) |
-| IG_USER3_ID / IG_USER3_TOKEN / IG_USER3_FOR | page / `stickman` | facts channel (planned) |
+| IG_USER3_ID / IG_USER3_TOKEN / IG_USER3_FOR | page / `stickman` | daily fact challenge (`@daily.facts.challenge`) |
 | IG_USER4_ID / IG_USER4_TOKEN | Instagram page | DailyWizs (`@tellingsomefact`) |
 | IG_USER4_FOR | `fact` | the Meta AI fact video only |
 
