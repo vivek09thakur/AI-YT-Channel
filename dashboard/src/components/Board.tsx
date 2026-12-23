@@ -10,6 +10,7 @@ import { AutoRefresh } from "./AutoRefresh";
 import { ACC_H, ACC_W, GROUP_H, GROUP_W, WF_H, WF_W, nodeTypes, type BoardNode } from "./nodes";
 import { streamColor } from "./stream";
 import { WorkflowModal } from "./WorkflowModal";
+import { Zoom } from "./Zoom";
 
 // Three columns: the workflows, the upload group they post through (the value of an account's *_FOR secret), the accounts.
 // One lane per group, every account drawn once; an account tagged for every group gets its own lane and a line from each group.
@@ -189,6 +190,7 @@ function BoardInner({ overview }: { overview: Overview }) {
       >
         <Background variant={BackgroundVariant.Lines} gap={14} lineWidth={1} />
         <Refit container={box} />
+        <Zoom fit={FIT} />
       </ReactFlow>
 
       <AccountModal key={sel?.kind === "account" ? sel.key : "acc:none"} open={sel?.kind === "account"} account={selectedAccount} overview={overview} onClose={() => setSel(null)} />

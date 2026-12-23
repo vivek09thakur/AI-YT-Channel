@@ -5,5 +5,5 @@ import type { Group, WorkflowId } from "@/lib/model";
 /** The glyph of each stream of videos. Its hue comes from the `stream-<id>` class (globals.css). */
 export const STREAM_ICON: Record<WorkflowId, IconType> = { nlm: FiBookOpen, fact: FiZap, story: FiFeather, mythology: FiSun, stickman: FiUser };
 
-/** The hue of an upload group as a CSS colour, for a line: an edge takes a stroke, not a class. */
-export const streamColor = (group: Group) => `var(--stream-${group})`;
+/** The hue of a stream as a CSS colour, by its workflow or its upload group, for a line or a chart mark: those take a colour, not a class. */
+export const streamColor = (stream: Group | WorkflowId) => `var(--stream-${stream})`;

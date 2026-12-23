@@ -2,6 +2,7 @@ import "server-only";
 import { Agent, fetch as fetchWith } from "undici";
 import { env } from "./env";
 import { METER_FILE, parseMeter, type MeterFile } from "./meter";
+import { notesFile, parseNotes, type NotesFile } from "./notes";
 import { RETRY_FILE, SLOTS_FILE, type RetryNote, type SlotsFile } from "./slots";
 
 const API = "https://api.github.com";
@@ -184,6 +185,11 @@ export async function readRetry(): Promise<RetryNote | null> {
 /** notes/meter.json on the videos branch (the Maintain workflow's monetization meter), or null when absent or unreadable. */
 export async function readMeter(): Promise<MeterFile | null> {
   return parseMeter(await gh<string | null>(`/contents/${METER_FILE}?ref=${env.videosBranch()}`, { raw: true, allow404: true }));
+}
+
+/** notes/<group>.json on the videos branch (what the Maintain workflow learned from a channel's analytics), or null when absent or unreadable. */
+export async function readNotes(group: string): Promise<NotesFile | null> {
+  return parseNotes(await gh<string | null>(`/contents/${notesFile(group)}?ref=${env.videosBranch()}`, { raw: true, allow404: true }));
 }
 
 export type Run = {

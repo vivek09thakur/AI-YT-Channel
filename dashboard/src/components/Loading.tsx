@@ -1,8 +1,26 @@
-export function Loading({ children }: { children: React.ReactNode }) {
+import { Shell, type Section } from "./Shell";
+
+/** The frame with grey shapes where the page will be, shown while GitHub answers. */
+export function Loading({ current, shape = "cards", children }: { current: Section; shape?: "board" | "cards"; children: string }) {
   return (
-    <div className="h-dvh flex flex-col">
-      <div className="h-[52px] border-b border-line bg-inset" />
-      <p className="p-6 text-ink-soft">{children}</p>
-    </div>
+    <Shell current={current}>
+      {shape === "board" ? (
+        <div className="skelpage is-board">
+          <div className="skelboard" role="progressbar" aria-label={children}>
+            {Array.from({ length: 15 }, (_, i) => (
+              <span key={i} className="skel" />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="skelpage">
+          <div className="skelgrid" role="progressbar" aria-label={children}>
+            {Array.from({ length: 6 }, (_, i) => (
+              <span key={i} className="skel" />
+            ))}
+          </div>
+        </div>
+      )}
+    </Shell>
   );
 }

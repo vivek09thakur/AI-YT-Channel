@@ -36,11 +36,11 @@ function apply(theme: Theme) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({ className = "btn btn-quiet btn-icon" }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, current, () => null);
   const next: Theme = theme === "dark" ? "light" : "dark";
   return (
-    <button type="button" className={`btn btn-quiet btn-icon ${className}`.trim()} aria-label={theme ? `Switch to ${next} mode` : "Switch theme"} title={theme ? `Switch to ${next} mode` : undefined} onClick={() => apply(next)}>
+    <button type="button" className={className} aria-label={theme ? `Switch to ${next} mode` : "Switch theme"} title={theme ? `Switch to ${next} mode` : undefined} onClick={() => apply(next)}>
       {theme === "dark" ? <FiSun aria-hidden /> : <FiMoon aria-hidden />}
     </button>
   );

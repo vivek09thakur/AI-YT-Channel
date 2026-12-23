@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Loading } from "@/components/Loading";
 import { Problem } from "@/components/Problem";
-import { TopBar } from "@/components/TopBar";
+import { Shell } from "@/components/Shell";
 import { Wiring } from "@/components/Wiring";
 import { getSession } from "@/lib/auth";
 import { loadWiringLive } from "@/lib/state";
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Wiring" };
 
 export default function Page() {
   return (
-    <Suspense fallback={<Loading>Reading secret names from GitHub</Loading>}>
+    <Suspense fallback={<Loading current="wiring" shape="board">Reading secret names from GitHub</Loading>}>
       <WiringPage />
     </Suspense>
   );
@@ -27,24 +27,22 @@ async function WiringPage() {
     live = await loadWiringLive();
   } catch (e) {
     return (
-      <>
-        <TopBar session={session} current="wiring" />
+      <Shell current="wiring" user={session.user}>
         <Problem error={e} />
-      </>
+      </Shell>
     );
   }
   return (
-    <div className="h-dvh flex flex-col">
-      <TopBar
-        session={session}
-        current="wiring"
-        summary={
-          <>
-            {INPUTS.length} inputs, {WORKFLOW_NODES.length} workflows, {EDGES.length} connections. Click anything to see what it touches.
-          </>
-        }
-      />
+    <Shell
+      current="wiring"
+      user={session.user}
+      summary={
+        <>
+          {INPUTS.length} inputs, {WORKFLOW_NODES.length} workflows, {EDGES.length} connections. Click anything to see what it touches.
+        </>
+      }
+    >
       <Wiring live={live} />
-    </div>
+    </Shell>
   );
 }

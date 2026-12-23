@@ -145,7 +145,7 @@ run-name: ${{ github.event_name == 'push' && 'deploy' || github.event.schedule =
 #   deployment. This job is the only thing that deploys. Needs the VERCEL_TOKEN repo secret (Vercel > Account settings
 #   > Tokens). The project ids in the job's env are not secrets; they are the same values the Vercel CLI writes to
 #   .vercel/project.json when you run `vercel link` in dashboard/. Vercel project settings that must stay as they are:
-#   Root Directory = dashboard, Framework = Next.js, the four environment variables from
+#   Root Directory = dashboard, Framework = Next.js, the six required environment variables from
 #   dashboard/content/docs/dashboard.md (and CRON_SECRET for the schedule).
 #
 # reupload (every hour from 12:02 to 6:02 pm IST, or by hand): gives a Short the Shorts feed never showed one more upload

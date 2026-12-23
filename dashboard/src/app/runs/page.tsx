@@ -4,16 +4,16 @@ import { Suspense } from "react";
 import { Loading } from "@/components/Loading";
 import { Problem } from "@/components/Problem";
 import { Runs } from "@/components/Runs";
-import { TopBar } from "@/components/TopBar";
+import { Shell } from "@/components/Shell";
 import { getSession } from "@/lib/auth";
 import { allActionsUrl } from "@/lib/github";
-import { dailyTotals, loadOverview } from "@/lib/state";
+import { dailyTotals, dayTone, loadOverview } from "@/lib/state";
 
 export const metadata: Metadata = { title: "Runs" };
 
 export default function Page() {
   return (
-    <Suspense fallback={<Loading>Loading runs from GitHub</Loading>}>
+    <Suspense fallback={<Loading current="runs">Loading runs from GitHub</Loading>}>
       <RunsPage />
     </Suspense>
   );
@@ -28,19 +28,17 @@ async function RunsPage() {
     overview = await loadOverview();
   } catch (e) {
     return (
-      <>
-        <TopBar session={session} current="runs" />
+      <Shell current="runs" user={session.user}>
         <Problem error={e} />
-      </>
+      </Shell>
     );
   }
 
   const { posted, target } = dailyTotals(overview.workflows);
 
   return (
-    <div className="h-dvh flex flex-col">
-      <TopBar session={session} current="runs" summary={<>{posted} of {target} videos posted today</>} />
+    <Shell current="runs" user={session.user} heading={false} tone={dayTone(overview.workflows)} summary={<>{posted} of {target} videos posted today</>}>
       <Runs overview={overview} actionsUrl={allActionsUrl()} />
-    </div>
+    </Shell>
   );
 }

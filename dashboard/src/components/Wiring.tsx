@@ -10,6 +10,7 @@ import { CLUSTERS, EDGES, EDGE_WORDS, INPUTS, KIND_WORDS, OTHER_CLUSTER, OUTPUTS
 import { CH_H, CHIP_GAP, CHIP_H, CHIP_W, CL_HEAD, CL_PAD, CL_W, GROUP_H, GROUP_W, KIND_ICON, OUT_H, OUT_W, WF_H, WF_W, streamOfFlow, wiringNodeTypes, type WiringNode } from "./wiringNodes";
 import { STREAM_ICON, streamColor } from "./stream";
 import { useHash } from "./useHash";
+import { Zoom } from "./Zoom";
 
 /** `inputs` opens on the secrets and the workflows that read them (the Secrets page); the default shows the whole map. */
 export type WiringLens = "all" | "inputs";
@@ -485,6 +486,7 @@ function WiringInner({ live, lens = "all" }: { live: WiringLive; lens?: WiringLe
         >
           <Background variant={BackgroundVariant.Lines} gap={14} lineWidth={1} />
           <Refit container={box} ids={lensIds} />
+          <Zoom fit={FIT} />
         </ReactFlow>
 
         {selNode && detail && !details && (

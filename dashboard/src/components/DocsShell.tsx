@@ -1,11 +1,8 @@
 import Link from "next/link";
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { FiGithub } from "react-icons/fi";
-import { getSession } from "@/lib/auth";
 import { docHref, PAGES, type Heading } from "@/lib/docs";
-import { Logo } from "./Logo";
-import { NavMenu } from "./NavMenu";
-import { ThemeToggle } from "./ThemeToggle";
+import { Shell } from "./Shell";
 import { Toc } from "./Toc";
 
 const SCROLL_ID = "doc-scroll";
@@ -13,23 +10,7 @@ const SCROLL_ID = "doc-scroll";
 export function DocsShell({ slug, headings, children }: { slug: string; headings: Heading[]; children: ReactNode }) {
   const repo = process.env.GITHUB_REPO;
   return (
-    <div className="h-dvh flex flex-col">
-      <header className="h-[60px] shrink-0 bg-inset border-b border-line text-[15px]">
-        <div className="h-full flex items-center gap-3 px-5">
-          <Link href="/docs" className="wordmark">
-            <Logo />
-            AI YT Channel
-          </Link>
-          <span className="text-slate">docs</span>
-          <div className="ml-auto flex items-center gap-2">
-            <ThemeToggle />
-            <Suspense fallback={null}>
-              <SessionMenu />
-            </Suspense>
-          </div>
-        </div>
-      </header>
-
+    <Shell current="docs" open heading={false} summary={PAGES.find((p) => p.slug === slug)?.title}>
       <div className="flex-1 min-h-0 flex flex-col md:flex-row">
         <nav className="rail" aria-label="Documentation">
           <ul className="rail-group">
@@ -57,18 +38,6 @@ export function DocsShell({ slug, headings, children }: { slug: string; headings
           <article className="doc">{children}</article>
         </main>
       </div>
-    </div>
+    </Shell>
   );
-}
-
-async function SessionMenu() {
-  const session = await getSession();
-  if (!session) {
-    return (
-      <Link href="/login" className="btn">
-        Sign in
-      </Link>
-    );
-  }
-  return <NavMenu session={session} current="docs" />;
 }

@@ -1,81 +1,47 @@
 import "server-only";
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { SignJWT, jwtVerify } from "jose";
-import { ConfigError, env } from "./env";
+import { env } from "./env";
 
+/** `user` is the Google address that signed in. */
 export type Session = { user: string };
-type User = { user: string; password: string };
 
 export const SESSION_COOKIE = "dash_session";
 export const SESSION_DAYS = 30;
 
-export function parseUsers(raw: string): User[] {
-  const text = raw.trim();
-  if (!text) return [];
-  if (text.startsWith("[")) {
-    let list: Partial<User>[];
-    try {
-      list = JSON.parse(text) as Partial<User>[];
-    } catch {
-      throw new ConfigError("DASHBOARD_USERS is not valid JSON. Fix the value in dashboard/.env.local (or the Vercel project settings).");
-    }
-    if (!Array.isArray(list)) throw new ConfigError("DASHBOARD_USERS must be a JSON list of {user, password} objects.");
-    return list.filter((u) => u.user && u.password).map((u) => ({ user: String(u.user), password: String(u.password) }));
-  }
-  return text
-    .split(/[,\n]/)
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .map((entry) => {
-      const [user, ...rest] = entry.split(":");
-      if (rest.length > 1 && /^(admin|viewer)$/i.test(rest[0])) rest.shift();
-      return { user: user.trim(), password: rest.join(":") };
-    })
-    .filter((u) => u.user && u.password);
+/** GOOGLE_USERS as a list of addresses, lower case. Commas, spaces and new lines all separate them. */
+export function parseEmails(raw: string): string[] {
+  return raw
+    .split(/[\s,;]+/)
+    .map((s) => s.trim().toLowerCase())
+    .filter((s) => /^[^@\s]+@[^@\s]+$/.test(s));
 }
 
-function same(a: string, b: string) {
-  const ha = createHash("sha256").update(a).digest();
-  const hb = createHash("sha256").update(b).digest();
-  return timingSafeEqual(ha, hb);
-}
-
-function findUser(name: string): User | undefined {
-  const wanted = name.trim().toLowerCase();
-  return parseUsers(env.users()).find((u) => u.user.toLowerCase() === wanted);
-}
-
-function fingerprint(password: string) {
-  return createHmac("sha256", env.authSecret()).update(password).digest("hex").slice(0, 16);
-}
-
-export function checkCredentials(user: string, password: string): Session | null {
-  const found = findUser(user);
-  if (!found || !same(found.password, password)) return null;
-  return { user: found.user };
+/** True when the Google address is on the list. */
+export function googleAllowed(email: string): boolean {
+  return parseEmails(env.googleUsers()).includes(email.trim().toLowerCase());
 }
 
 const key = () => new TextEncoder().encode(env.authSecret());
 
-export async function signSession(s: Session): Promise<string> {
-  const found = findUser(s.user);
-  if (!found) throw new Error("Cannot sign a session for a user that is not in DASHBOARD_USERS.");
-  return new SignJWT({ pw: fingerprint(found.password) })
+/** The session of an address Google has just vouched for (app/api/auth/google/callback). */
+export async function signSession(email: string): Promise<string> {
+  if (!googleAllowed(email)) throw new Error("Cannot sign a session for an address that is not in GOOGLE_USERS.");
+  return new SignJWT({ via: "google" })
     .setProtectedHeader({ alg: "HS256" })
-    .setSubject(found.user)
+    .setSubject(email.trim().toLowerCase())
     .setIssuedAt()
     .setExpirationTime(`${SESSION_DAYS}d`)
     .sign(key());
 }
 
+/** The list is asked again on every request, so taking an address off GOOGLE_USERS signs it out at once. A cookie from
+ * the days of names and passwords carries no `via` and is refused. */
 export async function readSession(token: string | undefined): Promise<Session | null> {
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, key());
-    if (!payload.sub) return null;
-    const found = findUser(payload.sub);
-    if (!found || payload.pw !== fingerprint(found.password)) return null;
-    return { user: found.user };
+    if (payload.via !== "google" || !payload.sub) return null;
+    return googleAllowed(payload.sub) ? { user: payload.sub } : null;
   } catch {
     return null;
   }

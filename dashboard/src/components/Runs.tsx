@@ -235,7 +235,7 @@ function WorkflowCard({ wf, overview, headless }: { wf: WorkflowInfo; overview: 
         }${runStats.checks ? `, ${plural(runStats.checks, "check")} with nothing due` : ""}`;
 
   return (
-    <section className="rounded-[10px] border border-line bg-card" aria-labelledby={headless ? undefined : `wf-${wf.id}`} aria-label={headless ? "Today's videos" : undefined}>
+    <section className="rounded-[4px] border border-line bg-card" aria-labelledby={headless ? undefined : `wf-${wf.id}`} aria-label={headless ? "Today's videos" : undefined}>
       {!headless && (
         <header className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 pt-5">
           <h2 id={`wf-${wf.id}`} className="flex items-center gap-2.5 text-[18px]">

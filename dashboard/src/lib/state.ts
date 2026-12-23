@@ -160,6 +160,12 @@ export function dailyTotals(workflows: WorkflowInfo[]): { posted: number; target
   };
 }
 
+/** How the day stands, for the dot before the top bar's summary: something failed or was missed, something is running, or all is well. */
+export function dayTone(workflows: Pick<WorkflowInfo, "state">[]): "ok" | "busy" | "bad" {
+  if (workflows.some((w) => w.state === "failed" || w.state === "missed")) return "bad";
+  return workflows.some((w) => w.state === "running") ? "busy" : "ok";
+}
+
 /** A configured account known to receive this workflow's videos: on a platform it posts to and tagged for the group, or
  * not tagged at all (= every group but the opt-in ones). An account whose `*_FOR` is set but not recorded in
  * DASHBOARD_ACCOUNTS does not count: it may belong to another group, and a paused workflow must not start on a guess. */

@@ -110,7 +110,8 @@ export const INPUTS: InputDef[] = [
   { id: "env:GITHUB_TOKEN", name: "GITHUB_TOKEN", type: "variable", cluster: "Dashboard env (Vercel)", what: "Fine-grained token: Actions read and write, Secrets / Variables / Contents / Issues read", env: true },
   { id: "env:GITHUB_REPO", name: "GITHUB_REPO", type: "variable", cluster: "Dashboard env (Vercel)", what: "owner/name of this repo", env: true },
   { id: "env:AUTH_SECRET", name: "AUTH_SECRET", type: "variable", cluster: "Dashboard env (Vercel)", what: "Signs the login cookie", env: true },
-  { id: "env:DASHBOARD_USERS", name: "DASHBOARD_USERS", type: "variable", cluster: "Dashboard env (Vercel)", what: "Who can sign in, name:password pairs", env: true },
+  { id: "env:GOOGLE_CLIENT", name: "GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET", type: "variable", cluster: "Dashboard env (Vercel)", what: "The Google OAuth client the sign-in page sends people to", env: true, link: "https://console.cloud.google.com/apis/credentials" },
+  { id: "env:GOOGLE_USERS", name: "GOOGLE_USERS", type: "variable", cluster: "Dashboard env (Vercel)", what: "Who can sign in: the Google addresses, separated by commas", env: true },
   { id: "env:CRON_SECRET", name: "CRON_SECRET", type: "variable", cluster: "Dashboard env (Vercel)", what: "What Vercel's scheduler sends to /api/trigger every 15 min", env: true },
   { id: "DASHBOARD_ACCOUNTS", name: "DASHBOARD_ACCOUNTS", type: "variable", cluster: "Dashboard env (Vercel)", what: "Repo variable: account names and groups for the Board", optional: true },
 ];
@@ -183,7 +184,7 @@ export const EDGES: WiringEdge[] = [
   ...fan(["META_APP"], ["wf:extend", "wf:watch"], "reads", "debug_token with the app token: exact dates, and no swap from a short-lived login"),
   { from: "wf:extend", to: "out:ig-ledger", kind: "writes" },
   { from: "out:ig-ledger", to: "wf:watch", kind: "feedback", note: "exact expiry per Instagram token instead of the 60-day estimate; same run, the extend job writes it first" },
-  ...fan(["env:GITHUB_TOKEN", "env:GITHUB_REPO", "env:AUTH_SECRET", "env:DASHBOARD_USERS", "env:CRON_SECRET", "DASHBOARD_ACCOUNTS"], ["wf:dashboard"], "reads"),
+  ...fan(["env:GITHUB_TOKEN", "env:GITHUB_REPO", "env:AUTH_SECRET", "env:GOOGLE_CLIENT", "env:GOOGLE_USERS", "env:CRON_SECRET", "DASHBOARD_ACCOUNTS"], ["wf:dashboard"], "reads"),
 
   ...fan(GENERATORS, ["wf:upload"], "calls", "after publishing"),
   ...fan(GENERATORS, ["wf:failure"], "calls", "last job, success or failure"),

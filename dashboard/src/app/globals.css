@@ -1,15 +1,27 @@
 @import "tailwindcss";
 @import "@xyflow/react/dist/style.css";
 
-/* Light mode borrows from vish.me (lavender paper, lime highlighter, violet links); dark mode is the original neutral near-black. */
+/* Light mode borrows from vish.me (lavender paper, lime highlighter, violet links). Dark mode is the look this
+   dashboard shares with GWUA's: the same near-black ground, navy tiles and bright marks. */
 @theme inline {
   --color-paper: light-dark(#eef0f5, #0e1013);
   --color-inset: light-dark(#f6f7fb, #0e1013);
   --color-sunken: light-dark(#e3e7f0, #13161a);
   --color-board: light-dark(#e7eaf2, #0b0d10);
-  --color-grid: light-dark(rgba(21, 28, 41, 0.06), rgba(232, 234, 237, 0.045));
+  --color-grid: light-dark(rgba(21, 28, 41, 0.06), rgba(232, 234, 237, 0.05));
   --color-card: light-dark(#ffffff, #171a1f);
   --color-card-hover: light-dark(#f8f9fc, #1c2026);
+  /* What a link in the sidebar or in a rail turns to under the pointer, and when it is the page on screen. */
+  --color-hover: light-dark(#e3e7f0, #1c2026);
+  /* The tiles of the board and of the wiring map. */
+  --color-tile: light-dark(#ffffff, #111823);
+  --color-tile-line: light-dark(#d3d9e6, #22304a);
+  --color-tile-hover: light-dark(#f8f9fc, #152032);
+  --color-tile-hover-line: light-dark(#6a7590, #4d7cff);
+  /* A line between two tiles that carries no stream's hue. */
+  --color-wire: light-dark(#98aad0, #2c4263);
+  /* The ruled lines behind a chart. */
+  --color-rule: light-dark(#d3d9e6, #3a424e);
   --color-ink: light-dark(#151c29, #e8eaed);
   --color-ink-soft: light-dark(#3f4a66, #b4bac3);
   --color-slate: light-dark(#6a7590, #8b949e);
@@ -24,21 +36,14 @@
   --color-leaf: light-dark(#4f7d0c, #3fb950);
   --color-leaf-emphasis: light-dark(#41690a, #56d364);
   --color-leaf-tint: light-dark(rgba(198, 242, 110, 0.3), #122117);
-  --color-sindoor: light-dark(#c9372c, #f0665c);
-  --color-sindoor-emphasis: light-dark(#a52c23, #ff7b72);
-  --color-sindoor-tint: light-dark(#fbeceb, #2a1614);
-  --color-amber: light-dark(#9a6700, #d29922);
+  --color-sindoor: light-dark(#c9372c, #ff7a4d);
+  --color-sindoor-emphasis: light-dark(#a52c23, #ff936e);
+  --color-sindoor-tint: light-dark(#fbeceb, #2a1710);
+  --color-amber: light-dark(#9a6700, #e3b341);
   --color-amber-emphasis: light-dark(#7a5200, #e3b341);
   --color-amber-tint: light-dark(#fbf4e3, #261d0b);
   --color-sky: light-dark(#0969da, #58a6ff);
   --color-sky-tint: light-dark(#e3effc, #142033);
-  /* One hue per stream of videos: the logo's peacock, rani pink, saffron and turmeric, plus indigo. None of them is
-     the red, green or blue that says failed, done or running. */
-  --color-mor: light-dark(#0b8a93, #2fd0c8);
-  --color-rani: light-dark(#c9258f, #f57bcf);
-  --color-kesari: light-dark(#e2660a, #ff9d42);
-  --color-neel: light-dark(#4a50e0, #9197ff);
-  --color-haldi: light-dark(#b98a00, #f4c430);
   --color-focus: light-dark(#6f3ff5, #e8eaed);
   --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
   --font-mono: var(--font-roboto-mono), "Roboto Mono", ui-monospace, monospace;
@@ -48,11 +53,21 @@
 
 :root {
   color-scheme: light dark;
-  --stream-nlm: var(--color-mor);
-  --stream-fact: var(--color-rani);
-  --stream-story: var(--color-kesari);
-  --stream-mythology: var(--color-neel);
-  --stream-stickman: var(--color-haldi);
+  /* One hue per stream of videos. In dark mode they are the bright marks of GWUA's board: cyan, lime, amber, violet
+     and blue. None of them is the red or the green that says failed or done, and running is drawn as a ring. */
+  --stream-nlm: light-dark(#0b8a93, #22d8f5);
+  --stream-fact: light-dark(#c9258f, #a6f04f);
+  --stream-story: light-dark(#e2660a, #ffb224);
+  --stream-mythology: light-dark(#4a50e0, #8f7bff);
+  --stream-stickman: light-dark(#b98a00, #4d7cff);
+  /* The bright marks of the charts, by hue. */
+  --c-cyan: light-dark(#0b8a93, #22d8f5);
+  --c-lime: light-dark(#4f7d0c, #a6f04f);
+  --c-amber: light-dark(#b98a00, #ffb224);
+  --c-violet: light-dark(#4a50e0, #8f7bff);
+  --c-coral: light-dark(#c9372c, #ff6a3d);
+  --c-slate: light-dark(#6a7590, #6b7f9e);
+  --c-blue: light-dark(#0969da, #4d7cff);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -64,6 +79,14 @@
 html,
 body {
   height: 100%;
+}
+
+/* Scrolling still works with the wheel, touch and keys; only the bars are hidden. */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -96,54 +119,257 @@ a {
   border-radius: 4px;
 }
 
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--color-ink);
-  text-decoration: none;
-  white-space: nowrap;
+/* The frame, the same as GWUA's: the pages down the left as icons under the logo, always there, and a slim bar on top
+   for the page name and one line about the day. */
+.shell {
+  flex: 1;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  grid-template-rows: 60px minmax(0, 1fr);
 }
-
+.sidebar {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  padding: 12px 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-line);
+  background: var(--color-inset);
+}
+.grow {
+  flex: 1;
+}
+.wordmark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 36px;
+  margin: 0 0 12px;
+}
 .logo {
   display: block;
   flex: none;
 }
-.logo-eye {
-  transform-box: fill-box;
-  transform-origin: center;
+.logo img {
+  display: block;
 }
-.wordmark:hover .logo-eye {
-  animation: logo-blink 0.36s ease-in-out;
+.nav-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-ink-soft);
+  font-size: 18px;
+  cursor: pointer;
 }
-.logo-blinks .logo-eye {
-  animation: logo-blinks 7s ease-in-out 1.5s infinite;
+.nav-icon:hover,
+.nav-icon[aria-current="page"] {
+  color: var(--color-ink);
+  background: var(--color-hover);
 }
-@keyframes logo-blink {
-  50% {
-    transform: scaleY(0.12);
+.topbar {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-inset);
+}
+.topbar-name {
+  font-size: 15px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.sum {
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-left: 16px;
+  border-left: 1px solid var(--color-line);
+  font-size: 15px;
+  color: var(--color-slate);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The dot says how the day stands; the words stay as they are, since they count videos and are not the fault itself. */
+.sum-ok::before,
+.sum-busy::before,
+.sum-bad::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--color-leaf);
+  vertical-align: 1px;
+}
+.sum-busy::before {
+  background: var(--color-sky);
+}
+.sum-bad::before {
+  background: var(--color-sindoor);
+}
+.body {
+  grid-column: 2;
+  min-height: 0;
+  display: flex;
+}
+.body > * {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  /* The sidebar stays at the side and the bar stays on top; both only get a little slimmer. */
+  .shell {
+    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-rows: 52px minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 8px 0;
+  }
+  .topbar {
+    padding: 0 12px;
+    gap: 12px;
+  }
+  .sum {
+    padding-left: 12px;
+    font-size: 13px;
   }
 }
-@keyframes logo-blinks {
-  0%,
-  91%,
-  95%,
-  100% {
-    transform: scaleY(1);
+
+/* Grey shapes where the page will be, while GitHub answers. */
+.skel {
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--color-card) 25%, var(--color-hover) 37%, var(--color-card) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 50%;
   }
-  93%,
-  97% {
-    transform: scaleY(0.12);
+  to {
+    background-position: 0 50%;
+  }
+}
+.skelpage {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 20px;
+}
+.skelpage.is-board {
+  padding: 0;
+  background: var(--color-board);
+}
+.skelgrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+}
+.skelgrid .skel {
+  height: 150px;
+  grid-column: span 4;
+}
+.skelboard {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 272px);
+  gap: 16px 96px;
+  align-content: center;
+  justify-content: center;
+}
+.skelboard .skel {
+  height: 80px;
+  border-radius: 10px;
+}
+@media (max-width: 1100px) {
+  .skelgrid .skel {
+    grid-column: span 6;
+  }
+  .skelboard {
+    grid-template-columns: minmax(0, 272px);
+  }
+}
+@media (max-width: 639px) {
+  .skelpage {
+    padding: 10px;
+  }
+  .skelgrid .skel {
+    grid-column: 1 / -1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo-eye {
-    animation: none !important;
+  .skel {
+    animation: none;
   }
+}
+
+/* The sign-in page: the name on a bar, then the logo, one sentence and the way in. */
+.gate {
+  flex: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 60px minmax(0, 1fr);
+}
+.gate > header {
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 20px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-inset);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.gate > main {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.gate-box {
+  width: 100%;
+  max-width: 380px;
+}
+/* The drawing leaves room around the cat to hop into, so it is pulled left to stand in line with the words. */
+.gate-box .logo {
+  margin: 0 0 16px -8px;
+}
+.gate-box h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.gate-lead {
+  color: var(--color-ink-soft);
+  margin-bottom: 24px;
+  font-size: 14.5px;
+}
+.gate-go {
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14.5px;
+}
+.field-error {
+  margin-top: 16px;
+  color: var(--color-sindoor);
+  font-size: 14px;
 }
 
 .field {
@@ -308,7 +534,7 @@ a {
 .notice {
   border: 1px solid color-mix(in srgb, var(--color-amber) 30%, transparent);
   background: color-mix(in srgb, var(--color-amber) 7%, transparent);
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 /* The monetization meter: one thin bar per Partner Program tier, filled to the share of the way there. */
@@ -622,55 +848,6 @@ dialog.sheet[open] {
   }
 }
 
-.menu {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 20;
-  min-width: 220px;
-  padding: 6px;
-  border: 1px solid var(--color-line);
-  border-radius: 10px;
-  background: var(--color-paper);
-  box-shadow: var(--shadow-overlay);
-}
-.menu-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 6px;
-  font-size: 15px;
-  color: var(--color-ink);
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  background: none;
-  border: 0;
-}
-.menu-item:hover {
-  background: var(--color-sunken);
-}
-.menu-item[aria-current="page"] {
-  color: var(--color-ink);
-  background: var(--color-sunken);
-}
-.menu-item:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
-}
-.menu-rule {
-  height: 1px;
-  margin: 6px 4px;
-  background: var(--color-line-soft);
-}
-.menu-note {
-  padding: 4px 12px 6px;
-  font-size: 13px;
-  color: var(--color-ink-soft);
-}
-
 .rail {
   display: flex;
   flex-shrink: 0;
@@ -717,11 +894,11 @@ dialog.sheet[open] {
 }
 .rail-item:hover {
   color: var(--color-ink);
-  background: var(--color-sunken);
+  background: var(--color-hover);
 }
 .rail-item[aria-current="true"] {
   color: var(--color-ink);
-  background: var(--color-sunken);
+  background: var(--color-hover);
 }
 .rail-item:focus-visible {
   outline: 2px solid var(--color-focus);
@@ -808,7 +985,7 @@ dialog.sheet[open] {
 .react-flow {
   --xy-background-color: var(--color-board);
   --xy-background-pattern-color: var(--color-grid);
-  --xy-edge-stroke: var(--color-edge);
+  --xy-edge-stroke: var(--color-wire);
   --xy-edge-stroke-width: 1.25;
   --xy-attribution-background-color: transparent;
 }
@@ -835,14 +1012,39 @@ dialog.sheet[open] {
 
 .tile {
   border-radius: var(--radius-tile);
-  border: 1px solid var(--color-line);
-  background: var(--color-card);
+  border: 1px solid var(--color-tile-line);
+  background: var(--color-tile);
   color: var(--color-ink);
   text-align: left;
 }
 .react-flow__node:hover .tile {
-  background: var(--color-card-hover);
-  border-color: var(--color-slate);
+  background: var(--color-tile-hover);
+  border-color: var(--color-tile-hover-line);
+}
+/* The board's zoom buttons, in its bottom corner. */
+.zoom {
+  position: absolute;
+  right: 16px;
+  bottom: 28px;
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-card);
+}
+.zoom .btn-icon {
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 16px;
+}
+/* On the wiring map the details panel opens on the right, so the buttons sit on the left. */
+.wire-canvas .zoom {
+  right: auto;
+  left: 16px;
 }
 /*
  * A stream of videos (nlm, fact, story, mythology, stickman) keeps one hue all the way: the socket at the head of its
@@ -865,12 +1067,12 @@ dialog.sheet[open] {
   --stream: var(--stream-stickman);
 }
 .tile-stream {
-  border-color: color-mix(in srgb, var(--stream) 42%, var(--color-line));
-  background: color-mix(in srgb, var(--stream) 6%, var(--color-card));
+  border-color: color-mix(in srgb, var(--stream) 45%, transparent);
+  background: color-mix(in srgb, var(--stream) 7%, var(--color-tile));
 }
 .react-flow__node:hover .tile-stream {
   border-color: var(--stream);
-  background: color-mix(in srgb, var(--stream) 11%, var(--color-card));
+  background: color-mix(in srgb, var(--stream) 13%, var(--color-tile));
 }
 .tile-workflow,
 .tile-account {
@@ -1004,7 +1206,7 @@ dialog.sheet[open] {
   height: 28px;
   border-radius: 14px;
   border: 1.5px solid var(--stream, var(--color-line));
-  background: color-mix(in srgb, var(--stream, var(--color-slate)) 18%, var(--color-card));
+  background: color-mix(in srgb, var(--stream, var(--color-slate)) 18%, var(--color-tile));
   color: color-mix(in srgb, var(--stream, var(--color-slate)) 55%, var(--color-ink));
   font-size: 12px;
   cursor: default;
@@ -1019,7 +1221,7 @@ dialog.sheet[open] {
   cursor: pointer;
 }
 .wire-canvas .react-flow__node:hover > .group-pill {
-  background: color-mix(in srgb, var(--stream, var(--color-slate)) 30%, var(--color-card));
+  background: color-mix(in srgb, var(--stream, var(--color-slate)) 30%, var(--color-tile));
 }
 .react-flow__node-lane,
 .react-flow__node-junction,
@@ -1116,10 +1318,10 @@ dialog.sheet[open] {
   background: var(--color-sunken);
 }
 .wire-out.tile-stream {
-  background: color-mix(in srgb, var(--stream) 10%, var(--color-card));
+  background: color-mix(in srgb, var(--stream) 10%, var(--color-tile));
 }
 .react-flow__node:hover .wire-out.tile-stream {
-  background: color-mix(in srgb, var(--stream) 16%, var(--color-card));
+  background: color-mix(in srgb, var(--stream) 16%, var(--color-tile));
 }
 /* A stream's mark where there is no room for a socket: on its files, in a legend, next to its name in a list. */
 .stream-mark {
@@ -1143,7 +1345,7 @@ dialog.sheet[open] {
   width: 100%;
   height: 100%;
   border-radius: var(--radius-tile);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-tile-line);
   background: var(--color-inset);
   color: var(--color-ink);
   transition: opacity 160ms ease;
@@ -1159,7 +1361,7 @@ dialog.sheet[open] {
   white-space: nowrap;
 }
 .react-flow__node:hover > .wire-cluster {
-  border-color: var(--color-slate);
+  border-color: var(--color-tile-hover-line);
 }
 .wire-chip {
   display: flex;
@@ -1170,8 +1372,8 @@ dialog.sheet[open] {
   height: 100%;
   padding: 4px 8px;
   border-radius: 6px;
-  border: 1px solid var(--color-line-soft);
-  background: var(--color-card);
+  border: 1px solid var(--color-tile-line);
+  background: var(--color-tile);
   color: var(--color-ink);
   text-align: left;
   line-height: 14px;
@@ -1182,8 +1384,8 @@ dialog.sheet[open] {
   line-height: 12px;
 }
 .react-flow__node:hover > .wire-chip {
-  border-color: var(--color-slate);
-  background: var(--color-card-hover);
+  border-color: var(--color-tile-hover-line);
+  background: var(--color-tile-hover);
 }
 .react-flow__node.is-dim {
   opacity: 0.18;
@@ -1316,6 +1518,472 @@ dialog.sheet[open] {
   .wire-chip,
   .wire-cluster {
     transition: none;
+  }
+}
+
+/* Insights: cards that take the height they need and arrange themselves in columns, as on GWUA. */
+.insights {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+}
+.cards {
+  columns: 3 340px;
+  column-gap: 16px;
+}
+/* A channel's name across all the columns, with what its notes say in one sentence; its cards follow. */
+.cards-head {
+  column-span: all;
+  margin: 12px 0 16px;
+}
+.cards-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+.cards-head p {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-ink-soft);
+}
+.card {
+  break-inside: avoid;
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 20px 24px 24px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-card);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 28px;
+  margin-bottom: 16px;
+}
+.card-head h2,
+.card-head h3 {
+  flex: 1;
+  min-width: 0;
+  font-size: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The one thing to take from the chart, in words, at the head of its card. */
+.take {
+  flex: none;
+  max-width: 55%;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-slate);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.take b {
+  font-weight: 400;
+  color: var(--color-ink);
+}
+.card-foot {
+  margin-top: 14px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-ink-soft);
+}
+.empty {
+  display: grid;
+  gap: 4px;
+  padding: 18px;
+  border: 1px dashed var(--color-edge);
+  border-radius: 4px;
+}
+.empty-hint {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-ink-soft);
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-ink-soft);
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.key i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.words .chip {
+  white-space: normal;
+  border-color: color-mix(in srgb, var(--c) 45%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  color: var(--color-ink);
+  border-radius: 12px;
+}
+/* A mark that shows its numbers under the pointer. */
+[data-tip] {
+  cursor: crosshair;
+}
+.tip {
+  position: fixed;
+  z-index: 50;
+  max-width: 260px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-edge);
+  border-radius: 4px;
+  background: var(--color-board);
+  color: var(--color-ink);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: pre-line;
+  pointer-events: none;
+  box-shadow: var(--shadow-overlay);
+  font-variant-numeric: tabular-nums;
+}
+.tip-up {
+  transform: translateY(-100%);
+}
+
+/* One fact as the headline, then a bar split by share with a count under each part. */
+.figure {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.figure b {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.figure span {
+  font-size: 13px;
+  color: var(--color-slate);
+}
+.sharebar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.sharebar i {
+  flex: var(--n) 0 0;
+  min-width: 3px;
+  background: var(--c);
+  transform-origin: left;
+  animation: grow 0.7s cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.sharekey {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.sharekey li {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.sharekey i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.sharekey b {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.sharekey span {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-slate);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Line charts: a ruled plot, scale numbers down the left, labels along the bottom. */
+.lc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 10px;
+}
+.lc-y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 150px;
+  margin: -7px 0;
+  text-align: right;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--color-slate);
+  font-variant-numeric: tabular-nums;
+}
+.lc-plot {
+  position: relative;
+  height: 150px;
+  margin: 0 8px;
+}
+.lc-h {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  border-top: 1px solid var(--color-rule);
+}
+.lc-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--color-rule);
+}
+.lc-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lc-line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.lc-area {
+  fill: var(--c);
+  opacity: 0.12;
+}
+.lc-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: 0 0 -3.5px -3.5px;
+  border: 1.5px solid var(--c);
+  border-radius: 50%;
+  background: var(--color-card);
+  pointer-events: none;
+}
+.lc-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+.lc-hit:hover {
+  background: color-mix(in srgb, var(--color-ink) 5%, transparent);
+}
+.lc-mark {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  border-top: 1px dashed var(--color-slate);
+}
+.lc-x {
+  grid-column: 2;
+  position: relative;
+  height: 18px;
+  margin: 8px 8px 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-slate);
+}
+.lc-x.two {
+  height: 34px;
+}
+.lc-x span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+.lc-x b {
+  display: block;
+  font-weight: 400;
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dot plots: tick rules behind, two marks and the gap between them. */
+.dp-row {
+  display: grid;
+  grid-template-columns: minmax(88px, 42%) minmax(0, 1fr) minmax(56px, auto);
+  gap: 12px;
+  align-items: center;
+  height: 30px;
+}
+.dp-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.dp-track {
+  position: relative;
+  height: 100%;
+  margin: 0 6px;
+}
+.dp-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--color-rule);
+}
+.dp-gap {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--color-slate);
+  opacity: 0.7;
+}
+.dp-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 2px var(--color-card);
+}
+.dp-note {
+  text-align: right;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.dp-axis {
+  height: 18px;
+}
+.dp-axis em {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--color-slate);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bars on one scale, with the number at the end of each. */
+.rows {
+  display: grid;
+  gap: 8px;
+}
+.rows li {
+  display: grid;
+  grid-template-columns: minmax(88px, 36%) minmax(0, 1fr) minmax(76px, auto);
+  gap: 10px;
+  align-items: center;
+}
+.rows-track {
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-sunken);
+  overflow: hidden;
+}
+.rows-track i {
+  display: block;
+  height: 100%;
+  width: calc(var(--n) * 1%);
+  min-width: 2px;
+  border-radius: 999px;
+  background: var(--c);
+  transform-origin: left;
+  animation: grow 0.7s cubic-bezier(0.2, 0, 0, 1) both;
+}
+.rows-val {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.rows-val small {
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--color-slate);
+}
+/* The most watched videos: the title and its views on a line, a thin bar under them. */
+.toplist {
+  display: grid;
+  gap: 12px;
+}
+.toplist li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 12px;
+  align-items: baseline;
+}
+.toplist b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.toplist-bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-sunken);
+  overflow: hidden;
+}
+.toplist-bar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--n) * 1%);
+  min-width: 2px;
+  border-radius: 999px;
+  background: var(--c);
+  transform-origin: left;
+  animation: grow 0.7s cubic-bezier(0.2, 0, 0, 1) both;
+}
+@media (max-width: 639px) {
+  .insights {
+    padding: 10px;
+  }
+  .card {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sharebar i,
+  .rows-track i,
+  .toplist-bar i {
+    animation: none;
   }
 }
 

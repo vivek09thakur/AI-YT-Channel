@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Loading } from "@/components/Loading";
 import { Problem } from "@/components/Problem";
-import { TopBar } from "@/components/TopBar";
+import { Shell } from "@/components/Shell";
 import { Wiring } from "@/components/Wiring";
 import { getSession } from "@/lib/auth";
 import { loadWiringLive } from "@/lib/state";
@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Secrets" };
 
 export default function Page() {
   return (
-    <Suspense fallback={<Loading>Reading secret names from GitHub</Loading>}>
+    <Suspense fallback={<Loading current="secrets" shape="board">Reading secret names from GitHub</Loading>}>
       <SecretsPage />
     </Suspense>
   );
@@ -29,10 +29,9 @@ async function SecretsPage() {
     live = await loadWiringLive();
   } catch (e) {
     return (
-      <>
-        <TopBar session={session} current="secrets" />
+      <Shell current="secrets" user={session.user}>
         <Problem error={e} />
-      </>
+      </Shell>
     );
   }
   const tally = inputTally(
@@ -41,17 +40,17 @@ async function SecretsPage() {
   );
   const accounts = live.accounts.length;
   return (
-    <div className="h-dvh flex flex-col">
-      <TopBar
-        session={session}
-        current="secrets"
-        summary={
-          <>
-            {tally.set} of {tally.total} inputs set{tally.missing ? `, ${tally.missing} missing` : ""}, {accounts} upload account{accounts === 1 ? "" : "s"}. Click a chip to see what reads it and when it last changed.
-          </>
-        }
-      />
+    <Shell
+      current="secrets"
+      user={session.user}
+      tone={tally.missing ? "bad" : "ok"}
+      summary={
+        <>
+          {tally.set} of {tally.total} inputs set{tally.missing ? `, ${tally.missing} missing` : ""}, {accounts} upload account{accounts === 1 ? "" : "s"}. Click a chip to see what reads it and when it last changed.
+        </>
+      }
+    >
       <Wiring live={live} lens="inputs" />
-    </div>
+    </Shell>
   );
 }
