@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-23 | **Why Jagannath Has No Arms and No Legs** | Why Jagannath Has No Arms and No Legs | 1:03 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-jagannath-has-no-arms-and-no-legs-54/shorts.mp4) (8 MB) | [#54](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51224573011) |
 | 2026-12-22 | **Why Sage Bhrigu Kicked Lord Vishnu** | Why Sage Bhrigu Kicked Lord Vishnu | 0:56 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-sage-bhrigu-kicked-lord-vishnu-47/shorts.mp4) (6 MB) | [#47](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50968817288) |
 | 2026-12-22 | **Ashwatthama Walks the Earth With Bleeding Sores** | Ashwatthama Walks the Earth With Bleeding Sores | 0:58 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/ashwatthama-walks-the-earth-with-bleedin-46/shorts.mp4) (6 MB) | [#46](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50964396920) |
 | 2026-12-21 | **Why Bhishma Refused to Die on the Battlefield** | Why Bhishma Refused to Die on the Battlefield | 0:34 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-bhishma-refused-to-die-on-the-battle-35/shorts.mp4) (4 MB) | [#35](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50725529250) |
