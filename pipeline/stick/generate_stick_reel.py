@@ -31,6 +31,10 @@ OBJ_BOX = 400  # every object is drawn in a 400 x 400 box; <Obj w> scales it
 OBJ_W, OBJ_W_MIN = 260, 220  # <Obj w> when a scene leaves it out; every object is shown at least once this wide
 GROUND = 620  # y of the ground line in the 540 x 960 design space (kit.tsx)
 PROP_TAGS = ('Obj', 'Planet', 'Earth', 'Moon', 'Clock', 'Countdown', 'Sun', 'Stamp', 'Big', 'Heart', 'Check', 'QMark', 'Exclaim', 'Bars')
+# how much of the smaller of two props the other may cover before they count as drawn on top of each other: words (a
+# stamp, a headline) hardly any, two pictures a little, a small badge (a tick, a question mark) may sit on a corner
+WORD_TAGS, BADGE_TAGS = ('Stamp', 'Big'), ('Check', 'QMark', 'Exclaim', 'Heart')
+SHARE = {'word': 0.15, 'picture': 0.3, 'badge': 0.6}
 SVG_SHAPES = {'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'path', 'line'}
 SVG_BAD = {'script', 'style', 'image', 'foreignObject', 'animate', 'animateTransform', 'animateMotion', 'set', 'text', 'filter', 'use', 'a'}
 DRAW_SYSTEM = f'''You draw ONE object as a flat cartoon illustration in SVG, for a stickman fact reel. Return the SVG only: no markdown fences, no explanation.
@@ -40,6 +44,8 @@ Rules:
 - Draw the thing itself so that it is recognised at a glance, built from 6 to 14 layered shapes (circle, ellipse, rect with rx,
   polygon, path, line): the silhouette first, then the parts that make it what it is (ears, a nose, leaves, windows, wheels),
   then one to three small highlight or shadow shapes. Never a box with a word in it, never an abstract symbol.
+- Show it from the side it is known by: an animal, a vehicle or a tool from the side with its whole body (head, legs or
+  wheels, tail), a face, a building or a bottle from the front. Proportions as in a children's picture book.
 - Doodle look, so it matches the reel: every main shape has stroke="#141414" stroke-width="6" stroke-linejoin="round"
   stroke-linecap="round" and a flat fill. Real things keep their real colours (a koala is grey, a leaf green, the Sun yellow,
   blood red, water blue). At most one linearGradient or radialGradient (inside <defs>).
@@ -219,17 +225,19 @@ def check_data(src, narr):
     return errs
 
 
-def elements(body, names):
-    """(tag, attribute text) of every JSX element in `body` whose tag is in `names`. Braces are followed, so the `>` of
-    an expression such as {t > 12 ? 'a' : 'b'} does not end the tag."""
-    out = []
+def tags(body, names):
+    """(start, tag, attribute text) of every JSX element in `body` whose tag is in `names`. Braces are followed, so the
+    `>` of an expression such as {t > 12 ? 'a' : 'b'} does not end the tag."""
     for m in re.finditer(r'<(' + '|'.join(names) + r')\b', body):
         depth, i = 0, m.end()
         while i < len(body) and not (body[i] == '>' and depth == 0):
             depth += (body[i] == '{') - (body[i] == '}')
             i += 1
-        out.append((m.group(1), body[m.end():i]))
-    return out
+        yield m.start(), m.group(1), body[m.end():i]
+
+
+def elements(body, names):
+    return [(tag, attrs) for _, tag, attrs in tags(body, names)]
 
 
 def lit(attrs, name, default=None):
@@ -311,6 +319,45 @@ def check_layout(c, body):
     return errs
 
 
+def placed(body):
+    """(label, x, y, half width, half height, kind) of every prop that stands at plain numbers and is on screen for the
+    whole scene. One inside `cond && <X/>` or a ternary takes turns with another and is left out."""
+    out = []
+    for start, tag, attrs in tags(body, PROP_TAGS):
+        box = prop_box(tag, attrs)
+        if not box or re.search(r'(&&|\?|:)\s*\(?\s*$', body[max(0, start - 40):start]):
+            continue
+        name = re.search(r'\b(?:name|text)=(["\'])(.*?)\1', attrs)
+        kind = 'word' if tag in WORD_TAGS else 'badge' if tag in BADGE_TAGS else 'picture'
+        out.append((f'<{tag}' + (f' "{name.group(2)}"' if name else '') + '>', *box, kind))
+    return out
+
+
+def check_overlaps(c, body):
+    """Two props drawn on top of each other: the real reels of 24 Dec 2026 had a stamp across the picture it named and
+    a lightning bolt on the Sun. Compared pair by pair: what each prop covers, where both stand at plain numbers."""
+    errs, props = [], placed(body)
+    for i, a in enumerate(props):
+        for b in props[i + 1:]:
+            w = min(a[1] + a[3], b[1] + b[3]) - max(a[1] - a[3], b[1] - b[3])
+            h = min(a[2] + a[4], b[2] + b[4]) - max(a[2] - a[4], b[2] - b[4])
+            kind = 'badge' if 'badge' in (a[5], b[5]) else 'word' if 'word' in (a[5], b[5]) else 'picture'
+            if w <= 0 or h <= 0 or w * h < SHARE[kind] * 4 * min(a[3] * a[4], b[3] * b[4]):
+                continue
+            # the one to move: the words when one of the two is words, else the one written later (it is drawn on top)
+            top, under = (a, b) if a[5] == 'word' and b[5] != 'word' else (b, a)
+            (_, _, _, tw, th, _), (_, ux, uy, uw, uh, _) = top, under
+            where = [s for ok, s in ((uy - uh - 2 * th - 12 >= 118, f'above it (y <= {uy - uh - th - 12:.0f})'),
+                                     (ux + uw + 2 * tw + 12 <= 532, f'right of it (x >= {ux + uw + tw + 12:.0f})'),
+                                     (ux - uw - 2 * tw - 12 >= 8, f'left of it (x <= {ux - uw - tw - 12:.0f})'),
+                                     (uy + uh + 2 * th + 12 <= 600, f'below it (y >= {uy + uh + th + 12:.0f})')) if ok]
+            errs.append(f'scenes.tsx: {c} draws {top[0]} at ({top[1]:.0f}, {top[2]:.0f}) on top of {under[0]} at ({under[1]:.0f}, {under[2]:.0f}). '
+                        'Every prop has a place of its own: '
+                        + (f'move {top[0]} ' + ' or '.join(where) if where else 'make one of them smaller')
+                        + ', or show them one after the other. Words belong in the headline strip (y 150-215) or beside the picture, never across it')
+    return errs
+
+
 def answer_start(narr):
     """The second at which the answer is spoken, None when the narration is not in the picker's shape. Paragraphs are
     the intro questions (two; reels written before 24 Dec 2026 and scripts given by hand may have one) and then the
@@ -331,7 +378,9 @@ def code_only(src):
     return re.sub(r'//[^\n]*', '', re.sub(r'/\*.*?\*/', '', src, flags=re.S))
 
 
-def check_scenes(src, narr):
+def check_scenes(src, narr, strict=True):
+    """`strict` off (the writer's last attempt): props on top of each other are let through, an overlap is better than
+    no reel. Everything else is always held."""
     errs = []
     total = narr['duration']
     hosted = 0
@@ -378,7 +427,7 @@ def check_scenes(src, narr):
                         'the whole intro (<Stick> where the <Walker> of the first scene came to rest)')
         if re.search(r'<(div|span|p|h\d|img)\b', body):
             errs.append(f'scenes.tsx: {c} uses HTML elements inside Stage; only SVG elements render there')
-        errs += check_layout(c, body)
+        errs += check_layout(c, body) + (check_overlaps(c, body) if strict else [])
     # optional [pause N] in a hand-written script: the line after the silence must start a new scene
     for ps, pe in pauses:
         if not any(abs(s - pe) < 0.3 for s, _, _ in scenes):
@@ -675,7 +724,7 @@ def main():
         objs = []
         if not errs:
             objs, errs = check_objects(files['objects.json'], files['scenes.tsx'])
-            errs = (check_scenes(files['scenes.tsx'], narr) + errs
+            errs = (check_scenes(files['scenes.tsx'], narr, strict=attempt < a.attempts) + errs
                 + english_only(files['data.ts'], narr, 'data.ts') + english_only(files['scenes.tsx'], narr, 'scenes.tsx'))
         if not errs:
             tin, tout = draw_objects(objs, a.topic, provider, model, drawn)

@@ -177,9 +177,28 @@ class Column(unittest.TestCase):
 
     def test_beside_the_host_above_its_head_and_other_figures_are_fine(self):
         beside = '<Obj name="koala" x={385} y={400} w={280} />' + '<Walker from={[-40, GROUND]} to={[120, GROUND]} s0={0} s1={1} t={t} s={1.15} />'
-        above = '<Planet x={270} y={200} r={54} />' + '<Stamp x={270} y={215} text="VENUS!" />' + '<Stick x={270 + shake(f, 0, 6)} y={GROUND} s={1.15} pose="cheer" />'
+        above = '<Stamp x={270} y={200} text="VENUS!" />' + '<Planet x={415} y={410} r={62} />' + '<Stick x={185 + shake(f, 0, 6)} y={GROUND} s={1.15} pose="cheer" />'
         friend = '<Obj name="koala" x={400} y={420} w={300} />' + '<Stick x={400} y={GROUND} s={0.8} color={C.pink} />' + HOST
         self.assertEqual(g.check_scenes(scenes(beside, above, friend, HOST), NARR), [])
+
+    def test_two_props_on_top_of_each_other_are_sent_back_with_where_to_move_one(self):
+        words = '<Planet x={270} y={300} r={60} />' + '<Stamp x={270} y={310} text="VENUS!" />'
+        pictures = '<Sun x={400} y={380} />' + '<Obj name="koala" x={410} y={390} w={240} />'
+        errs = g.check_scenes(scenes(HOST, words, pictures, HOST), NARR)
+        self.assertEqual(len(errs), 2, errs)
+        self.assertIn('S1 draws <Stamp "VENUS!"> at (270, 310) on top of <Planet> at (270, 300)', errs[0])
+        self.assertIn('move <Stamp "VENUS!"> above it (y <= 194) or below it (y >= 406)', errs[0])
+        self.assertIn('S2 draws <Obj "koala"> at (410, 390) on top of <Sun> at (400, 380)', errs[1])
+        # the writer's last attempt is not held to it: an overlap is better than no reel
+        self.assertEqual(g.check_scenes(scenes(HOST, words, pictures, HOST), NARR, strict=False), [])
+
+    def test_side_by_side_a_badge_on_a_corner_and_props_that_take_turns_are_fine(self):
+        side = KOALA + '<Sun x={130} y={250} />'
+        badge = '<Planet x={415} y={410} r={62} />' + '<Check x={475} y={340} />'
+        turns = '{t < 5 && <Obj name="koala" x={385} y={400} w={280} />}' + "{t >= 5 ? <Obj name='leaf' x={385} y={400} /> : null}"
+        self.assertEqual(g.check_scenes(scenes(HOST, side, badge, HOST), NARR), [])
+        self.assertEqual(g.check_overlaps('S1', turns), [])
+        self.assertEqual(len(g.check_overlaps('S1', KOALA + LEAF)), 1)   # the same two without the conditions
 
     def test_the_example_of_the_kit_passes_what_is_asked_of_the_writer(self):
         kit = ROOT / '.github' / 'skills' / 'stickman-reel' / 'template'

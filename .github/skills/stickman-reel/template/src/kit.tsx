@@ -47,14 +47,13 @@ export const Spot: React.FC<{ color?: string; spot?: string; y?: number }> = ({ 
 export const Sky: React.FC<{ f: number; sky?: string; ground?: string; clouds?: boolean; sun?: boolean }> = ({ f, sky = C.sky, ground = C.green, clouds = true, sun = false }) => (
   <>
     <rect width={540} height={960} fill={sky} />
-    {sun && <g transform="translate(440,190)"><circle r={46} fill={C.yellow} stroke={O} strokeWidth={4} />{Array.from({ length: 8 }).map((_, i) => <line key={i} x1={0} y1={-56} x2={0} y2={-70} transform={`rotate(${i * 45 + f * 0.3})`} stroke={C.orange} strokeWidth={6} strokeLinecap="round" />)}</g>}
+    {/* scenery, not props: no outline and a little see-through, so a headline, a stamp or a picture in front of a cloud
+        reads as standing in front of the sky. With an outline they looked like objects stuck behind the title. */}
+    {sun && <g transform="translate(440,190)" opacity={0.8}><circle r={46} fill="#FFE98A" />{Array.from({ length: 8 }).map((_, i) => <line key={i} x1={0} y1={-56} x2={0} y2={-70} transform={`rotate(${i * 45 + f * 0.3})`} stroke="#FFE98A" strokeWidth={6} strokeLinecap="round" />)}</g>}
     {clouds && [[80, 170, 1], [330, 240, 0.8], [200, 140, 0.6]].map(([x, y, s], i) => (
-      <g key={i} transform={`translate(${((x + f * (0.25 + i * 0.1)) % 700) - 80},${y}) scale(${s})`}>
-        <ellipse cx={0} cy={0} rx={60} ry={26} fill={C.white} stroke={O} strokeWidth={4} />
-        <circle cx={-20} cy={-14} r={26} fill={C.white} stroke={O} strokeWidth={4} />
-        <circle cx={18} cy={-18} r={30} fill={C.white} stroke={O} strokeWidth={4} />
-        <ellipse cx={0} cy={2} rx={58} ry={22} fill={C.white} />
-        <circle cx={-20} cy={-14} r={23} fill={C.white} /><circle cx={18} cy={-18} r={27} fill={C.white} />
+      <g key={i} transform={`translate(${((x + f * (0.25 + i * 0.1)) % 700) - 80},${y}) scale(${s})`} opacity={0.85}>
+        <ellipse cx={0} cy={2} rx={60} ry={24} fill={C.white} />
+        <circle cx={-20} cy={-14} r={25} fill={C.white} /><circle cx={18} cy={-18} r={29} fill={C.white} />
       </g>
     ))}
     <rect y={GROUND} width={540} height={960 - GROUND} fill={ground} />
