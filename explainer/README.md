@@ -4,6 +4,7 @@ Newest first. Kurzgesagt-style animated explainers (video-skill + Meta AI), 1920
 
 | Date | Title | Genre | Format | Length | Video | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | **Why Does Wildmutt Have No Eyes?** | ben10 | short | 1:02 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-wildmutt-have-no-eyes-short-39/final.mp4) (15 MB) | [#39](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51480241551) |
 | 2026-12-23 | **Why Does Eevee Evolve Into So Many Forms?** | pokemon | short | 1:04 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-eevee-evolve-into-so-many-forms-short-35/final.mp4) (14 MB) | [#35](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51214788087) |
 | 2026-12-22 | **Why Does Iron Man's Suit Not Crush Him?** | mcu | short | 0:54 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-iron-man-s-suit-not-crush-tony-stark-short-30/final.mp4) (11 MB) | [#30](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50941234164) |
 | 2026-12-21 | **Why Can't Ben Stay an Alien Forever?** | ben10 | short | 0:56 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-can-t-ben-stay-an-alien-forever-short-27/final.mp4) (12 MB) | [#27](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50705093515) |
