@@ -1,0 +1,16 @@
+{
+ "title": "How long are your blood vessels?",
+ "description": "Your body's blood vessels would wrap around the Earth four times if laid end to end!",
+ "question": "Did you know how long your body's blood vessels would stretch if laid end to end?",
+ "fact": "They would wrap around the Earth four times!",
+ "category": "Human Body",
+ "topic": "Did you know how long your blood vessels are?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 35.06,
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 1,
+ "input_tokens": 26916,
+ "output_tokens": 2954
+}
