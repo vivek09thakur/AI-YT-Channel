@@ -1,0 +1,16 @@
+{
+ "title": "Which animal has fingerprints like humans?",
+ "description": "Koalas have fingerprints almost identical to human prints, even confusing expert crime scene investigators under a microscope.",
+ "question": "Did you know which animal has fingerprints almost identical to humans?",
+ "fact": "Koala fingerprints are so similar to human prints that even experts can confuse them under a microscope.",
+ "category": "Animals",
+ "topic": "Did you know which animal has fingerprints almost identical to humans?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 37.08,
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 1,
+ "input_tokens": 26909,
+ "output_tokens": 3561
+}
