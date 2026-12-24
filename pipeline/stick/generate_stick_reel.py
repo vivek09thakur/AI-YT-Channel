@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""LLM writes src/data.ts + src/scenes.tsx for the stickman fact reel kit; mechanical checks, tsc, headless stills and a
-motion check gate it.
+"""LLM writes src/data.ts + src/scenes.tsx for the stickman fact reel kit and lists the objects its scenes show
+(objects.json); every object is then drawn as an SVG illustration by its own LLM call (src/objects.ts), the way the
+Meta AI fact video draws what it talks about. Mechanical checks, tsc, headless stills and a motion check gate it.
 
 usage:
   generate_stick_reel.py --topic T --narration work/narration.json --project work/reel --kit .github/skills/stickman-reel \
@@ -10,6 +11,7 @@ usage:
 and src/rms.json generated. On success the files are written to the project and copied to <kit>/facts/<slug>/.
 """
 import argparse, json, os, re, shutil, sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -19,7 +21,27 @@ from generate_story import DEFAULT_MODEL, call_with_fallback, parse_files, read,
 ALLOWED_IMPORTS = {'react', 'remotion', './theme', './chrome', './figures', './props', './kit', './data'}
 SFX_NAMES = {'tick', 'pop', 'stamp', 'printer', 'whoosh', 'ding', 'boing', 'drum', 'tada', 'pad'}
 FIGURE_RE = re.compile(r'<(Stick|Walker|Crowd)\b')
-MOTION_MIN = 0.5  # % of scene-zone pixels that change (> 24 grey levels) between two stills of one scene; a static scene is ~0, a breathing figure ~0.8
+# what counts as showing the thing a line talks about: a drawn object, or one of the kit props that is a thing itself
+SHOWS_RE = re.compile(r'<(Obj|Planet|Earth|Sun|Moon|Clock|Bars|Counter|Heart|Bulb)\b')
+OBJ_TAG_RE = re.compile(r'<Obj\b')
+OBJ_USE_RE = re.compile(r'<Obj\b[^>]*?\bname=(?:"([^"]+)"|\'([^\']+)\'|\{\s*[\'"]([^\'"]+)[\'"]\s*\})')
+OBJ_NAME = re.compile(r'^[a-z][a-z0-9-]{1,23}$')
+OBJ_MIN, OBJ_MAX = 2, 6
+OBJ_BOX = 400  # every object is drawn in a 400 x 400 box; <Obj w> scales it
+SVG_SHAPES = {'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'path', 'line'}
+SVG_BAD = {'script', 'style', 'image', 'foreignObject', 'animate', 'animateTransform', 'animateMotion', 'set', 'text', 'filter', 'use', 'a'}
+DRAW_SYSTEM = f'''You draw ONE object as a flat cartoon illustration in SVG, for a stickman fact reel. Return the SVG only: no markdown fences, no explanation.
+Rules:
+- Root: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {OBJ_BOX} {OBJ_BOX}">. Transparent background: no plate, frame or full-size rect behind the object.
+- The object fills the box: it spans at least 300 px in its longer direction, is centred on (200, 200) and stays inside 10 to 390.
+- Draw the thing itself so that it is recognised at a glance, built from 6 to 14 layered shapes (circle, ellipse, rect with rx,
+  polygon, path, line): the silhouette first, then the parts that make it what it is (ears, a nose, leaves, windows, wheels),
+  then one to three small highlight or shadow shapes. Never a box with a word in it, never an abstract symbol.
+- Doodle look, so it matches the reel: every main shape has stroke="#141414" stroke-width="6" stroke-linejoin="round"
+  stroke-linecap="round" and a flat fill. Real things keep their real colours (a koala is grey, a leaf green, the Sun yellow,
+  blood red, water blue). At most one linearGradient or radialGradient (inside <defs>).
+- No <text>, <image>, <script>, <style>, <foreignObject>, <use>, <filter>, no animation elements, no CSS classes, no href; attributes only.'''
+MOTION_MIN = 0.5  # % of scene-zone pixels that change (> 24 grey levels) between two stills of one scene; a static scene is ~0, a figure that only idles ~1.5
 PUNCT = '।,.!?“”"\'‘’…()[]{}:;—-'
 CAP_LINE_MAX = 38  # contract says 34; a little slack
 BENGALI = re.compile(r'[\u0980-\u09FF]')
@@ -197,6 +219,7 @@ def check_data(src, narr):
 def check_scenes(src, narr):
     errs = []
     total = narr['duration']
+    hosted = 0
     for mod in re.findall(r'^\s*import\s[^;]*?from\s+[\'"]([^\'"]+)[\'"]', src, re.M):
         if mod not in ALLOWED_IMPORTS:
             errs.append(f'scenes.tsx: import "{mod}" is not allowed (only react, remotion, ./theme, ./chrome, ./figures, ./props, ./kit, ./data)')
@@ -226,19 +249,164 @@ def check_scenes(src, narr):
             errs.append(f'scenes.tsx: scene component {c} is not defined')
             continue
         body = comp.group(1)
+        hosted += bool(FIGURE_RE.search(body))
         if '<Stage' not in body and not re.search(r'<[A-Z]\w*\s+\{\.\.\.p\}', body):
             errs.append(f'scenes.tsx: {c} does not render <Stage dur={{dur}}>; every scene must wrap its SVG in Stage')
-        if not FIGURE_RE.search(body):
-            errs.append(f'scenes.tsx: {c} has no stick figure; every scene needs at least one <Stick>, <Walker> or <Crowd> (the host) that moves')
+        if not FIGURE_RE.search(body) and not SHOWS_RE.search(body):
+            errs.append(f'scenes.tsx: {c} shows nothing; every scene needs the thing its line talks about (an <Obj> or a kit prop such as Planet, Clock, Bars, Counter) or the host (<Stick> / <Walker> / <Crowd>)')
+        elif i in (0, len(scenes) - 1) and not FIGURE_RE.search(body):
+            errs.append(f'scenes.tsx: {c} is the {"hook" if i == 0 else "closing"} scene and needs the host (<Stick> or <Walker>)')
         if re.search(r'<(div|span|p|h\d|img)\b', body):
             errs.append(f'scenes.tsx: {c} uses HTML elements inside Stage; only SVG elements render there')
     # optional [pause N] in a hand-written script: the line after the silence must start a new scene
     for ps, pe in pauses:
         if not any(abs(s - pe) < 0.3 for s, _, _ in scenes):
             errs.append(f'scenes.tsx: start a new scene at {pe}s (the narration resumes after a {ps}-{pe}s pause)')
+    if len(scenes) >= 5 and hosted == len(scenes):
+        errs.append('scenes.tsx: the host is in every scene; it belongs in the hook, the answer and the closing scene and otherwise only where it has '
+                    'something to do. Give at least one explanation scene to the object alone (large, in the middle, no <Stick>)')
     if len(scenes) < max(3, int(total / 8)):
         errs.append(f'scenes.tsx: only {len(scenes)} scenes for {total}s; aim for one cut every 3-6 s')
     return errs
+
+
+def check_objects(text, scenes_src):
+    """objects.json against the scenes -> (objects, errors): every object is shown by an <Obj name="...">, and every <Obj>
+    names a listed object with a literal string."""
+    try:
+        objs = json.loads(text)
+    except json.JSONDecodeError as e:
+        return [], [f'objects.json is not valid JSON: {e}']
+    if not isinstance(objs, list) or not all(isinstance(o, dict) for o in objs):
+        return [], ['objects.json must be a JSON list of { "name": "...", "draw": "..." } entries']
+    errs, names = [], [str(o.get('name', '')) for o in objs]
+    if not OBJ_MIN <= len(objs) <= OBJ_MAX:
+        errs.append(f'objects.json lists {len(objs)} objects; list {OBJ_MIN} to {OBJ_MAX}, the things the narration talks about that the kit has no prop for')
+    for o, n in zip(objs, names):
+        if not OBJ_NAME.match(n):
+            errs.append(f'objects.json: name {n!r} must be lowercase letters, digits and dashes (2-24 characters), e.g. "koala" or "blood-cell"')
+        if not 15 <= len(str(o.get('draw', '')).strip()) <= 320:
+            errs.append(f'objects.json: "{n}" needs a "draw" text of 15 to 320 characters that says what the object looks like (shape, parts, colours)')
+    for n in sorted({n for n in names if names.count(n) > 1}):
+        errs.append(f'objects.json: "{n}" is listed twice')
+    used = [a or b or c for a, b, c in OBJ_USE_RE.findall(scenes_src)]
+    if len(used) != len(OBJ_TAG_RE.findall(scenes_src)):
+        errs.append('scenes.tsx: every <Obj> needs a literal name, e.g. <Obj name="koala" ... /> (no variable, no expression)')
+    for n in sorted(set(used) - set(names)):
+        errs.append(f'scenes.tsx: <Obj name="{n}"> is not in objects.json ({", ".join(names) or "empty"}); list it there with a "draw" text')
+    for n in [n for n in dict.fromkeys(names) if n not in used]:
+        errs.append(f'objects.json: "{n}" is never shown; put <Obj name="{n}" ... /> into the scene whose line talks about it, or leave it out')
+    return objs, errs
+
+
+def declared_objects(ts_src):
+    """The names in an objects.ts (the keys of OBJECTS)."""
+    return re.findall(r'^\s*["\']?([a-z][a-z0-9-]*)["\']?\s*:', block(ts_src, 'OBJECTS'), re.M)
+
+
+def clean_object(text, name):
+    """An LLM's SVG drawing of one object -> (markup for the inside of a 400 x 400 box, error or None). Strips fences and
+    everything that is not a drawing (script, style, image, text, event handlers, a plate behind the object), fits another
+    viewBox into the box and prefixes the ids, so two objects in one scene cannot share a gradient."""
+    text = re.sub(r'^```[a-zA-Z]*\s*|\s*```$', '', text.strip(), flags=re.M)
+    a, b = text.find('<svg'), text.rfind('</svg>')
+    if a < 0 or b < 0:
+        return None, 'no <svg> ... </svg> in the reply'
+    try:
+        root = ET.fromstring(re.sub(r'\sxlink:href=', ' href=', text[a:b + 6]))
+    except ET.ParseError as e:
+        return None, f'not well-formed XML ({e})'
+    tag = lambda el: el.tag.split('}')[-1]
+    if tag(root) != 'svg':
+        return None, 'root element is not <svg>'
+    try:
+        x0, y0, w, h = (float(v) for v in re.split(r'[ ,]+', (root.get('viewBox') or '').strip()))
+    except ValueError:
+        x0, y0, w, h = 0.0, 0.0, float(OBJ_BOX), float(OBJ_BOX)
+    if w <= 0 or h <= 0:
+        return None, 'viewBox has no size'
+    parents = {c: p for p in root.iter() for c in p}
+    for el, par in parents.items():
+        if tag(el) in SVG_BAD:
+            par.remove(el)
+
+    def num(el, k, full):
+        v = (el.get(k) or '0').strip()
+        try:
+            return float(v[:-1]) / 100 * full if v.endswith('%') else float(re.sub(r'[a-z]+$', '', v))
+        except ValueError:
+            return 0.0
+    for el in list(root):   # a plate behind the object
+        if tag(el) == 'rect' and num(el, 'width', w) >= 0.94 * w and num(el, 'height', h) >= 0.94 * h:
+            root.remove(el)
+    shapes = sum(1 for el in root.iter() if tag(el) in SVG_SHAPES)
+    if shapes < 4:
+        return None, f'only {shapes} shapes; draw the object from 6 to 14 layered shapes'
+    ids = {el.get('id') for el in root.iter() if el.get('id')}
+    for el in root.iter():
+        for k in list(el.attrib):
+            if k.lower().startswith('on') or k in ('class', 'style') or k.split('}')[-1] == 'href':
+                del el.attrib[k]
+            elif k == 'id':
+                el.set(k, f'o-{name}-{el.attrib[k]}')
+            elif '#' in el.attrib[k]:   # url(#gradient); a colour like #141414 is not an id of this drawing
+                el.set(k, re.sub(r'#([A-Za-z_][\w.-]*)', lambda m: f'#o-{name}-{m.group(1)}' if m.group(1) in ids else m.group(0), el.attrib[k]))
+    ET.register_namespace('', 'http://www.w3.org/2000/svg')
+    inner = ''.join(ET.tostring(c, encoding='unicode') for c in root)
+    inner = re.sub(r'\s+xmlns(:\w+)?="[^"]*"', '', inner)
+    inner = re.sub(r'>\s+<', '><', inner).strip()
+    if (x0, y0, w, h) != (0.0, 0.0, float(OBJ_BOX), float(OBJ_BOX)):
+        k = OBJ_BOX / max(w, h)
+        inner = f'<g transform="translate({(OBJ_BOX - w * k) / 2 - x0 * k:.2f},{(OBJ_BOX - h * k) / 2 - y0 * k:.2f}) scale({k:.4f})">{inner}</g>'
+    if len(inner) > 24000:
+        return None, f'the drawing is {len(inner)} characters long; keep it to 6 to 14 simple shapes'
+    return inner, None
+
+
+def name_card(name):
+    """What stands in for an object no model could draw: its name on a card."""
+    label = re.sub(r'[^A-Z0-9 ]', '', name.replace('-', ' ').upper())[:14]
+    return ('<rect x="30" y="130" width="340" height="140" rx="28" fill="#FFD93D" stroke="#141414" stroke-width="6"/>'
+            f'<text x="200" y="217" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="{46 if len(label) <= 9 else 34}" fill="#141414">{label}</text>')
+
+
+def draw_objects(objs, topic, provider, model, drawn):
+    """One LLM call per object that is not in `drawn` yet (three tries each), so a rewrite of the scenes does not draw
+    the same thing again. An object no model could draw becomes a name card: a drawing never costs the day's reel.
+    Returns the tokens spent (in, out)."""
+    tin = tout = 0
+    for o in objs:
+        key = (o['name'], o['draw'])
+        if key in drawn:
+            continue
+        user = f"Object: {o['name']}\nWhat to draw: {o['draw']}\nIt illustrates this fact reel: {topic}"
+        messages, svg, err = [{'role': 'user', 'content': user}], None, None
+        for _ in range(3):
+            try:
+                text, usage, _, _ = call_with_fallback(provider, model, DRAW_SYSTEM, messages, 4000)
+            except SystemExit as e:
+                err = f'no LLM could answer ({str(e)[:160]})'
+                break
+            tin += usage.get('prompt_tokens') or 0; tout += usage.get('completion_tokens') or 0
+            svg, err = clean_object(text, o['name'])
+            if not err:
+                break
+            print(f'    object {o["name"]}: retry ({err})')
+            messages = [{'role': 'user', 'content': user}, {'role': 'assistant', 'content': text[:8000]},
+                        {'role': 'user', 'content': f'That SVG was rejected: {err}. Return the corrected SVG only.'}]
+        if err:
+            print(f'::warning title=Object not drawn::"{o["name"]}" could not be drawn ({err}); its name on a card stands in')
+            svg = name_card(o['name'])
+        else:
+            print(f'    object {o["name"]}: drawn ({len(svg)} chars)')
+        drawn[key] = svg
+    return tin, tout
+
+
+def objects_ts(objs, drawn):
+    rows = [f'  {json.dumps(o["name"])}: {json.dumps(drawn[(o["name"], o["draw"])])},' for o in objs]
+    return ('// Written by pipeline/stick/generate_stick_reel.py: the objects of this reel (objects.json), each drawn by an LLM.\n'
+            'export const OBJECTS: Record<string, string> = {\n' + '\n'.join(rows) + '\n};\n')
 
 
 def tsc(project):
@@ -318,7 +486,10 @@ def main():
 
     if a.check_only:
         files = {'data.ts': read(project / 'src' / 'data.ts'), 'scenes.tsx': read(project / 'src' / 'scenes.tsx')}
-        errs = check_data(files['data.ts'], narr) + check_scenes(files['scenes.tsx'], narr) or tsc(project)
+        have = declared_objects(read(project / 'src' / 'objects.ts'))
+        missing = sorted({x or y or z for x, y, z in OBJ_USE_RE.findall(files['scenes.tsx'])} - set(have))
+        errs = (check_data(files['data.ts'], narr) + check_scenes(files['scenes.tsx'], narr)
+                + [f'scenes.tsx: <Obj name="{n}"> is not in src/objects.ts ({", ".join(have) or "empty"})' for n in missing]) or tsc(project)
         if not errs and not a.skip_stills:
             scenes = [(float(s), float(e), c) for s, e, c in SCENE_RE.findall(block(files['scenes.tsx'], 'SCENES'))]
             errs = stills(project, narr, scenes, a.chrome)
@@ -334,6 +505,7 @@ def main():
         system += f'\n\n## {label}\n```tsx\n' + read(tsrc / f) + '```\n'
     system += '\n\n## EXAMPLE data.ts (a 35 s fact about Venus; copy the SHAPE, write the new content)\n```ts\n' + read(tsrc / 'data.ts') + '```\n'
     system += '\n## EXAMPLE scenes.tsx (same video; copy the structure, motion and quality, adapt the scenes to the new fact)\n```tsx\n' + read(tsrc / 'scenes.tsx') + '```\n'
+    system += '\n## EXAMPLE objects.json (the objects those scenes show with <Obj>)\n```json\n' + read(kit / 'template' / 'objects.json') + '```\n'
 
     pauses = pause_windows(narr)
     narr_txt = '\n'.join(f"{L['i']:3d}  {L['t0']:7.2f} - {L['t1']:7.2f}  {L['text']}" for L in narr['lines'])
@@ -342,10 +514,10 @@ def main():
             + ''.join(f"PAUSE: {ps} - {pe} s (silence in the narration; start a new scene at {pe} s)\n" for ps, pe in pauses)
             + f"\nNARRATION (index, start s, end s, text):\n{narr_txt}\n\n"
             + (f"NOTES (the fact, what to draw):\n{a.notes}\n\n" if a.notes.strip() else '')
-            + 'Write meta.json, data.ts and scenes.tsx for this narration.')
+            + 'Write meta.json, data.ts, scenes.tsx and objects.json for this narration.')
     messages = [{'role': 'user', 'content': user}]
     total_in = total_out = 0
-    files = {}
+    files, drawn = {}, {}
     for attempt in range(1, a.attempts + 1):
         print(f'--- attempt {attempt}/{a.attempts} ({provider} {model})')
         # always start from the preferred model: a 503 fallback on one attempt should not downgrade the rest
@@ -354,9 +526,9 @@ def main():
         print(f'    tokens in {usage.get("prompt_tokens")} out {usage.get("completion_tokens")}')
         new = parse_files(text)
         files = {**files, **new}
-        errs = [f'missing block for {m}' for m in ('meta.json', 'data.ts', 'scenes.tsx') if m not in files]
+        errs = [f'missing block for {m}' for m in ('meta.json', 'data.ts', 'scenes.tsx', 'objects.json') if m not in files]
         if not new:
-            errs = ['your reply contained no `=== FILE: name ===` blocks; reply with the three files only, no prose'] + errs
+            errs = ['your reply contained no `=== FILE: name ===` blocks; reply with the four files only, no prose'] + errs
         meta = {}
         if not errs:
             try:
@@ -370,10 +542,15 @@ def main():
                 files['data.ts'] = replace_caps(files['data.ts'], auto_caps(narr))
                 print(f'    captions rebuilt from narration ({len(errs)} caption problems fixed automatically)')
                 errs = check_data(files['data.ts'], narr)
+        objs = []
         if not errs:
-            errs = (check_scenes(files['scenes.tsx'], narr)
+            objs, errs = check_objects(files['objects.json'], files['scenes.tsx'])
+            errs = (check_scenes(files['scenes.tsx'], narr) + errs
                 + english_only(files['data.ts'], narr, 'data.ts') + english_only(files['scenes.tsx'], narr, 'scenes.tsx'))
         if not errs:
+            tin, tout = draw_objects(objs, a.topic, provider, model, drawn)
+            total_in += tin; total_out += tout
+            (project / 'src' / 'objects.ts').write_text(objects_ts(objs, drawn), encoding='utf-8')
             (project / 'src' / 'data.ts').write_text(files['data.ts'], encoding='utf-8')
             (project / 'src' / 'scenes.tsx').write_text(files['scenes.tsx'], encoding='utf-8')
             (project / 'src' / 'brand.ts').write_text(f'export const PAGE_NAME: string = {json.dumps(a.page_name, ensure_ascii=False)};\n', encoding='utf-8')
@@ -384,18 +561,20 @@ def main():
         if not errs:
             out = kit / 'facts' / a.slug
             out.mkdir(parents=True, exist_ok=True)
-            for f in ('data.ts', 'scenes.tsx', 'brand.ts'):
+            for f in ('data.ts', 'scenes.tsx', 'brand.ts', 'objects.ts'):
                 shutil.copy2(project / 'src' / f, out / f)
+            (out / 'objects.json').write_text(json.dumps(objs, indent=1, ensure_ascii=False), encoding='utf-8')
             shutil.copy2(a.narration, out / 'narration.json')
             meta = {**meta, 'topic': a.topic, 'page_name': a.page_name, 'voice': narr.get('voice'), 'duration': narr['duration'],
-                    'provider': used_provider, 'model': used_model, 'attempts': attempt, 'input_tokens': total_in, 'output_tokens': total_out}
+                    'provider': used_provider, 'model': used_model, 'attempts': attempt, 'input_tokens': total_in, 'output_tokens': total_out,
+                    'objects': [o['name'] for o in objs]}
             (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
             (project / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
             print(f'OK: facts/{a.slug} passes checks, tsc, stills and motion. tokens total in {total_in} out {total_out}')
             return
         print('    problems:\n' + '\n'.join(f'      {e[:400]}' for e in errs))
         messages += [{'role': 'assistant', 'content': text},
-                     {'role': 'user', 'content': 'The checks reported these problems. Return ALL THREE files again (meta.json, data.ts, scenes.tsx), each complete inside its own `=== FILE: name ===` block, no prose:\n\n' + '\n'.join(errs)}]
+                     {'role': 'user', 'content': 'The checks reported these problems. Return ALL FOUR files again (meta.json, data.ts, scenes.tsx, objects.json), each complete inside its own `=== FILE: name ===` block, no prose:\n\n' + '\n'.join(errs)}]
     sys.exit(f'gave up after {a.attempts} attempts')
 
 

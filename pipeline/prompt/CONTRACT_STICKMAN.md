@@ -1,13 +1,16 @@
 # Stickman fact reel: rules for the scene writer
 
-You write the two story files of a Remotion project that turns a recorded English "did you know" fact narration into a 9:16 animated
-reel (1080x1920, 30 fps). Look: **black-outline stick figures** (round head, dot eyes, line mouth, tube limbs, coloured
-shirt) on **bright flat colour backgrounds** with colourful props, bold rounded type and lots of motion. The narration is
-already recorded and timed; you receive every line with its start/end second. Your job:
-captions, scene tags, speaker windows, sound effects and one animated scene per beat, so that **what is on screen shows
-what the voice says at that moment** and the figures are **always moving**.
+You write the story files of a Remotion project that turns a recorded English "did you know" fact narration into a 9:16 animated
+reel (1080x1920, 30 fps). Look: **the thing the voice is talking about, drawn big** (a koala, a fingerprint, a heart, a
+planet) on **bright flat colour backgrounds**, with bold rounded type and lots of motion, presented by a **classic
+hand-drawn stickman** (a very big round head with a hair tuft, tall oval eyes, brows and a wide smile; hair-thin lines
+for the spine, arms and legs; small glove hands). The narration is already recorded and timed; you receive every line
+with its start/end second. Your job: captions, scene tags, speaker windows, sound effects and one animated scene per
+beat, so that **what is on screen is what the voice names at that moment**. The stickman is the host, not the subject:
+it opens and closes the reel and in between it appears **only where it has something to do** (it points at the object,
+reacts to it, acts the line out). A scene that only needs the object shows the object alone, large.
 
-Return exactly three blocks, nothing else (no prose before or after):
+Return exactly four blocks, nothing else (no prose before or after):
 
 ```
 === FILE: meta.json ===
@@ -16,6 +19,8 @@ Return exactly three blocks, nothing else (no prose before or after):
 ...complete file...
 === FILE: scenes.tsx ===
 ...complete file...
+=== FILE: objects.json ===
+[ { "name": "koala", "draw": "a grey koala hugging a brown branch: round body, two big fluffy ears, a large black oval nose, small black eyes" }, ... ]
 ```
 
 `meta.json`: `title` short English title (max 60 chars, phrased as the hook question), `description` 1-2 sentences for
@@ -50,6 +55,22 @@ export const SFX: [string, number, number][] = [ ... ];
   `pop` 0.3 when a card/icon pops in, `tada` 0.6 on the answer reveal, `ding` 0.4 for a tick or a number landing,
   `boing` 0.4 for a bounce, `stamp` 0.55 for a stamp, `drum` 0.5 for a build-up, `whoosh` 0.4 for a slide. A soft tick on every cut and the ambient pad are added automatically. 8-20 entries.
 
+## objects.json (the things your scenes show)
+
+The kit only has props for a few things (`Planet`, `Earth`, `Sun`, `Moon`, `Clock`, `Heart`, `Bulb`, `Bars`, `Counter`).
+Everything else the narration talks about, an animal, a body part, a machine, a food, a building, a tool, you ask for
+here, and an illustrator draws each one as a flat cartoon picture. Then you place it in a scene with
+`<Obj name="koala" x={360} y={330} w={280} k={pop(f, lf(1.5))} loop="float" />`.
+
+- 2 to 6 objects: the **concrete things the lines name**, the subject of the fact first. No abstract ideas, no words,
+  no numbers (those are `Big`, `Label`, `Counter`), nothing the kit already has a prop for.
+- `name`: lowercase letters, digits and dashes (`koala`, `blood-cell`, `eiffel-tower`). `draw`: one sentence that says
+  what the picture looks like, its shape, its parts and its real colours (15 to 320 characters). The illustrator sees
+  only this sentence and the topic.
+- Every object is drawn in a square, so `<Obj>` is `w` wide and `w` tall, centred on (`x`, `y`). Use it **large**:
+  `w` 240-340 when it shares the scene with the host, 320-420 when it has the scene to itself.
+- Every listed object is shown in at least one scene, and every `<Obj name>` is listed here.
+
 ## scenes.tsx (structure)
 
 ```tsx
@@ -58,7 +79,7 @@ import { Stage } from './chrome';
 import { C } from './theme';
 import { SP, useT, sp, ramp, shake, mouthOpen, Flat, Spot, Sky, Space, Room, Stage3, Ground, GROUND, Desk, Board } from './kit';
 import { Stick, Walker, Crowd } from './figures';
-import { pop, Big, Label, Card, Counter, Bubble, Thought, QMark, Exclaim, Bulb, Check, Cross, Heart, Star, Arrow, Draw,
+import { pop, Obj, Big, Label, Card, Counter, Bubble, Thought, QMark, Exclaim, Bulb, Check, Cross, Heart, Star, Arrow, Draw,
          Sun, Planet, Earth, Moon, Clock, Bars, Sign, Confetti, LikeIcon, FollowIcon, CommentIcon, Stamp } from './props';
 
 const S0: React.FC<SP> = ({ t0, dur }) => {
@@ -67,8 +88,9 @@ const S0: React.FC<SP> = ({ t0, dur }) => {
     <Stage dur={dur}>
       <Spot color={C.yellow} />             // a background first (full 540x960)
       <Ground color={C.orange} />           // ground line at y = GROUND (620) when the figure stands
-      <Stick x={270} y={GROUND} pose="wave" face="happy" shirt={C.blue} talk={mouthOpen('host', t)} />
       <Big x={270} y={190} text="DID YOU KNOW?" k={pop(f, lf(0.8))} color={C.red} />
+      <Obj name="koala" x={385} y={400} w={270} k={pop(f, lf(1.5))} loop="float" />   // the subject, when the voice names it
+      <Stick x={120} y={GROUND} s={1.15} pose="wave" then="think" at={lf(1.6)} face={t < 1.6 ? 'happy' : 'think'} talk={mouthOpen('host', t)} />
     </Stage>
   );
 };
@@ -83,29 +105,54 @@ Hard rules (checked by a script; failing any of them means a rewrite):
    or the kit components, which are SVG). HTML (`div`, `span`) inside Stage renders nothing.
 3. `SCENES` is in time order, contiguous (each `e` equals the next `s`), starts at 0.0 and the last `e` is exactly `TOTAL`.
 4. One cut per 2-5 s. No scene longer than 10 s, none shorter than 1.2 s. Cut at narration line boundaries only.
-5. **Every scene contains at least one `<Stick>`, `<Walker>` or `<Crowd>`** (the host), and **every scene visibly moves**:
-   the script renders two frames per scene (30 % and 70 % in) and rejects a scene whose pixels barely change. Use a
-   pose that animates by itself (walk, run, jump, dance, cheer, wave, think, shrug, explain, point), change the pose on a
-   beat (`pose={t < 12.4 ? 'explain' : 'cheer'}`), move the figure (`x={100 + 200 * ramp(f, 0, 20)}` or `<Walker>`),
-   and pop props during the scene with `k={pop(f, lf(sec))}` (not all at frame 0).
+5. **Every scene shows the thing its line talks about** (an `<Obj>`, or a kit prop that is that thing) **and visibly
+   moves**: the script renders two frames per scene (30 % and 70 % in) and rejects a scene whose pixels barely change.
+   Pop the object in at the second the voice names it (`k={pop(f, lf(sec))}`), give it a `loop` (`float`, `pulse`,
+   `sway`, `spin`) and, where the line describes something happening to it, make that happen (move it with `ramp`,
+   turn it, let a second object hit it, draw a line across it).
+   **The host is in the first scene and in the last one. In the scenes between, use it where it has something to do and
+   leave it out where it does not**: at least one scene belongs to the object alone, and no scene has the host standing
+   beside the object with nothing to do. Where the host is on screen:
+   - **change the pose on a beat and let it bend, not snap**: `pose="explain" then="cheer" at={lf(12.4)}` (the figure
+     moves from one pose into the other at 12.4 s). Do not write `pose={t < 12.4 ? 'explain' : 'cheer'}`;
+   - **change the face with the pose**: `face={t < 12.4 ? 'neutral' : 'laugh'}`. The body follows the face (it slumps
+     when `sad`, shakes when `laugh`, pulls back when `surprised`, nods off when `sleepy`), so pick the face the line
+     calls for and use several different faces across the reel;
+   - **move the figure with `<Walker>`** (it walks or runs and its steps match the distance); do not slide a `Stick`
+     by animating `x` while it stands, walks or runs;
+   - **pop props during the scene** with `k={pop(f, lf(sec))}` at the second the voice names them (not all at frame 0).
 6. **Fact shape** (one scene per narration line, the first line may take two):
-   - hook scene (the question): host enters/waves or `think`, `Big` "DID YOU KNOW?" + `QMark`, the subject drawn as a
-     prop (Planet, Clock, Earth...) popping in while the question is asked;
-   - answer scene (starts at the answer line): `Stamp` or `Big` with the answer words, `Confetti` or `Exclaim`, host `cheer`;
-   - explanation scenes: show the fact (Counter for numbers, Bars for comparisons, Planet/Earth/Sun/Moon/Clock, Arrow,
-     Board with a drawing, Card with a Label), host `explain` / `pointup` / `shrug` / `point`;
+   - hook scene (the question): host walks in (`Walker`, `restAfter="think"`) or waves, `Big` "DID YOU KNOW?" + `QMark`,
+     and **the subject itself** (its `Obj`, or Planet / Clock / Earth) popping in while the question is asked;
+   - answer scene (starts at the answer line): the answer as a picture (the `Obj`) with a `Stamp` or `Big` carrying the
+     answer words, `Confetti` or `Exclaim`, host `cheer`;
+   - explanation scenes: the object the line is about, large, doing what the line says, with a `Counter` for a number,
+     `Bars` for a comparison, an `Arrow` or a `Label` for a detail. Add the host only where it helps: `point` or
+     `pointup` at the object, `shrug` / `facepalm` / `surprised` at a twist, acting the line out (asleep on a stool
+     for "it takes 243 days"). A cut-away to the object alone is good pacing;
    - final CTA scene (the subscribe/follow line) holding until `TOTAL`: `LikeIcon`, `CommentIcon`, `FollowIcon` popping
      in sequence, `Big` "FOLLOW FOR MORE", host `dance`, `Crowd` cheering, `Heart`.
-7. Layout: design space 540x960. Keep content between y≈115 and y≈720 (tag chip above, caption card below). Figures
-   stand at `y={GROUND}` (620) with `s` 0.9-1.1 (one host) or 0.6-0.8 (two figures at x≈150 and x≈390, `flip` on the
-   right one). Props and text go in y 150-480. Never put text under y 700 or over the figure's head.
+7. Layout: design space 540x960. Keep content between y≈115 and y≈720 (tag chip above, caption card below). An object
+   alone sits in the middle (x≈270, y≈380-420) with a `Label` or a `Big` above or below it. Figures
+   stand at `y={GROUND}` (620) with `s` 1.05-1.2 (one host) or 0.75-0.9 (two figures at x≈150 and x≈390, `flip` on the
+   right one). A figure is about `290 * s` tall with its hair and `190 * s` wide with its arms out. **The host has a
+   column of its own: nothing is drawn behind it or across it** (no arrow through its body, no planet or card behind
+   its head). Either the host stands to one side (x≈110-140) and the object fills the other side (x 260-500, y 150-560),
+   or it stands in the middle and everything else is above its head (y < `620 - 300 * s`) or far left / far right.
+   Write the `Stick` after the props. Never put text under y 700.
 8. Text: `Big` for headlines (size 36-60, <= 16 chars), `Label` for short notes (size 20-30, <= 32 chars), `Counter` for
-   numbers. Never repeat the caption sentence inside the scene; show a keyword, a number or a drawing instead.
+   numbers. Never repeat the caption sentence inside the scene, and **never stand a word in for a thing**: no `Card`
+   or box that says "KOALA" or "TREE", no plain rectangle for a tree. If a line names a thing, it is an `Obj`.
 9. Colours: use `C.*` only (yellow, orange, red, pink, purple, blue, sky, teal, green, lime, brown, navy, night, cream,
    paper, white, ink, grey). Change the background colour on most cuts. Outline strokes use `C.outline` (#141414).
 10. Absolute times come from the brief: `pop(f, lf(12.4))` pops a prop at 12.4 s; `t > 17.8` toggles a state.
-11. The host keeps the same `shirt` colour in every scene. Other figures (crowd, a second character) use other colours.
-12. TypeScript must compile with `tsc --noEmit`: `look={[0, 0]}` is a tuple, `Walker` needs `from`, `to`, `s0`, `s1`, `t`.
+11. The host is the plain stickman: give it no `color`, in every scene. Other figures (a second character, the
+    `Crowd`) get a `color` each (their head and hands are filled with it). On a dark background (`Space`, a navy or
+    night sky) the figures are drawn in white by themselves; if you paint a dark background with your own `rect`, write
+    `<Stage dur={dur} dark>`.
+12. TypeScript must compile with `tsc --noEmit`: `look={[0, 0]}` is a tuple, `Walker` needs `from`, `to`, `s0`, `s1`, `t`
+    (it takes `rest` / `restAfter` instead of `pose`), `then` needs `at` (a local frame, `lf(sec)`), `Obj` needs a
+    literal `name="..."` that is listed in objects.json.
 13. Copy the STRUCTURE and ENERGY of the example below; write new content for the new fact.
 
 ## Content rules
@@ -116,7 +163,10 @@ and cultural topics. Do not copy another channel's characters. Captions must equ
 ## Process (do this in your head before writing)
 
 1. Read all lines; map them to the fact shape above (one line per scene, two for the hook if it is short).
-2. For each scene choose: background, host pose and where it changes, the one prop that shows the line and the second
-   it pops, the tag.
-3. Write CAPS from the lines, SPEAK, SCENE_TAGS, SFX.
-4. Write the scene components and the SCENES list; check contiguity and that the last `e` equals TOTAL.
+2. List the concrete things the lines name: those are your objects (objects.json), or kit props where one exists.
+3. For each scene choose: background, the object that shows the line, what happens to it and the second it pops,
+   whether the host has something to do there and, if so, where it stands, its pose and face and the second they
+   change; the tag.
+4. Write CAPS from the lines, SPEAK, SCENE_TAGS, SFX.
+5. Write the scene components and the SCENES list; check contiguity and that the last `e` equals TOTAL.
+6. Write objects.json: every `<Obj name>` you used, with what it looks like.

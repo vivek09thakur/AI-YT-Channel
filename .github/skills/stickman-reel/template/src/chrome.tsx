@@ -3,6 +3,8 @@ import { AbsoluteFill, Sequence, delayRender, continueRender, getInputProps, int
 import { C, FPS, SPRING, T, clamp } from './theme';
 import { CAPS, SCENE_TAGS, Cap } from './data';
 import { PAGE_NAME } from './brand';
+import { Ink } from './figures';
+import { Space } from './kit';
 
 const FONTS: [string, string, string][] = [
   ['Baloo', '600', 'baloo-2-latin-600-normal.woff2'],
@@ -19,9 +21,24 @@ export const useFonts = () => {
   }, [h]);
 };
 
+/** the colour behind the figures: the one the scene's first child (its background) is given, or that background's default */
+const behind = (children: React.ReactNode): string => {
+  const bg = React.Children.toArray(children).find((c) => React.isValidElement(c)) as React.ReactElement<Record<string, unknown>> | undefined;
+  const named = bg && (bg.props.sky ?? bg.props.color ?? bg.props.wall);
+  return typeof named === 'string' ? named : bg && bg.type === Space ? C.night : C.paper;
+};
+const isDark = (hex: string) => {
+  const m = /^#([0-9a-f]{6})/i.exec(hex);
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  return 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255) < 70;
+};
+
 // 540x960 design space scaled to 1080x1920 with a slow push-in and a short fade-in on every cut.
 // The check script renders stills with inputProps {still:true}; then the push is off so frame differences measure real motion.
-export const Stage: React.FC<{ dur: number; push?: number; children: React.ReactNode; bg?: string }> = ({ dur, push = 0.04, children, bg }) => {
+// A black stickman would vanish on a night sky, so on a dark background the figures are drawn in white; `dark` overrides
+// what the first child says (a background painted by hand).
+export const Stage: React.FC<{ dur: number; push?: number; children: React.ReactNode; bg?: string; dark?: boolean }> = ({ dur, push = 0.04, children, bg, dark }) => {
   const f = useCurrentFrame();
   const still = Boolean((getInputProps() as { still?: boolean }).still);
   const sc = still ? 1 : 1 + push * (f / Math.max(1, dur));
@@ -30,7 +47,9 @@ export const Stage: React.FC<{ dur: number; push?: number; children: React.React
     <AbsoluteFill style={{ background: bg ?? C.paper, opacity: op }}>
       <div style={{ position: 'absolute', inset: 0, transform: `scale(${sc})`, transformOrigin: '50% 55%' }}>
         <div style={{ width: 540, height: 960, transform: 'scale(2)', transformOrigin: '0 0', position: 'relative', overflow: 'hidden' }}>
-          <svg width={540} height={960} viewBox="0 0 540 960" style={{ position: 'absolute', left: 0, top: 0 }}>{children}</svg>
+          <svg width={540} height={960} viewBox="0 0 540 960" style={{ position: 'absolute', left: 0, top: 0 }}>
+            <Ink.Provider value={(dark ?? isDark(behind(children))) ? C.white : C.outline}>{children}</Ink.Provider>
+          </svg>
         </div>
       </div>
     </AbsoluteFill>

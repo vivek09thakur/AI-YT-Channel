@@ -2,7 +2,9 @@
 
 Autonomous GitHub Action (`.github/workflows/generate-stickman-reel.yml`) that produces a 30-45 s vertical "did you know" fact reel (1080x1920, 30 fps) twice a day with no human input: the LLM picks a surprising fact, writes the narration, the scene code is generated against the Remotion stickman kit in `template/`, checked, rendered, published to the `videos` branch and uploaded to every account tagged for group **`stickman`**.
 
-Look: black-outline stick figures with coloured shirts and guaranteed motion, flat colourful backgrounds, simple props (planets, clocks, bars, cards, stamps), caption card at the bottom, subscribe/follow CTA at the end. Voice `en-US-ChristopherNeural` (deep male; the `voice` input offers others).
+Look: the thing the voice is talking about, drawn big on a flat colourful background (a koala, a heart, a rocket: every such object is drawn as an SVG illustration by its own LLM call, the way the [fact video](/docs/fact) draws what it talks about), presented by a classic hand-drawn stickman: a very big round head with a hair tuft, tall oval eyes, brows and a wide smile, hair-thin lines for the body, small glove hands. The stickman opens and closes the reel and in between appears only where it has something to do; a scene that only needs the object shows the object alone. Caption card at the bottom, subscribe/follow CTA at the end. Voice `en-US-ChristopherNeural` (deep male; the `voice` input offers others).
+
+The stickman is never still: it breathes and shifts its weight over planted feet, walks or runs with steps that match the distance, bends from one pose into the next instead of snapping, and its body follows its face (it slumps when sad, shakes when it laughs, pulls back when surprised). On a dark background it is drawn in white.
 
 It is fully separate from the story and NotebookLM pipelines:
 
@@ -40,7 +42,7 @@ Script format: paragraphs separated by blank lines: hook question ending with "?
 
 1. **guard** – daily target check on `stickman.json`.
 2. **precheck** – at least one upload account for group `stickman` (YouTube or Instagram; when both are missing the run cancels itself, grey Cancelled with the reason in the run summary; skipped for `upload=off`), keys and tool checks (out of Actions minutes = same cancel).
-3. **author** – `pick_fact.py` (auto mode; it also reads `notes/stickman.md`, the [audience notes](/docs/feedback) for the channels of group `stickman`, once the Maintain workflow has written them) → `tts.py` (narration.json) → `prepare.mjs` (fonts, sfx, pad) → `make_rms.py` → LLM writes `meta.json`, `data.ts`, `scenes.tsx` → `generate_stick_reel.py` checks: scenes tile the narration and cut on line boundaries, at least one `<Stick>` per scene, allowed imports and SFX names, `tsc`, headless-Chrome stills, flat-frame and **motion** check (two stills per scene must differ), up to 3 fix rounds. Scene code is committed to main under `facts/<slug>/`.
+3. **author** – `pick_fact.py` (auto mode; it also reads `notes/stickman.md`, the [audience notes](/docs/feedback) for the channels of group `stickman`, once the Maintain workflow has written them) → `tts.py` (narration.json) → `prepare.mjs` (fonts, sfx, pad) → `make_rms.py` → LLM writes `meta.json`, `data.ts`, `scenes.tsx` and `objects.json` (the 2-6 things its scenes show, each with a sentence that says what it looks like) → `generate_stick_reel.py` checks: scenes tile the narration and cut on line boundaries, every scene shows an object or the host, the host is in the first and the last scene and not in every scene, every `<Obj>` is listed and every listed object is shown, allowed imports and SFX names → one LLM call per object draws it (three tries; the reply is stripped of everything that is not a drawing; an object no model could draw becomes its name on a card, so a drawing never costs the day's reel) and `src/objects.ts` is written → `tsc`, headless-Chrome stills, flat-frame and **motion** check (two stills per scene must differ), up to 3 fix rounds (an object is drawn once, not again on a rewrite). Scene code and the drawn objects are committed to main under `facts/<slug>/`.
 4. **render** – `npx remotion render … --gl swangle`; `finalize_reel.py` (h264, loudnorm, thumbnail, probe checks).
 5. **publish** – `publish_reel.py` copies to `stickman/<slug>-<run>/` on the `videos` branch and rebuilds `stickman.json`, `stickman/index.html`, `stickman/README.md`; `captions.py --base-tags` writes the title/description/tags.
 6. **upload** – `upload-video.yml` with group `stickman` (accounts whose `YT_USERn_FOR` / `IG_USERn_FOR` contain `stickman`).
@@ -51,7 +53,7 @@ Script format: paragraphs separated by blank lines: hook question ending with "?
 ```bash
 cd .github/skills/stickman-reel/template
 npm ci
-cp ../facts/<slug>/{data.ts,scenes.tsx,brand.ts} src/
+cp ../facts/<slug>/{data.ts,scenes.tsx,brand.ts,objects.ts} src/   # objects.ts: reels made since 24 Dec 2026
 node prepare.mjs <TOTAL>          # TOTAL = narration.json duration
 cp <voice.mp3> public/voice.mp3 && python tools/make_rms.py public/voice.mp3 src/rms.json
 npx tsc --noEmit

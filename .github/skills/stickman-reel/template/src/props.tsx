@@ -1,6 +1,7 @@
 import React from 'react';
 import { interpolate, spring, useCurrentFrame } from 'remotion';
 import { C, FPS, SPRING, BOUNCY, clamp } from './theme';
+import { OBJECTS } from './objects';
 
 const O = C.outline;
 const k01 = (k: number) => Math.max(0, Math.min(1, k));
@@ -160,6 +161,19 @@ export const Draw: React.FC<{ d: string; k?: number; len?: number; color?: strin
 );
 
 // ---------- things ----------
+/** The thing the voice is talking about, drawn for this reel (objects.ts): centred on (x, y), `w` wide and tall.
+ `k` = pop spring. `loop` keeps it alive once it is there: float (bobs), pulse (breathes), sway (rocks), spin, none. */
+export const Obj: React.FC<{ name: string; x: number; y: number; w?: number; k?: number; loop?: 'float' | 'pulse' | 'sway' | 'spin' | 'none'; rot?: number; flip?: boolean; seed?: number }> = ({ name, x, y, w = 260, k = 1, loop = 'float', rot = 0, flip, seed = 0 }) => {
+  const f = useCurrentFrame();
+  const sc = (w / 400) * (0.5 + 0.5 * Math.max(0, Math.min(1.12, k))) * (loop === 'pulse' ? 1 + 0.04 * Math.sin(f / 7 + seed) : 1);
+  const turn = rot + (loop === 'spin' ? f * 1.2 : loop === 'sway' ? Math.sin(f / 12 + seed) * 5 : 0);
+  return (
+    <g transform={`translate(${x},${y + (loop === 'float' ? Math.sin(f / 14 + seed) * 6 : 0)}) rotate(${turn}) scale(${flip ? -sc : sc},${sc})`} opacity={k01(k)}>
+      <g transform="translate(-200,-200)" dangerouslySetInnerHTML={{ __html: OBJECTS[name] ?? '' }} />
+    </g>
+  );
+};
+
 export const Sun: React.FC<{ x: number; y: number; s?: number; k?: number }> = ({ x, y, s = 1, k = 1 }) => {
   const f = useCurrentFrame();
   return (

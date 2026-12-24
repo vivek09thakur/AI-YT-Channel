@@ -16,7 +16,7 @@ export const mouthOpen = (who: string, t: number) => {
 /** f = local frame, t = absolute second, lf(sec) = local frame at which absolute second `sec` happens */
 export const useT = (t0: number) => {
   const f = useCurrentFrame();
-  return { f, t: t0 + f / FPS, lf: (s: number) => f - Math.round((s - t0) * FPS) };
+  return { f, t: t0 + f / FPS, lf: (s: number) => Math.round((s - t0) * FPS) };
 };
 export const sp = (frame: number, cfg = SPRING) => spring({ frame, fps: FPS, config: cfg });
 export const breathe = (f: number, a = 1.5, p = 22) => Math.sin(f / p) * a;
@@ -66,7 +66,9 @@ export const Space: React.FC<{ f: number; color?: string; stars?: number }> = ({
   <>
     <rect width={540} height={960} fill={color} />
     {Array.from({ length: stars }).map((_, i) => {
-      const x = (i * 157) % 540, y = 80 + ((i * 233) % 800);
+      // scattered, not on a line: the fractional part of a large sine is a cheap random number per star
+      const rnd = (k: number) => { const v = Math.sin(i * k + 1) * 43758.5453; return v - Math.floor(v); };
+      const x = rnd(12.9898) * 540, y = 80 + rnd(78.233) * 800;
       return <circle key={i} cx={x} cy={y} r={1.6 + (i % 3)} fill={C.white} opacity={0.4 + 0.6 * Math.abs(Math.sin(f / 10 + i))} />;
     })}
   </>

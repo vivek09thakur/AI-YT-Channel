@@ -1,8 +1,10 @@
 name: Generate - Stickman fact reel
 
 # Daily: an LLM looks at the facts already on the videos branch (stickman.json), picks a fresh surprising fact, writes
-# the 30-45 s narration (hook question -> answer right away -> why -> subscribe/follow), the kit renders
-# it as a stick-figure animation (Remotion), publishes to stickman/<slug>-<run> and uploads to the accounts of group
+# the 30-45 s narration (hook question -> answer right away -> why -> subscribe/follow) and the scenes; every object
+# the scenes show (a koala, a heart, a rocket) is drawn as an SVG illustration by its own LLM call, the way the Meta AI
+# fact video draws what it talks about, and a stickman presents it where it has something to do. The kit renders that
+# (Remotion), publishes to stickman/<slug>-<run> and uploads to the accounts of group
 # "stickman". By hand: same, or give your own topic / script. The audience notes the Maintain workflow writes for the
 # group (notes/stickman.md on the videos branch, once a channel uploads with it) go into the fact pick (pipeline/feedback.py).
 # Own kit (.github/skills/stickman-reel), own scripts (pipeline/stick/), own concurrency group, own folder + index on
@@ -341,7 +343,7 @@ jobs:
           node prepare.mjs "${{ steps.narr.outputs.total }}"
           cp ../voice.mp3 public/voice.mp3
           python tools/make_rms.py public/voice.mp3 src/rms.json
-      - name: Scene code (LLM, checked with tsc + headless Chrome stills + motion check)
+      - name: Scene code + drawn objects (LLM, checked with tsc + headless Chrome stills + motion check)
         run: |
           python pipeline/stick/generate_stick_reel.py --topic "$TOPIC" --narration work/narration.json --project "$PROJECT" --kit "$KIT" \
             --slug "${{ steps.slug.outputs.slug }}" --page-name "$PAGE_NAME" --notes "$NOTES" \
@@ -408,6 +410,8 @@ jobs:
         run: |
           slug="${{ needs.author.outputs.slug }}"
           cp "bundle/$KIT/facts/$slug/data.ts" "bundle/$KIT/facts/$slug/scenes.tsx" "bundle/$KIT/facts/$slug/brand.ts" "$PROJECT/src/"
+          # the objects the scenes show, drawn in the author job; a fact written before objects existed has none
+          if [ -f "bundle/$KIT/facts/$slug/objects.ts" ]; then cp "bundle/$KIT/facts/$slug/objects.ts" "$PROJECT/src/"; fi
           cd "$PROJECT"
           node prepare.mjs "${{ needs.author.outputs.total }}"
           cp ../../bundle/work/voice.mp3 public/voice.mp3
@@ -509,7 +513,7 @@ jobs:
             echo
             echo "Overview: https://github.com/${{ github.repository }}/blob/videos/stickman/README.md"
             echo
-            echo "Scene code committed to \`${{ env.KIT }}/facts/$slug/\` on \`${{ github.ref_name }}\`; copy data.ts/scenes.tsx/brand.ts into the template's src/ to re-render."
+            echo "Scene code committed to \`${{ env.KIT }}/facts/$slug/\` on \`${{ github.ref_name }}\`; copy data.ts/scenes.tsx/brand.ts/objects.ts into the template's src/ to re-render."
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Uploads go to accounts allowed for group "stickman" (YT_USERn_FOR / IG_USERn_FOR secrets).

@@ -1,0 +1,4 @@
+[
+  { "name": "asteroid", "draw": "a grey lumpy space rock with three round craters and an orange-yellow flame tail trailing to the upper right" },
+  { "name": "thermometer", "draw": "a tall glass thermometer with the red liquid risen to the top, a round red bulb at the bottom, tick marks on the right and two wavy orange heat lines on the left" }
+]
