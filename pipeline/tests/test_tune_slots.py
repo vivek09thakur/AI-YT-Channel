@@ -37,7 +37,8 @@ class CronAndWorkflowFiles(unittest.TestCase):
 
     def test_real_workflows(self):
         specs = {s['id']: s for s in ts.load_specs(ROOT / '.github' / 'workflows')}
-        self.assertEqual(set(specs), {'story', 'mythology', 'fact', 'nlm'}, 'stickman has its crons commented out, so it is not tuned')
+        self.assertEqual(set(specs), {'story', 'mythology', 'fact', 'nlm', 'stickman'}, 'every generator has a live schedule since 24 Dec 2026')
+        self.assertEqual((specs['stickman']['configured'], specs['stickman']['group'], specs['stickman']['index']), (['02:30', '04:30'], 'stickman', 'stickman.json'))
         self.assertEqual(specs['story']['configured'], ['02:00', '04:00'])
         self.assertEqual((specs['story']['group'], specs['story']['target'], specs['story']['index']), ('story', 2, 'videos.json'))
         self.assertEqual((specs['mythology']['configured'], specs['mythology']['group']), (['03:00'], 'mythology'))

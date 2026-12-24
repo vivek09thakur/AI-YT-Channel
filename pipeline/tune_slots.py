@@ -16,9 +16,9 @@ The loop, per workflow (the ones whose guard line carries --slots <id>):
           of the workflow file (the original slot), and that hour is not tried again for 14 days.
 
 Guard and dashboard read the active due times from notes/slots.json while it is less than 4 days old
-(pipeline/published_today.py --slots <id>, dashboard/src/lib/slots.ts), so when Maintain stops running the configured
-slots apply again by themselves. The repository variable SLOT_TUNING=off (passed here as --reset) puts every workflow
-back on its configured slot and forgets the state.
+(pipeline/published_today.py --slots <id>; the dashboard's src/lib/slots.ts in the GWUA repo), so when Maintain stops
+running the configured slots apply again by themselves. The repository variable SLOT_TUNING=off (passed here as
+--reset) puts every workflow back on its configured slot and forgets the state.
 
 usage: tune_slots.py --analytics DIR --workflows .github/workflows --indexes SITE --out notes/slots.json
                      [--previous SITE/notes/slots.json] [--now ISO-8601] [--reset]
@@ -127,8 +127,8 @@ def parse_workflow(path):
 
 
 def load_specs(workflows_dir):
-    """The tunable workflows: a guard with --slots and a live schedule (one whose crons are commented out, like the
-    paused stickman reel, is neither moved nor in anyone's way)."""
+    """The tunable workflows: a guard with --slots and a live schedule (one whose crons are commented out is neither
+    moved nor in anyone's way)."""
     specs = [parse_workflow(p) for p in sorted(Path(workflows_dir).glob('generate-*.yml'))]
     return [s for s in specs if s and s['ticks']]
 

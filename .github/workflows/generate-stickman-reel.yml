@@ -12,21 +12,18 @@ name: Generate - Stickman fact reel
 # the videos branch. Nothing here touches the other workflows.
 
 on:
-  # The cron is switched off: while the stickman group had no upload account, every scheduled run cancelled itself in
-  # the pre-run check. The dashboard's /api/trigger skips this workflow until a configured account for group stickman
-  # exists (pausedUntilAccount in dashboard/src/lib/model.ts) and then starts it on its own, which it does since the
-  # group's Instagram page was connected on 23 Dec 2026 (IG_USER3; YT_USER3 is still open). Manual runs work either
-  # way. Uncomment the schedule block below so GitHub's cron backs the trigger up, as it does for the other
-  # workflows; the slot tuning (pipeline/tune_slots.py) takes a workflow in once its schedule is live.
-  # schedule:
-  #   # 2 reels a day, due 8:00 am and 10:00 am IST by default (mornings, like every other post since 21 Dec); the Maintain workflow's slot tuning (pipeline/tune_slots.py,
-  #   # notes/slots.json) may move one of them once this schedule is live, as for the other generators. GitHub delays or
-  #   # drops cron slots that sit on the hour / half hour, so every tick is on :27 / :57, every 30 minutes from 6:57 am to
-  #   # 9:27 pm IST. The guard job lets a tick work only while a reel that is due by then is still missing (DUE_UTC below),
-  #   # so the retries keep going until the reel is published, never make a third reel, and never make the second one
-  #   # before its due time. Cron times are UTC (IST minus 5:30). The dashboard's /api/trigger starts the same runs every
-  #   # 15 min when this cron does not.
-  #   - cron: '27,57 1-15 * * *'   # 6:57 am ... 9:27 pm IST, every 30 min; a tick before the first due time does nothing
+  schedule:
+    # 2 reels a day, due 8:00 am and 10:00 am IST by default (mornings, like every other post since 21 Dec); the Maintain workflow's slot tuning (pipeline/tune_slots.py,
+    # notes/slots.json) may move one of them, as for the other generators. GitHub delays or
+    # drops cron slots that sit on the hour / half hour, so every tick is on :27 / :57, every 30 minutes from 6:57 am to
+    # 9:27 pm IST. The guard job lets a tick work only while a reel that is due by then is still missing (DUE_UTC below),
+    # so the retries keep going until the reel is published, never make a third reel, and never make the second one
+    # before its due time. Cron times are UTC (IST minus 5:30).
+    # This schedule is what starts the reel since 24 Dec 2026. Until then it was commented out (the group had no upload
+    # account before 23 Dec, IG_USER3; YT_USER3 is still open) and the dashboard's /api/trigger started the runs. The
+    # dashboard has left this repo (it lives in the GWUA repo); where its trigger is switched on, it starts the same
+    # runs every 15 min when this cron does not.
+    - cron: '27,57 1-15 * * *'   # 6:57 am ... 9:27 pm IST, every 30 min; a tick before the first due time does nothing
   workflow_dispatch:
     inputs:
       topic:
