@@ -1,0 +1,792 @@
+{
+ "fps": 30,
+ "duration": 59.37,
+ "total_frames": 1781,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Why did a brave young king kill",
+   "t0": 0.15,
+   "t1": 1.678,
+   "f0": 4,
+   "f1": 50,
+   "words": [
+    {
+     "w": "Why",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "a",
+     "f": 15
+    },
+    {
+     "w": "brave",
+     "f": 17
+    },
+    {
+     "w": "young",
+     "f": 26
+    },
+    {
+     "w": "king",
+     "f": 36
+    },
+    {
+     "w": "kill",
+     "f": 43
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "his own father in battle?",
+   "t0": 1.678,
+   "t1": 2.9,
+   "f0": 50,
+   "f1": 87,
+   "words": [
+    {
+     "w": "his",
+     "f": 50
+    },
+    {
+     "w": "own",
+     "f": 56
+    },
+    {
+     "w": "father",
+     "f": 61
+    },
+    {
+     "w": "in",
+     "f": 72
+    },
+    {
+     "w": "battle?",
+     "f": 76
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "He fought Arjuna without knowing the truth.",
+   "t0": 3.8,
+   "t1": 5.97,
+   "f0": 114,
+   "f1": 179,
+   "words": [
+    {
+     "w": "He",
+     "f": 114
+    },
+    {
+     "w": "fought",
+     "f": 118
+    },
+    {
+     "w": "Arjuna",
+     "f": 128
+    },
+    {
+     "w": "without",
+     "f": 139
+    },
+    {
+     "w": "knowing",
+     "f": 152
+    },
+    {
+     "w": "the",
+     "f": 165
+    },
+    {
+     "w": "truth.",
+     "f": 170
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Arjuna leads a sacred horse across the ancient earth.",
+   "t0": 6.87,
+   "t1": 9.61,
+   "f0": 206,
+   "f1": 288,
+   "words": [
+    {
+     "w": "Arjuna",
+     "f": 206
+    },
+    {
+     "w": "leads",
+     "f": 217
+    },
+    {
+     "w": "a",
+     "f": 227
+    },
+    {
+     "w": "sacred",
+     "f": 229
+    },
+    {
+     "w": "horse",
+     "f": 240
+    },
+    {
+     "w": "across",
+     "f": 249
+    },
+    {
+     "w": "the",
+     "f": 260
+    },
+    {
+     "w": "ancient",
+     "f": 266
+    },
+    {
+     "w": "earth.",
+     "f": 279
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "The white beast wanders into",
+   "t0": 10.51,
+   "t1": 11.823,
+   "f0": 315,
+   "f1": 355,
+   "words": [
+    {
+     "w": "The",
+     "f": 315
+    },
+    {
+     "w": "white",
+     "f": 320
+    },
+    {
+     "w": "beast",
+     "f": 328
+    },
+    {
+     "w": "wanders",
+     "f": 337
+    },
+    {
+     "w": "into",
+     "f": 348
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "the southern realm of Manipur.",
+   "t0": 11.823,
+   "t1": 13.19,
+   "f0": 355,
+   "f1": 396,
+   "words": [
+    {
+     "w": "the",
+     "f": 355
+    },
+    {
+     "w": "southern",
+     "f": 360
+    },
+    {
+     "w": "realm",
+     "f": 373
+    },
+    {
+     "w": "of",
+     "f": 381
+    },
+    {
+     "w": "Manipur.",
+     "f": 384
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "Young King Babruvahana stops the royal animal at once.",
+   "t0": 14.09,
+   "t1": 17.18,
+   "f0": 423,
+   "f1": 515,
+   "words": [
+    {
+     "w": "Young",
+     "f": 423
+    },
+    {
+     "w": "King",
+     "f": 433
+    },
+    {
+     "w": "Babruvahana",
+     "f": 441
+    },
+    {
+     "w": "stops",
+     "f": 464
+    },
+    {
+     "w": "the",
+     "f": 474
+    },
+    {
+     "w": "royal",
+     "f": 480
+    },
+    {
+     "w": "animal",
+     "f": 491
+    },
+    {
+     "w": "at",
+     "f": 503
+    },
+    {
+     "w": "once.",
+     "f": 507
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "He wants to defend his borders from outsiders.",
+   "t0": 18.08,
+   "t1": 20.41,
+   "f0": 542,
+   "f1": 612,
+   "words": [
+    {
+     "w": "He",
+     "f": 542
+    },
+    {
+     "w": "wants",
+     "f": 546
+    },
+    {
+     "w": "to",
+     "f": 555
+    },
+    {
+     "w": "defend",
+     "f": 559
+    },
+    {
+     "w": "his",
+     "f": 570
+    },
+    {
+     "w": "borders",
+     "f": 576
+    },
+    {
+     "w": "from",
+     "f": 588
+    },
+    {
+     "w": "outsiders.",
+     "f": 596
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 6,
+   "text": "He never guessed the archer was his father.",
+   "t0": 21.31,
+   "t1": 23.29,
+   "f0": 639,
+   "f1": 699,
+   "words": [
+    {
+     "w": "He",
+     "f": 639
+    },
+    {
+     "w": "never",
+     "f": 643
+    },
+    {
+     "w": "guessed",
+     "f": 651
+    },
+    {
+     "w": "the",
+     "f": 663
+    },
+    {
+     "w": "archer",
+     "f": 668
+    },
+    {
+     "w": "was",
+     "f": 678
+    },
+    {
+     "w": "his",
+     "f": 683
+    },
+    {
+     "w": "father.",
+     "f": 689
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 7,
+   "text": "A fierce war begins on the dusty ground.",
+   "t0": 24.19,
+   "t1": 26.37,
+   "f0": 726,
+   "f1": 791,
+   "words": [
+    {
+     "w": "A",
+     "f": 726
+    },
+    {
+     "w": "fierce",
+     "f": 728
+    },
+    {
+     "w": "war",
+     "f": 740
+    },
+    {
+     "w": "begins",
+     "f": 746
+    },
+    {
+     "w": "on",
+     "f": 758
+    },
+    {
+     "w": "the",
+     "f": 762
+    },
+    {
+     "w": "dusty",
+     "f": 769
+    },
+    {
+     "w": "ground.",
+     "f": 779
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 8,
+   "text": "Babruvahana aims a sharp celestial arrow.",
+   "t0": 27.27,
+   "t1": 29.69,
+   "f0": 818,
+   "f1": 891,
+   "words": [
+    {
+     "w": "Babruvahana",
+     "f": 818
+    },
+    {
+     "w": "aims",
+     "f": 841
+    },
+    {
+     "w": "a",
+     "f": 849
+    },
+    {
+     "w": "sharp",
+     "f": 851
+    },
+    {
+     "w": "celestial",
+     "f": 862
+    },
+    {
+     "w": "arrow.",
+     "f": 880
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 9,
+   "text": "The heavy weapon strikes Arjuna straight in the chest.",
+   "t0": 30.59,
+   "t1": 33.05,
+   "f0": 918,
+   "f1": 991,
+   "words": [
+    {
+     "w": "The",
+     "f": 918
+    },
+    {
+     "w": "heavy",
+     "f": 923
+    },
+    {
+     "w": "weapon",
+     "f": 931
+    },
+    {
+     "w": "strikes",
+     "f": 941
+    },
+    {
+     "w": "Arjuna",
+     "f": 952
+    },
+    {
+     "w": "straight",
+     "f": 962
+    },
+    {
+     "w": "in",
+     "f": 975
+    },
+    {
+     "w": "the",
+     "f": 978
+    },
+    {
+     "w": "chest.",
+     "f": 983
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 10,
+   "text": "The mighty Pandava hero falls lifeless to the earth.",
+   "t0": 33.95,
+   "t1": 36.74,
+   "f0": 1019,
+   "f1": 1102,
+   "words": [
+    {
+     "w": "The",
+     "f": 1019
+    },
+    {
+     "w": "mighty",
+     "f": 1024
+    },
+    {
+     "w": "Pandava",
+     "f": 1036
+    },
+    {
+     "w": "hero",
+     "f": 1050
+    },
+    {
+     "w": "falls",
+     "f": 1057
+    },
+    {
+     "w": "lifeless",
+     "f": 1067
+    },
+    {
+     "w": "to",
+     "f": 1083
+    },
+    {
+     "w": "the",
+     "f": 1087
+    },
+    {
+     "w": "earth.",
+     "f": 1092
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 11,
+   "text": "Queen Ulupi rushes forward to the bloody field.",
+   "t0": 37.64,
+   "t1": 40.01,
+   "f0": 1129,
+   "f1": 1200,
+   "words": [
+    {
+     "w": "Queen",
+     "f": 1129
+    },
+    {
+     "w": "Ulupi",
+     "f": 1138
+    },
+    {
+     "w": "rushes",
+     "f": 1147
+    },
+    {
+     "w": "forward",
+     "f": 1158
+    },
+    {
+     "w": "to",
+     "f": 1171
+    },
+    {
+     "w": "the",
+     "f": 1175
+    },
+    {
+     "w": "bloody",
+     "f": 1180
+    },
+    {
+     "w": "field.",
+     "f": 1191
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 12,
+   "text": "She carries a glowing divine gemstone from the serpents.",
+   "t0": 40.91,
+   "t1": 43.71,
+   "f0": 1227,
+   "f1": 1311,
+   "words": [
+    {
+     "w": "She",
+     "f": 1227
+    },
+    {
+     "w": "carries",
+     "f": 1233
+    },
+    {
+     "w": "a",
+     "f": 1245
+    },
+    {
+     "w": "glowing",
+     "f": 1247
+    },
+    {
+     "w": "divine",
+     "f": 1259
+    },
+    {
+     "w": "gemstone",
+     "f": 1270
+    },
+    {
+     "w": "from",
+     "f": 1284
+    },
+    {
+     "w": "the",
+     "f": 1292
+    },
+    {
+     "w": "serpents.",
+     "f": 1297
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 13,
+   "text": "She places the healing jewel on his cold heart.",
+   "t0": 44.61,
+   "t1": 47.01,
+   "f0": 1338,
+   "f1": 1410,
+   "words": [
+    {
+     "w": "She",
+     "f": 1338
+    },
+    {
+     "w": "places",
+     "f": 1344
+    },
+    {
+     "w": "the",
+     "f": 1355
+    },
+    {
+     "w": "healing",
+     "f": 1361
+    },
+    {
+     "w": "jewel",
+     "f": 1374
+    },
+    {
+     "w": "on",
+     "f": 1384
+    },
+    {
+     "w": "his",
+     "f": 1388
+    },
+    {
+     "w": "cold",
+     "f": 1393
+    },
+    {
+     "w": "heart.",
+     "f": 1401
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 14,
+   "text": "Arjuna wakes up and opens his tired eyes.",
+   "t0": 47.91,
+   "t1": 50.29,
+   "f0": 1437,
+   "f1": 1509,
+   "words": [
+    {
+     "w": "Arjuna",
+     "f": 1437
+    },
+    {
+     "w": "wakes",
+     "f": 1450
+    },
+    {
+     "w": "up",
+     "f": 1461
+    },
+    {
+     "w": "and",
+     "f": 1465
+    },
+    {
+     "w": "opens",
+     "f": 1472
+    },
+    {
+     "w": "his",
+     "f": 1483
+    },
+    {
+     "w": "tired",
+     "f": 1489
+    },
+    {
+     "w": "eyes.",
+     "f": 1500
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 15,
+   "text": "He proudly hugs the son who defeated him.",
+   "t0": 51.19,
+   "t1": 53.37,
+   "f0": 1536,
+   "f1": 1601,
+   "words": [
+    {
+     "w": "He",
+     "f": 1536
+    },
+    {
+     "w": "proudly",
+     "f": 1540
+    },
+    {
+     "w": "hugs",
+     "f": 1554
+    },
+    {
+     "w": "the",
+     "f": 1561
+    },
+    {
+     "w": "son",
+     "f": 1567
+    },
+    {
+     "w": "who",
+     "f": 1573
+    },
+    {
+     "w": "defeated",
+     "f": 1579
+    },
+    {
+     "w": "him.",
+     "f": 1595
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 16,
+   "text": "Subscribe for a new story every day.",
+   "t0": 54.27,
+   "t1": 56.37,
+   "f0": 1628,
+   "f1": 1691,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1628
+    },
+    {
+     "w": "for",
+     "f": 1648
+    },
+    {
+     "w": "a",
+     "f": 1654
+    },
+    {
+     "w": "new",
+     "f": 1656
+    },
+    {
+     "w": "story",
+     "f": 1663
+    },
+    {
+     "w": "every",
+     "f": 1674
+    },
+    {
+     "w": "day.",
+     "f": 1685
+    }
+   ]
+  }
+ ]
+}
