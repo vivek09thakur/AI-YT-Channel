@@ -49,7 +49,7 @@ const S1: React.FC<SP> = ({ t0, dur }) => {
   );
 };
 
-// 7.41-9.24 answer: VENUS stamp above the host, confetti, the host cheers
+// 7.41-9.24 answer: VENUS stamp on top, the planet beside the cheering host, confetti; nothing overlaps
 const S2: React.FC<SP> = ({ t0, dur }) => {
   const { f, t } = useT(t0);
   return (
@@ -57,10 +57,10 @@ const S2: React.FC<SP> = ({ t0, dur }) => {
       <Spot color={C.pink} />
       <Ground color={C.purple} />
       <Confetti k={pop(f, 2)} n={40} seed={3} cy={380} />
-      <Planet x={270} y={200} r={54} color={C.orange} stripes spin={-0.8} k={pop(f, 0)} />
-      <Stamp x={270} y={215} text="VENUS!" k={pop(f, 3)} color={C.red} rot={-8} />
-      <Check x={455} y={180} k={pop(f, 8)} s={1.2} />
-      <Stick x={270 + shake(f, 0, 6)} y={GROUND} s={1.15} pose="cheer" face="laugh" talk={mouthOpen('host', t)} />
+      <Stamp x={270} y={200} text="VENUS!" k={pop(f, 3)} color={C.red} rot={-8} />
+      <Planet x={415} y={410} r={62} color={C.orange} stripes spin={-0.8} k={pop(f, 0)} />
+      <Check x={475} y={300} k={pop(f, 8)} />
+      <Stick x={185 + shake(f, 0, 6)} y={GROUND} s={1.15} pose="cheer" face="laugh" talk={mouthOpen('host', t)} />
     </Stage>
   );
 };
