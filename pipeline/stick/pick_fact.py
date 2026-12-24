@@ -31,6 +31,8 @@ INTRO = (5, 18)    # words of each of the two intro questions
 # how an intro question may open; the two questions of a reel open differently, and so do the reels of a day
 OPENERS = ['Have you ever wondered', 'Ever wondered', 'Do you know', 'Did you know', 'Have you ever noticed', 'Can you guess',
            'What do you think', 'Would you believe']
+# openers that sound alike: a reel that opened with one keeps the next reels off both
+FAMILIES = [('Have you ever wondered', 'Ever wondered'), ('Do you know', 'Did you know')]
 CATEGORIES = ['space and planets', 'human body', 'animals', 'oceans and weather', 'world geography', 'history',
               'inventions and technology', 'food and everyday things', 'maths and numbers', 'language and words',
               'sports records', 'art, music and movies', 'India (places, records, culture)']
@@ -44,7 +46,8 @@ Categories to rotate through: {categories}
 Pick the NEXT fact. Rules:
 - Never repeat a published fact or topic, not even asked in different words (the list above is only the newest 30; the whole index is checked). Prefer a category that has not appeared in the last 5 entries.
 - ONE surprising, verifiable, true fact with a concrete core (a number, a name, a place, a comparison).
-- Write the narration as plain paragraphs separated by blank lines, in exactly this order:
+- Write the narration as 6 to 8 paragraphs, every paragraph ONE sentence, a blank line between paragraphs (\\n\\n inside
+  the JSON string), in exactly this order:
   1. the first intro question, one sentence of {ilo} to {ihi} words ending with "?". It speaks to the viewer and
      opens the subject with something they can picture, named in plain words (e.g. "Have you ever wondered whether
      every planet spins the same way?"), never an abstraction ("the mysteries of history", "the wonders of nature")
@@ -54,7 +57,8 @@ Pick the NEXT fact. Rules:
      friend asks another: say each aloud and rewrite it if it does not sound natural. Neither question gives the
      answer, names it or hints at it.
   3. the answer, one short sentence ending with "!" (e.g. "It's Venus!")
-  4. two to four explanation lines (one sentence each, present tense, concrete numbers or everyday comparisons)
+  4. two to four explanations, each its own paragraph of one sentence (present tense, concrete numbers or everyday
+     comparisons)
   5. the closing line: "If you like knowing facts like this, subscribe and follow for more."
 - {lo}-{hi} words in total. No hashtags, no emojis, no brackets, no stage directions, no title, no "[pause]".
 - Title: under 60 characters, phrased as the question or "Did you know ..." so it is searchable.
@@ -98,9 +102,25 @@ def recent_openers(rows, n=3):
     return seen
 
 
-def intro_problems(first, second):
+def fresh_openers(rows, n=2):
+    """The openers the first question may use: all of them but the ones the newest n reels opened with, and the ones
+    that sound like those. With two reels a day, no reel opens the way the one before it or the one before that did."""
+    used = {x for o in recent_openers(rows, n) for x in next((f for f in FAMILIES if o in f), (o,))}
+    return [o for o in OPENERS if o not in used]
+
+
+def paragraphs(script):
+    """The narration's paragraphs. A reply that put every sentence on its own line with no blank line between them
+    is read line by line."""
+    paras = [p.strip() for p in re.split(r'\n\s*\n', script) if p.strip()]
+    lines = [x.strip() for x in script.splitlines() if x.strip()]
+    return lines if len(paras) < 6 <= len(lines) <= 8 else paras
+
+
+def intro_problems(first, second, fresh=None):
     """What is wrong with the two intro paragraphs: each is one question of the right length that speaks to the viewer,
-    and the second does not open the way the first did."""
+    the second does not open the way the first did, and the first (when `fresh` is given) not the way the newest
+    reels did."""
     problems = []
     for name, q in (('first', first), ('second', second)):
         n = len(q.split())
@@ -112,20 +132,24 @@ def intro_problems(first, second):
             problems.append(f'the {name} intro question must open with one of: {", ".join(OPENERS)}')
     if not problems and opener(first) == opener(second):
         problems.append(f'both intro questions open with "{opener(first)}"; open the second one differently')
+    if not problems and fresh and opener(first) not in fresh:
+        problems.append(f'the first intro question opens with "{opener(first)}" like the newest reels; open it with one of: '
+                        + ', '.join(f'"{o}"' for o in fresh))
     return problems
 
 
-def check(ans, rows=()):
+def check(ans, rows=(), fresh=None):
     problems = []
     script = str(ans.get('script') or '').strip()
-    paras = [p.strip() for p in re.split(r'\n\s*\n', script) if p.strip()]
+    paras = paragraphs(script)
     n = len(script.split())
     if not (WORDS[0] <= n <= WORDS[1]):
         problems.append(f'script has {n} words, need {WORDS[0]}-{WORDS[1]}')
     if len(paras) < 6:
-        problems.append('need 6-8 paragraphs: two intro questions, answer, 2-4 explanation lines, subscribe/follow line')
+        problems.append(f'need 6-8 paragraphs, got {len(paras)}: two intro questions, answer, 2-4 explanations, subscribe/follow line; '
+                        'every paragraph one sentence, a blank line between paragraphs')
     else:
-        problems += intro_problems(paras[0], paras[1])
+        problems += intro_problems(paras[0], paras[1], fresh)
         if not paras[2].rstrip().endswith('!'):
             problems.append('the third paragraph must be the answer, one short sentence ending with "!"')
         if not re.search(r'subscribe|follow', paras[-1], re.I):
@@ -156,13 +180,14 @@ def main():
     ap.add_argument('--theme', default='', help='force a category / subject, e.g. "space" or "Indian history"')
     ap.add_argument('--notes', default='')
     ap.add_argument('--feedback', default='', help='audience-notes file from the Maintain workflow (notes/stickman.md)')
-    ap.add_argument('--attempts', type=int, default=3)
+    ap.add_argument('--attempts', type=int, default=4)
     a = ap.parse_args()
 
     rows = load_rows(a.used)
     history = load_history(a.used)
-    used = recent_openers(rows)
-    lately = ('The newest reels opened with ' + ', '.join(f'"{o}"' for o in used) + ': open the first question with another one. ') if used else ''
+    fresh = fresh_openers(rows)
+    lately = ('This time the first question opens with one of ' + ', '.join(f'"{o}"' for o in fresh)
+              + ', because the newest reels opened with the others. ') if len(fresh) < len(OPENERS) else ''
     provider = 'gemini' if a.provider in ('', 'auto') else a.provider
     model = a.model or DEFAULT_MODEL.get(provider, '')
     prompt = PROMPT.format(history='\n'.join(history) or '- (nothing yet - this is the first fact)',
@@ -176,7 +201,8 @@ def main():
     for i in range(1, a.attempts + 1):
         text, _usage, p, m = call_with_fallback(provider, model, SYSTEM, messages, 1500)
         ans = parse_answer(text)
-        problems = check(ans, rows) if ans else ['reply was not a JSON object']
+        # a repeated opener is better than no reel: the last attempt is not held to it
+        problems = check(ans, rows, fresh if i < a.attempts else None) if ans else ['reply was not a JSON object']
         if not problems:
             print(f'fact picked by {p} {m} (attempt {i})')
             break
@@ -188,7 +214,7 @@ def main():
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    script = str(ans['script']).strip() + '\n'
+    script = '\n\n'.join(paragraphs(str(ans['script']).strip())) + '\n'
     (out / 'script.txt').write_text(script, encoding='utf-8')
     topic = ' '.join(str(ans['topic']).split())
     fact = ' '.join(str(ans['fact']).split())

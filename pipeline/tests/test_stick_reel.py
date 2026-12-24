@@ -137,6 +137,20 @@ class Intro(unittest.TestCase):
                 {'intro': 'Can you guess how long your blood vessels are?'}]
         self.assertEqual(pf.recent_openers(rows), ['Have you ever wondered', 'Did you know'])
         self.assertEqual(pf.recent_openers([]), [])
+        # the first question opens differently than the newest two reels, look-alikes included
+        fresh = pf.fresh_openers(rows)
+        self.assertEqual(fresh, ['Have you ever noticed', 'Can you guess', 'What do you think', 'Would you believe'])
+        self.assertEqual(pf.fresh_openers([]), pf.OPENERS)
+        again = pf.check(self.answer(self.LINES), fresh=fresh)
+        self.assertTrue(any('opens with "Have you ever wondered" like the newest reels' in p for p in again), again)
+        self.assertEqual(pf.check(self.answer(['Can you guess whether every planet spins the same way?'] + self.LINES[1:]), fresh=fresh), [])
+
+    def test_a_script_without_blank_lines_is_read_line_by_line(self):
+        ans = dict(self.answer(self.LINES), script='\n'.join(self.LINES))
+        self.assertEqual(pf.paragraphs(ans['script']), self.LINES)
+        self.assertEqual(pf.check(ans), [])
+        merged = pf.check(dict(ans, script='\n\n'.join(self.LINES[:3] + [' '.join(self.LINES[3:7])] + self.LINES[7:])))
+        self.assertTrue(any('need 6-8 paragraphs, got 5' in p for p in merged), merged)
 
     def test_the_host_stays_until_the_answer(self):
         narr = {'duration': 12.0, 'lines': [{'i': i, 'text': t, 't0': 3.0 * i, 't1': 3.0 * i + 2.5, 'para': True}
