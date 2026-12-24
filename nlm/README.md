@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-24 | pokemon | **Why Does Eevee Have So Many Evolutions?** | 1:06 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-eevee-can-evolve-into-so-many-forms-58/reel.mp4) (4 MB) | [#58](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51484383468) |
 | 2026-12-23 | physics | **Why Do Cats Always Land on Their Feet?** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-cats-always-land-on-their-feet-54/reel.mp4) (6 MB) | [#54](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51239001088) |
 | 2026-12-23 | space | **Why Do Astronauts Float in Space?** | 1:07 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-astronauts-float-even-though-earth-h-53/reel.mp4) (7 MB) | [#53](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51219775711) |
 | 2026-12-22 | physics | **Why Do Heavy Steel Ships Float on Water?** | 1:16 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-do-heavy-steel-ships-float-on-water-48/reel.mp4) (7 MB) | [#48](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50964389340) |
