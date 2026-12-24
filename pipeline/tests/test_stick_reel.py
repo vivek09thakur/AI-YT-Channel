@@ -145,6 +145,14 @@ class Intro(unittest.TestCase):
         self.assertTrue(any('opens with "Have you ever wondered" like the newest reels' in p for p in again), again)
         self.assertEqual(pf.check(self.answer(['Can you guess whether every planet spins the same way?'] + self.LINES[1:]), fresh=fresh), [])
 
+    def test_the_fact_of_the_prompts_own_example_is_taken(self):
+        copied = pf.check(self.answer(self.LINES), rows=pf.EXAMPLE_ROWS)
+        self.assertTrue(any('already published' in p and 'Which planet spins backwards?' in p for p in copied), copied)
+        reworded = dict(self.answer(self.LINES), topic='Have you ever wondered why Venus spins backwards?')
+        self.assertTrue(any('already published' in p for p in pf.check(reworded, rows=pf.EXAMPLE_ROWS)))
+        other = dict(self.answer(self.LINES), topic='Which planet has the most moons?', question='Do you know which planet has the most moons?')
+        self.assertEqual(pf.check(other, rows=pf.EXAMPLE_ROWS), [])
+
     def test_a_script_without_blank_lines_is_read_line_by_line(self):
         ans = dict(self.answer(self.LINES), script='\n'.join(self.LINES))
         self.assertEqual(pf.paragraphs(ans['script']), self.LINES)

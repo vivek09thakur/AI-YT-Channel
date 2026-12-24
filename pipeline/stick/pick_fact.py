@@ -31,6 +31,11 @@ INTRO = (5, 18)    # words of each of the two intro questions
 # how an intro question may open; the two questions of a reel open differently, and so do the reels of a day
 OPENERS = ['Have you ever wondered', 'Ever wondered', 'Do you know', 'Did you know', 'Have you ever noticed', 'Can you guess',
            'What do you think', 'Would you believe']
+# The fact the examples of this prompt and the example reel of the kit are written around. A model left to itself
+# picks it: the real run of 24 Dec 2026 did as soon as no Venus reel was in the index, and gave the answer away in
+# its first question. It counts as told from the start.
+EXAMPLE_ROWS = [{'title': 'Which planet spins backwards?', 'topic': 'Venus spins backwards'},
+                {'title': 'Why does Venus spin backwards?', 'topic': 'A day on Venus is longer than its year'}]
 # openers that sound alike: a reel that opened with one keeps the next reels off both
 FAMILIES = [('Have you ever wondered', 'Ever wondered'), ('Do you know', 'Did you know')]
 CATEGORIES = ['space and planets', 'human body', 'animals', 'oceans and weather', 'world geography', 'history',
@@ -46,6 +51,8 @@ Categories to rotate through: {categories}
 Pick the NEXT fact. Rules:
 - Never repeat a published fact or topic, not even asked in different words (the list above is only the newest 30; the whole index is checked). Prefer a category that has not appeared in the last 5 entries.
 - ONE surprising, verifiable, true fact with a concrete core (a number, a name, a place, a comparison).
+- The examples below are about Venus only to show the shape of a script. That fact is taken: nothing about Venus, its
+  spin or the length of its day.
 - Write the narration as 6 to 8 paragraphs, every paragraph ONE sentence, a blank line between paragraphs (\\n\\n inside
   the JSON string), in exactly this order:
   1. the first intro question, one sentence of {ilo} to {ihi} words ending with "?". It speaks to the viewer and
@@ -183,7 +190,7 @@ def main():
     ap.add_argument('--attempts', type=int, default=4)
     a = ap.parse_args()
 
-    rows = load_rows(a.used)
+    rows = load_rows(a.used) + EXAMPLE_ROWS
     history = load_history(a.used)
     fresh = fresh_openers(rows)
     lately = ('This time the first question opens with one of ' + ', '.join(f'"{o}"' for o in fresh)
