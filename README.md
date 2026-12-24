@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-24 | **Why Babruvahana Killed His Own Father Arjuna** | Why Babruvahana Killed His Own Father Arjuna | 0:59 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-babruvahana-killed-his-own-father-ar-59/shorts.mp4) (5 MB) | [#59](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51489606475) |
 | 2026-12-23 | **The 16,000 Wives Krishna Married on One Night** | The 16,000 Wives Krishna Married on One Night | 0:58 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/the-16-000-wives-krishna-married-on-one--55/shorts.mp4) (7 MB) | [#55](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51243598633) |
 | 2026-12-23 | **Why Jagannath Has No Arms and No Legs** | Why Jagannath Has No Arms and No Legs | 1:03 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-jagannath-has-no-arms-and-no-legs-54/shorts.mp4) (8 MB) | [#54](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51224573011) |
 | 2026-12-22 | **Why Sage Bhrigu Kicked Lord Vishnu** | Why Sage Bhrigu Kicked Lord Vishnu | 0:56 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-sage-bhrigu-kicked-lord-vishnu-47/shorts.mp4) (6 MB) | [#47](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/50968817288) |
