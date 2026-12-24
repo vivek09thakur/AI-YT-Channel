@@ -1,0 +1,111 @@
+{
+ "group": "mythology",
+ "date": "2026-12-24",
+ "source": "Meta AI",
+ "channels": [
+  "Trainer Red"
+ ],
+ "videos": 3,
+ "works": [
+  "Agastya ocean-drinking feat led at 40 views, 13.3/day, despite lowest retention 37.8%",
+  "Markandeya clinging to Shiva was close second at 24 views, 12.0/day, 62.5% chose to view",
+  "Data thin: top two differ 11% in views/day, 13.3 vs 12.0, under 30% threshold",
+  "Shorts feed drove 92.3% of traffic; search only 5.1%, browse 0.8%",
+  "45-59s median 25 views vs under 45s 24 views; data thin, 2 vs 1 videos"
+ ],
+ "avoid": [
+  "Lakshmana never sleeping got 10 views, 2.5/day, about 5x below top two per day",
+  "Do not chase its 20.0% like rate or 60.3% watched; only 10 views, data thin",
+  "Agastya hook converted worst: 47.4% chose to view vs 60.0-62.5% for others",
+  "Avoid judging length, format, or pipeline; all 3 are Shorts, same pipeline"
+ ],
+ "titles": [
+  "All 3 used Why + name + impossible act; best: Why Agastya Drank the Whole Ocean in One Sip, 40 views",
+  "Second: Why Markandeya Clung to Shiva When Death Came, 24 views; data thin on title pattern",
+  "Weakest same style: Why Lakshmana Never Slept for Fourteen Years, 10 views"
+ ],
+ "next_topics": [
+  "Why Hanuman Carried a Mountain in One Hand",
+  "Why Krishna Lifted a Hill on One Finger",
+  "Why Bhagiratha Brought a River Down From Heaven",
+  "Why Shiva Drank Poison That Could End the World",
+  "Why Vishnu Slept on a Serpent in the Ocean",
+  "Why Indra Hid Inside a Lotus Stem"
+ ],
+ "length": "Aim 42-49s for now; 24-40 views there, but length data thin with only 3 videos",
+ "summary": "With only 3 videos, Agastya and Markandeya tied near 12-13 views/day and Lakshmana lagged at 2.5/day, so most patterns are thin.",
+ "digest": {
+  "period": "2026-12-20 to 2026-12-22",
+  "has_retention": true,
+  "format": {
+   "Short 9:16": {
+    "n": 3,
+    "median_views": 24,
+    "median_like_rate": 7.5
+   }
+  },
+  "length": {
+   "under 45 s": {
+    "n": 1,
+    "median_views": 24,
+    "best": 24,
+    "median_like_rate": 4.2
+   },
+   "45-59 s": {
+    "n": 2,
+    "median_views": 25.0,
+    "best": 40,
+    "median_like_rate": 13.8
+   }
+  },
+  "pipeline": {
+   "Meta-AI mythology": {
+    "n": 3,
+    "median_views": 24,
+    "best": 40
+   }
+  },
+  "genre": {},
+  "uploads_per_day": {
+   "1-2 uploads that day": {
+    "n": 3,
+    "median_views": 24
+   }
+  }
+ },
+ "top": [
+  {
+   "title": "Why Agastya Drank the Whole Ocean in One Sip",
+   "views": 40,
+   "seconds": 47
+  },
+  {
+   "title": "Why Markandeya Clung to Shiva When Death Came",
+   "views": 24,
+   "seconds": 42
+  },
+  {
+   "title": "Why Lakshmana Never Slept for Fourteen Years",
+   "views": 10,
+   "seconds": 49
+  }
+ ],
+ "bottom": [
+  {
+   "title": "Why Lakshmana Never Slept for Fourteen Years",
+   "views": 10,
+   "seconds": 49
+  },
+  {
+   "title": "Why Markandeya Clung to Shiva When Death Came",
+   "views": 24,
+   "seconds": 42
+  },
+  {
+   "title": "Why Agastya Drank the Whole Ocean in One Sip",
+   "views": 40,
+   "seconds": 47
+  }
+ ],
+ "generated": "2026-12-24T02:49+00:00"
+}

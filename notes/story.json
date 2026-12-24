@@ -1,114 +1,115 @@
 {
  "group": "story",
- "date": "2026-12-22",
+ "date": "2026-12-24",
  "source": "Meta AI",
  "channels": [
   "IExplainHinduism"
  ],
  "videos": 57,
  "works": [
-  "Short 9:16 median 184 views, 2.0% likes, vs 16:9 median 8 views, 0.0% likes.",
-  "Folk-art story Shorts median 922.5 views, best 1151, vs manual 182.5 and Meta-AI 14.",
-  "Top 5 Shorts are folk-art Why titles at 1013 to 1151 views, all 50 to 68 seconds.",
-  "Yashoda/Krishna 1151 views at 191.8/day and 56.1% chose to view is fastest Short.",
-  "3+ uploads/day median 228 views vs 157.5 for 1-2/day, across 35 vs 8 videos.",
-  "Under 45s median 583 views, but only 4 videos and 1.2% likes, data is thin."
+  "Short 9:16 median 201 views, 1.9% likes, vs 16:9 median 10 views, 0.0% likes.",
+  "Folk-art story Shorts median 922.5 views, best 1152, vs manual 184 and Meta-AI 17.",
+  "Top 5 Shorts are folk-art Why titles at 1013 to 1152 views, all 50 to 68 seconds.",
+  "Yashoda/Krishna 1152 views at 144.0/day, 56.1% chose to view, fastest Short.",
+  "3+ uploads/day median 271 views vs 180 for 1-2/day, across 33 vs 9 videos.",
+  "60-69s median 271 views and 2.2% likes, but vs 45-79s gap is near 30%, data is thin."
  ],
  "avoid": [
-  "16:9 median 8 views, 0.0% likes; 5 of 7 worst are 16:9 at 0 to 5 views.",
-  "Meta-AI mythology median 14 views in 11 videos, despite one 993-view outlier.",
-  "80s+ median 16 views, best 17, but only 2 videos, data is thin.",
-  "70-79s like rate 0.9% vs 2.4% at 45-59s and 2.7% at 60-69s."
+  "16:9 median 10 views, 0.0% likes; 5 of 7 worst are 16:9 at 0 to 5 views.",
+  "Meta-AI mythology median 17 views in 11 videos, despite one 995-view outlier.",
+  "80s+ median 16.5 views, best 17, but only 2 videos, data is thin.",
+  "70-79s like rate 1.0% vs 2.2% at 45-59s and 60-69s, median 218 views.",
+  "Duplicate angle failed: 'Why did Hanuman forget he could fly' got 6 views."
  ],
  "titles": [
-  "'Why Yashoda Saw the Universe Inside Krishna's Mouth' got 1151 views, 62s.",
-  "'Why Ganesha Circled His Parents' got 1072 views, 58.5% watched, 68s.",
+  "'Why Yashoda Saw the Universe Inside Krishna's Mouth' got 1152 views, 62s.",
+  "'Why Ganesha Circled His Parents' got 1076 views, 58.5% watched, 68s.",
   "'Why Hanuman Forgot His Own Divine Powers' got 1061 views, forgotten-power angle.",
-  "'Why Sita Asked for the Golden Deer' got 1027 views, desire for impossible thing."
+  "'Why Sita Asked for the Golden Deer' got 1028 views, desire for impossible thing."
  ],
  "next_topics": [
-  "Why Lakshmana cut a line Sita was told never to cross",
-  "Why Bhishma chose to lie on a bed of arrows",
-  "Why Agastya drank the whole ocean in one sip",
-  "Why Indra hid inside a lotus stem from fear",
-  "Why Krishna accepted Gandhari's curse without anger",
-  "Why Arjuna lived a year disguised as a dance teacher"
+  "Why Shiva drank poison and kept it in his throat",
+  "Why Krishna showed Arjuna a form no one could bear",
+  "Why Savitri followed Yama to win back her husband",
+  "Why Indra cut off the wings of flying mountains",
+  "Why Ganga agreed to flow through Shiva's hair",
+  "Why Narada cursed Vishnu to lose his wife"
  ],
- "length": "Aim 50-68 seconds: top 5 Shorts sit there; 45-79s medians 177-228 differ under 30%, data is thin.",
- "summary": "Make folk-art 9:16 Why Shorts at 50-68 seconds; 16:9 and Meta-AI medians are near zero.",
+ "length": "Aim 50-68 seconds: top 5 Shorts sit there; 45-79s medians 191.5-271, data is thin.",
+ "summary": "Make folk-art 9:16 Why Shorts at 50-68s; 16:9 and Meta-AI versions get near-zero views.",
  "digest": {
-  "period": "2026-12-01 to 2026-12-20",
+  "period": "2026-12-02 to 2026-12-22",
   "has_retention": true,
   "format": {
    "16:9 landscape": {
-    "n": 14,
-    "median_views": 8.0,
+    "n": 15,
+    "median_views": 10,
     "median_like_rate": 0.0
    },
    "Short 9:16": {
-    "n": 43,
-    "median_views": 184,
-    "median_like_rate": 2.0
+    "n": 42,
+    "median_views": 201.0,
+    "median_like_rate": 1.9
    }
   },
   "length": {
    "under 45 s": {
-    "n": 4,
-    "median_views": 583.0,
-    "best": 971,
+    "n": 6,
+    "median_views": 246.0,
+    "best": 973,
     "median_like_rate": 1.2
    },
    "45-59 s": {
-    "n": 17,
-    "median_views": 228,
+    "n": 18,
+    "median_views": 191.5,
     "best": 1061,
-    "median_like_rate": 2.4
+    "median_like_rate": 2.2
    },
    "60-69 s": {
-    "n": 9,
-    "median_views": 184,
-    "best": 1151,
-    "median_like_rate": 2.7
+    "n": 7,
+    "median_views": 271,
+    "best": 1152,
+    "median_like_rate": 2.2
    },
    "70-79 s": {
-    "n": 11,
-    "median_views": 177,
-    "best": 993,
-    "median_like_rate": 0.9
+    "n": 9,
+    "median_views": 218,
+    "best": 995,
+    "median_like_rate": 1.0
    },
    "80 s and longer": {
     "n": 2,
-    "median_views": 16.0,
+    "median_views": 16.5,
     "best": 17,
-    "median_like_rate": 6.7
+    "median_like_rate": 6.2
    }
   },
   "pipeline": {
    "Meta-AI mythology": {
     "n": 11,
-    "median_views": 14,
-    "best": 993
+    "median_views": 17,
+    "best": 995
    },
    "earlier / manual upload": {
-    "n": 14,
-    "median_views": 182.5,
-    "best": 763
+    "n": 13,
+    "median_views": 184,
+    "best": 767
    },
    "folk-art story": {
     "n": 18,
     "median_views": 922.5,
-    "best": 1151
+    "best": 1152
    }
   },
   "genre": {},
   "uploads_per_day": {
    "1-2 uploads that day": {
-    "n": 8,
-    "median_views": 157.5
+    "n": 9,
+    "median_views": 180
    },
    "3+ uploads that day": {
-    "n": 35,
-    "median_views": 228
+    "n": 33,
+    "median_views": 271
    }
   }
  },
@@ -120,12 +121,12 @@
   },
   {
    "title": "Why Yashoda Saw the Universe Inside Krishna's Mouth",
-   "views": 1151,
+   "views": 1152,
    "seconds": 62
   },
   {
    "title": "Why Ganesha Circled His Parents",
-   "views": 1072,
+   "views": 1076,
    "seconds": 68
   },
   {
@@ -135,7 +136,7 @@
   },
   {
    "title": "Why Sita Asked for the Golden Deer",
-   "views": 1027,
+   "views": 1028,
    "seconds": 50
   },
   {
@@ -145,7 +146,7 @@
   },
   {
    "title": "Why Krishna broke his vow and picked up a weapon",
-   "views": 993,
+   "views": 995,
    "seconds": 72
   }
  ],
@@ -161,6 +162,11 @@
    "seconds": 73
   },
   {
+   "title": "Why Bhishma Refused to Die on the Battlefield | Indian Folk Tales",
+   "views": 2,
+   "seconds": 35
+  },
+  {
    "title": "Why Krishna Stole the Butter He Already Owned",
    "views": 2,
    "seconds": 70
@@ -171,20 +177,15 @@
    "seconds": 56
   },
   {
-   "title": "Why Krishna Lifted Govardhan Hill on One Finger",
-   "views": 4,
-   "seconds": 70
-  },
-  {
    "title": "Why Kumbhakarna Slept for Six Months",
    "views": 5,
    "seconds": 74
   },
   {
-   "title": "Why Kartikeya Lost the Race to Ganesha",
-   "views": 5,
-   "seconds": 57
+   "title": "Why did Hanuman forget he could fly",
+   "views": 6,
+   "seconds": 71
   }
  ],
- "generated": "2026-12-22T03:26+00:00"
+ "generated": "2026-12-24T02:50+00:00"
 }
