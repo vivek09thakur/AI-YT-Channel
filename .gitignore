@@ -18,3 +18,5 @@ __pycache__/
 # setup.ps1 / setup.sh
 .venv/
 secrets.env
+# local tokens for the gh CLI and one-off scripts; never committed
+.env.local

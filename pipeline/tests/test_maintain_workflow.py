@@ -143,7 +143,7 @@ TASK = {'notes': ({'notes'}, 'maintain'), 'report': ({'notes'}, 'maintain'), 'sl
         'cleanup': ({'cleanup'}, 'maintain'), 'secrets': ({'extend', 'watch'}, 'secrets'),
         'secrets-extend': ({'extend'}, 'secrets'), 'secrets-watch': ({'watch'}, 'secrets'),
         'check': ({'quotas', 'metaai'}, 'check-99'), 'check-quotas': ({'quotas'}, 'check-99'), 'check-metaai': ({'metaai'}, 'check-99'),
-        'resume': ({'resume'}, 'resume-uploads-555'), 'deploy': ({'deploy'}, 'deploy-dashboard'), 'reupload': ({'reupload'}, 'reupload')}
+        'resume': ({'resume'}, 'resume-uploads-555'), 'reupload': ({'reupload'}, 'reupload')}
 
 
 def started(event, schedule=None, **inputs):
@@ -176,12 +176,12 @@ class Triggers(unittest.TestCase):
             ctx = started('workflow_dispatch', task=task, run_id='555')
             self.assertEqual(running(ctx), jobs, task)
             self.assertEqual(evaluate(RUN_NAME, ctx), 'resume 555' if task == 'resume' else task)
-            self.assertEqual((evaluate(GROUP, ctx), truthy(evaluate(CANCEL, ctx))), (group, task == 'deploy'), task)
+            self.assertEqual((evaluate(GROUP, ctx), truthy(evaluate(CANCEL, ctx))), (group, False), task)
 
-    def test_a_push_to_the_dashboard_only_deploys(self):
-        ctx = started('push')
-        self.assertEqual(running(ctx), {'deploy'})
-        self.assertEqual((evaluate(RUN_NAME, ctx), evaluate(GROUP, ctx), truthy(evaluate(CANCEL, ctx))), ('deploy', 'deploy-dashboard', True))
+    def test_a_push_starts_nothing(self):
+        # the dashboard left this repo on 24 Dec 2026 and took the only push trigger (its deploy) with it
+        self.assertNotIn('\n  push:', TEXT.split('\njobs:\n', 1)[0])
+        self.assertEqual(running(started('push')), set())
 
     def test_the_notes_job_does_the_part_that_was_asked_for(self):
         self.assertEqual(parts(started('schedule', '23 22 */2 * *')), {'NOTES', 'USE_META'})

@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # Sets this project up from scratch on macOS / Linux: checks the tools, makes .venv, installs every pipeline
-# requirement, installs the dashboard, writes dashboard/.env.local from the example, and (optional) pushes a
-# NAME=value file of secrets and variables to the GitHub repo with the gh CLI.
+# requirement, and (optional) pushes a NAME=value file of secrets and variables to the GitHub repo with the gh CLI.
 #
-# The workflows on GitHub need none of this; it is for running the pipelines and the dashboard on your PC and for
+# The workflows on GitHub need none of this; it is for running the pipelines on your PC and for
 # entering all the repo secrets in one go. Safe to run again: every step skips what already exists.
 #
-# usage: ./setup.sh [--secrets secrets.env] [--repo owner/name] [--meta-ai] [--skip-dashboard] [--python python3.12]
+# usage: ./setup.sh [--secrets secrets.env] [--repo owner/name] [--meta-ai] [--python python3.12]
 #
 #   --secrets FILE   NAME=value lines (# comments allowed). Each becomes a repo secret (gh secret set), except the five
 #                    repo variables AZURE_SPEECH_REGION, ACTIONS_INCLUDED_MINUTES, ACTIONS_ALLOW_OVERAGE, IG_GRAPH_HOST,
@@ -15,20 +14,18 @@
 #   --repo OWNER/NAME  repo for --secrets (default: the origin remote of this checkout)
 #   --meta-ai        also install the Meta AI browser stack (agent-browser 0.45.0 + Chromium, Playwright Chromium),
 #                    only needed to run the fact / mythology pipelines or the Learn notes locally
-#   --skip-dashboard do not run npm install in dashboard/
 #   --python EXE     interpreter for the venv (default: first of python3.12, python3.11, python3 that is 3.11+)
 set -euo pipefail
 cd "$(dirname "$0")"
 
-SECRETS=""; REPO=""; META_AI=0; SKIP_DASH=0; PY=""
+SECRETS=""; REPO=""; META_AI=0; PY=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --secrets) SECRETS="$2"; shift 2 ;;
     --repo) REPO="$2"; shift 2 ;;
     --meta-ai) META_AI=1; shift ;;
-    --skip-dashboard) SKIP_DASH=1; shift ;;
     --python) PY="$2"; shift 2 ;;
-    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -49,7 +46,7 @@ step "Tools"
 if have git; then ok "$(git --version)"; else MISSING+=("git"); fi
 if have node; then
   nv=$(node --version); if ver_ge "$nv" 20 0; then ok "node $nv"; else MISSING+=("node 20+ (found $nv): https://nodejs.org"); fi
-else MISSING+=("node 20+: https://nodejs.org (needed for the dashboard and the Meta AI browser)"); fi
+else MISSING+=("node 20+: https://nodejs.org (needed to render the stickman reel and for the Meta AI browser)"); fi
 if have ffmpeg; then ok "$(ffmpeg -version 2>&1 | head -1)"; else MISSING+=("ffmpeg: apt install ffmpeg / brew install ffmpeg"); fi
 if have gh; then
   ok "$(gh --version | head -1)"
@@ -95,29 +92,7 @@ else
   NOTES+=("Meta AI stack not installed (add --meta-ai to run the fact / mythology pipelines or the Learn notes locally)")
 fi
 
-# ---------------------------------------------------------------- 3. dashboard
-if [ "$SKIP_DASH" = 0 ]; then
-  step "Dashboard (npm install + .env.local)"
-  (
-    cd dashboard
-    [ -d node_modules ] && ok "node_modules exists (running npm install to sync)"
-    npm install --no-audit --no-fund --loglevel=error
-    ok "npm install"
-    if [ -f .env.local ]; then ok ".env.local exists (left as it is)"; else
-      cp .env.example .env.local
-      hex=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
-      # a real signing secret instead of change-me (portable in-place edit: write a temp file)
-      awk -v s="$hex" -v r="$REPO" '
-        /^AUTH_SECRET=/ { print "AUTH_SECRET=" s; next }
-        /^GITHUB_REPO=/ && r != "" { print "GITHUB_REPO=" r; next }
-        { print }' .env.local > .env.local.tmp && mv .env.local.tmp .env.local
-      ok "wrote .env.local from .env.example (AUTH_SECRET filled in)"
-      NOTES+=("dashboard/.env.local: set GITHUB_TOKEN (fine-grained token: Actions read+write, Secrets / Variables / Contents / Issues / Metadata read) and DASHBOARD_USERS")
-    fi
-  )
-fi
-
-# ---------------------------------------------------------------- 4. secrets file -> GitHub
+# ---------------------------------------------------------------- 3. secrets file -> GitHub
 if [ -n "$SECRETS" ]; then
   step "Repo secrets and variables from $SECRETS"
   have gh || { echo "gh CLI is needed for --secrets: https://cli.github.com, then gh auth login" >&2; exit 1; }
@@ -147,14 +122,14 @@ if [ -n "$SECRETS" ]; then
   NOTES+=("delete $SECRETS now that the values are on GitHub")
 fi
 
-# ---------------------------------------------------------------- 5. next steps
+# ---------------------------------------------------------------- 4. next steps
 step "Done"
 cat <<'EOF'
    Run things locally
      .venv/bin/python pipeline/notebooklm/yt_get_refresh_token.py --client-id ID --client-secret SECRET   # YouTube token per channel
      .venv/bin/notebooklm login --master-token --account you@gmail.com                                   # NotebookLM token
-     cd dashboard && npm run dev                                                                          # dashboard on http://localhost:3000
    Repo secrets without this script: GitHub > Settings > Secrets and variables > Actions (every name is listed in
-   dashboard/content/docs/overview.md, "All secrets and variables", and drawn on the dashboard's Wiring page).
+   https://gwua-dashboard.vercel.app/yt/docs , "All secrets and variables", and drawn on the dashboard's Wiring page).
+   The dashboard itself lives in the GWUA repo.
 EOF
 if [ ${#NOTES[@]} -gt 0 ]; then printf '   \033[33mTo do:\033[0m\n'; printf '   - %s\n' "${NOTES[@]}"; fi

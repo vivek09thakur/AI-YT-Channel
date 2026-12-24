@@ -26,7 +26,6 @@ What is checked, and how
                                it), else the same run evidence from the NotebookLM workflow.
   BILLING_TOKEN                GitHub answers every call with the token's expiry header.
   SECRETS_WRITE_TOKEN          the same header; this is the fine-grained token the extend job writes with.
-  VERCEL_TOKEN                 Vercel's tokens/current call has expiresAt.
 
 Feed (--out):
   {"generated_at", "repo", "warn_days", "items": [{"id", "kind", "name", "label", "used_by", "state", "expires_on",
@@ -62,7 +61,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / 'notebooklm'))
 import upload_accounts as ua  # noqa: E402  accounts() + the two token probes the precheck uses
 
 TODAY = dt.datetime.now(dt.timezone.utc).date()
-DOCS = 'https://ai-yt-channel-dashboard.vercel.app/docs'
+DOCS = 'https://gwua-dashboard.vercel.app/yt/docs'
 IG_TOKEN_DAYS = 60          # long-lived Instagram tokens
 STALE_UNKNOWN_DAYS = 3      # "unknown" is only reported when nothing proved the login alive for this long
 LOG_LIMIT = 4 * 1024 * 1024
@@ -140,16 +139,6 @@ TEMPLATES = {
         ],
         'command': '',
         'docs': '{docs}#instagram-tokens-that-renew-themselves',
-    },
-    'vercel': {
-        'summary': 'Create a new Vercel token and update {name}; only the dashboard deploy uses it.',
-        'steps': [
-            'vercel.com > Account settings > Tokens > Create, scoped to the team that owns the dashboard project',
-            'GitHub > the repo > Settings > Secrets and variables > Actions > {name} > Update',
-            'Check: run "Maintain" by hand (task = deploy)',
-        ],
-        'command': '',
-        'docs': '{docs}#all-secrets-and-variables',
     },
 }
 
@@ -439,18 +428,6 @@ def github_pat_check(token):
     return 'ok', day, f'expires {iso(day)}' if day else 'token without an expiry date'
 
 
-def vercel_check(token):
-    req = urllib.request.Request('https://api.vercel.com/v5/user/tokens/current', headers={'Authorization': f'Bearer {token}'})
-    status, _, data = http_json(req)
-    if status in (401, 403):
-        return 'expired', None, 'Vercel rejects the token (expired or revoked)'
-    if status != 200 or not isinstance(data, dict):
-        return 'unknown', None, f'Vercel answered HTTP {status}'
-    ms = (data.get('token') or {}).get('expiresAt')
-    day = from_epoch(int(ms) // 1000) if ms else None
-    return 'ok', day, f'expires {iso(day)}' if day else 'token without an expiry date'
-
-
 def notebooklm_check(raw_json, evidence):
     if not shutil.which('notebooklm'):
         return evidence.check('notebooklm')
@@ -575,15 +552,6 @@ def build(args):
         item = {'id': 'secrets_write_token', 'kind': 'github_pat', 'name': name, 'label': 'GitHub token that writes the refreshed Instagram tokens',
                 'used_by': f'{IG_EXTENDER} (daily)', 'estimated': False, 'since': iso(since), 'since_approx': approx,
                 'detail': detail, 'renew': renew('github_pat_secrets', args.docs, name=name, label='GitHub', n='')}
-        items.append(finish(item, state, day, args.warn_days, st, name))
-
-    if env('VERCEL_TOKEN'):
-        name = 'VERCEL_TOKEN'
-        since, approx = st.since(name, env(name))
-        state, day, detail = vercel_check(env(name))
-        item = {'id': 'vercel_token', 'kind': 'vercel', 'name': name, 'label': 'Vercel token for the dashboard deploy',
-                'used_by': 'Maintain workflow, deploy task', 'estimated': False, 'since': iso(since), 'since_approx': approx,
-                'detail': detail, 'renew': renew('vercel', args.docs, name=name, label='Vercel', n='')}
         items.append(finish(item, state, day, args.warn_days, st, name))
 
     st.save()

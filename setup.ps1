@@ -1,11 +1,10 @@
 <#
 .SYNOPSIS
   Sets this project up from scratch on Windows: checks the tools, makes .venv, installs every pipeline requirement,
-  installs the dashboard, writes dashboard\.env.local from the example, and (optional) pushes a NAME=value file of
-  secrets and variables to the GitHub repo with the gh CLI.
+  and (optional) pushes a NAME=value file of secrets and variables to the GitHub repo with the gh CLI.
 
 .DESCRIPTION
-  The workflows on GitHub need none of this; it is for running the pipelines and the dashboard on your PC and for
+  The workflows on GitHub need none of this; it is for running the pipelines on your PC and for
   entering all the repo secrets in one go. Safe to run again: every step skips what already exists.
 
 .PARAMETER Secrets
@@ -21,9 +20,6 @@
   Also install the Meta AI browser stack (npm package agent-browser 0.45.0 + its Chromium, and Playwright's Chromium
   for the fact video). Only needed to run the fact / mythology pipelines or the Learn notes locally.
 
-.PARAMETER SkipDashboard
-  Do not run npm install in dashboard\.
-
 .PARAMETER Python
   Python executable to build the venv with. Default: the first of py -3.12, py -3.11, python on PATH that is 3.11+.
 
@@ -37,7 +33,6 @@ param(
   [string]$Secrets,
   [string]$Repo,
   [switch]$MetaAI,
-  [switch]$SkipDashboard,
   [string]$Python
 )
 
@@ -82,7 +77,7 @@ if (Have git) { Ok ("git " + (VersionOf git @('--version'))) } else { $missing.A
 if (Have node) {
   $nv = VersionOf node @('--version')
   if (VersionAtLeast $nv 20 0) { Ok "node $nv" } else { $missing.Add("node 20+ (found $nv): https://nodejs.org") }
-} else { $missing.Add('node 20+: https://nodejs.org (needed for the dashboard and the Meta AI browser)') }
+} else { $missing.Add('node 20+: https://nodejs.org (needed to render the stickman reel and for the Meta AI browser)') }
 
 if (Have ffmpeg) { Ok ((VersionOf ffmpeg @('-version')) -split "`n")[0] } else { $missing.Add('ffmpeg: winget install Gyan.FFmpeg (or https://ffmpeg.org/download.html), then reopen the terminal') }
 
@@ -135,31 +130,7 @@ if ($MetaAI) {
   $notes.Add('Meta AI stack not installed (add -MetaAI to run the fact / mythology pipelines or the Learn notes locally)')
 }
 
-# ---------------------------------------------------------------- 3. dashboard
-if (-not $SkipDashboard) {
-  Step 'Dashboard (npm install + .env.local)'
-  Push-Location (Join-Path $root 'dashboard')
-  try {
-    if (Test-Path 'node_modules') { Ok 'node_modules exists (running npm install to sync)' }
-    & npm install --no-audit --no-fund --loglevel=error
-    Ok 'npm install'
-    if (Test-Path '.env.local') { Ok '.env.local exists (left as it is)' }
-    else {
-      Copy-Item '.env.example' '.env.local'
-      # a real signing secret instead of change-me
-      $bytes = New-Object byte[] 32; [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-      $hex = ($bytes | ForEach-Object { $_.ToString('x2') }) -join ''
-      $env1 = Get-Content '.env.local' -Raw
-      $env1 = $env1 -replace '(?m)^AUTH_SECRET=.*$', "AUTH_SECRET=$hex"
-      if ($Repo) { $env1 = $env1 -replace '(?m)^GITHUB_REPO=.*$', "GITHUB_REPO=$Repo" }
-      [IO.File]::WriteAllText((Join-Path (Get-Location) '.env.local'), $env1, (New-Object System.Text.UTF8Encoding $false))
-      Ok 'wrote .env.local from .env.example (AUTH_SECRET filled in)'
-      $notes.Add('dashboard\.env.local: set GITHUB_TOKEN (fine-grained token: Actions read+write, Secrets / Variables / Contents / Issues / Metadata read) and DASHBOARD_USERS')
-    }
-  } finally { Pop-Location }
-}
-
-# ---------------------------------------------------------------- 4. secrets file -> GitHub
+# ---------------------------------------------------------------- 3. secrets file -> GitHub
 if ($Secrets) {
   Step "Repo secrets and variables from $Secrets"
   if (-not (Have gh)) { throw 'gh CLI is needed for -Secrets: winget install GitHub.cli, then gh auth login' }
@@ -190,14 +161,14 @@ if ($Secrets) {
   $notes.Add("delete $Secrets now that the values are on GitHub")
 }
 
-# ---------------------------------------------------------------- 5. next steps
+# ---------------------------------------------------------------- 4. next steps
 Step 'Done'
 Write-Host @"
    Run things locally
      .venv\Scripts\python.exe pipeline\notebooklm\yt_get_refresh_token.py --client-id ID --client-secret SECRET   # YouTube token per channel
      .venv\Scripts\notebooklm.exe login --master-token --account you@gmail.com                                      # NotebookLM token
-     cd dashboard; npm run dev                                                                                       # dashboard on http://localhost:3000
    Repo secrets without this script: GitHub > Settings > Secrets and variables > Actions (every name is listed in
-   dashboard\content\docs\overview.md, "All secrets and variables", and drawn on the dashboard's Wiring page).
+   https://gwua-dashboard.vercel.app/yt/docs , "All secrets and variables", and drawn on the dashboard's Wiring page).
+   The dashboard itself lives in the GWUA repo.
 "@
 if ($notes.Count) { Write-Host "   To do:" -ForegroundColor Yellow; $notes | ForEach-Object { Write-Host "   - $_" } }

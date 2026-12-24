@@ -20,7 +20,7 @@ deps: pip install google-api-python-client google-auth
 Title / description / tags come from meta.json (title, caption_youtube, hashtags). Writes {"id", "url", "comment"} to --out
 as soon as the video is up, before the thumbnail and the comment (the workflow reads the file as "uploaded, do not upload
 again"), and once more when the comment has an id.
-Note: YouTube forces videos uploaded by an UNVERIFIED Google Cloud OAuth app to private; see dashboard/content/docs/notebooklm.md.
+Note: YouTube forces videos uploaded by an UNVERIFIED Google Cloud OAuth app to private; see https://gwua-dashboard.vercel.app/yt/docs/notebooklm .
 """
 import argparse, http.client, json, os, re, sys, time
 from pathlib import Path

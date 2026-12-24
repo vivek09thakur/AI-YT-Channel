@@ -1,12 +1,13 @@
 name: Maintain - Notes, secrets, checks, dashboard
 
-# the run is named after its task, so the run list reads notes, slots, secrets, deploy ... (pipeline/secret_watch.py reads these names)
-run-name: ${{ github.event_name == 'push' && 'deploy' || github.event.schedule == '23 22 */2 * *' && 'notes' || github.event.schedule == '53 22 * * *' && 'slots' || github.event.schedule == '30 20 * * 0' && 'cleanup' || github.event.schedule == '35 0 * * *' && 'secrets' || github.event.schedule == '32 6-12 * * *' && 'reupload' || inputs.task == 'resume' && format('resume {0}', inputs.run_id) || inputs.task }}
+# the run is named after its task, so the run list reads notes, slots, secrets, reupload ... (pipeline/secret_watch.py reads these names)
+run-name: ${{ github.event.schedule == '23 22 */2 * *' && 'notes' || github.event.schedule == '53 22 * * *' && 'slots' || github.event.schedule == '30 20 * * 0' && 'cleanup' || github.event.schedule == '35 0 * * *' && 'secrets' || github.event.schedule == '32 6-12 * * *' && 'reupload' || inputs.task == 'resume' && format('resume {0}', inputs.run_id) || inputs.task }}
 
 # Everything that keeps the channels running but makes no video, in one workflow. What started the run decides which
-# jobs run - a cron line, a push that changes dashboard/, or the `task` input by hand - and the other jobs show as
+# jobs run - a cron line or the `task` input by hand - and the other jobs show as
 # skipped. Until 22 Dec 2026 these were five workflows (Maintain, Secrets - Renew and watch, Check - Keys, minutes,
-# Meta AI, Resume uploads, Deploy - Dashboard); the jobs are the same ones.
+# Meta AI, Resume uploads, Deploy - Dashboard); the jobs are the same ones, without the deploy: the dashboard left
+# this repo on 24 Dec 2026 (it lives in the GWUA repo and is deployed from there).
 #
 #   task      started by                                               jobs
 #   notes     3:53 am IST every other day, or by hand                  notes
@@ -16,7 +17,6 @@ run-name: ${{ github.event_name == 'push' && 'deploy' || github.event.schedule =
 #   secrets   6:05 am IST daily, or by hand                            extend, then watch (secrets-extend, secrets-watch: one of them)
 #   check     by hand                                                  quotas and metaai (check-quotas, check-metaai: one of them)
 #   resume    the upload workflow when an upload fails, or by hand     resume
-#   deploy    a push to main that changes dashboard/, or by hand       deploy
 #   reupload  every hour from 12:02 to 6:02 pm IST, or by hand         reupload
 #
 # notes (every other day, or by hand): reads what the videos did on every configured YouTube channel
@@ -92,7 +92,7 @@ run-name: ${{ github.event_name == 'push' && 'deploy' || github.event.schedule =
 #            morning, or from the Graph API - always when the optional secrets META_APP_ID + META_APP_SECRET are set -
 #            else estimated 60 days from when the value was set), YouTube refresh tokens (live refresh), Meta AI cookies
 #            and the NotebookLM master token (NotebookLM: real auth check; Meta AI: the latest run of the workflows that
-#            use the cookies), BILLING_TOKEN, SECRETS_WRITE_TOKEN and VERCEL_TOKEN (expiry dates from GitHub / Vercel).
+#            use the cookies), BILLING_TOKEN and SECRETS_WRITE_TOKEN (expiry dates from GitHub).
 #            Details: pipeline/secret_watch.py.
 #
 # Why one run: the watcher wants the ledger the extend job wrote the same morning, so the two used to sit half an
@@ -139,15 +139,6 @@ run-name: ${{ github.event_name == 'push' && 'deploy' || github.event.schedule =
 #   else meanwhile, or when it is more than 6 hours old. The rules are in pipeline/resume_uploads.py. By hand: task =
 #   resume and run_id = the number in the run's URL; dry_run only says what would be done.
 #
-# deploy (a push to main that changes dashboard/, or by hand): deploys dashboard/ to Vercel (production). Vercel's own
-#   Git integration is NOT connected to this repo on purpose: it reacts to every push on every branch, and the daily
-#   workflows push to main and videos several times a day, so each of those showed up as a failed or skipped
-#   deployment. This job is the only thing that deploys. Needs the VERCEL_TOKEN repo secret (Vercel > Account settings
-#   > Tokens). The project ids in the job's env are not secrets; they are the same values the Vercel CLI writes to
-#   .vercel/project.json when you run `vercel link` in dashboard/. Vercel project settings that must stay as they are:
-#   Root Directory = dashboard, Framework = Next.js, the six required environment variables from
-#   dashboard/content/docs/dashboard.md (and CRON_SECRET for the schedule).
-#
 # reupload (every hour from 12:02 to 6:02 pm IST, or by hand): gives a Short the Shorts feed never showed one more upload
 #   (pipeline/reupload.py). A pipeline Short that is 1 to 3 days old and still under 100 public views is deleted from
 #   its YouTube channel and the same file is uploaded again, with the same title, description, thumbnail and owner
@@ -166,15 +157,12 @@ on:
     - cron: '30 20 * * 0'     # Mondays 2:00 am IST (Sunday 8:30 pm UTC): cleanup + branch rewrite, nothing else runs then
     - cron: '35 0 * * *'      # 6:05 am IST daily: secrets (extend, then watch); well before the 8 am brief
     - cron: '32 6-12 * * *'    # 12:02 pm to 6:02 pm IST, every hour: reupload (acts at most twice a day per channel)
-  push:
-    branches: [main]
-    paths: ['dashboard/**']   # deploy
   workflow_dispatch:
     inputs:
       task:
         description: 'What to run'
         type: choice
-        options: [notes, report, slots, cleanup, secrets, secrets-extend, secrets-watch, check, check-quotas, check-metaai, resume, deploy, reupload]
+        options: [notes, report, slots, cleanup, secrets, secrets-extend, secrets-watch, check, check-quotas, check-metaai, resume, reupload]
         default: notes
       days:
         description: 'notes / report / slots: analytics period in days, ending yesterday (0 = since the first upload)'
@@ -217,12 +205,12 @@ on:
         type: string
         default: ''
 
-# notes, slots, report and cleanup take turns (all but report push to the videos branch); so do the secrets runs; a
-# newer deploy replaces the one in progress; one resume request per run at a time (a second request for the same
-# attempt finds the run already re-run and ends); the re-uploads take turns among themselves; the checks run as they come.
+# notes, slots, report and cleanup take turns (all but report push to the videos branch); so do the secrets runs;
+# one resume request per run at a time (a second request for the same attempt finds the run already re-run and
+# ends); the re-uploads take turns among themselves; the checks run as they come. No run replaces one in progress.
 concurrency:
-  group: ${{ (github.event_name == 'push' || inputs.task == 'deploy') && 'deploy-dashboard' || (github.event.schedule == '35 0 * * *' || startsWith(inputs.task, 'secrets')) && 'secrets' || inputs.task == 'resume' && format('resume-uploads-{0}', inputs.run_id) || (github.event.schedule == '32 6-12 * * *' || inputs.task == 'reupload') && 'reupload' || startsWith(inputs.task, 'check') && format('check-{0}', github.run_id) || 'maintain' }}
-  cancel-in-progress: ${{ github.event_name == 'push' || inputs.task == 'deploy' }}
+  group: ${{ (github.event.schedule == '35 0 * * *' || startsWith(inputs.task, 'secrets')) && 'secrets' || inputs.task == 'resume' && format('resume-uploads-{0}', inputs.run_id) || (github.event.schedule == '32 6-12 * * *' || inputs.task == 'reupload') && 'reupload' || startsWith(inputs.task, 'check') && format('check-{0}', github.run_id) || 'maintain' }}
+  cancel-in-progress: false
 
 # what a job needs beyond this is on the job
 permissions:
@@ -616,7 +604,6 @@ jobs:
           SECRETS_WRITE_TOKEN: ${{ secrets.SECRETS_WRITE_TOKEN }}
           META_APP_ID: ${{ secrets.META_APP_ID }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
       - name: Keep the watcher's private memory
         if: always()
@@ -817,38 +804,6 @@ jobs:
           DRY: ${{ inputs.dry_run && '--dry' || '' }}
           PYTHONUNBUFFERED: '1'
         run: python3 pipeline/resume_uploads.py --repo "$REPO" --run-id "$RUN_ID" --attempt "$ATTEMPT" $DRY
-
-  deploy:
-    name: Deploy to Vercel (production)
-    if: ${{ github.event_name == 'push' || inputs.task == 'deploy' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      VERCEL_ORG_ID: team_UKqCyolgYQMQPXLsWhvLwffy
-      VERCEL_PROJECT_ID: prj_KW6HjVlMKEAhAjv9oIKcK3lrPyCX
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Deploy
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-        run: |
-          [ -n "$VERCEL_TOKEN" ] || { echo "::error::VERCEL_TOKEN repo secret is missing. Create a token at vercel.com > Account settings > Tokens and add it under Settings > Secrets and variables > Actions."; exit 1; }
-          npm install -g vercel@69 >/dev/null 2>&1   # major pinned: a CLI rewrite must not break the daily deploy
-          # run from the repo root: the project's Root Directory is dashboard/, and .vercelignore keeps the upload
-          # to that folder only (the build itself happens on Vercel, with the environment variables stored there)
-          url=$(vercel deploy --prod --yes --token="$VERCEL_TOKEN")
-          echo "deployed $url"
-          {
-            echo "### Dashboard deployed"
-            echo
-            echo "| | |"
-            echo "|---|---|"
-            echo "| Commit | \`${GITHUB_SHA::7}\` |"
-            echo "| URL | $url |"
-          } >> "$GITHUB_STEP_SUMMARY"
 
   reupload:
     name: Upload low-view Shorts again (the first copy is deleted first)
