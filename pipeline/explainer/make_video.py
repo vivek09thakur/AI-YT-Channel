@@ -774,7 +774,7 @@ def main():
     ap.add_argument('--no-render', action='store_true')
     a = ap.parse_args()
     set_format(a.format)
-    notes = feedback.block(a.feedback, 'choosing the topic, its length and its hook')
+    notes = feedback.block(a.feedback, 'choosing the topic, its length and its hook', told=dedupe.read_lines(a.avoid))
     genre = a.genre
     if not a.topic.strip():
         avoid = dedupe.read_lines(a.avoid)

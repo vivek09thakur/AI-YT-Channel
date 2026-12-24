@@ -985,7 +985,7 @@ def main():
         for p in [out / 'plan.json'] + list((out / 'rig').rglob('*.png')) + list((out / 'audio').glob('*.mp3')):
             p.unlink(missing_ok=True)
     meta = Meta(debug_dir=out / 'rig' / 'debug')
-    notes = feedback.block(a.feedback, 'choosing the story, its length and its opening')
+    notes = feedback.block(a.feedback, 'choosing the story, its length and its opening', told=dedupe.read_lines(a.avoid))
     t0 = time.time()
     try:
         plan_p = out / 'plan.json'

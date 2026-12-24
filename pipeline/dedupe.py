@@ -22,6 +22,11 @@ STOP = {'a', 'an', 'and', 'the', 'of', 'to', 'in', 'on', 'for', 'with', 'how', '
         'her', 'its', 'from', 'by', 'at', 'as', 'that', 'this', 'into', 'story', 'tale', 'legend', 'true', 'real',
         'hidden', 'secret', 'untold', 'shorts', 'short', 'ep', 'part', 'chapter', 'episode'}
 THRESHOLD = 0.6
+# An idea for a next video (the 'Try next' lines of the audience notes) is held to a stricter rule than a pick: three
+# meaningful words in common with a title on the channel and it is dropped ("Why Shiva drank poison and kept it in his
+# throat" / "Why Shiva Drank Poison to Save the Cosmos"). Dropping a fresh idea costs nothing, the picker is free to
+# choose anything; keeping a told one asks for a repeat.
+IDEA_WORDS = 3
 
 
 def slugify(text, limit=40):
@@ -62,12 +67,13 @@ def _variants(text):
     return [w for w in (words(h) for h in heads) if len(w) >= 2]
 
 
-def similar(a, b):
-    """True when two titles name the same story: 60 % of the words shared, or one short title inside the other"""
+def similar(a, b, shared=0):
+    """True when two titles name the same story: 60 % of the words shared, or one short title inside the other; with
+    `shared`, that many words in common are enough as well"""
     for x in _variants(a):
         for y in _variants(b):
             common = len(x & y)
-            if common / len(x | y) >= THRESHOLD or common / min(len(x), len(y)) >= 0.75:
+            if common / len(x | y) >= THRESHOLD or common / min(len(x), len(y)) >= 0.75 or (shared and common >= shared):
                 return True
     return False
 
@@ -105,11 +111,11 @@ def earlier_lines(used):
     return out
 
 
-def closest(topic, earlier):
-    """The earlier title / topic line `topic` nearly repeats (word overlap), or '' when it is new."""
+def closest(topic, earlier, shared=0):
+    """The earlier title / topic line `topic` nearly repeats (word overlap; `shared` as in similar), or '' when it is new."""
     if len(words(topic)) < 2:
         return ''
-    return next((e for e in earlier if e and similar(topic, e)), '')
+    return next((e for e in earlier if e and similar(topic, e, shared)), '')
 
 
 def same_episode_prompt(topic, earlier, what='story'):

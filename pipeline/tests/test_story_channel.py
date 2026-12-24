@@ -16,7 +16,9 @@ sys.path.insert(0, str(ROOT / 'pipeline' / 'folk'))
 sys.path.insert(0, str(ROOT / '.github' / 'skills' / 'folk-art-video' / 'engine'))
 import check_story  # noqa: E402
 import dedupe  # noqa: E402
+import feedback  # noqa: E402
 import generate_folk as gf  # noqa: E402
+import learn_feedback as lf  # noqa: E402
 import pick_story as ps  # noqa: E402
 import published_today as pt  # noqa: E402
 import told  # noqa: E402
@@ -128,6 +130,41 @@ class NeverTwice(unittest.TestCase):
                   '#thesanatanilegend #history', 'Why Shiva Trapped Ganga in His Hair #Shorts']
         self.assertEqual(told.story_titles(titles), ['Why Shiva Trapped Ganga in His Hair', 'Why Yama Rides a Buffalo', 'Why Indra Hid in a Lotus',
                                                      'How a Dwarf Conquered the Three Worlds | Vamana and Bali'])
+
+
+class Ideas(unittest.TestCase):
+    """The 'Try next' ideas of the audience notes may not ask for a story the channel has told."""
+    NOTES = ('Audience notes for X, written 2026-12-24 from 57 videos.\nWorks:\n- Why titles at 50 to 68 seconds\n'
+             'Try next:\n- Why Garuda stole the amrita from the gods\n- Why Indra cut off the wings of flying mountains\nLength: Aim 50-68 seconds\n')
+    TOLD = ['Why Garuda Stole the Amrita from the Gods', 'Why Hanuman Forgot His Divine Powers']
+
+    def test_an_idea_that_is_on_the_channel_does_not_reach_the_prompt(self):
+        notes = Path(tempfile.mkdtemp()) / 'story.md'
+        notes.write_text(self.NOTES, encoding='utf-8')
+        with contextlib.redirect_stderr(io.StringIO()):
+            text, alone = feedback.block(notes, told=self.TOLD), feedback.block(notes)
+        self.assertNotIn('Garuda', text)
+        self.assertIn('- Why Indra cut off the wings of flying mountains', text)
+        self.assertIn('- Why titles at 50 to 68 seconds', text)   # only the ideas are compared
+        self.assertIn('Garuda', alone)
+
+    def test_a_section_left_without_ideas_goes(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            text = feedback.drop_told('Works:\n- a\nTry next:\n- Why Hanuman forgot his divine powers\nLength: 60 s', self.TOLD)
+        self.assertEqual(text, 'Works:\n- a\nLength: 60 s')
+
+    def test_three_words_in_common_are_enough_to_drop_an_idea_and_not_a_pick(self):
+        idea, on_channel = 'Why Shiva drank poison and kept it in his throat', ['Why Shiva Drank Poison to Save the Cosmos']
+        self.assertEqual(dedupe.closest(idea, on_channel), '')
+        self.assertEqual(dedupe.closest(idea, on_channel, dedupe.IDEA_WORDS), on_channel[0])
+        self.assertEqual(dedupe.closest('Why Indra cut off the wings of flying mountains', ["Why Shiva Cut Off Brahma's Fifth Head"], dedupe.IDEA_WORDS), '')
+
+    def test_the_notes_are_written_without_them(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            fresh = lf.fresh_topics(['Why Garuda stole the amrita from the gods', 'Why Indra cut off the wings of flying mountains'], self.TOLD)
+        self.assertEqual(fresh, ['Why Indra cut off the wings of flying mountains'])
+        infos = [{'account': 'user1', 'groups': ['story'], 'videos': [], 'titles': ['Why Yama Rides a Buffalo #Shorts', 'Why Yama Rides a Buffalo']}]
+        self.assertEqual(lf.channel_titles('story', infos), ['Why Yama Rides a Buffalo'])
 
 
 class Guard(unittest.TestCase):

@@ -46,6 +46,32 @@ def off_topic(topic, text):
             'The topic is fixed; write about exactly that, not about any title mentioned in the audience notes')
 
 
+def drop_told(text, told):
+    """The notes without the 'Try next' ideas that are already on the channel (`told`: its titles and topics; word
+    overlap, pipeline/dedupe.py). The notes are up to two days old and their writer saw the numbers of the newest
+    videos only, so an idea may be a story that went out since, or weeks ago: on 24 Dec 2026 three of the four ideas
+    for the story channel were stories it had told. A section left without ideas goes as a whole."""
+    from dedupe import IDEA_WORDS, closest   # here: only a prompt that chooses a topic needs it
+    out, ideas, kept = [], None, 0
+    for line in text.splitlines():
+        if ideas is not None and line.lstrip().startswith('-'):
+            same = closest(line.lstrip(' \t-'), told, IDEA_WORDS)
+            if same:
+                print(f'audience notes: idea "{line.lstrip(" -")}" is on the channel already ("{same}"); left out', file=sys.stderr)
+                continue
+            kept += 1
+        elif ideas is not None:   # the section is over
+            if not kept:
+                del out[ideas]
+            ideas = None
+        if line.startswith(IDEAS + ':'):
+            ideas, kept = len(out), 0
+        out.append(line)
+    if ideas is not None and not kept:
+        del out[ideas]
+    return '\n'.join(out).strip()
+
+
 def load(path):
     """-> notes text ('' when there is no usable file)."""
     if not path:
@@ -66,17 +92,20 @@ def load(path):
     return text
 
 
-def block(path, what='choosing and writing', topic_fixed=False):
+def block(path, what='choosing and writing', topic_fixed=False, told=()):
     """Prompt section for the notes file, or '' when there are none. topic_fixed = the prompt already names the topic:
     the 'Try next' ideas are left out (they are other titles, and a weak model may write about one of them instead)
-    and the notes are marked as guidance only."""
+    and the notes are marked as guidance only. told = the titles and topics already on the channel: an idea that
+    repeats one of them is left out, so the notes never ask for a story a second time."""
     text = load(path)
     if not text:
         return ''
     if topic_fixed:
         text = strip_section(text, IDEAS)
-        if not text:
-            return ''
+    elif told:
+        text = drop_told(text, list(told))
+    if not text:
+        return ''
     return ('Audience feedback from this channel\'s YouTube analytics (what kept viewers and what lost them lately). '
             f'Follow it when {what}: prefer the kinds of subjects, angles and hooks that worked, stay away from the kinds '
             'that did not. The word budget above stays the hard limit.'

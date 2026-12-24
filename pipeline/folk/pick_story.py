@@ -266,7 +266,7 @@ def main():
                            traditions=', '.join(TRADITIONS),
                            theme=f'Requested theme for this one: {a.theme}\n' if a.theme else '',
                            notes=f'Extra notes: {a.notes}\n' if a.notes else '',
-                           feedback=feedback.block(a.feedback, 'choosing the story and writing it'),
+                           feedback=feedback.block(a.feedback, 'choosing the story and writing it', told=earlier_lines(used)),
                            lo=WORDS[0], hi=WORDS[1], qlo=QUESTION[0], qhi=QUESTION[1], run=RUN)
     messages = [{'role': 'user', 'content': prompt}]
     ans = {}

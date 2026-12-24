@@ -48,6 +48,7 @@ CHANNEL_KIND = {'story': 'Indian mythology and folk-tale Shorts', 'nlm': 'pop-cu
 DEFAULT_WORKFLOW_GROUPS = ('story', 'nlm', 'stickman')
 LENGTH_BUCKETS = [(0, 45, 'under 45 s'), (45, 60, '45-59 s'), (60, 70, '60-69 s'), (70, 80, '70-79 s'), (80, 10 ** 6, '80 s and longer')]
 NOTE_KEYS = ('works', 'avoid', 'titles', 'next_topics')
+TOLD_SHOWN = 150  # titles of the channel shown to the analyst, so its ideas are new ones
 MIN_N = 3  # videos a side before the rules call a difference real
 MAX_CHARS = 1500  # of the .md body; pipeline/feedback.py cuts at 1800
 
@@ -205,11 +206,34 @@ def digest(group, rows, infos, today):
         'top': sorted(rows, key=lambda r: -r['views'])[:7],
         'bottom': sorted(rows, key=lambda r: r['views'])[:7],
         'sources': [s for info in infos if not info.get('analytics_error') for s in (info.get('sources') or [])][:6],
+        'told': channel_titles(group, infos),
     }
     if d['has_retention']:
         d['retention'] = {'median_pct_viewed': median([r.get('pct_viewed') for r in rows if 'pct_viewed' in r]),
                           'median_still_at_3s': median([r.get('still_at_3s') for r in rows if 'still_at_3s' in r])}
     return d
+
+
+def channel_titles(group, infos):
+    """Every upload on the group's channels as a story title, newest first (what pipeline/told.py publishes as
+    notes/told-<group>.txt)."""
+    import told   # here: told imports this module
+    return [t for info in accounts_for(group, infos) for t in told.story_titles(info.get('titles') or [])]
+
+
+def fresh_topics(topics, told_titles):
+    """The 'Try next' ideas that are not on the channel yet. The analyst sees the numbers of the newest videos, and even
+    with the whole list in front of it, it proposes what the channel has already told (24 Dec 2026, story channel:
+    three ideas out of four); those are dropped here by word overlap (pipeline/dedupe.py)."""
+    from dedupe import IDEA_WORDS, closest
+    keep = []
+    for t in topics:
+        same = closest(t, told_titles, IDEA_WORDS)
+        if same:
+            print(f'  idea "{t}" is on the channel already ("{same}"); dropped', flush=True)
+        else:
+            keep.append(t)
+    return keep
 
 
 def fmt_row(r):
@@ -312,7 +336,8 @@ these numbers, no generic YouTube advice, no praise. Where two things differ by 
 3 videos, say the data is thin instead of inventing a pattern. Views are the main signal; like rate and retention second.
 
 {digest_text(d)}
-""" + (f"\nThe previous notes (written {previous.get('date')}): {json.dumps({k: previous.get(k) for k in (*NOTE_KEYS, 'length')}, ensure_ascii=False)}\n"
+""" + ('\nEverything already on the channel (newest first). A subject under "next_topics" must be none of these, not even '
+       'told in other words or from another character\'s side:\n' + '\n'.join(f'- {t}' for t in d['told'][:TOLD_SHOWN]) + '\n' if d.get('told') else '') + (f"\nThe previous notes (written {previous.get('date')}): {json.dumps({k: previous.get(k) for k in (*NOTE_KEYS, 'length')}, ensure_ascii=False)}\n"
        "Keep what the new numbers still support, drop what they no longer support, and add what is new.\n" if previous else '') + """
 Return one JSON object exactly like this:
 {"works": ["3 to 6 short lines: subjects, angles, hooks, lengths and formats that got views, each with its number"],
@@ -462,6 +487,7 @@ def main():
             source = 'Meta AI'
         if not notes:
             notes, source = rule_notes(d), 'rule-based'
+        notes = {**notes, 'next_topics': fresh_topics(notes.get('next_topics') or [], d['told'])}
         same_channels[key] = (notes, source)
         md = notes_md(d, dict(notes), source)
         record = {'group': group, 'date': d['date'], 'source': source, 'channels': d['channels'], 'videos': d['videos'], **notes,

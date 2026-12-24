@@ -207,7 +207,7 @@ def pick_with_llm(used, want_genre, provider, model, attempts, feedback_file='',
     prompt = PROMPT.format(history='\n'.join(history_lines(used, told)) or '- (nothing yet - this is the first short)',
                            genres=', '.join(GENRES if want_genre else SCIENCE),
                            genre=genre_line,
-                           feedback=feedback.block(feedback_file, 'picking the topic'),
+                           feedback=feedback.block(feedback_file, 'picking the topic', told=earlier),
                            rare_rule='; one of them went out recently, so NOT technology or ai this time' if blocked else '',
                            genre_rule=f' (overridden: use {want_genre})' if want_genre else '')
     messages = [{'role': 'user', 'content': prompt}]

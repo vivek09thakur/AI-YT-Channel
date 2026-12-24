@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / 'notebooklm'))
 import feedback  # noqa: E402
-from dedupe import find_duplicate  # noqa: E402
+from dedupe import earlier_lines, find_duplicate  # noqa: E402
 from generate_story import DEFAULT_MODEL, call_with_fallback  # noqa: E402
 from make_meta import parse_answer  # noqa: E402
 
@@ -118,7 +118,7 @@ def main():
                            categories=', '.join(CATEGORIES),
                            theme=f'Requested theme for this one: {a.theme}\n' if a.theme else '',
                            notes=f'Extra notes: {a.notes}\n' if a.notes else '',
-                           feedback=feedback.block(a.feedback, 'choosing the fact and writing it'), lo=WORDS[0], hi=WORDS[1])
+                           feedback=feedback.block(a.feedback, 'choosing the fact and writing it', told=earlier_lines(rows)), lo=WORDS[0], hi=WORDS[1])
     messages = [{'role': 'user', 'content': prompt}]
     ans = {}
     for i in range(1, a.attempts + 1):
