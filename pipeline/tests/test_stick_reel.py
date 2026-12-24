@@ -235,6 +235,17 @@ class Column(unittest.TestCase):
         self.assertIn('S1 draws <Label "eucalyptus only"> at (385, 402) on top of <Obj "koala">', g.check_overlaps('S1', on)[0])
         self.assertEqual(g.check_overlaps('S1', near), [])
 
+    def test_words_across_the_ground_line_are_lifted_off_it(self):
+        label = '<Label x={270} y={620} text="Low moisture" size={28} />'
+        src = scenes(HOST, '<Ground color={C.green} />' + KOALA + label, KOALA, HOST)
+        errs = g.check_scenes(src, NARR)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn('S1 writes <Label "Low moisture"> across the ground line (y=620), which strikes it through. Put it above the line (y <= 608)', errs[0])
+        fixed, notes = g.settle(src, NARR, everything=False)            # done on every attempt, not only the last
+        self.assertIn('<Label x={270} y={590} text="Low moisture" size={28} />', fixed, notes)
+        self.assertEqual(g.check_scenes(fixed, NARR), [])
+        self.assertEqual(g.check_overlaps('S1', KOALA + label), [])     # a scene without a ground has no line
+
     def test_a_prop_that_comes_to_rest_on_another_is_sent_back_one_that_passes_it_is_not(self):
         rests = '<Planet x={380} y={380} r={70} />' + '<Sun x={interpolate(f, [0, 20], [100, 370], clamp)} y={390} />'
         passes = '<Planet x={270} y={380} r={70} />' + '<Sun x={interpolate(f, [0, 90], [60, 480], clamp)} y={400} s={0.6} />'

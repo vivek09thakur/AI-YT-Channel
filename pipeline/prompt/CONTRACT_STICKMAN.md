@@ -150,7 +150,8 @@ Hard rules (checked by a script; failing any of them means a rewrite):
    column of its own: nothing is drawn behind it or across it** (no arrow through its body, no planet or card behind
    its head). Either the host stands to one side (x≈110-140) and the object fills the other side (x 260-500, y 150-560),
    or it stands in the middle and everything else is above its head (y < `620 - 300 * s`) or far left / far right.
-   Write the `Stick` after the props. Never put text under y 700. This is checked: an `Obj`, `Planet`, `Earth`,
+   Write the `Stick` after the props. Never put text under y 700, and never across the ground line (y 620): a
+   `Label` under a picture has its baseline at y <= 600. This is checked: an `Obj`, `Planet`, `Earth`,
    `Clock`, `Sun`, `Stamp`, `Big`, `Bars`, `Heart`, `Check`, `QMark`, `Exclaim`, `Label` or `Counter` whose area reaches into the host's
    head or chest (x within about `48 * s` of the host, y from `620 - 272 * s` to `620 - 105 * s`) is sent back. With
    the host at x=120 and `s` 1.15, an `Obj` of `w` 280 belongs at x >= 290.

@@ -41,7 +41,9 @@ WORD_TAGS, BADGE_TAGS = ('Stamp', 'Big', 'Label', 'Counter', 'Bubble'), ('Check'
 SHARE = {'word': 0.15, 'picture': 0.3, 'badge': 0.6}
 SAMPLES = 9                 # moments of a scene at which its props are placed
 CONTAINERS = ('g', 'Card', 'Board', 'Thought', 'svg')   # what can shift the props written inside it
-STAGE = (8, 112, 532, 630)  # left, top, right, bottom of where a prop may be put (tag chip above, caption card below)
+STAGE = (8, 112, 532, 630)
+GROUND_RE = re.compile(r'<(Ground|Sky|Room|Stage3)\b')   # the backgrounds that draw the ground line
+LINE = (270, GROUND, 270, 4)                              # that line, as something words keep clear of  # left, top, right, bottom of where a prop may be put (tag chip above, caption card below)
 SVG_SHAPES = {'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'path', 'line'}
 SVG_BAD = {'script', 'style', 'image', 'foreignObject', 'animate', 'animateTransform', 'animateMotion', 'set', 'text', 'filter', 'use', 'a'}
 DRAW_SYSTEM = f'''You draw ONE object as a flat cartoon illustration in SVG, for a stickman fact reel. Return the SVG only: no markdown fences, no explanation.
@@ -491,12 +493,25 @@ def clashes(items):
     return out
 
 
+def grounded(body, items):
+    """The words of a scene that are written across its ground line (a label put at y={GROUND}): the line strikes them through."""
+    if not GROUND_RE.search(body):
+        return []
+    return [it for it in items if it['kind'] == 'word' and any(b and b[1] - b[3] < GROUND - 2 and b[1] + b[3] > GROUND + 2 for b in it['boxes'])]
+
+
 def check_overlaps(c, body, s=0.0, e=3.0):
     """Two props drawn on top of each other: the real reels of 24 Dec 2026 had a stamp across the picture it named and
     a lightning bolt on the Sun. Compared pair by pair at SAMPLES moments of the scene (see timeline), so labels,
     numbers and props that move are in it, and props that take turns in one place are not held against each other."""
-    errs = []
-    for top, under, n in clashes(timeline(body, s, e)):
+    errs, items = [], timeline(body, s, e)
+    for it in grounded(body, items):
+        x, y, w, h = next(b for b in it['boxes'] if b)
+        at = lit(it['attrs'], 'y')
+        errs.append(f'scenes.tsx: {c} writes {it["label"]} across the ground line (y={GROUND}), which strikes it through. Put it above the line'
+                    + (f' (y <= {at + GROUND - 6 - y - h:.0f})' if at is not None else '') + ' or under it in the ground band'
+                    + (f' (y >= {at + GROUND + 8 - y + h:.0f})' if at is not None else ''))
+    for top, under, n in clashes(items):
         (tx, ty, tw, th), (ux, uy, uw, uh) = top['boxes'][n], under['boxes'][n]
         where = [w for ok, w in ((uy - uh - 2 * th - 12 >= 118, f'above it (y <= {uy - uh - th - 12:.0f})'),
                                  (ux + uw + 2 * tw + 12 <= 532, f'right of it (x >= {ux + uw + tw + 12:.0f})'),
@@ -534,12 +549,13 @@ def scene_body(src, c):
 MOVE = {name: re.compile(r'((?<![\w.])' + name + r'=\{\s*)' + NUM + r'(?=\s*(?:[-+][^{}]*)?\})') for name in 'xy'}
 
 
-def settle(src, narr):
-    """The writer's last attempt: what the checks would send back as a prop on top of another, or across the host, is
-    put right here instead, so that neither an overlap nor a lost reel comes of it. The prop goes to the nearest free
-    place of its scene (the leading number of its x and y is rewritten, so one that moves keeps its way); a stamp, a
-    label or a badge that has no room is taken out. Returns (source, notes). What can be neither moved nor taken out
-    stays as it is, and the checks that follow fail on it."""
+def settle(src, narr, everything=True):
+    """What the checks would send back as a layout fault is put right here instead. Always: words written across the
+    ground line are lifted off it (as mechanical as the captions, no reason to ask the writer). With `everything`
+    (the writer's last attempt): a prop on top of another or across the host as well, so that neither an overlap nor
+    a lost reel comes of it. The prop goes to the nearest free place of its scene (the leading number of its x and y
+    is rewritten, so one that moves keeps its way); a stamp, a label or a badge that has no room is taken out.
+    Returns (source, notes). What can be neither moved nor taken out stays, and the checks that follow fail on it."""
     notes = []
     for _ in range(40):
         clean, job = code_only(src), None
@@ -550,12 +566,16 @@ def settle(src, narr):
             body = comp.group(1)
             items = timeline(body, s, e)
             columns = [(hx, hy - 188.5 * k, 48 * k, 83.5 * k) for hx, hy, k in hosts(body)]   # head and chest, as in check_layout
-            pairs = [(top, under) for top, under, _ in clashes(items)]
-            pairs += [(it, None) for it in items if it['tag'] in PROP_TAGS for hx, hy, hw, hh in columns
-                      if any(b and abs(b[0] - hx) < hw + b[2] - 8 and abs(b[1] - hy) < hh + b[3] - 8 for b in it['boxes'])]
+            pairs = [(it, None) for it in grounded(body, items)]
+            if everything:
+                pairs += [(top, under) for top, under, _ in clashes(items)]
+                pairs += [(it, None) for it in items if it['tag'] in PROP_TAGS for hx, hy, hw, hh in columns
+                          if any(b and abs(b[0] - hx) < hw + b[2] - 8 and abs(b[1] - hy) < hh + b[3] - 8 for b in it['boxes'])]
             if pairs:
                 # where nothing is moved to: every figure from its hair to its feet (the check itself guards head and chest)
                 figures = {(hx, hy - 150 * k, 60 * k, 150 * k) for hx, hy, k in hosts(body, everyone=True)}
+                if GROUND_RE.search(body):
+                    figures.add(LINE)   # held against words only, see below
                 job = (c, comp.start(1), items, figures, pairs[0])
                 break
         if not job:
@@ -567,7 +587,7 @@ def settle(src, narr):
             attrs = src[a0:a0 + len(it['attrs'])]
             if not (MOVE['x'].search(attrs) and MOVE['y'].search(attrs)):
                 continue
-            blocked = {b for o in items if o is not it for b in o['boxes'] if b} | figures
+            blocked = {b for o in items if o is not it for b in o['boxes'] if b} | (figures if it['kind'] == 'word' else figures - {LINE})
             spot = free_spot({b for b in it['boxes'] if b}, blocked) or free_spot({b for b in it['boxes'] if b}, blocked, gap=0)
             if spot:
                 for name, d in zip('xy', spot):
@@ -935,10 +955,11 @@ def main():
         print(f'    tokens in {usage.get("prompt_tokens")} out {usage.get("completion_tokens")}')
         new = parse_files(text)
         files = {**files, **new}
-        if attempt == a.attempts and 'scenes.tsx' in files:
-            # the last attempt: a prop on top of another is put right here, not sent back and not let through
+        if 'scenes.tsx' in files:
+            # words on the ground line are lifted at once; on the last attempt a prop on top of another is put right
+            # here as well, not sent back and not let through
             try:
-                files['scenes.tsx'], notes = settle(files['scenes.tsx'], narr)
+                files['scenes.tsx'], notes = settle(files['scenes.tsx'], narr, everything=attempt == a.attempts)
             except Exception as e:  # the repair must never be what costs the reel
                 notes = [f'not tried ({type(e).__name__}: {e})']
             if notes:
