@@ -68,7 +68,8 @@ here, and an illustrator draws each one as a flat cartoon picture. Then you plac
   what the picture looks like, its shape, its parts and its real colours (15 to 320 characters). The illustrator sees
   only this sentence and the topic.
 - Every object is drawn in a square, so `<Obj>` is `w` wide and `w` tall, centred on (`x`, `y`). Use it **large**:
-  `w` 240-340 when it shares the scene with the host, 320-420 when it has the scene to itself.
+  `w` 240-340 when it shares the scene with the host, 320-420 when it has the scene to itself. Every object must be
+  shown at least once at `w` 220 or more (checked); smaller extra copies (a rain of shards) are fine.
 - Every listed object is shown in at least one scene, and every `<Obj name>` is listed here.
 
 ## scenes.tsx (structure)
@@ -139,7 +140,10 @@ Hard rules (checked by a script; failing any of them means a rewrite):
    column of its own: nothing is drawn behind it or across it** (no arrow through its body, no planet or card behind
    its head). Either the host stands to one side (x≈110-140) and the object fills the other side (x 260-500, y 150-560),
    or it stands in the middle and everything else is above its head (y < `620 - 300 * s`) or far left / far right.
-   Write the `Stick` after the props. Never put text under y 700.
+   Write the `Stick` after the props. Never put text under y 700. This is checked: an `Obj`, `Planet`, `Earth`,
+   `Clock`, `Sun`, `Stamp`, `Big`, `Bars`, `Heart`, `Check`, `QMark` or `Exclaim` whose area reaches into the host's
+   head or chest (x within about `48 * s` of the host, y from `620 - 272 * s` to `620 - 105 * s`) is sent back. With
+   the host at x=120 and `s` 1.15, an `Obj` of `w` 280 belongs at x >= 290.
 8. Text: `Big` for headlines (size 36-60, <= 16 chars), `Label` for short notes (size 20-30, <= 32 chars), `Counter` for
    numbers. Never repeat the caption sentence inside the scene, and **never stand a word in for a thing**: no `Card`
    or box that says "KOALA" or "TREE", no plain rectangle for a tree. If a line names a thing, it is an `Obj`.

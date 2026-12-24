@@ -28,6 +28,9 @@ OBJ_USE_RE = re.compile(r'<Obj\b[^>]*?\bname=(?:"([^"]+)"|\'([^\']+)\'|\{\s*[\'"
 OBJ_NAME = re.compile(r'^[a-z][a-z0-9-]{1,23}$')
 OBJ_MIN, OBJ_MAX = 2, 6
 OBJ_BOX = 400  # every object is drawn in a 400 x 400 box; <Obj w> scales it
+OBJ_W, OBJ_W_MIN = 260, 220  # <Obj w> when a scene leaves it out; every object is shown at least once this wide
+GROUND = 620  # y of the ground line in the 540 x 960 design space (kit.tsx)
+PROP_TAGS = ('Obj', 'Planet', 'Earth', 'Moon', 'Clock', 'Sun', 'Stamp', 'Big', 'Heart', 'Check', 'QMark', 'Exclaim', 'Bars')
 SVG_SHAPES = {'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'path', 'line'}
 SVG_BAD = {'script', 'style', 'image', 'foreignObject', 'animate', 'animateTransform', 'animateMotion', 'set', 'text', 'filter', 'use', 'a'}
 DRAW_SYSTEM = f'''You draw ONE object as a flat cartoon illustration in SVG, for a stickman fact reel. Return the SVG only: no markdown fences, no explanation.
@@ -216,10 +219,108 @@ def check_data(src, narr):
     return errs
 
 
+def elements(body, names):
+    """(tag, attribute text) of every JSX element in `body` whose tag is in `names`. Braces are followed, so the `>` of
+    an expression such as {t > 12 ? 'a' : 'b'} does not end the tag."""
+    out = []
+    for m in re.finditer(r'<(' + '|'.join(names) + r')\b', body):
+        depth, i = 0, m.end()
+        while i < len(body) and not (body[i] == '>' and depth == 0):
+            depth += (body[i] == '{') - (body[i] == '}')
+            i += 1
+        out.append((m.group(1), body[m.end():i]))
+    return out
+
+
+def lit(attrs, name, default=None):
+    """A numeric prop: {270}, or the number an expression starts with ({270 + shake(f, 0, 6)}); `default` when the
+    prop is missing or is not a number."""
+    m = re.search(r'(?<![\w.])' + name + r'=\{\s*' + NUM + r'\s*(?:[-+*][^}]*)?\}', attrs)
+    return float(m.group(1)) if m else default
+
+
+def prop_box(tag, attrs):
+    """(x, y, half width, half height) of what a prop covers, or None when its place is not a plain number."""
+    x, y = lit(attrs, 'x'), lit(attrs, 'y')
+    if x is None or y is None:
+        return None
+    chars = len((re.search(r'\btext=(["\'])(.*?)\1', attrs) or [0, 0, ''])[2])
+    if tag == 'Obj':
+        half = 0.36 * lit(attrs, 'w', OBJ_W)   # a drawing fills about three quarters of its square
+        return x, y, half, half
+    if tag in ('Planet', 'Earth', 'Clock', 'Moon'):
+        r = lit(attrs, 'r', 30 if tag == 'Moon' else 60)
+        return x, y, r, r
+    if tag in ('Sun', 'Heart', 'Check'):
+        half = {'Sun': 62, 'Heart': 36, 'Check': 40}[tag] * lit(attrs, 's', 1)
+        return x, y, half, half
+    if tag == 'Stamp':
+        return x, y, (chars * 30 + 50) / 2, 34
+    if tag == 'Big':
+        size = lit(attrs, 'size', 54)
+        return x, y - size * 0.07, (chars * size * 0.58 + 40) / 2, size * 0.65
+    if tag in ('QMark', 'Exclaim'):
+        size = lit(attrs, 'size', 120)
+        return x, y, size * 0.22, size * 0.4
+    if tag == 'Bars':
+        n = len(re.findall(NUM, (re.search(r'values=\{\[(.*?)\]\}', attrs) or [0, ''])[1])) or 2
+        w, h = n * lit(attrs, 'w', 56) + (n - 1) * lit(attrs, 'gap', 24), lit(attrs, 'h', 200)
+        return x, y - h / 2 + 5, w / 2, h / 2 + 30
+    return None
+
+
+def hosts(body):
+    """(x, feet y, scale) of every plain stickman in a scene whose place is a number: a <Stick> without a colour, and
+    where a <Walker> comes to rest."""
+    out = []
+    for tag, attrs in elements(body, ('Stick', 'Walker')):
+        if re.search(r'\bcolor=', attrs):
+            continue
+        s = lit(attrs, 's', 1.0)
+        if tag == 'Walker':
+            m = re.search(r'\bto=\{\[\s*' + NUM + r'\s*,\s*(GROUND|' + NUM[1:-1] + r')\s*\]\}', attrs)
+            if m:
+                out.append((float(m.group(1)), GROUND if m.group(2) == 'GROUND' else float(m.group(2)), s))
+        else:
+            x, y = lit(attrs, 'x'), GROUND if re.search(r'\by=\{\s*GROUND\s*\}', attrs) else lit(attrs, 'y')
+            if x is not None and y is not None:
+                out.append((x, y, s))
+    return out
+
+
+def check_layout(c, body):
+    """A prop that is drawn across the host: the reels of 24 Dec 2026 had an arrow through its body and a planet behind
+    its head, and the first reel written against the rule "keep the host's column free" still put a gauge behind the
+    head and a stamp across the face. Compared: the host's head and chest against what each prop covers, where both
+    stand at plain numbers."""
+    errs = []
+    for hx, hy, s in hosts(body):
+        top, bottom, half = hy - 272 * s, hy - 105 * s, 48 * s
+        for tag, attrs in elements(body, PROP_TAGS):
+            box = prop_box(tag, attrs)
+            if not box:
+                continue
+            x, y, hw, hh = box
+            if abs(x - hx) < half + hw - 8 and y + hh > top + 8 and y - hh < bottom - 8:
+                name = re.search(r'\b(?:name|text)=(["\'])(.*?)\1', attrs)
+                what = f'<{tag}' + (f' "{name.group(2)}"' if name else '') + '>'
+                side = f'x >= {hx + half + hw + 15:.0f}' if hx + half + hw + 15 <= 540 - hw * 0.6 else f'x <= {hx - half - hw - 15:.0f}'
+                errs.append(f'scenes.tsx: {c} draws {what} at ({x:.0f}, {y:.0f}) across the host, who stands at x={hx:.0f} with head and chest from '
+                            f'y={top:.0f} to y={bottom:.0f}. Keep the host\'s column free: move the prop beside it ({side}), or wholly above its '
+                            f'head (lowest point above y={top - 10:.0f}), or move the host to the other side')
+    return errs
+
+
+def code_only(src):
+    """The source without its comments: a comment that mentions <Stick> or <Obj> is not a figure or an object."""
+    return re.sub(r'//[^\n]*', '', re.sub(r'/\*.*?\*/', '', src, flags=re.S))
+
+
 def check_scenes(src, narr):
     errs = []
     total = narr['duration']
     hosted = 0
+    src = code_only(src)
     for mod in re.findall(r'^\s*import\s[^;]*?from\s+[\'"]([^\'"]+)[\'"]', src, re.M):
         if mod not in ALLOWED_IMPORTS:
             errs.append(f'scenes.tsx: import "{mod}" is not allowed (only react, remotion, ./theme, ./chrome, ./figures, ./props, ./kit, ./data)')
@@ -258,6 +359,7 @@ def check_scenes(src, narr):
             errs.append(f'scenes.tsx: {c} is the {"hook" if i == 0 else "closing"} scene and needs the host (<Stick> or <Walker>)')
         if re.search(r'<(div|span|p|h\d|img)\b', body):
             errs.append(f'scenes.tsx: {c} uses HTML elements inside Stage; only SVG elements render there')
+        errs += check_layout(c, body)
     # optional [pause N] in a hand-written script: the line after the silence must start a new scene
     for ps, pe in pauses:
         if not any(abs(s - pe) < 0.3 for s, _, _ in scenes):
@@ -279,7 +381,7 @@ def check_objects(text, scenes_src):
         return [], [f'objects.json is not valid JSON: {e}']
     if not isinstance(objs, list) or not all(isinstance(o, dict) for o in objs):
         return [], ['objects.json must be a JSON list of { "name": "...", "draw": "..." } entries']
-    errs, names = [], [str(o.get('name', '')) for o in objs]
+    errs, names, scenes_src = [], [str(o.get('name', '')) for o in objs], code_only(scenes_src)
     if not OBJ_MIN <= len(objs) <= OBJ_MAX:
         errs.append(f'objects.json lists {len(objs)} objects; list {OBJ_MIN} to {OBJ_MAX}, the things the narration talks about that the kit has no prop for')
     for o, n in zip(objs, names):
@@ -296,6 +398,15 @@ def check_objects(text, scenes_src):
         errs.append(f'scenes.tsx: <Obj name="{n}"> is not in objects.json ({", ".join(names) or "empty"}); list it there with a "draw" text')
     for n in [n for n in dict.fromkeys(names) if n not in used]:
         errs.append(f'objects.json: "{n}" is never shown; put <Obj name="{n}" ... /> into the scene whose line talks about it, or leave it out')
+    widest = {}
+    for _, attrs in elements(scenes_src, ('Obj',)):
+        m = OBJ_USE_RE.search('<Obj' + attrs + '>')
+        n = next((v for v in (m.groups() if m else ()) if v), '')
+        widest[n] = max(widest.get(n, 0), lit(attrs, 'w', OBJ_W if not re.search(r'(?<![\w.])w=', attrs) else OBJ_W_MIN))
+    for n, w in widest.items():
+        if n in names and w < OBJ_W_MIN:
+            errs.append(f'scenes.tsx: "{n}" is never shown larger than w={w:.0f}, too small to be seen for what it is. Show every object at least '
+                        'once at w 240-340 (320-420 when it has the scene to itself); smaller extra copies of it are fine')
     return objs, errs
 
 
@@ -487,7 +598,7 @@ def main():
     if a.check_only:
         files = {'data.ts': read(project / 'src' / 'data.ts'), 'scenes.tsx': read(project / 'src' / 'scenes.tsx')}
         have = declared_objects(read(project / 'src' / 'objects.ts'))
-        missing = sorted({x or y or z for x, y, z in OBJ_USE_RE.findall(files['scenes.tsx'])} - set(have))
+        missing = sorted({x or y or z for x, y, z in OBJ_USE_RE.findall(code_only(files['scenes.tsx']))} - set(have))
         errs = (check_data(files['data.ts'], narr) + check_scenes(files['scenes.tsx'], narr)
                 + [f'scenes.tsx: <Obj name="{n}"> is not in src/objects.ts ({", ".join(have) or "empty"})' for n in missing]) or tsc(project)
         if not errs and not a.skip_stills:

@@ -102,7 +102,7 @@ const S5: React.FC<SP> = ({ t0, dur }) => {
     <Stage dur={dur}>
       <Space f={f} color={C.night} />
       <g transform={`translate(${250 + shake(f, hit, 12)},400) rotate(${180 * sp(f - hit)})`}><Planet x={0} y={0} r={105} color={C.orange} stripes face spin={f < hit ? 0.5 : -0.5} /></g>
-      {f < hit + 3 && <Obj name="asteroid" x={540 - 210 * fall} y={150 + 170 * fall} w={170} loop="none" />}
+      {f < hit + 3 && <Obj name="asteroid" x={540 - 210 * fall} y={150 + 170 * fall} w={230} loop="none" />}
       {f >= hit && <Star x={335} y={315} s={3 * (1 - ramp(f, hit, hit + 14))} color={C.yellow} twinkle={false} />}
       <Exclaim x={440} y={250} k={pop(f, hit + 4)} size={110} color={C.yellow} />
       <Label x={270} y={580} text="flipped upside down" k={pop(f, lf(22.4))} size={28} color={C.white} />
@@ -125,7 +125,7 @@ const S6: React.FC<SP> = ({ t0, dur }) => {
         <Draw d="M250 235 q11 -16 22 0 t22 0 t22 0 t22 0" k={heat} len={120} color={C.red} width={5} />
         <Draw d="M260 213 q11 -16 22 0 t22 0 t22 0" k={heat} len={90} color={C.red} width={5} />
       </g>
-      <Obj name="thermometer" x={440} y={290} w={210} k={pop(f, lf(25.4))} loop="pulse" />
+      <Obj name="thermometer" x={440} y={290} w={240} k={pop(f, lf(25.4))} loop="pulse" />
       <Planet x={300} y={455} r={26} color={C.grey} k={pop(f, lf(27.0))} />
       <Label x={300} y={505} text="MERCURY" k={pop(f, lf(27.0))} size={20} />
       <Stamp x={390} y={565} text="HOTTER!" k={pop(f, lf(27.3))} color={C.red} rot={-8} />

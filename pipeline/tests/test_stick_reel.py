@@ -21,7 +21,8 @@ def scenes(*bodies):
     return "import React from 'react';\n" + comps + 'export const SCENES: { s: number; e: number; C: React.FC<SP> }[] = [\n' + rows + '];\n'
 
 
-HOST, KOALA, LEAF = '<Stick x={120} y={GROUND} />', '<Obj name="koala" x={270} y={400} w={360} />', "<Obj name='leaf' x={270} y={400} />"
+# the host on the left, the objects on the right: nothing across the host
+HOST, KOALA, LEAF = '<Stick x={120} y={GROUND} />', '<Obj name="koala" x={385} y={400} w={280} />', "<Obj name='leaf' x={385} y={400} />"
 
 
 class Objects(unittest.TestCase):
@@ -36,6 +37,16 @@ class Objects(unittest.TestCase):
     def test_an_obj_needs_a_literal_name(self):
         _, errs = g.check_objects(OBJECTS, scenes(HOST + KOALA + LEAF, '<Obj name={which} x={1} y={1} />', HOST))
         self.assertTrue(any('literal name' in e for e in errs), errs)
+
+    def test_an_object_is_shown_large_at_least_once(self):
+        small = scenes(HOST + '<Obj name="koala" x={400} y={300} w={150} />', "<Obj name='leaf' x={270} y={400} w={90} />" + LEAF, HOST)
+        _, errs = g.check_objects(OBJECTS, small)
+        self.assertEqual(len(errs), 1, errs)   # the leaf has a full-size copy
+        self.assertTrue(errs[0].startswith('scenes.tsx: "koala" is never shown larger than w=150'), errs)
+
+    def test_a_comment_is_not_an_object(self):
+        _, errs = g.check_objects(OBJECTS, scenes(HOST + KOALA, '{/* an <Obj> has the scene to itself */}' + LEAF, HOST + ' // no <Obj> here'))
+        self.assertEqual(errs, [])
 
     def test_names_and_count_are_checked(self):
         _, errs = g.check_objects('[{"name": "Koala Bear", "draw": "a grey koala hugging a branch"}]', scenes(HOST))
@@ -95,6 +106,33 @@ class Host(unittest.TestCase):
         errs = g.check_scenes(scenes(*[HOST + KOALA] * 5), narr)
         self.assertTrue(any('the host is in every scene' in e for e in errs), errs)
         self.assertEqual(g.check_scenes(scenes(HOST, HOST + KOALA, KOALA, HOST + KOALA, HOST), narr), [])
+
+
+class Column(unittest.TestCase):
+    """Nothing is drawn across the host."""
+    def test_a_prop_across_the_head_or_chest_is_sent_back_with_where_to_put_it(self):
+        gauge = '<Obj name="koala" x={150} y={320} w={180} k={pop(f, lf(15.2))} />' + '<Stick x={120} y={GROUND} s={1.1} pose="explain" face={t < 3 ? \'happy\' : \'sad\'} />'
+        stamp = '<Stamp x={270} y={430} text="SHREDDED!" k={1} />' + '<Stick x={130} y={GROUND} s={1.05} />'
+        errs = g.check_scenes(scenes(HOST, gauge, stamp, HOST), NARR)
+        self.assertEqual(len(errs), 2, errs)
+        self.assertIn('S1 draws <Obj "koala"> at (150, 320) across the host, who stands at x=120', errs[0])
+        self.assertIn('move the prop beside it (x >= 253)', errs[0])
+        self.assertIn('S2 draws <Stamp "SHREDDED!">', errs[1])
+
+    def test_beside_the_host_above_its_head_and_other_figures_are_fine(self):
+        beside = '<Obj name="koala" x={385} y={400} w={280} />' + '<Walker from={[-40, GROUND]} to={[120, GROUND]} s0={0} s1={1} t={t} s={1.15} />'
+        above = '<Planet x={270} y={200} r={54} />' + '<Stamp x={270} y={215} text="VENUS!" />' + '<Stick x={270 + shake(f, 0, 6)} y={GROUND} s={1.15} pose="cheer" />'
+        friend = '<Obj name="koala" x={400} y={420} w={300} />' + '<Stick x={400} y={GROUND} s={0.8} color={C.pink} />' + HOST
+        self.assertEqual(g.check_scenes(scenes(beside, above, friend, HOST), NARR), [])
+
+    def test_the_example_of_the_kit_passes_what_is_asked_of_the_writer(self):
+        kit = ROOT / '.github' / 'skills' / 'stickman-reel' / 'template'
+        src = (kit / 'src' / 'scenes.tsx').read_text(encoding='utf-8')
+        cuts = [(float(s), float(e)) for s, e, _ in g.SCENE_RE.findall(g.block(src, 'SCENES'))]
+        narr = {'duration': cuts[-1][1], 'lines': [{'i': i, 'text': 'x', 't0': s, 't1': e - 0.5} for i, (s, e) in enumerate(cuts)]}
+        objs, errs = g.check_objects((kit / 'objects.json').read_text(encoding='utf-8'), src)
+        self.assertEqual(g.check_scenes(src, narr) + errs, [])
+        self.assertEqual(g.declared_objects((kit / 'src' / 'objects.ts').read_text(encoding='utf-8')), [o['name'] for o in objs])
 
 
 if __name__ == '__main__':
