@@ -80,7 +80,7 @@ def main():
     meta = json.loads((src / 'meta.json').read_text(encoding='utf-8')) if (src / 'meta.json').exists() else {}
     narr = json.loads((src / 'narration.json').read_text(encoding='utf-8')) if (src / 'narration.json').exists() else {}
     entry = {'dir': f'stickman/{name}', 'slug': a.slug, 'run': a.run, 'run_url': a.run_url, 'title': meta.get('title', a.slug),
-             'topic': meta.get('topic', ''), 'question': meta.get('question', ''), 'fact': meta.get('fact', ''), 'category': meta.get('category', ''), 'duration': narr.get('duration', 0), 'voice': narr.get('voice', ''), 'page_name': meta.get('page_name', ''),
+             'topic': meta.get('topic', ''), 'question': meta.get('question', ''), 'intro': ((narr.get('lines') or [{}])[0] or {}).get('text', ''), 'fact': meta.get('fact', ''), 'category': meta.get('category', ''), 'duration': narr.get('duration', 0), 'voice': narr.get('voice', ''), 'page_name': meta.get('page_name', ''),
              'date': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'),
              'reel_bytes': (dst / 'reel.mp4').stat().st_size if (dst / 'reel.mp4').exists() else 0}
     idx = root / 'stickman.json'

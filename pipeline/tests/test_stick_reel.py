@@ -131,6 +131,13 @@ class Intro(unittest.TestCase):
         bare = pf.check(self.answer(['Which way does every planet in our solar system spin?'] + self.LINES[1:]))
         self.assertTrue(any('first intro question must open with one of' in p for p in bare), bare)
 
+    def test_the_picker_knows_how_the_newest_reels_opened(self):
+        rows = [{'intro': 'Have you ever wondered whether every planet spins the same way?', 'question': 'Do you know which one?'},
+                {'question': 'Did you know which animal has fingerprints like ours?'}, {'question': 'Which Planet Spins Backwards?'},
+                {'intro': 'Can you guess how long your blood vessels are?'}]
+        self.assertEqual(pf.recent_openers(rows), ['Have you ever wondered', 'Did you know'])
+        self.assertEqual(pf.recent_openers([]), [])
+
     def test_the_host_stays_until_the_answer(self):
         narr = {'duration': 12.0, 'lines': [{'i': i, 'text': t, 't0': 3.0 * i, 't1': 3.0 * i + 2.5, 'para': True}
                                            for i, t in enumerate(['Have you ever wondered which?', 'Do you know which one?', 'It is this one!', 'Follow for more.'])]}

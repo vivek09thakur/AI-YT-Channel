@@ -45,13 +45,14 @@ Pick the NEXT fact. Rules:
 - Never repeat a published fact or topic, not even asked in different words (the list above is only the newest 30; the whole index is checked). Prefer a category that has not appeared in the last 5 entries.
 - ONE surprising, verifiable, true fact with a concrete core (a number, a name, a place, a comparison).
 - Write the narration as plain paragraphs separated by blank lines, in exactly this order:
-  1. the first intro question, one sentence of {ilo} to {ihi} words ending with "?". It opens the subject widely and
-     speaks to the viewer (e.g. "Have you ever wondered whether every planet spins the same way?")
+  1. the first intro question, one sentence of {ilo} to {ihi} words ending with "?". It speaks to the viewer and
+     opens the subject with something they can picture, named in plain words (e.g. "Have you ever wondered whether
+     every planet spins the same way?"), never an abstraction ("the mysteries of history", "the wonders of nature")
   2. the second intro question, one sentence of {ilo} to {ihi} words ending with "?". It narrows to exactly what the
      fact answers (e.g. "Do you know which one spins backwards?")
-     The two open differently, each with one of: {openers}. Do not open every reel with "Did you know": look at
-     the published titles above and choose openers that were not used lately. Neither question gives the answer,
-     names it or hints at it.
+     The two open differently, each with one of: {openers}. {lately}Both are plain spoken English, the way one
+     friend asks another: say each aloud and rewrite it if it does not sound natural. Neither question gives the
+     answer, names it or hints at it.
   3. the answer, one short sentence ending with "!" (e.g. "It's Venus!")
   4. two to four explanation lines (one sentence each, present tense, concrete numbers or everyday comparisons)
   5. the closing line: "If you like knowing facts like this, subscribe and follow for more."
@@ -84,6 +85,17 @@ def opener(sentence):
     """The opener an intro question starts with, '' when it starts with none of them."""
     low = ' '.join(sentence.lower().split())
     return next((o for o in sorted(OPENERS, key=len, reverse=True) if low.startswith(o.lower())), '')
+
+
+def recent_openers(rows, n=3):
+    """How the newest reels opened, newest first, each opener once. A row keeps its first question as 'intro'; rows
+    written before that have the hook in 'question'."""
+    seen = []
+    for e in rows[:n]:
+        o = opener(str(e.get('intro') or e.get('question') or ''))
+        if o and o not in seen:
+            seen.append(o)
+    return seen
 
 
 def intro_problems(first, second):
@@ -149,6 +161,8 @@ def main():
 
     rows = load_rows(a.used)
     history = load_history(a.used)
+    used = recent_openers(rows)
+    lately = ('The newest reels opened with ' + ', '.join(f'"{o}"' for o in used) + ': open the first question with another one. ') if used else ''
     provider = 'gemini' if a.provider in ('', 'auto') else a.provider
     model = a.model or DEFAULT_MODEL.get(provider, '')
     prompt = PROMPT.format(history='\n'.join(history) or '- (nothing yet - this is the first fact)',
@@ -156,7 +170,7 @@ def main():
                            theme=f'Requested theme for this one: {a.theme}\n' if a.theme else '',
                            notes=f'Extra notes: {a.notes}\n' if a.notes else '',
                            feedback=feedback.block(a.feedback, 'choosing the fact and writing it', told=earlier_lines(rows)), lo=WORDS[0], hi=WORDS[1],
-                           ilo=INTRO[0], ihi=INTRO[1], openers=', '.join(f'"{o}"' for o in OPENERS))
+                           ilo=INTRO[0], ihi=INTRO[1], openers=', '.join(f'"{o}"' for o in OPENERS), lately=lately)
     messages = [{'role': 'user', 'content': prompt}]
     ans = {}
     for i in range(1, a.attempts + 1):

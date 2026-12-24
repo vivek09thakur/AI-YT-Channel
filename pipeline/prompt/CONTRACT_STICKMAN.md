@@ -134,8 +134,9 @@ Hard rules (checked by a script; failing any of them means a rewrite):
        came to rest, the same things where they were, `Big` with this question's opening words, a `QMark`; host
        `think`, then `shrug` or `point` as it turns the question on the viewer. **Nothing in the intro shows, names
        or hints at the answer.** A narration with a single question has a one-scene intro;
-   - answer scene (starts at the answer line): the answer as a picture (the `Obj`) with a `Stamp` or `Big` carrying the
-     answer words, `Confetti` or `Exclaim`, host `cheer`;
+   - answer scene (starts at the answer line): the answer as a picture (the `Obj`) and a `Stamp` or `Big` with **the
+     answer itself in one to three words** ("VENUS!", "THE IPHONE!"; never the subject of the question), placed clear
+     of the picture (the stamp on top, the picture beside the host), `Confetti` or `Exclaim`, host `cheer`;
    - explanation scenes: the object the line is about, large, doing what the line says, with a `Counter` for a number,
      `Bars` for a comparison, an `Arrow` or a `Label` for a detail. Add the host only where it helps: `point` or
      `pointup` at the object, `shrug` / `facepalm` / `surprised` at a twist, acting the line out (asleep on a stool
