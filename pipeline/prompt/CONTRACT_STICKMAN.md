@@ -111,9 +111,10 @@ Hard rules (checked by a script; failing any of them means a rewrite):
    Pop the object in at the second the voice names it (`k={pop(f, lf(sec))}`), give it a `loop` (`float`, `pulse`,
    `sway`, `spin`) and, where the line describes something happening to it, make that happen (move it with `ramp`,
    turn it, let a second object hit it, draw a line across it).
-   **The host is in the first scene and in the last one. In the scenes between, use it where it has something to do and
-   leave it out where it does not**: at least one scene belongs to the object alone, and no scene has the host standing
-   beside the object with nothing to do. Where the host is on screen:
+   **The host is on screen through the whole intro (every scene before the answer) and in the last scene. In the
+   scenes between, use it where it has something to do and leave it out where it does not**: at least one scene
+   belongs to the object alone, and no scene has the host standing beside the object with nothing to do. Where the
+   host is on screen:
    - **change the pose on a beat and let it bend, not snap**: `pose="explain" then="cheer" at={lf(12.4)}` (the figure
      moves from one pose into the other at 12.4 s). Do not write `pose={t < 12.4 ? 'explain' : 'cheer'}`;
    - **change the face with the pose**: `face={t < 12.4 ? 'neutral' : 'laugh'}`. The body follows the face (it slumps
@@ -122,9 +123,17 @@ Hard rules (checked by a script; failing any of them means a rewrite):
    - **move the figure with `<Walker>`** (it walks or runs and its steps match the distance); do not slide a `Stick`
      by animating `x` while it stands, walks or runs;
    - **pop props during the scene** with `k={pop(f, lf(sec))}` at the second the voice names them (not all at frame 0).
-6. **Fact shape** (one scene per narration line, the first line may take two):
-   - hook scene (the question): host walks in (`Walker`, `restAfter="think"`) or waves, `Big` "DID YOU KNOW?" + `QMark`,
-     and **the subject itself** (its `Obj`, or Planet / Clock / Earth) popping in while the question is asked;
+6. **Fact shape** (one scene per narration line):
+   - **the intro is the questions before the answer, one scene each, and belongs to the host**, who walks in and
+     stays until the answer:
+     - the first question ("Have you ever wondered ...?"): host walks in (`Walker`, `restAfter="think"`) or waves,
+       `Big` with the question's opening words in capitals, at most 16 characters ("EVER WONDERED?", "DO YOU KNOW?",
+       "DID YOU KNOW?", "CAN YOU GUESS?"), and **what the question is about** (its `Obj`, or Planet / Clock / Earth;
+       for "which ...?" the candidates) popping in while it is asked;
+     - the second question ("Do you know ...?"): a new background colour, the host as a `Stick` where the `Walker`
+       came to rest, the same things where they were, `Big` with this question's opening words, a `QMark`; host
+       `think`, then `shrug` or `point` as it turns the question on the viewer. **Nothing in the intro shows, names
+       or hints at the answer.** A narration with a single question has a one-scene intro;
    - answer scene (starts at the answer line): the answer as a picture (the `Obj`) with a `Stamp` or `Big` carrying the
      answer words, `Confetti` or `Exclaim`, host `cheer`;
    - explanation scenes: the object the line is about, large, doing what the line says, with a `Counter` for a number,
@@ -166,7 +175,7 @@ and cultural topics. Do not copy another channel's characters. Captions must equ
 
 ## Process (do this in your head before writing)
 
-1. Read all lines; map them to the fact shape above (one line per scene, two for the hook if it is short).
+1. Read all lines; map them to the fact shape above (one line per scene; the questions before the answer are the intro).
 2. List the concrete things the lines name: those are your objects (objects.json), or kit props where one exists.
 3. For each scene choose: background, the object that shows the line, what happens to it and the second it pops,
    whether the host has something to do there and, if so, where it stands, its pose and face and the second they

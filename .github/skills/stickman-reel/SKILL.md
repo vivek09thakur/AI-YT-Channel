@@ -19,7 +19,7 @@ All code is in `template/` (a ready Remotion project). The files in `src/data.ts
 
 ## Hard rules (checked by `generate_stick_reel.py`)
 - Scenes tile `[0, TOTAL]` with no gaps; cuts on voice pauses, 8–14 cuts per 35 s.
-- Every scene shows the thing its line talks about (an `<Obj>` or a kit prop that is that thing) or the host, and visible motion: two stills at 30 % / 70 % of a scene must differ. The host (`<Stick>` / `Walker`) is in the first and the last scene and not in every scene. Every `<Obj name>` is in `objects.ts`.
+- Every scene shows the thing its line talks about (an `<Obj>` or a kit prop that is that thing) or the host, and visible motion: two stills at 30 % / 70 % of a scene must differ. The host (`<Stick>` / `Walker`) is on screen through the whole intro (the questions before the answer, one scene each) and in the last scene, and not in every scene. Every `<Obj name>` is in `objects.ts`.
 - Imports only from `./kit`, `./figures`, `./props`, `./theme`, `./chrome`, `./data`, `react`, `remotion`.
 - SFX names: tick, pop, stamp, printer, whoosh, ding, boing, drum, tada, pad.
 - Content stays between y≈115 and y≈720 in the 540×960 design space; captions ≤ 2 lines (~30 chars), 1–2 `{key}` words.
@@ -38,4 +38,4 @@ All code is in `template/` (a ready Remotion project). The files in `src/data.ts
 Fonts Baloo 2 (600/700/800) and Patrick Hand. Props and objects: black outlines (`C.outline`), flat fills, no gradients except background spots. The stickman: one hair-thin black line per limb (white on a dark background), a big white head. No photos, no copyrighted music (procedural SFX only).
 
 ## Content rules
-One hook question answered right away; facts must be true and uncontroversial; no politics, religion-shaming, medical or financial claims; no real people's likeness. The reel ends on the subscribe + follow CTA.
+Two intro questions that speak to the viewer ("Have you ever wondered ...?", then "Do you know ...?"), then the answer; facts must be true and uncontroversial; no politics, religion-shaming, medical or financial claims; no real people's likeness. The reel ends on the subscribe + follow CTA.

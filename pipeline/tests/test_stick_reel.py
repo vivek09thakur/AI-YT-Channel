@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline' / 'stick'))
 import generate_stick_reel as g  # noqa: E402
+import pick_fact as pf  # noqa: E402
 
 NARR = {'duration': 12.0, 'lines': [{'i': i, 'text': 'x', 't0': 3.0 * i, 't1': 3.0 * i + 2.5} for i in range(4)]}
 OBJECTS = '[{"name": "koala", "draw": "a grey koala hugging a brown branch, big round ears"}, {"name": "leaf", "draw": "a long green eucalyptus leaf with a midrib"}]'
@@ -106,6 +107,40 @@ class Host(unittest.TestCase):
         errs = g.check_scenes(scenes(*[HOST + KOALA] * 5), narr)
         self.assertTrue(any('the host is in every scene' in e for e in errs), errs)
         self.assertEqual(g.check_scenes(scenes(HOST, HOST + KOALA, KOALA, HOST + KOALA, HOST), narr), [])
+
+
+class Intro(unittest.TestCase):
+    """The intro is two questions that speak to the viewer, and the host stays through it."""
+    LINES = ['Have you ever wondered whether every planet spins the same way?', 'Do you know which one spins backwards?', "It's Venus!",
+             'On Venus, the Sun rises in the west and sets in the east.', 'One day on Venus lasts 243 Earth days, which is longer than its whole year.',
+             'Scientists think a giant collision long ago flipped the planet upside down.',
+             'Its thick clouds trap so much heat that Venus is hotter than Mercury.', 'If you like knowing facts like this, subscribe and follow for more.']
+
+    def answer(self, lines):
+        return {'topic': 'Which planet spins backwards?', 'question': lines[1], 'fact': 'It is Venus', 'script': '\n\n'.join(lines)}
+
+    def test_the_script_opens_with_two_intro_questions(self):
+        self.assertEqual(pf.check(self.answer(self.LINES)), [])
+        single = pf.check(self.answer(['Did you know which planet in our solar system spins backwards?'] + self.LINES[2:]
+                                      + ['One more line so that the word count still fits the budget of the script.']))
+        self.assertTrue(any('second paragraph must be one intro question' in p for p in single), single)
+
+    def test_the_questions_speak_to_the_viewer_and_open_differently(self):
+        same = pf.check(self.answer(['Do you know whether every planet spins the same way?'] + self.LINES[1:]))
+        self.assertTrue(any('both intro questions open with "Do you know"' in p for p in same), same)
+        bare = pf.check(self.answer(['Which way does every planet in our solar system spin?'] + self.LINES[1:]))
+        self.assertTrue(any('first intro question must open with one of' in p for p in bare), bare)
+
+    def test_the_host_stays_until_the_answer(self):
+        narr = {'duration': 12.0, 'lines': [{'i': i, 'text': t, 't0': 3.0 * i, 't1': 3.0 * i + 2.5, 'para': True}
+                                           for i, t in enumerate(['Have you ever wondered which?', 'Do you know which one?', 'It is this one!', 'Follow for more.'])]}
+        self.assertEqual(g.answer_start(narr), 6.0)
+        errs = g.check_scenes(scenes(HOST + KOALA, KOALA, KOALA, HOST), narr)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn('S1 (3.0-6.0s) is part of the intro, which runs until the answer at 6.0s', errs[0])
+        self.assertEqual(g.check_scenes(scenes(HOST + KOALA, HOST + KOALA, KOALA, HOST), narr), [])
+        old = dict(narr, lines=[narr['lines'][0], dict(narr['lines'][2], t0=3.0, t1=5.5), dict(narr['lines'][1], t0=6.0, t1=8.5, text='It is big.'), narr['lines'][3]])
+        self.assertEqual(g.answer_start(old), 3.0)   # a narration with one question: the intro is that question alone
 
 
 class Column(unittest.TestCase):

@@ -5,8 +5,11 @@ usage: pick_fact.py --out work [--used site/stickman.json] [--provider auto --mo
                     [--feedback notes/stickman.md]
 
 Reads the videos-branch index stickman.json (title / topic / date of every published reel, newest first), asks the LLM for a
-fresh surprising fact (rotating through categories) and a 30-45 s narration in the fixed shape
-  hook question -> the answer right away -> 2-4 explanation lines -> subscribe / follow line.
+fresh surprising fact (rotating through categories) and a 33-48 s narration in the fixed shape
+  two intro questions -> the answer -> 2-4 explanation lines -> subscribe / follow line.
+The intro speaks to the viewer the way these reels do, "Have you ever wondered ...?" and then "Do you know ...?":
+about 7 seconds in which the stickman walks in and asks, before the answer cuts in (with the single "Did you know
+...?" the answer came after 3.5 seconds, the stickman barely in frame).
 --feedback is the audience-notes file the Maintain workflow writes for this channel (pipeline/feedback.py); it goes into
 the prompt so the pick leans to what got views.
 Writes <out>/script.txt and <out>/pick.json and puts topic / fact / notes into $GITHUB_OUTPUT.
@@ -23,11 +26,15 @@ from dedupe import earlier_lines, find_duplicate  # noqa: E402
 from generate_story import DEFAULT_MODEL, call_with_fallback  # noqa: E402
 from make_meta import parse_answer  # noqa: E402
 
-WORDS = (70, 120)  # ~30-45 s at a brisk pace
+WORDS = (78, 128)  # ~33-48 s at a brisk pace
+INTRO = (5, 18)    # words of each of the two intro questions
+# how an intro question may open; the two questions of a reel open differently, and so do the reels of a day
+OPENERS = ['Have you ever wondered', 'Ever wondered', 'Do you know', 'Did you know', 'Have you ever noticed', 'Can you guess',
+           'What do you think', 'Would you believe']
 CATEGORIES = ['space and planets', 'human body', 'animals', 'oceans and weather', 'world geography', 'history',
               'inventions and technology', 'food and everyday things', 'maths and numbers', 'language and words',
               'sports records', 'art, music and movies', 'India (places, records, culture)']
-SYSTEM = ('You write 30-45 second "did you know" fact reels for a faceless channel with stick-figure animation. '
+SYSTEM = ('You write 33-48 second "did you know" fact reels for a faceless channel with stick-figure animation. '
           'Reply with ONE JSON object only, no markdown fences.')
 PROMPT = '''Already published (newest first):
 {history}
@@ -38,14 +45,20 @@ Pick the NEXT fact. Rules:
 - Never repeat a published fact or topic, not even asked in different words (the list above is only the newest 30; the whole index is checked). Prefer a category that has not appeared in the last 5 entries.
 - ONE surprising, verifiable, true fact with a concrete core (a number, a name, a place, a comparison).
 - Write the narration as plain paragraphs separated by blank lines, in exactly this order:
-  1. hook question, one sentence ending with "?" (e.g. "Did you know which planet spins backwards?")
-  2. the answer right away, one short sentence ending with "!" (e.g. "It's Venus!")
-  3. two to four explanation lines (one sentence each, present tense, concrete numbers or everyday comparisons)
-  4. the closing line: "If you like knowing facts like this, subscribe and follow for more."
+  1. the first intro question, one sentence of {ilo} to {ihi} words ending with "?". It opens the subject widely and
+     speaks to the viewer (e.g. "Have you ever wondered whether every planet spins the same way?")
+  2. the second intro question, one sentence of {ilo} to {ihi} words ending with "?". It narrows to exactly what the
+     fact answers (e.g. "Do you know which one spins backwards?")
+     The two open differently, each with one of: {openers}. Do not open every reel with "Did you know": look at
+     the published titles above and choose openers that were not used lately. Neither question gives the answer,
+     names it or hints at it.
+  3. the answer, one short sentence ending with "!" (e.g. "It's Venus!")
+  4. two to four explanation lines (one sentence each, present tense, concrete numbers or everyday comparisons)
+  5. the closing line: "If you like knowing facts like this, subscribe and follow for more."
 - {lo}-{hi} words in total. No hashtags, no emojis, no brackets, no stage directions, no title, no "[pause]".
 - Title: under 60 characters, phrased as the question or "Did you know ..." so it is searchable.
 
-Return JSON: {{"topic": "<title>", "category": "<one of the categories>", "question": "<the hook question>",
+Return JSON: {{"topic": "<title>", "category": "<one of the categories>", "question": "<the second intro question, the one the fact answers>",
 "fact": "<the answer in 3-8 words>", "script": "<narration>",
 "notes": "<one line for the illustrator: the objects, places, numbers and comparisons to draw>"}}
 '''
@@ -67,6 +80,29 @@ def load_history(path, limit=30):
             for e in load_rows(path)[:limit]]
 
 
+def opener(sentence):
+    """The opener an intro question starts with, '' when it starts with none of them."""
+    low = ' '.join(sentence.lower().split())
+    return next((o for o in sorted(OPENERS, key=len, reverse=True) if low.startswith(o.lower())), '')
+
+
+def intro_problems(first, second):
+    """What is wrong with the two intro paragraphs: each is one question of the right length that speaks to the viewer,
+    and the second does not open the way the first did."""
+    problems = []
+    for name, q in (('first', first), ('second', second)):
+        n = len(q.split())
+        if not q.rstrip().endswith('?') or q.count('?') != 1:
+            problems.append(f'the {name} paragraph must be one intro question ending with "?"')
+        elif not INTRO[0] <= n <= INTRO[1]:
+            problems.append(f'the {name} intro question has {n} words, need {INTRO[0]}-{INTRO[1]}')
+        elif not opener(q):
+            problems.append(f'the {name} intro question must open with one of: {", ".join(OPENERS)}')
+    if not problems and opener(first) == opener(second):
+        problems.append(f'both intro questions open with "{opener(first)}"; open the second one differently')
+    return problems
+
+
 def check(ans, rows=()):
     problems = []
     script = str(ans.get('script') or '').strip()
@@ -74,11 +110,12 @@ def check(ans, rows=()):
     n = len(script.split())
     if not (WORDS[0] <= n <= WORDS[1]):
         problems.append(f'script has {n} words, need {WORDS[0]}-{WORDS[1]}')
-    if len(paras) < 5:
-        problems.append('need 5-7 paragraphs: hook question, answer, 2-4 explanation lines, subscribe/follow line')
+    if len(paras) < 6:
+        problems.append('need 6-8 paragraphs: two intro questions, answer, 2-4 explanation lines, subscribe/follow line')
     else:
-        if not paras[0].rstrip().endswith('?'):
-            problems.append('the first paragraph must be the hook question and end with "?"')
+        problems += intro_problems(paras[0], paras[1])
+        if not paras[2].rstrip().endswith('!'):
+            problems.append('the third paragraph must be the answer, one short sentence ending with "!"')
         if not re.search(r'subscribe|follow', paras[-1], re.I):
             problems.append('the last paragraph must ask to subscribe and follow')
     if '#' in script or re.search(r'\[.*?\]|\(.*?\)', script):
@@ -118,7 +155,8 @@ def main():
                            categories=', '.join(CATEGORIES),
                            theme=f'Requested theme for this one: {a.theme}\n' if a.theme else '',
                            notes=f'Extra notes: {a.notes}\n' if a.notes else '',
-                           feedback=feedback.block(a.feedback, 'choosing the fact and writing it', told=earlier_lines(rows)), lo=WORDS[0], hi=WORDS[1])
+                           feedback=feedback.block(a.feedback, 'choosing the fact and writing it', told=earlier_lines(rows)), lo=WORDS[0], hi=WORDS[1],
+                           ilo=INTRO[0], ihi=INTRO[1], openers=', '.join(f'"{o}"' for o in OPENERS))
     messages = [{'role': 'user', 'content': prompt}]
     ans = {}
     for i in range(1, a.attempts + 1):

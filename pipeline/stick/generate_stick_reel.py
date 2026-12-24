@@ -30,7 +30,7 @@ OBJ_MIN, OBJ_MAX = 2, 6
 OBJ_BOX = 400  # every object is drawn in a 400 x 400 box; <Obj w> scales it
 OBJ_W, OBJ_W_MIN = 260, 220  # <Obj w> when a scene leaves it out; every object is shown at least once this wide
 GROUND = 620  # y of the ground line in the 540 x 960 design space (kit.tsx)
-PROP_TAGS = ('Obj', 'Planet', 'Earth', 'Moon', 'Clock', 'Sun', 'Stamp', 'Big', 'Heart', 'Check', 'QMark', 'Exclaim', 'Bars')
+PROP_TAGS = ('Obj', 'Planet', 'Earth', 'Moon', 'Clock', 'Countdown', 'Sun', 'Stamp', 'Big', 'Heart', 'Check', 'QMark', 'Exclaim', 'Bars')
 SVG_SHAPES = {'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'path', 'line'}
 SVG_BAD = {'script', 'style', 'image', 'foreignObject', 'animate', 'animateTransform', 'animateMotion', 'set', 'text', 'filter', 'use', 'a'}
 DRAW_SYSTEM = f'''You draw ONE object as a flat cartoon illustration in SVG, for a stickman fact reel. Return the SVG only: no markdown fences, no explanation.
@@ -248,8 +248,8 @@ def prop_box(tag, attrs):
     if tag == 'Obj':
         half = 0.36 * lit(attrs, 'w', OBJ_W)   # a drawing fills about three quarters of its square
         return x, y, half, half
-    if tag in ('Planet', 'Earth', 'Clock', 'Moon'):
-        r = lit(attrs, 'r', 30 if tag == 'Moon' else 60)
+    if tag in ('Planet', 'Earth', 'Clock', 'Moon', 'Countdown'):
+        r = lit(attrs, 'r', {'Moon': 30, 'Countdown': 70}.get(tag, 60))
         return x, y, r, r
     if tag in ('Sun', 'Heart', 'Check'):
         half = {'Sun': 62, 'Heart': 36, 'Check': 40}[tag] * lit(attrs, 's', 1)
@@ -311,6 +311,21 @@ def check_layout(c, body):
     return errs
 
 
+def answer_start(narr):
+    """The second at which the answer is spoken, None when the narration is not in the picker's shape. Paragraphs are
+    the intro questions (two; reels written before 24 Dec 2026 and scripts given by hand may have one) and then the
+    answer ("...!"). Everything before that second is the intro."""
+    paras = []
+    for L in narr['lines']:
+        if L.get('para', True) or not paras:
+            paras.append([L])
+        else:
+            paras[-1].append(L)
+    if len(paras) < 3 or not str(paras[0][-1]['text']).rstrip().endswith('?'):
+        return None
+    return next((p[0]['t0'] for p in paras[1:3] if str(p[-1]['text']).rstrip().endswith('!')), None)
+
+
 def code_only(src):
     """The source without its comments: a comment that mentions <Stick> or <Obj> is not a figure or an object."""
     return re.sub(r'//[^\n]*', '', re.sub(r'/\*.*?\*/', '', src, flags=re.S))
@@ -321,6 +336,7 @@ def check_scenes(src, narr):
     total = narr['duration']
     hosted = 0
     src = code_only(src)
+    answer = answer_start(narr)
     for mod in re.findall(r'^\s*import\s[^;]*?from\s+[\'"]([^\'"]+)[\'"]', src, re.M):
         if mod not in ALLOWED_IMPORTS:
             errs.append(f'scenes.tsx: import "{mod}" is not allowed (only react, remotion, ./theme, ./chrome, ./figures, ./props, ./kit, ./data)')
@@ -357,6 +373,9 @@ def check_scenes(src, narr):
             errs.append(f'scenes.tsx: {c} shows nothing; every scene needs the thing its line talks about (an <Obj> or a kit prop such as Planet, Clock, Bars, Counter) or the host (<Stick> / <Walker> / <Crowd>)')
         elif i in (0, len(scenes) - 1) and not FIGURE_RE.search(body):
             errs.append(f'scenes.tsx: {c} is the {"hook" if i == 0 else "closing"} scene and needs the host (<Stick> or <Walker>)')
+        elif answer is not None and s < answer - 0.3 and not FIGURE_RE.search(body):
+            errs.append(f'scenes.tsx: {c} ({s}-{e}s) is part of the intro, which runs until the answer at {answer}s; the host stays on screen through '
+                        'the whole intro (<Stick> where the <Walker> of the first scene came to rest)')
         if re.search(r'<(div|span|p|h\d|img)\b', body):
             errs.append(f'scenes.tsx: {c} uses HTML elements inside Stage; only SVG elements render there')
         errs += check_layout(c, body)

@@ -1,7 +1,8 @@
 name: Generate - Stickman fact reel
 
 # Daily: an LLM looks at the facts already on the videos branch (stickman.json), picks a fresh surprising fact, writes
-# the 30-45 s narration (hook question -> answer right away -> why -> subscribe/follow) and the scenes; every object
+# the 33-48 s narration (two intro questions, "Have you ever wondered ...?" then "Do you know ...?" -> answer -> why
+# -> subscribe/follow; the intro is about 7 s in which the stickman walks in and asks) and the scenes; every object
 # the scenes show (a koala, a heart, a rocket) is drawn as an SVG illustration by its own LLM call, the way the Meta AI
 # fact video draws what it talks about, and a stickman presents it where it has something to do. The kit renders that
 # (Remotion), publishes to stickman/<slug>-<run> and uploads to the accounts of group
@@ -33,7 +34,7 @@ on:
         required: false
         type: string
       script:
-        description: 'Narration text (optional, empty = LLM writes it). Paragraphs separated by blank lines: hook question, answer, 2-4 explanation lines, subscribe/follow line.'
+        description: 'Narration text (optional, empty = LLM writes it). Paragraphs separated by blank lines: two intro questions ("Have you ever wondered ...?", then "Do you know ...?"), the answer ending with "!", 2-4 explanation lines, subscribe/follow line.'
         required: false
         type: string
       script_file:
