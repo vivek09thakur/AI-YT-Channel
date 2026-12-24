@@ -1,0 +1,892 @@
+{
+ "fps": 30,
+ "duration": 57.01,
+ "total_frames": 1710,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "How did a foolish royal prank destroy",
+   "t0": 0.15,
+   "t1": 2.109,
+   "f0": 4,
+   "f1": 63,
+   "words": [
+    {
+     "w": "How",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "a",
+     "f": 16
+    },
+    {
+     "w": "foolish",
+     "f": 18
+    },
+    {
+     "w": "royal",
+     "f": 31
+    },
+    {
+     "w": "prank",
+     "f": 41
+    },
+    {
+     "w": "destroy",
+     "f": 50
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the entire Yadava dynasty?",
+   "t0": 2.109,
+   "t1": 3.5,
+   "f0": 63,
+   "f1": 105,
+   "words": [
+    {
+     "w": "the",
+     "f": 63
+    },
+    {
+     "w": "entire",
+     "f": 69
+    },
+    {
+     "w": "Yadava",
+     "f": 80
+    },
+    {
+     "w": "dynasty?",
+     "f": 92
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Prince Samba wears women's silk robes near",
+   "t0": 4.4,
+   "t1": 6.664,
+   "f0": 132,
+   "f1": 200,
+   "words": [
+    {
+     "w": "Prince",
+     "f": 132
+    },
+    {
+     "w": "Samba",
+     "f": 144
+    },
+    {
+     "w": "wears",
+     "f": 153
+    },
+    {
+     "w": "women's",
+     "f": 163
+    },
+    {
+     "w": "silk",
+     "f": 175
+    },
+    {
+     "w": "robes",
+     "f": 182
+    },
+    {
+     "w": "near",
+     "f": 192
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "the palace gates.",
+   "t0": 6.664,
+   "t1": 7.57,
+   "f0": 200,
+   "f1": 227,
+   "words": [
+    {
+     "w": "the",
+     "f": 200
+    },
+    {
+     "w": "palace",
+     "f": 206
+    },
+    {
+     "w": "gates.",
+     "f": 217
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "His friends hide",
+   "t0": 8.02,
+   "t1": 8.866,
+   "f0": 241,
+   "f1": 266,
+   "words": [
+    {
+     "w": "His",
+     "f": 241
+    },
+    {
+     "w": "friends",
+     "f": 246
+    },
+    {
+     "w": "hide",
+     "f": 259
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "a heavy iron pestle beneath his garments.",
+   "t0": 8.866,
+   "t1": 10.92,
+   "f0": 266,
+   "f1": 328,
+   "words": [
+    {
+     "w": "a",
+     "f": 266
+    },
+    {
+     "w": "heavy",
+     "f": 268
+    },
+    {
+     "w": "iron",
+     "f": 277
+    },
+    {
+     "w": "pestle",
+     "f": 284
+    },
+    {
+     "w": "beneath",
+     "f": 295
+    },
+    {
+     "w": "his",
+     "f": 308
+    },
+    {
+     "w": "garments.",
+     "f": 313
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "They lead the disguised young man before",
+   "t0": 11.82,
+   "t1": 14.0,
+   "f0": 355,
+   "f1": 420,
+   "words": [
+    {
+     "w": "They",
+     "f": 355
+    },
+    {
+     "w": "lead",
+     "f": 362
+    },
+    {
+     "w": "the",
+     "f": 370
+    },
+    {
+     "w": "disguised",
+     "f": 376
+    },
+    {
+     "w": "young",
+     "f": 393
+    },
+    {
+     "w": "man",
+     "f": 403
+    },
+    {
+     "w": "before",
+     "f": 408
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "the holy sages.",
+   "t0": 14.0,
+   "t1": 14.77,
+   "f0": 420,
+   "f1": 443,
+   "words": [
+    {
+     "w": "the",
+     "f": 420
+    },
+    {
+     "w": "holy",
+     "f": 426
+    },
+    {
+     "w": "sages.",
+     "f": 433
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "The laughing princes ask what",
+   "t0": 15.22,
+   "t1": 16.835,
+   "f0": 457,
+   "f1": 505,
+   "words": [
+    {
+     "w": "The",
+     "f": 457
+    },
+    {
+     "w": "laughing",
+     "f": 462
+    },
+    {
+     "w": "princes",
+     "f": 478
+    },
+    {
+     "w": "ask",
+     "f": 491
+    },
+    {
+     "w": "what",
+     "f": 497
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "child this noble lady bears.",
+   "t0": 16.835,
+   "t1": 18.32,
+   "f0": 505,
+   "f1": 550,
+   "words": [
+    {
+     "w": "child",
+     "f": 505
+    },
+    {
+     "w": "this",
+     "f": 515
+    },
+    {
+     "w": "noble",
+     "f": 522
+    },
+    {
+     "w": "lady",
+     "f": 532
+    },
+    {
+     "w": "bears.",
+     "f": 540
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "The visiting sages see right through",
+   "t0": 19.22,
+   "t1": 20.946,
+   "f0": 577,
+   "f1": 628,
+   "words": [
+    {
+     "w": "The",
+     "f": 577
+    },
+    {
+     "w": "visiting",
+     "f": 582
+    },
+    {
+     "w": "sages",
+     "f": 595
+    },
+    {
+     "w": "see",
+     "f": 603
+    },
+    {
+     "w": "right",
+     "f": 608
+    },
+    {
+     "w": "through",
+     "f": 617
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "the wicked public trick.",
+   "t0": 20.946,
+   "t1": 22.06,
+   "f0": 628,
+   "f1": 662,
+   "words": [
+    {
+     "w": "the",
+     "f": 628
+    },
+    {
+     "w": "wicked",
+     "f": 633
+    },
+    {
+     "w": "public",
+     "f": 643
+    },
+    {
+     "w": "trick.",
+     "f": 653
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "They curse the royal youths",
+   "t0": 22.51,
+   "t1": 23.967,
+   "f0": 675,
+   "f1": 719,
+   "words": [
+    {
+     "w": "They",
+     "f": 675
+    },
+    {
+     "w": "curse",
+     "f": 683
+    },
+    {
+     "w": "the",
+     "f": 692
+    },
+    {
+     "w": "royal",
+     "f": 698
+    },
+    {
+     "w": "youths",
+     "f": 708
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "text": "to give birth to solid iron.",
+   "t0": 23.967,
+   "t1": 25.36,
+   "f0": 719,
+   "f1": 761,
+   "words": [
+    {
+     "w": "to",
+     "f": 719
+    },
+    {
+     "w": "give",
+     "f": 723
+    },
+    {
+     "w": "birth",
+     "f": 730
+    },
+    {
+     "w": "to",
+     "f": 740
+    },
+    {
+     "w": "solid",
+     "f": 744
+    },
+    {
+     "w": "iron.",
+     "f": 753
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 7,
+   "text": "Fear strikes the boys as",
+   "t0": 26.26,
+   "t1": 27.575,
+   "f0": 788,
+   "f1": 827,
+   "words": [
+    {
+     "w": "Fear",
+     "f": 788
+    },
+    {
+     "w": "strikes",
+     "f": 796
+    },
+    {
+     "w": "the",
+     "f": 809
+    },
+    {
+     "w": "boys",
+     "f": 815
+    },
+    {
+     "w": "as",
+     "f": 823
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 7,
+   "text": "a heavy pestle drops out.",
+   "t0": 27.575,
+   "t1": 28.89,
+   "f0": 827,
+   "f1": 867,
+   "words": [
+    {
+     "w": "a",
+     "f": 827
+    },
+    {
+     "w": "heavy",
+     "f": 829
+    },
+    {
+     "w": "pestle",
+     "f": 839
+    },
+    {
+     "w": "drops",
+     "f": 851
+    },
+    {
+     "w": "out.",
+     "f": 861
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 8,
+   "text": "King Ugrasena orders",
+   "t0": 29.34,
+   "t1": 30.51,
+   "f0": 880,
+   "f1": 915,
+   "words": [
+    {
+     "w": "King",
+     "f": 880
+    },
+    {
+     "w": "Ugrasena",
+     "f": 888
+    },
+    {
+     "w": "orders",
+     "f": 904
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 8,
+   "text": "the cursed metal ground to fine dust.",
+   "t0": 30.51,
+   "t1": 32.46,
+   "f0": 915,
+   "f1": 974,
+   "words": [
+    {
+     "w": "the",
+     "f": 915
+    },
+    {
+     "w": "cursed",
+     "f": 921
+    },
+    {
+     "w": "metal",
+     "f": 933
+    },
+    {
+     "w": "ground",
+     "f": 943
+    },
+    {
+     "w": "to",
+     "f": 954
+    },
+    {
+     "w": "fine",
+     "f": 958
+    },
+    {
+     "w": "dust.",
+     "f": 966
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 9,
+   "text": "Servants throw the gray powder into",
+   "t0": 33.36,
+   "t1": 35.05,
+   "f0": 1001,
+   "f1": 1051,
+   "words": [
+    {
+     "w": "Servants",
+     "f": 1001
+    },
+    {
+     "w": "throw",
+     "f": 1014
+    },
+    {
+     "w": "the",
+     "f": 1023
+    },
+    {
+     "w": "gray",
+     "f": 1028
+    },
+    {
+     "w": "powder",
+     "f": 1035
+    },
+    {
+     "w": "into",
+     "f": 1045
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 9,
+   "text": "the rolling dark ocean.",
+   "t0": 35.05,
+   "t1": 36.12,
+   "f0": 1051,
+   "f1": 1084,
+   "words": [
+    {
+     "w": "the",
+     "f": 1051
+    },
+    {
+     "w": "rolling",
+     "f": 1057
+    },
+    {
+     "w": "dark",
+     "f": 1068
+    },
+    {
+     "w": "ocean.",
+     "f": 1075
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 10,
+   "text": "Only one sharp iron fragment survives",
+   "t0": 36.57,
+   "t1": 38.703,
+   "f0": 1097,
+   "f1": 1161,
+   "words": [
+    {
+     "w": "Only",
+     "f": 1097
+    },
+    {
+     "w": "one",
+     "f": 1105
+    },
+    {
+     "w": "sharp",
+     "f": 1111
+    },
+    {
+     "w": "iron",
+     "f": 1121
+    },
+    {
+     "w": "fragment",
+     "f": 1129
+    },
+    {
+     "w": "survives",
+     "f": 1145
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 10,
+   "text": "the deep blue water.",
+   "t0": 38.703,
+   "t1": 39.77,
+   "f0": 1161,
+   "f1": 1193,
+   "words": [
+    {
+     "w": "the",
+     "f": 1161
+    },
+    {
+     "w": "deep",
+     "f": 1167
+    },
+    {
+     "w": "blue",
+     "f": 1175
+    },
+    {
+     "w": "water.",
+     "f": 1183
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 11,
+   "text": "Dwarka burns as iron arrows fly across the shores.",
+   "t0": 40.67,
+   "t1": 43.7,
+   "f0": 1220,
+   "f1": 1311,
+   "words": [
+    {
+     "w": "Dwarka",
+     "f": 1220
+    },
+    {
+     "w": "burns",
+     "f": 1233
+    },
+    {
+     "w": "as",
+     "f": 1244
+    },
+    {
+     "w": "iron",
+     "f": 1249
+    },
+    {
+     "w": "arrows",
+     "f": 1258
+    },
+    {
+     "w": "fly",
+     "f": 1271
+    },
+    {
+     "w": "across",
+     "f": 1278
+    },
+    {
+     "w": "the",
+     "f": 1291
+    },
+    {
+     "w": "shores.",
+     "f": 1298
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 12,
+   "text": "Brothers fight brothers until no warrior is left alive.",
+   "t0": 44.15,
+   "t1": 47.1,
+   "f0": 1324,
+   "f1": 1413,
+   "words": [
+    {
+     "w": "Brothers",
+     "f": 1324
+    },
+    {
+     "w": "fight",
+     "f": 1340
+    },
+    {
+     "w": "brothers",
+     "f": 1350
+    },
+    {
+     "w": "until",
+     "f": 1365
+    },
+    {
+     "w": "no",
+     "f": 1375
+    },
+    {
+     "w": "warrior",
+     "f": 1378
+    },
+    {
+     "w": "is",
+     "f": 1392
+    },
+    {
+     "w": "left",
+     "f": 1396
+    },
+    {
+     "w": "alive.",
+     "f": 1403
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 13,
+   "text": "That tiny metal piece ends",
+   "t0": 48.0,
+   "t1": 49.535,
+   "f0": 1440,
+   "f1": 1486,
+   "words": [
+    {
+     "w": "That",
+     "f": 1440
+    },
+    {
+     "w": "tiny",
+     "f": 1448
+    },
+    {
+     "w": "metal",
+     "f": 1457
+    },
+    {
+     "w": "piece",
+     "f": 1467
+    },
+    {
+     "w": "ends",
+     "f": 1478
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 13,
+   "text": "the great dynasty at last.",
+   "t0": 49.535,
+   "t1": 51.0,
+   "f0": 1486,
+   "f1": 1530,
+   "words": [
+    {
+     "w": "the",
+     "f": 1486
+    },
+    {
+     "w": "great",
+     "f": 1492
+    },
+    {
+     "w": "dynasty",
+     "f": 1503
+    },
+    {
+     "w": "at",
+     "f": 1517
+    },
+    {
+     "w": "last.",
+     "f": 1522
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 14,
+   "text": "Subscribe for a new story every day.",
+   "t0": 51.9,
+   "t1": 54.01,
+   "f0": 1557,
+   "f1": 1620,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1557
+    },
+    {
+     "w": "for",
+     "f": 1577
+    },
+    {
+     "w": "a",
+     "f": 1583
+    },
+    {
+     "w": "new",
+     "f": 1585
+    },
+    {
+     "w": "story",
+     "f": 1592
+    },
+    {
+     "w": "every",
+     "f": 1603
+    },
+    {
+     "w": "day.",
+     "f": 1614
+    }
+   ]
+  }
+ ]
+}
