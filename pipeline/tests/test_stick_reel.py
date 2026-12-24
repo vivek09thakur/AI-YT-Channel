@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'pipeline' / 'stick'))
 import generate_stick_reel as g  # noqa: E402
 import pick_fact as pf  # noqa: E402
+import jsexpr as j  # noqa: E402
 
 NARR = {'duration': 12.0, 'lines': [{'i': i, 'text': 'x', 't0': 3.0 * i, 't1': 3.0 * i + 2.5} for i in range(4)]}
 OBJECTS = '[{"name": "koala", "draw": "a grey koala hugging a brown branch, big round ears"}, {"name": "leaf", "draw": "a long green eucalyptus leaf with a midrib"}]'
@@ -197,8 +198,28 @@ class Column(unittest.TestCase):
         self.assertIn('S1 draws <Stamp "VENUS!"> at (270, 310) on top of <Planet> at (270, 300)', errs[0])
         self.assertIn('move <Stamp "VENUS!"> above it (y <= 194) or below it (y >= 406)', errs[0])
         self.assertIn('S2 draws <Obj "koala"> at (410, 390) on top of <Sun> at (400, 380)', errs[1])
-        # the writer's last attempt is not held to it: an overlap is better than no reel
-        self.assertEqual(g.check_scenes(scenes(HOST, words, pictures, HOST), NARR, strict=False), [])
+        # the writer's last attempt: the generator moves them itself, and what it leaves passes the checks
+        fixed, notes = g.settle(scenes(HOST, words, pictures, HOST), NARR)
+        self.assertEqual(len(notes), 2, notes)
+        self.assertIn('S1: <Stamp "VENUS!"> moved by (+0, +100)', notes[0])
+        self.assertIn('S2: <Obj "koala"> moved by', notes[1])
+        self.assertEqual(g.check_scenes(fixed, NARR), [])
+
+    def test_on_the_last_attempt_a_prop_across_the_host_is_moved_too(self):
+        gauge = '<Obj name="koala" x={150} y={320} w={180} />' + '<Stick x={120} y={GROUND} s={1.1} />'
+        src = scenes(HOST, gauge, KOALA, HOST)
+        self.assertEqual(len(g.check_scenes(src, NARR)), 1)
+        fixed, notes = g.settle(src, NARR)
+        self.assertIn('<Obj name="koala" x={150} y={210} w={180} />', fixed, notes)   # above the hair, not down across the legs
+        self.assertEqual(g.check_scenes(fixed, NARR), [])
+        self.assertEqual(g.settle(fixed, NARR), (fixed, []))          # nothing left to do: the source is not touched
+
+    def test_a_stamp_with_no_room_is_taken_out(self):
+        full = '<Obj name="koala" x={270} y={380} w={1400} />' + '{t > 1 && <Stamp x={270} y={200} text="HUGE!" />}'
+        fixed, notes = g.settle(scenes(HOST, full, KOALA, HOST), NARR)
+        self.assertIn('S1: <Stamp "HUGE!"> taken out', notes[0])
+        self.assertIn('{t > 1 && null}', fixed)
+        self.assertEqual(g.check_scenes(fixed, NARR), [])
 
     def test_side_by_side_a_badge_on_a_corner_and_props_that_take_turns_are_fine(self):
         side = KOALA + '<Sun x={130} y={250} />'
@@ -207,6 +228,37 @@ class Column(unittest.TestCase):
         self.assertEqual(g.check_scenes(scenes(HOST, side, badge, HOST), NARR), [])
         self.assertEqual(g.check_overlaps('S1', turns), [])
         self.assertEqual(len(g.check_overlaps('S1', KOALA + LEAF)), 1)   # the same two without the conditions
+
+    def test_a_label_or_a_number_across_a_picture_counts_and_one_next_to_it_does_not(self):
+        on = KOALA + '<Label x={385} y={410} text="eucalyptus only" size={28} />'
+        near = KOALA + '<Label x={385} y={540} text="eucalyptus only" size={28} />' + '<Counter x={130} y={300} to={2500} k={ramp(f, 10, 40)} size={60} suffix=" yrs" />'
+        self.assertIn('S1 draws <Label "eucalyptus only"> at (385, 402) on top of <Obj "koala">', g.check_overlaps('S1', on)[0])
+        self.assertEqual(g.check_overlaps('S1', near), [])
+
+    def test_a_prop_that_comes_to_rest_on_another_is_sent_back_one_that_passes_it_is_not(self):
+        rests = '<Planet x={380} y={380} r={70} />' + '<Sun x={interpolate(f, [0, 20], [100, 370], clamp)} y={390} />'
+        passes = '<Planet x={270} y={380} r={70} />' + '<Sun x={interpolate(f, [0, 90], [60, 480], clamp)} y={400} s={0.6} />'
+        errs = g.check_overlaps('S1', rests)
+        self.assertEqual(len(errs), 1, errs)
+        self.assertIn('on top of <Planet> at (380, 380) for most of the time both are on screen', errs[0])
+        self.assertEqual(g.check_overlaps('S1', passes), [])
+
+    def test_a_prop_inside_a_translated_group_is_where_the_group_puts_it(self):
+        grouped = '<g transform="translate(300,300)"><Planet x={0} y={0} r={60} /></g>' + '<Stamp x={300} y={305} text="VENUS!" />'
+        apart = '<g transform={`translate(${100 + 0 * f},300)`}><Planet x={0} y={0} r={60} /></g>' + '<Stamp x={380} y={150} text="VENUS!" />'
+        self.assertEqual(len(g.check_overlaps('S1', grouped)), 1)
+        self.assertEqual(g.check_overlaps('S1', apart), [])
+
+    def test_the_expressions_of_a_scene_are_worked_out(self):
+        consts = j.declared('({ t0, dur }) => { const { f, lf } = useT(t0); const p = ramp(f, 8, dur - 8); const hit = lf(22.4), fall = ramp(f, lf(21.2), hit); return (<a/>); }')
+        self.assertEqual(consts, {'p': 'ramp(f, 8, dur - 8)', 'hit': 'lf(22.4)', 'fall': 'ramp(f, lf(21.2), hit)'})
+        at = j.Scope(30, 20.0, 100, consts)                              # local frame 30 of a scene that starts at 20 s
+        self.assertEqual(j.evaluate('hit', at), 72)
+        self.assertAlmostEqual(j.evaluate('470 - 400 * p', at), 470 - 400 * 22 / 84)
+        self.assertEqual(j.evaluate('interpolate(f, [0, 60], [520, 300], clamp)', at), 410)
+        self.assertEqual(j.evaluate("t < 20.5 ? 'think' : 'wink'", at), 'wink')
+        self.assertIsNone(j.evaluate('mouthOpen("host", t)', at))        # not known: no value, and no error
+        self.assertIsNone(j.evaluate('(() => 1)()', at))
 
     def test_the_example_of_the_kit_passes_what_is_asked_of_the_writer(self):
         kit = ROOT / '.github' / 'skills' / 'stickman-reel' / 'template'

@@ -151,14 +151,17 @@ Hard rules (checked by a script; failing any of them means a rewrite):
    its head). Either the host stands to one side (x≈110-140) and the object fills the other side (x 260-500, y 150-560),
    or it stands in the middle and everything else is above its head (y < `620 - 300 * s`) or far left / far right.
    Write the `Stick` after the props. Never put text under y 700. This is checked: an `Obj`, `Planet`, `Earth`,
-   `Clock`, `Sun`, `Stamp`, `Big`, `Bars`, `Heart`, `Check`, `QMark` or `Exclaim` whose area reaches into the host's
+   `Clock`, `Sun`, `Stamp`, `Big`, `Bars`, `Heart`, `Check`, `QMark`, `Exclaim`, `Label` or `Counter` whose area reaches into the host's
    head or chest (x within about `48 * s` of the host, y from `620 - 272 * s` to `620 - 105 * s`) is sent back. With
    the host at x=120 and `s` 1.15, an `Obj` of `w` 280 belongs at x >= 290.
-   **Every prop has a place of its own: nothing is drawn on top of another prop.** Words (`Big`, `Stamp`) go in the
-   headline strip (y 150-215, centred) or beside the picture, never across it; two pictures stand side by side or one
+   **Every prop has a place of its own: nothing is drawn on top of another prop.** Words (`Big`, `Stamp`, `Label`,
+   `Counter`, `Bubble`) go in the headline strip (y 150-215, centred) or beside the picture, never across it: a `Label`
+   or a `Counter` stands under or over the thing it belongs to, with a gap. Two pictures stand side by side or one
    above the other with a gap between them; only a small badge (`Check`, `QMark`, `Exclaim`, `Heart`) may touch the
-   corner of a picture. This is checked as well: two props that cover the same place are sent back with where to move
-   one of them. Props that take turns in one place (`{t < 12 && <Obj ... />}` and `{t >= 12 && <Obj ... />}`) are fine.
+   corner of a picture. This is checked as well, at several moments of the scene: two props that cover the same place
+   are sent back with where to move one of them. A prop that moves may fly past another or hit it at the end of its
+   way (the asteroid that hits Venus), but it may not come to rest on it. Props that take turns in one place
+   (`{t < 12 && <Obj ... />}` and `{t >= 12 && <Obj ... />}`) are fine.
    The clouds and the sun of `Sky` are scenery and may be behind anything.
 8. Text: `Big` for headlines (size 36-60, <= 16 chars), `Label` for short notes (size 20-30, <= 32 chars), `Counter` for
    numbers. Never repeat the caption sentence inside the scene, and **never stand a word in for a thing**: no `Card`

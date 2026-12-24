@@ -17,6 +17,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from generate_story import DEFAULT_MODEL, call_with_fallback, parse_files, read, run  # noqa: E402
+sys.path.insert(0, str(HERE))
+import jsexpr  # noqa: E402
 
 ALLOWED_IMPORTS = {'react', 'remotion', './theme', './chrome', './figures', './props', './kit', './data'}
 SFX_NAMES = {'tick', 'pop', 'stamp', 'printer', 'whoosh', 'ding', 'boing', 'drum', 'tada', 'pad'}
@@ -30,11 +32,16 @@ OBJ_MIN, OBJ_MAX = 2, 6
 OBJ_BOX = 400  # every object is drawn in a 400 x 400 box; <Obj w> scales it
 OBJ_W, OBJ_W_MIN = 260, 220  # <Obj w> when a scene leaves it out; every object is shown at least once this wide
 GROUND = 620  # y of the ground line in the 540 x 960 design space (kit.tsx)
-PROP_TAGS = ('Obj', 'Planet', 'Earth', 'Moon', 'Clock', 'Countdown', 'Sun', 'Stamp', 'Big', 'Heart', 'Check', 'QMark', 'Exclaim', 'Bars')
+PROP_TAGS = ('Obj', 'Planet', 'Earth', 'Moon', 'Clock', 'Countdown', 'Sun', 'Stamp', 'Big', 'Heart', 'Check', 'QMark', 'Exclaim', 'Bars', 'Label', 'Counter')
+OVER_TAGS = PROP_TAGS + ('Bubble',)   # compared with each other; a speech bubble belongs next to the host, so not with the host
 # how much of the smaller of two props the other may cover before they count as drawn on top of each other: words (a
-# stamp, a headline) hardly any, two pictures a little, a small badge (a tick, a question mark) may sit on a corner
-WORD_TAGS, BADGE_TAGS = ('Stamp', 'Big'), ('Check', 'QMark', 'Exclaim', 'Heart')
+# stamp, a headline, a label, a number) hardly any, two pictures a little, a small badge (a tick, a question mark) may
+# sit on a corner
+WORD_TAGS, BADGE_TAGS = ('Stamp', 'Big', 'Label', 'Counter', 'Bubble'), ('Check', 'QMark', 'Exclaim', 'Heart')
 SHARE = {'word': 0.15, 'picture': 0.3, 'badge': 0.6}
+SAMPLES = 9                 # moments of a scene at which its props are placed
+CONTAINERS = ('g', 'Card', 'Board', 'Thought', 'svg')   # what can shift the props written inside it
+STAGE = (8, 112, 532, 630)  # left, top, right, bottom of where a prop may be put (tag chip above, caption card below)
 SVG_SHAPES = {'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'path', 'line'}
 SVG_BAD = {'script', 'style', 'image', 'foreignObject', 'animate', 'animateTransform', 'animateMotion', 'set', 'text', 'filter', 'use', 'a'}
 DRAW_SYSTEM = f'''You draw ONE object as a flat cartoon illustration in SVG, for a stickman fact reel. Return the SVG only: no markdown fences, no explanation.
@@ -247,42 +254,70 @@ def lit(attrs, name, default=None):
     return float(m.group(1)) if m else default
 
 
-def prop_box(tag, attrs):
-    """(x, y, half width, half height) of what a prop covers, or None when its place is not a plain number."""
-    x, y = lit(attrs, 'x'), lit(attrs, 'y')
+def expr_of(attrs, name):
+    """The expression of a `name={...}` prop, None when the prop is not there."""
+    m = re.search(r'(?<![\w.])' + name + r'=\{', attrs)
+    if not m:
+        return None
+    depth, i = 1, m.end()
+    while i < len(attrs) and depth:
+        depth += (attrs[i] == '{') - (attrs[i] == '}')
+        i += 1
+    return attrs[m.end():i - 1]
+
+
+def prop_box(tag, attrs, num=None):
+    """(x, y, half width, half height) of what a prop covers, or None when its place is not known. `num` reads a
+    numeric prop: by default the plain number it is written as; timeline() passes one that works expressions out."""
+    num = num or (lambda name, default=None: lit(attrs, name, default))
+    x, y = num('x'), num('y')
     if x is None or y is None:
         return None
     chars = len((re.search(r'\btext=(["\'])(.*?)\1', attrs) or [0, 0, ''])[2])
     if tag == 'Obj':
-        half = 0.36 * lit(attrs, 'w', OBJ_W)   # a drawing fills about three quarters of its square
+        half = 0.36 * num('w', OBJ_W)   # a drawing fills about three quarters of its square
         return x, y, half, half
     if tag in ('Planet', 'Earth', 'Clock', 'Moon', 'Countdown'):
-        r = lit(attrs, 'r', {'Moon': 30, 'Countdown': 70}.get(tag, 60))
+        r = num('r', {'Moon': 30, 'Countdown': 70}.get(tag, 60))
         return x, y, r, r
     if tag in ('Sun', 'Heart', 'Check'):
-        half = {'Sun': 62, 'Heart': 36, 'Check': 40}[tag] * lit(attrs, 's', 1)
+        half = {'Sun': 62, 'Heart': 36, 'Check': 40}[tag] * num('s', 1)
         return x, y, half, half
     if tag == 'Stamp':
         return x, y, (chars * 30 + 50) / 2, 34
     if tag == 'Big':
-        size = lit(attrs, 'size', 54)
+        size = num('size', 54)
         return x, y - size * 0.07, (chars * size * 0.58 + 40) / 2, size * 0.65
     if tag in ('QMark', 'Exclaim'):
-        size = lit(attrs, 'size', 120)
+        size = num('size', 120)
         return x, y, size * 0.22, size * 0.4
     if tag == 'Bars':
         n = len(re.findall(NUM, (re.search(r'values=\{\[(.*?)\]\}', attrs) or [0, ''])[1])) or 2
-        w, h = n * lit(attrs, 'w', 56) + (n - 1) * lit(attrs, 'gap', 24), lit(attrs, 'h', 200)
+        w, h = n * num('w', 56) + (n - 1) * num('gap', 24), num('h', 200)
         return x, y - h / 2 + 5, w / 2, h / 2 + 30
+    if tag == 'Label' and chars:        # handwriting without a box; y is its baseline
+        size = num('size', 28)
+        wide = chars * size * 0.42
+        anchor = (re.search(r'\banchor=(["\'])(\w+)\1', attrs) or [0, 0, 'middle'])[2]
+        return x + {'start': wide / 2, 'end': -wide / 2}.get(anchor, 0), y - size * 0.28, wide / 2, size * 0.5
+    if tag == 'Counter':                # the number it counts up to, with its prefix and suffix; y is its baseline
+        to, size = num('to'), num('size', 72)
+        if to is None:
+            return None
+        chars = len(f'{to:,.{int(num("decimals", 0))}f}') + sum(len(m.group(2)) for m in re.finditer(r'\b(?:prefix|suffix)=(["\'])(.*?)\1', attrs))
+        return x, y - size * 0.3, chars * size * 0.56 / 2, size * 0.45
+    if tag == 'Bubble' and chars:
+        size = num('size', 26)
+        return x, y + 8, (num('w') or max(60, chars * size * 0.55 + 36)) / 2, (size * 1.2 + 22) / 2 + 10
     return None
 
 
-def hosts(body):
+def hosts(body, everyone=False):
     """(x, feet y, scale) of every plain stickman in a scene whose place is a number: a <Stick> without a colour, and
     where a <Walker> comes to rest."""
     out = []
     for tag, attrs in elements(body, ('Stick', 'Walker')):
-        if re.search(r'\bcolor=', attrs):
+        if not everyone and re.search(r'\bcolor=', attrs):   # `everyone`: the coloured figures too
             continue
         s = lit(attrs, 's', 1.0)
         if tag == 'Walker':
@@ -319,43 +354,239 @@ def check_layout(c, body):
     return errs
 
 
-def placed(body):
-    """(label, x, y, half width, half height, kind) of every prop that stands at plain numbers and is on screen for the
-    whole scene. One inside `cond && <X/>` or a ternary takes turns with another and is left out."""
+def guard(body, start):
+    """How the element at `start` is switched on: None = always there, (condition, True) for `{cond && <X/>}` and the
+    first arm of a ternary, (condition, False) for its second arm, False when that cannot be read."""
+    head = body[:start].rstrip()
+    if head.endswith('('):
+        head = head[:-1].rstrip()
+    arm = 2 if head.endswith('&&') else 1 if head.endswith('?') or head.endswith(':') else 0
+    if not arm:
+        return None
+    second, head, depth, mark = head.endswith(':'), head[:-arm], 0, None
+    for i in range(len(head) - 1, -1, -1):
+        depth += (head[i] in '})') - (head[i] in '{(')
+        if depth < 0:
+            if head[i] != '{' or (second and mark is None):
+                return False
+            return head[i + 1:mark].strip(), not second
+        if second and depth == 0 and head[i] == '?' and mark is None:
+            mark = i
+    return False
+
+
+def groups(body, start):
+    """The <g transform=...> groups the element at `start` is written inside, outermost first: their transforms as
+    text ('' for a group without one). None when it sits in something that places its children itself (a Card)."""
+    marks = [(i, tag, attrs) for i, tag, attrs in tags(body[:start], CONTAINERS) if not attrs.rstrip().endswith('/')]
+    marks += [(m.start(), '/', '') for m in re.finditer(r'</(?:' + '|'.join(CONTAINERS) + r')\s*>', body[:start])]
+    stack = []
+    for _, tag, attrs in sorted(marks):
+        if tag == '/':
+            if stack:
+                stack.pop()
+        else:
+            stack.append((tag, attrs))
     out = []
-    for start, tag, attrs in tags(body, PROP_TAGS):
-        box = prop_box(tag, attrs)
-        if not box or re.search(r'(&&|\?|:)\s*\(?\s*$', body[max(0, start - 40):start]):
-            continue
-        name = re.search(r'\b(?:name|text)=(["\'])(.*?)\1', attrs)
-        kind = 'word' if tag in WORD_TAGS else 'badge' if tag in BADGE_TAGS else 'picture'
-        out.append((f'<{tag}' + (f' "{name.group(2)}"' if name else '') + '>', *box, kind))
+    for tag, attrs in stack:
+        m = re.search(r'\btransform=(?:"([^"]*)"|\{`([^`]*)`\})', attrs)
+        if tag != 'g' or (not m and 'transform=' in attrs):
+            return None
+        out.append((m.group(1) if m.group(1) is not None else m.group(2)) if m else '')
     return out
 
 
-def check_overlaps(c, body):
+def shifted(transforms, scope):
+    """How far `transforms` (see groups) move what is inside them: the sum of their translate(a, b). None when one of
+    them scales or its numbers cannot be worked out."""
+    dx = dy = 0.0
+    for tr in transforms:
+        if 'scale(' in tr or 'matrix(' in tr:
+            return None
+        at = tr.find('translate(')
+        if at < 0:
+            continue
+        depth, parts, part = 1, [], ''
+        for ch in tr[at + len('translate('):]:
+            depth += (ch in '({') - (ch in ')}')
+            if depth == 0:
+                break
+            if ch == ',' and depth == 1:
+                parts.append(part)
+                part = ''
+            else:
+                part += ch
+        vals = [jsexpr.evaluate(re.sub(r'^\s*\$\{(.*)\}\s*$', r'\1', p, flags=re.S), scope) for p in parts + [part]]
+        if len(vals) > 2 or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vals):
+            return None
+        dx, dy = dx + vals[0], dy + (vals[1] if len(vals) == 2 else 0)
+    return dx, dy
+
+
+def timeline(body, s=0.0, e=3.0):
+    """Every prop of a scene with what it covers at SAMPLES moments of it: dicts with `label`, `kind`, `tag`, `start`
+    (where its tag begins), `attrs`, `guard` and `boxes`, one (x, y, half width, half height) per moment, None when
+    the prop is not on screen then (not popped in yet, or its `cond && <X/>` is false). A place written as an
+    expression is worked out (jsexpr), also inside <g transform="translate(a,b)">, so a prop that moves is followed.
+    A prop whose place cannot be worked out is left out."""
+    frames = max(1, int(round((e - s) * 30)))
+    consts = jsexpr.declared(body)
+    scopes = [jsexpr.Scope(int((i + 0.5) * frames / SAMPLES), s, frames, consts) for i in range(SAMPLES)]
+    out = []
+    for start, tag, attrs in tags(body, OVER_TAGS):
+        cond, around = guard(body, start), groups(body, start)
+        if cond is False or around is None:
+            continue
+        boxes = []
+        for scope in scopes:
+            box, shown = None, True
+            if cond:
+                v = jsexpr.evaluate(cond[0], scope)
+                if v is None:
+                    boxes = None
+                    break
+                shown = bool(v) == cond[1]
+            if shown and tag != 'Counter' and expr_of(attrs, 'k') is not None:   # a Counter's k is how far it has counted
+                v = jsexpr.evaluate(expr_of(attrs, 'k'), scope)
+                shown = not (isinstance(v, (int, float)) and v < 0.3)
+            if shown:
+                def num(name, default=None, attrs=attrs, scope=scope):
+                    src = expr_of(attrs, name)
+                    if src is None:
+                        return default
+                    v = jsexpr.evaluate(src, scope)
+                    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else lit(attrs, name, default)
+                box, shift = prop_box(tag, attrs, num), shifted(around, scope)
+                if box is None or shift is None:
+                    boxes = None
+                    break
+                box = (box[0] + shift[0], box[1] + shift[1], box[2], box[3])
+            boxes.append(box)
+        if boxes and any(boxes):
+            name = re.search(r'\b(?:name|text)=(["\'])(.*?)\1', attrs)
+            out.append({'label': f'<{tag}' + (f' "{name.group(2)}"' if name else '') + '>', 'tag': tag, 'start': start, 'attrs': attrs, 'guard': cond,
+                        'kind': 'word' if tag in WORD_TAGS else 'badge' if tag in BADGE_TAGS else 'picture', 'boxes': boxes})
+    return out
+
+
+def over(a, b, kind):
+    w = min(a[0] + a[2], b[0] + b[2]) - max(a[0] - a[2], b[0] - b[2])
+    h = min(a[1] + a[3], b[1] + b[3]) - max(a[1] - a[3], b[1] - b[3])
+    return w > 0 and h > 0 and w * h >= SHARE[kind] * 4 * min(a[2] * a[3], b[2] * b[3])
+
+
+def clashes(items):
+    """(top, under, moment) for every two props that are on top of each other for more than half of the moments at
+    which both are on screen. A prop that flies past another, or hits it at the end of its way, is not one."""
+    out = []
+    for i, a in enumerate(items):
+        for b in items[i + 1:]:
+            kind = 'badge' if 'badge' in (a['kind'], b['kind']) else 'word' if 'word' in (a['kind'], b['kind']) else 'picture'
+            both = [n for n in range(SAMPLES) if a['boxes'][n] and b['boxes'][n]]
+            hits = [n for n in both if over(a['boxes'][n], b['boxes'][n], kind)]
+            if 2 * len(hits) > len(both):
+                # the one to move: the words when one of the two is words, else the one written later (it is drawn on top)
+                top, under = (a, b) if a['kind'] == 'word' and b['kind'] != 'word' else (b, a)
+                out.append((top, under, hits[0]))
+    return out
+
+
+def check_overlaps(c, body, s=0.0, e=3.0):
     """Two props drawn on top of each other: the real reels of 24 Dec 2026 had a stamp across the picture it named and
-    a lightning bolt on the Sun. Compared pair by pair: what each prop covers, where both stand at plain numbers."""
-    errs, props = [], placed(body)
-    for i, a in enumerate(props):
-        for b in props[i + 1:]:
-            w = min(a[1] + a[3], b[1] + b[3]) - max(a[1] - a[3], b[1] - b[3])
-            h = min(a[2] + a[4], b[2] + b[4]) - max(a[2] - a[4], b[2] - b[4])
-            kind = 'badge' if 'badge' in (a[5], b[5]) else 'word' if 'word' in (a[5], b[5]) else 'picture'
-            if w <= 0 or h <= 0 or w * h < SHARE[kind] * 4 * min(a[3] * a[4], b[3] * b[4]):
-                continue
-            # the one to move: the words when one of the two is words, else the one written later (it is drawn on top)
-            top, under = (a, b) if a[5] == 'word' and b[5] != 'word' else (b, a)
-            (_, _, _, tw, th, _), (_, ux, uy, uw, uh, _) = top, under
-            where = [s for ok, s in ((uy - uh - 2 * th - 12 >= 118, f'above it (y <= {uy - uh - th - 12:.0f})'),
-                                     (ux + uw + 2 * tw + 12 <= 532, f'right of it (x >= {ux + uw + tw + 12:.0f})'),
-                                     (ux - uw - 2 * tw - 12 >= 8, f'left of it (x <= {ux - uw - tw - 12:.0f})'),
-                                     (uy + uh + 2 * th + 12 <= 600, f'below it (y >= {uy + uh + th + 12:.0f})')) if ok]
-            errs.append(f'scenes.tsx: {c} draws {top[0]} at ({top[1]:.0f}, {top[2]:.0f}) on top of {under[0]} at ({under[1]:.0f}, {under[2]:.0f}). '
-                        'Every prop has a place of its own: '
-                        + (f'move {top[0]} ' + ' or '.join(where) if where else 'make one of them smaller')
-                        + ', or show them one after the other. Words belong in the headline strip (y 150-215) or beside the picture, never across it')
+    a lightning bolt on the Sun. Compared pair by pair at SAMPLES moments of the scene (see timeline), so labels,
+    numbers and props that move are in it, and props that take turns in one place are not held against each other."""
+    errs = []
+    for top, under, n in clashes(timeline(body, s, e)):
+        (tx, ty, tw, th), (ux, uy, uw, uh) = top['boxes'][n], under['boxes'][n]
+        where = [w for ok, w in ((uy - uh - 2 * th - 12 >= 118, f'above it (y <= {uy - uh - th - 12:.0f})'),
+                                 (ux + uw + 2 * tw + 12 <= 532, f'right of it (x >= {ux + uw + tw + 12:.0f})'),
+                                 (ux - uw - 2 * tw - 12 >= 8, f'left of it (x <= {ux - uw - tw - 12:.0f})'),
+                                 (uy + uh + 2 * th + 12 <= 600, f'below it (y >= {uy + uh + th + 12:.0f})')) if ok]
+        moving = any(len({b for b in it['boxes'] if b}) > 1 for it in (top, under))
+        errs.append(f'scenes.tsx: {c} draws {top["label"]} at ({tx:.0f}, {ty:.0f}) on top of {under["label"]} at ({ux:.0f}, {uy:.0f})'
+                    + (' for most of the time both are on screen' if moving else '') + '. Every prop has a place of its own: '
+                    + (f'move {top["label"]} ' + ' or '.join(where) if where else 'make one of them smaller')
+                    + ', or show them one after the other. Words belong in the headline strip (y 150-215) or beside the picture, never across it')
     return errs
+
+
+def free_spot(boxes, blocked, gap=10):
+    """The smallest shift (dx, dy) that takes `boxes` (one prop, at the moments it is on screen) clear of everything in
+    `blocked` and keeps it on the stage. None when there is no room."""
+    best = None
+    for dx in range(-400, 401, 10):
+        for dy in range(-400, 401, 10):
+            far = dx * dx + dy * dy
+            if best and far >= best[0]:
+                continue
+            if all(STAGE[0] <= x + dx - w and x + dx + w <= STAGE[2] and STAGE[1] <= y + dy - h and y + dy + h <= STAGE[3]
+                   and not any(abs(x + dx - bx) < w + bw + gap and abs(y + dy - by) < h + bh + gap for bx, by, bw, bh in blocked)
+                   for x, y, w, h in boxes):
+                best = (far, dx, dy)
+    return best[1:] if best else None
+
+
+def scene_body(src, c):
+    """The match whose group 1 is the code of scene component `c`."""
+    return re.search(r'(?:export\s+)?const\s+' + c + r'\b[^=]*=\s*(.*?)(?=\n(?:export\s+)?const\s+\w+\s*[:=]|\nexport const SCENES|\Z)', src, re.S)
+
+
+MOVE = {name: re.compile(r'((?<![\w.])' + name + r'=\{\s*)' + NUM + r'(?=\s*(?:[-+][^{}]*)?\})') for name in 'xy'}
+
+
+def settle(src, narr):
+    """The writer's last attempt: what the checks would send back as a prop on top of another, or across the host, is
+    put right here instead, so that neither an overlap nor a lost reel comes of it. The prop goes to the nearest free
+    place of its scene (the leading number of its x and y is rewritten, so one that moves keeps its way); a stamp, a
+    label or a badge that has no room is taken out. Returns (source, notes). What can be neither moved nor taken out
+    stays as it is, and the checks that follow fail on it."""
+    notes = []
+    for _ in range(40):
+        clean, job = code_only(src), None
+        for s, e, c in ((float(a), float(b), c) for a, b, c in SCENE_RE.findall(block(clean, 'SCENES'))):
+            comp = scene_body(clean, c)
+            if not comp:
+                continue
+            body = comp.group(1)
+            items = timeline(body, s, e)
+            columns = [(hx, hy - 188.5 * k, 48 * k, 83.5 * k) for hx, hy, k in hosts(body)]   # head and chest, as in check_layout
+            pairs = [(top, under) for top, under, _ in clashes(items)]
+            pairs += [(it, None) for it in items if it['tag'] in PROP_TAGS for hx, hy, hw, hh in columns
+                      if any(b and abs(b[0] - hx) < hw + b[2] - 8 and abs(b[1] - hy) < hh + b[3] - 8 for b in it['boxes'])]
+            if pairs:
+                # where nothing is moved to: every figure from its hair to its feet (the check itself guards head and chest)
+                figures = {(hx, hy - 150 * k, 60 * k, 150 * k) for hx, hy, k in hosts(body, everyone=True)}
+                job = (c, comp.start(1), items, figures, pairs[0])
+                break
+        if not job:
+            break
+        c, at, items, figures, pair = job
+        done = False
+        for it in [p for p in pair if p]:
+            a0 = at + it['start'] + 1 + len(it['tag'])
+            attrs = src[a0:a0 + len(it['attrs'])]
+            if not (MOVE['x'].search(attrs) and MOVE['y'].search(attrs)):
+                continue
+            blocked = {b for o in items if o is not it for b in o['boxes'] if b} | figures
+            spot = free_spot({b for b in it['boxes'] if b}, blocked) or free_spot({b for b in it['boxes'] if b}, blocked, gap=0)
+            if spot:
+                for name, d in zip('xy', spot):
+                    attrs = MOVE[name].sub(lambda m, d=d: f'{m.group(1)}{float(m.group(2)) + d:g}', attrs, count=1)
+                src = src[:a0] + attrs + src[a0 + len(it['attrs']):]
+                notes.append(f'{c}: {it["label"]} moved by ({spot[0]:+d}, {spot[1]:+d}) to a place of its own')
+                done = True
+                break
+        if not done:
+            for it in [p for p in pair if p and p['kind'] != 'picture' and p['attrs'].rstrip().endswith('/')]:
+                a0 = at + it['start']
+                src = src[:a0] + ('' if it['guard'] is None else 'null') + src[a0 + 1 + len(it['tag']) + len(it['attrs']) + 1:]
+                notes.append(f'{c}: {it["label"]} taken out, there is no room for it')
+                done = True
+                break
+        if not done:
+            notes.append(f'{c}: {pair[0]["label"]} could not be given a place of its own')
+            break
+    return src, notes
 
 
 def answer_start(narr):
@@ -375,12 +606,11 @@ def answer_start(narr):
 
 def code_only(src):
     """The source without its comments: a comment that mentions <Stick> or <Obj> is not a figure or an object."""
-    return re.sub(r'//[^\n]*', '', re.sub(r'/\*.*?\*/', '', src, flags=re.S))
+    blank = lambda m: re.sub(r'[^\n]', ' ', m.group())   # same length, so a place in it is the same place in the source
+    return re.sub(r'//[^\n]*', blank, re.sub(r'/\*.*?\*/', blank, src, flags=re.S))
 
 
-def check_scenes(src, narr, strict=True):
-    """`strict` off (the writer's last attempt): props on top of each other are let through, an overlap is better than
-    no reel. Everything else is always held."""
+def check_scenes(src, narr):
     errs = []
     total = narr['duration']
     hosted = 0
@@ -410,7 +640,7 @@ def check_scenes(src, narr, strict=True):
             errs.append(f'scenes.tsx: gap/overlap between scene {i - 1} (ends {scenes[i - 1][1]}) and scene {i} (starts {s}); e of one must equal s of the next')
         if 0 < i and min(abs(s - b) for b in bounds) > 0.75:
             errs.append(f'scenes.tsx: cut at {s}s is inside a narration line; cut at a line boundary (one of {", ".join(str(b) for b in bounds if abs(b - s) < 3) or "the line start/end times"})')
-        comp = re.search(r'(?:export\s+)?const\s+' + c + r'\b[^=]*=\s*(.*?)(?=\n(?:export\s+)?const\s+\w+\s*[:=]|\nexport const SCENES|\Z)', src, re.S)
+        comp = scene_body(src, c)
         if not comp:
             errs.append(f'scenes.tsx: scene component {c} is not defined')
             continue
@@ -427,7 +657,7 @@ def check_scenes(src, narr, strict=True):
                         'the whole intro (<Stick> where the <Walker> of the first scene came to rest)')
         if re.search(r'<(div|span|p|h\d|img)\b', body):
             errs.append(f'scenes.tsx: {c} uses HTML elements inside Stage; only SVG elements render there')
-        errs += check_layout(c, body) + (check_overlaps(c, body) if strict else [])
+        errs += check_layout(c, body) + check_overlaps(c, body, s, e)
     # optional [pause N] in a hand-written script: the line after the silence must start a new scene
     for ps, pe in pauses:
         if not any(abs(s - pe) < 0.3 for s, _, _ in scenes):
@@ -705,6 +935,14 @@ def main():
         print(f'    tokens in {usage.get("prompt_tokens")} out {usage.get("completion_tokens")}')
         new = parse_files(text)
         files = {**files, **new}
+        if attempt == a.attempts and 'scenes.tsx' in files:
+            # the last attempt: a prop on top of another is put right here, not sent back and not let through
+            try:
+                files['scenes.tsx'], notes = settle(files['scenes.tsx'], narr)
+            except Exception as e:  # the repair must never be what costs the reel
+                notes = [f'not tried ({type(e).__name__}: {e})']
+            if notes:
+                print('    layout put right:\n' + '\n'.join(f'      {n}' for n in notes))
         errs = [f'missing block for {m}' for m in ('meta.json', 'data.ts', 'scenes.tsx', 'objects.json') if m not in files]
         if not new:
             errs = ['your reply contained no `=== FILE: name ===` blocks; reply with the four files only, no prose'] + errs
@@ -724,7 +962,7 @@ def main():
         objs = []
         if not errs:
             objs, errs = check_objects(files['objects.json'], files['scenes.tsx'])
-            errs = (check_scenes(files['scenes.tsx'], narr, strict=attempt < a.attempts) + errs
+            errs = (check_scenes(files['scenes.tsx'], narr) + errs
                 + english_only(files['data.ts'], narr, 'data.ts') + english_only(files['scenes.tsx'], narr, 'scenes.tsx'))
         if not errs:
             tin, tout = draw_objects(objs, a.topic, provider, model, drawn)
