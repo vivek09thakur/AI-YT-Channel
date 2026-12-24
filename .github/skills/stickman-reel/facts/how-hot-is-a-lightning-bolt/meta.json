@@ -1,0 +1,20 @@
+{
+ "title": "How hot is a lightning bolt?",
+ "description": "A lightning bolt is five times hotter than the surface of the sun, instantly superheating the air to create thunder.",
+ "question": "How hot is a lightning bolt?",
+ "fact": "A lightning bolt is five times hotter than the surface of the sun.",
+ "category": "Science",
+ "topic": "How hot is a lightning bolt?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 35.24,
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 2,
+ "input_tokens": 73256,
+ "output_tokens": 8113,
+ "objects": [
+  "lightning-bolt",
+  "soundwave"
+ ]
+}
