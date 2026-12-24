@@ -1,5 +1,22 @@
 [
  {
+  "dir": "stickman/how-hot-is-a-lightning-bolt-34",
+  "slug": "how-hot-is-a-lightning-bolt",
+  "run": "34",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51602857763",
+  "title": "How hot is a lightning bolt?",
+  "topic": "How hot is a lightning bolt?",
+  "question": "How hot is a lightning bolt?",
+  "intro": "Have you ever wondered how much heat a single lightning bolt carries?",
+  "fact": "A lightning bolt is five times hotter than the surface of the sun.",
+  "category": "Science",
+  "duration": 35.24,
+  "voice": "en-US-ChristopherNeural",
+  "page_name": "",
+  "date": "2026-12-24",
+  "reel_bytes": 4132770
+ },
+ {
   "dir": "stickman/did-you-know-cleopatra-lived-closer-to-t-33",
   "slug": "did-you-know-cleopatra-lived-closer-to-t",
   "run": "33",
