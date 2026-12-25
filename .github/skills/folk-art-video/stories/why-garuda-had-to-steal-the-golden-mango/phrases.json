@@ -1,0 +1,843 @@
+{
+ "fps": 30,
+ "duration": 52.8,
+ "total_frames": 1584,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Why did the eagle Garuda have",
+   "t0": 0.15,
+   "t1": 1.527,
+   "f0": 4,
+   "f1": 46,
+   "words": [
+    {
+     "w": "Why",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "the",
+     "f": 15
+    },
+    {
+     "w": "eagle",
+     "f": 20
+    },
+    {
+     "w": "Garuda",
+     "f": 29
+    },
+    {
+     "w": "have",
+     "f": 39
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "to steal glowing golden mangoes from Kubera?",
+   "t0": 1.527,
+   "t1": 3.65,
+   "f0": 46,
+   "f1": 110,
+   "words": [
+    {
+     "w": "to",
+     "f": 46
+    },
+    {
+     "w": "steal",
+     "f": 49
+    },
+    {
+     "w": "glowing",
+     "f": 58
+    },
+    {
+     "w": "golden",
+     "f": 70
+    },
+    {
+     "w": "mangoes",
+     "f": 80
+    },
+    {
+     "w": "from",
+     "f": 92
+    },
+    {
+     "w": "Kubera?",
+     "f": 99
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Garuda is the mount of Lord Vishnu.",
+   "t0": 4.55,
+   "t1": 6.49,
+   "f0": 136,
+   "f1": 195,
+   "words": [
+    {
+     "w": "Garuda",
+     "f": 136
+    },
+    {
+     "w": "is",
+     "f": 149
+    },
+    {
+     "w": "the",
+     "f": 153
+    },
+    {
+     "w": "mount",
+     "f": 159
+    },
+    {
+     "w": "of",
+     "f": 170
+    },
+    {
+     "w": "Lord",
+     "f": 174
+    },
+    {
+     "w": "Vishnu.",
+     "f": 182
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Yet his mother Vinata faces a terrible famine.",
+   "t0": 6.94,
+   "t1": 9.33,
+   "f0": 208,
+   "f1": 280,
+   "words": [
+    {
+     "w": "Yet",
+     "f": 208
+    },
+    {
+     "w": "his",
+     "f": 214
+    },
+    {
+     "w": "mother",
+     "f": 220
+    },
+    {
+     "w": "Vinata",
+     "f": 231
+    },
+    {
+     "w": "faces",
+     "f": 242
+    },
+    {
+     "w": "a",
+     "f": 252
+    },
+    {
+     "w": "terrible",
+     "f": 253
+    },
+    {
+     "w": "famine.",
+     "f": 269
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "She asks her mighty son to find food.",
+   "t0": 9.78,
+   "t1": 11.88,
+   "f0": 293,
+   "f1": 356,
+   "words": [
+    {
+     "w": "She",
+     "f": 293
+    },
+    {
+     "w": "asks",
+     "f": 300
+    },
+    {
+     "w": "her",
+     "f": 309
+    },
+    {
+     "w": "mighty",
+     "f": 315
+    },
+    {
+     "w": "son",
+     "f": 328
+    },
+    {
+     "w": "to",
+     "f": 335
+    },
+    {
+     "w": "find",
+     "f": 339
+    },
+    {
+     "w": "food.",
+     "f": 348
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "The eagle flies north to the snowy peaks.",
+   "t0": 12.78,
+   "t1": 15.06,
+   "f0": 383,
+   "f1": 452,
+   "words": [
+    {
+     "w": "The",
+     "f": 383
+    },
+    {
+     "w": "eagle",
+     "f": 390
+    },
+    {
+     "w": "flies",
+     "f": 400
+    },
+    {
+     "w": "north",
+     "f": 410
+    },
+    {
+     "w": "to",
+     "f": 421
+    },
+    {
+     "w": "the",
+     "f": 425
+    },
+    {
+     "w": "snowy",
+     "f": 431
+    },
+    {
+     "w": "peaks.",
+     "f": 441
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "He reaches the hidden treasury of Kubera,",
+   "t0": 15.51,
+   "t1": 17.663,
+   "f0": 465,
+   "f1": 530,
+   "words": [
+    {
+     "w": "He",
+     "f": 465
+    },
+    {
+     "w": "reaches",
+     "f": 469
+    },
+    {
+     "w": "the",
+     "f": 482
+    },
+    {
+     "w": "hidden",
+     "f": 488
+    },
+    {
+     "w": "treasury",
+     "f": 499
+    },
+    {
+     "w": "of",
+     "f": 515
+    },
+    {
+     "w": "Kubera,",
+     "f": 518
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "the god of wealth.",
+   "t0": 17.663,
+   "t1": 18.55,
+   "f0": 530,
+   "f1": 556,
+   "words": [
+    {
+     "w": "the",
+     "f": 530
+    },
+    {
+     "w": "god",
+     "f": 536
+    },
+    {
+     "w": "of",
+     "f": 541
+    },
+    {
+     "w": "wealth.",
+     "f": 545
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 6,
+   "text": "Golden trees stand in the high courtyard.",
+   "t0": 19.45,
+   "t1": 21.49,
+   "f0": 584,
+   "f1": 645,
+   "words": [
+    {
+     "w": "Golden",
+     "f": 584
+    },
+    {
+     "w": "trees",
+     "f": 594
+    },
+    {
+     "w": "stand",
+     "f": 603
+    },
+    {
+     "w": "in",
+     "f": 612
+    },
+    {
+     "w": "the",
+     "f": 616
+    },
+    {
+     "w": "high",
+     "f": 621
+    },
+    {
+     "w": "courtyard.",
+     "f": 628
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 7,
+   "text": "Rare fruit shines in",
+   "t0": 21.94,
+   "t1": 22.973,
+   "f0": 658,
+   "f1": 689,
+   "words": [
+    {
+     "w": "Rare",
+     "f": 658
+    },
+    {
+     "w": "fruit",
+     "f": 665
+    },
+    {
+     "w": "shines",
+     "f": 675
+    },
+    {
+     "w": "in",
+     "f": 686
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 7,
+   "text": "the cold mountain wind like burning fire.",
+   "t0": 22.973,
+   "t1": 25.04,
+   "f0": 689,
+   "f1": 751,
+   "words": [
+    {
+     "w": "the",
+     "f": 689
+    },
+    {
+     "w": "cold",
+     "f": 695
+    },
+    {
+     "w": "mountain",
+     "f": 702
+    },
+    {
+     "w": "wind",
+     "f": 717
+    },
+    {
+     "w": "like",
+     "f": 724
+    },
+    {
+     "w": "burning",
+     "f": 731
+    },
+    {
+     "w": "fire.",
+     "f": 744
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 8,
+   "text": "Yaksha guards rush out",
+   "t0": 25.94,
+   "t1": 27.233,
+   "f0": 778,
+   "f1": 817,
+   "words": [
+    {
+     "w": "Yaksha",
+     "f": 778
+    },
+    {
+     "w": "guards",
+     "f": 790
+    },
+    {
+     "w": "rush",
+     "f": 803
+    },
+    {
+     "w": "out",
+     "f": 811
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 8,
+   "text": "with iron clubs and sharp spears.",
+   "t0": 27.233,
+   "t1": 29.07,
+   "f0": 817,
+   "f1": 872,
+   "words": [
+    {
+     "w": "with",
+     "f": 817
+    },
+    {
+     "w": "iron",
+     "f": 825
+    },
+    {
+     "w": "clubs",
+     "f": 833
+    },
+    {
+     "w": "and",
+     "f": 844
+    },
+    {
+     "w": "sharp",
+     "f": 850
+    },
+    {
+     "w": "spears.",
+     "f": 860
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 9,
+   "text": "Garuda beats his wings",
+   "t0": 29.52,
+   "t1": 30.689,
+   "f0": 886,
+   "f1": 921,
+   "words": [
+    {
+     "w": "Garuda",
+     "f": 886
+    },
+    {
+     "w": "beats",
+     "f": 897
+    },
+    {
+     "w": "his",
+     "f": 906
+    },
+    {
+     "w": "wings",
+     "f": 911
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 9,
+   "text": "and scatters them across the sky.",
+   "t0": 30.689,
+   "t1": 32.35,
+   "f0": 921,
+   "f1": 970,
+   "words": [
+    {
+     "w": "and",
+     "f": 921
+    },
+    {
+     "w": "scatters",
+     "f": 926
+    },
+    {
+     "w": "them",
+     "f": 941
+    },
+    {
+     "w": "across",
+     "f": 948
+    },
+    {
+     "w": "the",
+     "f": 959
+    },
+    {
+     "w": "sky.",
+     "f": 965
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 10,
+   "text": "He plucks the heavy golden mangoes",
+   "t0": 33.25,
+   "t1": 35.051,
+   "f0": 998,
+   "f1": 1052,
+   "words": [
+    {
+     "w": "He",
+     "f": 998
+    },
+    {
+     "w": "plucks",
+     "f": 1001
+    },
+    {
+     "w": "the",
+     "f": 1012
+    },
+    {
+     "w": "heavy",
+     "f": 1018
+    },
+    {
+     "w": "golden",
+     "f": 1027
+    },
+    {
+     "w": "mangoes",
+     "f": 1038
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 10,
+   "text": "in his razor beak.",
+   "t0": 35.051,
+   "t1": 35.92,
+   "f0": 1052,
+   "f1": 1078,
+   "words": [
+    {
+     "w": "in",
+     "f": 1052
+    },
+    {
+     "w": "his",
+     "f": 1055
+    },
+    {
+     "w": "razor",
+     "f": 1061
+    },
+    {
+     "w": "beak.",
+     "f": 1070
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 11,
+   "text": "He carries the stolen prize swiftly back",
+   "t0": 36.37,
+   "t1": 38.377,
+   "f0": 1091,
+   "f1": 1151,
+   "words": [
+    {
+     "w": "He",
+     "f": 1091
+    },
+    {
+     "w": "carries",
+     "f": 1095
+    },
+    {
+     "w": "the",
+     "f": 1107
+    },
+    {
+     "w": "stolen",
+     "f": 1112
+    },
+    {
+     "w": "prize",
+     "f": 1123
+    },
+    {
+     "w": "swiftly",
+     "f": 1132
+    },
+    {
+     "w": "back",
+     "f": 1144
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 11,
+   "text": "to his hungry mother.",
+   "t0": 38.377,
+   "t1": 39.38,
+   "f0": 1151,
+   "f1": 1181,
+   "words": [
+    {
+     "w": "to",
+     "f": 1151
+    },
+    {
+     "w": "his",
+     "f": 1155
+    },
+    {
+     "w": "hungry",
+     "f": 1160
+    },
+    {
+     "w": "mother.",
+     "f": 1171
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 12,
+   "text": "Lord Vishnu stops him with a gentle smile.",
+   "t0": 40.28,
+   "t1": 42.64,
+   "f0": 1208,
+   "f1": 1279,
+   "words": [
+    {
+     "w": "Lord",
+     "f": 1208
+    },
+    {
+     "w": "Vishnu",
+     "f": 1217
+    },
+    {
+     "w": "stops",
+     "f": 1229
+    },
+    {
+     "w": "him",
+     "f": 1240
+    },
+    {
+     "w": "with",
+     "f": 1246
+    },
+    {
+     "w": "a",
+     "f": 1254
+    },
+    {
+     "w": "gentle",
+     "f": 1256
+    },
+    {
+     "w": "smile.",
+     "f": 1269
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 13,
+   "text": "Vishnu shows him that even",
+   "t0": 43.09,
+   "t1": 44.403,
+   "f0": 1293,
+   "f1": 1332,
+   "words": [
+    {
+     "w": "Vishnu",
+     "f": 1293
+    },
+    {
+     "w": "shows",
+     "f": 1303
+    },
+    {
+     "w": "him",
+     "f": 1312
+    },
+    {
+     "w": "that",
+     "f": 1318
+    },
+    {
+     "w": "even",
+     "f": 1325
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 13,
+   "text": "divine hunger must never cross",
+   "t0": 44.403,
+   "t1": 45.955,
+   "f0": 1332,
+   "f1": 1379,
+   "words": [
+    {
+     "w": "divine",
+     "f": 1332
+    },
+    {
+     "w": "hunger",
+     "f": 1343
+    },
+    {
+     "w": "must",
+     "f": 1354
+    },
+    {
+     "w": "never",
+     "f": 1361
+    },
+    {
+     "w": "cross",
+     "f": 1370
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 13,
+   "text": "the line of theft.",
+   "t0": 45.955,
+   "t1": 46.79,
+   "f0": 1379,
+   "f1": 1404,
+   "words": [
+    {
+     "w": "the",
+     "f": 1379
+    },
+    {
+     "w": "line",
+     "f": 1384
+    },
+    {
+     "w": "of",
+     "f": 1391
+    },
+    {
+     "w": "theft.",
+     "f": 1395
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 14,
+   "text": "Subscribe for a new story every day.",
+   "t0": 47.69,
+   "t1": 49.8,
+   "f0": 1431,
+   "f1": 1494,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1431
+    },
+    {
+     "w": "for",
+     "f": 1450
+    },
+    {
+     "w": "a",
+     "f": 1457
+    },
+    {
+     "w": "new",
+     "f": 1459
+    },
+    {
+     "w": "story",
+     "f": 1466
+    },
+    {
+     "w": "every",
+     "f": 1477
+    },
+    {
+     "w": "day.",
+     "f": 1487
+    }
+   ]
+  }
+ ]
+}
