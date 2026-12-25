@@ -1,0 +1,837 @@
+{
+ "fps": 30,
+ "duration": 55.15,
+ "total_frames": 1654,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Why did Rama aim",
+   "t0": 0.15,
+   "t1": 0.977,
+   "f0": 4,
+   "f1": 29,
+   "words": [
+    {
+     "w": "Why",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "Rama",
+     "f": 16
+    },
+    {
+     "w": "aim",
+     "f": 24
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "his deadliest weapon to dry the ocean?",
+   "t0": 0.977,
+   "t1": 2.95,
+   "f0": 29,
+   "f1": 88,
+   "words": [
+    {
+     "w": "his",
+     "f": 29
+    },
+    {
+     "w": "deadliest",
+     "f": 35
+    },
+    {
+     "w": "weapon",
+     "f": 52
+    },
+    {
+     "w": "to",
+     "f": 64
+    },
+    {
+     "w": "dry",
+     "f": 68
+    },
+    {
+     "w": "the",
+     "f": 73
+    },
+    {
+     "w": "ocean?",
+     "f": 79
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "The tired monkey army camps",
+   "t0": 3.85,
+   "t1": 5.326,
+   "f0": 116,
+   "f1": 160,
+   "words": [
+    {
+     "w": "The",
+     "f": 116
+    },
+    {
+     "w": "tired",
+     "f": 121
+    },
+    {
+     "w": "monkey",
+     "f": 131
+    },
+    {
+     "w": "army",
+     "f": 142
+    },
+    {
+     "w": "camps",
+     "f": 150
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "at the southern sea edge.",
+   "t0": 5.326,
+   "t1": 6.61,
+   "f0": 160,
+   "f1": 198,
+   "words": [
+    {
+     "w": "at",
+     "f": 160
+    },
+    {
+     "w": "the",
+     "f": 164
+    },
+    {
+     "w": "southern",
+     "f": 169
+    },
+    {
+     "w": "sea",
+     "f": 185
+    },
+    {
+     "w": "edge.",
+     "f": 191
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "They need to cross over to distant Lanka today.",
+   "t0": 7.06,
+   "t1": 9.28,
+   "f0": 212,
+   "f1": 278,
+   "words": [
+    {
+     "w": "They",
+     "f": 212
+    },
+    {
+     "w": "need",
+     "f": 219
+    },
+    {
+     "w": "to",
+     "f": 226
+    },
+    {
+     "w": "cross",
+     "f": 229
+    },
+    {
+     "w": "over",
+     "f": 238
+    },
+    {
+     "w": "to",
+     "f": 245
+    },
+    {
+     "w": "distant",
+     "f": 249
+    },
+    {
+     "w": "Lanka",
+     "f": 261
+    },
+    {
+     "w": "today.",
+     "f": 270
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "Rama spreads sacred grass on the warm sand.",
+   "t0": 10.18,
+   "t1": 12.55,
+   "f0": 305,
+   "f1": 376,
+   "words": [
+    {
+     "w": "Rama",
+     "f": 305
+    },
+    {
+     "w": "spreads",
+     "f": 314
+    },
+    {
+     "w": "sacred",
+     "f": 328
+    },
+    {
+     "w": "grass",
+     "f": 340
+    },
+    {
+     "w": "on",
+     "f": 350
+    },
+    {
+     "w": "the",
+     "f": 354
+    },
+    {
+     "w": "warm",
+     "f": 360
+    },
+    {
+     "w": "sand.",
+     "f": 368
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "He prays to the ocean god",
+   "t0": 13.0,
+   "t1": 14.478,
+   "f0": 390,
+   "f1": 434,
+   "words": [
+    {
+     "w": "He",
+     "f": 390
+    },
+    {
+     "w": "prays",
+     "f": 394
+    },
+    {
+     "w": "to",
+     "f": 406
+    },
+    {
+     "w": "the",
+     "f": 410
+    },
+    {
+     "w": "ocean",
+     "f": 417
+    },
+    {
+     "w": "god",
+     "f": 428
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "for three full days.",
+   "t0": 14.478,
+   "t1": 15.66,
+   "f0": 434,
+   "f1": 470,
+   "words": [
+    {
+     "w": "for",
+     "f": 434
+    },
+    {
+     "w": "three",
+     "f": 441
+    },
+    {
+     "w": "full",
+     "f": 452
+    },
+    {
+     "w": "days.",
+     "f": 461
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 5,
+   "text": "The vast waters remain completely silent and still.",
+   "t0": 16.56,
+   "t1": 19.33,
+   "f0": 497,
+   "f1": 580,
+   "words": [
+    {
+     "w": "The",
+     "f": 497
+    },
+    {
+     "w": "vast",
+     "f": 503
+    },
+    {
+     "w": "waters",
+     "f": 510
+    },
+    {
+     "w": "remain",
+     "f": 522
+    },
+    {
+     "w": "completely",
+     "f": 534
+    },
+    {
+     "w": "silent",
+     "f": 553
+    },
+    {
+     "w": "and",
+     "f": 564
+    },
+    {
+     "w": "still.",
+     "f": 570
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 6,
+   "text": "Not a single wave responds to his deep devotion.",
+   "t0": 19.78,
+   "t1": 22.33,
+   "f0": 593,
+   "f1": 670,
+   "words": [
+    {
+     "w": "Not",
+     "f": 593
+    },
+    {
+     "w": "a",
+     "f": 599
+    },
+    {
+     "w": "single",
+     "f": 601
+    },
+    {
+     "w": "wave",
+     "f": 613
+    },
+    {
+     "w": "responds",
+     "f": 621
+    },
+    {
+     "w": "to",
+     "f": 637
+    },
+    {
+     "w": "his",
+     "f": 640
+    },
+    {
+     "w": "deep",
+     "f": 646
+    },
+    {
+     "w": "devotion.",
+     "f": 654
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 7,
+   "text": "The patience of the prince finally snaps.",
+   "t0": 23.23,
+   "t1": 25.38,
+   "f0": 697,
+   "f1": 761,
+   "words": [
+    {
+     "w": "The",
+     "f": 697
+    },
+    {
+     "w": "patience",
+     "f": 703
+    },
+    {
+     "w": "of",
+     "f": 718
+    },
+    {
+     "w": "the",
+     "f": 722
+    },
+    {
+     "w": "prince",
+     "f": 727
+    },
+    {
+     "w": "finally",
+     "f": 739
+    },
+    {
+     "w": "snaps.",
+     "f": 752
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 8,
+   "text": "Rama rises in sudden fury",
+   "t0": 25.83,
+   "t1": 27.329,
+   "f0": 775,
+   "f1": 820,
+   "words": [
+    {
+     "w": "Rama",
+     "f": 775
+    },
+    {
+     "w": "rises",
+     "f": 783
+    },
+    {
+     "w": "in",
+     "f": 794
+    },
+    {
+     "w": "sudden",
+     "f": 798
+    },
+    {
+     "w": "fury",
+     "f": 811
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 8,
+   "text": "and takes up his mighty bow.",
+   "t0": 27.329,
+   "t1": 28.9,
+   "f0": 820,
+   "f1": 867,
+   "words": [
+    {
+     "w": "and",
+     "f": 820
+    },
+    {
+     "w": "takes",
+     "f": 826
+    },
+    {
+     "w": "up",
+     "f": 837
+    },
+    {
+     "w": "his",
+     "f": 841
+    },
+    {
+     "w": "mighty",
+     "f": 848
+    },
+    {
+     "w": "bow.",
+     "f": 861
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 9,
+   "text": "He fits a burning celestial arrow to the string.",
+   "t0": 29.8,
+   "t1": 32.22,
+   "f0": 894,
+   "f1": 967,
+   "words": [
+    {
+     "w": "He",
+     "f": 894
+    },
+    {
+     "w": "fits",
+     "f": 898
+    },
+    {
+     "w": "a",
+     "f": 905
+    },
+    {
+     "w": "burning",
+     "f": 907
+    },
+    {
+     "w": "celestial",
+     "f": 920
+    },
+    {
+     "w": "arrow",
+     "f": 937
+    },
+    {
+     "w": "to",
+     "f": 946
+    },
+    {
+     "w": "the",
+     "f": 950
+    },
+    {
+     "w": "string.",
+     "f": 955
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 10,
+   "text": "He threatens to dry up the entire ocean bed.",
+   "t0": 32.67,
+   "t1": 35.09,
+   "f0": 980,
+   "f1": 1053,
+   "words": [
+    {
+     "w": "He",
+     "f": 980
+    },
+    {
+     "w": "threatens",
+     "f": 984
+    },
+    {
+     "w": "to",
+     "f": 1003
+    },
+    {
+     "w": "dry",
+     "f": 1007
+    },
+    {
+     "w": "up",
+     "f": 1013
+    },
+    {
+     "w": "the",
+     "f": 1017
+    },
+    {
+     "w": "entire",
+     "f": 1024
+    },
+    {
+     "w": "ocean",
+     "f": 1036
+    },
+    {
+     "w": "bed.",
+     "f": 1046
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 11,
+   "text": "The deep water begins",
+   "t0": 35.99,
+   "t1": 37.055,
+   "f0": 1080,
+   "f1": 1112,
+   "words": [
+    {
+     "w": "The",
+     "f": 1080
+    },
+    {
+     "w": "deep",
+     "f": 1085
+    },
+    {
+     "w": "water",
+     "f": 1092
+    },
+    {
+     "w": "begins",
+     "f": 1101
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 11,
+   "text": "to vanish into scorching desert heat.",
+   "t0": 37.055,
+   "t1": 38.89,
+   "f0": 1112,
+   "f1": 1167,
+   "words": [
+    {
+     "w": "to",
+     "f": 1112
+    },
+    {
+     "w": "vanish",
+     "f": 1115
+    },
+    {
+     "w": "into",
+     "f": 1126
+    },
+    {
+     "w": "scorching",
+     "f": 1133
+    },
+    {
+     "w": "desert",
+     "f": 1149
+    },
+    {
+     "w": "heat.",
+     "f": 1160
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 12,
+   "text": "Terrified sea creatures writhe on the fast drying mud.",
+   "t0": 39.34,
+   "t1": 42.1,
+   "f0": 1180,
+   "f1": 1263,
+   "words": [
+    {
+     "w": "Terrified",
+     "f": 1180
+    },
+    {
+     "w": "sea",
+     "f": 1197
+    },
+    {
+     "w": "creatures",
+     "f": 1202
+    },
+    {
+     "w": "writhe",
+     "f": 1219
+    },
+    {
+     "w": "on",
+     "f": 1230
+    },
+    {
+     "w": "the",
+     "f": 1234
+    },
+    {
+     "w": "fast",
+     "f": 1239
+    },
+    {
+     "w": "drying",
+     "f": 1246
+    },
+    {
+     "w": "mud.",
+     "f": 1257
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 13,
+   "text": "The trembling ocean god rises from the golden waves.",
+   "t0": 43.0,
+   "t1": 45.82,
+   "f0": 1290,
+   "f1": 1375,
+   "words": [
+    {
+     "w": "The",
+     "f": 1290
+    },
+    {
+     "w": "trembling",
+     "f": 1296
+    },
+    {
+     "w": "ocean",
+     "f": 1314
+    },
+    {
+     "w": "god",
+     "f": 1323
+    },
+    {
+     "w": "rises",
+     "f": 1329
+    },
+    {
+     "w": "from",
+     "f": 1339
+    },
+    {
+     "w": "the",
+     "f": 1347
+    },
+    {
+     "w": "golden",
+     "f": 1353
+    },
+    {
+     "w": "waves.",
+     "f": 1365
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 14,
+   "text": "He begs for mercy",
+   "t0": 46.27,
+   "t1": 47.227,
+   "f0": 1388,
+   "f1": 1417,
+   "words": [
+    {
+     "w": "He",
+     "f": 1388
+    },
+    {
+     "w": "begs",
+     "f": 1392
+    },
+    {
+     "w": "for",
+     "f": 1400
+    },
+    {
+     "w": "mercy",
+     "f": 1407
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 14,
+   "text": "and names Nala to build the bridge.",
+   "t0": 47.227,
+   "t1": 49.14,
+   "f0": 1417,
+   "f1": 1474,
+   "words": [
+    {
+     "w": "and",
+     "f": 1417
+    },
+    {
+     "w": "names",
+     "f": 1423
+    },
+    {
+     "w": "Nala",
+     "f": 1433
+    },
+    {
+     "w": "to",
+     "f": 1441
+    },
+    {
+     "w": "build",
+     "f": 1446
+    },
+    {
+     "w": "the",
+     "f": 1456
+    },
+    {
+     "w": "bridge.",
+     "f": 1462
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 15,
+   "text": "Subscribe for a new story every day.",
+   "t0": 50.04,
+   "t1": 52.15,
+   "f0": 1501,
+   "f1": 1564,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1501
+    },
+    {
+     "w": "for",
+     "f": 1521
+    },
+    {
+     "w": "a",
+     "f": 1527
+    },
+    {
+     "w": "new",
+     "f": 1530
+    },
+    {
+     "w": "story",
+     "f": 1536
+    },
+    {
+     "w": "every",
+     "f": 1547
+    },
+    {
+     "w": "day.",
+     "f": 1558
+    }
+   ]
+  }
+ ]
+}
