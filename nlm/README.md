@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-25 | physics | **Why Does Shaking Ketchup Make It Flow?** | 1:02 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-ketchup-flows-easier-when-you-shake-64/reel.mp4) (6 MB) | [#64](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51718013897) |
 | 2026-12-25 | physics | **Why Can This Glass Tear Shatter a Bullet?** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-prince-ruperts-drops-are-virtually-i-63/reel.mp4) (5 MB) | [#63](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51702752031) |
 | 2026-12-24 | physics | **Why Is Every Rainbow Actually a Full Circle?** | 1:04 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-rainbows-are-always-circular-59/reel.mp4) (6 MB) | [#59](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51501766238) |
 | 2026-12-24 | pokemon | **Why Does Eevee Have So Many Evolutions?** | 1:06 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-eevee-can-evolve-into-so-many-forms-58/reel.mp4) (4 MB) | [#58](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51484383468) |
