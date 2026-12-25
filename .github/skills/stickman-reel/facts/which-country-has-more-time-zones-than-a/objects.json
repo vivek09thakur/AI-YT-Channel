@@ -1,0 +1,14 @@
+[
+ {
+  "name": "france-map",
+  "draw": "a blue and yellow cartoon outline map of France with a cute smiling face and a star over Paris"
+ },
+ {
+  "name": "globe",
+  "draw": "a round blue and green globe with longitude and latitude lines and three glowing yellow dots on different continents"
+ },
+ {
+  "name": "island",
+  "draw": "a small tropical green island with a palm tree, sandy beach, and blue ocean waves around it"
+ }
+]

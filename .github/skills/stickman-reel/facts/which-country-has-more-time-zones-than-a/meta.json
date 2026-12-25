@@ -1,0 +1,21 @@
+{
+ "title": "Which country has the most time zones?",
+ "description": "France has twelve time zones because of its overseas territories around the globe.",
+ "question": "Which country has more time zones than any other?",
+ "fact": "France has twelve time zones due to its overseas territories spread across the globe.",
+ "category": "Geography",
+ "topic": "Which country has more time zones than any other?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 36.75,
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 3,
+ "input_tokens": 115233,
+ "output_tokens": 12569,
+ "objects": [
+  "france-map",
+  "globe",
+  "island"
+ ]
+}
