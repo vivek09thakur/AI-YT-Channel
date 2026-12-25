@@ -1,0 +1,56 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 36.75,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Have you ever wondered how many time zones a single country can span?",
+   "t0": 0.6,
+   "t1": 4.04,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "Do you know which country has more time zones than any other?",
+   "t0": 4.94,
+   "t1": 7.88,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "France has twelve time zones!",
+   "t0": 8.78,
+   "t1": 10.76,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "Even though the European part of France fits inside just one time zone, its overseas territories spread across the globe.",
+   "t0": 11.66,
+   "t1": 18.24,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "These distant islands and regions reach from the Pacific Ocean to the Caribbean Sea and the Indian Ocean.",
+   "t0": 19.14,
+   "t1": 24.39,
+   "para": true
+  },
+  {
+   "i": 5,
+   "text": "This gives France more time zones than Russia or the United States.",
+   "t0": 25.29,
+   "t1": 29.11,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "If you like knowing facts like this, subscribe and follow for more.",
+   "t0": 30.01,
+   "t1": 33.75,
+   "para": true
+  }
+ ]
+}
