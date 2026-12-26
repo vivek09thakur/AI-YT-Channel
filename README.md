@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-26 | **Shani Left His Footprints on King Vikramaditya** | Shani Left His Footprints on King Vikramaditya | 0:59 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/shani-left-his-footprints-on-king-vikram-70/shorts.mp4) (5 MB) | [#70](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51894317858) |
 | 2026-12-26 | **Why Indra Cut Off the Wings of Flying Mountains** | Why Indra Cut Off the Wings of Flying Mountains | 1:00 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-indra-cut-off-the-wings-of-flying-mo-69/shorts.mp4) (6 MB) | [#69](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51881512691) |
 | 2026-12-25 | **Rama Aimed His Deadliest Weapon to Dry the Ocean** | Rama Aimed His Deadliest Weapon to Dry the Ocean | 0:55 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/rama-aimed-his-deadliest-weapon-to-dry-t-65/shorts.mp4) (5 MB) | [#65](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51721677915) |
 | 2026-12-25 | **Why Garuda Had to Steal the Golden Mangoes** | Why Garuda Had to Steal the Golden Mangoes | 0:52 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-garuda-had-to-steal-the-golden-mango-64/shorts.mp4) (6 MB) | [#64](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51706553219) |

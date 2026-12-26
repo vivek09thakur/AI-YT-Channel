@@ -1,0 +1,119 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 59.48,
+ "lines": [
+  {
+   "i": 0,
+   "text": "How did the planet Saturn leave his footprints on a mortal king?",
+   "t0": 0.15,
+   "t1": 2.9,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "King Vikramaditya sits proudly in his royal court.",
+   "t0": 3.8,
+   "t1": 6.62,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "He claims his rule defies the nine planets.",
+   "t0": 7.07,
+   "t1": 9.47,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "Shani hears this bold boast from the dark heavens.",
+   "t0": 10.37,
+   "t1": 12.92,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "The strict lord of cosmic justice accepts the wager.",
+   "t0": 13.37,
+   "t1": 16.0,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "He warns that no mortal escapes his heavy gaze.",
+   "t0": 16.9,
+   "t1": 19.4,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "Vikramaditya immediately flees his golden palace in secret disguise.",
+   "t0": 19.85,
+   "t1": 23.69,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "Severe poverty and endless ruin track him across towns.",
+   "t0": 24.59,
+   "t1": 27.7,
+   "para": true
+  },
+  {
+   "i": 8,
+   "text": "Every clever escape plan completely fails the desperate king.",
+   "t0": 28.15,
+   "t1": 31.37,
+   "para": false
+  },
+  {
+   "i": 9,
+   "text": "Hunger and exhaustion break his proud royal spirit down.",
+   "t0": 32.27,
+   "t1": 35.22,
+   "para": true
+  },
+  {
+   "i": 10,
+   "text": "He wanders alone through harsh and totally unforgiving deserts.",
+   "t0": 35.67,
+   "t1": 38.91,
+   "para": false
+  },
+  {
+   "i": 11,
+   "text": "At last, Shani reveals his terrifying and vast cosmic form.",
+   "t0": 39.81,
+   "t1": 43.54,
+   "para": true
+  },
+  {
+   "i": 12,
+   "text": "He explains the inescapable and brutal laws of time.",
+   "t0": 43.99,
+   "t1": 46.87,
+   "para": false
+  },
+  {
+   "i": 13,
+   "text": "The humbled king bows his tired and aching head.",
+   "t0": 47.77,
+   "t1": 50.19,
+   "para": true
+  },
+  {
+   "i": 14,
+   "text": "He presses those glowing footprints into stone to remember.",
+   "t0": 50.64,
+   "t1": 53.47,
+   "para": false
+  },
+  {
+   "i": 15,
+   "text": "Subscribe for a new story every day.",
+   "t0": 54.37,
+   "t1": 56.48,
+   "para": true
+  }
+ ]
+}
