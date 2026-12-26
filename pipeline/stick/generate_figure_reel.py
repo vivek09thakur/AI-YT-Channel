@@ -254,15 +254,39 @@ def stems(text):
 
 
 def answer_words(narr):
-    """Stems of the words that give the answer away: what the answer line says that the questions before it do not."""
+    """(stems of the words that give the answer away: what the answer line says that the questions before it do not,
+    the second the answer starts, stems of what the questions say). (set(), None, set()) when the narration is not in
+    the picker's shape."""
     g = G()
     at = g.answer_start(narr)
     if at is None:
-        return set(), None
-    asked = ' '.join(L['text'] for L in narr['lines'] if L['t0'] < at - 0.01)
+        return set(), None, set()
+    asked = stems(' '.join(L['text'] for L in narr['lines'] if L['t0'] < at - 0.01))
     told = next((p for p in _paragraphs(narr) if abs(p[0]['t0'] - at) <= 0.01), [])
     small = g.STOP
-    return {s for L in told for w in g.words(L['text']) if w not in small for s in stems(w)} - stems(asked), at
+    return {s for L in told for w in g.words(L['text']) if w not in small for s in stems(w)} - asked, at, asked
+
+
+def akin(a, b):
+    """Two words of one family: india / indian, japan / japanese, horse / horses."""
+    n = min(len(a), len(b))
+    return n >= 4 and a[:max(4, n - 2)] == b[:max(4, n - 2)]
+
+
+def telling(objs, avoid, asked, shown_with_answer):
+    """Names of the objects that give the answer away when they are seen: the ones the writer marked ("answer": true),
+    the ones whose name or description uses a word of the answer or one of its family, and the one thing the answer
+    shot shows when the questions did not name it (the Swiss flag under "SWITZERLAND!")."""
+    out = set()
+    for o in objs:
+        name = str(o.get('name', ''))
+        said = stems(name.replace('-', ' ') + ' ' + str(o.get('draw', '')))
+        named = stems(name.replace('-', ' '))
+        if o.get('answer') or said & avoid or any(akin(a, b) for a in named for b in avoid):
+            out.add(name)
+        elif shown_with_answer == {name} and not (named & asked or any(akin(a, b) for a in named for b in asked)):
+            out.add(name)
+    return out
 
 
 def _paragraphs(narr):
@@ -359,20 +383,27 @@ def check_report(rep, narr, objs):
 
     figure = lambda sm: [it for it in sm['items'] if it['kind'] == 'figure' and it['name'] == 'person']
     hosted = {i: sum(1 for sm in sams if figure(sm)) / len(sams) for i, sams in by.items()}
-    avoid, answer = answer_words(narr)
+    avoid, answer, asked = answer_words(narr)
     last = len(shots) - 1
+    # what the answer shot shows, large, once its colours are there: when it is one thing, that thing is the answer's picture
+    at_answer = next((i for i, s in enumerate(shots) if answer is not None and s['start'] <= answer + 0.3 < s['end']), None)
+    with_answer = {it['name'] for sm in by.get(at_answer, []) for it in sm['items']
+                   if it['kind'] == 'obj' and it.get('w', 0) >= OBJ_SEEN and not it.get('hidden')}
+    tells = telling(objs, avoid, asked, with_answer) if answer is not None else set()
     for i, s in enumerate(shots):
         intro = answer is not None and s['start'] < answer - 0.3
         if (i in (0, last) or intro) and hosted.get(i, 0) < 0.6:
             what = 'the first shot' if i == 0 else 'the last shot' if i == last else f'part of the intro, which runs until the answer at {answer} s'
             errs.append(f'shots.js: shot {i + 1} ({s["start"]}-{s["end"]} s) is {what} and needs the host on screen (figure(ctx, {{...}}))')
-        if intro and avoid:
+        if intro:
             for sm in by.get(i, []):
-                told = next((it for it in sm['items'] if it['kind'] in ('text', 'obj') and not it.get('hidden')   # a silhouette tells nothing yet
-                             and stems(it['name'].replace('-', ' ')) & avoid), None)
+                told = next((it for it in sm['items'] if (it['kind'] == 'text' and stems(it['name']) & avoid)
+                             or (it['kind'] == 'obj' and not it.get('hidden')        # a silhouette tells nothing yet
+                                 and (it['name'] in tells or stems(it['name'].replace('-', ' ')) & avoid))), None)
                 if told:
                     errs.append(f'shots.js: shot {i + 1} is asked before the answer and already shows "{told["name"]}", which gives it away; '
-                                'nothing in the intro shows, names or hints at the answer (an object may stand there as a silhouette: sil: true)')
+                                'nothing in the intro shows, names or hints at the answer' + (' (the answer\'s picture may stand there as a silhouette: '
+                                f'drawObj(ctx, "{told["name"]}", ..., {{ sil: true }}); another picture may take its place)' if told['kind'] == 'obj' else ''))
                     break
     if len(shots) >= 5 and all(hosted.get(i, 0) >= 0.5 for i in range(len(shots))):
         errs.append('shots.js: the host is in every shot; give at least one explanation shot to the object or the diagram alone (no figure)')
@@ -462,7 +493,7 @@ def examine(kit, reel, shots_src, objects_text, objects_src, narr, chrome=''):
     sfx, dropped = clean_sfx(rep.get('sfx'), float(narr['duration']))
     if dropped:
         print('    sound cues left out: ' + ', '.join(dropped[:8]))
-    _, answer = answer_words(narr) if not errs else (set(), None)
+    answer = answer_words(narr)[1] if not errs else None
     cues = {'total': float(narr['duration']), 'shots': [{k: s[k] for k in ('start', 'end', 'tr')} for s in rep.get('shots') or []], 'sfx': sfx, 'answer': answer,
             'undrawn': rep.get('undrawn') or []}
     return objs, cues, errs, layout

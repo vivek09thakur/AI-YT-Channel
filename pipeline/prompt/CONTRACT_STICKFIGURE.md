@@ -20,7 +20,7 @@ Return exactly three blocks, nothing else (no prose before or after):
 === FILE: shots.js ===
 ...complete file...
 === FILE: objects.json ===
-[ { "name": "koala", "draw": "a grey koala hugging a brown branch: round body, two big fluffy ears, a large black oval nose, small black eyes" }, ... ]
+[ { "name": "koala", "draw": "a grey koala hugging a brown branch: round body, two big fluffy ears, a large black oval nose, small black eyes", "answer": true }, ... ]
 ```
 
 `meta.json`: `title` short English title (max 60 chars, phrased as the hook question), `description` 1-2 sentences for
@@ -42,6 +42,10 @@ here, and an illustrator draws each one as a flat cartoon picture. You place it 
   400-520 when it shares the shot with the host, 520-700 when it has the shot to itself. Every object must be shown at
   least once at `w` 400 or more (checked); smaller extra copies (a row of them, a rain of them) are fine.
 - Every listed object is shown in at least one shot, and every `drawObj` name is listed here (checked).
+- **`"answer": true` on every object that would tell the answer to someone who only sees it**: the thing itself (the
+  Taj Mahal, the theremin, the koala), and what stands for it (the flag or the map of the country, the portrait of
+  the person). Such an object may be on screen before the answer line **only as a silhouette** (`sil: true`); this is
+  checked, also for an object you did not mark. Leave it out for everything else.
 
 ## shots.js (structure)
 

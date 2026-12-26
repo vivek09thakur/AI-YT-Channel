@@ -148,6 +148,25 @@ class Report(unittest.TestCase):
         self.assertTrue(any('already shows "venus"' in e for e in errs), errs)
         self.assertEqual(faults(swap(1, [BG, dict(obj('venus'), hidden=True), host()])), ([], []))   # as a silhouette it tells nothing
 
+    def test_the_answers_picture_is_known_without_its_name(self):
+        # "which country ...?" / the Swiss flag: no word of it is a word of the answer. The writer marks it, ...
+        marked = [dict(OBJS[0]), dict(OBJS[1], answer=True)]
+        early = swap(1, [BG, obj('clock'), host()])
+        errs, _ = f.check_report(report(early), NARR, marked)
+        self.assertTrue(any('shot 2 is asked before the answer and already shows "clock"' in e and 'sil: true' in e for e in errs), errs)
+        self.assertEqual(faults(early)[0], [])                                   # unmarked and beside the point: fine
+        # ... and when it does not, the one thing the answer shot shows is taken for it, unless the questions named it
+        alone = swap(2, [BG, txt('VENUS!'), obj('clock'), host()])
+        self.assertEqual(faults(alone)[0], [])                                   # shown at the answer only
+        both = [s if k != 1 else [BG, obj('clock'), host()] for k, s in enumerate(alone)]
+        errs, _ = faults(both)
+        self.assertTrue(any('already shows "clock"' in e for e in errs), errs)
+        self.assertEqual(faults(GOOD)[0], [])                                    # the planet is what the question asks about
+
+    def test_words_of_one_family(self):
+        self.assertTrue(f.akin('india', 'indian') and f.akin('japan', 'japanese') and f.akin('horse', 'horses'))
+        self.assertFalse(f.akin('sun', 'sunday') or f.akin('cloud', 'clock'))
+
     def test_objects_are_listed_shown_and_shown_large(self):
         errs, _ = faults(swap(3, [BG, obj('clock', 540, 700, 200)]))
         self.assertTrue(any('"clock" is never shown wider than 200 px' in e for e in errs), errs)

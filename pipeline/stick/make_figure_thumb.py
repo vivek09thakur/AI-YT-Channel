@@ -94,7 +94,8 @@ def main():
             intro, later, behind, first = shown(rep, answer)
             said = {str(o.get('name')): str(o.get('draw', '')) for o in declared if isinstance(o, dict)}
             drawn = set(rep.get('objects') or []) - set(rep.get('undrawn') or [])
-            obj = next((n for n in intro + later if n in drawn and not MT.tells(n + ' ' + said.get(n, ''), avoid)), '')
+            marked = {str(o.get('name')) for o in declared if isinstance(o, dict) and o.get('answer')}   # the writer's own word that it tells the answer
+            obj = next((n for n in intro + later if n in drawn and n not in marked and not MT.tells(n + ' ' + said.get(n, ''), avoid)), '')
             bg = behind.get(obj) or first
         except Exception as e:   # no object and no backdrop is a poster with a question mark on a card, not a failure
             print(f'thumbnail: what the reel shows could not be read ({type(e).__name__}: {str(e)[:200]})', flush=True)
