@@ -119,15 +119,17 @@ function renderAt(t) {
 // three times with hard pixels. Enlarging it here and sending 1080 x 1920 cost four times the work for the same picture.
 // So the words are pixel letters too: the bitmap font at 3x (2x for a long phrase), the word being spoken in yellow.
 const out = document.createElement('canvas'); out.width = RW; out.height = RH;
-const g2 = out.getContext('2d', { willReadFrequently: true }), CAP_Y = 436, LINES = new Map();   // kept in memory: it is read out in every frame
+const g2 = out.getContext('2d', { willReadFrequently: true }), CAP_Y = 432, LINES = new Map();   // kept in memory: it is read out in every frame
 const plain = (w) => w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '-').toUpperCase();
 function line(c, now) {
   const key = c.s + '|' + now; let cv = LINES.get(key); if (cv) return cv;
-  const ws = c.words.map(w => plain(w.w)), n = ws.join(' ').length, s = n * 18 - 3 <= RW - 20 ? 3 : 2, pad = 2;
-  cv = document.createElement('canvas'); cv.width = n * 6 * s - s + 2 * pad; cv.height = 7 * s + 2 * pad + 1;
+  const ws = c.words.map(w => plain(w.w)), n = ws.join(' ').length, s = n * 18 - 3 <= RW - 26 ? 3 : 2, pad = 5;
+  cv = document.createElement('canvas'); cv.width = n * 6 * s - s + 1 + 2 * pad; cv.height = 7 * s + 2 * pad;
   const g = cv.getContext('2d');
-  for (const [dx, dy] of [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1], [-1, 2], [0, 2], [1, 2]]) bitText(g, ws.join(' '), pad + dx, pad + dy, s, '#000');
-  let x = pad; ws.forEach((w, i) => { bitText(g, w, x, pad, s, i === now ? '#fff21a' : '#ffffff'); x += (w.length + 1) * 6 * s; });
+  g.fillStyle = 'rgba(8,6,18,.62)'; g.fillRect(1, 0, cv.width - 2, cv.height); g.fillRect(0, 1, cv.width, cv.height - 2);   // a dark plate, as under the text of a game: the words read on any floor
+  const put = (text, x, c) => { bitText(g, text, x, pad, s, c); bitText(g, text, x + 1, pad, s, c); };                     // each letter twice, a pixel apart: bold
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [1, 1]]) { bitText(g, ws.join(' '), pad + dx, pad + dy, s, '#000'); bitText(g, ws.join(' '), pad + dx + 1, pad + dy, s, '#000'); }
+  let x = pad; ws.forEach((w, i) => { put(w, x, i === now ? '#fff21a' : '#ffffff'); x += (w.length + 1) * 6 * s; });
   LINES.set(key, cv); return cv;
 }
 function captions(t) {

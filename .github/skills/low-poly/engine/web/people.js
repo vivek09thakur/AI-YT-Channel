@@ -23,7 +23,7 @@ export const eyesTex = (kind, c, brow) => cached(`e${kind}${c}${brow}`, () => te
     else if (kind === 'glow') px(g, x, 3, ec, 4, 2);
     else if (kind === 'closed') px(g, x, 4, ink, 4, 1);
   }
-  if (kind === 'one') { px(g, 5, 1, W, 6, 6); px(g, 6, 2, ec, 4, 4); px(g, 7, 3, ink, 2, 2); }
+  if (kind === 'one') { px(g, 5, 1, W, 6, 6); px(g, 6, 0, W, 4, 8); px(g, 4, 2, W, 8, 4); px(g, 6, 2, ec, 4, 4); px(g, 7, 3, ink, 2, 2); }   // a round white eye
   if (brow === 'angry') { px(g, 2, 0, ink, 3, 1); px(g, 4, 1, ink, 3, 1); px(g, 11, 0, ink, 3, 1); px(g, 9, 1, ink, 3, 1); }
   if (brow === 'sad') { px(g, 2, 1, ink, 3, 1); px(g, 4, 0, ink, 3, 1); px(g, 11, 1, ink, 3, 1); px(g, 9, 0, ink, 3, 1); }
 }, false));

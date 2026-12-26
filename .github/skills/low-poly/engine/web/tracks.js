@@ -65,7 +65,11 @@ const V = {
   jump(sc, A, b) { const h = .45 + .3 * A.H; ov(A, b.t, .62, (S, k) => { S.y += Math.sin(Math.PI * k) * h; S.sy *= 1 + .14 * Math.sin(Math.PI * k); }); },
   cheer(sc, A, b) { ov(A, b.t, 1.5, (S, k, lt) => { S.mood = 'happy'; S.aL = S.aR = ramp(lt, 1.5); S.y += Math.abs(Math.sin(k * Math.PI * 3)) * .26 * A.base; }); },
   spin(sc, A, b) { ov(A, b.t, .8, (S, k) => { S.ry += Math.PI * 2 * ease(k); }); },
-  turn(sc, A, b, T) { const x = at(A.tr.x, b.t); key(A.tr.ry, b.t, .3, T ? Math.sign(at(T.tr.x, b.t) - x || 1) * 1.2 : (x >= 0 ? 1 : -1) * 1.3); },
+  // to someone: turns to face them and stays so; to nobody: turns round on the spot and comes back to the viewer
+  turn(sc, A, b, T) {
+    if (T) key(A.tr.ry, b.t, .3, Math.sign(at(T.tr.x, b.t) - at(A.tr.x, b.t) || 1) * 1.2);
+    else { const s = at(A.tr.x, b.t) >= 0 ? 1 : -1; ov(A, b.t, 1.6, (S, k, lt) => { S.ry += s * 1.5 * ramp(lt, 1.6, .3); }); }
+  },
   look(sc, A, b, T) { const dir = T ? Math.sign(at(T.tr.x, b.t) - at(A.tr.x, b.t) || 1) : 0; ov(A, b.t, 1.6, (S, k, lt) => { const w = ramp(lt, 1.6, .2); if (dir) S.hy = dir * .7 * w; else S.hx = -.4 * w; }); },
   nod(sc, A, b) { ov(A, b.t, .8, (S, k) => { S.hx = Math.sin(k * Math.PI * 4) * .28; }); },
   no(sc, A, b) { ov(A, b.t, .9, (S, k) => { S.hy = Math.sin(k * Math.PI * 4) * .45; }); },
