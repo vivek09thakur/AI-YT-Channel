@@ -32,7 +32,7 @@ const behind = (children: React.ReactNode): string => {
   const named = bg && (bg.props.sky ?? bg.props.color ?? bg.props.wall);
   return typeof named === 'string' ? named : bg && bg.type === Space ? C.night : C.paper;
 };
-const isDark = (hex: string) => {
+export const isDark = (hex: string) => {
   const m = /^#([0-9a-f]{6})/i.exec(hex);
   if (!m) return false;
   const n = parseInt(m[1], 16);

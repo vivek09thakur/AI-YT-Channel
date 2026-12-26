@@ -190,6 +190,24 @@ class ReelCover(unittest.TestCase):
         by_hand = {'lines': [{'text': 'A fact.', 't0': 0, 't1': 2, 'para': True}]}
         self.assertEqual(stick.answer_words(g, by_hand), set(), 'not in the picker\'s shape: nothing is known to be the answer')
 
+    def test_what_answers_the_reels_question_is_kept_off_even_when_the_intro_said_it(self):
+        meta = {'title': 'Which animal sleeps standing up?', 'fact': 'Horses sleep standing up thanks to a stay apparatus in their legs.'}
+        self.assertEqual(stick.fact_words(g, meta), {'horse', 'thank', 'stay', 'apparatu', 'leg'})
+        self.assertEqual(stick.fact_words(g, {'title': 'Which food never goes bad?'}), set(), 'a reel without a fact line')
+
+    def test_the_cover_stands_on_the_reels_own_background(self):
+        obj = lambda name: f'<Obj name="{name}" x={{385}} y={{400}} />'
+        src = scenes((0.0, '<Spot color={C.yellow} y={420} /><Ground color={C.orange} />' + obj('clock')),
+                     (8.8, '<Sky f={f} sky={C.sky} ground={C.blue} clouds={false} sun />' + obj('globe')),
+                     (11.7, '<Space f={f} />'))
+        self.assertEqual(stick.backdrop(g, src, 'globe'),
+                         {'kind': 'Sky', 'colors': {'sky': 'sky', 'ground': 'blue'}, 'flags': {'clouds': False, 'sun': True}, 'floor': False})
+        # no object on the cover: the first scene; a colour worked out while the reel runs is left to the kit's default
+        self.assertEqual(stick.backdrop(g, src, ''), {'kind': 'Spot', 'colors': {'color': 'yellow'}, 'flags': {}, 'floor': True, 'ground': 'orange'})
+        moving = scenes((0.0, '<Flat color={t > 2 ? C.red : C.blue} dots={false} /><Ground />'))
+        self.assertEqual(stick.backdrop(g, moving), {'kind': 'Flat', 'colors': {}, 'flags': {'dots': False}, 'floor': True})
+        self.assertIsNone(stick.backdrop(g, scenes((0.0, '<rect width={540} height={960} fill="#123456" />'))), 'the spotlight then')
+
     def test_the_object_on_the_cover_does_not_show_the_answer(self):
         obj = lambda name: f'<Obj name="{name}" x={{385}} y={{400}} />'
         drawn = {'france-map', 'globe', 'clock'}

@@ -11,11 +11,14 @@ Thumb composition (template/src/Thumb.tsx) as one still instead:
               26 Dec 2026, read like that and did not say what was being asked). The reel's own title is that question
               and goes on the cover as it is when it is one (starts with a question word, ends with "?", 3 to 8 words,
               at most 44 characters); a longer one is said shorter by an LLM under the same rules
-              (thumbnail.catchy_title). Never a word that gives the answer away: the distinctive words of the answer
-              line that the two intro questions do not say.
+              (thumbnail.catchy_title). Never a word that gives the answer away: the words of the answer line that
+              the two intro questions do not say, and the words of the reel's `fact` that its question does not say.
   the object  one of the reel's own drawn objects next to the host: the first one an intro scene shows, else the first
               one of the reel whose name and description do not use those words; none left, a big question mark.
-  the look    colours and the host's pose change from reel to reel (the run number), so a page's covers differ.
+  the scene   the reel's own background: that of the scene which shows the object (a night sky, a sky with clouds, a
+              stage, a room, with its colours and its ground), else that of the first scene. The first covers all
+              stood on one spotlight and only changed colour; now they differ the way the reels do.
+  the host    its pose changes from reel to reel (the run number).
 
 Never leaves the reel without a thumbnail: when the still cannot be rendered, the title poster is made from the frame
 finalize_reel.py wrote (thumbnail.ensure). Exit 1 only when there is neither.
@@ -30,6 +33,10 @@ sys.path.insert(0, str(HERE.parent))
 import thumbnail as TH   # noqa: E402
 
 TITLE_BOX = (476, 272)   # the title's band in Thumb.tsx (TITLE.w, TITLE.h), for the line breaks
+# the kit's backgrounds (kit.tsx) and what of each the cover takes over: its colours and its switches
+BACKDROPS = {'Flat': (('color',), ('dots',)), 'Spot': (('color', 'spot'), ()), 'Sky': (('sky', 'ground'), ('clouds', 'sun')),
+             'Space': (('color',), ()), 'Room': (('wall', 'floor'), ('window',)), 'Stage3': (('color',), ())}
+HEX = r'#[0-9a-fA-F]{3,8}'
 FRAME = 12               # of the 30 frames of the Thumb composition: past the Stage's fade-in on a cut
 NPX = 'npx.cmd' if os.name == 'nt' else 'npx'
 
@@ -73,6 +80,15 @@ def answer_words(G, narr):
     return {TH._stem(w) for w in told if w not in G.STOP and len(w) > 2} - known - {''}
 
 
+def fact_words(G, meta):
+    """Stems of the words the reel's `fact` says and its question does not (meta.json: fact against title, question and
+    topic). The cover carries that question, so these are what answers it, whatever the narration's intro let slip:
+    a reel titled "Which animal sleeps standing up?" that says "horses" in its first line still keeps the horse off
+    its cover."""
+    asked = {TH._stem(w) for k in ('title', 'question', 'topic') for w in G.words(str(meta.get(k) or ''))}
+    return {TH._stem(w) for w in G.words(str(meta.get('fact') or '')) if w not in G.STOP and len(w) > 2} - asked - {''}
+
+
 def tells(text, avoid):
     return bool({TH._stem(w) for w in re.split(r'[^A-Za-z0-9]+', str(text)) if w} & set(avoid))
 
@@ -109,6 +125,47 @@ def own_question(meta, avoid):
         if not TH.title_problems(q, avoid, 'fact'):
             return q, True
     return (asked[0] if asked else 'Did You Know?'), False
+
+
+def colour_of(attrs, name):
+    """A colour prop the way the cover takes it: a key of the kit's palette (color={C.navy} -> 'navy') or a hex colour.
+    None when the prop is not there or is worked out while the reel runs."""
+    m = re.search(r'(?<![\w.])' + name + r'=(?:\{\s*C\.(\w+)\s*\}|\{\s*[\'"](' + HEX + r')[\'"]\s*\}|[\'"](' + HEX + r')[\'"])', attrs)
+    return next((g for g in m.groups() if g), None) if m else None
+
+
+def switch_of(attrs, name):
+    """A switch such as `sun`, `sun={true}` or `clouds={false}`: True / False, None when it is not written that way."""
+    m = re.search(r'(?<![\w.=])' + name + r'(?:=\{\s*(true|false)\s*\})?(?=\s|/|$)', attrs)
+    return None if not m else m.group(1) != 'false'
+
+
+def backdrop(G, scenes_src, obj=''):
+    """The background the cover stands on, as Thumb.tsx takes it: {kind, colors, flags, floor, ground}; None when no
+    scene has a kit background. The scene that shows `obj` comes first, then the scenes in order."""
+    clean = G.code_only(scenes_src)
+    bodies = []
+    for _s, _e, c in G.SCENE_RE.findall(G.block(clean, 'SCENES')):
+        comp = G.scene_body(clean, c)
+        if comp:
+            bodies.append(comp.group(1))
+    shows = [b for b in bodies if obj and any(obj in m.groups() for m in G.OBJ_USE_RE.finditer(b))]
+    for body in shows + bodies:
+        found = next(iter(G.tags(body, tuple(BACKDROPS))), None)
+        if not found:
+            continue
+        _at, kind, attrs = found
+        colours, switches = BACKDROPS[kind]
+        scene = dict(kind=kind, colors={n: v for n in colours for v in [colour_of(attrs, n)] if v},
+                     flags={n: v for n in switches for v in [switch_of(attrs, n)] if v is not None}, floor=False)
+        ground = next(iter(G.tags(body, ('Ground',))), None)
+        if ground:
+            scene['floor'] = True
+            tint = colour_of(ground[2], 'color')
+            if tint:
+                scene['ground'] = tint
+        return scene
+    return None
 
 
 def title_lines(title, max_lines=3):
@@ -158,7 +215,7 @@ def main():
             return default
     meta, narr, declared = load('meta.json', {}), load('narration.json', {}), load('objects.json', [])
     G = kit_tools()
-    avoid = answer_words(G, narr) if G and narr.get('lines') else set()
+    avoid = (answer_words(G, narr) if narr.get('lines') else set()) | fact_words(G, meta) if G else set()
     plain, fits = own_question(meta, avoid)
     if a.title:
         title, by = TH.clean_title(a.title), 'given'
@@ -171,7 +228,7 @@ def main():
             else ' '.join(str(L.get('text', '')) for L in narr.get('lines', []))
         title, by = TH.catchy_title(plain, script, 'fact', avoid=avoid, provider=a.provider, model=a.model)
     try:
-        obj = ''
+        obj, scene = '', None
         if G:
             try:
                 scenes = (project / 'src' / 'scenes.tsx').read_text(encoding='utf-8')
@@ -179,14 +236,19 @@ def main():
                 obj = poster_object(G, scenes, narr, declared if isinstance(declared, list) else [], drawn, avoid)
             except Exception as e:   # no object is a poster with a question mark, not a failure
                 print(f'thumbnail: no object for the poster ({type(e).__name__}: {e})', flush=True)
+            try:
+                scene = backdrop(G, (project / 'src' / 'scenes.tsx').read_text(encoding='utf-8'), obj)
+            except Exception as e:   # no backdrop is the kit's spotlight, not a failure
+                print(f'thumbnail: the reel\'s background could not be read ({type(e).__name__}: {e})', flush=True)
         seed = a.seed if a.seed is not None else int(os.environ.get('GITHUB_RUN_NUMBER') or zlib.crc32(fact.name.encode()))
         lines, mark = title_lines(title)
-        png = render(project, dict(lines=lines, mark=mark, obj=obj, seed=seed), (project / 'out' / 'thumb.png').resolve(), a.chrome)
+        png = render(project, dict(lines=lines, mark=mark, obj=obj, seed=seed, scene=scene), (project / 'out' / 'thumb.png').resolve(), a.chrome)
         img = Image.open(png).convert('RGB')
         if img.size != (1080, 1920):
             raise RuntimeError(f'the still is {img.size[0]}x{img.size[1]}, not 1080x1920')
         TH.save_poster(img, a.out, title, f'stickman, title by {by}')
-        print(f'thumbnail: {" / ".join(lines)} | object {obj or "none (question mark)"} | look {seed % 6} | '
+        look = f'{scene["kind"]} {" ".join(scene["colors"].values())}'.strip() if scene else f'the kit\'s spotlight, look {seed % 6}'
+        print(f'thumbnail: {" / ".join(lines)} | object {obj or "none (question mark)"} | backdrop {look} | '
               f'answer words kept off it: {", ".join(sorted(avoid)) or "none"} | {time.time() - t0:.0f}s', flush=True)
     except Exception as e:
         print(f'::warning title=Thumbnail::the poster could not be rendered ({type(e).__name__}: {str(e)[:300]}); '

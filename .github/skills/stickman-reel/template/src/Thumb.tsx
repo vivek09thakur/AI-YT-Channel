@@ -1,8 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AbsoluteFill, continueRender, delayRender } from 'remotion';
 import { C } from './theme';
-import { Stage, useFonts } from './chrome';
-import { Spot, GROUND, O } from './kit';
+import { Stage, isDark, useFonts } from './chrome';
+import { Flat, Spot, Sky, Space, Room, Stage3, Ground, GROUND, O } from './kit';
 import { Stick, Pose, Face } from './figures';
 import { Obj, QMark, Star } from './props';
 
@@ -15,14 +15,29 @@ import { Obj, QMark, Star } from './props';
  object that can be shown without giving the answer away). Everything that has to
  be read stays between 15 % and 85 % of the height: Instagram's profile grid shows only the middle of a cover.
 
+ The backdrop is the reel's own: the background of the scene that shows that object (a night sky for a planet, a
+ sky with clouds, a stage, a room), so the covers of a page differ the way the reels do. The first covers all stood
+ on the same spotlight and only changed colour. That spotlight is still what a cover gets when the scene's
+ background cannot be read.
+
  Rendered as a still by pipeline/stick/make_thumb.py, which passes the props:
    npx remotion still src/index.ts Thumb thumb.png --frame 12 --props=thumb-props.json
 */
+/** A scene background as scenes.tsx wrote it: the kit component, its colours (a key of the palette C, or a hex
+ colour), its switches (clouds, sun, dots, window), and the <Ground> next to it when the scene has one. */
+export type Backdrop = {
+  kind: 'Flat' | 'Spot' | 'Sky' | 'Space' | 'Room' | 'Stage3';
+  colors: Record<string, string>;
+  flags: Record<string, boolean>;
+  floor: boolean;
+  ground?: string;
+};
 export type ThumbProps = {
   lines: string[];   // the title, already broken into lines
   mark: number;      // which word of it (counted across the lines) is written in red; -1 = none
   obj: string;       // the drawn object (objects.ts) shown next to the host; '' = a big question mark
-  seed: number;      // picks the colours and the host's pose, so the posters of a page are not all alike
+  seed: number;      // picks the host's pose (and the colours of the spotlight when there is no backdrop)
+  scene?: Backdrop | null;
 };
 
 const LOOKS: { bg: string; floor: string; q: string }[] = [
@@ -39,10 +54,29 @@ const HOSTS: { pose: Pose; face: Face }[] = [
   { pose: 'explain', face: 'surprised' },
 ];
 const DROP = 190;                                  // the poster's ground line lies this far under the reel's (y = 810)
+const GROW = (GROUND + DROP) / GROUND;             // a kit background drawn this much larger has its ground line there
+const BASE_OF: Record<Backdrop['kind'], string> = { Flat: C.paper, Spot: C.yellow, Sky: C.sky, Space: C.night, Room: C.cream, Stage3: C.purple };
+const PALE = [C.yellow, C.cream, C.paper, C.lime, C.orange, C.white];   // a yellow question mark would be lost on these
+const colour = (v?: string) => (v === undefined ? undefined : v.startsWith('#') ? v : (C as Record<string, string>)[v]);
+
+/** The reel's own background, by the kit's own components. A prop the scene left out is left out here too. */
+const Scenery: React.FC<{ scene: Backdrop }> = ({ scene }) => {
+  const c = (k: string) => colour(scene.colors[k]);
+  const on = (k: string) => scene.flags[k];
+  const floor = scene.floor ? <Ground color={colour(scene.ground)} /> : null;
+  switch (scene.kind) {
+    case 'Sky': return <Sky f={0} sky={c('sky')} ground={c('ground')} clouds={on('clouds')} sun={on('sun')} />;
+    case 'Space': return <><Space f={0} color={c('color')} />{floor}</>;
+    case 'Room': return <Room wall={c('wall')} floor={c('floor')} window={on('window')} />;
+    case 'Stage3': return <Stage3 color={c('color')} />;
+    case 'Flat': return <><Flat color={c('color')} dots={on('dots')} />{floor}</>;
+    default: return <><Spot color={c('color')} spot={c('spot')} />{floor}</>;
+  }
+};
 const TITLE = { top: 148, w: 476, h: 272, cap: 0.92 };   // where the title stands (design px) and its largest scale
 const BASE = 100;                                  // font size the title is laid out in before it is scaled to fit
 
-export const Thumb: React.FC<ThumbProps> = ({ lines, mark, obj, seed }) => {
+export const Thumb: React.FC<ThumbProps> = ({ lines, mark, obj, seed, scene }) => {
   const ready = useFonts();
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0);
@@ -56,18 +90,25 @@ export const Thumb: React.FC<ThumbProps> = ({ lines, mark, obj, seed }) => {
 
   const look = LOOKS[Math.abs(Math.round(seed)) % LOOKS.length];
   const host = HOSTS[Math.abs(Math.round(seed)) % HOSTS.length];
+  const base = scene ? colour(scene.colors.sky ?? scene.colors.color ?? scene.colors.wall) ?? BASE_OF[scene.kind] : look.bg;
+  const q = scene ? (PALE.includes(base) ? C.pink : C.yellow) : look.q;
   let n = 0;
   const rows = lines.map((line) => line.split(' ').filter(Boolean).map((w) => ({ w, red: n++ === mark })));
   return (
-    <AbsoluteFill style={{ background: look.bg }}>
-      <Stage dur={30} push={0}>
-        <Spot color={look.bg} y={560} />
+    <AbsoluteFill style={{ background: base }}>
+      {/* the figures are drawn in white on a dark backdrop; Stage cannot read that off a backdrop inside a group */}
+      <Stage dur={30} push={0} dark={isDark(base)}>
+        {scene
+          ? <g transform={`translate(270,0) scale(${GROW}) translate(-270,0)`}><Scenery scene={scene} /></g>
+          : <>
+            <Spot color={look.bg} y={560} />
+            <rect y={GROUND + DROP} width={540} height={960 - GROUND - DROP} fill={look.floor} />
+            <line x1={0} y1={GROUND + DROP} x2={540} y2={GROUND + DROP} stroke={O} strokeWidth={5} />
+          </>}
         <g transform={`translate(0,${DROP})`}>
-          <rect y={GROUND} width={540} height={960 - GROUND} fill={look.floor} />
-          <line x1={0} y1={GROUND} x2={540} y2={GROUND} stroke={O} strokeWidth={5} />
           {obj
-            ? <><Obj name={obj} x={382} y={436} w={286} loop="none" /><QMark x={492} y={282} size={104} color={look.q} bounce={false} /></>
-            : <QMark x={380} y={420} size={340} color={look.q} bounce={false} />}
+            ? <><Obj name={obj} x={382} y={436} w={286} loop="none" /><QMark x={492} y={282} size={104} color={q} bounce={false} /></>
+            : <QMark x={380} y={420} size={340} color={q} bounce={false} />}
           <Star x={292} y={300} s={0.8} color={C.white} twinkle={false} />
           <Star x={38} y={262} s={0.6} color={C.white} twinkle={false} />
           <Stick x={140} y={GROUND} s={1.25} pose={host.pose} face={host.face} still />
