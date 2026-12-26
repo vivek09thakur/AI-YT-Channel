@@ -32,7 +32,11 @@ function spot(sc, A, b) {
   const T = sc.actors[b.to];
   if (T && T !== A) { const tx = at(T.tr.x, b.t), s = at(A.tr.x, b.t) <= tx ? -1 : 1; return [tx + s * ((A.W + T.W) * .45 + .2), at(T.tr.z, b.t) + .05]; }
   const m = MARKS[b.to];
-  return m ? [m[0] * sc.K, m[1]] : null;
+  if (!m) return null;
+  // a mark where someone already stands: stop beside them, not inside them
+  const x = m[0] * sc.K, O = sc.order.find(O => O !== A && O.rig.float !== 2 && !O.hold.length && at(O.tr.vis, b.t) > .5
+    && Math.hypot(at(O.tr.x, b.t) - x, at(O.tr.z, b.t) - m[1]) < (A.W + O.W) * .4);
+  return O ? [at(O.tr.x, b.t) + (at(A.tr.x, b.t) <= at(O.tr.x, b.t) ? -1 : 1) * ((A.W + O.W) * .45 + .2), m[1] + .05] : [x, m[1]];
 }
 function move(sc, A, t, x, z, speed, o = {}) {
   const x0 = at(A.tr.x, t), z0 = at(A.tr.z, t), d = o.d || clamp(Math.hypot(x - x0, z - z0) / speed, .4, 2.6), fly = o.fly || at(A.tr.hov, t) > .3;

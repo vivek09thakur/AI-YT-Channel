@@ -50,7 +50,9 @@ function build(d, n) {
   }
   sc.K = Math.min(K, 3.5);
   for (const A of sc.order) {
-    const m = MARKS[A.mark], sky = A.rig.float === 2, x = m[0] * sc.K, z = m[1] - (sky ? 2 : 0);
+    // a thing put in front of someone who stands in the middle goes a step to the side: it must not hide them
+    const blocks = A.mark === 'front' && A.rig.kind === 'prop' && sc.order.some(B => B !== A && (B.mark === 'center' || B.mark === 'back'));
+    const m = MARKS[A.mark], sky = A.rig.float === 2, x = blocks ? (A.n % 2 ? .85 : -.85) * sc.K : m[0] * sc.K, z = m[1] - (sky ? 2 : 0);
     A.hover = sky ? 2.6 + (A.n % 2) * .5 : A.mark === 'air' ? 1.5 : A.rig.float ? (A.rig.kind === 'prop' ? Math.max(.4, 1.15 - A.H / 2) : .45) : 0;
     A.home = { x, z };
     A.tr = { x: tk(x), z: tk(z), ry: tk(A.rig.kind === 'prop' ? 0 : facing(x)), s: tk(A.base), sy: tk(1), sw: tk(1), vis: tk(1), rz: tk(0), hov: tk(A.hover) };
