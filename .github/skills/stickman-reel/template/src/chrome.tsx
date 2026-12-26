@@ -12,13 +12,18 @@ const FONTS: [string, string, string][] = [
   ['Baloo', '800', 'baloo-2-latin-800-normal.woff2'],
   ['Hand', '400', 'patrick-hand-latin-400-normal.woff2'],
 ];
+/** Loads the kit's fonts and holds the render until they are there. Returns true once they are (or cannot be had):
+ what measures its own text (Thumb.tsx) waits for that. */
 export const useFonts = () => {
   const [h] = useState(() => delayRender('fonts'));
+  const [ready, setReady] = useState(false);
   useEffect(() => {
+    const done = () => { setReady(true); continueRender(h); };
     Promise.all(FONTS.map(([f, w, u]) => new FontFace(f, `url(${staticFile('fonts/' + u)})`, { weight: w }).load().then((ff) => document.fonts.add(ff))))
-      .then(() => continueRender(h))
-      .catch(() => continueRender(h));
+      .then(done)
+      .catch(done);
   }, [h]);
+  return ready;
 };
 
 /** the colour behind the figures: the one the scene's first child (its background) is given, or that background's default */

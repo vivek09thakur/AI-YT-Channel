@@ -382,7 +382,7 @@ jobs:
 
   render:
     name: Render 9:16 reel
-    needs: author
+    needs: [precheck, author]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -401,7 +401,7 @@ jobs:
       - name: Install tools
         timeout-minutes: 10
         run: |
-          pip install -q numpy
+          pip install -q -r pipeline/stick/requirements.txt
           mkdir -p "$PROJECT" && rsync -a --exclude node_modules --exclude out --exclude public "$KIT/template/" "$PROJECT/"
           cd "$PROJECT" && npm ci --silent
       - name: Place fact files
@@ -424,6 +424,29 @@ jobs:
       - name: Finalize (h264 + loudnorm + thumbnail)
         run: |
           python pipeline/stick/finalize_reel.py --in "$PROJECT/out/reel.mp4" --out final/reel.mp4 --thumb final/thumb.jpg --total "${{ needs.author.outputs.total }}"
+      # The Thumbnail stage. The frame finalize_reel.py took above is the answer scene: as a cover it told the fact
+      # before anyone had tapped. The poster is rendered for the purpose instead (the kit's Thumb composition): the
+      # host wondering, one of the reel's objects that does not show the answer, and a 2 to 5 word title an LLM writes
+      # without the answer's words. It never stops a reel: when it fails, `ensure` puts the title across that frame,
+      # blurred.
+      - name: Thumbnail (designed poster with a catchy title)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          slug="${{ needs.author.outputs.slug }}"
+          python pipeline/stick/make_thumb.py --project "$PROJECT" --fact "bundle/$KIT/facts/$slug" --script bundle/work/script.txt \
+            --video final/reel.mp4 --out final/thumb.jpg --chrome "$(which google-chrome)" --provider "${{ needs.precheck.outputs.provider }}" \
+            || echo "::warning title=Thumbnail::the poster maker stopped; the thumbnail is checked below"
+          python pipeline/thumbnail.py ensure --thumb final/thumb.jpg --meta "bundle/$KIT/facts/$slug/meta.json" --video final/reel.mp4
+        env:
+          LLM_TIMEOUT: '60'
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          META_AI_API: ${{ secrets.META_AI_API }}
       - uses: actions/upload-artifact@v4
         with:
           name: fact-video

@@ -401,7 +401,7 @@ jobs:
 
   render:
     name: Render shorts
-    needs: author
+    needs: [precheck, author]
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -415,7 +415,7 @@ jobs:
       - name: Install tools
         timeout-minutes: 10
         run: |
-          pip install -q -r pipeline/folk/requirements.txt
+          pip install -q -r pipeline/folk/requirements.txt -r pipeline/requirements.txt
           nproc
       - name: Place story files
         run: |
@@ -431,6 +431,29 @@ jobs:
           ffprobe -v error -show_entries format=duration -show_entries stream=codec_type,width,height -of default=nw=1 out/shorts.mp4
         env:
           FOLK_SS: '2'
+      # The Thumbnail stage. The poster is drawn for the purpose, not cut out of the video: the story's hero close up
+      # (the engine draws that picture again, without the spoken words) under a 2 to 5 word title an LLM writes about
+      # this story. It never stops a video: when it fails, the frame the render wrote above goes out, and `ensure`
+      # puts the title across that.
+      - name: Thumbnail (designed poster with a catchy title)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          slug="${{ needs.author.outputs.slug }}"
+          python pipeline/folk/make_thumb.py --story "$KIT/stories/$slug" --kit "$KIT" --script bundle/work/script.txt \
+            --video out/shorts.mp4 --out out/thumb.jpg --provider "${{ needs.precheck.outputs.provider }}" \
+            || echo "::warning title=Thumbnail::the poster maker stopped; the thumbnail is checked below"
+          python pipeline/thumbnail.py ensure --thumb out/thumb.jpg --meta "$KIT/stories/$slug/meta.json" --video out/shorts.mp4
+        env:
+          FOLK_SS: '2'
+          LLM_TIMEOUT: '60'
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          META_AI_API: ${{ secrets.META_AI_API }}
       - uses: actions/upload-artifact@v4
         with:
           name: video-shorts

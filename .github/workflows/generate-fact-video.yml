@@ -298,6 +298,15 @@ jobs:
           ls -la work
           ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/final.mp4
 
+      # The Thumbnail stage. make_video.py composes the poster itself, because only it has what the poster is made of:
+      # the hook drawing in the browser, under the catchy question the script writer made the video's title. This step
+      # sees to it that the video leaves with one: when that poster could not be made and a bare frame was written
+      # instead, the title is put across the frame. It never stops a video.
+      - name: Thumbnail (designed poster with a catchy title)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python pipeline/thumbnail.py ensure --thumb work/thumb.jpg --meta work/meta.json --video work/final.mp4
+
       - name: Stop the endpoint
         if: always()
         run: |

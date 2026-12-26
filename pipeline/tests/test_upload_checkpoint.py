@@ -1,6 +1,8 @@
 """A finished upload leaves its out file (yt.json / ig.json) whatever fails after it. upload-video.yml runs
 pipeline/notebooklm/upload_youtube.py / upload_instagram.py up to 3 times and reads the file as "done, do not repeat",
-so an upload that ends non-zero without it is made a second time. No network: the Google client and urlopen are mocked.
+so an upload that ends non-zero without it is made a second time. Also: the thumbnail of a Short is set a second time
+once YouTube has processed the video (the first one "might not be applied"). No network: the Google client and urlopen
+are mocked.
 
     .venv\\Scripts\\python -m unittest pipeline.tests.test_upload_checkpoint -v     (from the repository root)
 """
@@ -55,17 +57,23 @@ class YouTube(Folder):
         self.chunk = yt.videos.return_value.insert.return_value.next_chunk
         self.thumbnail = yt.thumbnails.return_value.set.return_value.execute
         self.comment = yt.commentThreads.return_value.insert.return_value.execute
+        self.processing = yt.videos.return_value.list.return_value.execute
         self.chunk.return_value = (None, {'id': 'VID'})
         self.comment.return_value = {'id': 'COMMENT'}
+        self.processing.return_value = self.state('succeeded')
+        self.sleep = mock.patch.object(upload_youtube.time, 'sleep').start()
         for patch in (mock.patch.object(upload_youtube, 'build', return_value=yt),
                       mock.patch.object(upload_youtube, 'creds_from_env'),
-                      mock.patch.object(upload_youtube, 'MediaFileUpload'),
-                      mock.patch.object(upload_youtube.time, 'sleep')):
+                      mock.patch.object(upload_youtube, 'MediaFileUpload')):
             patch.start()
-            self.addCleanup(patch.stop)
+        self.addCleanup(mock.patch.stopall)
 
-    def upload(self):
-        return run(upload_youtube, ['--video', self.tmp / 'reel.mp4', '--meta', self.tmp / 'meta.json', '--out', self.out])
+    @staticmethod
+    def state(processing):
+        return {'items': [{'processingDetails': {'processingStatus': processing}, 'status': {'uploadStatus': 'uploaded'}}]}
+
+    def upload(self, *more):
+        return run(upload_youtube, ['--video', self.tmp / 'reel.mp4', '--meta', self.tmp / 'meta.json', '--out', self.out, *more])
 
     def test_out_file_is_there_before_the_thumbnail_and_the_comment(self):
         at_thumbnail = []
@@ -81,6 +89,44 @@ class YouTube(Folder):
         self.assertEqual(self.saved(), {**self.UPLOADED, 'comment': ''})
         self.assertEqual(said.count('::warning::'), 2, said)
         self.assertEqual(self.comment.call_count, 1, 'a comment that may have arrived is not sent again')
+
+    def test_a_short_gets_its_thumbnail_again_once_youtube_has_processed_it(self):
+        seen = []
+        self.thumbnail.side_effect = lambda: seen.append(('thumbnail', self.processing.call_count, self.saved()['comment']))
+        self.processing.side_effect = [self.state('processing'), self.state('processing'), self.state('succeeded')]
+        code, said = self.upload()
+        self.assertEqual(code, 0, said)
+        # once straight away, once after the third look; the comment and the out file do not wait for the second
+        self.assertEqual(seen, [('thumbnail', 0, ''), ('thumbnail', 3, 'COMMENT')])
+        self.assertEqual(self.sleep.call_count, 2)
+        self.assertIn('thumbnail set again after processing', said)
+        self.assertNotIn('::warning::', said)
+
+    def test_processing_that_does_not_end_is_not_waited_for_forever(self):
+        self.processing.return_value = self.state('processing')
+        code, said = self.upload()
+        self.assertEqual(code, 0, said)
+        self.assertEqual(self.processing.call_count, upload_youtube.PROCESS_POLLS)
+        self.assertEqual(self.thumbnail.call_count, 2, 'set again all the same')
+        self.assertIn('had not finished processing the Short (timeout)', said)
+
+    def test_a_channel_that_may_not_set_thumbnails_is_told_why_and_not_waited_for(self):
+        body = json.dumps({'error': {'code': 403, 'message': 'no', 'errors': [
+            {'reason': 'forbidden', 'message': "The authenticated user doesn't have permissions to upload and set custom video thumbnails."}]}})
+        self.thumbnail.side_effect = upload_youtube.HttpError(upload_youtube.httplib2.Response({'status': 403}), body.encode())
+        code, said = self.upload()
+        self.assertEqual(code, 0, said)
+        self.assertEqual(self.thumbnail.call_count, 1)
+        self.processing.assert_not_called()
+        self.assertIn("thumbnail not set (403 forbidden: The authenticated user doesn't have permissions", said)
+        self.assertIn('https://www.youtube.com/verify', said)
+        self.assertEqual(self.saved(), {**self.UPLOADED, 'comment': 'COMMENT'})
+
+    def test_a_long_video_takes_its_thumbnail_at_once(self):
+        code, said = self.upload('--kind', 'video')
+        self.assertEqual(code, 0, said)
+        self.assertEqual(self.thumbnail.call_count, 1)
+        self.processing.assert_not_called()
 
     def test_network_errors_in_the_upload_are_retried(self):
         self.chunk.side_effect = [ConnectionResetError('connection reset by peer'), http.client.IncompleteRead(b''),

@@ -20,6 +20,13 @@ deps: pip install google-api-python-client google-auth
 Title / description / tags come from meta.json (title, caption_youtube, hashtags). Writes {"id", "url", "comment"} to --out
 as soon as the video is up, before the thumbnail and the comment (the workflow reads the file as "uploaded, do not upload
 again"), and once more when the comment has an id.
+
+Thumbnail: thumb.jpg next to the video, the poster the generate workflows' Thumbnail stage made. It is set right after
+the upload, which also tells whether this channel may set one at all (403: the feature is not switched on for it). On a
+Short that first call is not enough: YouTube takes a custom thumbnail for a Short only once it has finished processing
+the video, and one sent earlier "might not be applied" (the story Short of 26 Dec 2026 showed a frame of the video, not
+the picture that was sent with it). So for a Short the script then waits for the processing to end, up to PROCESS_POLLS
+looks PROCESS_EVERY seconds apart, and sets the thumbnail once more.
 Note: YouTube forces videos uploaded by an UNVERIFIED Google Cloud OAuth app to private; see https://gwua-dashboard.vercel.app/yt/docs/notebooklm .
 """
 import argparse, http.client, json, os, re, sys, time
@@ -41,6 +48,7 @@ CATEGORY_EDUCATION = '27'
 CATEGORIES = {'education': '27', 'entertainment': '24', 'film': '1', 'people': '22'}
 COMMENT_FALLBACK = 'Which one should we cover next? Tell us below, and subscribe so you do not miss it.'
 TITLE_MAX = 100
+PROCESS_POLLS, PROCESS_EVERY = 24, 15   # a Short's processing is waited for this long (6 minutes) before its thumbnail is set again
 # the network failing, as opposed to YouTube answering with an error: sockets and TLS (OSError), http.client, httplib2,
 # and google-auth's wrapper around those two when it refreshes the token
 NETWORK_ERRORS = (OSError, http.client.HTTPException, httplib2.HttpLib2Error, TransportError)
@@ -95,6 +103,56 @@ def post_comment(yt, vid, text):
             print(f'::warning::comment not posted ({e.resp.status} {detail or e})')
             return ''
     return ''
+
+
+def api_reason(e):
+    """YouTube's own words for an HttpError: 'reason: message', '' when the body does not say."""
+    try:
+        err = json.loads(e.content.decode('utf-8', 'replace'))['error']
+        first = (err.get('errors') or [{}])[0]
+        said = [str(first.get('reason') or err.get('status') or ''), str(first.get('message') or err.get('message') or '')]
+        return ': '.join(' '.join(v.split()) for v in said if v.strip())[:300]
+    except (ValueError, KeyError, IndexError, AttributeError, TypeError):
+        return ''
+
+
+def set_thumbnail(yt, vid, thumb):
+    """True when YouTube took the picture. A refusal is a warning with YouTube's reason; it never fails the run."""
+    try:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype='image/jpeg')).execute()
+        return True
+    except HttpError as e:
+        why = api_reason(e)
+        hint = (' Custom thumbnails are switched on per channel: verify the channel by phone at https://www.youtube.com/verify '
+                '(YouTube Studio > Settings > Channel > Feature eligibility > Intermediate features).') if e.resp.status == 403 else ''
+        print(f'::warning::thumbnail not set ({e.resp.status}{" " + why if why else ""}).{hint}')
+    except Exception as e:
+        print(f'::warning::thumbnail not set ({type(e).__name__}: {e})')
+    return False
+
+
+def wait_processed(yt, vid, polls=PROCESS_POLLS, every=PROCESS_EVERY):
+    """How YouTube's processing of the video ended: 'succeeded', 'failed' (or what YouTube calls it), 'timeout' when it
+    is still at it after `polls` looks, 'unknown' when YouTube would not say. Counted in looks, not in clock time."""
+    for i in range(polls):
+        try:
+            items = yt.videos().list(part='processingDetails,status', id=vid).execute().get('items') or [{}]
+        except HttpError as e:
+            print(f'processing state not readable ({e.resp.status} {api_reason(e)})')
+            return 'unknown'
+        except NETWORK_ERRORS as e:
+            print(f'processing state: network error ({type(e).__name__}: {e}), looking again')
+            items = [{}]
+        state = str((items[0].get('processingDetails') or {}).get('processingStatus') or '')
+        upload = str((items[0].get('status') or {}).get('uploadStatus') or '')
+        if state == 'succeeded' or upload == 'processed':
+            print(f'processing finished after {i * every} s')
+            return 'succeeded'
+        if state in ('failed', 'terminated') or upload in ('failed', 'rejected', 'deleted'):
+            return state if state in ('failed', 'terminated') else upload
+        if i + 1 < polls:
+            time.sleep(every)
+    return 'timeout'
 
 
 def main():
@@ -161,14 +219,9 @@ def main():
     Path(a.out).write_text(json.dumps(result), encoding='utf-8')
 
     thumb = Path(a.video).with_name('thumb.jpg')
-    if thumb.exists():
-        try:
-            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(thumb), mimetype='image/jpeg')).execute()
-            print('thumbnail set')
-        except HttpError as e:
-            print(f'::warning::thumbnail not set ({e.resp.status}) - custom thumbnails need a phone-verified channel')
-        except Exception as e:
-            print(f'::warning::thumbnail not set ({type(e).__name__}: {e})')
+    taken = thumb.exists() and set_thumbnail(yt, vid, thumb)
+    if taken:
+        print('thumbnail set')
 
     if not a.no_comment:
         try:
@@ -178,6 +231,17 @@ def main():
             print(f'::warning::comment not posted ({type(e).__name__}: {e})')
     if result['comment']:
         Path(a.out).write_text(json.dumps(result), encoding='utf-8')
+
+    # last, so that neither the comment nor the out file waits for it: the thumbnail of a Short, once more after processing
+    if taken and a.kind == 'short':
+        try:
+            state = wait_processed(yt, vid)
+            if state != 'succeeded':
+                print(f'::warning::YouTube had not finished processing the Short ({state}); the thumbnail is set again all the same and may not be applied')
+            if set_thumbnail(yt, vid, thumb):
+                print('thumbnail set again after processing' if state == 'succeeded' else 'thumbnail set again')
+        except Exception as e:
+            print(f'::warning::thumbnail not set again after processing ({type(e).__name__}: {e})')
 
 
 if __name__ == '__main__':

@@ -1,15 +1,29 @@
 #!/usr/bin/env python3
-"""Poster-style thumbnails for the Meta AI channels, composed from the pipeline's own assets instead of a frame grab.
+"""Poster-style thumbnails, composed for the purpose instead of cut out of the video, each with a catchy title.
 
 story_poster  mythology shorts: the scene's background plate darkened, the divine rays, the hero cutout blown up and
               bottom-anchored like a film poster, and a 2-4 word hook set in Yatra One (a Devanagari-flavoured Latin face).
 facts_poster  explainer videos: the hook drawing zoomed in with the question stacked on highlighter blocks in Poppins.
+folk_poster   folk-art stories: the story's own picture drawn again for the poster (pipeline/folk/make_thumb.py: one
+              figure, large, no spoken words on it) with the title in the Short's own white and gold.
+title_poster  the poster of last resort for any video: a frame of it pushed back, the title across it.
+The stickman reel draws its poster in its own kit (pipeline/stick/make_thumb.py, the Thumb composition).
 
-CLI (manual re-dos):
+catchy_title  the words on a poster: an LLM is asked for 2 to 5 words about the video that make a viewer stop; the
+              video's own title stands in when no model answers.
+ensure        the last step of the Thumbnail stage of every generate workflow: a video leaves with a designed poster
+              that carries a title, never with a bare frame. Every poster is saved with a note next to it
+              (thumb.json: kind, title, who made it, the file's sha1); a thumb.jpg without a matching note is a frame
+              grab some fallback wrote, and gets the title poster.
+
+CLI:
+  thumbnail.py ensure --thumb work/thumb.jpg [--meta work/meta.json | --title "..."] [--video work/final.mp4]
   thumbnail.py story --bg rig/s3_bg.png --cut rig/cut/s3_hero.png [--rays rig/rays.png --light 0.5 0.2] --text "Shiva Heard Him" --out thumb.jpg
   thumbnail.py facts --frame hook.jpg --text "Why do you see lightning before thunder?" [--palette default] --out thumb.jpg
+  thumbnail.py folk --art picture.png --text "The Mountains Had Wings" [--band 0.15 0.42] --out thumb.jpg
+  thumbnail.py title --frame frame.jpg --text "A Cloud Weighs What?" --out thumb.jpg
 """
-import argparse
+import argparse, hashlib, json, os, re, subprocess, sys, tempfile, threading
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
@@ -17,6 +31,14 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 HERE = Path(__file__).resolve().parent
 FONT_DIRS = [HERE / 'fonts', HERE.parent / '.github' / 'skills' / 'folk-art-video' / 'fonts']
 STORY_FONT, FACTS_FONT = 'YatraOne-Regular.ttf', 'Poppins-Bold.ttf'
+
+# Where the words of a portrait poster stand. Instagram's profile grid shows the middle 3:4 of a 9:16 cover (the top
+# and the bottom eighth are cut off) and YouTube writes the video's own title over the foot of a Short's thumbnail, so
+# a title stays between these two lines; the picture may run past them.
+SAFE_TOP, SAFE_BOTTOM = 0.15, 0.85
+WHITE, GOLD, EDGE = (255, 250, 238), (255, 206, 64), (26, 14, 44)   # the folk-art Short's own words (folk2d/overlay.py)
+TITLE_WORDS, TITLE_CHARS = (2, 5), 26   # a catchy title: this many words, at most this many characters
+TITLE_DEADLINE = 75                     # seconds the whole ask may take: a render job does not wait on a stalled model
 
 INK = (42, 15, 30)          # plum, the mythology channel's shadow colour
 CREAM = (246, 231, 200)
@@ -118,6 +140,251 @@ def save_jpeg(img, out, limit=2_000_000):
         q -= 6
 
 
+def sha1(path):
+    return hashlib.sha1(Path(path).read_bytes()).hexdigest()
+
+
+def note_path(thumb):
+    return Path(thumb).with_suffix('.json')
+
+
+def save_poster(img, out, title, by):
+    """save_jpeg plus the note next to the file: this is a designed poster, the title it carries, who made it. The sha1
+    ties the note to this very file, so a frame grab written over the poster later is not taken for one."""
+    out = save_jpeg(img, out)
+    note_path(out).write_text(json.dumps({'kind': 'poster', 'by': by, 'title': title, 'size': list(img.size), 'sha1': sha1(out)},
+                                         ensure_ascii=False), encoding='utf-8')
+    return out
+
+
+def read_note(thumb):
+    """The note of the poster at `thumb`, None when there is none or it belongs to another file."""
+    thumb = Path(thumb)
+    try:
+        note = json.loads(note_path(thumb).read_text(encoding='utf-8'))
+        return note if isinstance(note, dict) and note.get('sha1') == sha1(thumb) else None
+    except (OSError, ValueError):
+        return None
+
+
+# ----------------------------------------------------------------------------- the title
+
+def _stem(word):
+    word = re.sub(r'[^a-z0-9]', '', str(word).lower())
+    return word[:-1] if len(word) > 3 and word.endswith('s') else word
+
+
+def clean_title(text):
+    """One line: no hashtags, no emojis, no quotation marks round it, no full stop at its end."""
+    t = re.sub(r'#\w+', ' ', str(text or '')).replace('\u2019', "'")
+    t = re.sub(r"[^\w\s'?!&,:.\-]", ' ', t)
+    return ' '.join(t.split()).strip(" .,:;-'")
+
+
+def title_problems(text, avoid=()):
+    """What keeps a catchy title off the poster, [] when it can go on. `avoid` = words that would give the answer away."""
+    words, problems = text.split(), []
+    if not TITLE_WORDS[0] <= len(words) <= TITLE_WORDS[1]:
+        problems.append(f'it has {len(words)} words, need {TITLE_WORDS[0]} to {TITLE_WORDS[1]}')
+    if len(text) > TITLE_CHARS:
+        problems.append(f'it has {len(text)} characters, at most {TITLE_CHARS}')
+    said = {_stem(w) for w in text.split()}
+    told = sorted(w for w in {_stem(a) for a in avoid} if w and w in said)
+    if told:
+        problems.append('it gives the answer away (' + ', '.join(told) + ')')
+    return problems
+
+
+TITLE_SYSTEM = 'You write the few words that stand on a video thumbnail. Reply with ONE JSON object only, no markdown.'
+TITLE_PROMPT = '''Video title: {title}
+Narration of the video:
+{script}
+
+Write the title that stands on this Short's thumbnail: the words that make someone who is scrolling stop and tap.
+- {lo} to {hi} words, at most {chars} characters in total. Title Case. No hashtags, no emojis, no quotation marks.
+- It is about THIS video: name the character, the thing or the strange fact at its heart, in words a ten-year-old knows.
+- A promise or a puzzle. Not a summary of the video, and not its full title again.
+{rule}
+Return JSON: {{"title": "<the thumbnail title>"}}'''
+TITLE_RULES = {
+    'story': '- Do not give the ending away. The form, from other stories: "The Mountains Had Wings", "A Curse on the King", '
+             '"Why Shiva Drank Poison".',
+    'fact': '- The video asks a question and answers it a few seconds in: never give the answer away{avoid}. The form, from '
+            'other facts: "It Rains Glass Here?", "Sleeps Standing Up?", "A Cloud Weighs What?".',
+}
+
+
+def catchy_title(title, script='', kind='story', avoid=(), provider='auto', model=''):
+    """(the words for the poster, who wrote them). An LLM is asked for a catchy title about the video: the generators'
+    own fallback chain, two tries, TITLE_DEADLINE seconds in all. When none answers with a usable one, the video's own
+    title goes on the poster, which wraps and shrinks it to fit. Never raises."""
+    title = clean_title(title)
+    try:
+        for p in (HERE, HERE / 'notebooklm'):
+            if str(p) not in sys.path:
+                sys.path.insert(0, str(p))
+        from generate_story import DEFAULT_MODEL, call_with_fallback
+        from make_meta import parse_answer
+    except Exception as e:  # requests is not installed, ...
+        print(f'thumbnail title: no LLM here ({type(e).__name__}: {e}); the video title goes on the poster', flush=True)
+        return title, 'video title'
+    provider = 'gemini' if provider in ('', 'auto') else provider
+    model = model or DEFAULT_MODEL.get(provider, '')
+    words = sorted({_stem(a) for a in avoid} - {''})
+    rule = TITLE_RULES.get(kind, TITLE_RULES['story']).format(avoid=f' (none of these words: {", ".join(words)})' if words else '')
+    messages = [{'role': 'user', 'content': TITLE_PROMPT.format(title=title, script=str(script)[:4000], lo=TITLE_WORDS[0], hi=TITLE_WORDS[1],
+                                                                chars=TITLE_CHARS, rule=rule)}]
+    got = {}
+
+    def ask():
+        try:
+            for _ in range(2):
+                reply, _usage, p, m = call_with_fallback(provider, model, TITLE_SYSTEM, messages, 600)
+                cand = clean_title(parse_answer(reply).get('title'))
+                problems = title_problems(cand, avoid) if cand else ['the reply had no "title"']
+                if not problems:
+                    got['title'], got['by'] = cand, f'{p} {m}'
+                    return
+                got['why'] = f'"{cand}": ' + '; '.join(problems)
+                messages.extend([{'role': 'assistant', 'content': reply},
+                                 {'role': 'user', 'content': 'That title cannot be used: ' + '; '.join(problems) + '. Return the JSON again with another one.'}])
+        except (Exception, SystemExit) as e:   # SystemExit: no model answered
+            got['why'] = str(e) if isinstance(e, SystemExit) else f'{type(e).__name__}: {e}'
+
+    # a daemon thread: a request that still hangs after the deadline must not keep the step alive either
+    t = threading.Thread(target=ask, daemon=True)
+    t.start(); t.join(TITLE_DEADLINE)
+    if 'title' in got:
+        print(f'thumbnail title: "{got["title"]}" by {got["by"]}', flush=True)
+        return got['title'], got['by']
+    why = ' '.join(str(got.get('why', f'no answer within {TITLE_DEADLINE} s')).split())[:200]
+    print(f'::warning title=Thumbnail title::no catchy title from an LLM ({why}); the video title goes on the poster', flush=True)
+    return title, 'video title'
+
+
+def layout_title(text, path, max_w, max_h, max_lines=3, cap=10_000, leading=1.06):
+    """(lines, font size): the wrapping of `text` that lets it stand largest inside max_w x max_h."""
+    probe = ImageFont.truetype(path, 100)
+    words = text.split() or ['']
+    best = None
+    for width in range(max(len(w) for w in words), len(text) + 1):
+        lines, cur = [], ''
+        for w in words:
+            if cur and len(cur) + 1 + len(w) > width:
+                lines.append(cur); cur = w
+            else:
+                cur = f'{cur} {w}'.strip()
+        lines.append(cur)
+        if len(lines) > max_lines:
+            continue
+        size = min(100 * max_w / max(1.0, max(probe.getlength(l) for l in lines)), max_h / (leading * len(lines)), cap)
+        if best is None or size > best[1] + 0.5:
+            best = (lines, size)
+    return best[0], max(12, int(best[1]))
+
+
+def key_word(words):
+    """Index of the word of a title that is set in the accent colour: its longest (the later one of two alike), -1
+    for a title of one word."""
+    bare = [re.sub(r'[^A-Za-z0-9]', '', w) for w in words]
+    return max(range(len(words)), key=lambda i: (len(bare[i]), i)) if len(words) > 1 else -1
+
+
+def put_title(img, title, band, font_name=FACTS_FONT, upper=True, max_lines=3, fill=WHITE, accent=GOLD, edge=EDGE, side=0.07):
+    """Write the title into the band (top, bottom: shares of the height) of an RGBA image, centred and as large as the
+    band allows: `fill` with its longest word in `accent`, a dark edge and a soft shadow, so it reads over any picture.
+    Returns (lines, font size)."""
+    W, H = img.size
+    text = clean_title(title) or 'Watch This'
+    text = text.upper() if upper else text
+    leading = 1.06
+    top, bottom = band[0] * H, band[1] * H
+    path = font_path(font_name)
+    lines, size = layout_title(text, path, W * (1 - 2 * side), (bottom - top) * 0.96, max_lines if len(text) <= 34 else max_lines + 1,
+                               cap=W * 0.22, leading=leading)
+    font = ImageFont.truetype(path, size)
+    mark = key_word(text.split())
+    lh, sw = size * leading, max(3, int(size * 0.07))
+    y0 = top + ((bottom - top) - lh * len(lines)) / 2
+    spots, n = [], 0
+    for i, line in enumerate(lines):
+        x = (W - font.getlength(line)) / 2
+        for w in line.split():
+            spots.append((x, y0 + i * lh, w, accent if n == mark else fill))
+            x += font.getlength(w + ' '); n += 1
+    shade = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for x, y, w, _ in spots:
+        sd.text((x, y), w, font=font, fill=edge + (255,), stroke_width=sw, stroke_fill=edge + (255,))
+    shade = shade.filter(ImageFilter.GaussianBlur(size * 0.09))
+    shade.putalpha(shade.getchannel('A').point(lambda a: int(a * 0.75)))
+    img.alpha_composite(shade, (0, int(size * 0.07)))
+    d = ImageDraw.Draw(img)
+    for x, y, w, colour in spots:
+        d.text((x, y), w, font=font, fill=colour + (255,), stroke_width=sw, stroke_fill=edge + (255,))
+    return lines, size
+
+
+# ----------------------------------------------------------------------------- folk-art story
+
+def folk_poster(art, title, out, band=(SAFE_TOP, 0.42), by='story', W=1080, H=1920):
+    """art: the story's picture drawn for the poster, without words (PIL image or path); band: where the title stands,
+    (top, bottom) as shares of the height, chosen by the caller so that it is clear of the figure's face. The picture
+    is pushed back under the words, and the title is written in the Short's own white and gold."""
+    art = Image.open(art) if not isinstance(art, Image.Image) else art
+    img = cover(art.convert('RGB'), W, H).convert('RGBA')
+    b0, b1 = band
+    if b0 < 0.5:    # words above the figure: dark from the top edge down to just under them
+        stops = [(0.0, 150), (b0, 190), (b1, 150), (min(0.999, b1 + 0.16), 0), (1.0, 0)]
+    else:           # words under the face: dark from just above them to the foot of the poster
+        stops = [(0.0, 0), (max(0.001, b0 - 0.16), 0), (b0, 150), (b1, 190), (1.0, 205)]
+    img.alpha_composite(vgradient(W, H, EDGE, stops))
+    put_title(img, title, band)
+    return save_poster(img, out, title, by)
+
+
+# ----------------------------------------------------------------------------- any video
+
+def title_poster(frame, title, out, by='title poster'):
+    """The poster of last resort, for a video whose own poster could not be made: a frame of it pushed far back (blurred
+    and darkened, so the caption burnt into it no longer reads) and the title across the middle."""
+    frame = Image.open(frame) if not isinstance(frame, Image.Image) else frame
+    portrait = frame.height >= frame.width
+    W, H = (1080, 1920) if portrait else (1280, 720)
+    img = cover(frame.convert('RGB'), W, H, zoom=1.08).filter(ImageFilter.GaussianBlur(W * 0.035)).convert('RGBA')
+    img = Image.blend(img, Image.new('RGBA', (W, H), EDGE + (255,)), 0.5)
+    put_title(img, title, (0.26, 0.66) if portrait else (0.12, 0.88), max_lines=4)
+    return save_poster(img, out, title, by)
+
+
+def ensure(thumb, title='', video='', by=''):
+    """(note, built): the poster at `thumb` as it stands afterwards and whether it had to be built here. A thumb.jpg
+    with its own note is a designed poster and is left alone. Anything else is a frame some fallback wrote, or nothing
+    at all: the title poster is made from it (or from a frame of `video`)."""
+    thumb = Path(thumb)
+    note = read_note(thumb)
+    if note and note.get('kind') == 'poster':
+        return note, False
+    frame = None
+    if thumb.is_file():
+        try:
+            frame = Image.open(thumb); frame.load()
+        except Exception:
+            frame = None
+    if frame is None and video and Path(video).is_file():
+        with tempfile.TemporaryDirectory() as tmp:
+            shot = Path(tmp) / 'frame.jpg'
+            dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(video)],
+                                 capture_output=True, text=True).stdout.strip()
+            at = float(dur) * 0.3 if dur.replace('.', '', 1).isdigit() else 1.0
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{at:.2f}', '-i', str(video), '-frames:v', '1', '-q:v', '2', str(shot)], check=True)
+            frame = Image.open(shot); frame.load()
+    if frame is None:
+        raise FileNotFoundError(f'no thumbnail at {thumb} and no video to take a frame from')
+    title_poster(frame, title, thumb, by=by or 'title poster')
+    return read_note(thumb), True
+
+
 # ----------------------------------------------------------------------------- mythology
 
 def story_poster(bg, cut, hook, out, rays=None, light=None, W=1080, H=1920):
@@ -127,7 +394,7 @@ def story_poster(bg, cut, hook, out, rays=None, light=None, W=1080, H=1920):
     img = cover(bg.convert('RGB'), W, H, zoom=1.06).convert('RGBA')
     # push the painting back: darker and a touch less saturated so the cream type and the lit hero carry the frame
     img = Image.blend(img, Image.new('RGBA', (W, H), INK + (255,)), 0.22)
-    img.alpha_composite(vgradient(W, H, INK, [(0.0, 150), (0.40, 0), (0.72, 0), (1.0, 170)]))
+    img.alpha_composite(vgradient(W, H, INK, [(0.0, 150), (0.46, 0), (0.72, 0), (1.0, 170)]))
 
     # hero: 84 % of the width; a tall full-body figure keeps its head in the lower two thirds and lets the feet run
     # off the bottom edge like a poster
@@ -138,7 +405,7 @@ def story_poster(bg, cut, hook, out, rays=None, light=None, W=1080, H=1920):
     aspect = cut.width / cut.height
     hw = int(W * (0.98 if aspect > 1.1 else 0.84))
     hh = int(hw / aspect)
-    top_min = int(H * 0.40)
+    top_min = int(H * 0.43)
     if hh > H - top_min:
         hy = top_min
     else:
@@ -159,9 +426,9 @@ def story_poster(bg, cut, hook, out, rays=None, light=None, W=1080, H=1920):
     path = font_path(STORY_FONT)
     lines = wrap(hook, 11, 3)
     pad = int(W * 0.07)
-    font = fit_font(path, lines, W - 2 * pad, H * 0.30, int(W * 0.22), floor=90, leading=0.98)
+    font = fit_font(path, lines, W - 2 * pad, H * 0.26, int(W * 0.22), floor=90, leading=0.98)
     lh = font.size * 0.98
-    y = int(H * 0.075)
+    y = int(H * SAFE_TOP)   # until 26 Dec 2026 the hook began at 7.5 %, in the strip Instagram's grid cuts off
     text = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     td = ImageDraw.Draw(text)
     for i, line in enumerate(lines):
@@ -190,7 +457,7 @@ def story_poster(bg, cut, hook, out, rays=None, light=None, W=1080, H=1920):
     d = ImageDraw.Draw(img)
     m, t = int(W * 0.028), 6
     d.rectangle((m, m, W - m, H - m), outline=SAFFRON + (255,), width=t)
-    return save_jpeg(img, out)
+    return save_poster(img, out, hook, 'mythology')
 
 
 # ----------------------------------------------------------------------------- explainer
@@ -232,9 +499,9 @@ def facts_poster(frame, question, out, palette='default', W=None, H=None):
     if portrait:
         lines = wrap(question, 13, 4)
         pad = int(W * 0.06)
-        font = fit_font(path, lines, W - 2 * pad - int(W * 0.1), H * 0.33, int(W * 0.125), floor=64, leading=1.22)
-        x0, y = pad, int(H * 0.06)
-        region = (int(W * 0.04), int(y + font.size * 1.22 * len(lines) + H * 0.05), int(W * 0.96), int(H * 0.965))
+        font = fit_font(path, lines, W - 2 * pad - int(W * 0.1), H * 0.30, int(W * 0.125), floor=64, leading=1.22)
+        x0, y = pad, int(H * SAFE_TOP)   # until 26 Dec 2026 the question began at 6 %, in the strip Instagram's grid cuts off
+        region = (int(W * 0.04), int(y + font.size * 1.22 * len(lines) + H * 0.04), int(W * 0.96), int(H * 0.93))
     else:
         lines = wrap(question, 16, 4)
         pad = int(W * 0.05)
@@ -265,7 +532,7 @@ def facts_poster(frame, question, out, palette='default', W=None, H=None):
         d.rectangle((x0, ty - byp, x0 + font.getlength(line) + 2 * bxp, ty + asc + desc * 0.7 + byp), fill=pal['block'])
     for i, line in enumerate(lines):
         d.text((x0 + bxp, y + i * lh), line, font=font, fill=pal['ink'])
-    return save_jpeg(img, out)
+    return save_poster(img, out, question, 'fact')
 
 
 # ----------------------------------------------------------------------------- CLI
@@ -279,12 +546,53 @@ def main():
     f = sub.add_parser('facts')
     f.add_argument('--frame', required=True); f.add_argument('--text', required=True)
     f.add_argument('--palette', default='default', choices=sorted(FACT_PALETTES)); f.add_argument('--out', required=True)
+    k = sub.add_parser('folk')
+    k.add_argument('--art', required=True); k.add_argument('--text', required=True)
+    k.add_argument('--band', nargs=2, type=float, default=[SAFE_TOP, 0.42]); k.add_argument('--out', required=True)
+    t = sub.add_parser('title')
+    t.add_argument('--frame', required=True); t.add_argument('--text', required=True); t.add_argument('--out', required=True)
+    e = sub.add_parser('ensure', help='the last step of a Thumbnail stage: a designed poster with a title, never a bare frame')
+    e.add_argument('--thumb', required=True); e.add_argument('--meta', default='', help='meta.json of the video: its title goes on a poster built here')
+    e.add_argument('--title', default=''); e.add_argument('--video', default='', help='where a frame comes from when there is no thumb.jpg at all')
     a = ap.parse_args()
+    if a.kind == 'ensure':
+        return ensure_cli(a)
     if a.kind == 'story':
         out = story_poster(a.bg, a.cut, a.text, a.out, rays=a.rays, light=tuple(a.light) if a.light else None)
+    elif a.kind == 'folk':
+        out = folk_poster(a.art, a.text, a.out, band=tuple(a.band))
+    elif a.kind == 'title':
+        out = title_poster(a.frame, a.text, a.out)
     else:
         out = facts_poster(a.frame, a.text, a.out, a.palette)
     print(f'{out} {Path(out).stat().st_size // 1024} KB')
+
+
+def ensure_cli(a):
+    """Never fails the job: a video that is made goes out, with the best thumbnail there is."""
+    title = a.title
+    if not title and a.meta:
+        try:
+            meta = json.loads(Path(a.meta).read_text(encoding='utf-8'))
+            title = str(meta.get('title') or meta.get('topic') or '')
+        except (OSError, ValueError):
+            title = ''
+    try:
+        note, built = ensure(a.thumb, title or 'Watch This', a.video)
+    except Exception as e:
+        print(f'::warning title=Thumbnail::no thumbnail could be made ({type(e).__name__}: {e}); the video goes out without one', flush=True)
+        return
+    kb = Path(a.thumb).stat().st_size // 1024
+    size = 'x'.join(str(v) for v in note.get('size', []))
+    if built:
+        print(f'::warning title=Thumbnail::the designed poster of this video was not made; a title poster was built from a frame instead', flush=True)
+    print(f'thumbnail: {"title poster built from a frame" if built else "designed poster"} ({note.get("by")}), "{note.get("title")}", {size}, {kb} KB', flush=True)
+    summary = os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary:
+        with open(summary, 'a', encoding='utf-8') as f:
+            f.write('### Thumbnail\n\n| | |\n|---|---|\n'
+                    f'| Kind | {"title poster built from a frame (the designed poster was not made)" if built else "designed poster"}, {note.get("by")} |\n'
+                    f'| Title on it | {str(note.get("title")).replace("|", "/")} |\n| File | {size}, {kb} KB |\n\n')
 
 
 if __name__ == '__main__':
