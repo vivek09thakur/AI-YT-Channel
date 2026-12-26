@@ -1,7 +1,112 @@
 {
- "generated": "2026-12-26T02:26+00:00",
+ "generated": "2026-12-26T02:40+00:00",
  "uploads_90d": 3,
  "channels": [
+  {
+   "account": "user1",
+   "label": "user1",
+   "channel": "IExplainHinduism",
+   "channel_id": "UCwb0C5muAcoC7zfdtV7kvGg",
+   "groups": [
+    "story"
+   ],
+   "numbers": {
+    "subscribers": 40,
+    "uploads_90d": 60,
+    "shorts_views_90d": 20524,
+    "watch_hours_365d": 1.1,
+    "window_days": 28,
+    "shorts_views_28d": 20086,
+    "watch_hours_28d": 1.15,
+    "subs_28d": 17,
+    "approx": false,
+    "method": "content_type"
+   },
+   "pace": {
+    "subs": 0.61,
+    "shorts_views": 717.4,
+    "watch_hours": 0.041
+   },
+   "tiers": [
+    {
+     "id": "fan",
+     "name": "Fan funding",
+     "from": null,
+     "subs": 500,
+     "shorts_views": 3000000,
+     "watch_hours": 3000,
+     "progress": {
+      "subs": 0.08,
+      "uploads": 1.0,
+      "shorts_views": 0.0068,
+      "watch_hours": 0.0004
+     },
+     "overall": 0.0068,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 33333,
+      "watch_hours": 8.2
+     },
+     "eta_days": {
+      "subs": 755,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    },
+    {
+     "id": "ads",
+     "name": "Ads",
+     "from": null,
+     "subs": 1000,
+     "shorts_views": 10000000,
+     "watch_hours": 4000,
+     "progress": {
+      "subs": 0.04,
+      "uploads": 1.0,
+      "shorts_views": 0.0021,
+      "watch_hours": 0.0003
+     },
+     "overall": 0.0021,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 111111,
+      "watch_hours": 11.0
+     },
+     "eta_days": {
+      "subs": 1574,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    },
+    {
+     "id": "ads_2027",
+     "name": "Ads from 1 Feb 2027",
+     "from": "2027-02-01",
+     "subs": 1000,
+     "shorts_views": 20000000,
+     "watch_hours": 8000,
+     "progress": {
+      "subs": 0.04,
+      "uploads": 1.0,
+      "shorts_views": 0.001,
+      "watch_hours": 0.0001
+     },
+     "overall": 0.001,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 222222,
+      "watch_hours": 21.9
+     },
+     "eta_days": {
+      "subs": 1574,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    }
+   ],
+   "next": "fan",
+   "headline": "1 % of the way to fan funding: 40 of 500 subscribers, 20,524 of 3,000,000 Shorts views in 90 days."
+  },
   {
    "account": "user2",
    "label": "user2",
