@@ -1,24 +1,25 @@
-Audience notes for Trainer Red, written 2026-12-24 from 3 videos (views + retention; Meta AI).
-With only 3 videos, Agastya and Markandeya tied near 12-13 views/day and Lakshmana lagged at 2.5/day, so most patterns are thin.
+Audience notes for Trainer Red, written 2026-12-26 from 5 videos (views + retention; Meta AI).
+One-weapon or one-sip feats lead per day; endurance devotion lags despite retention.
 
 Works:
-- Agastya ocean-drinking feat led at 40 views, 13.3/day, despite lowest retention 37.8%
-- Markandeya clinging to Shiva was close second at 24 views, 12.0/day, 62.5% chose to view
-- Data thin: top two differ 11% in views/day, 13.3 vs 12.0, under 30% threshold
-- Shorts feed drove 92.3% of traffic; search only 5.1%, browse 0.8%
+- Kartikeya pierced a mountain led per day: 36 views, 18.0/day, about 2x Jatayu at 9.3/day
+- Agastya drank ocean still most total views: 41 views, 8.2/day, 7.3% like rate
+- Jatayu fought Ravana knowing death: 28 views, 9.3/day, 50.7% watched
+- Shorts feed drove 85.6% of traffic; search second at 9.6%, browse 1.8%
 Avoid:
-- Lakshmana never sleeping got 10 views, 2.5/day, about 5x below top two per day
-- Do not chase its 20.0% like rate or 60.3% watched; only 10 views, data thin
-- Agastya hook converted worst: 47.4% chose to view vs 60.0-62.5% for others
-- Avoid judging length, format, or pipeline; all 3 are Shorts, same pipeline
+- Lakshmana never slept: 10 views, 1.7/day, about 5x below Agastya per day
+- Do not chase Lakshmana 20.0% likes or 60.0% chose to view; only 10 views, data thin
+- Kartikeya won views despite lowest retention 31.7% and 37.5% chose to view
+- Markandeya 68.4% watched did not convert: 26 views, 6.5/day, 3.8% likes
 Title style:
-- All 3 used Why + name + impossible act; best: Why Agastya Drank the Whole Ocean in One Sip, 40 views
-- Second: Why Markandeya Clung to Shiva When Death Came, 24 views; data thin on title pattern
+- All 5 used Why + name + impossible or fatal act; no other style tested
+- Best per day: Why Kartikeya pierced a mountain with one spear, 18.0/day
+- Most views: Why Agastya Drank the Whole Ocean in One Sip, 41 views
 - Weakest same style: Why Lakshmana Never Slept for Fourteen Years, 10 views
 Try next:
 - Why Hanuman Carried a Mountain in One Hand
 - Why Krishna Lifted a Hill on One Finger
-- Why Bhagiratha Brought a River Down From Heaven
 - Why Shiva Drank Poison That Could End the World
+- Why Indra Hid Inside a Lotus Stem
 - Why Vishnu Slept on a Serpent in the Ocean
-Length: Aim 42-49s for now; 24-40 views there, but length data thin with only 3 videos
+Length: Aim 42-49s; all 5 were 42-49s, length split data thin: under 45s median 31 vs 45-59s 28
