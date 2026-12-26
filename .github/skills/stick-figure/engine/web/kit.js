@@ -222,7 +222,18 @@ drawStick = function (ctx, o) {
 // drawObj(ctx, name, x, y, w, o) shows one of the reel's objects (objects.json), w px wide and tall, centred on (x, y).
 //   o.k 0..1 scales it in (use pop(t, sec)), o.loop float | pulse | sway | spin | shake, o.t the second (needed for a loop),
 //   o.rot radians, o.flip -1 mirrors, o.alpha
+//   o.tint '#rrggbb' washes it in a colour, o.tintAmt 0..1 how much (default .5): a building at dawn, a hot or frozen thing
+//   o.sil true shows it as a dark silhouette: the thing nobody may recognise yet. The colour comes back with
+//   { tint: SIL, tintAmt: 1 - ramp(t, 9.3, 9.7) }
+const SIL = '#1b1722';
 const OBJ_IMG = {};
+const tintCanvas = document.createElement('canvas'); tintCanvas.width = tintCanvas.height = 800;
+function tinted(im, col, amt) {
+  const g = tintCanvas.getContext('2d');
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, 800, 800); g.drawImage(im, 0, 0);
+  g.globalCompositeOperation = 'source-atop'; g.globalAlpha = clamp(amt); g.fillStyle = col; g.fillRect(0, 0, 800, 800);
+  return tintCanvas;
+}
 window.READY = Promise.all(Object.entries(window.OBJECTS || {}).map(([name, markup]) => new Promise((done) => {
   if (!markup) return done();
   const im = new Image();
@@ -241,10 +252,10 @@ function drawObj(ctx, name, x, y, w, o = {}) {
   else if (o.loop === 'shake') { dy = Math.sin(t * 40) * w * .012; rot += Math.sin(t * 33) * .02; }
   ctx.save(); ctx.translate(x, y + dy); ctx.rotate(rot); ctx.scale(sc * (o.flip || 1), sc);
   if (o.alpha != null) ctx.globalAlpha *= o.alpha;
-  const im = OBJ_IMG[name];
-  if (im) ctx.drawImage(im, -w / 2, -w / 2, w, w);
+  const im = OBJ_IMG[name], col = o.sil ? SIL : o.tint, amt = o.sil ? 1 : (o.tintAmt == null ? .5 : o.tintAmt);
+  if (im) ctx.drawImage(col && amt > .01 ? tinted(im, col, amt) : im, -w / 2, -w / 2, w, w);
   else { rrect(ctx, -w * .42, -w * .18, w * .84, w * .36, w * .07); fillStroke(ctx, '#ffd23a', Math.max(4, w * .015)); textRaw(ctx, String(name).replace(/-/g, ' ').toUpperCase().slice(0, 14), 0, 0, w * .11, INK); }   // a card with its name, for an object nobody could draw
-  note('obj', name, screenBox(ctx, -w * .36, -w * .36, w * .36, w * .36), { w: Math.round(w * sc), known: !!im || name in (window.OBJECTS || {}) });
+  note('obj', name, screenBox(ctx, -w * .36, -w * .36, w * .36, w * .36), { w: Math.round(w * sc), known: !!im || name in (window.OBJECTS || {}), hidden: !!(col === SIL && amt > .9) });
   ctx.restore();
 }
 
@@ -349,6 +360,24 @@ function drawDrop(ctx, x, y, s, face) {
     else { ellipse(ctx, 0, .38, .07, .09); fillStroke(ctx, '#5a1e24', .04); }
   }
   ctx.restore();
+}
+// light: a soft halo behind a thing, beams turning around a point, twinkles around a thing
+function glow(ctx, x, y, r, col = '#fff3b0', a = .7) {
+  if (a <= 0.01) return; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const g = ctx.createRadialGradient(x, y, r * .1, x, y, r), [R, G, B] = hex2rgb(col);
+  g.addColorStop(0, `rgba(${R},${G},${B},${a})`); g.addColorStop(1, `rgba(${R},${G},${B},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore();
+}
+function rays(ctx, x, y, r, t, col = '#fff3b0', a = .35) {
+  if (a <= 0.01) return; const [R, G, B] = hex2rgb(col);
+  const g = ctx.createRadialGradient(x, y, r * .2, x, y, r); g.addColorStop(0, `rgba(${R},${G},${B},${a})`); g.addColorStop(1, `rgba(${R},${G},${B},0)`);
+  ctx.save(); ctx.fillStyle = g; ctx.translate(x, y); ctx.rotate(t * .25);
+  const g2 = ctx.createRadialGradient(0, 0, r * .2, 0, 0, r); g2.addColorStop(0, `rgba(${R},${G},${B},${a})`); g2.addColorStop(1, `rgba(${R},${G},${B},0)`); ctx.fillStyle = g2;
+  for (let i = 0; i < 12; i++) { ctx.rotate(TAU / 12); ctx.beginPath(); ctx.moveTo(-r * .05, r * .25); ctx.lineTo(r * .05, r * .25); ctx.lineTo(r * (.1 + (i % 2) * .04), r); ctx.lineTo(-r * (.1 + (i % 2) * .04), r); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+function sparkles(ctx, x, y, w, t, n = 6) {
+  const R = rng(13);
+  for (let i = 0; i < n; i++) { const a = R() * TAU, d = w * (.45 + R() * .2), ph = R() * 6; sparkle(ctx, x + Math.cos(a) * d, y + Math.sin(a) * d * .9, w * .07 * (.6 + .4 * Math.sin(t * 5 + ph)), .5 + .5 * Math.sin(t * 4 + ph)); }
 }
 // a soft shadow on the ground under something that hangs or flies
 function groundShadow(ctx, x, y, rx, a = .16) { ctx.save(); ellipse(ctx, x, y, rx, rx * .13); ctx.fillStyle = `rgba(20,40,30,${a})`; ctx.fill(); ctx.restore(); }

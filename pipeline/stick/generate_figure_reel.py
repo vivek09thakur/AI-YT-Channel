@@ -319,7 +319,7 @@ def check_report(rep, narr, objs):
         errs.append(f'shots.js does not run: {e}')
     shots = rep.get('shots') or []
     if len(shots) < 5:
-        errs.append(f'shots.js: {len(shots)} shots; a reel has 7 to 11 (SHOTS.push for each)')
+        errs.append(f'shots.js: {len(shots)} shots; a reel has 8 to 11 (SHOTS.push for each)')
         return errs, layout
     if abs(shots[0]['start']) > 0.011:
         errs.append(f'shots.js: the first shot must start at 0 (got {shots[0]["start"]})')
@@ -337,8 +337,8 @@ def check_report(rep, narr, objs):
             errs.append(f'shots.js: shot {i + 1} lasts {d:.1f} s; cut it in two (2 to 5 s a shot, the longest 7 s)')
         if s.get('tr') not in ('whip', 'cut'):
             errs.append(f'shots.js: shot {i + 1} has tr {s.get("tr")!r}; use "whip" or "cut"')
-    if len(shots) < max(5, int(total / 6)):
-        errs.append(f'shots.js: only {len(shots)} shots for {total} s; cut every 2 to 5 s')
+    if len(shots) < max(6, int(total / 4.5)):
+        errs.append(f'shots.js: only {len(shots)} shots for {total} s; cut every 2 to 5 s (a long line is two shots: the wide one, then a close look)')
     by = {}
     for sm in rep.get('samples') or []:
         by.setdefault(sm['i'], []).append(sm)
@@ -368,10 +368,11 @@ def check_report(rep, narr, objs):
             errs.append(f'shots.js: shot {i + 1} ({s["start"]}-{s["end"]} s) is {what} and needs the host on screen (figure(ctx, {{...}}))')
         if intro and avoid:
             for sm in by.get(i, []):
-                told = next((it for it in sm['items'] if it['kind'] in ('text', 'obj') and stems(it['name'].replace('-', ' ')) & avoid), None)
+                told = next((it for it in sm['items'] if it['kind'] in ('text', 'obj') and not it.get('hidden')   # a silhouette tells nothing yet
+                             and stems(it['name'].replace('-', ' ')) & avoid), None)
                 if told:
                     errs.append(f'shots.js: shot {i + 1} is asked before the answer and already shows "{told["name"]}", which gives it away; '
-                                'nothing in the intro shows, names or hints at the answer')
+                                'nothing in the intro shows, names or hints at the answer (an object may stand there as a silhouette: sil: true)')
                     break
     if len(shots) >= 5 and all(hosted.get(i, 0) >= 0.5 for i in range(len(shots))):
         errs.append('shots.js: the host is in every shot; give at least one explanation shot to the object or the diagram alone (no figure)')

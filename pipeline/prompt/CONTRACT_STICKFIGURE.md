@@ -28,7 +28,7 @@ the upload (the fact in plain words), `question` / `fact` / `category` copied fr
 
 ## objects.json (the things your shots show)
 
-The kit draws only general things (clouds, a sun, a moon, planets, a water drop, arrows, bars, words and numbers).
+The kit draws only general things (clouds, a sun, a moon, planets, a water drop, arrows, bars, light, words and numbers).
 Everything else the narration talks about, an animal, a body part, a machine, a food, a building, a tool, you ask for
 here, and an illustrator draws each one as a flat cartoon picture. You place it with
 `drawObj(ctx, 'koala', 700, 760, 460, { k: pop(t, 3.2), loop: 'float', t })`.
@@ -75,8 +75,9 @@ Hard rules (checked by running your shots in a browser; failing any of them mean
    `performance`. No `Math.random()` (the same second must always give the same picture: for chance use
    `const R = rng(7)` made once outside the shot). No `ctx.filter` (blur): it takes ten seconds a frame.
 2. The shots are in time order and contiguous: the first starts at 0, each `end` equals the next `start`, the last
-   `end` is exactly `TOTAL`. **7 to 11 shots, one cut every 2 to 5 s**; none shorter than 1.2 s, none longer than 7 s.
-   A cut may fall inside a line, at the second a word starts, when the picture changes there.
+   `end` is exactly `TOTAL`. **8 to 11 shots, one cut every 2 to 5 s**; none shorter than 1.2 s, none longer than 7 s.
+   A cut may fall inside a line, at the second a word starts, when the picture changes there: a line of 4 s or more
+   is two shots, the wide one and then a close look (the thing large and alone, or the host's face, `s` 800).
 3. **Every shot starts with a background** (`bgMeadow`, `bgDesert`, `bgSnow`, `bgNight`, `bgSky`, `bgSea`, `bgCard`,
    `bgSpace`, `bgRoom`) **and visibly moves**: two frames of every shot (30 % and 70 % in) are compared and a shot whose
    picture barely changes is rejected. Give every shot a camera (`drift`), pop things in at the second the voice names
@@ -88,16 +89,25 @@ Hard rules (checked by running your shots in a browser; failing any of them mean
      (checked). First question ("Have you ever wondered ...?"): the reel opens in motion on frame 1, the host walks in
      (`pose: 'walk', then: 'think', at: <second>` with `x` moving) or waves, a `big` with the question's opening words
      ("EVER WONDERED?", "DO YOU KNOW?", "CAN YOU GUESS?"), and **what the question is about** popping in while it is
-     asked. A long first question may be two shots: the wide one, then a close-up of the host (`s` 800). Second
-     question ("Do you know ...?"): a new background, a `qmark`, the host `think` then `shrug`.
+     asked. A long first question is two shots: the wide one, then a close-up of the host (`s` 800). Second
+     question ("Do you know ...?"): a new background, a `qmark`, the host `think` then `shrug`, and **a picture to
+     guess at**: when the answer is a thing, that thing as a dark silhouette,
+     `drawObj(ctx, 'taj-mahal', 380, 760, 520, { sil: true, k: pop(t, 5.2), loop: 'pulse', t })`, the `qmark` beside it.
      **Nothing in the intro shows, names or hints at the answer** (checked: no word of the answer on screen, no object
-     named after it);
+     named after it other than as a silhouette);
    - the answer shot (starts where the answer line starts): the answer as a picture and a `stamp` with **the answer
-     itself in one to three words** ("VENUS!", "1,000,000 LB"), `confetti`, a `jolt` of the camera, the host `cheer`;
-   - explanation shots: the thing the line is about, large, doing what the line says, with a `counter` for a number,
-     `bars` for a comparison, an `arrow`, a `ruler` or a `label` for a detail. **At least one of them has no figure
-     at all** (checked): the object or a diagram alone, on a `bgCard`, is good pacing. Draw a diagram yourself with
-     lib.js (`circle`, `line`, `path`, `rrect`, `fillStroke`, `cloudShape`) when a line explains how something works;
+     itself in one to three words** ("VENUS!", "1,000,000 LB"), `rays` behind the picture, `sparkles` around it,
+     `confetti`, a `jolt` of the camera, the host `cheer`. Where the intro showed the silhouette, it stands at the same
+     place and its colours come back as the answer is said: `{ tint: SIL, tintAmt: 1 - ramp(t, 9.3, 9.7) }`;
+   - explanation shots: the thing the line is about, large, **doing what the line says. A thing that only pops in and
+     floats is a slide, not a shot: every explanation shot does something to its thing.** It changes colour
+     (`tint: '#ff9ecb'` at dawn, a blue one when it is cold), grows or shrinks (`w` on `kf`), turns (`rot`), crosses
+     the frame (`x` on `kf`), falls and lands (`jolt`, `burst`), is lit (`glow`, `rays`), is counted (`counter`),
+     compared (`bars`), measured (`ruler`), pointed at (`arrow`, `label`), multiplied (a row of small copies popping
+     one after another). **At least one explanation shot has no figure at all** (checked): the object or a diagram
+     alone, on a `bgCard`, is good pacing. Draw a diagram yourself with lib.js (`circle`, `line`, `path`, `rrect`,
+     `fillStroke`, `cloudShape`) when a line explains how something works. Where the host is in an explanation
+     shot it reacts: its pose and face change on a beat (`then`, `at`);
    - the last shot (the subscribe / follow line) holds until `TOTAL`: `button(ctx, 'Follow', ...)`, `heart`s popping
      in turn, `confetti`, the host `wave` then `dance` (checked: the host is in the last shot).
 6. **Layout.** The frame is 1080 x 1920. **Faces, objects and words stay inside x 100-980 and y 220-1240**: the
@@ -110,6 +120,8 @@ Hard rules (checked by running your shots in a browser; failing any of them mean
    - **The host's head is never covered and covers nothing**: no object, word or number across it (checked).
      Either the host stands to one side (x 200-300 or 780-880) and the thing fills the other side, or it stands in
      the middle and everything else is above its head.
+   - Vary the picture from shot to shot: the thing on the left, then alone in the middle, then small under a big
+     number; a wide shot, then a close one.
    - **Every thing has a place of its own.** Words (`big`, `stamp`, `label`, `counter`) go in the headline strip
      (y 260-420) or beside a picture, never across it. Two pictures stand side by side or one above the other; one
      may rest on another (a cloud on a scale) when they only touch. Checked at many moments of the shot: two things

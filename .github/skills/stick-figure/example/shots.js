@@ -46,8 +46,10 @@ SHOTS.push({ start: 4.7, end: 7.85, tr: 'whip', draw(ctx, lt, t) {
 SHOTS.push({ start: 7.85, end: 11.05, tr: 'whip', draw(ctx, lt, t) {
   const j = jolt(t, 9.34, 22), cam = drift(t, lt, { y: 940, push: .028 }); cam.x += j[0]; cam.y += j[1];
   bgMeadow(ctx, t, cam, { sun: [170, 560, 60], clouds: false });
+  rays(ctx, 330, 760, 560, t, '#fff3b0', .4 * ramp(t, 9.34, 9.7));
   drawObj(ctx, 'scale', 330, 960, 440);
   drawObj(ctx, 'cloud', 330, 732, 400, { loop: t > 9.34 ? 'shake' : 'none', t });
+  if (t > 9.5) sparkles(ctx, 330, 760, 460, t);
   stamp(ctx, '1,000,000 lb', 540, 340, 100, { k: ramp(t, 9.34, 9.6) });
   figure(ctx, { x: 850, y: GROUND, s: 400, flip: -1, pose: 'idle', then: 'cheer', at: 9.4, face: t < 9.4 ? 'happy' : 'grin', look: [.8, -.4], t });
   confetti(ctx, t, 9.6);

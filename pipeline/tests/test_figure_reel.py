@@ -144,6 +144,9 @@ class Report(unittest.TestCase):
         errs, _ = faults(swap(0, [BG, txt('VENUS?'), obj('planet'), host()]))
         self.assertTrue(any('shot 1 is asked before the answer and already shows "VENUS?"' in e for e in errs), errs)
         self.assertEqual(faults(swap(2, [BG, txt('VENUS!'), obj('planet'), host()]))[0], [])     # the answer shot says it
+        errs, _ = faults(swap(1, [BG, obj('venus'), host()]))
+        self.assertTrue(any('already shows "venus"' in e for e in errs), errs)
+        self.assertEqual(faults(swap(1, [BG, dict(obj('venus'), hidden=True), host()])), ([], []))   # as a silhouette it tells nothing
 
     def test_objects_are_listed_shown_and_shown_large(self):
         errs, _ = faults(swap(3, [BG, obj('clock', 540, 700, 200)]))
