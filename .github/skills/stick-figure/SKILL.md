@@ -14,7 +14,7 @@ Here a reel is written every day with nobody looking, so the engine has a kit on
 |---|---|---|
 | `engine/web/lib.js`, `chars.js` | the skill, unchanged | easing, keyframes, shapes, text; the stick rig (`drawStick`), faces, arm IK |
 | `engine/web/main.js` | the skill, three changes | shots, whip transitions, captions, vignette. No film grain (a 40 s reel was 80 MB), the buffer is reset before every shot, a shot that throws is counted instead of stopping the render |
-| `engine/web/kit.js` | ours | camera (`drift`, `jolt`), backgrounds (`bgMeadow`, `bgDesert`, `bgSnow`, `bgNight`, `bgSky`, `bgSea`, `bgCard`, `bgSpace`, `bgRoom`), the figure by name (`figure` with poses and faces), drawn objects (`drawObj`), words and numbers (`big`, `label`, `counter`, `stamp`, `qmark`, `arrow`, `ruler`, `bars`, `button`, `heart`, `check`, `cross`, `confetti`, `drawPlanet`, `drawDrop`), and the probe that reports what a shot drew |
+| `engine/web/kit.js` | ours | camera (`drift`, `jolt`), backgrounds (`bgMeadow`, `bgDesert`, `bgSnow`, `bgNight`, `bgSky`, `bgSea`, `bgCard`, `bgSpace`, `bgRoom`), the figure by name (`figure` with poses and faces), drawn objects (`drawObj`, cut to what is drawn so every object fills its box, with a colour wash `tint` and a silhouette `sil`), words and numbers (`big`, `label`, `counter`, `stamp`, `qmark`, `arrow`, `ruler`, `bars`, `button`, `heart`, `check`, `cross`, `confetti`, `drawPlanet`, `drawDrop`), light (`glow`, `rays`, `sparkles`), and the probe that reports what a shot drew |
 | `engine/web/poster.js` | ours | the cover (Thumbnail stage) |
 | `engine/tools/render.js` | the skill's, extended | headless Chrome: `stills`, `segments` (one worker of a parallel render), `check` (the report the pipeline judges), `poster` |
 | `engine/tools/audio.py` | the skill's instruments, our arrangement | voice + underscore + sound effects from `cues.json` |
@@ -57,8 +57,9 @@ The shots are run in headless Chrome at many moments; the kit notes every figure
   shot. Nothing in the intro shows a word of the answer.
 - Every listed object is shown, at least once 380 px wide; every `drawObj` name is listed. Words on screen are short.
 - Faces, objects and words stay inside the frame and out of the captions (y 1290-1400); nothing rests on the host's
-  head or on another thing. These layout faults send a draft back three times; on the fourth and last attempt the
-  reel is made with them and the run says so.
+  head or on another thing. This is measured on the real drawings: once the shots run, the objects are drawn and the
+  page is run again. These layout faults send a draft back three times; on the fourth and last attempt the reel is
+  made with them and the run says so.
 
 ## Look
 

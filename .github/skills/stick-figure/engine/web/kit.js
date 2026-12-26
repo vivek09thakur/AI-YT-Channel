@@ -226,7 +226,23 @@ drawStick = function (ctx, o) {
 //   o.sil true shows it as a dark silhouette: the thing nobody may recognise yet. The colour comes back with
 //   { tint: SIL, tintAmt: 1 - ramp(t, 9.3, 9.7) }
 const SIL = '#1b1722';
-const OBJ_IMG = {};
+const OBJ_IMG = {}, OBJ_FIT = {};     // the drawings, and how much of its box each one fills [across, down]
+// An illustrator often draws a thing small in the middle of its box. The drawing is cut to what is really there and
+// laid out again so that it fills the box, so `w` means the same for every object.
+function fitted(im, name) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 800;
+  const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, 800, 800);
+  const d = g.getImageData(0, 0, 800, 800).data; let x0 = 800, y0 = 800, x1 = -1, y1 = -1;
+  for (let y = 0; y < 800; y += 2) for (let x = 0; x < 800; x += 2) if (d[(y * 800 + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const bw = x1 - x0, bh = y1 - y0;
+  if (bw < 40 || bh < 40) return cv;                                     // nothing drawn
+  if (Math.max(bw, bh) > 720) { OBJ_FIT[name] = [bw / 800, bh / 800]; return cv; }   // it fills the box already
+  const out = document.createElement('canvas'); out.width = out.height = 800;
+  const k = 744 / Math.max(bw, bh);
+  out.getContext('2d').drawImage(im, 0, 0, 800, 800, 400 - (x0 + bw / 2) * k, 400 - (y0 + bh / 2) * k, 800 * k, 800 * k);
+  OBJ_FIT[name] = [bw * k / 800, bh * k / 800];
+  return out;
+}
 const tintCanvas = document.createElement('canvas'); tintCanvas.width = tintCanvas.height = 800;
 function tinted(im, col, amt) {
   const g = tintCanvas.getContext('2d');
@@ -237,7 +253,7 @@ function tinted(im, col, amt) {
 window.READY = Promise.all(Object.entries(window.OBJECTS || {}).map(([name, markup]) => new Promise((done) => {
   if (!markup) return done();
   const im = new Image();
-  im.onload = () => { const cv = document.createElement('canvas'); cv.width = cv.height = 800; cv.getContext('2d').drawImage(im, 0, 0, 800, 800); OBJ_IMG[name] = cv; done(); };
+  im.onload = () => { OBJ_IMG[name] = fitted(im, name); done(); };
   im.onerror = () => done();
   im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">${markup}</svg>`);
 })));
@@ -255,7 +271,8 @@ function drawObj(ctx, name, x, y, w, o = {}) {
   const im = OBJ_IMG[name], col = o.sil ? SIL : o.tint, amt = o.sil ? 1 : (o.tintAmt == null ? .5 : o.tintAmt);
   if (im) ctx.drawImage(col && amt > .01 ? tinted(im, col, amt) : im, -w / 2, -w / 2, w, w);
   else { rrect(ctx, -w * .42, -w * .18, w * .84, w * .36, w * .07); fillStroke(ctx, '#ffd23a', Math.max(4, w * .015)); textRaw(ctx, String(name).replace(/-/g, ' ').toUpperCase().slice(0, 14), 0, 0, w * .11, INK); }   // a card with its name, for an object nobody could draw
-  note('obj', name, screenBox(ctx, -w * .36, -w * .36, w * .36, w * .36), { w: Math.round(w * sc), known: !!im || name in (window.OBJECTS || {}), hidden: !!(col === SIL && amt > .9) });
+  const fit = OBJ_FIT[name] || [.76, .76];     // where the drawing really is (a little less: things may touch); a guess until it is drawn
+  note('obj', name, screenBox(ctx, -w * fit[0] * .47, -w * fit[1] * .47, w * fit[0] * .47, w * fit[1] * .47), { w: Math.round(w * sc), known: !!im || name in (window.OBJECTS || {}), hidden: !!(col === SIL && amt > .9) });
   ctx.restore();
 }
 
@@ -278,8 +295,9 @@ function drawWords(ctx, str, x, y, size, fill, stroke, sw, o = {}) {
 const big = (ctx, str, x, y, size = 110, o = {}) => drawWords(ctx, String(str).toUpperCase(), x, y, size, o.fill || '#ffd23a', INK, size * .12, o);
 // a short note next to a thing: white with a dark outline
 const label = (ctx, str, x, y, size = 58, o = {}) => drawWords(ctx, str, x, y, size, o.fill || '#fff', INK, size * .18, o);
-// a number that can count: counter(ctx, lerp(0, 1e6, ramp(t, 3, 4)), 540, 800, 120, {suffix: ' lb'})
-const counter = (ctx, v, x, y, size = 120, o = {}) => drawWords(ctx, (o.prefix || '') + Number(v).toLocaleString('en-US', { maximumFractionDigits: o.decimals || 0 }) + (o.suffix || ''), x, y, size, o.fill || '#ffd23a', INK, size * .12, o);
+// a number that can count: counter(ctx, lerp(0, 1e6, ramp(t, 3, 4)), 540, 800, 120, {suffix: ' lb'}). Thousands are
+// separated from 10,000 on, so a year stays 1920
+const counter = (ctx, v, x, y, size = 120, o = {}) => drawWords(ctx, (o.prefix || '') + Number(v).toLocaleString('en-US', { maximumFractionDigits: o.decimals || 0, useGrouping: Math.abs(v) >= 10000 }) + (o.suffix || ''), x, y, size, o.fill || '#ffd23a', INK, size * .12, o);
 // the answer, slammed on like a sticker: white capitals on a tilted plate. o.k, o.col, o.rot
 function stamp(ctx, str, x, y, size = 110, o = {}) {
   const k = o.k == null ? 1 : o.k; if (k <= 0.01) return;

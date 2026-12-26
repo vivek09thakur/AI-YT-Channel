@@ -30,7 +30,7 @@ SHOT_MIN, SHOT_MAX = 1.0, 9.0
 SLOW_MS = 400                     # a shot whose frames take longer than this on average is too slow to render (blur, thousands of shapes)
 MOTION_MIN = 0.5                  # % of the picture's pixels that change between 30 % and 70 % of a shot
 TEXT_MAX = 26                     # characters of one on-screen text; the captions carry the sentence
-SHARE = {'head': 0.2, 'word': 0.15, 'picture': 0.3}
+SHARE = {'head': 0.2, 'word': 0.15, 'picture': 0.35}
 SFX_NAMES = {'pop', 'whoosh', 'thud', 'boing', 'ding', 'sparkle', 'tick', 'riser', 'tada', 'stamp', 'heartbeat', 'scribble'}
 OBJ_NAME = re.compile(r'^[a-z][a-z0-9-]{1,23}$')
 OBJ_MIN, OBJ_MAX = 2, 6
@@ -540,23 +540,20 @@ def main():
         if not errs:
             objs, cues, errs, layout = examine(kit, reel, files['shots.js'], files['objects.json'], None, narr, a.chrome)
             errs += g.english_only(files['shots.js'], narr, 'shots.js')
-        if not errs and layout and attempt == a.attempts:
-            print('::warning title=Stickman layout::the last attempt still has ' + f'{len(layout)} layout fault(s); the reel is made with them: ' + ' | '.join(layout)[:600])
-            layout = []
-        if not errs and not layout:
+        if not errs:
+            # the shots run: now the objects are drawn (once each, kept over a rewrite) and everything is measured again
+            # on the real drawings, because where a thing stands depends on what the illustrator made of it
             tin, tout = g.draw_objects(objs, a.topic, provider, model, drawn)
             total_in += tin; total_out += tout
             card = lambda o: drawn[(o['name'], o['draw'])] == g.name_card(o['name'])   # what the illustrator leaves when no model could draw it
             objects_src = objects_js({o['name']: (None if card(o) else drawn[(o['name'], o['draw'])]) for o in objs})
-            build_web(kit, reel, files['shots.js'], objects_src, narr)
-            rep, err = run_check(kit, reel, a.chrome)
-            if err or rep.get('errors'):
-                errs = [err or f'shots.js does not run with its objects: {rep["errors"][0]}']
-            else:
-                bad = [n for n in rep.get('undrawn') or [] if n in {o['name'] for o in objs}]
-                if bad:   # a drawing the browser cannot read becomes a name card too
-                    print(f'::warning title=Object not drawn::{", ".join(bad)}: the browser could not read the drawing; the name on a card stands in')
-                sheet(reel)
+            objs, cues, errs, layout = examine(kit, reel, files['shots.js'], files['objects.json'], objects_src, narr, a.chrome)
+            bad = [n for n in (cues or {}).get('undrawn') or [] if n in {o['name'] for o in objs} and not card(next(o for o in objs if o['name'] == n))]
+            if bad:   # a drawing the browser cannot read becomes a name card too
+                print(f'::warning title=Object not drawn::{", ".join(bad)}: the browser could not read the drawing; the name on a card stands in')
+        if not errs and layout and attempt == a.attempts:
+            print('::warning title=Stickman layout::the last attempt still has ' + f'{len(layout)} layout fault(s); the reel is made with them: ' + ' | '.join(layout)[:600])
+            layout = []
         if not errs and not layout:
             out = kit / 'facts' / a.slug
             out.mkdir(parents=True, exist_ok=True)
