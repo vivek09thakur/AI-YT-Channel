@@ -15,6 +15,8 @@ name: Generate - Stickman fact reel
 #                 two-word captions on the voice's own word times, an underscore and sound effects made in code.
 #                 The LLM writes shots.js; headless Chrome runs it and reports what it drew, and that is checked.
 #   classic       the Remotion kit used until then (.github/skills/stickman-reel): the way back, STICKMAN_ENGINE = classic.
+#                 A scheduled retry takes it by itself when a run of the same day has failed (author job, step Engine),
+#                 so a bad morning of the new engine does not cost the day's reel.
 # The audience notes the Maintain workflow writes for the group (notes/stickman.md on the videos branch, once a channel
 # uploads with it) go into the fact pick (pipeline/feedback.py).
 # Own kits (.github/skills/stick-figure, .github/skills/stickman-reel), own scripts (pipeline/stick/), own concurrency
@@ -262,8 +264,32 @@ jobs:
       slug: ${{ steps.slug.outputs.slug }}
       topic: ${{ steps.topic.outputs.topic }}
       total: ${{ steps.narr.outputs.total }}
+      engine: ${{ steps.engine.outputs.engine }}
+      kit: ${{ steps.engine.outputs.kit }}
     steps:
       - uses: actions/checkout@v4
+      # The engine of this run. A scheduled slot (or a run the external trigger started with auto=true) that finds a
+      # failed run of this workflow on this branch earlier today (UTC) is a retry: it is drawn by the classic engine, which has made the
+      # reel every day since November. The choice is written to the environment of this job and handed to the render
+      # and publish jobs, which take ENGINE and KIT from here.
+      - name: Engine
+        id: engine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          engine="$ENGINE"; kit="$KIT"
+          if [ "$engine" != classic ] && { [ "${{ github.event_name }}" = schedule ] || [ "${{ inputs.auto }}" = true ]; }; then
+            failed=$(gh api -X GET "repos/${{ github.repository }}/actions/workflows/generate-stickman-reel.yml/runs" \
+              -f created=">=$(date -u +%Y-%m-%dT00:00:00Z)" -f status=failure -f branch="${{ github.ref_name }}" -F per_page=20 \
+              --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length' 2>/dev/null || echo 0)
+            if [ "${failed:-0}" -ge 1 ]; then
+              engine=classic; kit=.github/skills/stickman-reel
+              echo "::warning title=Stickman engine::$failed run(s) of today failed, so this retry is drawn by the classic engine"
+            fi
+          fi
+          echo "ENGINE=$engine" >> "$GITHUB_ENV"; echo "KIT=$kit" >> "$GITHUB_ENV"
+          echo "engine=$engine" >> "$GITHUB_OUTPUT"; echo "kit=$kit" >> "$GITHUB_OUTPUT"
+          echo "engine: $engine ($kit)"
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
@@ -417,6 +443,9 @@ jobs:
     needs: [precheck, author]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    env:   # the engine the author job settled on (its step Engine)
+      ENGINE: ${{ needs.author.outputs.engine }}
+      KIT: ${{ needs.author.outputs.kit }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -508,6 +537,9 @@ jobs:
     needs: [precheck, author, render]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:   # the engine the author job settled on (its step Engine)
+      ENGINE: ${{ needs.author.outputs.engine }}
+      KIT: ${{ needs.author.outputs.kit }}
     steps:
       - uses: actions/checkout@v4
         with: { path: main }

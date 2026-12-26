@@ -230,6 +230,9 @@ class BothEnginesAreWired(unittest.TestCase):
         self.assertIn("- name: Render with the stick-figure engine (headless Chrome workers)\n        if: env.ENGINE != 'classic'\n", wf.replace('\r\n', '\n'))
         for script in ('generate_stick_reel.py', 'generate_figure_reel.py', 'render_figure_reel.py', 'make_thumb.py', 'make_figure_thumb.py'):
             self.assertIn(f'pipeline/stick/{script}' if 'thumb' not in script else script, wf)
+        # the render and publish jobs follow the engine the author job settled on (a retry after a failed run is classic)
+        self.assertEqual(wf.count('ENGINE: ${{ needs.author.outputs.engine }}'), 2)
+        self.assertEqual(wf.count('KIT: ${{ needs.author.outputs.kit }}'), 2)
 
 
 class VoiceWordTimes(unittest.TestCase):
