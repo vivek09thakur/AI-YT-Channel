@@ -1,0 +1,239 @@
+{
+ "title": "Why Vishnu slept on a serpent in the ocean",
+ "hook": "Sleeping On Infinity",
+ "one_liner": "He rests while worlds dissolve",
+ "hashtags": [
+  "#vishnu",
+  "#shesha",
+  "#lakshmi",
+  "#brahma",
+  "#kshirasagara",
+  "#yoganidra",
+  "#hindumythology",
+  "#bhagavatapurana",
+  "#creation",
+  "#cosmicecean",
+  "#sanatandharma"
+ ],
+ "summary": "After the universe dissolves, Vishnu rests on the serpent Shesha in the cosmic ocean. His divine sleep holds creation itself, until Brahma awakens and time begins again.",
+ "cast": {
+  "Vishnu": "Deep blue skin, long black hair, tall gold crown, saffron and cream silk dhoti, coral sash across chest, calm grave expression, holding a pale conch shell",
+  "Shesha": "Immense pale cream serpent body with many raised hoods, gold patterned scales, deep plum shadows between coils, calm watchful eyes, no crown, no clothes, vast coiled form",
+  "Lakshmi": "Warm golden brown skin, long black hair in a braid, gold crown and earrings, coral and cream sari with gold border, holding a pink lotus flower",
+  "Brahma": "Warm pale skin, white beard and long white hair, tall gold crown, cream and saffron robes, seated cross legged, holding prayer beads and a small water vessel"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "A god asleep",
+   "narration": "Why would a god sleep on a serpent? The universe has ended... Vishnu alone remains, floating on endless waters, eyes closed, yet fully aware.",
+   "tone": "wonder",
+   "bg": "Vast cosmic ocean at night under a deep indigo sky, low moonlight silvering slow dark waves, distant mist, faint stars, empty horizon stretching forever, deep plum shadows, one cold light source, no land anywhere",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "shesha_coils",
+     "cast": [
+      "Shesha"
+     ],
+     "prompt": "One immense serpent coiled in wide flat loops, many hoods lowered in rest, head turned in profile, grave calm expression, body forming a broad bed, no background",
+     "w": 0.8,
+     "x": 0.5,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "vishnu_reclining",
+     "cast": [
+      "Vishnu"
+     ],
+     "prompt": "One full body figure reclining on his side, head resting on one hand, eyes closed, other hand holding conch against chest, legs extended, serene weary expression, no background",
+     "w": 0.65,
+     "x": 0.5,
+     "y": 0.58,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Shesha holds time",
+   "narration": "Beneath him coils Shesha, the thousand headed serpent of eternity. His hoods rise like a canopy, holding time itself still while creation sleeps.",
+   "tone": "calm",
+   "bg": "Endless dark ocean before dawn, towering mist walls in teal and deep plum, a single shaft of pale moonlight falling on still black water, scattered faint stars, vast empty sky, heavy silence, no shore visible",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.18
+   ],
+   "layers": [
+    {
+     "id": "shesha_canopy",
+     "cast": [
+      "Shesha"
+     ],
+     "prompt": "One immense serpent with many hoods raised high in a fan canopy, coils stacked below, heads in profile looking outward, resolute calm expressions, massive protective posture, no background",
+     "w": 0.75,
+     "x": 0.5,
+     "y": 0.65,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "vishnu_small",
+     "cast": [
+      "Vishnu"
+     ],
+     "prompt": "One small full body figure reclining beneath raised hoods, head propped on hand, eyes closed, conch held loosely, body relaxed yet regal, grave peaceful expression, no background",
+     "w": 0.45,
+     "x": 0.5,
+     "y": 0.78,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "A lotus awakens",
+   "narration": "At his feet sits Lakshmi, devoted and calm. From his navel grows a lotus, and on it Brahma awakens, ready to create again.",
+   "tone": "wonder",
+   "bg": "Quiet cosmic ocean at first light, low saffron sun on the far horizon, coral reflections on dark teal waves, thin mist drifting, deep plum shadow filling most of frame, empty vast sky above still water",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.82,
+    0.32
+   ],
+   "layers": [
+    {
+     "id": "vishnu_and_lakshmi",
+     "cast": [
+      "Vishnu",
+      "Lakshmi"
+     ],
+     "prompt": "One tight group as a single unit, reclining blue figure with eyes closed, seated woman at his feet pressing his foot gently, both grave and devoted, lotus held in her hand, no background",
+     "w": 0.7,
+     "x": 0.42,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "brahma_on_lotus",
+     "cast": [
+      "Brahma"
+     ],
+     "prompt": "One full body figure seated cross legged on a large open lotus flower, hands raised in awakening gesture, white beard, awed resolute expression, prayer beads in one hand, no background",
+     "w": 0.35,
+     "x": 0.68,
+     "y": 0.58,
+     "motion": "bob",
+     "from": [
+      0.68,
+      0.58
+     ],
+     "to": [
+      0.82,
+      0.46
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Not ordinary sleep",
+   "narration": "This is Yoga Nidra, not ordinary sleep. Vishnu dreams the next universe into being, holding every soul safely inside his quiet breath.",
+   "tone": "tense",
+   "bg": "Close view of dark cosmic waters at night, slow waves in deep teal and indigo, faint moon reflection broken on the surface, mist curling low, vast black sky with sparse stars, deep shadow everywhere, empty and silent",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "vishnu_close",
+     "cast": [
+      "Vishnu"
+     ],
+     "prompt": "One full body figure reclining in profile, eyes closed, brow slightly tense, one hand pressed to chest over conch, other supporting head, breathing deeply, grave concentrated expression, no background",
+     "w": 0.8,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Creation begins again",
+   "narration": "When he opens his eyes, time begins again. True rest is not escape... it is where creation is born.",
+   "tone": "triumph",
+   "bg": "Cosmic ocean at sunrise, brilliant saffron and coral light breaking over dark teal waves, mist lifting, deep plum shadows retreating to edges, vast brightening sky, empty horizon, one powerful low sun, calm endless water below",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.28
+   ],
+   "layers": [
+    {
+     "id": "shesha_coils_final",
+     "cast": [
+      "Shesha"
+     ],
+     "prompt": "One immense serpent coiled in broad loops, hoods raised toward the light, heads turned upward in profile, calm resolute expressions, body forming a steady bed, no background",
+     "w": 0.8,
+     "x": 0.5,
+     "y": 0.74,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "vishnu_awakening",
+     "cast": [
+      "Vishnu"
+     ],
+     "prompt": "One full body figure rising from reclining pose onto one elbow, eyes opening, gaze fixed on horizon, conch raised in one hand, resolute awed expression, no background",
+     "w": 0.6,
+     "x": 0.5,
+     "y": 0.58,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Vishnu Slept on a Serpent in the Ocean"
+}

@@ -4,6 +4,7 @@ Newest first. 2D animated cutout retellings (Meta AI plan + paintings, ffmpeg ri
 
 | Date | Title | Story | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-26 | **Why Vishnu slept on a serpent in the ocean** | Why Vishnu Slept on a Serpent in the Ocean | 0:42 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-vishnu-slept-on-a-serpent-in-the-ocean-47/final.mp4) (20 MB) | [#47](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51887952626) |
 | 2026-12-25 | **Why Bhagiratha brought a river down from heaven** | Why Bhagiratha Brought a River Down From Heaven | 0:41 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-bhagiratha-brought-a-river-down-from-heaven-43/final.mp4) (22 MB) | [#43](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51714178342) |
 | 2026-12-24 | **Why Kartikeya pierced a mountain with one spear** | Why Kartikeya Pierced a Mountain With One Spear | 0:43 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-kartikeya-pierced-a-mountain-with-one-spear-39/final.mp4) (21 MB) | [#39](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51497887577) |
 | 2026-12-23 | **Why Jatayu fought Ravana knowing he would die** | Why Jatayu Fought Ravana Knowing He Would Die | 0:45 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-jatayu-fought-ravana-knowing-he-would-die-35/final.mp4) (24 MB) | [#35](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51234224148) |
