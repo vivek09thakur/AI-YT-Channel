@@ -1,0 +1,330 @@
+{
+ "cast": {
+  "boy": {
+   "kind": "person",
+   "top": "#3a6ee0",
+   "legs": "#2a3a6a",
+   "hair": "#1c1c24",
+   "hairStyle": "cap",
+   "accent": "#e0403c",
+   "face": "happy",
+   "extras": [
+    "backpack"
+   ]
+  },
+  "gengar": {
+   "kind": "creature",
+   "body": "ball",
+   "color": "#7a54c0",
+   "ears": "pointed",
+   "spikes": true,
+   "eyes": "slant",
+   "eyeColor": "#ff2a2a",
+   "mouth": "grin",
+   "size": "big"
+  },
+  "lamp": {
+   "kind": "prop",
+   "shape": "orb",
+   "color": "#fff2a0"
+  },
+  "energy": {
+   "kind": "prop",
+   "shape": "heart",
+   "color": "#ff5a7a"
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "place": "street",
+   "light": "night",
+   "effect": "fog",
+   "camera": [
+    "wide",
+    "close"
+   ],
+   "cast": {
+    "boy": "left",
+    "gengar": "right"
+   },
+   "beats": [
+    {
+     "at": "Why",
+     "who": "boy",
+     "do": "enter"
+    },
+    {
+     "at": "shadow",
+     "who": "gengar",
+     "do": "appear"
+    },
+    {
+     "at": "attacking",
+     "who": "boy",
+     "do": "scared"
+    },
+    {
+     "at": "darkness",
+     "who": "gengar",
+     "do": "laugh"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "place": "void",
+   "light": "night",
+   "effect": "none",
+   "camera": [
+    "low",
+    "close"
+   ],
+   "cast": {
+    "gengar": "center",
+    "boy": "far-left"
+   },
+   "beats": [
+    {
+     "at": "ghost",
+     "who": "gengar",
+     "do": "label",
+     "text": "GHOST TYPE"
+    },
+    {
+     "at": "shadow",
+     "who": "gengar",
+     "do": "melt"
+    },
+    {
+     "at": "hunt",
+     "who": "gengar",
+     "do": "dash",
+     "to": "boy"
+    },
+    {
+     "at": "dark",
+     "who": "boy",
+     "do": "surprise"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "place": "street",
+   "light": "day",
+   "effect": "none",
+   "camera": [
+    "follow",
+    "wide"
+   ],
+   "cast": {
+    "boy": "left",
+    "gengar": "far-left"
+   },
+   "beats": [
+    {
+     "at": "shadow",
+     "who": "gengar",
+     "do": "melt"
+    },
+    {
+     "at": "moves",
+     "who": "boy",
+     "do": "walk",
+     "to": "right"
+    },
+    {
+     "at": "move",
+     "who": "gengar",
+     "do": "dash",
+     "to": "boy"
+    },
+    {
+     "at": "checks",
+     "who": "boy",
+     "do": "look",
+     "to": "gengar"
+    },
+    {
+     "at": "twice",
+     "who": "boy",
+     "do": "no"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "place": "room",
+   "light": "night",
+   "effect": "none",
+   "camera": [
+    "wide",
+    "close"
+   ],
+   "cast": {
+    "boy": "left",
+    "gengar": "right",
+    "energy": "center"
+   },
+   "beats": [
+    {
+     "at": "fear",
+     "who": "boy",
+     "do": "scared"
+    },
+    {
+     "at": "energy",
+     "who": "energy",
+     "do": "glow",
+     "color": "#ff5a7a"
+    },
+    {
+     "at": "drain",
+     "who": "gengar",
+     "do": "beam",
+     "to": "boy",
+     "color": "#b04adf"
+    },
+    {
+     "at": "slowly",
+     "who": "gengar",
+     "do": "grow"
+    },
+    {
+     "at": "sound",
+     "who": "boy",
+     "do": "sad"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "place": "room",
+   "light": "night",
+   "effect": "snow",
+   "camera": [
+    "close",
+    "wide"
+   ],
+   "cast": {
+    "boy": "center",
+    "gengar": "right"
+   },
+   "beats": [
+    {
+     "at": "cold",
+     "who": "boy",
+     "do": "shake"
+    },
+    {
+     "at": "five",
+     "who": "boy",
+     "do": "count",
+     "text": "5 DEGREES"
+    },
+    {
+     "at": "unseen",
+     "who": "gengar",
+     "do": "appear"
+    },
+    {
+     "at": "beside",
+     "who": "boy",
+     "do": "surprise"
+    },
+    {
+     "at": "dark",
+     "who": "gengar",
+     "do": "laugh"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "place": "city",
+   "light": "night",
+   "effect": "none",
+   "camera": [
+    "orbit"
+   ],
+   "cast": {
+    "boy": "center",
+    "gengar": "back"
+   },
+   "beats": [
+    {
+     "at": "hides",
+     "who": "gengar",
+     "do": "melt"
+    },
+    {
+     "at": "closeness",
+     "who": "gengar",
+     "do": "dash",
+     "to": "boy"
+    },
+    {
+     "at": "victim",
+     "who": "boy",
+     "do": "think"
+    },
+    {
+     "at": "danger",
+     "who": "gengar",
+     "do": "rise"
+    },
+    {
+     "at": "late",
+     "who": "boy",
+     "do": "scared"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "place": "street",
+   "light": "night",
+   "effect": "none",
+   "camera": [
+    "wide",
+    "close"
+   ],
+   "cast": {
+    "boy": "left",
+    "lamp": "right",
+    "gengar": "far-left"
+   },
+   "beats": [
+    {
+     "at": "wrong",
+     "who": "boy",
+     "do": "look",
+     "to": "gengar"
+    },
+    {
+     "at": "step",
+     "who": "boy",
+     "do": "run",
+     "to": "lamp"
+    },
+    {
+     "at": "bright",
+     "who": "lamp",
+     "do": "glow",
+     "color": "#fff2a0"
+    },
+    {
+     "at": "back",
+     "who": "gengar",
+     "do": "vanish"
+    },
+    {
+     "at": "Subscribe",
+     "who": "boy",
+     "do": "wave"
+    }
+   ]
+  }
+ ]
+}

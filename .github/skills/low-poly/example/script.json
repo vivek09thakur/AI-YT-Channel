@@ -1,0 +1,55 @@
+{
+ "title": "Why Does Gengar Hide in Your Shadow?",
+ "one_liner": "",
+ "scenes": [
+  {
+   "id": "s1",
+   "part": "hook",
+   "title": "The Wrong Shadow",
+   "narration": "Why does Gengar hide inside your shadow instead of attacking you in the open when darkness falls around you tonight?",
+   "visual_intent": ""
+  },
+  {
+   "id": "s2",
+   "part": "content",
+   "title": "A Hunting Shadow",
+   "narration": "In Pokemon lore, Gengar is not just a ghost. It is a shadow that learned how to hunt people quietly after dark.",
+   "visual_intent": ""
+  },
+  {
+   "id": "s3",
+   "part": "content",
+   "title": "Perfect Cover",
+   "narration": "First, your shadow is perfect cover. It moves when you move, stays close, and nobody ever checks it twice in everyday life.",
+   "visual_intent": ""
+  },
+  {
+   "id": "s4",
+   "part": "content",
+   "title": "Silent Feeding",
+   "narration": "Second, Gengar feeds on fear and life energy, so waiting quietly lets it drain you slowly without a fight or making any sound.",
+   "visual_intent": ""
+  },
+  {
+   "id": "s5",
+   "part": "content",
+   "title": "The Cold Warning",
+   "narration": "Third, cold is its warning sign. Rooms suddenly feel five degrees colder when something unseen is standing right beside you in the dark.",
+   "visual_intent": ""
+  },
+  {
+   "id": "s6",
+   "part": "content",
+   "title": "Cover and Closeness",
+   "narration": "So Gengar hides there because your shadow gives it cover, closeness, and a victim who never suspects danger until it is too late.",
+   "visual_intent": ""
+  },
+  {
+   "id": "s7",
+   "part": "outro",
+   "title": "Step Into Light",
+   "narration": "Next time your shadow looks slightly wrong, step into bright light and do not look back. Subscribe and follow us for more.",
+   "visual_intent": ""
+  }
+ ]
+}

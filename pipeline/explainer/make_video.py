@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""make_video.py --topic "..." [--format landscape|short] [--out DIR] [--voice en-US-ChristopherNeural] [--fps 30] [--fresh]
-              [--avoid avoid.txt] [--index explainer.json] [--genre auto|science|fandom|pokemon|ben10|mcu] [--feedback feedback.md]
+"""make_video.py --topic "..." [--format landscape|short] [--style flat|lowpoly] [--out DIR] [--voice en-US-ChristopherNeural] [--fps 30]
+              [--fresh] [--avoid avoid.txt] [--index explainer.json] [--genre auto|science|fandom|pokemon|ben10|mcu] [--feedback feedback.md]
 
 Kurzgesagt-style explainer video, free end to end, 60-75 s (the channel's breakout Shorts, 900-1150 views, are 60-75 s
 physics "Why ..." explainers; 80 s+ ones got a median 38). Runs the phases of the vendored video-skill
@@ -9,6 +9,12 @@ physics "Why ..." explainers; 80 s+ ones got a median 38). Runs the phases of th
 the skill prescribes (PROGRESS.md, script.md, storyboard.md, design-spec.md). Then it does the two things the skill leaves
 out: narration with edge-tts and a render (per-scene SVG from the design phase, animated deterministically from
 data-enter / data-at / data-loop attributes, screenshotted frame by frame with Playwright Chromium, muxed with ffmpeg).
+
+--style lowpoly (Shorts only; what the workflow uses) plays the same script as a low-poly 3D scene instead, the look of a
+PlayStation 1 game: after the script and the voice Meta AI writes one stage plan (who is on stage in every scene and
+what they do on which spoken word, pipeline/prompt/CONTRACT_LOWPOLY.md) and the stage of .github/skills/low-poly plays
+it (pipeline/explainer/lowpoly.py). When the plan or the picture is not fit to go out, the same run makes the video in
+the flat style, with the same script and voice.
 
 Without --topic Meta AI picks one. Two lanes, read from the newest entries of --index (explainer.json on the videos
 branch): science (physics and everyday mechanics first) most of the time, and pop culture (Pokemon, Ben 10 or the MCU,
@@ -27,6 +33,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'pipeline'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dedupe, feedback, social, speech  # noqa: E402
 from social import title_case  # noqa: E402
 sys.path.insert(0, str(REPO / 'pipeline' / 'notebooklm'))
@@ -38,6 +45,11 @@ POPPINS = REPO / '.github' / 'skills' / 'folk-art-video' / 'fonts' / 'Poppins-Bo
 SR = 48000
 CTA = 'Subscribe and follow us for more.'
 VOICE_RATE = '+4%'  # brisk explainer pace; -4% felt slow and viewers dropped off
+# what the picture is made of: flat = one SVG drawing per scene (the video-skill's phases), lowpoly = a 3D stage (lowpoly.py).
+# The script writer is told which, so that "visual_intent" describes something that style can show.
+STYLES = {'flat': ('Kurzgesagt-style flat geometric visuals', 'what is on screen, one or two sentences'),
+          'lowpoly': ('low-poly 3D scenes like a PlayStation 1 game, in which characters and things act out each sentence',
+                      'who and what is on stage and what they do, one or two sentences')}
 
 # the pop-culture lane: what a topic of each franchise has to be (goes into the topic prompt)
 POP = {
@@ -164,7 +176,7 @@ def write_script_md(script, out):
     (out / 'script.md').write_text('\n'.join(md), encoding='utf-8')
 
 
-def phase_script(topic, out, notes=''):
+def phase_script(topic, out, notes='', style='flat'):
     cache = out / 'phase1_script.json'
     if cache.exists():
         script = json.loads(cache.read_text(encoding='utf-8'))
@@ -180,7 +192,7 @@ def phase_script(topic, out, notes=''):
 - Audience: general YouTube audience, curious adults and teenagers, no prior knowledge
 - Target duration: 60 to 75 seconds of narration (150 to 185 words at a measured pace; this channel's best Shorts are that long, 80 s+ ones lose the audience)
 - Tone: curious explorer; narration tone friendly and confident
-- Output format: {W}x{H} at 30 fps, Kurzgesagt-style flat geometric visuals
+- Output format: {W}x{H} at 30 fps, {STYLES[style][0]}
 - Key learning points: the 2 or 3 ideas a beginner needs to really understand the answer
 {notes}
 Phase 1.5: write the full word-for-word narration script as a JSON object with this exact shape:
@@ -192,7 +204,7 @@ Phase 1.5: write the full word-for-word narration script as a JSON object with t
   "core_message": "one sentence",
   "narrative_strategy": "one or two sentences",
   "scenes": [
-    {{"id": "s1", "part": "hook", "title": "short scene title", "narration": "exact spoken words", "visual_intent": "what is on screen, one or two sentences"}}
+    {{"id": "s1", "part": "hook", "title": "short scene title", "narration": "exact spoken words", "visual_intent": "{STYLES[style][1]}"}}
   ]
 }}
 Rules: 6 to 8 scenes in order hook, intro, content (2 to 4 scenes, one idea each), summary, outro. The hook is a single
@@ -442,6 +454,22 @@ def phase_review(script, sb, design, out):
     return rev
 
 
+def phase_stage(script, timing, topic, out):
+    """The low-poly stage plan (pipeline/prompt/CONTRACT_LOWPOLY.md): who is on stage in every scene and what they do on
+    which spoken word. Returns the reel the stage plays; raises when Meta AI wrote no plan worth playing."""
+    import lowpoly
+    cache = out / 'phase2_stage.json'
+    if cache.exists():
+        reel, notes = lowpoly.make_reel(json.loads(cache.read_text(encoding='utf-8')), script, timing)
+    else:
+        print('Phase 2: stage plan (low-poly)', flush=True)
+        plan, reel, notes = lowpoly.write_plan(script, timing, topic, lambda system, user: parse_json(llm(system, user, json_mode=True)))
+        cache.write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding='utf-8')
+    for level, text in notes:
+        print(f'    plan {level}: {text}', flush=True)
+    return reel
+
+
 def write_progress(out, topic, script, design, rev, timing):
     tpl = (SKILL / 'assets' / 'progress-template.md').read_text(encoding='utf-8')
     done = re.sub(r'- \[ \]', '- [x]', tpl)
@@ -686,13 +714,14 @@ def render(script, sb, timing, out, fps):
 
 # ----------------------------------------------------------------------------- Main
 
-def write_meta(out, topic, script, timing, fmt, voice, genre='science'):
+def write_meta(out, topic, script, timing, fmt, voice, genre='science', style='flat'):
     """meta.json in the shape pipeline/notebooklm/upload_youtube.py / upload_instagram.py read: one short line + hashtags."""
     line = social.one_liner(script.get('one_liner'), script['title'])
     topic_tags = answer_tags(script, topic)
     meta = {'title': script['title'][:100], 'topic': topic, 'genre': genre, **social.captions(line, topic_tags, social.niche_of(genre), kind=fmt), 'summary': script_note(script, 'core_message'),
             'comment': owner_comment(script.get('comment'), CTA, 'What should we explain next? Tell us below.'),
-            'category': 'education', 'format': fmt, 'duration': timing['total'], 'voice': voice, 'generator': 'explainer (video-skill + Meta AI)',
+            'category': 'education', 'format': fmt, 'duration': timing['total'], 'voice': voice, 'style': style,
+            'generator': 'explainer (low-poly stage + Meta AI)' if style == 'lowpoly' else 'explainer (video-skill + Meta AI)',
             'scenes': [{'id': s['id'], 'title': s['title'], 'narration': s['narration']} for s in script['scenes']]}
     (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
     return meta
@@ -757,6 +786,35 @@ def pick_topic(avoid, notes='', genre='science'):
     return o['topic'].strip()
 
 
+def flat_video(a, script, out, genre):
+    """The video as flat drawings: storyboard, palette and one SVG per scene, review, voice, render."""
+    t0 = time.time()
+    sb = phase_storyboard(script, out)
+    design = phase_design(script, sb, out)
+    rev = phase_review(script, sb, design, out)
+    print(f"  review: {'pass' if rev.get('pass') else 'issues'}; " + '; '.join(rev.get('issues', [])[:3]))
+    print(f"  design phases done in {time.time() - t0:.0f}s", flush=True)
+    timing = make_voice(script, a.voice, out)
+    print(f"  voice: {timing['total']:.1f}s, {a.voice}")
+    write_progress(out, a.topic, script, design, rev, timing)
+    write_meta(out, a.topic, script, timing, a.format, a.voice, genre)
+    if not a.no_render:
+        render(script, sb, timing, out, a.fps)
+    return timing
+
+
+def lowpoly_video(a, script, out, genre):
+    """The video as a low-poly 3D stage. The voice comes first: the plan ties what happens on stage to the words as they
+    are spoken. Raises when the plan or the picture is not fit to go out (main() then makes the flat video)."""
+    import lowpoly
+    timing = make_voice(script, a.voice, out)
+    print(f"  voice: {timing['total']:.1f}s, {a.voice}")
+    reel = phase_stage(script, timing, a.topic, out)
+    lowpoly.stage(reel, script, timing, script['title'], out, voice=out / 'audio' / 'voice.wav', draw=not a.no_render)   # at its own 24 fps
+    write_meta(out, a.topic, script, timing, a.format, a.voice, genre, style='lowpoly')
+    return timing
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--topic', default='', help='the question to explain; empty = Meta AI picks one (see --avoid, --genre)')
@@ -770,10 +828,16 @@ def main():
     ap.add_argument('--voice', default='en-US-ChristopherNeural')
     ap.add_argument('--fps', type=int, default=30)
     ap.add_argument('--format', choices=sorted(FORMATS), default='landscape', help='landscape = 1920x1080, short = 1080x1920 (Shorts/Reels)')
+    ap.add_argument('--style', choices=sorted(STYLES), default=os.environ.get('FACT_STYLE') if os.environ.get('FACT_STYLE') in STYLES else 'flat',
+                    help='flat = SVG drawings (default), lowpoly = a low-poly 3D stage (--format short only; falls back to flat when it fails)')
     ap.add_argument('--fresh', action='store_true', help='redo the LLM phases even when cached')
     ap.add_argument('--no-render', action='store_true')
     a = ap.parse_args()
     set_format(a.format)
+    style = a.style
+    if style == 'lowpoly' and a.format != 'short':
+        print('  the low-poly stage is 1080x1920 only: this landscape video is made in the flat style', flush=True)
+        style = 'flat'
     notes = feedback.block(a.feedback, 'choosing the topic, its length and its hook', told=dedupe.read_lines(a.avoid))
     genre = a.genre
     if not a.topic.strip():
@@ -799,23 +863,20 @@ def main():
     if a.fresh:
         for p in list(out.glob('phase*.json')) + (list((out / 'scenes').glob('*.svg')) if (out / 'scenes').exists() else []):
             p.unlink()
-    t0 = time.time()
-    script = phase_script(a.topic, out, feedback.block(a.feedback, 'writing the hook, the pace and the length', topic_fixed=True))
+    script = phase_script(a.topic, out, feedback.block(a.feedback, 'writing the hook, the pace and the length', topic_fixed=True), style)
     print(f"  title: {script['title']}  ({len(script['scenes'])} scenes, {sum(len(s['narration'].split()) for s in script['scenes'])} words)")
-    sb = phase_storyboard(script, out)
-    design = phase_design(script, sb, out)
-    rev = phase_review(script, sb, design, out)
-    print(f"  review: {'pass' if rev.get('pass') else 'issues'}; " + '; '.join(rev.get('issues', [])[:3]))
-    print(f"  design phases done in {time.time() - t0:.0f}s", flush=True)
-    timing = make_voice(script, a.voice, out)
-    print(f"  voice: {timing['total']:.1f}s, {a.voice}")
-    write_progress(out, a.topic, script, design, rev, timing)
-    write_meta(out, a.topic, script, timing, a.format, a.voice, genre)
-    if not a.no_render:
-        render(script, sb, timing, out, a.fps)
+    print(f'  style: {style}', flush=True)
+    if style == 'lowpoly':
+        try:
+            timing = lowpoly_video(a, script, out, genre)
+        except (Exception, SystemExit) as e:   # a video goes out every day: what the stage cannot show is drawn flat
+            print(f'::warning::low-poly picture failed ({type(e).__name__}: {e}); this video is made in the flat style', flush=True)
+            style = 'flat'
+    if style == 'flat':
+        timing = flat_video(a, script, out, genre)
     if gh := os.environ.get('GITHUB_OUTPUT'):
         with open(gh, 'a', encoding='utf-8') as f:
-            f.write(f"slug={slug}\ntitle={script['title']}\ntopic={a.topic}\ngenre={genre}\nduration={timing['total']:.1f}\n")
+            f.write(f"slug={slug}\ntitle={script['title']}\ntopic={a.topic}\ngenre={genre}\nduration={timing['total']:.1f}\nstyle={style}\n")
 
 
 if __name__ == '__main__':

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>low-poly reel</title>
+<style>
+html, body { margin: 0; background: #111; }
+#c { width: 540px; height: 960px; image-rendering: pixelated; display: block; margin: 0 auto; }
+</style></head>
+<body>
+<canvas id="c" width="360" height="640"></canvas>
+<script>
+window.ERRORS = [];
+window.addEventListener('error', (e) => window.ERRORS.push(String(e.message || e.error) + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')));
+window.addEventListener('unhandledrejection', (e) => window.ERRORS.push(String(e.reason && e.reason.stack || e.reason)));
+</script>
+<script src="reel.js"></script>
+<script type="module" src="stage.js"></script>
+</body></html>

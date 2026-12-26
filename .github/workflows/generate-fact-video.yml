@@ -1,10 +1,19 @@
 name: Generate - Fact video (Meta AI)
 
-# Kurzgesagt-style animated fact explainer for its own Instagram page (upload group "fact"; not the fact channel, where the
-# NotebookLM shorts go), free end to end: no LLM API key. Companion of generate-mythology-video.yml (story channel). The prompts of the vendored video-skill
-# (.github/skills/video-skill) run through a temporary Meta AI endpoint started ON THIS RUNNER (pipeline/metaai/server.py:
+# Animated fact explainer for its own Instagram page (upload group "fact"; not the fact channel, where the
+# NotebookLM shorts go), free end to end: no LLM API key. Companion of generate-mythology-video.yml (story channel). The prompts
+# run through a temporary Meta AI endpoint started ON THIS RUNNER (pipeline/metaai/server.py:
 # a headless Chrome logged in to meta.ai with your cookies). Voice = edge-tts (deep male Christopher by default), render =
 # Playwright Chromium + ffmpeg (pipeline/explainer/make_video.py; published under explainer/ on the videos branch).
+#
+# Two styles of picture for the same script and voice (a manual run: input "style"; a scheduled slot: repository variable
+# FACT_STYLE, lowpoly while it is not set):
+#   lowpoly  a 3D stage in the look of a PlayStation 1 game (.github/skills/low-poly, after the /low-poly skill of
+#            claude-animation-skills): Meta AI writes one stage plan (who is on stage in every scene and what they do on
+#            which spoken word) and pipeline/explainer/lowpoly.py plays it, WebGL in software, one browser per core
+#   flat     Kurzgesagt-style drawings: the phases of the vendored video-skill (.github/skills/video-skill), one SVG a scene
+# A low-poly picture that fails (no usable plan, a scene with nobody in it, a browser without WebGL) is made flat in the
+# same run, so the day's video goes out either way. To go back to flat for good: FACT_STYLE = flat.
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "logged-out page" in the make job = refresh them.
@@ -17,7 +26,8 @@ name: Generate - Fact video (Meta AI)
 # explainer.json on the videos branch: what the fact channel's reels were watched for on Instagram), avoiding what is
 # already there and guided by the audience notes the Maintain workflow writes (notes/nlm.md). Target length 45-60 s.
 #
-# Rough timing on ubuntu-latest: endpoint + browser install 2 min, 13 Meta AI prompts 6-8 min, voice 1 min, render 5-8 min.
+# Rough timing on ubuntu-latest: endpoint + browser install 2 min, voice 1 min; flat: 13 Meta AI prompts 6-8 min, render
+# 5-8 min; lowpoly: 4 Meta AI prompts 2-3 min, render about 4 min.
 
 on:
   workflow_dispatch:
@@ -32,6 +42,12 @@ on:
         type: choice
         default: fandom
         options: [fandom, pokemon, ben10, mcu, science, auto]
+      style:
+        description: 'Picture of a manual run: lowpoly = a 3D stage in the look of a PlayStation 1 game (made flat when it fails), flat = Kurzgesagt-style drawings. A scheduled slot follows the repository variable FACT_STYLE'
+        required: true
+        type: choice
+        default: lowpoly
+        options: [lowpoly, flat]
       voice:
         description: 'Neural voice (Christopher = deep male default, Eric / Thomas also deep)'
         required: true
@@ -76,6 +92,9 @@ env:
   DUE_UTC: '01:00'   # configured due time (6:30 am IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
   FORMAT: short   # always a 1080x1920 Short (make_video.py --format landscape still exists for local use)
   GENRE: ${{ inputs.genre || 'fandom' }}   # the page's lane: a franchise fact every time (make_video.py FANDOM_WEIGHT)
+  # the picture (make_video.py --style; see the top of this file): a scheduled slot, and a run the external trigger
+  # started as one (auto), follows the repository variable; a manual run its own input
+  STYLE: ${{ (github.event_name == 'schedule' || inputs.auto) && (vars.FACT_STYLE || 'lowpoly') || inputs.style || 'lowpoly' }}
   VOICE: ${{ inputs.voice || 'en-US-ChristopherNeural' }}
   UPLOAD: ${{ inputs.upload || 'auto' }}
 
@@ -294,12 +313,13 @@ jobs:
           # GENRE is fandom unless a manual run chose another lane: on Instagram the fact channel's Ben 10 and Pokemon
           # reels drew a median of 35 likes against 2 for the science ones (make_video.py FANDOM_WEIGHT)
           python pipeline/explainer/make_video.py --topic "$TOPIC" --genre "$GENRE" --index explainer.json --avoid avoid.txt \
-            --feedback feedback.md --format "$FORMAT" --voice "$VOICE" --out work
+            --feedback feedback.md --format "$FORMAT" --style "$STYLE" --voice "$VOICE" --out work
           ls -la work
           ffprobe -v error -show_entries format=duration:stream=width,height -of default=nw=1 work/final.mp4
 
       # The Thumbnail stage. make_video.py composes the poster itself, because only it has what the poster is made of:
-      # the hook drawing in the browser, under the catchy question the script writer made the video's title. This step
+      # the hook drawing (flat) or a moment of the stage without its words (lowpoly) in the browser, under the catchy
+      # question the script writer made the video's title. This step
       # sees to it that the video leaves with one: when that poster could not be made and a bare frame was written
       # instead, the title is put across the frame. It never stops a video.
       - name: Thumbnail (designed poster with a catchy title)
@@ -326,7 +346,7 @@ jobs:
             work/meta.json
             work/script.md
 
-      - name: Upload design package (script, storyboard, SVG scenes, phase JSON)
+      - name: Upload design package (script, stage plan or storyboard and SVG scenes, phase JSON)
         if: always()
         uses: actions/upload-artifact@v4
         with:
