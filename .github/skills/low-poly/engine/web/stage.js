@@ -29,7 +29,7 @@ let POSTER = false;                                    // a poster frame: the ca
 function actor(sc, c, i) {
   const recipe = REEL.cast[c.id]; if (!recipe) return;
   const rig = recipe.kind === 'person' ? makePerson(recipe) : recipe.kind === 'prop' ? makeProp(recipe) : makeCreature(recipe), base = SIZE[recipe.size] || 1;
-  const A = { id: c.id, n: i, rig, base, sNow: base, H: rig.h * base, W: rig.w * base, mark: MARKS[c.mark] ? c.mark : 'center', ov: [], hold: [], transit: [], cur: {} };
+  const A = { id: c.id, n: i, rig, base, shape: recipe.shape, sNow: base, H: rig.h * base, W: rig.w * base, mark: MARKS[c.mark] ? c.mark : 'center', ov: [], hold: [], transit: [], cur: {} };
   A.mid = () => V3.set(A.cur.x, A.cur.y + rig.h * A.cur.s * A.cur.sy * .55, A.cur.z);
   A.top = () => V3.set(A.cur.x, A.cur.y + rig.h * A.cur.s * A.cur.sy + .15, A.cur.z);
   sc.S.add(rig.g); A.shadow = disc(sc.S, .5, 10, basic({ color: 0x000000, transparent: true, opacity: .3, depthWrite: false }), 0, .03, 0, FLAT);

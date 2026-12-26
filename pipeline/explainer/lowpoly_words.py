@@ -13,7 +13,7 @@ SIZES = ['tiny', 'small', 'normal', 'big', 'huge', 'giant']
 CAMERAS = ['wide', 'front', 'close', 'low', 'high', 'orbit', 'push', 'follow']
 VERBS = ['idle', 'enter', 'exit', 'walk', 'run', 'dash', 'fly', 'float', 'land', 'jump', 'cheer', 'spin', 'turn', 'look', 'nod', 'no', 'grow', 'shrink', 'shake',
          'scared', 'glow', 'flash', 'sparks', 'charge', 'melt', 'rise', 'vanish', 'appear', 'swap', 'fall', 'down', 'up', 'hit', 'beam', 'throw', 'hold', 'drop', 'point', 'wave',
-         'talk', 'think', 'surprise', 'laugh', 'sad', 'sleep', 'dance', 'explode', 'label', 'count']
+         'talk', 'think', 'surprise', 'laugh', 'sad', 'sleep', 'dance', 'explode', 'label', 'count', 'wear']
 SHAPES = ['orb', 'capsule', 'crystal', 'cube', 'crate', 'chest', 'sword', 'shield', 'hammer', 'staff', 'gauntlet', 'ring', 'watch', 'helmet', 'crown', 'book', 'screen',
           'phone', 'card', 'sign', 'text', 'rocket', 'ufo', 'car', 'planet', 'moon', 'sun', 'cloud', 'star', 'heart', 'bolt', 'skull', 'bomb', 'fire', 'tree', 'rock',
           'house', 'tower', 'door', 'portal', 'egg', 'potion', 'coin', 'trophy', 'key', 'clock', 'bone', 'cage', 'table', 'bed', 'throne', 'mountain', 'pyramid', 'flag',
@@ -35,7 +35,7 @@ CREATURE = {'body': ['ball', 'biped', 'quad', 'snake', 'bird', 'fish', 'blob', '
             'brow': ['angry', 'sad'],
             'pattern': ['stripes', 'spots']}
 CREATURE_COLOURS = ['color', 'belly', 'eyeColor']
-NEED_OTHER = {'hit': 'jump', 'beam': 'glow', 'throw': 'wave', 'hold': None, 'swap': 'flash'}   # verbs between two, and what is left of them alone
+NEED_OTHER = {'hit': 'jump', 'beam': 'glow', 'throw': 'wave', 'hold': None, 'wear': None, 'swap': 'flash'}   # verbs between two, and what is left of them alone
 ARRIVE = ('enter', 'appear', 'fall')
 
 SYN = {
@@ -81,7 +81,7 @@ SYN = {
              'defeated': 'down', 'knocked': 'down', 'stand-up': 'up', 'getup': 'up', 'attack': 'hit', 'punch': 'hit', 'kick': 'hit', 'strike': 'hit', 'fight': 'hit',
              'slash': 'hit', 'smash': 'hit', 'tackle': 'hit', 'bite': 'hit', 'shoot': 'beam', 'blast': 'beam', 'fire': 'beam', 'laser': 'beam', 'ray': 'beam',
              'scan': 'beam', 'zap-at': 'beam', 'toss': 'throw', 'launch': 'throw', 'give': 'throw', 'pass': 'throw', 'carry': 'hold', 'grab': 'hold', 'take': 'hold',
-             'pick': 'hold', 'pickup': 'hold', 'wear': 'hold', 'lift': 'hold', 'catch': 'hold', 'use': 'hold', 'release': 'drop', 'aim': 'point', 'greet': 'wave',
+             'pick': 'hold', 'pickup': 'hold', 'lift': 'hold', 'put-on': 'wear', 'puton': 'wear', 'don': 'wear', 'equip': 'wear', 'catch': 'hold', 'use': 'hold', 'release': 'drop', 'aim': 'point', 'greet': 'wave',
              'hello': 'wave', 'bye': 'wave', 'goodbye': 'wave', 'speak': 'talk', 'say': 'talk', 'explain': 'talk', 'shout': 'talk', 'ask': 'think', 'wonder': 'think',
              'confused': 'think', 'question': 'think', 'shock': 'surprise', 'shocked': 'surprise', 'gasp': 'surprise', 'alert': 'surprise', 'smile': 'laugh',
              'giggle': 'laugh', 'happy': 'laugh', 'cry': 'sad', 'upset': 'sad', 'rest': 'sleep', 'nap': 'sleep', 'party': 'dance', 'blow-up': 'explode',

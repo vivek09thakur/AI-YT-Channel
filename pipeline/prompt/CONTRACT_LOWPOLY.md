@@ -63,6 +63,7 @@ Showing a feeling:   cheer | scared | laugh | sad | surprise | think | nod | no 
 Changing:   grow | shrink | melt (sinks flat into the ground) | rise (back up) | glow | flash | sparks | charge (gathers power) |
   shake | down (falls over) | up | explode
 Between two (to = the other id):   hit | beam (a ray; give "color") | throw | hold (to = the prop it carries) | drop |
+  wear (to = the prop that goes on its head and stays there: a helmet, a skull, a crown, a star) |
   swap (who turns into "to": a transformation. "to" is in this scene's cast and has no beat before it.)
 Words on screen:   label ("text": up to 12 capital letters or digits over "who", e.g. "GHOST TYPE") |
   count ("text": a number that counts up, with its unit, e.g. "150 KG")

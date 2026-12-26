@@ -245,7 +245,7 @@ def scene_of(i, raw, sc, tm, cast, prev, notes, host=None):
     # a verb between two needs the other one
     for b in list(beats):
         if b['do'] in NEED_OTHER and b.get('to') not in on:
-            want_prop = b['do'] == 'hold'
+            want_prop = b['do'] in ('hold', 'wear')
             other = None if b['do'] == 'swap' else next((c for c in on if c != b['who'] and (cast[c]['kind'] == 'prop') == want_prop), None)
             if other:
                 b['to'] = other

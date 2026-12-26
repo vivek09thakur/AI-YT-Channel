@@ -96,7 +96,7 @@ export function makePerson(o = {}) {
   if (ex.has('wings')) for (const s of [-1, 1]) { const w = group(hips, s * .1, .46, -.17); box(w, .52, .28, .04, lam({ color: C('wingColor', 0xf4f4f4) }), s * .28, .06, 0); box(w, .34, .2, .04, lam({ color: C('wingColor', 0xf4f4f4) }), s * .6, -.02, 0); wings.push(w); }
   const me = born++;
   const rig = { kind: 'person', g, body, h: hs === 'hat' || hs === 'spiky' || ex.has('crown') || ex.has('horns') ? 1.98 : 1.84, w: .8 * bw, hop: 0, float: 0, spin: 0,
-    hand: new THREE.Vector3(sx + .12, 1.2, .24) };
+    hand: new THREE.Vector3(sx + .12, 1.2, .24), crown: { p: new THREE.Vector3(0, 1.63, 0), r: .2, top: 1.84 } };   // crown: the head, for what is worn on it
   // p: walk 0..1, ph (stride phase), aL / aR (0 = arm down, .52 = pointing ahead, 1 = straight up), wave, hx / hy (head), flap
   rig.pose = (p, t) => {
     const a = Math.sin(p.ph) * .62 * p.walk, f = MOOD[p.mood] || mood;

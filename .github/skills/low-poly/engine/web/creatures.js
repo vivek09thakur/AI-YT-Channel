@@ -9,6 +9,7 @@ import { INK, BONE, shade, eyesTex, mouthTex, faceM, pattTex } from './people.js
 const EYE_C = { slant: 0xff2a2a, glow: 0x7af0ff, big: 0x4a3020, one: 0xd03030 };
 const ARMS = { ball: 'stub', biped: 'stub', robot: 'long', ghost: 'stub' };
 const FEEL = { scared: ['round', 'open', 'sad'], sad: ['', 'frown', 'sad'], sleep: ['closed', '', ''] };   // [eyes, mouth, brow] a feeling puts on a face; '' = its own
+const HEAD_R = { biped: .36, quad: .3, snake: .3, bird: .25, robot: .25, bug: .24 };   // half the width of a head that is a part of its own
 const SIGN = [1, -1, -1, 1];                    // which way a leg swings: two legs alternate, four legs move in diagonal pairs
 
 export function makeCreature(o = {}) {
@@ -107,6 +108,9 @@ export function makeCreature(o = {}) {
   }
   if (o.spikes) for (let i = 0; i < 4; i++) cone(body, .1 * k, .28 * k, 4, dark, 0, A.h * .93 - i * .19 * k, A.back[2] * (.25 + i * .32), -.35 - i * .4);
   const rig = { kind: 'creature', g, body, h: A.h + top, w: A.w + (wings.length && kind !== 'fish' ? .5 : 0), d: A.d || A.w, hop, float, spin: 0, hand: new THREE.Vector3(A.side[0] + .3, A.side[1], .25) };
+  // the head, for what is worn on it; a creature that is all head (ball, blob, ghost, fish) can only carry things on top
+  rig.crown = head !== body ? { p: head.position.clone(), r: HEAD_R[kind] || .3, top: head.position.y + A.top[1] }
+    : { p: new THREE.Vector3(A.top[0], A.top[1], A.top[2]), r: A.fs * .42, top: A.top[1], whole: true };
   rig.pose = (p, t) => {
     const a = Math.sin(p.ph) * .5 * p.walk, f = FEEL[p.mood] ? p.mood : '';
     if (f !== shown) {

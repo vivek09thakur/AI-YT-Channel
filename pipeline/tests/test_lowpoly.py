@@ -181,6 +181,18 @@ class Plan(unittest.TestCase):
         p['scenes'][0]['beats'] = [{'at': 'ghost', 'who': 'boy', 'do': 'swap'}, {'at': 'tonight', 'who': 'ghost', 'do': 'beam', 'to': 'boy'}]
         self.assertEqual([b['do'] for b in reel_of(p)[0]['scenes'][0]['beats']][0], 'flash')                # nothing to turn into: a flash
 
+    def test_wear_needs_a_thing(self):
+        p = plan()
+        p['cast']['skull'] = {'kind': 'prop', 'shape': 'skull'}
+        p['scenes'][0]['beats'] = [{'at': 'Why', 'who': 'boy', 'do': 'enter'}, {'at': 'ghost', 'who': 'boy', 'do': 'put on', 'to': 'skull'},
+                                   {'at': 'tonight', 'who': 'ghost', 'do': 'wear'}]
+        s1 = reel_of(p)[0]['scenes'][0]
+        self.assertEqual([(b['who'], b['do'], b.get('to')) for b in s1['beats']], [('boy', 'enter', None), ('boy', 'wear', 'skull'), ('ghost', 'wear', 'skull')])
+        self.assertIn('skull', [c['id'] for c in s1['cast']])     # what is worn is on stage without being listed
+        del p['cast']['skull']
+        p['scenes'][0]['beats'][1]['to'] = None
+        self.assertNotIn('wear', [b['do'] for b in reel_of(p)[0]['scenes'][0]['beats']])      # nothing to wear: the beats are left out
+
     def test_everyone_has_a_mark_of_their_own(self):
         p = plan()
         p['cast'].update({'earth': {'kind': 'prop', 'shape': 'planet'}, 'orb': {'kind': 'prop', 'shape': 'orb'}})

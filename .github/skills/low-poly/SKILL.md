@@ -22,7 +22,7 @@ code is a kit, and a video is a plan that names things of the kit:
 | `engine/web/people.js` | a person from a recipe (colours, hair, face, build, extras) and the pixel faces all actors share |
 | `engine/web/creatures.js` | a creature from a recipe (10 bodies; ears, tail, wings, arms, eyes, mouth, pattern, spikes) |
 | `engine/web/props.js` | 62 props (orb, capsule, sword, watch, gauntlet, screen, rocket, planet, portal, ...) |
-| `engine/web/tracks.js` | the 49 actions (`enter`, `swap`, `beam`, `melt`, `count`, ...) compiled into keyed channels, so any moment can be drawn on its own |
+| `engine/web/tracks.js` | the 50 actions (`enter`, `swap`, `beam`, `melt`, `wear`, `count`, ...) compiled into keyed channels, so any moment can be drawn on its own |
 | `engine/web/fx.js` | flashes, sparks, beams, auras, tags of pixel letters over a head, weather |
 | `engine/web/stage.js` | builds the scenes of `window.REEL`, frames the camera on whoever acts, draws the frame with the spoken words; `window.frame(t)`, `window.probe(t)` |
 | `engine/web/vendor/` | three.js r169 (MIT), so a run downloads nothing |

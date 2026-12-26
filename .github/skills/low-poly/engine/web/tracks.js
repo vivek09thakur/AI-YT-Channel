@@ -9,7 +9,8 @@ export const MARKS = { 'far-left': [-1.9, 0], left: [-.95, 0], center: [0, 0], r
   'back-right': [1.4, -1.5], 'front-left': [-.8, 1.0], front: [0, 1.1], 'front-right': [.8, 1.0], air: [0, 0] };
 export const VERBS = ['idle', 'enter', 'exit', 'walk', 'run', 'dash', 'fly', 'float', 'land', 'jump', 'cheer', 'spin', 'turn', 'look', 'nod', 'no', 'grow', 'shrink', 'shake',
   'scared', 'glow', 'flash', 'sparks', 'charge', 'melt', 'rise', 'vanish', 'appear', 'swap', 'fall', 'down', 'up', 'hit', 'beam', 'throw', 'hold', 'drop', 'point', 'wave',
-  'talk', 'think', 'surprise', 'laugh', 'sad', 'sleep', 'dance', 'explode', 'label', 'count'];
+  'talk', 'think', 'surprise', 'laugh', 'sad', 'sleep', 'dance', 'explode', 'label', 'count', 'wear'];
+const OVER = new Set(['skull', 'helmet', 'cube', 'crate', 'orb', 'bowl', 'egg']);   // what is worn over a head; anything else sits on top of it
 const NEAR = 3.2, lin = (k) => k, step = () => 1;   // NEAR: how far outside its mark someone starts who walks in
 
 // ------------------------------------------------------------ keyed channels
@@ -129,6 +130,12 @@ const V = {
     const o = { t0: b.t, t1: 1e9, f: (S) => { S.aR = Math.max(S.aR, .46); } }; A.ov.push(o);
     T.hold.push({ t0: b.t, t1: 1e9, by: A, o }); key(T.tr.s, b.t, .2, Math.min(T.sNow, .62 * A.base), ease);
   },
+  // the thing named in "to" goes on who's head and stays there: a helmet or a skull over it, a crown or a star on top
+  wear(sc, A, b, T) {
+    if (!T) return;
+    if (A.rig.kind === 'prop' && T.rig.kind !== 'prop') [A, T] = [T, A];
+    if (A.rig.crown) T.hold.push({ t0: b.t, t1: 1e9, by: A, o: {}, worn: 1 });
+  },
   drop(sc, A, b) {
     for (const P of sc.order) for (const h of P.hold) if (h.t1 > b.t && (h.by === A || P === A)) {
       h.t1 = h.o.t1 = b.t; const x = at(h.by.tr.x, b.t);
@@ -174,7 +181,12 @@ export function evalActor(A, lt, t) {
   S.y = hov + (hov > .02 ? Math.sin(t * 2.1 + A.n) * .06 : 0); S.rx = 0; S.walk = 0; S.ph = 0; S.aL = 0; S.aR = 0; S.wave = 0; S.hx = 0; S.hy = 0; S.mood = ''; S.flap = hov > .3 ? .6 : 0;
   for (const o of A.ov) if (lt >= o.t0 && lt < o.t1) o.f(S, (lt - o.t0) / (o.t1 - o.t0), lt - o.t0);
   const h = A.hold.find(h => lt >= h.t0 && lt < h.t1), rig = A.rig;
-  if (h) {
+  if (h && h.worn) {                                              // on a head: as wide as the head, whatever size its wearer is now
+    const B = h.by.cur, cr = h.by.rig.crown, over = OVER.has(A.shape) && !cr.whole, c = Math.cos(B.ry), s = Math.sin(B.ry);
+    S.s = 2 * cr.r * B.s * (over ? 1.32 : 1.05) / rig.w;
+    S.x = B.x + (cr.p.x * c + cr.p.z * s) * B.s; S.z = B.z + (-cr.p.x * s + cr.p.z * c) * B.s;
+    S.y = B.y + (over ? cr.p.y : cr.top) * B.s * B.sy - rig.h * S.s * (over ? .5 : .1); S.ry = B.ry; S.vis = S.vis && B.vis;
+  } else if (h) {
     const B = h.by.cur, hd = h.by.rig.hand, c = Math.cos(B.ry), s = Math.sin(B.ry);
     S.x = B.x + (hd.x * c + hd.z * s) * B.s; S.z = B.z + (-hd.x * s + hd.z * c) * B.s; S.y = B.y + hd.y * B.s * B.sy - rig.h * S.s * .35; S.ry = B.ry; S.vis = S.vis && B.vis;
   }
