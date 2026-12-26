@@ -34,13 +34,26 @@ stick = load('stick_make_thumb', 'pipeline/stick/make_thumb.py')
 
 class Title(unittest.TestCase):
     def test_what_may_stand_on_a_poster(self):
-        self.assertEqual(th.title_problems('A Cloud Weighs What?'), [])
+        self.assertEqual(th.title_problems('The Mountains Had Wings'), [])
         self.assertTrue(th.title_problems('Clouds'), 'one word is a label, not a title')
         self.assertTrue(th.title_problems('Why Do You See Lightning First'), 'six words')
         self.assertTrue(th.title_problems('Extraordinarily Heavy Cumulonimbus'), 'more than 26 characters')
-        # the stickman reel asks a question: the words of its answer stay off the cover, in the plural as well
-        self.assertEqual(th.title_problems('Sleeps Standing Up?', avoid={'horse'}), [])
-        self.assertIn('gives the answer away (horse)', ' '.join(th.title_problems('Horses Sleep Standing', avoid={'horse'})))
+
+    def test_a_fact_reel_carries_its_whole_question(self):
+        # the first cover read "Never Goes Bad?": it did not say what never goes bad
+        self.assertEqual(th.title_problems('Which Food Never Goes Bad?', kind='fact'), [])
+        self.assertEqual(th.title_problems('Which animal has fingerprints like humans?', kind='fact'), [])
+        for piece in ('Never Goes Bad?', 'Sleeps Standing Up?', 'Which Food Never Goes Bad'):
+            self.assertIn('not a whole question', ' '.join(th.title_problems(piece, kind='fact')), piece)
+        # the words of the answer stay off the cover, in the plural as well
+        self.assertEqual(th.title_problems('Which Animal Sleeps Standing Up?', avoid={'horse'}, kind='fact'), [])
+        self.assertIn('gives the answer away (horse)', ' '.join(th.title_problems('Do Horses Sleep Standing Up?', avoid={'horse'}, kind='fact')))
+
+    def test_a_question_loses_its_lead_in(self):
+        self.assertEqual(th.plain_question('Did you know which animal has fingerprints?'), 'Which animal has fingerprints?')
+        self.assertEqual(th.plain_question('Can you guess which planet rains liquid glass?'), 'Which planet rains liquid glass?')
+        self.assertEqual(th.plain_question('Which food never goes bad?'), 'Which food never goes bad?')
+        self.assertEqual(th.plain_question('Did you know honey never spoils?'), 'Did you know honey never spoils?', 'what follows is no question')
 
     def test_a_reply_is_cleaned_to_one_plain_line(self):
         self.assertEqual(th.clean_title('  "Shani\u2019s  Curse \U0001F525" #shorts. '), "Shani's Curse")
@@ -60,13 +73,18 @@ class Title(unittest.TestCase):
             return th.catchy_title('Which country has the most time zones?', 'France has twelve time zones!', 'fact', **kw)
 
     def test_a_title_that_tells_the_answer_is_sent_back_once(self):
-        got = self.ask(['{"title": "France Has Twelve Zones"}', '{"title": "Most Time Zones on Earth?"}'], avoid={'france', 'twelve'})
-        self.assertEqual(got, ('Most Time Zones on Earth?', 'gemini flash'))
+        got = self.ask(['{"title": "Does France Have Twelve Zones?"}', '{"title": "Which Country Has Most Time Zones?"}'], avoid={'france', 'twelve'})
+        self.assertEqual(got, ('Which Country Has Most Time Zones?', 'gemini flash'))
         self.assertIn('none of these words: france, twelve', self.asked[0])
         self.assertIn('gives the answer away', self.asked[1])
 
+    def test_a_piece_of_the_question_is_sent_back(self):
+        got = self.ask(['{"title": "Most Time Zones?"}', '{"title": "Which Country Has Most Time Zones?"}'])
+        self.assertEqual(got[0], 'Which Country Has Most Time Zones?')
+        self.assertIn('not a whole question', self.asked[1])
+
     def test_without_a_usable_answer_the_video_title_goes_on_the_poster(self):
-        for replies in (['{"title": "Zones"}', 'not json at all'], [SystemExit('no LLM could answer')], [RuntimeError('boom')]):
+        for replies in (['{"title": "Time Zones"}', 'not json at all'], [SystemExit('no LLM could answer')], [RuntimeError('boom')]):
             self.assertEqual(self.ask(replies), ('Which country has the most time zones?', 'video title'), replies)
 
 
@@ -181,11 +199,23 @@ class ReelCover(unittest.TestCase):
         self.assertEqual(stick.poster_object(g, intro_has_one, NARR, DECLARED, drawn, self.AVOID), 'clock')
         self.assertEqual(stick.poster_object(g, answer_first, NARR, DECLARED, {'france-map'}, self.AVOID), '', 'a question mark instead')
 
+    def test_the_reels_own_question_goes_on_the_cover(self):
+        meta = {'title': 'Which food never goes bad?', 'question': 'Did you know which food never goes bad?', 'topic': 'Honey never spoils'}
+        self.assertEqual(stick.own_question(meta, {'honey'}), ('Which food never goes bad?', True))
+        # too long for a cover: an LLM is asked to say it shorter, starting from the question without its lead-in
+        long = {'question': "Did you know how long your body's blood vessels would stretch if laid end to end?"}
+        self.assertEqual(stick.own_question(long, set()), ("How long your body's blood vessels would stretch if laid end to end?", False))
+        # a title that tells the fact is never the cover
+        self.assertEqual(stick.own_question({'title': 'Does honey ever go bad?', 'question': 'Which food never goes bad?'}, {'honey'}),
+                         ('Which food never goes bad?', True))
+        self.assertEqual(stick.own_question({'title': 'Honey never spoils'}, {'honey'}), ('Did You Know?', False))
+
     def test_the_title_is_broken_into_sticker_lines(self):
-        lines, mark = stick.title_lines('Most Time Zones on Earth?')
-        self.assertEqual(' '.join(lines), 'MOST TIME ZONES ON EARTH?')
+        lines, mark = stick.title_lines('Which food never goes bad?')
+        self.assertEqual(' '.join(lines), 'WHICH FOOD NEVER GOES BAD?')
         self.assertLessEqual(len(lines), 3)
-        self.assertEqual('MOST TIME ZONES ON EARTH?'.split()[mark], 'EARTH?')
+        self.assertEqual('WHICH FOOD NEVER GOES BAD?'.split()[mark], 'NEVER')
+        self.assertLessEqual(len(stick.title_lines('Which animal has fingerprints like humans?')[0]), 4)
 
 
 if __name__ == '__main__':

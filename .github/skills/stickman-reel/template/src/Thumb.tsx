@@ -10,8 +10,9 @@ import { Obj, QMark, Star } from './props';
  of cut out of the video. A frame of the reel is either the intro, which says nothing by itself, or the answer, which
  gives the fact away before anyone has tapped.
 
- The catchy title on sticker blocks, the host wondering, and next to it the thing the question is about (or a big
- question mark when the reel has no object that can be shown without giving the answer away). Everything that has to
+ The reel's question on sticker blocks ("Which Food Never Goes Bad?", whole, so the cover says what is being asked),
+ the host wondering, and next to it the thing the question is about (or a big question mark when the reel has no
+ object that can be shown without giving the answer away). Everything that has to
  be read stays between 15 % and 85 % of the height: Instagram's profile grid shows only the middle of a cover.
 
  Rendered as a still by pipeline/stick/make_thumb.py, which passes the props:
@@ -37,8 +38,8 @@ const HOSTS: { pose: Pose; face: Face }[] = [
   { pose: 'think', face: 'surprised' },
   { pose: 'explain', face: 'surprised' },
 ];
-const DROP = 170;                                  // the poster's ground line lies this far under the reel's (y = 790)
-const TITLE = { top: 148, w: 476, h: 252, cap: 0.92 };   // where the title stands (design px) and its largest scale
+const DROP = 190;                                  // the poster's ground line lies this far under the reel's (y = 810)
+const TITLE = { top: 148, w: 476, h: 272, cap: 0.92 };   // where the title stands (design px) and its largest scale
 const BASE = 100;                                  // font size the title is laid out in before it is scaled to fit
 
 export const Thumb: React.FC<ThumbProps> = ({ lines, mark, obj, seed }) => {

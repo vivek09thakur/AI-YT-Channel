@@ -9,8 +9,9 @@ folk_poster   folk-art stories: the story's own picture drawn again for the post
 title_poster  the poster of last resort for any video: a frame of it pushed back, the title across it.
 The stickman reel draws its poster in its own kit (pipeline/stick/make_thumb.py, the Thumb composition).
 
-catchy_title  the words on a poster: an LLM is asked for 2 to 5 words about the video that make a viewer stop; the
-              video's own title stands in when no model answers.
+catchy_title  the words on a poster: an LLM is asked for a few words about the video that make a viewer stop (a story:
+              2 to 5 words; a fact reel: its question, whole, so that the cover says what is being asked); the video's
+              own title stands in when no model answers.
 ensure        the last step of the Thumbnail stage of every generate workflow: a video leaves with a designed poster
               that carries a title, never with a bare frame. Every poster is saved with a note next to it
               (thumb.json: kind, title, who made it, the file's sha1); a thumb.jpg without a matching note is a frame
@@ -37,7 +38,12 @@ STORY_FONT, FACTS_FONT = 'YatraOne-Regular.ttf', 'Poppins-Bold.ttf'
 # a title stays between these two lines; the picture may run past them.
 SAFE_TOP, SAFE_BOTTOM = 0.15, 0.85
 WHITE, GOLD, EDGE = (255, 250, 238), (255, 206, 64), (26, 14, 44)   # the folk-art Short's own words (folk2d/overlay.py)
-TITLE_WORDS, TITLE_CHARS = (2, 5), 26   # a catchy title: this many words, at most this many characters
+# a title on a poster: (fewest, most words), most characters. A story gets a short hook. A fact reel gets its question
+# and that has to be whole: on 26 Dec 2026 the first cover read "Never Goes Bad?", which does not say what never goes
+# bad; "Which Food Never Goes Bad?" does, and needs the room.
+TITLE_LIMITS = {'story': ((2, 5), 26), 'fact': ((3, 8), 44)}
+ASKS = frozenset('which what how why who whose where when can could do does did is are was were will would should has have'.split())
+LEAD_IN = re.compile(r'^(?:did you know|do you know|can you guess|have you ever wondered|ever wondered|guess)\b[\s,:]*(?:that\b\s*)?', re.I)
 TITLE_DEADLINE = 75                     # seconds the whole ask may take: a render job does not wait on a stalled model
 
 INK = (42, 15, 30)          # plum, the mythology channel's shadow colour
@@ -181,13 +187,28 @@ def clean_title(text):
     return ' '.join(t.split()).strip(" .,:;-'")
 
 
-def title_problems(text, avoid=()):
-    """What keeps a catchy title off the poster, [] when it can go on. `avoid` = words that would give the answer away."""
+def plain_question(text):
+    """A question without its lead-in: "Did you know which animal has fingerprints?" -> "Which animal has fingerprints?".
+    Left as it is when what follows the lead-in is not a question by itself."""
+    t = clean_title(text)
+    rest = LEAD_IN.sub('', t, count=1)
+    if rest != t and rest.split() and rest.split()[0].lower() in ASKS:
+        t = rest[:1].upper() + rest[1:]
+    return t
+
+
+def title_problems(text, avoid=(), kind='story'):
+    """What keeps a title off the poster, [] when it can go on. `avoid` = words that would give the answer away.
+    kind 'fact': the title is the reel's question and has to be a whole one."""
+    (lo, hi), chars = TITLE_LIMITS.get(kind, TITLE_LIMITS['story'])
     words, problems = text.split(), []
-    if not TITLE_WORDS[0] <= len(words) <= TITLE_WORDS[1]:
-        problems.append(f'it has {len(words)} words, need {TITLE_WORDS[0]} to {TITLE_WORDS[1]}')
-    if len(text) > TITLE_CHARS:
-        problems.append(f'it has {len(text)} characters, at most {TITLE_CHARS}')
+    if not lo <= len(words) <= hi:
+        problems.append(f'it has {len(words)} words, need {lo} to {hi}')
+    if len(text) > chars:
+        problems.append(f'it has {len(text)} characters, at most {chars}')
+    if kind == 'fact' and not (text.endswith('?') and words and words[0].lower() in ASKS):
+        problems.append('it is not a whole question: it has to start with a question word (Which, What, How, Why ...), '
+                        'say what it asks about, and end with "?"')
     said = {_stem(w) for w in text.split()}
     told = sorted(w for w in {_stem(a) for a in avoid} if w and w in said)
     if told:
@@ -202,21 +223,26 @@ Narration of the video:
 
 Write the title that stands on this Short's thumbnail: the words that make someone who is scrolling stop and tap.
 - {lo} to {hi} words, at most {chars} characters in total. Title Case. No hashtags, no emojis, no quotation marks.
-- It is about THIS video: name the character, the thing or the strange fact at its heart, in words a ten-year-old knows.
-- A promise or a puzzle. Not a summary of the video, and not its full title again.
+- It has to make sense by itself to someone who has not seen the video: a whole phrase, never a clipped piece of one.
+- Words a ten-year-old knows.
 {rule}
 Return JSON: {{"title": "<the thumbnail title>"}}'''
 TITLE_RULES = {
-    'story': '- Do not give the ending away. The form, from other stories: "The Mountains Had Wings", "A Curse on the King", '
-             '"Why Shiva Drank Poison".',
-    'fact': '- The video asks a question and answers it a few seconds in: never give the answer away{avoid}. The form, from '
-            'other facts: "It Rains Glass Here?", "Sleeps Standing Up?", "A Cloud Weighs What?".',
+    'story': '- It is about THIS story: name the character or the strange thing at its heart. A promise or a puzzle, not a '
+             'summary and not the full title again. Do not give the ending away. The form, from other stories: '
+             '"The Mountains Had Wings", "A Curse on the King", "Why Shiva Drank Poison".',
+    'fact': '- The video asks a question and answers it a few seconds in. Write that question, whole and as short as it can '
+            'be said. It starts with a question word, names what it asks about (which food, which animal, which planet) and '
+            'ends with "?". No lead-in such as "Did you know" or "Can you guess". Never give the answer away{avoid}.\n'
+            '- Right: "Which Food Never Goes Bad?", "Which Animal Sleeps Standing Up?", "How Much Does a Cloud Weigh?". '
+            'Wrong, because they do not say what: "Never Goes Bad?", "Sleeps Standing Up?".',
 }
 
 
 def catchy_title(title, script='', kind='story', avoid=(), provider='auto', model=''):
-    """(the words for the poster, who wrote them). An LLM is asked for a catchy title about the video: the generators'
-    own fallback chain, two tries, TITLE_DEADLINE seconds in all. When none answers with a usable one, the video's own
+    """(the words for the poster, who wrote them). An LLM is asked for a catchy title about the video (kind 'story')
+    or for the reel's question said whole and short (kind 'fact'): the generators' own fallback chain, two tries,
+    TITLE_DEADLINE seconds in all. When none answers with a usable one, the video's own
     title goes on the poster, which wraps and shrinks it to fit. Never raises."""
     title = clean_title(title)
     try:
@@ -232,8 +258,8 @@ def catchy_title(title, script='', kind='story', avoid=(), provider='auto', mode
     model = model or DEFAULT_MODEL.get(provider, '')
     words = sorted({_stem(a) for a in avoid} - {''})
     rule = TITLE_RULES.get(kind, TITLE_RULES['story']).format(avoid=f' (none of these words: {", ".join(words)})' if words else '')
-    messages = [{'role': 'user', 'content': TITLE_PROMPT.format(title=title, script=str(script)[:4000], lo=TITLE_WORDS[0], hi=TITLE_WORDS[1],
-                                                                chars=TITLE_CHARS, rule=rule)}]
+    (lo, hi), chars = TITLE_LIMITS.get(kind, TITLE_LIMITS['story'])
+    messages = [{'role': 'user', 'content': TITLE_PROMPT.format(title=title, script=str(script)[:4000], lo=lo, hi=hi, chars=chars, rule=rule)}]
     got = {}
 
     def ask():
@@ -241,7 +267,7 @@ def catchy_title(title, script='', kind='story', avoid=(), provider='auto', mode
             for _ in range(2):
                 reply, _usage, p, m = call_with_fallback(provider, model, TITLE_SYSTEM, messages, 600)
                 cand = clean_title(parse_answer(reply).get('title'))
-                problems = title_problems(cand, avoid) if cand else ['the reply had no "title"']
+                problems = title_problems(cand, avoid, kind) if cand else ['the reply had no "title"']
                 if not problems:
                     got['title'], got['by'] = cand, f'{p} {m}'
                     return

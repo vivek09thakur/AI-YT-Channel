@@ -7,8 +7,12 @@ Until 26 Dec 2026 the thumbnail was the frame at 30 % of the reel. The answer is
 in, so that frame was the answer scene: the cover told the fact before anyone had tapped. This renders the kit's
 Thumb composition (template/src/Thumb.tsx) as one still instead:
 
-  the title   2 to 5 words an LLM writes about the question (thumbnail.catchy_title). It may not use the words that
-              give the answer away: the distinctive words of the answer line that the two intro questions do not say.
+  the title   the reel's question, whole: "Which Food Never Goes Bad?", not "Never Goes Bad?" (the first cover, on
+              26 Dec 2026, read like that and did not say what was being asked). The reel's own title is that question
+              and goes on the cover as it is when it is one (starts with a question word, ends with "?", 3 to 8 words,
+              at most 44 characters); a longer one is said shorter by an LLM under the same rules
+              (thumbnail.catchy_title). Never a word that gives the answer away: the distinctive words of the answer
+              line that the two intro questions do not say.
   the object  one of the reel's own drawn objects next to the host: the first one an intro scene shows, else the first
               one of the reel whose name and description do not use those words; none left, a big question mark.
   the look    colours and the host's pose change from reel to reel (the run number), so a page's covers differ.
@@ -25,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import thumbnail as TH   # noqa: E402
 
-TITLE_BOX = (476, 252)   # the title's band in Thumb.tsx (TITLE.w, TITLE.h), for the line breaks
+TITLE_BOX = (476, 272)   # the title's band in Thumb.tsx (TITLE.w, TITLE.h), for the line breaks
 FRAME = 12               # of the 30 frames of the Thumb composition: past the Stage's fade-in on a cut
 NPX = 'npx.cmd' if os.name == 'nt' else 'npx'
 
@@ -94,6 +98,19 @@ def poster_object(G, scenes_src, narr, declared, drawn, avoid):
     return ''
 
 
+def own_question(meta, avoid):
+    """(the reel's own question for the cover, whether it can go on as it is). meta.json carries it as `title`, and
+    with a lead-in ("Did you know ...") as `question` and `topic`. The first of them that is a whole question within
+    the cover's limits and tells nothing of the answer is taken as it is; otherwise the first that tells nothing, for
+    an LLM to say shorter."""
+    asked = [TH.plain_question(meta.get(k) or '') for k in ('title', 'question', 'topic')]
+    asked = [q for q in dict.fromkeys(asked) if q and not tells(q, avoid)]
+    for q in asked:
+        if not TH.title_problems(q, avoid, 'fact'):
+            return q, True
+    return (asked[0] if asked else 'Did You Know?'), False
+
+
 def title_lines(title, max_lines=3):
     """(lines, index of the word in red): the title in capitals, broken the way that lets it stand largest in the
     poster's title band. Measured with Poppins Bold, which runs about as wide as the kit's Baloo; Thumb.tsx measures
@@ -142,12 +159,14 @@ def main():
     meta, narr, declared = load('meta.json', {}), load('narration.json', {}), load('objects.json', [])
     G = kit_tools()
     avoid = answer_words(G, narr) if G and narr.get('lines') else set()
-    # the reel's own question is what stands on the poster when no model answers; never a title that tells the fact
-    plain = next((t for t in (str(meta.get('title') or ''), str(meta.get('question') or ''), str(meta.get('topic') or '')) if t and not tells(t, avoid)),
-                 'Did You Know?')
+    plain, fits = own_question(meta, avoid)
     if a.title:
         title, by = TH.clean_title(a.title), 'given'
+    elif fits:
+        title, by = plain, "the reel's own question"
+        print(f'thumbnail title: "{title}", the reel\'s own question', flush=True)
     else:
+        # too long for a cover, or not a question: an LLM says it shorter. When none answers it goes on as it is.
         script = Path(a.script).read_text(encoding='utf-8', errors='replace') if a.script and Path(a.script).is_file() \
             else ' '.join(str(L.get('text', '')) for L in narr.get('lines', []))
         title, by = TH.catchy_title(plain, script, 'fact', avoid=avoid, provider=a.provider, model=a.model)
