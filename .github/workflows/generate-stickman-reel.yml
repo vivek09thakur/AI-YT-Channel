@@ -8,7 +8,8 @@ name: Generate - Stickman fact reel
 # fact video draws what it talks about, and a stickman presents it where it has something to do. The kit renders that,
 # publishes to stickman/<slug>-<run> and uploads to the accounts of group
 # "stickman". By hand: same, or give your own topic / script.
-# Two engines draw it (input `engine`, for scheduled runs the repository variable STICKMAN_ENGINE, default stick-figure):
+# Two engines draw it (a manual run: input `engine`; a scheduled slot, and a run the external trigger starts as one: the
+# repository variable STICKMAN_ENGINE, stick-figure while it is not set):
 #   stick-figure  since 27 Dec 2026: the canvas engine of the stick-figure skill (.github/skills/stick-figure, from
 #                 github.com/artemnovitckii/claude-animation-skills, MIT) with our kit on it: a bright cartoon world, a
 #                 stick person with a big white head, a camera that never stands still, whip transitions, one- or
@@ -118,9 +119,11 @@ permissions:
 env:
   DAILY_TARGET: '2'   # scheduled videos per day (guard job)
   DUE_UTC: '02:30 04:30'   # when the 1st and 2nd reel of the day are due (8:00 am and 10:00 am IST); guard job
-  # the engine and its kit (see the header): the fact folder, the lock file and every engine step follow from these two
-  ENGINE: ${{ inputs.engine || vars.STICKMAN_ENGINE || 'stick-figure' }}
-  KIT: ${{ (inputs.engine || vars.STICKMAN_ENGINE || 'stick-figure') == 'classic' && '.github/skills/stickman-reel' || '.github/skills/stick-figure' }}
+  # the engine and its kit (see the header): the fact folder, the lock file and every engine step follow from these two.
+  # A run the external trigger starts (auto) carries the form's default engine, so for it the variable decides, as for a
+  # scheduled slot; until 27 Dec 2026 such a run ignored STICKMAN_ENGINE.
+  ENGINE: ${{ (github.event_name == 'schedule' || inputs.auto) && (vars.STICKMAN_ENGINE || 'stick-figure') || inputs.engine || 'stick-figure' }}
+  KIT: ${{ ((github.event_name == 'schedule' || inputs.auto) && (vars.STICKMAN_ENGINE || 'stick-figure') || inputs.engine || 'stick-figure') == 'classic' && '.github/skills/stickman-reel' || '.github/skills/stick-figure' }}
   PROJECT: work/reel
   PYTHONUNBUFFERED: '1'
   # scheduled runs have no inputs: these are the defaults used then
