@@ -1,0 +1,56 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 33.67,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know horses possess a special built-in body mechanism?",
+   "t0": 0.6,
+   "t1": 3.9,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "Have you ever wondered how they manage to rest without falling over?",
+   "t0": 4.8,
+   "t1": 7.92,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "It is all thanks to their amazing stay apparatus!",
+   "t0": 8.82,
+   "t1": 11.64,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "This clever system of tendons and ligaments locks their leg joints in place.",
+   "t0": 12.54,
+   "t1": 16.56,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "Because of this natural lock, they can relax and nap safely while remaining upright.",
+   "t0": 17.46,
+   "t1": 22.1,
+   "para": true
+  },
+  {
+   "i": 5,
+   "text": "They only lie down on the ground when they need deep REM sleep.",
+   "t0": 23.0,
+   "t1": 26.03,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "If you like knowing facts like this, subscribe and follow for more.",
+   "t0": 26.93,
+   "t1": 30.67,
+   "para": true
+  }
+ ]
+}

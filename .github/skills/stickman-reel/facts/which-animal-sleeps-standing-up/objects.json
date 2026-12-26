@@ -1,0 +1,18 @@
+[
+ {
+  "name": "horse",
+  "draw": "a brown cartoon horse standing upright with a long tail, a dark mane, and strong legs in a green field"
+ },
+ {
+  "name": "tendon",
+  "draw": "a detailed brown anatomical zoom-in of a horse leg joint showing strong connected tendons and ligaments"
+ },
+ {
+  "name": "sleeping-horse",
+  "draw": "a brown cartoon horse standing peacefully with eyes closed and ZZZ letters floating up from its head"
+ },
+ {
+  "name": "lying-horse",
+  "draw": "a brown cartoon horse resting completely flat on its side on the green grass taking a deep sleep"
+ }
+]
