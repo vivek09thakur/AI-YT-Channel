@@ -1,0 +1,781 @@
+{
+ "fps": 30,
+ "duration": 59.48,
+ "total_frames": 1784,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "How did the planet Saturn leave",
+   "t0": 0.15,
+   "t1": 1.525,
+   "f0": 4,
+   "f1": 46,
+   "words": [
+    {
+     "w": "How",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 9
+    },
+    {
+     "w": "the",
+     "f": 14
+    },
+    {
+     "w": "planet",
+     "f": 19
+    },
+    {
+     "w": "Saturn",
+     "f": 28
+    },
+    {
+     "w": "leave",
+     "f": 38
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "his footprints on a mortal king?",
+   "t0": 1.525,
+   "t1": 2.9,
+   "f0": 46,
+   "f1": 87,
+   "words": [
+    {
+     "w": "his",
+     "f": 46
+    },
+    {
+     "w": "footprints",
+     "f": 51
+    },
+    {
+     "w": "on",
+     "f": 66
+    },
+    {
+     "w": "a",
+     "f": 70
+    },
+    {
+     "w": "mortal",
+     "f": 71
+    },
+    {
+     "w": "king?",
+     "f": 81
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "King Vikramaditya sits proudly in his royal court.",
+   "t0": 3.8,
+   "t1": 6.62,
+   "f0": 114,
+   "f1": 199,
+   "words": [
+    {
+     "w": "King",
+     "f": 114
+    },
+    {
+     "w": "Vikramaditya",
+     "f": 122
+    },
+    {
+     "w": "sits",
+     "f": 146
+    },
+    {
+     "w": "proudly",
+     "f": 154
+    },
+    {
+     "w": "in",
+     "f": 168
+    },
+    {
+     "w": "his",
+     "f": 172
+    },
+    {
+     "w": "royal",
+     "f": 178
+    },
+    {
+     "w": "court.",
+     "f": 189
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "He claims his rule defies the nine planets.",
+   "t0": 7.07,
+   "t1": 9.47,
+   "f0": 212,
+   "f1": 284,
+   "words": [
+    {
+     "w": "He",
+     "f": 212
+    },
+    {
+     "w": "claims",
+     "f": 216
+    },
+    {
+     "w": "his",
+     "f": 229
+    },
+    {
+     "w": "rule",
+     "f": 235
+    },
+    {
+     "w": "defies",
+     "f": 243
+    },
+    {
+     "w": "the",
+     "f": 255
+    },
+    {
+     "w": "nine",
+     "f": 261
+    },
+    {
+     "w": "planets.",
+     "f": 270
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "Shani hears this bold boast from the dark heavens.",
+   "t0": 10.37,
+   "t1": 12.92,
+   "f0": 311,
+   "f1": 388,
+   "words": [
+    {
+     "w": "Shani",
+     "f": 311
+    },
+    {
+     "w": "hears",
+     "f": 320
+    },
+    {
+     "w": "this",
+     "f": 330
+    },
+    {
+     "w": "bold",
+     "f": 337
+    },
+    {
+     "w": "boast",
+     "f": 345
+    },
+    {
+     "w": "from",
+     "f": 354
+    },
+    {
+     "w": "the",
+     "f": 361
+    },
+    {
+     "w": "dark",
+     "f": 367
+    },
+    {
+     "w": "heavens.",
+     "f": 375
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "The strict lord of cosmic justice accepts the wager.",
+   "t0": 13.37,
+   "t1": 16.0,
+   "f0": 401,
+   "f1": 480,
+   "words": [
+    {
+     "w": "The",
+     "f": 401
+    },
+    {
+     "w": "strict",
+     "f": 407
+    },
+    {
+     "w": "lord",
+     "f": 418
+    },
+    {
+     "w": "of",
+     "f": 425
+    },
+    {
+     "w": "cosmic",
+     "f": 429
+    },
+    {
+     "w": "justice",
+     "f": 440
+    },
+    {
+     "w": "accepts",
+     "f": 452
+    },
+    {
+     "w": "the",
+     "f": 465
+    },
+    {
+     "w": "wager.",
+     "f": 471
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "He warns that no mortal escapes his heavy gaze.",
+   "t0": 16.9,
+   "t1": 19.4,
+   "f0": 507,
+   "f1": 582,
+   "words": [
+    {
+     "w": "He",
+     "f": 507
+    },
+    {
+     "w": "warns",
+     "f": 511
+    },
+    {
+     "w": "that",
+     "f": 521
+    },
+    {
+     "w": "no",
+     "f": 529
+    },
+    {
+     "w": "mortal",
+     "f": 533
+    },
+    {
+     "w": "escapes",
+     "f": 544
+    },
+    {
+     "w": "his",
+     "f": 558
+    },
+    {
+     "w": "heavy",
+     "f": 564
+    },
+    {
+     "w": "gaze.",
+     "f": 574
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 6,
+   "text": "Vikramaditya immediately flees his golden palace in secret disguise.",
+   "t0": 19.85,
+   "t1": 23.69,
+   "f0": 596,
+   "f1": 711,
+   "words": [
+    {
+     "w": "Vikramaditya",
+     "f": 596
+    },
+    {
+     "w": "immediately",
+     "f": 619
+    },
+    {
+     "w": "flees",
+     "f": 640
+    },
+    {
+     "w": "his",
+     "f": 650
+    },
+    {
+     "w": "golden",
+     "f": 656
+    },
+    {
+     "w": "palace",
+     "f": 668
+    },
+    {
+     "w": "in",
+     "f": 679
+    },
+    {
+     "w": "secret",
+     "f": 683
+    },
+    {
+     "w": "disguise.",
+     "f": 695
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 7,
+   "text": "Severe poverty and endless ruin track him across towns.",
+   "t0": 24.59,
+   "t1": 27.7,
+   "f0": 738,
+   "f1": 831,
+   "words": [
+    {
+     "w": "Severe",
+     "f": 738
+    },
+    {
+     "w": "poverty",
+     "f": 750
+    },
+    {
+     "w": "and",
+     "f": 764
+    },
+    {
+     "w": "endless",
+     "f": 770
+    },
+    {
+     "w": "ruin",
+     "f": 784
+    },
+    {
+     "w": "track",
+     "f": 792
+    },
+    {
+     "w": "him",
+     "f": 803
+    },
+    {
+     "w": "across",
+     "f": 809
+    },
+    {
+     "w": "towns.",
+     "f": 821
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 8,
+   "text": "Every clever escape plan completely fails the desperate king.",
+   "t0": 28.15,
+   "t1": 31.37,
+   "f0": 844,
+   "f1": 941,
+   "words": [
+    {
+     "w": "Every",
+     "f": 844
+    },
+    {
+     "w": "clever",
+     "f": 854
+    },
+    {
+     "w": "escape",
+     "f": 865
+    },
+    {
+     "w": "plan",
+     "f": 876
+    },
+    {
+     "w": "completely",
+     "f": 884
+    },
+    {
+     "w": "fails",
+     "f": 902
+    },
+    {
+     "w": "the",
+     "f": 911
+    },
+    {
+     "w": "desperate",
+     "f": 917
+    },
+    {
+     "w": "king.",
+     "f": 934
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 9,
+   "text": "Hunger and exhaustion break his proud royal spirit down.",
+   "t0": 32.27,
+   "t1": 35.22,
+   "f0": 968,
+   "f1": 1057,
+   "words": [
+    {
+     "w": "Hunger",
+     "f": 968
+    },
+    {
+     "w": "and",
+     "f": 979
+    },
+    {
+     "w": "exhaustion",
+     "f": 985
+    },
+    {
+     "w": "break",
+     "f": 1004
+    },
+    {
+     "w": "his",
+     "f": 1013
+    },
+    {
+     "w": "proud",
+     "f": 1019
+    },
+    {
+     "w": "royal",
+     "f": 1028
+    },
+    {
+     "w": "spirit",
+     "f": 1038
+    },
+    {
+     "w": "down.",
+     "f": 1049
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 10,
+   "text": "He wanders alone through harsh and totally unforgiving deserts.",
+   "t0": 35.67,
+   "t1": 38.91,
+   "f0": 1070,
+   "f1": 1167,
+   "words": [
+    {
+     "w": "He",
+     "f": 1070
+    },
+    {
+     "w": "wanders",
+     "f": 1074
+    },
+    {
+     "w": "alone",
+     "f": 1086
+    },
+    {
+     "w": "through",
+     "f": 1095
+    },
+    {
+     "w": "harsh",
+     "f": 1108
+    },
+    {
+     "w": "and",
+     "f": 1117
+    },
+    {
+     "w": "totally",
+     "f": 1122
+    },
+    {
+     "w": "unforgiving",
+     "f": 1135
+    },
+    {
+     "w": "deserts.",
+     "f": 1155
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 11,
+   "text": "At last,",
+   "t0": 39.81,
+   "t1": 40.276,
+   "f0": 1194,
+   "f1": 1208,
+   "words": [
+    {
+     "w": "At",
+     "f": 1194
+    },
+    {
+     "w": "last,",
+     "f": 1199
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 11,
+   "text": "Shani reveals his terrifying and vast cosmic form.",
+   "t0": 40.276,
+   "t1": 43.54,
+   "f0": 1208,
+   "f1": 1306,
+   "words": [
+    {
+     "w": "Shani",
+     "f": 1208
+    },
+    {
+     "w": "reveals",
+     "f": 1220
+    },
+    {
+     "w": "his",
+     "f": 1236
+    },
+    {
+     "w": "terrifying",
+     "f": 1243
+    },
+    {
+     "w": "and",
+     "f": 1267
+    },
+    {
+     "w": "vast",
+     "f": 1274
+    },
+    {
+     "w": "cosmic",
+     "f": 1283
+    },
+    {
+     "w": "form.",
+     "f": 1297
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 12,
+   "text": "He explains the inescapable and brutal laws of time.",
+   "t0": 43.99,
+   "t1": 46.87,
+   "f0": 1320,
+   "f1": 1406,
+   "words": [
+    {
+     "w": "He",
+     "f": 1320
+    },
+    {
+     "w": "explains",
+     "f": 1324
+    },
+    {
+     "w": "the",
+     "f": 1340
+    },
+    {
+     "w": "inescapable",
+     "f": 1346
+    },
+    {
+     "w": "and",
+     "f": 1368
+    },
+    {
+     "w": "brutal",
+     "f": 1374
+    },
+    {
+     "w": "laws",
+     "f": 1386
+    },
+    {
+     "w": "of",
+     "f": 1394
+    },
+    {
+     "w": "time.",
+     "f": 1398
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 13,
+   "text": "The humbled king bows his tired and aching head.",
+   "t0": 47.77,
+   "t1": 50.19,
+   "f0": 1433,
+   "f1": 1506,
+   "words": [
+    {
+     "w": "The",
+     "f": 1433
+    },
+    {
+     "w": "humbled",
+     "f": 1439
+    },
+    {
+     "w": "king",
+     "f": 1452
+    },
+    {
+     "w": "bows",
+     "f": 1459
+    },
+    {
+     "w": "his",
+     "f": 1467
+    },
+    {
+     "w": "tired",
+     "f": 1472
+    },
+    {
+     "w": "and",
+     "f": 1482
+    },
+    {
+     "w": "aching",
+     "f": 1487
+    },
+    {
+     "w": "head.",
+     "f": 1498
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 14,
+   "text": "He presses those glowing footprints into stone to remember.",
+   "t0": 50.64,
+   "t1": 53.47,
+   "f0": 1519,
+   "f1": 1604,
+   "words": [
+    {
+     "w": "He",
+     "f": 1519
+    },
+    {
+     "w": "presses",
+     "f": 1523
+    },
+    {
+     "w": "those",
+     "f": 1534
+    },
+    {
+     "w": "glowing",
+     "f": 1543
+    },
+    {
+     "w": "footprints",
+     "f": 1555
+    },
+    {
+     "w": "into",
+     "f": 1572
+    },
+    {
+     "w": "stone",
+     "f": 1579
+    },
+    {
+     "w": "to",
+     "f": 1587
+    },
+    {
+     "w": "remember.",
+     "f": 1591
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 15,
+   "text": "Subscribe for a new story every day.",
+   "t0": 54.37,
+   "t1": 56.48,
+   "f0": 1631,
+   "f1": 1694,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1631
+    },
+    {
+     "w": "for",
+     "f": 1651
+    },
+    {
+     "w": "a",
+     "f": 1657
+    },
+    {
+     "w": "new",
+     "f": 1659
+    },
+    {
+     "w": "story",
+     "f": 1666
+    },
+    {
+     "w": "every",
+     "f": 1677
+    },
+    {
+     "w": "day.",
+     "f": 1688
+    }
+   ]
+  }
+ ]
+}
