@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-26 | physics | **Why Does a Magnet Fall Slowly Through Copper?** | 1:24 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-magnet-falls-slowly-through-copper-69/reel.mp4) (8 MB) | [#69](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51891198905) |
 | 2026-12-26 | mcu | **Why Does Hulk Get Stronger the Angrier He Gets?** | 1:11 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-hulk-gets-stronger-when-he-gets-angr-68/reel.mp4) (5 MB) | [#68](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51878307994) |
 | 2026-12-25 | physics | **Why Does Shaking Ketchup Make It Flow?** | 1:02 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-ketchup-flows-easier-when-you-shake-64/reel.mp4) (6 MB) | [#64](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51718013897) |
 | 2026-12-25 | physics | **Why Can This Glass Tear Shatter a Bullet?** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-prince-ruperts-drops-are-virtually-i-63/reel.mp4) (5 MB) | [#63](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51702752031) |
