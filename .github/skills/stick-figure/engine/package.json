@@ -1,0 +1,8 @@
+{
+  "name": "stick-figure-engine",
+  "private": true,
+  "description": "What the stick-figure engine needs to drive headless Chrome (tools/render.js). The browser itself is the runner's Chrome.",
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

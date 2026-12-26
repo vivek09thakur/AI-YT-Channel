@@ -3,7 +3,9 @@ name: stickman-reel
 description: Remotion kit that turns an English "did you know" fact narration (MP3 + narration.json) into a 9:16 animated fact reel that shows the object it talks about, drawn as an SVG illustration, presented by a classic hand-drawn stickman, with synced captions. Used by generate-stickman-reel.yml; can also be driven by hand.
 ---
 
-# Stickman fact reel kit
+# Stickman fact reel kit (the classic engine)
+
+Since 27 Dec 2026 `generate-stickman-reel.yml` draws the reel with the stick-figure engine (`.github/skills/stick-figure`). This kit is still wired in as engine `classic` (workflow input `engine`, repository variable `STICKMAN_ENGINE`).
 
 Turns a **voice MP3 + `narration.json`** (from `pipeline/tts.py`) into a vertical video (1080×1920, 30 fps) in a stickman fact style: the thing the voice talks about drawn big on a flat bright background, a classic hand-drawn stickman as the host (very big round head with a hair tuft, oval eyes, brows, wide smile, hair-thin limbs, glove hands) where it has something to do, a caption card at the bottom, a small tag chip at the top and a subscribe/follow ending. In the Action the story files (`src/data.ts`, `src/scenes.tsx`) are written by an LLM following `pipeline/prompt/CONTRACT_STICKMAN.md`, which also lists the objects the scenes show (`objects.json`); each object is then drawn by its own LLM call into `src/objects.ts`. This file is the human cheat-sheet for the same kit.
 

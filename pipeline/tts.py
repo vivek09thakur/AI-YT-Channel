@@ -63,14 +63,19 @@ def to_pcm(path):
     return r.stdout
 
 
-def trim_silence(pcm, thresh=400):
+def trim_span(pcm, thresh=400):
+    """(first, last + 1) sample that trim_silence keeps."""
     import array
     a = array.array('h'); a.frombytes(pcm)
     n = len(a); i, j = 0, n
     while i < n and abs(a[i]) < thresh: i += 1
     while j > i and abs(a[j - 1]) < thresh: j -= 1
-    i = max(0, i - SR // 20); j = min(n, j + SR // 10)
-    return a[i:j].tobytes()
+    return max(0, i - SR // 20), min(n, j + SR // 10)
+
+
+def trim_silence(pcm, thresh=400):
+    i, j = trim_span(pcm, thresh)
+    return pcm[i * 2:j * 2]
 
 
 def quiet_cut(pcm, t_lo, t_hi, win=0.02):
@@ -194,8 +199,34 @@ def map_words_to_lines(words, lines):
     return bounds
 
 
+LINE_WORDS = {}   # line index -> [(word, start, end)] in seconds from the start of that line's audio; filled by synth_whole
+
+
+def words_by_line(words, lines):
+    """The word boundaries of each line: the walk of map_words_to_lines, keeping the words."""
+    joined, spans, pos = '', [], 0
+    for L in lines:
+        if joined:
+            joined += ' '; pos += 1
+        spans.append((pos, pos + len(L['text']))); joined += L['text']; pos += len(L['text'])
+    low, cursor, li, out = joined.lower(), 0, 0, [[] for _ in lines]
+    for s, e, w in words:
+        w = w.strip().lower()
+        if not w:
+            continue
+        idx = low.find(w, cursor)
+        if idx < 0 or idx - cursor > 120:
+            continue
+        cursor = idx + len(w)
+        while li < len(spans) - 1 and idx >= spans[li + 1][0]:
+            li += 1
+        out[li].append((s, e, w))
+    return out
+
+
 def synth_whole(lines, voice, rate, out):
-    """Whole-script synthesis with retries + fallback voices; returns (voice_used, [pcm per line]) or None."""
+    """Whole-script synthesis with retries + fallback voices; returns (voice_used, [pcm per line]) or None. The word
+    boundaries of the take are kept in LINE_WORDS (the stick-figure reel times its captions word by word)."""
     import random, time
     text = ' '.join(L['text'] for L in lines)
     path = out / 'voice_raw.mp3'
@@ -217,6 +248,15 @@ def synth_whole(lines, voice, rate, out):
                     if len(seg) < SR * 2 // 5:
                         raise RuntimeError(f'line {i} segment too short ({len(seg) / 2 / SR:.2f}s)')
                     parts.append(seg)
+                LINE_WORDS.clear()
+                try:   # an extra: never what costs the voice
+                    for i, ws in enumerate(words_by_line(words, lines)):
+                        a = int(cuts[i] * SR)
+                        off = (a + trim_span(pcm[a * 2:int(cuts[i + 1] * SR) * 2])[0]) / SR
+                        LINE_WORDS[i] = [(w, max(0.0, s - off), max(0.0, e - off)) for s, e, w in ws]
+                except Exception as e:
+                    LINE_WORDS.clear()
+                    print(f'  no word times ({type(e).__name__}: {e})', file=sys.stderr)
                 if v != voice:
                     print(f'  whole script: used fallback voice {v}', file=sys.stderr)
                 return v, parts
@@ -250,6 +290,9 @@ def main():
                     help='edge engine only: whole = one request for the full script (default, avoids throttling), lines = one request per line')
     ap.add_argument('--lead-in', type=float, default=LEAD_IN, metavar='SEC',
                     help=f'silence before the first word (default {LEAD_IN}); a Short that must hook in its first two seconds wants about 0.15')
+    ap.add_argument('--gap', type=float, default=GAP, metavar='SEC', help=f'silence between two sentences (default {GAP})')
+    ap.add_argument('--para-gap', type=float, default=PARA_GAP, metavar='SEC', help=f'silence between two paragraphs (default {PARA_GAP})')
+    ap.add_argument('--tail', type=float, default=TAIL, metavar='SEC', help=f'silence after the last word (default {TAIL})')
     a = ap.parse_args()
     out = Path(a.out); (out / 'lines').mkdir(parents=True, exist_ok=True)
     lines = split_script(Path(a.script).read_text(encoding='utf-8-sig'))
@@ -286,18 +329,19 @@ def main():
         dur = len(pcm) / 2 / SR
         if i > 0:
             prev = lines[i - 1]['text']
-            gap = PARA_GAP if L['para'] else GAP
+            gap = a.para_gap if L['para'] else a.gap
             if prev.endswith(('...', '…')):
                 gap += ELLIPSIS_GAP
             elif not prev.endswith(('.', '!', '?', ':', ';')):
-                gap = CLAUSE_GAP                                   # comma-split continuation of the same sentence: only a breath, not a full pause
+                gap = min(CLAUSE_GAP, gap)                         # comma-split continuation of the same sentence: only a breath, not a full pause
             gap += L.get('pause_before', 0)                        # explicit [pause N] token in the script
             pcm_parts.append(silence(gap)); t += gap
         meta.append({'i': i, 'text': L['text'], 't0': round(t, 2), 't1': round(t + dur, 2), 'para': L['para'],
-                     **({'pause_before': L['pause_before']} if L.get('pause_before') else {})})
+                     **({'pause_before': L['pause_before']} if L.get('pause_before') else {}),
+                     **({'words': [[w, round(t + s, 2), round(t + e, 2)] for w, s, e in LINE_WORDS[i]]} if whole and LINE_WORDS.get(i) else {})})
         pcm_parts.append(pcm); t += dur
         print(f'  {i:3d} {meta[-1]["t0"]:7.2f}-{meta[-1]["t1"]:7.2f}  {L["text"][:70]}')
-    pcm_parts.append(silence(TAIL)); t += TAIL
+    pcm_parts.append(silence(a.tail)); t += a.tail
 
     raw = out / 'voice.pcm'; raw.write_bytes(b''.join(pcm_parts))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', str(raw), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', str(out / 'voice.wav')], check=True)

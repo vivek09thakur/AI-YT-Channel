@@ -1,0 +1,485 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 29.5,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Have you ever wondered how heavy the fluffy white shapes floating in the sky really are?",
+   "t0": 0.12,
+   "t1": 4.36,
+   "para": true,
+   "words": [
+    [
+     "have",
+     0.12,
+     0.22
+    ],
+    [
+     "you",
+     0.23,
+     0.35
+    ],
+    [
+     "ever",
+     0.36,
+     0.61
+    ],
+    [
+     "wondered",
+     0.62,
+     0.95
+    ],
+    [
+     "how",
+     0.96,
+     1.14
+    ],
+    [
+     "heavy",
+     1.15,
+     1.42
+    ],
+    [
+     "the",
+     1.43,
+     1.54
+    ],
+    [
+     "fluffy",
+     1.55,
+     1.96
+    ],
+    [
+     "white",
+     1.97,
+     2.23
+    ],
+    [
+     "shapes",
+     2.24,
+     2.63
+    ],
+    [
+     "floating",
+     2.64,
+     3.04
+    ],
+    [
+     "in",
+     3.05,
+     3.1
+    ],
+    [
+     "the",
+     3.11,
+     3.17
+    ],
+    [
+     "sky",
+     3.18,
+     3.56
+    ],
+    [
+     "really",
+     3.57,
+     3.93
+    ],
+    [
+     "are",
+     3.94,
+     4.3
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Do you know how much a giant cumulus cloud weighs?",
+   "t0": 4.81,
+   "t1": 7.51,
+   "para": true,
+   "words": [
+    [
+     "do",
+     4.81,
+     4.87
+    ],
+    [
+     "you",
+     4.88,
+     5.01
+    ],
+    [
+     "know",
+     5.02,
+     5.22
+    ],
+    [
+     "how",
+     5.23,
+     5.41
+    ],
+    [
+     "much",
+     5.42,
+     5.63
+    ],
+    [
+     "a",
+     5.64,
+     5.72
+    ],
+    [
+     "giant",
+     5.73,
+     6.15
+    ],
+    [
+     "cumulus",
+     6.16,
+     6.59
+    ],
+    [
+     "cloud",
+     6.6,
+     6.93
+    ],
+    [
+     "weighs",
+     6.94,
+     7.43
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "A cumulus cloud weighs one million pounds!",
+   "t0": 7.96,
+   "t1": 10.71,
+   "para": true,
+   "words": [
+    [
+     "a",
+     7.96,
+     8.06
+    ],
+    [
+     "cumulus",
+     8.07,
+     8.59
+    ],
+    [
+     "cloud",
+     8.6,
+     8.99
+    ],
+    [
+     "weighs",
+     9.0,
+     9.33
+    ],
+    [
+     "one",
+     9.34,
+     9.61
+    ],
+    [
+     "million",
+     9.63,
+     9.98
+    ],
+    [
+     "pounds",
+     9.99,
+     10.62
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "That is equal to the weight of about one hundred elephants combined together.",
+   "t0": 11.16,
+   "t1": 14.66,
+   "para": true,
+   "words": [
+    [
+     "that",
+     11.16,
+     11.36
+    ],
+    [
+     "is",
+     11.37,
+     11.49
+    ],
+    [
+     "equal",
+     11.51,
+     11.82
+    ],
+    [
+     "to",
+     11.84,
+     11.93
+    ],
+    [
+     "the",
+     11.95,
+     12.06
+    ],
+    [
+     "weight",
+     12.07,
+     12.3
+    ],
+    [
+     "of",
+     12.31,
+     12.38
+    ],
+    [
+     "about",
+     12.39,
+     12.67
+    ],
+    [
+     "one",
+     12.68,
+     12.88
+    ],
+    [
+     "hundred",
+     12.89,
+     13.18
+    ],
+    [
+     "elephants",
+     13.2,
+     13.63
+    ],
+    [
+     "combined",
+     13.64,
+     14.12
+    ],
+    [
+     "together",
+     14.13,
+     14.63
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "It sounds impossible since they float effortlessly high above our heads.",
+   "t0": 15.11,
+   "t1": 18.92,
+   "para": true,
+   "words": [
+    [
+     "it",
+     15.11,
+     15.24
+    ],
+    [
+     "sounds",
+     15.25,
+     15.58
+    ],
+    [
+     "impossible",
+     15.6,
+     16.27
+    ],
+    [
+     "since",
+     16.28,
+     16.52
+    ],
+    [
+     "they",
+     16.53,
+     16.65
+    ],
+    [
+     "float",
+     16.66,
+     16.98
+    ],
+    [
+     "effortlessly",
+     16.99,
+     17.61
+    ],
+    [
+     "high",
+     17.62,
+     17.88
+    ],
+    [
+     "above",
+     17.89,
+     18.18
+    ],
+    [
+     "our",
+     18.19,
+     18.33
+    ],
+    [
+     "heads",
+     18.34,
+     18.83
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "All that massive weight is simply spread out across millions of tiny water droplets.",
+   "t0": 19.37,
+   "t1": 23.81,
+   "para": true,
+   "words": [
+    [
+     "all",
+     19.37,
+     19.58
+    ],
+    [
+     "that",
+     19.59,
+     19.75
+    ],
+    [
+     "massive",
+     19.77,
+     20.18
+    ],
+    [
+     "weight",
+     20.19,
+     20.48
+    ],
+    [
+     "is",
+     20.49,
+     20.61
+    ],
+    [
+     "simply",
+     20.62,
+     20.95
+    ],
+    [
+     "spread",
+     20.97,
+     21.27
+    ],
+    [
+     "out",
+     21.28,
+     21.46
+    ],
+    [
+     "across",
+     21.47,
+     21.84
+    ],
+    [
+     "millions",
+     21.85,
+     22.28
+    ],
+    [
+     "of",
+     22.29,
+     22.38
+    ],
+    [
+     "tiny",
+     22.39,
+     22.71
+    ],
+    [
+     "water",
+     22.72,
+     23.03
+    ],
+    [
+     "droplets",
+     23.04,
+     23.71
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "If you like knowing facts like this, subscribe and follow for more.",
+   "t0": 24.26,
+   "t1": 28.0,
+   "para": true,
+   "words": [
+    [
+     "if",
+     24.26,
+     24.38
+    ],
+    [
+     "you",
+     24.39,
+     24.53
+    ],
+    [
+     "like",
+     24.54,
+     24.75
+    ],
+    [
+     "knowing",
+     24.76,
+     25.06
+    ],
+    [
+     "facts",
+     25.08,
+     25.48
+    ],
+    [
+     "like",
+     25.49,
+     25.68
+    ],
+    [
+     "this",
+     25.69,
+     26.02
+    ],
+    [
+     "subscribe",
+     26.24,
+     26.85
+    ],
+    [
+     "and",
+     26.87,
+     26.98
+    ],
+    [
+     "follow",
+     26.99,
+     27.37
+    ],
+    [
+     "for",
+     27.38,
+     27.52
+    ],
+    [
+     "more",
+     27.53,
+     27.94
+    ]
+   ]
+  }
+ ]
+}

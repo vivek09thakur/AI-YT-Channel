@@ -44,7 +44,7 @@ PAGE = '''<!doctype html>
 <main>
 %CARDS%
 </main>
-<footer>Each card links to the workflow run that made it. Scene code lives on main under .github/skills/stickman-reel/facts/.</footer>
+<footer>Each card links to the workflow run that made it. Scene code lives on main under .github/skills/stick-figure/facts/ (until 26 Dec 2026: .github/skills/stickman-reel/facts/).</footer>
 </body></html>
 '''
 

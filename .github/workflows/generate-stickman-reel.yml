@@ -1,15 +1,24 @@
 name: Generate - Stickman fact reel
 
 # Daily: an LLM looks at the facts already on the videos branch (stickman.json), picks a fresh surprising fact, writes
-# the 33-48 s narration (two intro questions, "Have you ever wondered ...?" then "Do you know ...?" -> answer -> why
-# -> subscribe/follow; the intro is about 7 s in which the stickman walks in and asks) and the scenes; every object
+# the narration (two intro questions, "Have you ever wondered ...?" then "Do you know ...?" -> answer -> why
+# -> subscribe/follow; about 30 s with the stick-figure engine's short pauses, 33-48 s with the classic one; the intro
+# is the part in which the stickman walks in and asks) and the scenes; every object
 # the scenes show (a koala, a heart, a rocket) is drawn as an SVG illustration by its own LLM call, the way the Meta AI
-# fact video draws what it talks about, and a stickman presents it where it has something to do. The kit renders that
-# (Remotion), publishes to stickman/<slug>-<run> and uploads to the accounts of group
-# "stickman". By hand: same, or give your own topic / script. The audience notes the Maintain workflow writes for the
-# group (notes/stickman.md on the videos branch, once a channel uploads with it) go into the fact pick (pipeline/feedback.py).
-# Own kit (.github/skills/stickman-reel), own scripts (pipeline/stick/), own concurrency group, own folder + index on
-# the videos branch. Nothing here touches the other workflows.
+# fact video draws what it talks about, and a stickman presents it where it has something to do. The kit renders that,
+# publishes to stickman/<slug>-<run> and uploads to the accounts of group
+# "stickman". By hand: same, or give your own topic / script.
+# Two engines draw it (input `engine`, for scheduled runs the repository variable STICKMAN_ENGINE, default stick-figure):
+#   stick-figure  since 27 Dec 2026: the canvas engine of the stick-figure skill (.github/skills/stick-figure, from
+#                 github.com/artemnovitckii/claude-animation-skills, MIT) with our kit on it: a bright cartoon world, a
+#                 stick person with a big white head, a camera that never stands still, whip transitions, one- or
+#                 two-word captions on the voice's own word times, an underscore and sound effects made in code.
+#                 The LLM writes shots.js; headless Chrome runs it and reports what it drew, and that is checked.
+#   classic       the Remotion kit used until then (.github/skills/stickman-reel): the way back, STICKMAN_ENGINE = classic.
+# The audience notes the Maintain workflow writes for the group (notes/stickman.md on the videos branch, once a channel
+# uploads with it) go into the fact pick (pipeline/feedback.py).
+# Own kits (.github/skills/stick-figure, .github/skills/stickman-reel), own scripts (pipeline/stick/), own concurrency
+# group, own folder + index on the videos branch. Nothing here touches the other workflows.
 
 on:
   schedule:
@@ -66,6 +75,12 @@ on:
         description: 'Optional notes for the scene writer (the fact, objects to draw); auto mode writes its own'
         required: false
         type: string
+      engine:
+        description: 'What draws the reel: stick-figure = the canvas engine of the stick-figure skill, classic = the Remotion kit used until 26 Dec 2026'
+        required: true
+        type: choice
+        default: stick-figure
+        options: [stick-figure, classic]
       upload:
         description: 'Upload after publishing: auto = every account allowed for group "stickman" (YT_USERn_FOR / IG_USERn_FOR), off = only publish'
         required: true
@@ -101,7 +116,9 @@ permissions:
 env:
   DAILY_TARGET: '2'   # scheduled videos per day (guard job)
   DUE_UTC: '02:30 04:30'   # when the 1st and 2nd reel of the day are due (8:00 am and 10:00 am IST); guard job
-  KIT: .github/skills/stickman-reel
+  # the engine and its kit (see the header): the fact folder, the lock file and every engine step follow from these two
+  ENGINE: ${{ inputs.engine || vars.STICKMAN_ENGINE || 'stick-figure' }}
+  KIT: ${{ (inputs.engine || vars.STICKMAN_ENGINE || 'stick-figure') == 'classic' && '.github/skills/stickman-reel' || '.github/skills/stick-figure' }}
   PROJECT: work/reel
   PYTHONUNBUFFERED: '1'
   # scheduled runs have no inputs: these are the defaults used then
@@ -253,15 +270,19 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: ${{ env.KIT }}/template/package-lock.json
+          cache-dependency-path: ${{ env.ENGINE == 'classic' && format('{0}/template/package-lock.json', env.KIT) || format('{0}/engine/package-lock.json', env.KIT) }}
       - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }; ffmpeg -version | head -1
       - name: Install tools
         timeout-minutes: 10
         run: |
           pip install -q -r pipeline/stick/requirements.txt
-          mkdir -p "$PROJECT" && rsync -a --exclude node_modules --exclude out --exclude public "$KIT/template/" "$PROJECT/"
-          cd "$PROJECT" && npm ci --silent
+          if [ "$ENGINE" = classic ]; then
+            mkdir -p "$PROJECT" && rsync -a --exclude node_modules --exclude out --exclude public "$KIT/template/" "$PROJECT/"
+            cd "$PROJECT" && npm ci --silent
+          else
+            mkdir -p "$PROJECT" && npm ci --silent --prefix "$KIT/engine"
+          fi
           google-chrome --version
       - name: Previously published facts (videos branch index)
         if: inputs.topic == '' && inputs.script == '' && inputs.script_file == ''
@@ -328,7 +349,9 @@ jobs:
       - name: Narration (neural TTS)
         id: narr
         run: |
-          python pipeline/tts.py --script work/script.txt --voice "$VOICE" --out work
+          # the stick-figure engine speaks with short pauses and starts on the first frame; the classic one keeps its own pace
+          pace=""; [ "$ENGINE" = classic ] || pace="--lead-in 0.12 --gap 0.25 --para-gap 0.45 --tail 1.5"
+          python pipeline/tts.py --script work/script.txt --voice "$VOICE" --out work $pace
           total=$(python -c "import json;print(json.load(open('work/narration.json'))['duration'])")
           echo "total=$total" >> "$GITHUB_OUTPUT"
           echo "TOTAL = $total s"
@@ -336,16 +359,25 @@ jobs:
           AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
       - name: Prepare project assets (fonts, sfx, voice, rms)
+        if: env.ENGINE == 'classic'
         run: |
           cd "$PROJECT"
           node prepare.mjs "${{ steps.narr.outputs.total }}"
           cp ../voice.mp3 public/voice.mp3
           python tools/make_rms.py public/voice.mp3 src/rms.json
-      - name: Scene code + drawn objects (LLM, checked with tsc + headless Chrome stills + motion check)
+      # classic: tsc, stills and a motion check. stick-figure: the shots are run in headless Chrome, which reports what
+      # every one of them drew and where (pipeline/stick/generate_figure_reel.py)
+      - name: Scene code + drawn objects (LLM, checked by running it in headless Chrome)
         run: |
-          python pipeline/stick/generate_stick_reel.py --topic "$TOPIC" --narration work/narration.json --project "$PROJECT" --kit "$KIT" \
-            --slug "${{ steps.slug.outputs.slug }}" --page-name "$PAGE_NAME" --notes "$NOTES" \
-            --provider "${{ needs.precheck.outputs.provider }}" --model "${{ needs.precheck.outputs.model }}" --chrome "$(which google-chrome)"
+          if [ "$ENGINE" = classic ]; then
+            python pipeline/stick/generate_stick_reel.py --topic "$TOPIC" --narration work/narration.json --project "$PROJECT" --kit "$KIT" \
+              --slug "${{ steps.slug.outputs.slug }}" --page-name "$PAGE_NAME" --notes "$NOTES" \
+              --provider "${{ needs.precheck.outputs.provider }}" --model "${{ needs.precheck.outputs.model }}" --chrome "$(which google-chrome)"
+          else
+            python pipeline/stick/generate_figure_reel.py --topic "$TOPIC" --narration work/narration.json --reel "$PROJECT" --kit "$KIT" \
+              --slug "${{ steps.slug.outputs.slug }}" --page-name "$PAGE_NAME" --notes "$NOTES" \
+              --provider "${{ needs.precheck.outputs.provider }}" --model "${{ needs.precheck.outputs.model }}" --chrome "$(which google-chrome)"
+          fi
         env:
           CI: 'true'
           LLM_TIMEOUT: '180'
@@ -393,7 +425,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: ${{ env.KIT }}/template/package-lock.json
+          cache-dependency-path: ${{ env.ENGINE == 'classic' && format('{0}/template/package-lock.json', env.KIT) || format('{0}/engine/package-lock.json', env.KIT) }}
       - uses: actions/download-artifact@v4
         with: { name: fact-bundle, path: bundle }
       - name: ffmpeg (preinstalled on ubuntu-24.04, apt fallback)
@@ -402,9 +434,14 @@ jobs:
         timeout-minutes: 10
         run: |
           pip install -q -r pipeline/stick/requirements.txt
-          mkdir -p "$PROJECT" && rsync -a --exclude node_modules --exclude out --exclude public "$KIT/template/" "$PROJECT/"
-          cd "$PROJECT" && npm ci --silent
+          if [ "$ENGINE" = classic ]; then
+            mkdir -p "$PROJECT" && rsync -a --exclude node_modules --exclude out --exclude public "$KIT/template/" "$PROJECT/"
+            cd "$PROJECT" && npm ci --silent
+          else
+            mkdir -p "$PROJECT" && npm ci --silent --prefix "$KIT/engine"
+          fi
       - name: Place fact files
+        if: env.ENGINE == 'classic'
         run: |
           slug="${{ needs.author.outputs.slug }}"
           cp "bundle/$KIT/facts/$slug/data.ts" "bundle/$KIT/facts/$slug/scenes.tsx" "bundle/$KIT/facts/$slug/brand.ts" "$PROJECT/src/"
@@ -416,16 +453,26 @@ jobs:
           python tools/make_rms.py public/voice.mp3 src/rms.json
           npx tsc --noEmit
       - name: Render with Remotion (headless Chrome)
+        if: env.ENGINE == 'classic'
         run: |
           cd "$PROJECT"
           npx remotion render src/index.ts StoryVideo out/reel.mp4 --codec h264 --crf 20 --overwrite \
             --concurrency "$(nproc)" --gl swangle --browser-executable "$(which google-chrome)" --log warn
           ls -la out
+      # the shots are rendered side by side by one headless Chrome a core, then joined; the voice, the underscore and the
+      # sound effects are mixed in code (engine/tools/audio.py)
+      - name: Render with the stick-figure engine (headless Chrome workers)
+        if: env.ENGINE != 'classic'
+        run: |
+          python pipeline/stick/render_figure_reel.py --fact "bundle/$KIT/facts/${{ needs.author.outputs.slug }}" --voice bundle/work/voice.mp3 \
+            --reel "$PROJECT" --kit "$KIT" --out "$PROJECT/out/reel.mp4" --chrome "$(which google-chrome)"
+          ls -la "$PROJECT/out"
       - name: Finalize (h264 + loudnorm + thumbnail)
         run: |
           python pipeline/stick/finalize_reel.py --in "$PROJECT/out/reel.mp4" --out final/reel.mp4 --thumb final/thumb.jpg --total "${{ needs.author.outputs.total }}"
       # The Thumbnail stage. The frame finalize_reel.py took above is the answer scene: as a cover it told the fact
-      # before anyone had tapped. The poster is rendered for the purpose instead (the kit's Thumb composition): the
+      # before anyone had tapped. The poster is rendered for the purpose instead (the kit's Thumb composition for the
+      # classic engine, engine/web/poster.js for the stick-figure one): the
       # host wondering, one of the reel's objects that does not show the answer, and a 2 to 5 word title an LLM writes
       # without the answer's words. It never stops a reel: when it fails, `ensure` puts the title across that frame,
       # blurred.
@@ -434,7 +481,8 @@ jobs:
         timeout-minutes: 10
         run: |
           slug="${{ needs.author.outputs.slug }}"
-          python pipeline/stick/make_thumb.py --project "$PROJECT" --fact "bundle/$KIT/facts/$slug" --script bundle/work/script.txt \
+          maker="make_thumb.py --project"; [ "$ENGINE" = classic ] || maker="make_figure_thumb.py --kit $KIT --reel"
+          python pipeline/stick/$maker "$PROJECT" --fact "bundle/$KIT/facts/$slug" --script bundle/work/script.txt \
             --video final/reel.mp4 --out final/thumb.jpg --chrome "$(which google-chrome)" --provider "${{ needs.precheck.outputs.provider }}" \
             || echo "::warning title=Thumbnail::the poster maker stopped; the thumbnail is checked below"
           python pipeline/thumbnail.py ensure --thumb final/thumb.jpg --meta "bundle/$KIT/facts/$slug/meta.json" --video final/reel.mp4
@@ -534,7 +582,7 @@ jobs:
             echo
             echo "Overview: https://github.com/${{ github.repository }}/blob/videos/stickman/README.md"
             echo
-            echo "Scene code committed to \`${{ env.KIT }}/facts/$slug/\` on \`${{ github.ref_name }}\`; copy data.ts/scenes.tsx/brand.ts/objects.ts into the template's src/ to re-render."
+            echo "Scene code committed to \`${{ env.KIT }}/facts/$slug/\` on \`${{ github.ref_name }}\`; the kit's SKILL.md says how to render it again (engine: ${{ env.ENGINE }})."
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Uploads go to accounts allowed for group "stickman" (YT_USERn_FOR / IG_USERn_FOR secrets).
