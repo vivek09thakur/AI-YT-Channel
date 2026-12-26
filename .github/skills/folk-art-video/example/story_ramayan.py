@@ -24,13 +24,14 @@ def shot_at(f):
     return SHOTS[-1]
 
 def cam(c, lf, n, z=(1.0, 1.0), x=(W / 2, W / 2), y=(1130, 1130), roll=0.0, kicks=()):
-    """slow camera move over the shot (z zoom, x/y look-at in design px) + optional impact kicks [(local_frame, amp)]"""
-    p = smooth(lf / max(1, n)); creep = lf * 0.0004
+    """camera of the shot: z = how close it is framed, the same from its first frame to its last (the camera never zooms
+    during a shot), a slow pan with the x/y look-at in design px + optional impact kicks [(local_frame, amp)]"""
+    p = smooth(lf / max(1, n))
     kx = ky = 0.0
     for f0, amp in kicks:
         d = lf - f0
         if 0 <= d < 9: kx += amp * math.sin(d * 2.4) * (1 - d / 9); ky += amp * 0.6 * math.cos(d * 3.1) * (1 - d / 9)
-    c.set_cam(lerp(x[0], x[1], p) + kx, lerp(y[0], y[1], p) + ky, lerp(z[0], z[1], p) + creep, roll)
+    c.set_cam(lerp(x[0], x[1], p) + kx, lerp(y[0], y[1], p) + ky, lerp(z[0], z[1], p), roll)
 
 def pop(f, f0, dur=9): return back(prog(f, f0, f0 + dur))           # scale-pop 0 -> 1 with overshoot
 def title(c, s, f, f0, y=700, size=118, col=GOLD, hold=None):
@@ -49,7 +50,7 @@ def sub(c, f):
 
 # ---------------- shots ----------------
 def s_cosmos(c, f, lf, n):
-    cam(c, lf, n, (1.0, 1.15), y=(1060, 1130)); sky(c, "night"); stars(c, f, 90); moon(c, 220, 480, 80)
+    cam(c, lf, n, (1.0, 1.0), y=(1060, 1130)); sky(c, "night"); stars(c, f, 90); moon(c, 220, 480, 80)
     rays_burst(c, W / 2, 1150, f, 100, None, 20, (255, 214, 120, 40), 0.9, 0.3)
     mountain(c, 300, 1500, 900, 520, (54, 44, 120), True, 0.35); mountain(c, 900, 1520, 800, 440, (64, 50, 130), True, 0.4); hills(c, 1480, 110, (74, 44, 130), 3, 0.5); ground(c, GY, (90, 52, 80))
     mandala(c, W / 2, 1150, 420, f, GOLD, 18, 0.9, 0.3)
@@ -64,7 +65,7 @@ def s_cosmos(c, f, lf, n):
         sparks(c, 540, 1250, f, t_war + 20, 18, 5, (255, 220, 120), 200)
 
 def s_gods(c, f, lf, n):
-    cam(c, lf, n, (1.05, 1.15), x=(W / 2, 600)); sky(c, "dawn"); sun(c, 820, 560, 110, f, True, 0.25)
+    cam(c, lf, n, (1.05, 1.05), x=(W / 2, 600)); sky(c, "dawn"); sun(c, 820, 560, 110, f, True, 0.25)
     hills(c, 1420, 120, (190, 90, 120), 5, 0.4); temple(c, 860, GY, 0.9, 0.75); tree(c, 120, GY, 1.1, 0.9); ground(c, GY, (170, 110, 80))
     t_k = T.start("where destiny shaped kingdoms")
     draw_char(c, 330, GY, 1.4, "shiva", act(f, "bless", 1, hold="trident", expr="smile"))
@@ -87,7 +88,7 @@ def s_dharma(c, f, lf, n):
     sparks(c, 540, 960, f, t_a, 20, 3, (255, 200, 120), 260)
 
 def s_ayodhya(c, f, lf, n):
-    cam(c, lf, n, (1.0, 1.18), y=(1080, 1150)); sky(c, "day"); sun(c, 200, 420, 100, f, True, 0.25)
+    cam(c, lf, n, (1.0, 1.0), y=(1080, 1150)); sky(c, "day"); sun(c, 200, 420, 100, f, True, 0.25)
     for i, (x, y, s) in enumerate([(200, 620, 1.0), (880, 520, 0.8)]): cloud(c, (x + f * (0.3 + i * 0.1)) % (W + 2 * XPAD + 400) - XPAD - 200, y, s, 0.5)
     hills(c, 1440, 100, (80, 160, 120), 6, 0.5); palace(c, 540, 1340, 0.9, 0.6); ground(c, GY, (170, 120, 70))
     flag(c, 120, GY, 1.0, f, 0.9); flag(c, 960, GY, 1.0, f, 0.9)
@@ -102,7 +103,7 @@ def s_ayodhya(c, f, lf, n):
 
 def s_rama(c, f, lf, n):
     t_son = T.start("The son of Dasharatha"); t_pro = T.start("The protector of the innocent"); t_emb = T.start("The embodiment of righteousness")
-    cam(c, lf, n, (1.15, 1.25), y=(1130, 1110)); sky(c, "dusk"); sun(c, W / 2, 760, 170, f, True, 0.2)
+    cam(c, lf, n, (1.15, 1.15), y=(1130, 1110)); sky(c, "dusk"); sun(c, W / 2, 760, 170, f, True, 0.2)
     hills(c, 1440, 120, (96, 50, 120), 4, 0.5); ground(c, GY, (130, 70, 70))
     for i, r in enumerate((430, 560)): mandala(c, W / 2, 1150, r, f * (1 if i % 2 else -1), GOLD, 14 + i * 4, 0.9, 0.3)
     draw_char(c, W / 2 if f < t_son else 420, GY, 1.6, "rama", act(f, "stand" if f < t_pro else "bless", 1, hold="bow", expr="smile"))
@@ -114,7 +115,7 @@ def s_rama(c, f, lf, n):
 
 def s_exile(c, f, lf, n):
     t_c = T.start("A crown was taken away"); t_k = T.start("A kingdom was left behind"); t_x = T.start("And a prince willingly")
-    cam(c, lf, n, (1.1, 1.0), x=(W / 2, 480), y=(1130, 1130)); sky(c, "storm" if f < t_x else "dusk"); stars(c, f, 30, ymax=600)
+    cam(c, lf, n, (1.0, 1.0), x=(W / 2, 480), y=(1130, 1130)); sky(c, "storm" if f < t_x else "dusk"); stars(c, f, 30, ymax=600)
     hills(c, 1430, 120, (60, 50, 90), 7, 0.45); palace(c, 900 if f < t_x else 1500, 1300, 0.6, 0.5, (150, 130, 120), (170, 150, 90)); ground(c, GY, (100, 70, 70))
     walking = f >= t_x
     draw_char(c, 420 if not walking else 420 + (f - t_x) * 0.6, GY, 1.5, "rama", act(f, "walk" if walking else "stand", 1, hold="bow", expr="neutral" if f < t_c else "sad"))
@@ -126,7 +127,7 @@ def s_exile(c, f, lf, n):
 
 def s_companions(c, f, lf, n):
     t_s = T.start("The embodiment of strength"); t_l = T.start("And Lakshmana"); t_y = T.start("Whose loyalty knew")
-    cam(c, lf, n, (1.0, 1.1), x=(500, 600)); sky(c, "day"); sun(c, 900, 500, 90, f, True, 0.25)
+    cam(c, lf, n, (1.0, 1.0), x=(500, 600)); sky(c, "day"); sun(c, 900, 500, 90, f, True, 0.25)
     hills(c, 1420, 110, (80, 160, 120), 6, 0.5)
     for x in (-150, 140, 1000, 1280): tree(c, x, GY, 1.2, 1.0)
     ground(c, GY, (150, 110, 70))
@@ -140,7 +141,7 @@ def s_companions(c, f, lf, n):
 
 def s_darkness(c, f, lf, n):
     t_a = T.start("A darkness was awakening"); t_r = T.start("The mighty Ravana"); t_k = T.start("King of Lanka"); t_c = T.start("A conqueror feared")
-    cam(c, lf, n, (1.0, 1.25), y=(1130, 1100), kicks=[(t_r - _starts[7], 10)]); sky(c, "storm"); rain(c, f, 90)
+    cam(c, lf, n, (1.0, 1.0), y=(1130, 1100), kicks=[(t_r - _starts[7], 10)]); sky(c, "storm"); rain(c, f, 90)
     hills(c, 1400, 120, (40, 34, 70), 8, 0.45); cave(c, 540, GY, 1.0, 0.9); ground(c, GY, (60, 44, 60))
     for x in (-100, 1180): tree(c, x, GY, 1.3, 1.0, (30, 70, 60), (60, 40, 40))
     draw_char(c, 200, GY, 1.0 if f < t_c else 1.0, "devotee", act(f, "walk" if f < t_a else "kneel", 5, expr="neutral" if f < t_a else "shock"), flip=True)
@@ -157,7 +158,7 @@ def s_darkness(c, f, lf, n):
 
 def s_pride(c, f, lf, n):
     t_w = T.start("His actions would ignite"); t_f = T.start("the foundations of the universe")
-    cam(c, lf, n, (1.2, 1.35), y=(1100, 1080), roll=1.5 * math.sin(lf * 0.05), kicks=[(t_w - _starts[8], 14)]); sky(c, "fire" if f >= t_w else "storm"); stars(c, f, 40, ymax=500)
+    cam(c, lf, n, (1.2, 1.2), y=(1100, 1080), roll=1.5 * math.sin(lf * 0.05), kicks=[(t_w - _starts[8], 14)]); sky(c, "fire" if f >= t_w else "storm"); stars(c, f, 40, ymax=500)
     hills(c, 1430, 130, (60, 30, 60), 9, 0.45); ground(c, GY, (80, 40, 50))
     for x in (120, 960): fire(c, x, GY, 0.9 if f >= t_w else 0.5, f)
     lightning(c, 540, 60, 980, f, _starts[8] + 10, 4); lightning(c, 820, 80, 900, f, t_w, 5, life=10)
@@ -167,7 +168,7 @@ def s_pride(c, f, lf, n):
 
 def s_promise(c, f, lf, n):
     t_d = T.start("The power of Dharma"); t_v = T.start("The power of devotion"); t_p = T.start("And the strength of a promise")
-    cam(c, lf, n, (1.1, 1.2), y=(1130, 1110)); sky(c, "night"); stars(c, f, 80); moon(c, 860, 420, 70)
+    cam(c, lf, n, (1.1, 1.1), y=(1130, 1110)); sky(c, "night"); stars(c, f, 80); moon(c, 860, 420, 70)
     hills(c, 1440, 120, (54, 44, 120), 3, 0.5); ground(c, GY, (90, 60, 80))
     rays_burst(c, 540, 1150, f, 80, None, 18, (255, 240, 180, 40), 0.9, 0.4)
     draw_char(c, 540 if f < t_v else 380, GY, 1.5, "rama", act(f, "meditate" if f < t_d else ("give" if f >= t_p else "stand"), 1, expr="smile" if f >= t_d else "closed", hold=None if f >= t_p else "bow"))
@@ -181,7 +182,7 @@ def s_promise(c, f, lf, n):
 
 def s_journey(c, f, lf, n):
     t_o = T.start("To the shores of the mighty ocean"); t_h = T.start("From Hanuman's legendary leap"); t_l = T.start("To the burning skies of Lanka")
-    cam(c, lf, n, (1.0, 1.08), x=(W / 2, W / 2 + 80))
+    cam(c, lf, n, (1.0, 1.0), x=(W / 2, W / 2 + 80))
     if f < t_o:
         sky(c, "day"); sun(c, 880, 480, 90, f, True, 0.25); hills(c, 1420, 110, (80, 160, 120), 6, 0.5)
         for x in (-100, 200, 900, 1200): tree(c, x, GY, 1.2, 1.0)
@@ -204,7 +205,7 @@ def s_journey(c, f, lf, n):
 
 def s_army(c, f, lf, n):
     t_b = T.start("A bridge would be built"); t_g = T.start("And the greatest battle")
-    cam(c, lf, n, (1.0, 1.15), y=(1130, 1110), kicks=[(t_g - _starts[11], 12)]); sky(c, "dusk" if f < t_g else "fire"); sun(c, 540, 600, 150, f, True, 0.2)
+    cam(c, lf, n, (1.0, 1.0), y=(1130, 1110), kicks=[(t_g - _starts[11], 12)]); sky(c, "dusk" if f < t_g else "fire"); sun(c, 540, 600, 150, f, True, 0.2)
     ocean(c, 1520, f)
     if f < t_g:
         ground(c, GY + 140, (190, 160, 110))
@@ -224,7 +225,7 @@ def s_army(c, f, lf, n):
 
 def s_climax(c, f, lf, n):
     t_e = T.start("When evil believes itself"); t_d = T.start("When Dharma stands against")
-    cam(c, lf, n, (1.1, 1.3), y=(1130, 1090), roll=1.0 * math.sin(lf * 0.04)); sky(c, "storm"); rain(c, f, 70); stars(c, f, 20, ymax=400)
+    cam(c, lf, n, (1.1, 1.1), y=(1130, 1090), roll=1.0 * math.sin(lf * 0.04)); sky(c, "storm"); rain(c, f, 70); stars(c, f, 20, ymax=400)
     hills(c, 1430, 130, (40, 34, 70), 8, 0.45); ground(c, GY, (60, 44, 60))
     lightning(c, 260, 40, 900, f, _starts[12] + 8, 6); lightning(c, 860, 60, 1000, f, t_e + 4, 7)
     if f < t_d:
@@ -238,7 +239,7 @@ def s_climax(c, f, lf, n):
 
 def s_arrow(c, f, lf, n):
     t_a = T.start("One arrow will change"); t_n = T.start("And one name"); t_w = T.start("Will become eternal")
-    cam(c, lf, n, (1.2, 1.4), x=(W / 2, 600), y=(1120, 1080), kicks=[(T.end("One arrow will change") - 10 - _starts[13], 16)])
+    cam(c, lf, n, (1.2, 1.2), x=(W / 2, 600), y=(1120, 1080), kicks=[(T.end("One arrow will change") - 10 - _starts[13], 16)])
     sky(c, "dusk" if f < t_n else "night"); stars(c, f, 60, ymax=800); sun(c, 860, 620, 150, f, True, 0.2) if f < t_n else moon(c, 860, 420, 70)
     hills(c, 1440, 120, (90, 40, 110), 7, 0.5); ground(c, GY, (110, 60, 70))
     rays_burst(c, 300, 1150, f, 80, None, 18, (255, 240, 170, 50), 0.9, 0.6)
@@ -253,7 +254,7 @@ def s_arrow(c, f, lf, n):
 
 def s_title(c, f, lf, n):
     t_p = T.start("The story of a prince"); t_g = T.start("The journey of a god"); t_v = T.start("And the eternal victory")
-    cam(c, lf, n, (1.0, 1.08), y=(1100, 1130)); sky(c, "dusk"); sun(c, W / 2, 820, 240, f, True, 0.2); stars(c, f, 50, ymax=600)
+    cam(c, lf, n, (1.0, 1.0), y=(1100, 1130)); sky(c, "dusk"); sun(c, W / 2, 820, 240, f, True, 0.2); stars(c, f, 50, ymax=600)
     hills(c, 1450, 130, (90, 40, 110), 7, 0.5); ground(c, GY, (110, 60, 70))
     for i, r in enumerate((420, 560, 700)): mandala(c, W / 2, 1180, r, f * (1 if i % 2 else -1), GOLD, 14 + i * 4, 0.9, 0.3)
     k = pop(f, _starts[14], 14)

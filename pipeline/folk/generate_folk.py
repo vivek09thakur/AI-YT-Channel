@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 """generate_folk.py --topic T --narration work/narration.json --phrases work/phrases.json --kit .github/skills/folk-art-video --slug x
-                    [--provider gemini --model ... --notes ... --attempts 3 --keep-title]
+                    [--provider gemini --model ... --notes ... --attempts 3 --keep-title --opening report|ask]
 
 Asks the LLM for story.py (+ meta.json) following prompt/CONTRACT_FOLK.md, validates it with folk/check_story.py and feeds the
 problems back until it passes. --keep-title publishes under the topic instead of the title the scene writer puts in
 meta.json: the picker chose that title against the ones already on the channel, and the scene writer reworded a third
 of them. The opening rules (check_story's "pacing": four shots and no frozen
-figures in the first 10 s) never cost the video: they are only sent back once a story renders, that story is kept, and
+figures in the first 10 s) never cost the video. --opening report (the default) publishes a story that renders as it
+is written and notes the rules it misses on the run: since 26 Dec 2026 a Short does not zoom, so the renderer no
+longer cuts a long opening shot into two framings, and without those cuts 19 of the 20 stories before that day
+missed a rule; sending each back would spend one to three more scene codes a run (on 22 Dec the model, asked twice
+to liven a shot, broke the shot order both times).
+--opening ask sends them back once a story renders: that story is kept, and
 it goes out when the attempts run out or the livelier version breaks something. While a story has real problems the
 model hears about those alone (the scene code is usually written by a small fallback model, and asked to fix the
 opening and an unknown outfit at once it broke a third thing). Writes <kit>/stories/<slug>/{story.py, meta.json, phrases.json, narration.json, sheet.jpg, tokens.json}.
@@ -53,6 +58,8 @@ def main():
     ap.add_argument('--provider', default='gemini', choices=list(DEFAULT_MODEL)); ap.add_argument('--model', default='')
     ap.add_argument('--notes', default=''); ap.add_argument('--attempts', type=int, default=4); ap.add_argument('--step', type=int, default=15)
     ap.add_argument('--keep-title', action='store_true', help='publish under the topic, not under the title the scene writer gives')
+    ap.add_argument('--opening', default='report', choices=('report', 'ask'),
+                    help='opening rules a story that renders still misses: report = note them on the run and publish it as written, ask = send them back while attempts are left')
     a = ap.parse_args()
     model = a.model or DEFAULT_MODEL[a.provider]
     kit = Path(a.kit).resolve(); narr = json.loads(read(a.narration)); ph = json.loads(read(a.phrases))
@@ -74,7 +81,7 @@ def main():
         (sdir / 'meta.json').write_text(json.dumps({**meta, 'title': title, 'topic': a.topic, 'voice': narr.get('voice'), 'duration': narr['duration'],
                                                     'engine': 'folk-art-video', 'provider': provider, 'model': used}, indent=1, ensure_ascii=False), encoding='utf-8')
         (sdir / 'tokens.json').write_text(json.dumps({'attempts': attempt, 'input_tokens': total_in, 'output_tokens': total_out}), encoding='utf-8')
-        for p in pacing: print(f'::warning title=Story opening::{p[:900]}', flush=True)
+        for p in pacing: print(f'::{"warning" if a.opening == "ask" else "notice"} title=Story opening::{p[:900]}', flush=True)
         print(f"OK: stories/{a.slug}/story.py passes ({res['frames']} sampled frames" + (f', attempt {attempt}; {len(pacing)} opening rule(s) not met' if pacing else '')
               + f"). tokens total in {total_in} out {total_out}")
 
@@ -101,7 +108,7 @@ def main():
                 meta_errs = []
             errs += (hard + meta_errs) if hard else pacing
             if not hard:
-                if not pacing or attempt == a.attempts:
+                if not pacing or attempt == a.attempts or a.opening == 'report':
                     return finish(files['story.py'], meta, used_provider, used_model, attempt, pacing, res)
                 kept = (files['story.py'], meta, used_provider, used_model, attempt, pacing)
         only_opening = bool(errs) and kept is not None and kept[4] == attempt

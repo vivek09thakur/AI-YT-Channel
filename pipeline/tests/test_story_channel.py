@@ -1,7 +1,7 @@
 """The story channel's rules: the opening claim, length and title of a picked story, never retelling what is on the
 channel (pipeline/folk/pick_story.py, pipeline/dedupe.py, pipeline/told.py), the guard's reading of notes/slots.json
-after a schedule change (pipeline/published_today.py), the portrait fill and the close-ups of the folk-art engine
-(folk2d/fit.py), the words the renderer writes on a Short (folk2d/overlay.py), the opening rules of a story
+after a schedule change (pipeline/published_today.py), the steady camera, the portrait fill and the close-ups of the
+folk-art engine (folk2d/fit.py), the words the renderer writes on a Short (folk2d/overlay.py), the opening rules of a story
 (pipeline/folk/_probe.py, check_story.py, generate_folk.py), and the narrator's fallback and pace (pipeline/tts.py).
 
     .venv\\Scripts\\python -m unittest pipeline.tests.test_story_channel -v     (from the repository root)
@@ -256,7 +256,13 @@ def figure(x0, top, x1, feet, head_h=400):
 
 
 class CloseUp(unittest.TestCase):
-    """A lone figure that stays in place in an opening shot is framed on its head; anything else keeps the full figure."""
+    """With the fill switched on (FOLK_FILL=1.5; off by default since 26 Dec 2026): a lone figure that stays in place in an
+    opening shot is framed on its head; anything else keeps the full figure."""
+
+    def setUp(self):
+        keep = fit.FILL_MAX
+        self.addCleanup(lambda: setattr(fit, 'FILL_MAX', keep))
+        fit.FILL_MAX = 1.5
 
     def test_lone_still_figure_gets_its_head_at_45_percent_of_the_frame(self):
         k, tx, ty = fit.close_for([[figure(380, 800, 700, 1480)]] * 5)
@@ -279,7 +285,7 @@ class CloseUp(unittest.TestCase):
         r = fit.Renderer(type('S', (), {'SHOTS': shots})); r.on = True
         real = fit.measure
         self.addCleanup(lambda: setattr(fit, 'measure', real))
-        fit.measure = lambda S, a, b: [[figure(380, 800, 700, 1480)]]
+        fit.measure = lambda S, a, b, hold=None: [[figure(380, 800, 700, 1480)]]
         for i in range(len(shots)): r.shot_fit(i)
         self.assertEqual([r.close[i] for i in range(len(shots))], [True, False, True, False])
         self.assertEqual(r.fits[1], fit.fit_for([figure(380, 800, 700, 1480)]))
@@ -295,7 +301,7 @@ class CloseUp(unittest.TestCase):
         real = fit.measure
         self.addCleanup(lambda: setattr(fit, 'measure', real))
         lone, pair = [[figure(380, 800, 700, 1480)]], [[figure(200, 800, 500, 1480), figure(600, 800, 900, 1480)]]
-        fit.measure = lambda S, a, b: lone if a == 0 else pair
+        fit.measure = lambda S, a, b, hold=None: lone if a == 0 else pair
         self.assertEqual(r.cuts(), [80, 230])
         close, full = fit.close_for(lone), fit.fit_for(lone[0])
         self.assertEqual((r.fit(0), r.fit(79), r.fit(80), r.fit(159)), (close, close, full, full))   # one figure: close-up, then the full figure
@@ -339,6 +345,35 @@ class CloseUp(unittest.TestCase):
         wider = fit.second_for(frames, first)
         self.assertGreaterEqual(fit.zoom(first) / fit.zoom(wider), fit.DISTINCT)
         self.assertTrue(all(0 <= shown(wider or (1, 0, 0), h)[0] and shown(wider or (1, 0, 0), h)[2] <= 1080 for h in fit.faces(frames)))
+
+
+class NoZoom(unittest.TestCase):
+    """26 Dec 2026: a Short does not zoom. The camera keeps one zoom a shot and the renderer adds none of its own."""
+
+    def story(self):
+        used = []
+
+        def render_frame(f):
+            c = D.Canvas()
+            c.set_cam(zoom=1.0 + 0.004 * f if f < 60 else 1.5 - 0.004 * (f - 60))   # shot a zooms in, shot b zooms out
+            if not D.MEASURE: used.append(round(c.cam['zoom'], 4))
+        return type('S', (), {'SHOTS': [('a', 0, 60), ('b', 60, 120)], 'render_frame': staticmethod(render_frame)}), used
+
+    def test_camera_keeps_the_widest_zoom_of_its_shot(self):
+        S, used = self.story()
+        r = fit.Renderer(S)
+        for f in (0, 30, 59, 60, 90, 119): r(f)
+        self.assertEqual(used, [1.0] * 3 + [1.264] * 3)                           # zooming in: the first framing; zooming out: the last
+        self.assertIsNone(D.HOLD)
+        r.steady = False; del used[:]                                             # FOLK_STEADY=0: the story's own moving zoom
+        r(0); r(59)
+        self.assertEqual(used, [1.0, 1.236])
+
+    def test_renderer_adds_no_zoom_of_its_own(self):
+        S, _ = self.story()
+        r = fit.Renderer(S)
+        self.assertFalse(r.on)                                                    # no fill, so no close-up and no cut inside a shot
+        self.assertEqual((r.fit(0), r.fit(90), r.cuts()), (None, None, []))
 
 
 class Cues(unittest.TestCase):
@@ -386,7 +421,7 @@ class Words(unittest.TestCase):
             c.text('Follow', 540, 1700, 62, label=True)                           # the wording of the Follow button
             return c.finish()
         r = fit.Renderer(type('S', (), {'SHOTS': [('a', 0, 150), ('b', 150, 300)], 'T': T, 'render_frame': staticmethod(render_frame)}))
-        r.on = False
+        r.on = r.steady = False
         grade = D.GRADE
         self.addCleanup(lambda: setattr(D, 'GRADE', grade))
         D.GRADE = 'none'                                                          # no grain: an empty canvas is one colour
@@ -442,17 +477,17 @@ class Opening(unittest.TestCase):
         p.write_text(STORY % {'shots': shots, 'lively': lively}, encoding='utf-8')
         return check_story.check(p, self.tmp / 'phrases.json', self.kit, 60, None, ('shorts',), 'Why Rama Lifted the Bow', **kw)
 
-    def test_held_pose_and_two_shots_are_sent_back_without_the_renderers_cuts(self):
-        keep = os.environ.get('FOLK_FILL')
-        self.addCleanup(lambda: os.environ.pop('FOLK_FILL', None) if keep is None else os.environ.__setitem__('FOLK_FILL', keep))
-        os.environ['FOLK_FILL'] = '1'                                             # the portrait fill off: the story is on its own
+    def test_held_pose_and_two_shots_are_reported_now_that_the_renderer_does_not_cut(self):
         res = self.check('still', [('a', PHRASES[0]), ('b', PHRASES[2]), ('c', PHRASES[4])], False)
         self.assertEqual(len(res['pacing']), 2, res)
         self.assertEqual(res['problems'], res['pacing'])
         for needle in ('only 2 shot(s) start', 'hold still'):
             self.assertTrue(any(needle in p for p in res['pacing']), (needle, res['pacing']))
 
-    def test_renderer_cuts_a_held_opening_so_no_short_goes_out_frozen(self):
+    def test_with_the_fill_switched_on_the_renderer_cuts_a_held_opening(self):
+        keep = os.environ.get('FOLK_FILL')
+        self.addCleanup(lambda: os.environ.pop('FOLK_FILL', None) if keep is None else os.environ.__setitem__('FOLK_FILL', keep))
+        os.environ['FOLK_FILL'] = '1.5'
         res = self.check('still', [('a', PHRASES[0]), ('b', PHRASES[2]), ('c', PHRASES[4])], False)
         self.assertEqual((res['problems'], res['pacing']), ([], []), res)
 
@@ -473,9 +508,10 @@ class Opening(unittest.TestCase):
 
 
 class OpeningNeverCostsTheVideo(unittest.TestCase):
-    """generate_folk.py: a story that only misses the opening rules goes out when the model cannot do better."""
+    """generate_folk.py: a story that only misses the opening rules goes out: as written by default, and with
+    --opening ask when the model cannot do better."""
 
-    def run_generator(self, results):
+    def run_generator(self, results, opening='ask'):
         tmp = Path(tempfile.mkdtemp())
         kit = tmp / 'kit'; (kit / 'example').mkdir(parents=True)
         (kit / 'example' / 'story_ramayan.py').write_text('# example\n', encoding='utf-8')
@@ -491,10 +527,19 @@ class OpeningNeverCostsTheVideo(unittest.TestCase):
         gf.call_with_fallback = llm
         gf.check_story.check = lambda *a, **k: next(checks)
         sys.argv = ['generate_folk.py', '--topic', 'T', '--narration', str(tmp / 'narration.json'), '--phrases', str(tmp / 'phrases.json'),
-                    '--kit', str(kit), '--slug', 's', '--attempts', '3']   # the workflow's default is 4
-        with contextlib.redirect_stdout(io.StringIO()):
+                    '--kit', str(kit), '--slug', 's', '--attempts', '3'] + (['--opening', opening] if opening else [])   # the workflow's default is 4
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
             gf.main()
+        self.out = out.getvalue()
         return (kit / 'stories' / 's' / 'story.py').read_text(encoding='utf-8'), json.loads((kit / 'stories' / 's' / 'meta.json').read_text(encoding='utf-8'))
+
+    def test_by_default_a_slow_opening_is_noted_and_the_story_goes_out_as_written(self):
+        slow = {'problems': ['[shorts] hold still'], 'warnings': [], 'pacing': ['[shorts] hold still'], 'frames': 9}
+        story, _ = self.run_generator([slow], opening=None)
+        self.assertEqual(story, '# attempt 1\n')
+        self.assertEqual(len(self.asked), 1)                           # no second scene code is spent on it
+        self.assertIn('::notice title=Story opening::[shorts] hold still', self.out)
 
     def test_earlier_attempt_is_used_when_later_ones_break(self):
         slow = {'problems': ['[shorts] hold still'], 'warnings': [], 'pacing': ['[shorts] hold still'], 'frames': 9}

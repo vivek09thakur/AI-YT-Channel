@@ -6,7 +6,8 @@ Design space is always 1080x1920 (9:16). The OUTPUT frame is chosen by FOLK_ASPE
                world is visible; screen-glued elements (par == 0: titles, borders, buttons) are fitted to the
                frame height instead so nothing designed for the portrait frame falls off the top or bottom.
 Everything is drawn at SS x for anti-aliasing and reduced in finish().
-In the portrait frame every shot is also zoomed in on its cast (folk2d/fit.py sets FIT; FOLK_FILL=1 turns it off).
+In the portrait frame the camera's zoom is held within a shot (folk2d/fit.py sets HOLD; FOLK_STEADY=0 turns that off). A
+shot can also be zoomed in on its cast (FIT); that is off unless FOLK_FILL is set above 1.
 """
 import math, os, glob
 import numpy as np
@@ -34,7 +35,10 @@ UX0, UX1 = W / 2 - OW / 2 / UZ, W / 2 + OW / 2 / UZ
 # NO_PLATE / NO_TITLES = a Short whose words the renderer writes itself (folk2d/overlay.py): the story's caption plate
 # and its screen titles (par == 0, size >= 48: the keyword across the figure, the name over the last shot) are not
 # drawn. text(..., label=True) is the wording of a thing in the picture (the Follow button) and stays.
-FIT = None; MEASURE = False; FIGURES = []; CLEAN = False; NO_PLATE = False; NO_TITLES = False
+# HOLD = the zoom the camera keeps while a shot is drawn, whatever the story's set_cam() asks for (fit.Renderer sets it:
+# the camera of a Short does not zoom during a shot), None = the story's own. ASKED = the zooms the story asked for
+# during a dry pass (fit.widest reads them).
+FIT = None; MEASURE = False; FIGURES = []; CLEAN = False; NO_PLATE = False; NO_TITLES = False; HOLD = None; ASKED = []
 class _NoDraw:
     def __getattr__(self, name): return lambda *a, **k: None
 _NODRAW = _NoDraw()
@@ -208,7 +212,9 @@ class Canvas:
     def S(self, v, par=1.0):
         v = v * (1 + (self.cam['zoom'] - 1) * par) * SS * self.Z(par)
         return v * (1 + (FIT[0] - 1) * min(par, 1.0)) if FIT and par else v
-    def set_cam(self, x=W / 2, y=H / 2, zoom=1.0, roll=0.0): self.cam.update(x=x, y=y, zoom=zoom, roll=roll)
+    def set_cam(self, x=W / 2, y=H / 2, zoom=1.0, roll=0.0):
+        if MEASURE: ASKED.append(zoom)
+        self.cam.update(x=x, y=y, zoom=zoom if HOLD is None else HOLD, roll=roll)
     def _reach(self, px, py, r):
         b = self._fig
         if not self._marking and py - r < self._figtop: self._figtop = py - r

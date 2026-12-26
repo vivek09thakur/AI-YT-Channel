@@ -1,6 +1,17 @@
-"""folk2d.fit - portrait fill: every shot is zoomed in on its cast so the figures fill the 9:16 frame.
+"""folk2d.fit - how a Short is framed: a camera that does not zoom, and (switched off) the portrait fill.
 
-The stories compose in a 1080x1920 design space with the camera looking at y ~1130, which leaves the figures at about a
+No zoom (26 Dec 2026, the channel owner's choice): a Short shows every shot the way the story composed it. Three
+things used to zoom, and none of them does now:
+  - the story's own camera crept 9 to 26 % closer during every shot and started over at the next cut (cam() in a
+    story.py moves the zoom from one value to another and adds a creep). The renderer holds the zoom for the whole
+    shot at the widest value the story asks for in it (widest(), draw.HOLD): a shot that zoomed in keeps its first
+    framing, one that zoomed out to show more keeps its last, so nothing the shot showed is lost. Pans, kicks and
+    roll stay. FOLK_STEADY=0 gives the story its moving zoom back;
+  - the portrait fill, the close-ups and the cuts in the opening, described below. FOLK_FILL defaults to 1, which
+    switches all three off; FOLK_FILL=1.5 switches them back on. The story's poster still frames its hero with
+    close_for() and measure() (pipeline/folk/make_thumb.py); a poster is not the video.
+
+Portrait fill (off by default): every shot is zoomed in on its cast so the figures fill the 9:16 frame. The stories compose in a 1080x1920 design space with the camera looking at y ~1130, which leaves the figures at about a
 third of the frame height with a quarter of the frame empty under their feet. Before a shot is drawn its frames are
 run once in a dry pass (draw.MEASURE: nothing is rasterised) that records where every main-plane character and animal
 lands on screen. The shot then gets ONE zoom (at most FILL_MAX) and shift, on top of the story's own camera, that
@@ -8,9 +19,9 @@ brings the cast up to the room it has: heads below the caption plate, feet above
 with its own text, a raised weapon or a trident tip still inside the frame.
 The zoomed window always lies inside the frame the story composed, so nothing unpainted is revealed and a figure
 that was in frame is never cut; a shot whose cast already spans the frame stays as it is. One value per shot, so the
-picture does not breathe. Landscape renders are untouched; FOLK_FILL=1 turns the fill off.
+picture does not breathe. Landscape renders are untouched; FOLK_FILL=1 (the default) turns the fill off.
 
-Close-ups: a standing figure already fills that room at about 1.15x, at 58 % of the frame height with a face of 7 %,
+Close-ups (only with the fill on): a standing figure already fills that room at about 1.15x, at 58 % of the frame height with a face of 7 %,
 and on the story channel 62 % of the plays were swiped away at the first frame. So a shot that starts in the first
 OPENING frames and holds ONE figure whose head stays in place is framed on that head instead: the head box (crown and
 halo included) takes HEAD_SHARE of the frame height, up to CLOSE_MAX, the top of the figure (its crown, its halo, a
@@ -20,7 +31,7 @@ opening alternates close and full framing; shots with two or more figures, a fig
 the opening are never close-ups. FOLK_CLOSE=1 turns them off. The first CLEAN_FRAMES frames of the video are drawn
 without a flash (draw.CLEAN): a story that flashes its first cut would open on a washed-out picture.
 
-Cuts in the opening: on 22 Dec 2026 a Short went out with one pose held for 3.2 s in its first 10 seconds. The scene
+Cuts in the opening (only with the fill on): on 22 Dec 2026 a Short went out with one pose held for 3.2 s in its first 10 seconds. The scene
 writer had been asked twice to liven that shot and broke the shot order both times. A model cannot be made to get
 this right every time, so the renderer does it: a shot that starts in the opening and lasts longer than STILL frames
 is cut into equal parts of at most PART frames that alternate two framings, the shot's own and a second one (the
@@ -45,7 +56,8 @@ import os
 from . import draw as D
 from . import overlay
 
-FILL_MAX = float(os.environ.get("FOLK_FILL", "1.5"))
+FILL_MAX = float(os.environ.get("FOLK_FILL", "1"))       # largest zoom of the portrait fill; 1 = no fill, no close-ups, no cuts in the opening
+STEADY = os.environ.get("FOLK_STEADY", "1") != "0"      # the camera's zoom is held within a shot
 CLOSE_MAX = float(os.environ.get("FOLK_CLOSE", "2.5"))   # largest zoom of a close-up; 1 = no close-ups
 HEAD_SHARE = 0.45                     # share of the frame height a close-up gives the head box (crown and halo included)
 FACE = 0.68                           # where the face sits in the head box, from its top (the box leaves room for a crown and a halo)
@@ -249,32 +261,68 @@ def second_for(frames, first, ow=D.OW, oh=D.OH):
     return single_for(frames, first, ow, oh) or crop_for(frames, first, ow, oh)
 
 
-def measure(S, a, b):
-    """Figure boxes of the frames a..b-1 of one shot (every STEP-th and the last), drawn without the fill: one list a frame."""
-    frames = []
-    keep = D.FIT, D.MEASURE
-    D.FIT, D.MEASURE = None, True
+def sampled(a, b):
+    """The frames of the shot a..b-1 a dry pass looks at: every STEP-th and the last."""
+    return sorted(set(range(a, b, STEP)) | {max(a, b - 1)})
+
+
+def widest(S, a, b):
+    """The smallest zoom the story's camera asks for during the shot a..b-1, None when it never sets its camera: the
+    zoom the shot is held at. Nothing is rasterised."""
+    asked = []
+    keep = D.FIT, D.MEASURE, D.HOLD
+    D.FIT, D.MEASURE, D.HOLD = None, True, None
     try:
-        for f in sorted(set(range(a, b, STEP)) | {max(a, b - 1)}):
+        for f in sampled(a, b):
+            del D.ASKED[:]
+            try: S.render_frame(f)
+            except Exception: pass          # a frame that cannot be drawn is reported by the real render
+            asked += D.ASKED
+    finally:
+        D.FIT, D.MEASURE, D.HOLD = keep
+        del D.ASKED[:], D.FIGURES[:]
+    return min(asked) if asked else None
+
+
+def measure(S, a, b, hold=None):
+    """Figure boxes of the frames a..b-1 of one shot (every STEP-th and the last), drawn without the fill: one list a
+    frame. `hold` = the zoom the camera is held at (widest()), None = the story's own moving zoom."""
+    frames = []
+    keep = D.FIT, D.MEASURE, D.HOLD
+    D.FIT, D.MEASURE, D.HOLD = None, True, hold
+    try:
+        for f in sampled(a, b):
             del D.FIGURES[:]
             try: S.render_frame(f)
             except Exception: pass          # a frame that cannot be drawn is reported by the real render; what it drew so far still counts
             frames.append(list(D.FIGURES))
     finally:
-        D.FIT, D.MEASURE = keep
-        del D.FIGURES[:]
+        D.FIT, D.MEASURE, D.HOLD = keep
+        del D.FIGURES[:], D.ASKED[:]
     return frames
 
 
 class Renderer:
-    """story.render_frame with the fill of the frame's shot applied; the fits are worked out on first use, per shot."""
+    """story.render_frame the way a Short shows it: the camera's zoom held within a shot and, when the fill is on, the
+    fill of the frame's shot applied. Both are worked out on first use, per shot."""
 
     def __init__(self, S):
-        self.S = S; self.fits = {}; self.close = {}; self.alts = {}; self.ends_close = {}
+        self.S = S; self.fits = {}; self.close = {}; self.alts = {}; self.ends_close = {}; self.zooms = {}
         self.on = D.ASPECT == "shorts" and FILL_MAX > 1.0
+        self.steady = D.ASPECT == "shorts" and STEADY
         self.words = D.ASPECT == "shorts" and overlay.ON
         try: self.shots = [(int(a), int(b)) for _, a, b in S.SHOTS]
         except Exception: self.shots = []
+
+    def held(self, f):
+        """The zoom the camera keeps while the shot of frame f is drawn (widest(), worked out once a shot); None = the
+        story's own."""
+        if not self.steady: return None
+        for i, (a, b) in enumerate(self.shots):
+            if a <= f < b:
+                if i not in self.zooms: self.zooms[i] = widest(self.S, a, b)
+                return self.zooms[i]
+        return None
 
     def shot_fit(self, i):
         """The framing shot i starts on, worked out once. An opening shot looks at the one before it: two close-ups
@@ -282,7 +330,7 @@ class Renderer:
         alternating a second framing with the first."""
         if i not in self.fits:
             a, b = self.shots[i]
-            frames = measure(self.S, a, b)
+            frames = measure(self.S, a, b, self.held(a))
             full = fit_for([x for fr in frames for x in fr])
             near = close_for(frames) if a < OPENING else None
             if near and i: self.shot_fit(i - 1)
@@ -318,8 +366,9 @@ class Renderer:
         return out
 
     def __call__(self, f):
-        D.FIT = self.fit(f); D.CLEAN = f < CLEAN_FRAMES
+        fitted, held = self.fit(f), self.held(f)
+        D.FIT, D.HOLD = fitted, held; D.CLEAN = f < CLEAN_FRAMES
         D.NO_PLATE = D.NO_TITLES = self.words
         try: img = self.S.render_frame(f)
-        finally: D.FIT = None; D.CLEAN = False; D.NO_PLATE = D.NO_TITLES = False
+        finally: D.FIT = D.HOLD = None; D.CLEAN = False; D.NO_PLATE = D.NO_TITLES = False
         return overlay.draw(img, getattr(self.S, "T", None), f) if self.words else img
