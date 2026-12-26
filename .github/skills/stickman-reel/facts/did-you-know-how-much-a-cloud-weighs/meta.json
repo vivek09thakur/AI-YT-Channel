@@ -1,0 +1,21 @@
+{
+ "title": "How much does a cloud weigh?",
+ "description": "A cumulus cloud weighs one million pounds, which is equal to about one hundred elephants!",
+ "question": "Did you know how much a cloud weighs?",
+ "fact": "A cumulus cloud weighs one million pounds!",
+ "category": "Science",
+ "topic": "Did you know how much a cloud weighs?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 34.18,
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 2,
+ "input_tokens": 73932,
+ "output_tokens": 9650,
+ "objects": [
+  "cloud",
+  "elephant",
+  "droplets"
+ ]
+}
