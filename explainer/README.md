@@ -4,6 +4,7 @@ Newest first. Kurzgesagt-style animated explainers (video-skill + Meta AI), 1920
 
 | Date | Title | Genre | Format | Length | Video | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-26 | **Why Does Gengar Hide in Your Shadow?** | pokemon | short | 0:56 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-gengar-hide-in-your-shadow-short-47/final.mp4) (10 MB) | [#47](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51875007052) |
 | 2026-12-25 | **Why Does Hulk Get Stronger When Angrier?** | mcu | short | 0:57 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-hulk-get-stronger-when-angrier-short-43/final.mp4) (15 MB) | [#43](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51698860400) |
 | 2026-12-24 | **Why Does Wildmutt Have No Eyes?** | ben10 | short | 1:02 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-wildmutt-have-no-eyes-short-39/final.mp4) (15 MB) | [#39](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51480241551) |
 | 2026-12-23 | **Why Does Eevee Evolve Into So Many Forms?** | pokemon | short | 1:04 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-eevee-evolve-into-so-many-forms-short-35/final.mp4) (14 MB) | [#35](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51214788087) |
