@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-26 | **Why Indra Cut Off the Wings of Flying Mountains** | Why Indra Cut Off the Wings of Flying Mountains | 1:00 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-indra-cut-off-the-wings-of-flying-mo-69/shorts.mp4) (6 MB) | [#69](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51881512691) |
 | 2026-12-25 | **Rama Aimed His Deadliest Weapon to Dry the Ocean** | Rama Aimed His Deadliest Weapon to Dry the Ocean | 0:55 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/rama-aimed-his-deadliest-weapon-to-dry-t-65/shorts.mp4) (5 MB) | [#65](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51721677915) |
 | 2026-12-25 | **Why Garuda Had to Steal the Golden Mangoes** | Why Garuda Had to Steal the Golden Mangoes | 0:52 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-garuda-had-to-steal-the-golden-mango-64/shorts.mp4) (6 MB) | [#64](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51706553219) |
 | 2026-12-24 | **The Deadly Prank Played by Krishna's Son** | The Deadly Prank Played by Krishna's Son | 0:57 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/the-deadly-prank-played-by-krishna-s-son-60/shorts.mp4) (5 MB) | [#60](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51506851815) |
