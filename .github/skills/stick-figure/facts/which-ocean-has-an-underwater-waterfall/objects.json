@@ -1,0 +1,27 @@
+[
+ {
+  "name": "water-drop",
+  "draw": "a bright blue cartoon water drop with a shiny reflection highlight on the side and a friendly smiling face",
+  "answer": false
+ },
+ {
+  "name": "fish",
+  "draw": "a cute orange cartoon fish with round white eyes, black pupils, fins and a happy little smile",
+  "answer": false
+ },
+ {
+  "name": "atlantic-map",
+  "draw": "a blue map of the Atlantic Ocean globe showing continents in light green and blue water with curved grid lines",
+  "answer": true
+ },
+ {
+  "name": "underwater-cliff",
+  "draw": "a steep underwater rocky ocean cliff with cascading blue waterfall currents plunging down into deep dark trenches and small bubbles",
+  "answer": false
+ },
+ {
+  "name": "river-land",
+  "draw": "a cartoon green river winding through grassy ground with blue water flowing between brown banks",
+  "answer": false
+ }
+]
