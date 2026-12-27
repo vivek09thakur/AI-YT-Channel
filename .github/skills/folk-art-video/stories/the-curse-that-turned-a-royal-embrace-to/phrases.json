@@ -1,0 +1,928 @@
+{
+ "fps": 30,
+ "duration": 58.36,
+ "total_frames": 1751,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Why did King Pandu die instantly from",
+   "t0": 0.15,
+   "t1": 2.182,
+   "f0": 4,
+   "f1": 65,
+   "words": [
+    {
+     "w": "Why",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "King",
+     "f": 16
+    },
+    {
+     "w": "Pandu",
+     "f": 24
+    },
+    {
+     "w": "die",
+     "f": 34
+    },
+    {
+     "w": "instantly",
+     "f": 40
+    },
+    {
+     "w": "from",
+     "f": 58
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "a forest embrace?",
+   "t0": 2.182,
+   "t1": 3.1,
+   "f0": 65,
+   "f1": 93,
+   "words": [
+    {
+     "w": "a",
+     "f": 65
+    },
+    {
+     "w": "forest",
+     "f": 67
+    },
+    {
+     "w": "embrace?",
+     "f": 79
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "King Pandu hunts in",
+   "t0": 4.0,
+   "t1": 4.98,
+   "f0": 120,
+   "f1": 149,
+   "words": [
+    {
+     "w": "King",
+     "f": 120
+    },
+    {
+     "w": "Pandu",
+     "f": 127
+    },
+    {
+     "w": "hunts",
+     "f": 137
+    },
+    {
+     "w": "in",
+     "f": 146
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "the dense Himalayan woods during his long exile.",
+   "t0": 4.98,
+   "t1": 7.43,
+   "f0": 149,
+   "f1": 223,
+   "words": [
+    {
+     "w": "the",
+     "f": 149
+    },
+    {
+     "w": "dense",
+     "f": 155
+    },
+    {
+     "w": "Himalayan",
+     "f": 164
+    },
+    {
+     "w": "woods",
+     "f": 181
+    },
+    {
+     "w": "during",
+     "f": 190
+    },
+    {
+     "w": "his",
+     "f": 201
+    },
+    {
+     "w": "long",
+     "f": 206
+    },
+    {
+     "w": "exile.",
+     "f": 214
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "He shoots a pair",
+   "t0": 7.88,
+   "t1": 8.646,
+   "f0": 236,
+   "f1": 259,
+   "words": [
+    {
+     "w": "He",
+     "f": 236
+    },
+    {
+     "w": "shoots",
+     "f": 240
+    },
+    {
+     "w": "a",
+     "f": 251
+    },
+    {
+     "w": "pair",
+     "f": 252
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "of deer moving in the thickets.",
+   "t0": 8.646,
+   "t1": 10.12,
+   "f0": 259,
+   "f1": 304,
+   "words": [
+    {
+     "w": "of",
+     "f": 259
+    },
+    {
+     "w": "deer",
+     "f": 263
+    },
+    {
+     "w": "moving",
+     "f": 270
+    },
+    {
+     "w": "in",
+     "f": 281
+    },
+    {
+     "w": "the",
+     "f": 284
+    },
+    {
+     "w": "thickets.",
+     "f": 289
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "The wounded deer suddenly transforms",
+   "t0": 11.02,
+   "t1": 13.002,
+   "f0": 331,
+   "f1": 390,
+   "words": [
+    {
+     "w": "The",
+     "f": 331
+    },
+    {
+     "w": "wounded",
+     "f": 336
+    },
+    {
+     "w": "deer",
+     "f": 349
+    },
+    {
+     "w": "suddenly",
+     "f": 357
+    },
+    {
+     "w": "transforms",
+     "f": 371
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "into Sage Kindama in disguise.",
+   "t0": 13.002,
+   "t1": 14.55,
+   "f0": 390,
+   "f1": 436,
+   "words": [
+    {
+     "w": "into",
+     "f": 390
+    },
+    {
+     "w": "Sage",
+     "f": 397
+    },
+    {
+     "w": "Kindama",
+     "f": 405
+    },
+    {
+     "w": "in",
+     "f": 418
+    },
+    {
+     "w": "disguise.",
+     "f": 422
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "The dying sage curses",
+   "t0": 15.0,
+   "t1": 16.149,
+   "f0": 450,
+   "f1": 484,
+   "words": [
+    {
+     "w": "The",
+     "f": 450
+    },
+    {
+     "w": "dying",
+     "f": 456
+    },
+    {
+     "w": "sage",
+     "f": 465
+    },
+    {
+     "w": "curses",
+     "f": 473
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "the king with a terrible doom.",
+   "t0": 16.149,
+   "t1": 17.68,
+   "f0": 484,
+   "f1": 530,
+   "words": [
+    {
+     "w": "the",
+     "f": 484
+    },
+    {
+     "w": "king",
+     "f": 490
+    },
+    {
+     "w": "with",
+     "f": 498
+    },
+    {
+     "w": "a",
+     "f": 506
+    },
+    {
+     "w": "terrible",
+     "f": 507
+    },
+    {
+     "w": "doom.",
+     "f": 523
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "The strict curse states that Pandu will die",
+   "t0": 18.58,
+   "t1": 20.718,
+   "f0": 557,
+   "f1": 622,
+   "words": [
+    {
+     "w": "The",
+     "f": 557
+    },
+    {
+     "w": "strict",
+     "f": 563
+    },
+    {
+     "w": "curse",
+     "f": 573
+    },
+    {
+     "w": "states",
+     "f": 582
+    },
+    {
+     "w": "that",
+     "f": 593
+    },
+    {
+     "w": "Pandu",
+     "f": 600
+    },
+    {
+     "w": "will",
+     "f": 609
+    },
+    {
+     "w": "die",
+     "f": 616
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "the very moment he touches any",
+   "t0": 20.718,
+   "t1": 22.202,
+   "f0": 622,
+   "f1": 666,
+   "words": [
+    {
+     "w": "the",
+     "f": 622
+    },
+    {
+     "w": "very",
+     "f": 627
+    },
+    {
+     "w": "moment",
+     "f": 634
+    },
+    {
+     "w": "he",
+     "f": 645
+    },
+    {
+     "w": "touches",
+     "f": 648
+    },
+    {
+     "w": "any",
+     "f": 661
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 5,
+   "text": "of his wives with desire.",
+   "t0": 22.202,
+   "t1": 23.39,
+   "f0": 666,
+   "f1": 702,
+   "words": [
+    {
+     "w": "of",
+     "f": 666
+    },
+    {
+     "w": "his",
+     "f": 670
+    },
+    {
+     "w": "wives",
+     "f": 675
+    },
+    {
+     "w": "with",
+     "f": 684
+    },
+    {
+     "w": "desire.",
+     "f": 691
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "text": "Stricken with deep guilt,",
+   "t0": 24.29,
+   "t1": 25.645,
+   "f0": 729,
+   "f1": 769,
+   "words": [
+    {
+     "w": "Stricken",
+     "f": 729
+    },
+    {
+     "w": "with",
+     "f": 744
+    },
+    {
+     "w": "deep",
+     "f": 752
+    },
+    {
+     "w": "guilt,",
+     "f": 760
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 6,
+   "text": "Pandu renounces his royal throne",
+   "t0": 25.645,
+   "t1": 27.453,
+   "f0": 769,
+   "f1": 824,
+   "words": [
+    {
+     "w": "Pandu",
+     "f": 769
+    },
+    {
+     "w": "renounces",
+     "f": 779
+    },
+    {
+     "w": "his",
+     "f": 796
+    },
+    {
+     "w": "royal",
+     "f": 802
+    },
+    {
+     "w": "throne",
+     "f": 812
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 6,
+   "text": "and lives as a hermit.",
+   "t0": 27.453,
+   "t1": 28.55,
+   "f0": 824,
+   "f1": 856,
+   "words": [
+    {
+     "w": "and",
+     "f": 824
+    },
+    {
+     "w": "lives",
+     "f": 829
+    },
+    {
+     "w": "as",
+     "f": 839
+    },
+    {
+     "w": "a",
+     "f": 843
+    },
+    {
+     "w": "hermit.",
+     "f": 845
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 7,
+   "text": "He hands his crown to his brother Dhritarashtra.",
+   "t0": 29.0,
+   "t1": 31.28,
+   "f0": 870,
+   "f1": 938,
+   "words": [
+    {
+     "w": "He",
+     "f": 870
+    },
+    {
+     "w": "hands",
+     "f": 873
+    },
+    {
+     "w": "his",
+     "f": 882
+    },
+    {
+     "w": "crown",
+     "f": 887
+    },
+    {
+     "w": "to",
+     "f": 896
+    },
+    {
+     "w": "his",
+     "f": 899
+    },
+    {
+     "w": "brother",
+     "f": 904
+    },
+    {
+     "w": "Dhritarashtra.",
+     "f": 916
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 8,
+   "text": "Years pass while the king struggles",
+   "t0": 32.18,
+   "t1": 33.854,
+   "f0": 965,
+   "f1": 1016,
+   "words": [
+    {
+     "w": "Years",
+     "f": 965
+    },
+    {
+     "w": "pass",
+     "f": 974
+    },
+    {
+     "w": "while",
+     "f": 980
+    },
+    {
+     "w": "the",
+     "f": 989
+    },
+    {
+     "w": "king",
+     "f": 994
+    },
+    {
+     "w": "struggles",
+     "f": 1001
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 8,
+   "text": "with this heavy burden of sorrow.",
+   "t0": 33.854,
+   "t1": 35.36,
+   "f0": 1016,
+   "f1": 1061,
+   "words": [
+    {
+     "w": "with",
+     "f": 1016
+    },
+    {
+     "w": "this",
+     "f": 1022
+    },
+    {
+     "w": "heavy",
+     "f": 1029
+    },
+    {
+     "w": "burden",
+     "f": 1037
+    },
+    {
+     "w": "of",
+     "f": 1047
+    },
+    {
+     "w": "sorrow.",
+     "f": 1051
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 9,
+   "text": "He tries his best",
+   "t0": 35.81,
+   "t1": 36.712,
+   "f0": 1074,
+   "f1": 1101,
+   "words": [
+    {
+     "w": "He",
+     "f": 1074
+    },
+    {
+     "w": "tries",
+     "f": 1078
+    },
+    {
+     "w": "his",
+     "f": 1088
+    },
+    {
+     "w": "best",
+     "f": 1094
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 9,
+   "text": "to resist all earthly temptations forever.",
+   "t0": 36.712,
+   "t1": 39.03,
+   "f0": 1101,
+   "f1": 1171,
+   "words": [
+    {
+     "w": "to",
+     "f": 1101
+    },
+    {
+     "w": "resist",
+     "f": 1105
+    },
+    {
+     "w": "all",
+     "f": 1117
+    },
+    {
+     "w": "earthly",
+     "f": 1123
+    },
+    {
+     "w": "temptations",
+     "f": 1136
+    },
+    {
+     "w": "forever.",
+     "f": 1157
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 10,
+   "text": "One spring day,",
+   "t0": 39.93,
+   "t1": 40.757,
+   "f0": 1198,
+   "f1": 1223,
+   "words": [
+    {
+     "w": "One",
+     "f": 1198
+    },
+    {
+     "w": "spring",
+     "f": 1204
+    },
+    {
+     "w": "day,",
+     "f": 1217
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 10,
+   "text": "strong mountain winds stir deep passion in the forest.",
+   "t0": 40.757,
+   "t1": 43.86,
+   "f0": 1223,
+   "f1": 1316,
+   "words": [
+    {
+     "w": "strong",
+     "f": 1223
+    },
+    {
+     "w": "mountain",
+     "f": 1235
+    },
+    {
+     "w": "winds",
+     "f": 1252
+    },
+    {
+     "w": "stir",
+     "f": 1262
+    },
+    {
+     "w": "deep",
+     "f": 1270
+    },
+    {
+     "w": "passion",
+     "f": 1279
+    },
+    {
+     "w": "in",
+     "f": 1293
+    },
+    {
+     "w": "the",
+     "f": 1297
+    },
+    {
+     "w": "forest.",
+     "f": 1303
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 11,
+   "text": "Pandu forgets the warning and embraces his wife Madri.",
+   "t0": 44.31,
+   "t1": 47.14,
+   "f0": 1329,
+   "f1": 1414,
+   "words": [
+    {
+     "w": "Pandu",
+     "f": 1329
+    },
+    {
+     "w": "forgets",
+     "f": 1339
+    },
+    {
+     "w": "the",
+     "f": 1352
+    },
+    {
+     "w": "warning",
+     "f": 1358
+    },
+    {
+     "w": "and",
+     "f": 1371
+    },
+    {
+     "w": "embraces",
+     "f": 1376
+    },
+    {
+     "w": "his",
+     "f": 1392
+    },
+    {
+     "w": "wife",
+     "f": 1397
+    },
+    {
+     "w": "Madri.",
+     "f": 1405
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 12,
+   "text": "Death strikes him down immediately,",
+   "t0": 48.04,
+   "t1": 49.865,
+   "f0": 1441,
+   "f1": 1496,
+   "words": [
+    {
+     "w": "Death",
+     "f": 1441
+    },
+    {
+     "w": "strikes",
+     "f": 1450
+    },
+    {
+     "w": "him",
+     "f": 1463
+    },
+    {
+     "w": "down",
+     "f": 1469
+    },
+    {
+     "w": "immediately,",
+     "f": 1476
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 12,
+   "text": "fulfilling the harsh curse of the disguised sage.",
+   "t0": 49.865,
+   "t1": 52.36,
+   "f0": 1496,
+   "f1": 1571,
+   "words": [
+    {
+     "w": "fulfilling",
+     "f": 1496
+    },
+    {
+     "w": "the",
+     "f": 1514
+    },
+    {
+     "w": "harsh",
+     "f": 1520
+    },
+    {
+     "w": "curse",
+     "f": 1529
+    },
+    {
+     "w": "of",
+     "f": 1538
+    },
+    {
+     "w": "the",
+     "f": 1542
+    },
+    {
+     "w": "disguised",
+     "f": 1547
+    },
+    {
+     "w": "sage.",
+     "f": 1563
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 13,
+   "text": "Subscribe for a new story every day.",
+   "t0": 53.26,
+   "t1": 55.36,
+   "f0": 1598,
+   "f1": 1661,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1598
+    },
+    {
+     "w": "for",
+     "f": 1617
+    },
+    {
+     "w": "a",
+     "f": 1624
+    },
+    {
+     "w": "new",
+     "f": 1626
+    },
+    {
+     "w": "story",
+     "f": 1633
+    },
+    {
+     "w": "every",
+     "f": 1643
+    },
+    {
+     "w": "day.",
+     "f": 1654
+    }
+   ]
+  }
+ ]
+}
