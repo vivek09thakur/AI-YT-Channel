@@ -1,0 +1,22 @@
+[
+ {
+  "name": "chocolate-bar",
+  "draw": "a large brown rectangular chocolate bar with grid squares on top, partially unwrapped from silver foil",
+  "answer": false
+ },
+ {
+  "name": "switzerland-map",
+  "draw": "a flat cartoon map of Switzerland outlined in red and white with a Swiss flag emblem",
+  "answer": true
+ },
+ {
+  "name": "chocolate-pile",
+  "draw": "a huge towering mountain pile of brown chocolate bars and wrapped sweets",
+  "answer": false
+ },
+ {
+  "name": "swiss-cow",
+  "draw": "a friendly black and white spotted cow wearing a small brass bell on a collar around its neck",
+  "answer": false
+ }
+]

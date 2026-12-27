@@ -1,0 +1,23 @@
+{
+ "title": "Which Country Eats the Most Chocolate?",
+ "description": "Switzerland eats the most chocolate in the world, with citizens devouring nearly twenty pounds per person annually.",
+ "question": "Which country eats the most chocolate?",
+ "fact": "Switzerland eats the most chocolate!",
+ "category": "Food",
+ "topic": "Did you know which country eats the most chocolate?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 32.05,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 2,
+ "input_tokens": 58082,
+ "output_tokens": 10110,
+ "objects": [
+  "chocolate-bar",
+  "switzerland-map",
+  "chocolate-pile",
+  "swiss-cow"
+ ]
+}
