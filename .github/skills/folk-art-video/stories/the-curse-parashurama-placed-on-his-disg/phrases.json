@@ -1,0 +1,934 @@
+{
+ "fps": 30,
+ "duration": 57.49,
+ "total_frames": 1725,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Why did a mighty sage curse",
+   "t0": 0.15,
+   "t1": 1.419,
+   "f0": 4,
+   "f1": 43,
+   "words": [
+    {
+     "w": "Why",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "a",
+     "f": 15
+    },
+    {
+     "w": "mighty",
+     "f": 17
+    },
+    {
+     "w": "sage",
+     "f": 27
+    },
+    {
+     "w": "curse",
+     "f": 34
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "his hidden student Karna?",
+   "t0": 1.419,
+   "t1": 2.63,
+   "f0": 43,
+   "f1": 79,
+   "words": [
+    {
+     "w": "his",
+     "f": 43
+    },
+    {
+     "w": "hidden",
+     "f": 48
+    },
+    {
+     "w": "student",
+     "f": 58
+    },
+    {
+     "w": "Karna?",
+     "f": 70
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Karna wants to learn advanced weapons from",
+   "t0": 3.53,
+   "t1": 5.422,
+   "f0": 106,
+   "f1": 163,
+   "words": [
+    {
+     "w": "Karna",
+     "f": 106
+    },
+    {
+     "w": "wants",
+     "f": 114
+    },
+    {
+     "w": "to",
+     "f": 122
+    },
+    {
+     "w": "learn",
+     "f": 125
+    },
+    {
+     "w": "advanced",
+     "f": 133
+    },
+    {
+     "w": "weapons",
+     "f": 145
+    },
+    {
+     "w": "from",
+     "f": 156
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "the great Parashurama.",
+   "t0": 5.422,
+   "t1": 6.42,
+   "f0": 163,
+   "f1": 193,
+   "words": [
+    {
+     "w": "the",
+     "f": 163
+    },
+    {
+     "w": "great",
+     "f": 167
+    },
+    {
+     "w": "Parashurama.",
+     "f": 175
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "He hides his true royal birth",
+   "t0": 6.87,
+   "t1": 8.43,
+   "f0": 206,
+   "f1": 253,
+   "words": [
+    {
+     "w": "He",
+     "f": 206
+    },
+    {
+     "w": "hides",
+     "f": 210
+    },
+    {
+     "w": "his",
+     "f": 220
+    },
+    {
+     "w": "true",
+     "f": 226
+    },
+    {
+     "w": "royal",
+     "f": 233
+    },
+    {
+     "w": "birth",
+     "f": 243
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "and claims to be a Brahmana.",
+   "t0": 8.43,
+   "t1": 9.86,
+   "f0": 253,
+   "f1": 296,
+   "words": [
+    {
+     "w": "and",
+     "f": 253
+    },
+    {
+     "w": "claims",
+     "f": 259
+    },
+    {
+     "w": "to",
+     "f": 270
+    },
+    {
+     "w": "be",
+     "f": 274
+    },
+    {
+     "w": "a",
+     "f": 278
+    },
+    {
+     "w": "Brahmana.",
+     "f": 280
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "The strict master accepts him",
+   "t0": 10.76,
+   "t1": 12.311,
+   "f0": 323,
+   "f1": 369,
+   "words": [
+    {
+     "w": "The",
+     "f": 323
+    },
+    {
+     "w": "strict",
+     "f": 328
+    },
+    {
+     "w": "master",
+     "f": 340
+    },
+    {
+     "w": "accepts",
+     "f": 351
+    },
+    {
+     "w": "him",
+     "f": 364
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "and teaches all celestial weapons.",
+   "t0": 12.311,
+   "t1": 14.11,
+   "f0": 369,
+   "f1": 423,
+   "words": [
+    {
+     "w": "and",
+     "f": 369
+    },
+    {
+     "w": "teaches",
+     "f": 375
+    },
+    {
+     "w": "all",
+     "f": 388
+    },
+    {
+     "w": "celestial",
+     "f": 394
+    },
+    {
+     "w": "weapons.",
+     "f": 410
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "One quiet afternoon,",
+   "t0": 14.56,
+   "t1": 15.837,
+   "f0": 437,
+   "f1": 475,
+   "words": [
+    {
+     "w": "One",
+     "f": 437
+    },
+    {
+     "w": "quiet",
+     "f": 444
+    },
+    {
+     "w": "afternoon,",
+     "f": 455
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "the tired guru rests on Karna's lap.",
+   "t0": 15.837,
+   "t1": 17.94,
+   "f0": 475,
+   "f1": 538,
+   "words": [
+    {
+     "w": "the",
+     "f": 475
+    },
+    {
+     "w": "tired",
+     "f": 482
+    },
+    {
+     "w": "guru",
+     "f": 493
+    },
+    {
+     "w": "rests",
+     "f": 502
+    },
+    {
+     "w": "on",
+     "f": 513
+    },
+    {
+     "w": "Karna's",
+     "f": 518
+    },
+    {
+     "w": "lap.",
+     "f": 531
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "A giant insect bores",
+   "t0": 18.84,
+   "t1": 20.049,
+   "f0": 565,
+   "f1": 601,
+   "words": [
+    {
+     "w": "A",
+     "f": 565
+    },
+    {
+     "w": "giant",
+     "f": 567
+    },
+    {
+     "w": "insect",
+     "f": 578
+    },
+    {
+     "w": "bores",
+     "f": 591
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "a deep hole into Karna's bare thigh.",
+   "t0": 20.049,
+   "t1": 22.04,
+   "f0": 601,
+   "f1": 661,
+   "words": [
+    {
+     "w": "a",
+     "f": 601
+    },
+    {
+     "w": "deep",
+     "f": 604
+    },
+    {
+     "w": "hole",
+     "f": 612
+    },
+    {
+     "w": "into",
+     "f": 621
+    },
+    {
+     "w": "Karna's",
+     "f": 629
+    },
+    {
+     "w": "bare",
+     "f": 642
+    },
+    {
+     "w": "thigh.",
+     "f": 651
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "Hot blood pours rapidly from",
+   "t0": 22.49,
+   "t1": 24.114,
+   "f0": 675,
+   "f1": 723,
+   "words": [
+    {
+     "w": "Hot",
+     "f": 675
+    },
+    {
+     "w": "blood",
+     "f": 681
+    },
+    {
+     "w": "pours",
+     "f": 691
+    },
+    {
+     "w": "rapidly",
+     "f": 701
+    },
+    {
+     "w": "from",
+     "f": 715
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "text": "the raw wound onto the grass.",
+   "t0": 24.114,
+   "t1": 25.67,
+   "f0": 723,
+   "f1": 770,
+   "words": [
+    {
+     "w": "the",
+     "f": 723
+    },
+    {
+     "w": "raw",
+     "f": 730
+    },
+    {
+     "w": "wound",
+     "f": 736
+    },
+    {
+     "w": "onto",
+     "f": 746
+    },
+    {
+     "w": "the",
+     "f": 754
+    },
+    {
+     "w": "grass.",
+     "f": 760
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 7,
+   "text": "The loyal student refuses",
+   "t0": 26.57,
+   "t1": 28.042,
+   "f0": 797,
+   "f1": 841,
+   "words": [
+    {
+     "w": "The",
+     "f": 797
+    },
+    {
+     "w": "loyal",
+     "f": 803
+    },
+    {
+     "w": "student",
+     "f": 813
+    },
+    {
+     "w": "refuses",
+     "f": 827
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 7,
+   "text": "to move or make any sound.",
+   "t0": 28.042,
+   "t1": 29.38,
+   "f0": 841,
+   "f1": 881,
+   "words": [
+    {
+     "w": "to",
+     "f": 841
+    },
+    {
+     "w": "move",
+     "f": 845
+    },
+    {
+     "w": "or",
+     "f": 853
+    },
+    {
+     "w": "make",
+     "f": 857
+    },
+    {
+     "w": "any",
+     "f": 865
+    },
+    {
+     "w": "sound.",
+     "f": 871
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 8,
+   "text": "He fears waking",
+   "t0": 29.83,
+   "t1": 30.664,
+   "f0": 895,
+   "f1": 920,
+   "words": [
+    {
+     "w": "He",
+     "f": 895
+    },
+    {
+     "w": "fears",
+     "f": 899
+    },
+    {
+     "w": "waking",
+     "f": 908
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 8,
+   "text": "the sleeping sage from his deep rest.",
+   "t0": 30.664,
+   "t1": 32.59,
+   "f0": 920,
+   "f1": 978,
+   "words": [
+    {
+     "w": "the",
+     "f": 920
+    },
+    {
+     "w": "sleeping",
+     "f": 926
+    },
+    {
+     "w": "sage",
+     "f": 941
+    },
+    {
+     "w": "from",
+     "f": 949
+    },
+    {
+     "w": "his",
+     "f": 957
+    },
+    {
+     "w": "deep",
+     "f": 962
+    },
+    {
+     "w": "rest.",
+     "f": 970
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 9,
+   "text": "Parashurama wakes up and touches",
+   "t0": 33.49,
+   "t1": 35.17,
+   "f0": 1005,
+   "f1": 1055,
+   "words": [
+    {
+     "w": "Parashurama",
+     "f": 1005
+    },
+    {
+     "w": "wakes",
+     "f": 1024
+    },
+    {
+     "w": "up",
+     "f": 1034
+    },
+    {
+     "w": "and",
+     "f": 1037
+    },
+    {
+     "w": "touches",
+     "f": 1042
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 9,
+   "text": "the warm flowing red blood.",
+   "t0": 35.17,
+   "t1": 36.49,
+   "f0": 1055,
+   "f1": 1095,
+   "words": [
+    {
+     "w": "the",
+     "f": 1055
+    },
+    {
+     "w": "warm",
+     "f": 1060
+    },
+    {
+     "w": "flowing",
+     "f": 1068
+    },
+    {
+     "w": "red",
+     "f": 1080
+    },
+    {
+     "w": "blood.",
+     "f": 1086
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 10,
+   "text": "Only a trained warrior can",
+   "t0": 36.94,
+   "t1": 38.345,
+   "f0": 1108,
+   "f1": 1150,
+   "words": [
+    {
+     "w": "Only",
+     "f": 1108
+    },
+    {
+     "w": "a",
+     "f": 1116
+    },
+    {
+     "w": "trained",
+     "f": 1118
+    },
+    {
+     "w": "warrior",
+     "f": 1131
+    },
+    {
+     "w": "can",
+     "f": 1145
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 10,
+   "text": "bear such intense physical pain.",
+   "t0": 38.345,
+   "t1": 40.07,
+   "f0": 1150,
+   "f1": 1202,
+   "words": [
+    {
+     "w": "bear",
+     "f": 1150
+    },
+    {
+     "w": "such",
+     "f": 1158
+    },
+    {
+     "w": "intense",
+     "f": 1166
+    },
+    {
+     "w": "physical",
+     "f": 1179
+    },
+    {
+     "w": "pain.",
+     "f": 1194
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 11,
+   "text": "The furious teacher realizes",
+   "t0": 40.97,
+   "t1": 42.581,
+   "f0": 1229,
+   "f1": 1277,
+   "words": [
+    {
+     "w": "The",
+     "f": 1229
+    },
+    {
+     "w": "furious",
+     "f": 1235
+    },
+    {
+     "w": "teacher",
+     "f": 1248
+    },
+    {
+     "w": "realizes",
+     "f": 1262
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 11,
+   "text": "his pupil lied about his true caste.",
+   "t0": 42.581,
+   "t1": 44.45,
+   "f0": 1277,
+   "f1": 1334,
+   "words": [
+    {
+     "w": "his",
+     "f": 1277
+    },
+    {
+     "w": "pupil",
+     "f": 1283
+    },
+    {
+     "w": "lied",
+     "f": 1293
+    },
+    {
+     "w": "about",
+     "f": 1301
+    },
+    {
+     "w": "his",
+     "f": 1310
+    },
+    {
+     "w": "true",
+     "f": 1316
+    },
+    {
+     "w": "caste.",
+     "f": 1324
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 12,
+   "text": "He curses Karna",
+   "t0": 44.9,
+   "t1": 45.722,
+   "f0": 1347,
+   "f1": 1372,
+   "words": [
+    {
+     "w": "He",
+     "f": 1347
+    },
+    {
+     "w": "curses",
+     "f": 1351
+    },
+    {
+     "w": "Karna",
+     "f": 1362
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 12,
+   "text": "to forget every divine weapon in battle.",
+   "t0": 45.722,
+   "t1": 47.81,
+   "f0": 1372,
+   "f1": 1434,
+   "words": [
+    {
+     "w": "to",
+     "f": 1372
+    },
+    {
+     "w": "forget",
+     "f": 1375
+    },
+    {
+     "w": "every",
+     "f": 1387
+    },
+    {
+     "w": "divine",
+     "f": 1396
+    },
+    {
+     "w": "weapon",
+     "f": 1408
+    },
+    {
+     "w": "in",
+     "f": 1419
+    },
+    {
+     "w": "battle.",
+     "f": 1423
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 13,
+   "text": "This bitter doom seals",
+   "t0": 48.26,
+   "t1": 49.437,
+   "f0": 1448,
+   "f1": 1483,
+   "words": [
+    {
+     "w": "This",
+     "f": 1448
+    },
+    {
+     "w": "bitter",
+     "f": 1455
+    },
+    {
+     "w": "doom",
+     "f": 1466
+    },
+    {
+     "w": "seals",
+     "f": 1474
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "line": 13,
+   "text": "the great warrior's tragic fate forever.",
+   "t0": 49.437,
+   "t1": 51.48,
+   "f0": 1483,
+   "f1": 1544,
+   "words": [
+    {
+     "w": "the",
+     "f": 1483
+    },
+    {
+     "w": "great",
+     "f": 1489
+    },
+    {
+     "w": "warrior's",
+     "f": 1498
+    },
+    {
+     "w": "tragic",
+     "f": 1513
+    },
+    {
+     "w": "fate",
+     "f": 1524
+    },
+    {
+     "w": "forever.",
+     "f": 1531
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "line": 14,
+   "text": "Subscribe for a new story every day.",
+   "t0": 52.38,
+   "t1": 54.49,
+   "f0": 1571,
+   "f1": 1635,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1571
+    },
+    {
+     "w": "for",
+     "f": 1591
+    },
+    {
+     "w": "a",
+     "f": 1598
+    },
+    {
+     "w": "new",
+     "f": 1600
+    },
+    {
+     "w": "story",
+     "f": 1606
+    },
+    {
+     "w": "every",
+     "f": 1617
+    },
+    {
+     "w": "day.",
+     "f": 1628
+    }
+   ]
+  }
+ ]
+}
