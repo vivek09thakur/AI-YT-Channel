@@ -4,6 +4,7 @@ Newest first. 2D animated cutout retellings (Meta AI plan + paintings, ffmpeg ri
 
 | Date | Title | Story | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-28 | **Why Varaha lifted Earth on one tusk** | Why Varaha Lifted the Earth on His Tusk | 0:45 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-varaha-lifted-the-earth-on-his-tusk-56/final.mp4) (22 MB) | [#56](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52214186322) |
 | 2026-12-27 | **Why Vali trapped Ravana under his arm** | Why Vali Trapped Ravana Under His Armpit | 0:44 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-vali-trapped-ravana-under-his-armpit-52/final.mp4) (22 MB) | [#52](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52048263814) |
 | 2026-12-26 | **Why Vishnu slept on a serpent in the ocean** | Why Vishnu Slept on a Serpent in the Ocean | 0:42 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-vishnu-slept-on-a-serpent-in-the-ocean-47/final.mp4) (20 MB) | [#47](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51887952626) |
 | 2026-12-25 | **Why Bhagiratha brought a river down from heaven** | Why Bhagiratha Brought a River Down From Heaven | 0:41 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-bhagiratha-brought-a-river-down-from-heaven-43/final.mp4) (22 MB) | [#43](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51714178342) |

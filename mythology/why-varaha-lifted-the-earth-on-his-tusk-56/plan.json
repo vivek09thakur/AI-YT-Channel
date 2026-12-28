@@ -1,0 +1,222 @@
+{
+ "title": "Why Varaha lifted Earth on one tusk",
+ "hook": "Earth On A Tusk",
+ "one_liner": "A boar carries a drowning world",
+ "hashtags": [
+  "#varaha",
+  "#vishnu",
+  "#bhudevi",
+  "#hiranyaksha",
+  "#dashavatara",
+  "#vishnupurana",
+  "#bhagavatapurana",
+  "#hindumythology",
+  "#cosmicearth",
+  "#dharma",
+  "#avatar"
+ ],
+ "summary": "Hiranyaksha drags Bhudevi beneath the cosmic ocean, leaving Earth lost in darkness. Vishnu becomes Varaha, dives into the abyss, and lifts her gently on his tusk.",
+ "cast": {
+  "Varaha": "Massive deep indigo boar with curved ivory tusks, dark bristled mane, gold collar and armlets, saffron cloth across chest, grave eyes, powerful shoulders and cloven hooves",
+  "Bhudevi": "Warm brown skin, long black hair in low braid, gold crown with red gem, coral sari with cream border, gold bangles, holding small green sprout, sorrowful expression",
+  "Hiranyaksha": "Dark bronze skin, black topknot, iron crown, plum and burnt orange armour, heavy gold earrings, broad chest, gripping curved sword, cold fierce expression, muscular arms"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Earth Sinks Below",
+   "narration": "Why would a boar carry Earth on one tusk? Below the cosmic ocean, the world sinks into darkness... and no god can reach her.",
+   "tone": "wonder",
+   "bg": "Vast cosmic ocean at night under a low pale moon, black waves rolling toward a dark horizon, distant drowned mountain peaks, deep plum shadows, cold teal water, faint stars above empty sky",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "bhudevi_sinking",
+     "cast": [
+      "Bhudevi"
+     ],
+     "prompt": "One full-body goddess sinking waist deep, arms reaching upward, head bowed in grief, wet coral sari clinging, holding a small sprout tightly against her chest",
+     "w": 0.42,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Dragged Into Darkness",
+   "narration": "Hiranyaksha drags Bhudevi beneath the waters, laughing at heaven. Mountains drown. Rivers vanish. Her voice rises once... then fades under black waves.",
+   "tone": "sorrow",
+   "bg": "Underwater abyss with towering dark rock pillars, broken temple stones on the seabed, shafts of dim teal light from far above, drifting silt, deep indigo shadow filling most of the frame",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "hiranyaksha_dragging",
+     "cast": [
+      "Hiranyaksha"
+     ],
+     "prompt": "One full-body demon striding forward through deep water, one arm pulling backward, curved sword raised, cold fierce expression, armour and topknot streaming behind him",
+     "w": 0.45,
+     "x": 0.62,
+     "y": 0.66,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    },
+    {
+     "id": "bhudevi_pulled",
+     "cast": [
+      "Bhudevi"
+     ],
+     "prompt": "One full-body goddess leaning back against an unseen pull, one arm stretched toward the surface, grieving expression, coral sari flowing, braid drifting in dark water",
+     "w": 0.38,
+     "x": 0.34,
+     "y": 0.7,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Varaha Plunges Down",
+   "narration": "From Vishnu's breath, a tiny boar falls... and grows beyond mountains. Varaha plunges through the ocean, searching the deep where light cannot follow.",
+   "tone": "tense",
+   "bg": "Stormy cosmic ocean at dawn, huge curling waves, spray lit by low saffron sun on the horizon, dark clouds above, distant mountain silhouettes, deep shadow in the troughs between waves",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": [
+    0.82,
+    0.28
+   ],
+   "layers": [
+    {
+     "id": "varaha_diving",
+     "cast": [
+      "Varaha"
+     ],
+     "prompt": "One massive full-body boar diving headfirst at a steep angle, front legs tucked, mane swept back, grave resolute eyes fixed downward, tusks curving forward",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.58,
+     "motion": "fly",
+     "from": [
+      0.15,
+      0.35
+     ],
+     "to": [
+      0.72,
+      0.78
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Found In Abyss",
+   "narration": "He finds her trembling in the abyss. Hiranyaksha charges, but Varaha turns... and lifts Bhudevi gently onto his curved tusk.",
+   "tone": "tense",
+   "bg": "Deep ocean floor cavern with jagged black rocks, faint coral light from a distant fissure, suspended silt in still water, towering shadowed cliffs, narrow shaft of pale light from above",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.2
+   ],
+   "layers": [
+    {
+     "id": "varaha_lifting",
+     "cast": [
+      "Varaha"
+     ],
+     "prompt": "One massive full-body boar in profile turning his head upward, curved tusk raised high, shoulders braced, grave protective expression, front hoof planted firmly on rock",
+     "w": 0.68,
+     "x": 0.46,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "bhudevi_on_tusk",
+     "cast": [
+      "Bhudevi"
+     ],
+     "prompt": "One full-body goddess seated sideways with knees drawn close, hands clasped in relief, head bowed, awed sorrowful expression, coral sari draped over her legs",
+     "w": 0.34,
+     "x": 0.68,
+     "y": 0.48,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Earth Rises Again",
+   "narration": "Varaha rises, Earth resting safe above the waves. Even in darkness, dharma finds a way to lift what was lost.",
+   "tone": "triumph",
+   "bg": "Calm cosmic ocean at sunrise, golden light spreading across gentle waves, vast open sky in coral and saffron, distant green mountain peaks emerging, long reflections on still teal water",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "varaha_rising",
+     "cast": [
+      "Varaha"
+     ],
+     "prompt": "One massive full-body boar rising from water in profile, head lifted high, tusk curved upward, chest forward, calm resolute expression, water streaming from mane",
+     "w": 0.62,
+     "x": 0.44,
+     "y": 0.66,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "bhudevi_safe",
+     "cast": [
+      "Bhudevi"
+     ],
+     "prompt": "One full-body goddess seated upright with palms pressed together, eyes lowered in gratitude, serene weary expression, coral sari and gold crown catching warm light",
+     "w": 0.32,
+     "x": 0.7,
+     "y": 0.46,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Varaha Lifted the Earth on His Tusk"
+}
