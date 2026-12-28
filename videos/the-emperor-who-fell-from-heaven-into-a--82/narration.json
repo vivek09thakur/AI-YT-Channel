@@ -1,0 +1,896 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 59.41,
+ "lines": [
+  {
+   "i": 0,
+   "text": "How did a mighty emperor fall from heaven into a giant python?",
+   "t0": 0.15,
+   "t1": 3.18,
+   "para": true,
+   "words": [
+    [
+     "how",
+     0.15,
+     0.29
+    ],
+    [
+     "did",
+     0.3,
+     0.41
+    ],
+    [
+     "a",
+     0.42,
+     0.47
+    ],
+    [
+     "mighty",
+     0.48,
+     0.79
+    ],
+    [
+     "emperor",
+     0.8,
+     1.16
+    ],
+    [
+     "fall",
+     1.17,
+     1.47
+    ],
+    [
+     "from",
+     1.48,
+     1.62
+    ],
+    [
+     "heaven",
+     1.63,
+     1.9
+    ],
+    [
+     "into",
+     1.91,
+     2.12
+    ],
+    [
+     "a",
+     2.13,
+     2.2
+    ],
+    [
+     "giant",
+     2.21,
+     2.56
+    ],
+    [
+     "python",
+     2.57,
+     3.11
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "King Nahusha wins the empty throne of lord Indra.",
+   "t0": 4.08,
+   "t1": 6.68,
+   "para": true,
+   "words": [
+    [
+     "king",
+     4.08,
+     4.31
+    ],
+    [
+     "nahusha",
+     4.32,
+     4.74
+    ],
+    [
+     "wins",
+     4.75,
+     5.07
+    ],
+    [
+     "the",
+     5.08,
+     5.16
+    ],
+    [
+     "empty",
+     5.17,
+     5.48
+    ],
+    [
+     "throne",
+     5.49,
+     5.81
+    ],
+    [
+     "of",
+     5.82,
+     5.91
+    ],
+    [
+     "lord",
+     5.92,
+     6.16
+    ],
+    [
+     "indra",
+     6.17,
+     6.6
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "All the gods and heavenly beings bow before him daily.",
+   "t0": 7.13,
+   "t1": 9.89,
+   "para": false,
+   "words": [
+    [
+     "all",
+     7.13,
+     7.32
+    ],
+    [
+     "the",
+     7.33,
+     7.43
+    ],
+    [
+     "gods",
+     7.44,
+     7.81
+    ],
+    [
+     "and",
+     7.82,
+     7.9
+    ],
+    [
+     "heavenly",
+     7.91,
+     8.31
+    ],
+    [
+     "beings",
+     8.32,
+     8.68
+    ],
+    [
+     "bow",
+     8.69,
+     8.91
+    ],
+    [
+     "before",
+     8.92,
+     9.24
+    ],
+    [
+     "him",
+     9.25,
+     9.4
+    ],
+    [
+     "daily",
+     9.41,
+     9.85
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Pride corrupts the heart of the temporary ruler completely.",
+   "t0": 10.79,
+   "t1": 13.47,
+   "para": true,
+   "words": [
+    [
+     "pride",
+     10.79,
+     11.06
+    ],
+    [
+     "corrupts",
+     11.07,
+     11.45
+    ],
+    [
+     "the",
+     11.46,
+     11.55
+    ],
+    [
+     "heart",
+     11.56,
+     11.8
+    ],
+    [
+     "of",
+     11.81,
+     11.88
+    ],
+    [
+     "the",
+     11.89,
+     11.96
+    ],
+    [
+     "temporary",
+     11.97,
+     12.49
+    ],
+    [
+     "ruler",
+     12.51,
+     12.8
+    ],
+    [
+     "completely",
+     12.81,
+     13.43
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "He demands that holy sages carry his golden palanquin.",
+   "t0": 13.92,
+   "t1": 17.02,
+   "para": false,
+   "words": [
+    [
+     "he",
+     13.92,
+     14.03
+    ],
+    [
+     "demands",
+     14.05,
+     14.51
+    ],
+    [
+     "that",
+     14.52,
+     14.64
+    ],
+    [
+     "holy",
+     14.65,
+     14.97
+    ],
+    [
+     "sages",
+     14.98,
+     15.43
+    ],
+    [
+     "carry",
+     15.44,
+     15.74
+    ],
+    [
+     "his",
+     15.75,
+     15.9
+    ],
+    [
+     "golden",
+     15.91,
+     16.23
+    ],
+    [
+     "palanquin",
+     16.24,
+     16.94
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Great rishis march beneath the heavy wooden transport poles.",
+   "t0": 17.92,
+   "t1": 20.91,
+   "para": true,
+   "words": [
+    [
+     "great",
+     17.92,
+     18.17
+    ],
+    [
+     "rishis",
+     18.18,
+     18.55
+    ],
+    [
+     "march",
+     18.56,
+     18.85
+    ],
+    [
+     "beneath",
+     18.86,
+     19.17
+    ],
+    [
+     "the",
+     19.18,
+     19.26
+    ],
+    [
+     "heavy",
+     19.27,
+     19.57
+    ],
+    [
+     "wooden",
+     19.58,
+     19.81
+    ],
+    [
+     "transport",
+     19.82,
+     20.32
+    ],
+    [
+     "poles",
+     20.33,
+     20.83
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Nahusha grows impatient with their slow and careful steps.",
+   "t0": 21.36,
+   "t1": 24.47,
+   "para": false,
+   "words": [
+    [
+     "nahusha",
+     21.36,
+     21.9
+    ],
+    [
+     "grows",
+     21.91,
+     22.2
+    ],
+    [
+     "impatient",
+     22.21,
+     22.72
+    ],
+    [
+     "with",
+     22.73,
+     22.83
+    ],
+    [
+     "their",
+     22.84,
+     22.98
+    ],
+    [
+     "slow",
+     22.99,
+     23.37
+    ],
+    [
+     "and",
+     23.38,
+     23.49
+    ],
+    [
+     "careful",
+     23.5,
+     23.86
+    ],
+    [
+     "steps",
+     23.87,
+     24.39
+    ]
+   ]
+  },
+  {
+   "i": 7,
+   "text": "He kicks sage Agastya right on his bent head.",
+   "t0": 25.37,
+   "t1": 27.71,
+   "para": true,
+   "words": [
+    [
+     "he",
+     25.37,
+     25.49
+    ],
+    [
+     "kicks",
+     25.5,
+     25.78
+    ],
+    [
+     "sage",
+     25.79,
+     26.04
+    ],
+    [
+     "agastya",
+     26.05,
+     26.51
+    ],
+    [
+     "right",
+     26.53,
+     26.82
+    ],
+    [
+     "on",
+     26.83,
+     26.92
+    ],
+    [
+     "his",
+     26.93,
+     27.06
+    ],
+    [
+     "bent",
+     27.07,
+     27.28
+    ],
+    [
+     "head",
+     27.29,
+     27.64
+    ]
+   ]
+  },
+  {
+   "i": 8,
+   "text": "The exhausted scholar stumbles on the rocky forest path.",
+   "t0": 28.16,
+   "t1": 31.1,
+   "para": false,
+   "words": [
+    [
+     "the",
+     28.16,
+     28.21
+    ],
+    [
+     "exhausted",
+     28.22,
+     28.79
+    ],
+    [
+     "scholar",
+     28.8,
+     29.2
+    ],
+    [
+     "stumbles",
+     29.21,
+     29.65
+    ],
+    [
+     "on",
+     29.66,
+     29.74
+    ],
+    [
+     "the",
+     29.75,
+     29.82
+    ],
+    [
+     "rocky",
+     29.83,
+     30.14
+    ],
+    [
+     "forest",
+     30.15,
+     30.57
+    ],
+    [
+     "path",
+     30.58,
+     31.03
+    ]
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Agastya flashes a blazing look of pure spiritual fury.",
+   "t0": 32.0,
+   "t1": 35.17,
+   "para": true,
+   "words": [
+    [
+     "agastya",
+     32.0,
+     32.48
+    ],
+    [
+     "flashes",
+     32.49,
+     32.95
+    ],
+    [
+     "a",
+     32.96,
+     33.03
+    ],
+    [
+     "blazing",
+     33.04,
+     33.48
+    ],
+    [
+     "look",
+     33.49,
+     33.67
+    ],
+    [
+     "of",
+     33.68,
+     33.79
+    ],
+    [
+     "pure",
+     33.8,
+     34.08
+    ],
+    [
+     "spiritual",
+     34.09,
+     34.63
+    ],
+    [
+     "fury",
+     34.65,
+     35.11
+    ]
+   ]
+  },
+  {
+   "i": 10,
+   "text": "He pronounces a terrible curse upon the arrogant royal tyrant.",
+   "t0": 35.62,
+   "t1": 38.72,
+   "para": false,
+   "words": [
+    [
+     "he",
+     35.62,
+     35.71
+    ],
+    [
+     "pronounces",
+     35.72,
+     36.22
+    ],
+    [
+     "a",
+     36.23,
+     36.3
+    ],
+    [
+     "terrible",
+     36.31,
+     36.74
+    ],
+    [
+     "curse",
+     36.75,
+     37.04
+    ],
+    [
+     "upon",
+     37.05,
+     37.3
+    ],
+    [
+     "the",
+     37.31,
+     37.37
+    ],
+    [
+     "arrogant",
+     37.38,
+     37.8
+    ],
+    [
+     "royal",
+     37.81,
+     38.08
+    ],
+    [
+     "tyrant",
+     38.09,
+     38.64
+    ]
+   ]
+  },
+  {
+   "i": 11,
+   "text": "Nahusha loses his divine body and bright royal crown.",
+   "t0": 39.62,
+   "t1": 42.74,
+   "para": true,
+   "words": [
+    [
+     "nahusha",
+     39.62,
+     40.09
+    ],
+    [
+     "loses",
+     40.11,
+     40.48
+    ],
+    [
+     "his",
+     40.49,
+     40.63
+    ],
+    [
+     "divine",
+     40.64,
+     41.05
+    ],
+    [
+     "body",
+     41.06,
+     41.42
+    ],
+    [
+     "and",
+     41.43,
+     41.57
+    ],
+    [
+     "bright",
+     41.58,
+     41.9
+    ],
+    [
+     "royal",
+     41.91,
+     42.22
+    ],
+    [
+     "crown",
+     42.23,
+     42.66
+    ]
+   ]
+  },
+  {
+   "i": 12,
+   "text": "His silk robes turn into heavy dark reptilian scales instantly.",
+   "t0": 43.19,
+   "t1": 46.63,
+   "para": false,
+   "words": [
+    [
+     "his",
+     43.19,
+     43.35
+    ],
+    [
+     "silk",
+     43.36,
+     43.65
+    ],
+    [
+     "robes",
+     43.66,
+     44.0
+    ],
+    [
+     "turn",
+     44.01,
+     44.25
+    ],
+    [
+     "into",
+     44.26,
+     44.45
+    ],
+    [
+     "heavy",
+     44.46,
+     44.74
+    ],
+    [
+     "dark",
+     44.75,
+     45.04
+    ],
+    [
+     "reptilian",
+     45.06,
+     45.58
+    ],
+    [
+     "scales",
+     45.59,
+     45.99
+    ],
+    [
+     "instantly",
+     46.0,
+     46.59
+    ]
+   ]
+  },
+  {
+   "i": 13,
+   "text": "He falls from the sky as a giant python.",
+   "t0": 47.53,
+   "t1": 49.9,
+   "para": true,
+   "words": [
+    [
+     "he",
+     47.53,
+     47.64
+    ],
+    [
+     "falls",
+     47.65,
+     47.99
+    ],
+    [
+     "from",
+     48.0,
+     48.13
+    ],
+    [
+     "the",
+     48.14,
+     48.21
+    ],
+    [
+     "sky",
+     48.22,
+     48.62
+    ],
+    [
+     "as",
+     48.63,
+     48.79
+    ],
+    [
+     "a",
+     48.8,
+     48.87
+    ],
+    [
+     "giant",
+     48.88,
+     49.25
+    ],
+    [
+     "python",
+     49.26,
+     49.84
+    ]
+   ]
+  },
+  {
+   "i": 14,
+   "text": "The fallen emperor crawls through the dark forest for centuries.",
+   "t0": 50.35,
+   "t1": 53.4,
+   "para": false,
+   "words": [
+    [
+     "the",
+     50.35,
+     50.44
+    ],
+    [
+     "fallen",
+     50.45,
+     50.8
+    ],
+    [
+     "emperor",
+     50.81,
+     51.14
+    ],
+    [
+     "crawls",
+     51.15,
+     51.54
+    ],
+    [
+     "through",
+     51.55,
+     51.69
+    ],
+    [
+     "the",
+     51.7,
+     51.8
+    ],
+    [
+     "dark",
+     51.81,
+     52.1
+    ],
+    [
+     "forest",
+     52.11,
+     52.53
+    ],
+    [
+     "for",
+     52.54,
+     52.67
+    ],
+    [
+     "centuries",
+     52.68,
+     53.32
+    ]
+   ]
+  },
+  {
+   "i": 15,
+   "text": "Subscribe for a new story every day.",
+   "t0": 54.3,
+   "t1": 56.41,
+   "para": true,
+   "words": [
+    [
+     "subscribe",
+     54.3,
+     54.9
+    ],
+    [
+     "for",
+     54.91,
+     55.07
+    ],
+    [
+     "a",
+     55.08,
+     55.12
+    ],
+    [
+     "new",
+     55.13,
+     55.31
+    ],
+    [
+     "story",
+     55.32,
+     55.73
+    ],
+    [
+     "every",
+     55.74,
+     55.98
+    ],
+    [
+     "day",
+     55.99,
+     56.35
+    ]
+   ]
+  }
+ ]
+}
