@@ -1,0 +1,10 @@
+{
+ "title": "The Emperor Who Fell From Heaven Into a Python",
+ "description": "King Nahusha ascends to Indra's throne, but his hubris leads to a curse from sage Agastya, turning the proud ruler into a giant snake on the forest floor.",
+ "topic": "The Emperor Who Fell From Heaven Into a Python",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 59.41,
+ "engine": "folk-art-video",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,834 @@
+{
+ "fps": 30,
+ "duration": 59.41,
+ "total_frames": 1782,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "How did a mighty emperor fall from heaven into",
+   "t0": 0.15,
+   "t1": 2.453,
+   "f0": 4,
+   "f1": 74,
+   "words": [
+    {
+     "w": "How",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "a",
+     "f": 15
+    },
+    {
+     "w": "mighty",
+     "f": 17
+    },
+    {
+     "w": "emperor",
+     "f": 28
+    },
+    {
+     "w": "fall",
+     "f": 41
+    },
+    {
+     "w": "from",
+     "f": 48
+    },
+    {
+     "w": "heaven",
+     "f": 55
+    },
+    {
+     "w": "into",
+     "f": 66
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "a giant python?",
+   "t0": 2.453,
+   "t1": 3.18,
+   "f0": 74,
+   "f1": 95,
+   "words": [
+    {
+     "w": "a",
+     "f": 74
+    },
+    {
+     "w": "giant",
+     "f": 75
+    },
+    {
+     "w": "python?",
+     "f": 84
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "King Nahusha wins the empty throne of lord Indra.",
+   "t0": 4.08,
+   "t1": 6.68,
+   "f0": 122,
+   "f1": 200,
+   "words": [
+    {
+     "w": "King",
+     "f": 122
+    },
+    {
+     "w": "Nahusha",
+     "f": 130
+    },
+    {
+     "w": "wins",
+     "f": 144
+    },
+    {
+     "w": "the",
+     "f": 152
+    },
+    {
+     "w": "empty",
+     "f": 158
+    },
+    {
+     "w": "throne",
+     "f": 167
+    },
+    {
+     "w": "of",
+     "f": 179
+    },
+    {
+     "w": "lord",
+     "f": 183
+    },
+    {
+     "w": "Indra.",
+     "f": 191
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "All the gods",
+   "t0": 7.13,
+   "t1": 7.757,
+   "f0": 214,
+   "f1": 233,
+   "words": [
+    {
+     "w": "All",
+     "f": 214
+    },
+    {
+     "w": "the",
+     "f": 220
+    },
+    {
+     "w": "gods",
+     "f": 225
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "and heavenly beings bow before him daily.",
+   "t0": 7.757,
+   "t1": 9.89,
+   "f0": 233,
+   "f1": 297,
+   "words": [
+    {
+     "w": "and",
+     "f": 233
+    },
+    {
+     "w": "heavenly",
+     "f": 238
+    },
+    {
+     "w": "beings",
+     "f": 253
+    },
+    {
+     "w": "bow",
+     "f": 265
+    },
+    {
+     "w": "before",
+     "f": 270
+    },
+    {
+     "w": "him",
+     "f": 282
+    },
+    {
+     "w": "daily.",
+     "f": 287
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "Pride corrupts the heart of the temporary ruler completely.",
+   "t0": 10.79,
+   "t1": 13.47,
+   "f0": 324,
+   "f1": 404,
+   "words": [
+    {
+     "w": "Pride",
+     "f": 324
+    },
+    {
+     "w": "corrupts",
+     "f": 332
+    },
+    {
+     "w": "the",
+     "f": 345
+    },
+    {
+     "w": "heart",
+     "f": 349
+    },
+    {
+     "w": "of",
+     "f": 357
+    },
+    {
+     "w": "the",
+     "f": 361
+    },
+    {
+     "w": "temporary",
+     "f": 366
+    },
+    {
+     "w": "ruler",
+     "f": 380
+    },
+    {
+     "w": "completely.",
+     "f": 388
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "He demands that holy sages carry his golden palanquin.",
+   "t0": 13.92,
+   "t1": 17.02,
+   "f0": 418,
+   "f1": 511,
+   "words": [
+    {
+     "w": "He",
+     "f": 418
+    },
+    {
+     "w": "demands",
+     "f": 422
+    },
+    {
+     "w": "that",
+     "f": 436
+    },
+    {
+     "w": "holy",
+     "f": 444
+    },
+    {
+     "w": "sages",
+     "f": 453
+    },
+    {
+     "w": "carry",
+     "f": 463
+    },
+    {
+     "w": "his",
+     "f": 473
+    },
+    {
+     "w": "golden",
+     "f": 480
+    },
+    {
+     "w": "palanquin.",
+     "f": 492
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "Great rishis march beneath the heavy wooden transport poles.",
+   "t0": 17.92,
+   "t1": 20.91,
+   "f0": 538,
+   "f1": 627,
+   "words": [
+    {
+     "w": "Great",
+     "f": 538
+    },
+    {
+     "w": "rishis",
+     "f": 546
+    },
+    {
+     "w": "march",
+     "f": 557
+    },
+    {
+     "w": "beneath",
+     "f": 566
+    },
+    {
+     "w": "the",
+     "f": 578
+    },
+    {
+     "w": "heavy",
+     "f": 583
+    },
+    {
+     "w": "wooden",
+     "f": 592
+    },
+    {
+     "w": "transport",
+     "f": 603
+    },
+    {
+     "w": "poles.",
+     "f": 619
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 6,
+   "text": "Nahusha grows impatient with their slow and careful steps.",
+   "t0": 21.36,
+   "t1": 24.47,
+   "f0": 641,
+   "f1": 734,
+   "words": [
+    {
+     "w": "Nahusha",
+     "f": 641
+    },
+    {
+     "w": "grows",
+     "f": 654
+    },
+    {
+     "w": "impatient",
+     "f": 664
+    },
+    {
+     "w": "with",
+     "f": 681
+    },
+    {
+     "w": "their",
+     "f": 688
+    },
+    {
+     "w": "slow",
+     "f": 698
+    },
+    {
+     "w": "and",
+     "f": 706
+    },
+    {
+     "w": "careful",
+     "f": 711
+    },
+    {
+     "w": "steps.",
+     "f": 725
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 7,
+   "text": "He kicks sage Agastya right on his bent head.",
+   "t0": 25.37,
+   "t1": 27.71,
+   "f0": 761,
+   "f1": 831,
+   "words": [
+    {
+     "w": "He",
+     "f": 761
+    },
+    {
+     "w": "kicks",
+     "f": 765
+    },
+    {
+     "w": "sage",
+     "f": 775
+    },
+    {
+     "w": "Agastya",
+     "f": 783
+    },
+    {
+     "w": "right",
+     "f": 796
+    },
+    {
+     "w": "on",
+     "f": 806
+    },
+    {
+     "w": "his",
+     "f": 810
+    },
+    {
+     "w": "bent",
+     "f": 816
+    },
+    {
+     "w": "head.",
+     "f": 824
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 8,
+   "text": "The exhausted scholar stumbles on the rocky forest path.",
+   "t0": 28.16,
+   "t1": 31.1,
+   "f0": 845,
+   "f1": 933,
+   "words": [
+    {
+     "w": "The",
+     "f": 845
+    },
+    {
+     "w": "exhausted",
+     "f": 850
+    },
+    {
+     "w": "scholar",
+     "f": 867
+    },
+    {
+     "w": "stumbles",
+     "f": 880
+    },
+    {
+     "w": "on",
+     "f": 895
+    },
+    {
+     "w": "the",
+     "f": 899
+    },
+    {
+     "w": "rocky",
+     "f": 905
+    },
+    {
+     "w": "forest",
+     "f": 914
+    },
+    {
+     "w": "path.",
+     "f": 925
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 9,
+   "text": "Agastya flashes a blazing look of pure spiritual fury.",
+   "t0": 32.0,
+   "t1": 35.17,
+   "f0": 960,
+   "f1": 1055,
+   "words": [
+    {
+     "w": "Agastya",
+     "f": 960
+    },
+    {
+     "w": "flashes",
+     "f": 975
+    },
+    {
+     "w": "a",
+     "f": 990
+    },
+    {
+     "w": "blazing",
+     "f": 992
+    },
+    {
+     "w": "look",
+     "f": 1006
+    },
+    {
+     "w": "of",
+     "f": 1015
+    },
+    {
+     "w": "pure",
+     "f": 1019
+    },
+    {
+     "w": "spiritual",
+     "f": 1028
+    },
+    {
+     "w": "fury.",
+     "f": 1047
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 10,
+   "text": "He pronounces a terrible curse upon",
+   "t0": 35.62,
+   "t1": 37.408,
+   "f0": 1069,
+   "f1": 1122,
+   "words": [
+    {
+     "w": "He",
+     "f": 1069
+    },
+    {
+     "w": "pronounces",
+     "f": 1072
+    },
+    {
+     "w": "a",
+     "f": 1090
+    },
+    {
+     "w": "terrible",
+     "f": 1092
+    },
+    {
+     "w": "curse",
+     "f": 1106
+    },
+    {
+     "w": "upon",
+     "f": 1115
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 10,
+   "text": "the arrogant royal tyrant.",
+   "t0": 37.408,
+   "t1": 38.72,
+   "f0": 1122,
+   "f1": 1162,
+   "words": [
+    {
+     "w": "the",
+     "f": 1122
+    },
+    {
+     "w": "arrogant",
+     "f": 1128
+    },
+    {
+     "w": "royal",
+     "f": 1142
+    },
+    {
+     "w": "tyrant.",
+     "f": 1151
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 11,
+   "text": "Nahusha loses his divine body and bright royal crown.",
+   "t0": 39.62,
+   "t1": 42.74,
+   "f0": 1189,
+   "f1": 1282,
+   "words": [
+    {
+     "w": "Nahusha",
+     "f": 1189
+    },
+    {
+     "w": "loses",
+     "f": 1203
+    },
+    {
+     "w": "his",
+     "f": 1214
+    },
+    {
+     "w": "divine",
+     "f": 1221
+    },
+    {
+     "w": "body",
+     "f": 1233
+    },
+    {
+     "w": "and",
+     "f": 1242
+    },
+    {
+     "w": "bright",
+     "f": 1248
+    },
+    {
+     "w": "royal",
+     "f": 1261
+    },
+    {
+     "w": "crown.",
+     "f": 1272
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 12,
+   "text": "His silk robes turn into",
+   "t0": 43.19,
+   "t1": 44.488,
+   "f0": 1296,
+   "f1": 1335,
+   "words": [
+    {
+     "w": "His",
+     "f": 1296
+    },
+    {
+     "w": "silk",
+     "f": 1302
+    },
+    {
+     "w": "robes",
+     "f": 1309
+    },
+    {
+     "w": "turn",
+     "f": 1319
+    },
+    {
+     "w": "into",
+     "f": 1327
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 12,
+   "text": "heavy dark reptilian scales instantly.",
+   "t0": 44.488,
+   "t1": 46.63,
+   "f0": 1335,
+   "f1": 1399,
+   "words": [
+    {
+     "w": "heavy",
+     "f": 1335
+    },
+    {
+     "w": "dark",
+     "f": 1344
+    },
+    {
+     "w": "reptilian",
+     "f": 1352
+    },
+    {
+     "w": "scales",
+     "f": 1370
+    },
+    {
+     "w": "instantly.",
+     "f": 1381
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 13,
+   "text": "He falls from the sky as a giant python.",
+   "t0": 47.53,
+   "t1": 49.9,
+   "f0": 1426,
+   "f1": 1497,
+   "words": [
+    {
+     "w": "He",
+     "f": 1426
+    },
+    {
+     "w": "falls",
+     "f": 1430
+    },
+    {
+     "w": "from",
+     "f": 1442
+    },
+    {
+     "w": "the",
+     "f": 1451
+    },
+    {
+     "w": "sky",
+     "f": 1458
+    },
+    {
+     "w": "as",
+     "f": 1465
+    },
+    {
+     "w": "a",
+     "f": 1469
+    },
+    {
+     "w": "giant",
+     "f": 1472
+    },
+    {
+     "w": "python.",
+     "f": 1483
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 14,
+   "text": "The fallen emperor crawls through",
+   "t0": 50.35,
+   "t1": 51.988,
+   "f0": 1510,
+   "f1": 1560,
+   "words": [
+    {
+     "w": "The",
+     "f": 1510
+    },
+    {
+     "w": "fallen",
+     "f": 1516
+    },
+    {
+     "w": "emperor",
+     "f": 1526
+    },
+    {
+     "w": "crawls",
+     "f": 1538
+    },
+    {
+     "w": "through",
+     "f": 1548
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 14,
+   "text": "the dark forest for centuries.",
+   "t0": 51.988,
+   "t1": 53.4,
+   "f0": 1560,
+   "f1": 1602,
+   "words": [
+    {
+     "w": "the",
+     "f": 1560
+    },
+    {
+     "w": "dark",
+     "f": 1565
+    },
+    {
+     "w": "forest",
+     "f": 1572
+    },
+    {
+     "w": "for",
+     "f": 1582
+    },
+    {
+     "w": "centuries.",
+     "f": 1587
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 15,
+   "text": "Subscribe for a new story every day.",
+   "t0": 54.3,
+   "t1": 56.41,
+   "f0": 1629,
+   "f1": 1692,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1629
+    },
+    {
+     "w": "for",
+     "f": 1649
+    },
+    {
+     "w": "a",
+     "f": 1655
+    },
+    {
+     "w": "new",
+     "f": 1657
+    },
+    {
+     "w": "story",
+     "f": 1664
+    },
+    {
+     "w": "every",
+     "f": 1675
+    },
+    {
+     "w": "day.",
+     "f": 1686
+    }
+   ]
+  }
+ ]
+}
