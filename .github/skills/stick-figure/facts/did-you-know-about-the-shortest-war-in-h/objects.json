@@ -1,0 +1,17 @@
+[
+ {
+  "name": "clock",
+  "draw": "a round white cartoon alarm clock with black numbers, two small bells on top, and black hands",
+  "answer": true
+ },
+ {
+  "name": "palace",
+  "draw": "a large ornate white oriental palace building with domes, arched windows, and tall towers",
+  "answer": false
+ },
+ {
+  "name": "warship",
+  "draw": "a grey military battleship with a large hull, cannons, and a small tower cabin",
+  "answer": false
+ }
+]

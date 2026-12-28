@@ -1,0 +1,22 @@
+{
+ "title": "Shortest War in History",
+ "description": "The Anglo-Zanzibar War lasted only 38 minutes, making it the shortest recorded war in history.",
+ "question": "Did you know about the shortest war in history?",
+ "fact": "The Anglo-Zanzibar War lasted only thirty-eight minutes.",
+ "category": "History",
+ "topic": "Did you know about the shortest war in history?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 29.73,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 2,
+ "input_tokens": 57461,
+ "output_tokens": 8176,
+ "objects": [
+  "clock",
+  "palace",
+  "warship"
+ ]
+}

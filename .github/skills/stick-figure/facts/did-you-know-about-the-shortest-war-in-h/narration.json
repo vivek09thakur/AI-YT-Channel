@@ -1,0 +1,480 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 29.73,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know about the shortest war in all of recorded human history?",
+   "t0": 0.12,
+   "t1": 3.44,
+   "para": true,
+   "words": [
+    [
+     "did",
+     0.12,
+     0.24
+    ],
+    [
+     "you",
+     0.25,
+     0.36
+    ],
+    [
+     "know",
+     0.37,
+     0.59
+    ],
+    [
+     "about",
+     0.61,
+     0.84
+    ],
+    [
+     "the",
+     0.85,
+     0.91
+    ],
+    [
+     "shortest",
+     0.92,
+     1.38
+    ],
+    [
+     "war",
+     1.39,
+     1.64
+    ],
+    [
+     "in",
+     1.65,
+     1.81
+    ],
+    [
+     "all",
+     1.82,
+     2.02
+    ],
+    [
+     "of",
+     2.03,
+     2.11
+    ],
+    [
+     "recorded",
+     2.13,
+     2.55
+    ],
+    [
+     "human",
+     2.57,
+     2.86
+    ],
+    [
+     "history",
+     2.87,
+     3.38
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Can you guess how many minutes it actually lasted before it ended?",
+   "t0": 3.89,
+   "t1": 6.96,
+   "para": true,
+   "words": [
+    [
+     "can",
+     3.89,
+     4.02
+    ],
+    [
+     "you",
+     4.03,
+     4.14
+    ],
+    [
+     "guess",
+     4.16,
+     4.42
+    ],
+    [
+     "how",
+     4.44,
+     4.6
+    ],
+    [
+     "many",
+     4.61,
+     4.79
+    ],
+    [
+     "minutes",
+     4.8,
+     5.14
+    ],
+    [
+     "it",
+     5.15,
+     5.23
+    ],
+    [
+     "actually",
+     5.25,
+     5.64
+    ],
+    [
+     "lasted",
+     5.65,
+     6.1
+    ],
+    [
+     "before",
+     6.12,
+     6.42
+    ],
+    [
+     "it",
+     6.43,
+     6.5
+    ],
+    [
+     "ended",
+     6.51,
+     6.89
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "It lasted only thirty eight minutes!",
+   "t0": 7.41,
+   "t1": 9.53,
+   "para": true,
+   "words": [
+    [
+     "it",
+     7.41,
+     7.57
+    ],
+    [
+     "lasted",
+     7.58,
+     8.07
+    ],
+    [
+     "only",
+     8.08,
+     8.31
+    ],
+    [
+     "thirty",
+     8.33,
+     8.72
+    ],
+    [
+     "eight",
+     8.73,
+     8.89
+    ],
+    [
+     "minutes",
+     8.9,
+     9.45
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "The Anglo-Zanzibar War took place on August twenty seventh in eighteen ninety six.",
+   "t0": 9.98,
+   "t1": 14.69,
+   "para": true,
+   "words": [
+    [
+     "the",
+     9.98,
+     10.11
+    ],
+    [
+     "anglo-zanzibar",
+     10.12,
+     11.08
+    ],
+    [
+     "war",
+     11.09,
+     11.35
+    ],
+    [
+     "took",
+     11.36,
+     11.61
+    ],
+    [
+     "place",
+     11.62,
+     11.94
+    ],
+    [
+     "on",
+     11.95,
+     12.1
+    ],
+    [
+     "august",
+     12.11,
+     12.46
+    ],
+    [
+     "twenty",
+     12.48,
+     12.73
+    ],
+    [
+     "seventh",
+     12.75,
+     13.17
+    ],
+    [
+     "in",
+     13.19,
+     13.38
+    ],
+    [
+     "eighteen",
+     13.39,
+     13.79
+    ],
+    [
+     "ninety",
+     13.8,
+     14.07
+    ],
+    [
+     "six",
+     14.08,
+     14.6
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "British warships heavily bombarded the royal palace until a very quick surrender happened.",
+   "t0": 15.14,
+   "t1": 19.91,
+   "para": true,
+   "words": [
+    [
+     "british",
+     15.14,
+     15.45
+    ],
+    [
+     "warships",
+     15.47,
+     15.98
+    ],
+    [
+     "heavily",
+     15.99,
+     16.37
+    ],
+    [
+     "bombarded",
+     16.39,
+     16.95
+    ],
+    [
+     "the",
+     16.96,
+     17.04
+    ],
+    [
+     "royal",
+     17.05,
+     17.39
+    ],
+    [
+     "palace",
+     17.4,
+     17.91
+    ],
+    [
+     "until",
+     17.92,
+     18.22
+    ],
+    [
+     "a",
+     18.24,
+     18.29
+    ],
+    [
+     "very",
+     18.3,
+     18.6
+    ],
+    [
+     "quick",
+     18.62,
+     18.87
+    ],
+    [
+     "surrender",
+     18.89,
+     19.34
+    ],
+    [
+     "happened",
+     19.35,
+     19.87
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Only one person was injured on the winning side during the entire battle.",
+   "t0": 20.36,
+   "t1": 24.04,
+   "para": true,
+   "words": [
+    [
+     "only",
+     20.36,
+     20.65
+    ],
+    [
+     "one",
+     20.66,
+     20.91
+    ],
+    [
+     "person",
+     20.92,
+     21.29
+    ],
+    [
+     "was",
+     21.3,
+     21.45
+    ],
+    [
+     "injured",
+     21.46,
+     21.83
+    ],
+    [
+     "on",
+     21.84,
+     21.93
+    ],
+    [
+     "the",
+     21.94,
+     22.02
+    ],
+    [
+     "winning",
+     22.04,
+     22.33
+    ],
+    [
+     "side",
+     22.34,
+     22.72
+    ],
+    [
+     "during",
+     22.73,
+     22.95
+    ],
+    [
+     "the",
+     22.97,
+     23.03
+    ],
+    [
+     "entire",
+     23.04,
+     23.54
+    ],
+    [
+     "battle",
+     23.56,
+     23.98
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "If you like knowing facts like this, subscribe and follow for more.",
+   "t0": 24.49,
+   "t1": 28.23,
+   "para": true,
+   "words": [
+    [
+     "if",
+     24.49,
+     24.61
+    ],
+    [
+     "you",
+     24.62,
+     24.76
+    ],
+    [
+     "like",
+     24.77,
+     24.98
+    ],
+    [
+     "knowing",
+     24.99,
+     25.3
+    ],
+    [
+     "facts",
+     25.31,
+     25.71
+    ],
+    [
+     "like",
+     25.73,
+     25.91
+    ],
+    [
+     "this",
+     25.92,
+     26.25
+    ],
+    [
+     "subscribe",
+     26.47,
+     27.09
+    ],
+    [
+     "and",
+     27.1,
+     27.21
+    ],
+    [
+     "follow",
+     27.22,
+     27.6
+    ],
+    [
+     "for",
+     27.61,
+     27.75
+    ],
+    [
+     "more",
+     27.76,
+     28.18
+    ]
+   ]
+  }
+ ]
+}
