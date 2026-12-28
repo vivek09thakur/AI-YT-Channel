@@ -1,0 +1,475 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 29.92,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Would you believe that some of the biggest waterfalls on Earth are actually hidden underwater?",
+   "t0": 0.12,
+   "t1": 4.32,
+   "para": true,
+   "words": [
+    [
+     "would",
+     0.12,
+     0.25
+    ],
+    [
+     "you",
+     0.26,
+     0.36
+    ],
+    [
+     "believe",
+     0.37,
+     0.74
+    ],
+    [
+     "that",
+     0.75,
+     0.88
+    ],
+    [
+     "some",
+     0.9,
+     1.1
+    ],
+    [
+     "of",
+     1.12,
+     1.2
+    ],
+    [
+     "the",
+     1.21,
+     1.31
+    ],
+    [
+     "biggest",
+     1.32,
+     1.69
+    ],
+    [
+     "waterfalls",
+     1.7,
+     2.29
+    ],
+    [
+     "on",
+     2.3,
+     2.44
+    ],
+    [
+     "earth",
+     2.45,
+     2.77
+    ],
+    [
+     "are",
+     2.78,
+     2.97
+    ],
+    [
+     "actually",
+     2.98,
+     3.35
+    ],
+    [
+     "hidden",
+     3.36,
+     3.64
+    ],
+    [
+     "underwater",
+     3.65,
+     4.25
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Do you know which specific ocean hides this massive aquatic waterfall?",
+   "t0": 4.77,
+   "t1": 8.42,
+   "para": true,
+   "words": [
+    [
+     "do",
+     4.77,
+     4.84
+    ],
+    [
+     "you",
+     4.85,
+     4.97
+    ],
+    [
+     "know",
+     4.99,
+     5.19
+    ],
+    [
+     "which",
+     5.21,
+     5.41
+    ],
+    [
+     "specific",
+     5.43,
+     5.97
+    ],
+    [
+     "ocean",
+     5.98,
+     6.32
+    ],
+    [
+     "hides",
+     6.33,
+     6.69
+    ],
+    [
+     "this",
+     6.7,
+     6.88
+    ],
+    [
+     "massive",
+     6.9,
+     7.25
+    ],
+    [
+     "aquatic",
+     7.26,
+     7.69
+    ],
+    [
+     "waterfall",
+     7.71,
+     8.34
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "It is the Atlantic Ocean!",
+   "t0": 8.87,
+   "t1": 10.3,
+   "para": true,
+   "words": [
+    [
+     "it",
+     8.87,
+     8.97
+    ],
+    [
+     "is",
+     8.98,
+     9.13
+    ],
+    [
+     "the",
+     9.14,
+     9.24
+    ],
+    [
+     "atlantic",
+     9.25,
+     9.77
+    ],
+    [
+     "ocean",
+     9.78,
+     10.27
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "The Denmark Strait cataract drops an incredible ten thousand feet beneath the surface.",
+   "t0": 10.75,
+   "t1": 15.39,
+   "para": true,
+   "words": [
+    [
+     "the",
+     10.75,
+     10.86
+    ],
+    [
+     "denmark",
+     10.88,
+     11.33
+    ],
+    [
+     "strait",
+     11.34,
+     11.7
+    ],
+    [
+     "cataract",
+     11.71,
+     12.25
+    ],
+    [
+     "drops",
+     12.26,
+     12.59
+    ],
+    [
+     "an",
+     12.61,
+     12.69
+    ],
+    [
+     "incredible",
+     12.7,
+     13.24
+    ],
+    [
+     "ten",
+     13.25,
+     13.51
+    ],
+    [
+     "thousand",
+     13.52,
+     13.97
+    ],
+    [
+     "feet",
+     13.98,
+     14.25
+    ],
+    [
+     "beneath",
+     14.26,
+     14.57
+    ],
+    [
+     "the",
+     14.58,
+     14.68
+    ],
+    [
+     "surface",
+     14.69,
+     15.31
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Cold water from the Nordic seas plunges down a gigantic underwater mountain slope.",
+   "t0": 15.84,
+   "t1": 20.14,
+   "para": true,
+   "words": [
+    [
+     "cold",
+     15.84,
+     16.12
+    ],
+    [
+     "water",
+     16.13,
+     16.46
+    ],
+    [
+     "from",
+     16.47,
+     16.61
+    ],
+    [
+     "the",
+     16.62,
+     16.68
+    ],
+    [
+     "nordic",
+     16.69,
+     17.07
+    ],
+    [
+     "seas",
+     17.08,
+     17.4
+    ],
+    [
+     "plunges",
+     17.41,
+     17.89
+    ],
+    [
+     "down",
+     17.91,
+     18.14
+    ],
+    [
+     "a",
+     18.15,
+     18.2
+    ],
+    [
+     "gigantic",
+     18.21,
+     18.85
+    ],
+    [
+     "underwater",
+     18.86,
+     19.34
+    ],
+    [
+     "mountain",
+     19.35,
+     19.69
+    ],
+    [
+     "slope",
+     19.71,
+     20.15
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "This massive current moves much more water than any river on land.",
+   "t0": 20.59,
+   "t1": 24.23,
+   "para": true,
+   "words": [
+    [
+     "this",
+     20.59,
+     20.8
+    ],
+    [
+     "massive",
+     20.81,
+     21.25
+    ],
+    [
+     "current",
+     21.26,
+     21.56
+    ],
+    [
+     "moves",
+     21.57,
+     21.91
+    ],
+    [
+     "much",
+     21.92,
+     22.19
+    ],
+    [
+     "more",
+     22.2,
+     22.45
+    ],
+    [
+     "water",
+     22.46,
+     22.77
+    ],
+    [
+     "than",
+     22.78,
+     22.98
+    ],
+    [
+     "any",
+     22.99,
+     23.21
+    ],
+    [
+     "river",
+     23.22,
+     23.52
+    ],
+    [
+     "on",
+     23.53,
+     23.69
+    ],
+    [
+     "land",
+     23.7,
+     24.17
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "If you like knowing facts like this, subscribe and follow for more.",
+   "t0": 24.68,
+   "t1": 28.42,
+   "para": true,
+   "words": [
+    [
+     "if",
+     24.68,
+     24.8
+    ],
+    [
+     "you",
+     24.81,
+     24.95
+    ],
+    [
+     "like",
+     24.96,
+     25.17
+    ],
+    [
+     "knowing",
+     25.18,
+     25.49
+    ],
+    [
+     "facts",
+     25.5,
+     25.91
+    ],
+    [
+     "like",
+     25.92,
+     26.1
+    ],
+    [
+     "this",
+     26.11,
+     26.44
+    ],
+    [
+     "subscribe",
+     26.66,
+     27.28
+    ],
+    [
+     "and",
+     27.29,
+     27.4
+    ],
+    [
+     "follow",
+     27.41,
+     27.79
+    ],
+    [
+     "for",
+     27.8,
+     27.94
+    ],
+    [
+     "more",
+     27.95,
+     28.37
+    ]
+   ]
+  }
+ ]
+}

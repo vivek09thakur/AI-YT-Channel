@@ -1,0 +1,227 @@
+{
+ "group": "nlm",
+ "date": "2026-12-18",
+ "source": "Meta AI",
+ "channels": [
+  "Crocodile Explains"
+ ],
+ "videos": 57,
+ "works": [
+  "Physics leads genres: median 85 views over 10 videos, best 916, vs 38-50 median for science, space, tech and ai.",
+  "60-69s Shorts lead: median 108.5 views over 14 videos vs 46 for 70-79s over 25 videos.",
+  "9:16 Shorts beat 16:9: median 48.5 views over 50 videos vs 4 views over 7 landscape videos.",
+  "1-2 uploads that day beat 3+: median 66.5 views over 30 videos vs 47.5 over 20 videos.",
+  "Earlier/manual uploads median 150 views over 5 videos vs 44 for NotebookLM over 38, but sample is small.",
+  "Top 2 are NotebookLM facts: 1151 views space and 916 views physics, both 70-71s."
+ ],
+ "avoid": [
+  "16:9 landscape: median 4 views over 7 videos; 3 of 7 worst videos are landscape at 2 views.",
+  "Science genre weak: median 38 views over 9 videos, best only 158 views.",
+  "80s and longer fade: median 38.5 views over 6 videos vs 108.5 for 60-69s.",
+  "High retention did not save views: 1-view video 90.8% watched, 2-view videos 99.6% and 98.5% watched.",
+  "Under 60s data is thin: only 2 videos under 45s and 3 at 45-59s, medians 56 and 49 views."
+ ],
+ "titles": [
+  "Winners use Why Do/Why Does/How Do plus a concrete physical puzzle.",
+  "Why Do Spacecraft Need an Exact Re-Entry Angle? got 1151 views.",
+  "Why Does Lightning Strike From the Ground Up? got 916 views, 5.0% likes.",
+  "Why Are Soap Bubbles Always Round? got 406 views at 68s."
+ ],
+ "next_topics": [
+  "Why Does a Mirror Reverse Left and Right but Not Up and Down?",
+  "How Do Bicycle Tires Grip the Road Without Sliding?",
+  "Why Does Hot Water Freeze Faster Than Cold Water Sometimes?",
+  "Why Do Bridges Have Gaps Between Their Sections?",
+  "How Does a Thermos Keep Drinks Hot and Cold?",
+  "Why Does a Spinning Basketball Curve in the Air?"
+ ],
+ "length": "Aim for 60-69 seconds: median 108.5 views vs 46 for 70-79s and 38.5 for 80s-plus.",
+ "summary": "Make 60-69s 9:16 physics puzzles, 1-2 per day; landscape, science-general and 80s-plus videos lag.",
+ "digest": {
+  "period": "2026-11-22 to 2026-12-16",
+  "has_retention": true,
+  "format": {
+   "16:9 landscape": {
+    "n": 7,
+    "median_views": 4,
+    "median_like_rate": 5.3
+   },
+   "Short 9:16": {
+    "n": 50,
+    "median_views": 48.5,
+    "median_like_rate": 2.5
+   }
+  },
+  "length": {
+   "under 45 s": {
+    "n": 2,
+    "median_views": 56.0,
+    "best": 71,
+    "median_like_rate": 2.6
+   },
+   "45-59 s": {
+    "n": 3,
+    "median_views": 49,
+    "best": 83,
+    "median_like_rate": 2.0
+   },
+   "60-69 s": {
+    "n": 14,
+    "median_views": 108.5,
+    "best": 406,
+    "median_like_rate": 2.3
+   },
+   "70-79 s": {
+    "n": 25,
+    "median_views": 46,
+    "best": 1151,
+    "median_like_rate": 2.2
+   },
+   "80 s and longer": {
+    "n": 6,
+    "median_views": 38.5,
+    "best": 220,
+    "median_like_rate": 2.9
+   }
+  },
+  "pipeline": {
+   "Meta-AI explainer": {
+    "n": 7,
+    "median_views": 50,
+    "best": 142
+   },
+   "NotebookLM fact": {
+    "n": 38,
+    "median_views": 44.0,
+    "best": 1151
+   },
+   "earlier / manual upload": {
+    "n": 5,
+    "median_views": 150,
+    "best": 405
+   }
+  },
+  "genre": {
+   "ai": {
+    "n": 4,
+    "median_views": 49.5,
+    "best": 75
+   },
+   "ben10": {
+    "n": 2,
+    "median_views": 34.0,
+    "best": 41
+   },
+   "mcu": {
+    "n": 1,
+    "median_views": 48,
+    "best": 48
+   },
+   "physics": {
+    "n": 10,
+    "median_views": 85.0,
+    "best": 916
+   },
+   "science": {
+    "n": 9,
+    "median_views": 38,
+    "best": 158
+   },
+   "space": {
+    "n": 8,
+    "median_views": 42.5,
+    "best": 1151
+   },
+   "technology": {
+    "n": 6,
+    "median_views": 50.0,
+    "best": 220
+   }
+  },
+  "uploads_per_day": {
+   "1-2 uploads that day": {
+    "n": 30,
+    "median_views": 66.5
+   },
+   "3+ uploads that day": {
+    "n": 20,
+    "median_views": 47.5
+   }
+  }
+ },
+ "top": [
+  {
+   "title": "Why Do Spacecraft Need an Exact Re-Entry Angle?",
+   "views": 1151,
+   "seconds": 71
+  },
+  {
+   "title": "Why Does Lightning Strike From the Ground Up?",
+   "views": 916,
+   "seconds": 70
+  },
+  {
+   "title": "Why Are Soap Bubbles Always Round?",
+   "views": 406,
+   "seconds": 68
+  },
+  {
+   "title": "Why Do Bike Gears Make Climbing Hills So Easy?",
+   "views": 405,
+   "seconds": 62
+  },
+  {
+   "title": "Why Don't Spinning Tops Fall Over?",
+   "views": 321,
+   "seconds": 76
+  },
+  {
+   "title": "How Do Airplane Wings Deflect Air to Fly?",
+   "views": 313,
+   "seconds": 68
+  },
+  {
+   "title": "How Does a Quartz Watch Keep Accurate Time?",
+   "views": 220,
+   "seconds": 83
+  }
+ ],
+ "bottom": [
+  {
+   "title": "How Does AI Know What You'll Type Next?",
+   "views": 1,
+   "seconds": 65
+  },
+  {
+   "title": "Why do your fingers wrinkle in water?",
+   "views": 2,
+   "seconds": 61
+  },
+  {
+   "title": "Why do we only see one side of the Moon?",
+   "views": 2,
+   "seconds": 78
+  },
+  {
+   "title": "Why does a whip make a cracking sound?",
+   "views": 2,
+   "seconds": 61
+  },
+  {
+   "title": "Why Is Space Black If the Sun Is Shining?",
+   "views": 2,
+   "seconds": 71
+  },
+  {
+   "title": "Why Do Onions Make You Cry When You Cut Them?",
+   "views": 2,
+   "seconds": 73
+  },
+  {
+   "title": "Why Do Golf Balls Have Dimples?",
+   "views": 2,
+   "seconds": 70
+  }
+ ],
+ "generated": "2026-12-18T01:35+00:00"
+}

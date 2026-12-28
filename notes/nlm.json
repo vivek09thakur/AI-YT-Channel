@@ -1,0 +1,232 @@
+{
+ "group": "nlm",
+ "date": "2026-12-26",
+ "source": "Meta AI",
+ "channels": [
+  "Crocodile Explains"
+ ],
+ "videos": 57,
+ "works": [
+  "9:16 Shorts: median 43.5 views over 50 vs 5 over 7 landscape videos.",
+  "Meta-AI explainer: median 83 views over 9 vs NotebookLM 38 over 27 and manual 38.5 over 14.",
+  "45-59s: median 85.5 views over 6 vs 42 at 60-69s over 16 and 38 at 70-79s over 21.",
+  "Space: median 107.5 views over 4, best spacecraft re-entry 1158; physics median 40 over 8, best 916.",
+  "Pokemon hits: Eevee 973 at 486.5/day, Ditto 1014, Pikachu 341; genre table n=1, data thin.",
+  "Top 4 chose-to-view 59.7-67.6% and watched 54.3-82.1%; feed is 85.6% of traffic."
+ ],
+ "avoid": [
+  "16:9 landscape: median 5 views over 7 despite 7.1% like rate vs 2.6% for Shorts.",
+  "80s and longer: median 28 views over 5, best 222, below 45-59s median 85.5.",
+  "Retention alone did not get views: 1 view at 90.8% watched, 2 views at 99.6% and 98.5%.",
+  "Recent manual flops: rainbow 0, cats 1, ships 2 views, despite Eevee and Ditto hits.",
+  "3+ uploads/day median 47 over 23 vs 38 over 27 for 1-2; gap under 30%, data thin."
+ ],
+ "titles": [
+  "Winner: Why Does Eevee Have So Many Evolutions? 973 views, 486.5/day, 61.8% chose to view.",
+  "Winner: Why Do Spacecraft Need an Exact Re-Entry Angle? 1158 views, 67.6% chose to view.",
+  "Winner: Why Does Lightning Strike From the Ground Up? 916 views, 82.1% watched, 5.0% likes.",
+  "Same Why form fills worst list at 0-2 views; specific counterintuitive subject matters, not form alone."
+ ],
+ "next_topics": [
+  "Why Does Gengar Hide in Your Shadow?",
+  "Why Does Wolverine's Healing Not Stop Aging?",
+  "Why Do Black Holes Look Like Rings of Fire?",
+  "Why Does a Magnet Fall Slowly Through Copper?",
+  "Why Does Snorlax Sleep Through Battles?",
+  "How Does Thor's Hammer Decide Who Is Worthy?"
+ ],
+ "length": "Aim 45-59s for median views, but note all top 6 hits are 67-76s; do not stretch past 79s.",
+ "summary": "Make 9:16 Meta-AI Shorts at 45-59s on specific Pokemon, space, and physics puzzles; landscape and 80s-plus lose.",
+ "digest": {
+  "period": "2026-12-01 to 2026-12-24",
+  "has_retention": true,
+  "format": {
+   "16:9 landscape": {
+    "n": 7,
+    "median_views": 5,
+    "median_like_rate": 7.1
+   },
+   "Short 9:16": {
+    "n": 50,
+    "median_views": 43.5,
+    "median_like_rate": 2.6
+   }
+  },
+  "length": {
+   "under 45 s": {
+    "n": 2,
+    "median_views": 62.5,
+    "best": 84,
+    "median_like_rate": 2.4
+   },
+   "45-59 s": {
+    "n": 6,
+    "median_views": 85.5,
+    "best": 262,
+    "median_like_rate": 1.9
+   },
+   "60-69 s": {
+    "n": 16,
+    "median_views": 42.0,
+    "best": 973,
+    "median_like_rate": 3.5
+   },
+   "70-79 s": {
+    "n": 21,
+    "median_views": 38,
+    "best": 1158,
+    "median_like_rate": 2.5
+   },
+   "80 s and longer": {
+    "n": 5,
+    "median_views": 28,
+    "best": 222,
+    "median_like_rate": 3.6
+   }
+  },
+  "pipeline": {
+   "Meta-AI explainer": {
+    "n": 9,
+    "median_views": 83,
+    "best": 262
+   },
+   "NotebookLM fact": {
+    "n": 27,
+    "median_views": 38,
+    "best": 1158
+   },
+   "earlier / manual upload": {
+    "n": 14,
+    "median_views": 38.5,
+    "best": 1014
+   }
+  },
+  "genre": {
+   "ai": {
+    "n": 2,
+    "median_views": 31.5,
+    "best": 62
+   },
+   "ben10": {
+    "n": 3,
+    "median_views": 36,
+    "best": 41
+   },
+   "mcu": {
+    "n": 2,
+    "median_views": 158.0,
+    "best": 262
+   },
+   "physics": {
+    "n": 8,
+    "median_views": 40.0,
+    "best": 916
+   },
+   "pokemon": {
+    "n": 1,
+    "median_views": 341,
+    "best": 341
+   },
+   "science": {
+    "n": 7,
+    "median_views": 38,
+    "best": 121
+   },
+   "space": {
+    "n": 4,
+    "median_views": 107.5,
+    "best": 1158
+   },
+   "technology": {
+    "n": 4,
+    "median_views": 26.5,
+    "best": 222
+   }
+  },
+  "uploads_per_day": {
+   "1-2 uploads that day": {
+    "n": 27,
+    "median_views": 38
+   },
+   "3+ uploads that day": {
+    "n": 23,
+    "median_views": 47
+   }
+  }
+ },
+ "top": [
+  {
+   "title": "Why Do Spacecraft Need an Exact Re-Entry Angle?",
+   "views": 1158,
+   "seconds": 71
+  },
+  {
+   "title": "Why Does Ditto Always Keep Its Face? | Explained in 60 Seconds",
+   "views": 1014,
+   "seconds": 72
+  },
+  {
+   "title": "Why Does Eevee Have So Many Evolutions? | Explained in 60 Seconds",
+   "views": 973,
+   "seconds": 67
+  },
+  {
+   "title": "Why Does Lightning Strike From the Ground Up?",
+   "views": 916,
+   "seconds": 70
+  },
+  {
+   "title": "Why did Ash's Pikachu refuse to evolve into Raichu?",
+   "views": 341,
+   "seconds": 72
+  },
+  {
+   "title": "Why Don't Spinning Tops Fall Over?",
+   "views": 327,
+   "seconds": 76
+  },
+  {
+   "title": "Why does Captain America's shield bounce?",
+   "views": 262,
+   "seconds": 46
+  }
+ ],
+ "bottom": [
+  {
+   "title": "Why Is Every Rainbow Actually a Full Circle? | Explained in 60 Seconds",
+   "views": 0,
+   "seconds": 65
+  },
+  {
+   "title": "Why Do Cats Always Land on Their Feet? | Explained in 60 Seconds",
+   "views": 1,
+   "seconds": 69
+  },
+  {
+   "title": "How Does AI Know What You'll Type Next?",
+   "views": 1,
+   "seconds": 65
+  },
+  {
+   "title": "Why Do Heavy Steel Ships Float on Water? | Explained in 60 Seconds",
+   "views": 2,
+   "seconds": 77
+  },
+  {
+   "title": "Why do your fingers wrinkle in water?",
+   "views": 2,
+   "seconds": 61
+  },
+  {
+   "title": "Why Is Space Black If the Sun Is Shining?",
+   "views": 2,
+   "seconds": 71
+  },
+  {
+   "title": "Why Do Onions Make You Cry When You Cut Them?",
+   "views": 2,
+   "seconds": 73
+  }
+ ],
+ "generated": "2026-12-26T02:29+00:00"
+}

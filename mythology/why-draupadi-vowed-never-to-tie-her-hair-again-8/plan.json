@@ -1,0 +1,187 @@
+{
+ "title": "Why Draupadi vowed never to tie her hair again",
+ "hook": "Her Untied Vow",
+ "one_liner": "One insult became an eternal vow",
+ "hashtags": [
+  "#draupadi",
+  "#mahabharata",
+  "#hastinapura",
+  "#kurukshetra",
+  "#bhima",
+  "#dushasana",
+  "#kauravas",
+  "#pandavas",
+  "#hindumythology",
+  "#hindustories",
+  "#indianmythology",
+  "#epicstories"
+ ],
+ "summary": "Draupadi is humiliated in the hall of Hastinapura and makes a vow she will keep until justice is done. This is the story behind her untied hair.",
+ "cast": {
+  "Draupadi": "Warm brown skin, long loose black hair falling past waist, no crown, deep coral saree with gold border, gold earrings, resolute grieving expression, hands raised.",
+  "Dushasana": "Warm tan skin, short black hair, gold circlet, bare chest with gold armlets, saffron dhoti with plum sash, cruel cold expression, one arm reaching forward to drag.",
+  "Bhima": "Warm brown skin, broad shoulders, short black hair and beard, gold crown band, cream dhoti with saffron sash, mace in hand, fierce resolute expression, standing tall."
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "A Queen Humiliated",
+   "narration": "Why would a queen leave her hair untied forever? In Hastinapura's great hall, pride turns cruel. Draupadi is dragged in, humiliated before kings.",
+   "tone": "wonder",
+   "bg": "A vast royal assembly hall at dusk, tall carved pillars, rows of empty thrones, polished stone floor, torchlight flickering, deep shadows, heavy silence, no people.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "draupadi_dragged",
+     "cast": [
+      "Draupadi"
+     ],
+     "prompt": "One full-body figure leaning away, long loose black hair falling, coral saree slipping, grieving resolute expression, one hand raised in protest.",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Pulled By Her Hair",
+   "narration": "Dushasana pulls her by her long hair. The elders watch in silence. No one stops the insult. Her honour hangs by a thread.",
+   "tone": "tense",
+   "bg": "The same royal hall closer to the throne steps, flickering torches on stone walls, long shadows across the floor, scattered cushions, tense still air, evening light.",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "dushasana_grip",
+     "cast": [
+      "Dushasana"
+     ],
+     "prompt": "One full-body figure striding forward, cruel cold expression, saffron dhoti, one arm reaching forward gripping, other hand clenched, heavy intent.",
+     "w": 0.5,
+     "x": 0.62,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "draupadi_held",
+     "cast": [
+      "Draupadi"
+     ],
+     "prompt": "One full-body figure kneeling low, long black hair pulled forward, coral saree, grieving resolute expression, hands clasped in dignity.",
+     "w": 0.45,
+     "x": 0.32,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "The Vow Is Spoken",
+   "narration": "Draupadi raises her open hair to the sky. She vows before all. She will not tie it again until it is washed in blood.",
+   "tone": "sorrow",
+   "bg": "An open palace courtyard under a dark evening sky, stone steps, tall pillars, a low moon, cold wind moving banners, torch glow, deep shadow, empty ground.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "draupadi_vow",
+     "cast": [
+      "Draupadi"
+     ],
+     "prompt": "One full-body figure standing tall, long loose black hair lifted high, coral saree, fierce grieving expression, both hands raised toward the sky.",
+     "w": 0.6,
+     "x": 0.5,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Bhima Swears Justice",
+   "narration": "Bhima rises, fierce and bound by love. He swears to avenge her shame. The hall trembles at his terrible oath.",
+   "tone": "tense",
+   "bg": "A torch-lit royal hall at night, tall pillars, stone floor, a heavy mace resting against a step, flickering firelight, long shadows, charged stillness, no people.",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "bhima_oath",
+     "cast": [
+      "Bhima"
+     ],
+     "prompt": "One full-body figure standing tall, mace gripped in one hand, fierce resolute expression, cream dhoti with saffron sash, chest forward, oath pose.",
+     "w": 0.6,
+     "x": 0.5,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Justice Finally Comes",
+   "narration": "Years later, justice comes in Kurukshetra. Her vow is fulfilled. A queen's dignity can never be broken again.",
+   "tone": "triumph",
+   "bg": "A wide battlefield plain at dawn, low golden sun, drifting dust, broken banners on poles, distant hills, soft morning light, quiet empty field, solemn calm.",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.5,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "draupadi_free",
+     "cast": [
+      "Draupadi"
+     ],
+     "prompt": "One full-body figure walking forward slowly, long black hair now tied back, coral saree, calm weary triumphant expression, hands lowered in peace.",
+     "w": 0.45,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "drift",
+     "from": [
+      0.2,
+      0.68
+     ],
+     "to": [
+      0.5,
+      0.68
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Draupadi Vowed Never to Tie Her Hair Again"
+}

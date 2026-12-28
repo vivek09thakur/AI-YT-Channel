@@ -1,0 +1,202 @@
+{
+ "title": "Why Hanuman carried a whole mountain to save a life",
+ "hook": "He Carried All",
+ "one_liner": "He lifted a mountain for love",
+ "hashtags": [
+  "#hanuman",
+  "#sanjeevani",
+  "#lakshmana",
+  "#rama",
+  "#ramayana",
+  "#hanumanji",
+  "#sanjeevanibooti",
+  "#devotion",
+  "#bhakti",
+  "#lanka",
+  "#vanara",
+  "#hindumythology"
+ ],
+ "summary": "Lakshmana is dying and only one herb can save him. Hanuman refuses to return empty-handed and carries the whole mountain home.",
+ "cast": {
+  "Hanuman": "Warm brown skin, long dark hair tied back, gold crown, saffron dhoti with coral sash, gold armlets, holding golden mace.",
+  "Lakshmana": "Warm fair skin, long dark hair loose, gold circlet, cream tunic with saffron sash, gold armlets, lying wounded, holding bow beside him.",
+  "Rama": "Blue skin, long dark hair tied back, gold crown, saffron dhoti with coral sash, gold jewellery, holding bow, calm resolute expression."
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "One Life Fading",
+   "narration": "Why would a warrior lift an entire mountain? Lakshmana lies dying on the field. Night is falling. Only one herb can save him.",
+   "tone": "wonder",
+   "bg": "Dark battlefield at night under a low moon, broken spears and torn banners in mud, distant campfires, drifting smoke, deep shadows across empty ground.",
+   "cam": "push",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "lakshmana_fallen",
+     "cast": [
+      "Lakshmana"
+     ],
+     "prompt": "One full-body figure lying on his back, eyes closed, weary pained expression, one arm resting across chest, bow lying beside him.",
+     "w": 0.6,
+     "x": 0.5,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "rama_kneeling",
+     "cast": [
+      "Rama"
+     ],
+     "prompt": "One full-body figure kneeling beside fallen warrior, leaning forward, grieving resolute expression, one hand reaching toward him, holding bow.",
+     "w": 0.5,
+     "x": 0.72,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "The Healing Mountain",
+   "narration": "Hanuman flies north to find the healing herb. The mountain glows in the dark. But he cannot tell which plant is the one.",
+   "tone": "tense",
+   "bg": "High mountain ridge at night, jagged peaks under starlight, pine trees on slopes, cold mist in valleys, pale moonlight on rocky cliffs.",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "hanuman_searching",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body figure hovering mid-air, leaning forward, scanning below, awed tense expression, mace held close, sash flowing behind him.",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.6,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "No Time Left",
+   "narration": "Time is running out. Every breath grows weaker. So Hanuman makes a fearless choice. He will take the whole mountain home.",
+   "tone": "tense",
+   "bg": "Mountain summit at night, steep rocky ledges, scattered herbs and stones, wind-blown mist, moonlight casting long shadows across empty peak.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "hanuman_deciding",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body figure crouching low on rocky ledge, fists clenched, fierce resolute expression, leaning forward as if about to lift great weight.",
+     "w": 0.65,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "He Lifts It",
+   "narration": "He lifts the peak with both strong arms. The earth shakes beneath him. Then he soars back across the night sky.",
+   "tone": "triumph",
+   "bg": "Night sky above dark mountain valley, broken mountain base below, clouds drifting, distant river catching moonlight, deep blue shadows over empty land.",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "hanuman_flying_mountain",
+     "cast": [
+      "Hanuman"
+     ],
+     "prompt": "One full-body figure flying with both arms raised overhead, straining fierce expression, carrying huge rocky mountain peak above his head.",
+     "w": 0.7,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "fly",
+     "from": [
+      0.05,
+      0.62
+     ],
+     "to": [
+      0.95,
+      0.55
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Breath Returns",
+   "narration": "Lakshmana breathes again. The army rises in hope. Sometimes devotion does not search for an answer. It carries everything home.",
+   "tone": "triumph",
+   "bg": "Dawn battlefield camp, warm low sunlight, tents and banners in soft light, scattered weapons resting in ground, calm golden haze over empty field.",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "lakshmana_revived",
+     "cast": [
+      "Lakshmana"
+     ],
+     "prompt": "One full-body figure sitting up slowly, weary relieved expression, one hand pressed to chest, bow resting beside him.",
+     "w": 0.55,
+     "x": 0.42,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "rama_relieved",
+     "cast": [
+      "Rama"
+     ],
+     "prompt": "One full-body figure kneeling beside revived warrior, leaning forward, calm grateful expression, one hand resting on his shoulder, holding bow.",
+     "w": 0.5,
+     "x": 0.68,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "How Hanuman carried the Sanjeevani mountain"
+}

@@ -1,0 +1,902 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 57.49,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why did a mighty sage curse his hidden student Karna?",
+   "t0": 0.15,
+   "t1": 2.63,
+   "para": true,
+   "words": [
+    [
+     "why",
+     0.15,
+     0.33
+    ],
+    [
+     "did",
+     0.34,
+     0.46
+    ],
+    [
+     "a",
+     0.47,
+     0.5
+    ],
+    [
+     "mighty",
+     0.51,
+     0.82
+    ],
+    [
+     "sage",
+     0.83,
+     1.15
+    ],
+    [
+     "curse",
+     1.16,
+     1.44
+    ],
+    [
+     "his",
+     1.46,
+     1.58
+    ],
+    [
+     "hidden",
+     1.59,
+     1.83
+    ],
+    [
+     "student",
+     1.84,
+     2.14
+    ],
+    [
+     "karna",
+     2.15,
+     2.55
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Karna wants to learn advanced weapons from the great Parashurama.",
+   "t0": 3.53,
+   "t1": 6.42,
+   "para": true,
+   "words": [
+    [
+     "karna",
+     3.53,
+     3.85
+    ],
+    [
+     "wants",
+     3.86,
+     4.12
+    ],
+    [
+     "to",
+     4.13,
+     4.22
+    ],
+    [
+     "learn",
+     4.24,
+     4.43
+    ],
+    [
+     "advanced",
+     4.44,
+     4.87
+    ],
+    [
+     "weapons",
+     4.88,
+     5.24
+    ],
+    [
+     "from",
+     5.25,
+     5.36
+    ],
+    [
+     "the",
+     5.37,
+     5.44
+    ],
+    [
+     "great",
+     5.45,
+     5.68
+    ],
+    [
+     "parashurama",
+     5.69,
+     6.32
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "He hides his true royal birth and claims to be a Brahmana.",
+   "t0": 6.87,
+   "t1": 9.86,
+   "para": false,
+   "words": [
+    [
+     "he",
+     6.87,
+     6.98
+    ],
+    [
+     "hides",
+     7.0,
+     7.31
+    ],
+    [
+     "his",
+     7.32,
+     7.46
+    ],
+    [
+     "true",
+     7.47,
+     7.76
+    ],
+    [
+     "royal",
+     7.77,
+     8.07
+    ],
+    [
+     "birth",
+     8.09,
+     8.37
+    ],
+    [
+     "and",
+     8.38,
+     8.48
+    ],
+    [
+     "claims",
+     8.5,
+     8.87
+    ],
+    [
+     "to",
+     8.88,
+     8.95
+    ],
+    [
+     "be",
+     8.96,
+     9.09
+    ],
+    [
+     "a",
+     9.1,
+     9.15
+    ],
+    [
+     "brahmana",
+     9.17,
+     9.76
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "The strict master accepts him and teaches all celestial weapons.",
+   "t0": 10.76,
+   "t1": 14.11,
+   "para": true,
+   "words": [
+    [
+     "the",
+     10.76,
+     10.84
+    ],
+    [
+     "strict",
+     10.85,
+     11.18
+    ],
+    [
+     "master",
+     11.19,
+     11.59
+    ],
+    [
+     "accepts",
+     11.6,
+     11.99
+    ],
+    [
+     "him",
+     12.0,
+     12.15
+    ],
+    [
+     "and",
+     12.16,
+     12.27
+    ],
+    [
+     "teaches",
+     12.28,
+     12.69
+    ],
+    [
+     "all",
+     12.7,
+     12.9
+    ],
+    [
+     "celestial",
+     12.91,
+     13.48
+    ],
+    [
+     "weapons",
+     13.49,
+     14.02
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "One quiet afternoon, the tired guru rests on Karna's lap.",
+   "t0": 14.56,
+   "t1": 17.94,
+   "para": false,
+   "words": [
+    [
+     "one",
+     14.56,
+     14.78
+    ],
+    [
+     "quiet",
+     14.8,
+     15.11
+    ],
+    [
+     "afternoon",
+     15.12,
+     15.64
+    ],
+    [
+     "the",
+     15.83,
+     15.92
+    ],
+    [
+     "tired",
+     15.93,
+     16.32
+    ],
+    [
+     "guru",
+     16.33,
+     16.65
+    ],
+    [
+     "rests",
+     16.66,
+     17.0
+    ],
+    [
+     "on",
+     17.01,
+     17.18
+    ],
+    [
+     "karna's",
+     17.19,
+     17.58
+    ],
+    [
+     "lap",
+     17.59,
+     17.94
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "A giant insect bores a deep hole into Karna's bare thigh.",
+   "t0": 18.84,
+   "t1": 22.04,
+   "para": true,
+   "words": [
+    [
+     "a",
+     18.84,
+     18.92
+    ],
+    [
+     "giant",
+     18.94,
+     19.31
+    ],
+    [
+     "insect",
+     19.32,
+     19.78
+    ],
+    [
+     "bores",
+     19.79,
+     20.05
+    ],
+    [
+     "a",
+     20.06,
+     20.16
+    ],
+    [
+     "deep",
+     20.17,
+     20.41
+    ],
+    [
+     "hole",
+     20.42,
+     20.71
+    ],
+    [
+     "into",
+     20.72,
+     20.92
+    ],
+    [
+     "karna's",
+     20.94,
+     21.32
+    ],
+    [
+     "bare",
+     21.33,
+     21.56
+    ],
+    [
+     "thigh",
+     21.57,
+     21.96
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Hot blood pours rapidly from the raw wound onto the grass.",
+   "t0": 22.49,
+   "t1": 25.67,
+   "para": false,
+   "words": [
+    [
+     "hot",
+     22.49,
+     22.74
+    ],
+    [
+     "blood",
+     22.75,
+     23.01
+    ],
+    [
+     "pours",
+     23.03,
+     23.38
+    ],
+    [
+     "rapidly",
+     23.39,
+     23.83
+    ],
+    [
+     "from",
+     23.84,
+     23.98
+    ],
+    [
+     "the",
+     23.99,
+     24.07
+    ],
+    [
+     "raw",
+     24.08,
+     24.35
+    ],
+    [
+     "wound",
+     24.37,
+     24.71
+    ],
+    [
+     "onto",
+     24.72,
+     24.96
+    ],
+    [
+     "the",
+     24.97,
+     25.05
+    ],
+    [
+     "grass",
+     25.06,
+     25.59
+    ]
+   ]
+  },
+  {
+   "i": 7,
+   "text": "The loyal student refuses to move or make any sound.",
+   "t0": 26.57,
+   "t1": 29.38,
+   "para": true,
+   "words": [
+    [
+     "the",
+     26.57,
+     26.66
+    ],
+    [
+     "loyal",
+     26.67,
+     26.98
+    ],
+    [
+     "student",
+     26.99,
+     27.33
+    ],
+    [
+     "refuses",
+     27.34,
+     27.85
+    ],
+    [
+     "to",
+     27.86,
+     27.95
+    ],
+    [
+     "move",
+     27.97,
+     28.27
+    ],
+    [
+     "or",
+     28.28,
+     28.39
+    ],
+    [
+     "make",
+     28.4,
+     28.61
+    ],
+    [
+     "any",
+     28.62,
+     28.81
+    ],
+    [
+     "sound",
+     28.82,
+     29.32
+    ]
+   ]
+  },
+  {
+   "i": 8,
+   "text": "He fears waking the sleeping sage from his deep rest.",
+   "t0": 29.83,
+   "t1": 32.59,
+   "para": false,
+   "words": [
+    [
+     "he",
+     29.83,
+     29.97
+    ],
+    [
+     "fears",
+     29.98,
+     30.32
+    ],
+    [
+     "waking",
+     30.33,
+     30.66
+    ],
+    [
+     "the",
+     30.67,
+     30.74
+    ],
+    [
+     "sleeping",
+     30.75,
+     31.18
+    ],
+    [
+     "sage",
+     31.19,
+     31.53
+    ],
+    [
+     "from",
+     31.55,
+     31.67
+    ],
+    [
+     "his",
+     31.68,
+     31.83
+    ],
+    [
+     "deep",
+     31.84,
+     32.06
+    ],
+    [
+     "rest",
+     32.07,
+     32.52
+    ]
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Parashurama wakes up and touches the warm flowing red blood.",
+   "t0": 33.49,
+   "t1": 36.49,
+   "para": true,
+   "words": [
+    [
+     "parashurama",
+     33.49,
+     34.01
+    ],
+    [
+     "wakes",
+     34.02,
+     34.32
+    ],
+    [
+     "up",
+     34.33,
+     34.5
+    ],
+    [
+     "and",
+     34.51,
+     34.62
+    ],
+    [
+     "touches",
+     34.63,
+     34.98
+    ],
+    [
+     "the",
+     34.99,
+     35.09
+    ],
+    [
+     "warm",
+     35.1,
+     35.38
+    ],
+    [
+     "flowing",
+     35.39,
+     35.81
+    ],
+    [
+     "red",
+     35.82,
+     36.02
+    ],
+    [
+     "blood",
+     36.04,
+     36.43
+    ]
+   ]
+  },
+  {
+   "i": 10,
+   "text": "Only a trained warrior can bear such intense physical pain.",
+   "t0": 36.94,
+   "t1": 40.07,
+   "para": false,
+   "words": [
+    [
+     "only",
+     36.94,
+     37.23
+    ],
+    [
+     "a",
+     37.24,
+     37.29
+    ],
+    [
+     "trained",
+     37.31,
+     37.66
+    ],
+    [
+     "warrior",
+     37.67,
+     38.1
+    ],
+    [
+     "can",
+     38.11,
+     38.25
+    ],
+    [
+     "bear",
+     38.26,
+     38.51
+    ],
+    [
+     "such",
+     38.52,
+     38.77
+    ],
+    [
+     "intense",
+     38.78,
+     39.19
+    ],
+    [
+     "physical",
+     39.2,
+     39.56
+    ],
+    [
+     "pain",
+     39.57,
+     39.98
+    ]
+   ]
+  },
+  {
+   "i": 11,
+   "text": "The furious teacher realizes his pupil lied about his true caste.",
+   "t0": 40.97,
+   "t1": 44.45,
+   "para": true,
+   "words": [
+    [
+     "the",
+     40.97,
+     41.05
+    ],
+    [
+     "furious",
+     41.06,
+     41.55
+    ],
+    [
+     "teacher",
+     41.56,
+     41.94
+    ],
+    [
+     "realizes",
+     41.95,
+     42.47
+    ],
+    [
+     "his",
+     42.48,
+     42.62
+    ],
+    [
+     "pupil",
+     42.63,
+     42.97
+    ],
+    [
+     "lied",
+     42.98,
+     43.25
+    ],
+    [
+     "about",
+     43.26,
+     43.45
+    ],
+    [
+     "his",
+     43.46,
+     43.59
+    ],
+    [
+     "true",
+     43.6,
+     43.84
+    ],
+    [
+     "caste",
+     43.85,
+     44.37
+    ]
+   ]
+  },
+  {
+   "i": 12,
+   "text": "He curses Karna to forget every divine weapon in battle.",
+   "t0": 44.9,
+   "t1": 47.81,
+   "para": false,
+   "words": [
+    [
+     "he",
+     44.9,
+     45.01
+    ],
+    [
+     "curses",
+     45.02,
+     45.4
+    ],
+    [
+     "karna",
+     45.42,
+     45.76
+    ],
+    [
+     "to",
+     45.77,
+     45.87
+    ],
+    [
+     "forget",
+     45.88,
+     46.27
+    ],
+    [
+     "every",
+     46.28,
+     46.5
+    ],
+    [
+     "divine",
+     46.51,
+     46.9
+    ],
+    [
+     "weapon",
+     46.92,
+     47.21
+    ],
+    [
+     "in",
+     47.22,
+     47.33
+    ],
+    [
+     "battle",
+     47.34,
+     47.76
+    ]
+   ]
+  },
+  {
+   "i": 13,
+   "text": "This bitter doom seals the great warrior's tragic fate forever.",
+   "t0": 48.26,
+   "t1": 51.48,
+   "para": false,
+   "words": [
+    [
+     "this",
+     48.26,
+     48.44
+    ],
+    [
+     "bitter",
+     48.45,
+     48.73
+    ],
+    [
+     "doom",
+     48.74,
+     49.02
+    ],
+    [
+     "seals",
+     49.03,
+     49.39
+    ],
+    [
+     "the",
+     49.4,
+     49.49
+    ],
+    [
+     "great",
+     49.5,
+     49.75
+    ],
+    [
+     "warrior's",
+     49.76,
+     50.19
+    ],
+    [
+     "tragic",
+     50.2,
+     50.62
+    ],
+    [
+     "fate",
+     50.64,
+     50.87
+    ],
+    [
+     "forever",
+     50.89,
+     51.42
+    ]
+   ]
+  },
+  {
+   "i": 14,
+   "text": "Subscribe for a new story every day.",
+   "t0": 52.38,
+   "t1": 54.49,
+   "para": true,
+   "words": [
+    [
+     "subscribe",
+     52.38,
+     52.98
+    ],
+    [
+     "for",
+     52.99,
+     53.15
+    ],
+    [
+     "a",
+     53.16,
+     53.19
+    ],
+    [
+     "new",
+     53.21,
+     53.39
+    ],
+    [
+     "story",
+     53.4,
+     53.81
+    ],
+    [
+     "every",
+     53.82,
+     54.06
+    ],
+    [
+     "day",
+     54.07,
+     54.42
+    ]
+   ]
+  }
+ ]
+}

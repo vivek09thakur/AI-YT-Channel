@@ -1,0 +1,221 @@
+{
+ "title": "Why Annapurna Made Shiva Beg Her for Food",
+ "hook": "God Begs For Food",
+ "one_liner": "Even Shiva needs her grace",
+ "hashtags": [
+  "#annapurna",
+  "#shiva",
+  "#parvati",
+  "#kashi",
+  "#varanasi",
+  "#kailash",
+  "#hindumythology",
+  "#shaktipith",
+  "#annadanam",
+  "#devi",
+  "#mahadev"
+ ],
+ "summary": "Shiva calls food an illusion, so Annapurna withdraws nourishment from creation. Hungry himself, Shiva kneels in Kashi and begs her for a meal.",
+ "cast": {
+  "Shiva": "Ash-grey skin, matted dark hair in topknot with crescent moon, tiger skin garment in burnt orange, rudraksha beads, trident in hand, serpent coiled at neck",
+  "Annapurna": "Warm golden skin, long black hair braided with marigolds, tall gold crown, coral and saffron sari with gold border, holding a jeweled golden serving ladle"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "An Illusion?",
+   "narration": "Why would Shiva beg his own wife for food? He calls the world an illusion. Even hunger... he says, is not real.",
+   "tone": "wonder",
+   "bg": "Vast Himalayan summit at dawn, snow peaks under deep indigo sky, a stone meditation platform, smouldering fire pit, prayer beads and water vessel left on rock, low saffron sun breaking through cloud",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.78,
+    0.28
+   ],
+   "layers": [
+    {
+     "id": "shiva_seated",
+     "cast": [
+      "Shiva"
+     ],
+     "prompt": "One full-body figure seated in meditation, eyes half closed, grave calm expression, one hand raised in teaching gesture, trident planted beside him, serpent at neck",
+     "w": 0.55,
+     "x": 0.42,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "annapurna_listening",
+     "cast": [
+      "Annapurna"
+     ],
+     "prompt": "One full-body figure standing turned away, head bowed, resolute sorrowful expression, hands clasped tightly, golden ladle held low against her coral sari",
+     "w": 0.42,
+     "x": 0.74,
+     "y": 0.66,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "She Leaves Kailash",
+   "narration": "Parvati hears him. She is Annapurna, mother of nourishment. Quietly, she leaves Kailash. And every grain in creation... vanishes with her.",
+   "tone": "sorrow",
+   "bg": "Empty mountain path winding down from snowfields at dusk, abandoned clay grain pots overturned beside stone steps, dry terraced fields below, cold teal shadow, thin mist, no light in distant huts",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "annapurna_departing",
+     "cast": [
+      "Annapurna"
+     ],
+     "prompt": "One full-body figure striding away in profile, chin lifted, cold resolute expression, sari hem sweeping behind her, golden ladle carried firmly at her side",
+     "w": 0.38,
+     "x": 0.5,
+     "y": 0.64,
+     "motion": "drift",
+     "from": [
+      0.2,
+      0.64
+     ],
+     "to": [
+      0.85,
+      0.58
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Hunger Burns",
+   "narration": "Fields dry. Rivers thin. Gods and humans search empty homes. Shiva himself feels hunger burn. For the first time... he cannot meditate it away.",
+   "tone": "tense",
+   "bg": "Cracked dry riverbed under harsh midday sun, withered fields stretching to far horizon, empty earthen storage jars, abandoned plough in dust, deep plum shadows beneath a lone bare tree",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": [
+    0.5,
+    0.18
+   ],
+   "layers": [
+    {
+     "id": "shiva_hungry",
+     "cast": [
+      "Shiva"
+     ],
+     "prompt": "One full-body figure leaning heavily on his trident, shoulders bowed, weary strained expression, one hand pressed to his stomach, head lowered in exhaustion",
+     "w": 0.36,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "The Kitchen Glows",
+   "narration": "In Kashi, a kitchen glows. Annapurna sits, serving all who come. Shiva arrives with a begging bowl. He kneels... and asks.",
+   "tone": "wonder",
+   "bg": "Ancient stone temple kitchen in Kashi at night, large brass cooking pots over open fire, steam rising, stacked bowls, sacks of rice, warm torchlight against deep teal shadowed arches",
+   "cam": "push",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "annapurna_serving",
+     "cast": [
+      "Annapurna"
+     ],
+     "prompt": "One full-body figure seated upright, calm grave expression, leaning forward to serve from a golden pot, ladle extended, other hand raised in blessing",
+     "w": 0.58,
+     "x": 0.62,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "shiva_kneeling",
+     "cast": [
+      "Shiva"
+     ],
+     "prompt": "One full-body figure kneeling low, head bowed in humility, awed expression, both hands holding out an empty begging bowl toward her",
+     "w": 0.48,
+     "x": 0.3,
+     "y": 0.74,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 280,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Grace Needs Food",
+   "narration": "She fills his bowl with warm rice. Shiva understands. Spirit needs matter. Grace needs food. No prayer rises... from an empty stomach.",
+   "tone": "triumph",
+   "bg": "Temple courtyard at first light, brass pots and full grain sacks beside stone steps, river ghats visible beyond arches, soft saffron sunrise over water, long shadows across wet stone",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.82,
+    0.24
+   ],
+   "layers": [
+    {
+     "id": "annapurna_giving",
+     "cast": [
+      "Annapurna"
+     ],
+     "prompt": "One full-body figure standing leaning forward, gentle resolute expression, pouring rice from golden ladle downward, sari draped over one arm",
+     "w": 0.62,
+     "x": 0.64,
+     "y": 0.62,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "shiva_receiving",
+     "cast": [
+      "Shiva"
+     ],
+     "prompt": "One full-body figure kneeling close, face lifted in awe and gratitude, both hands cradling a full bowl of rice against his chest",
+     "w": 0.66,
+     "x": 0.34,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Annapurna Made Shiva Beg Her for Food"
+}

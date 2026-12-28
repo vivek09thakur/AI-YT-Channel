@@ -1,0 +1,133 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 60.93,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why did Indra clip the giant wings off flying mountains?",
+   "t0": 0.15,
+   "t1": 3.03,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "In ancient days, the great mountains had massive feathered wings.",
+   "t0": 3.93,
+   "t1": 7.39,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "They soared across the stormy clouds like wild birds.",
+   "t0": 7.84,
+   "t1": 10.72,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "These restless stone peaks landed wherever they wanted.",
+   "t0": 11.62,
+   "t1": 14.26,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "They crushed terrified villages and ancient forests down below.",
+   "t0": 14.71,
+   "t1": 18.01,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "No human was safe beneath their massive shifting shadows.",
+   "t0": 18.46,
+   "t1": 21.52,
+   "para": false
+  },
+  {
+   "i": 6,
+   "text": "Helpless mortals and trembling gods ran to Lord Indra.",
+   "t0": 22.42,
+   "t1": 25.26,
+   "para": true
+  },
+  {
+   "i": 7,
+   "text": "They begged the king of heaven for quick help.",
+   "t0": 25.71,
+   "t1": 27.74,
+   "para": false
+  },
+  {
+   "i": 8,
+   "text": "He had to stop the falling chaos right now.",
+   "t0": 28.19,
+   "t1": 30.37,
+   "para": false
+  },
+  {
+   "i": 9,
+   "text": "Indra raised his glowing thunderbolt in a blinding flash.",
+   "t0": 31.27,
+   "t1": 34.16,
+   "para": true
+  },
+  {
+   "i": 10,
+   "text": "He flew high into the dark upper skies.",
+   "t0": 34.61,
+   "t1": 36.82,
+   "para": false
+  },
+  {
+   "i": 11,
+   "text": "He swung his heavy weapon with terrible speed.",
+   "t0": 37.27,
+   "t1": 39.63,
+   "para": false
+  },
+  {
+   "i": 12,
+   "text": "One by one, he sliced off every giant feather.",
+   "t0": 40.53,
+   "t1": 43.31,
+   "para": true
+  },
+  {
+   "i": 13,
+   "text": "The heavy peaks tumbled down from the open clouds.",
+   "t0": 43.76,
+   "t1": 46.29,
+   "para": false
+  },
+  {
+   "i": 14,
+   "text": "The whole earth shook hard as they hit dirt.",
+   "t0": 46.74,
+   "t1": 48.78,
+   "para": false
+  },
+  {
+   "i": 15,
+   "text": "That is why mountains lost their wings today.",
+   "t0": 49.68,
+   "t1": 51.87,
+   "para": true
+  },
+  {
+   "i": 16,
+   "text": "They remain firmly anchored to the ground forevermore.",
+   "t0": 52.32,
+   "t1": 54.92,
+   "para": false
+  },
+  {
+   "i": 17,
+   "text": "Subscribe for a new story every day.",
+   "t0": 55.82,
+   "t1": 57.93,
+   "para": true
+  }
+ ]
+}

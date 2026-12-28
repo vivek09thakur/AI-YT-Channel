@@ -1,0 +1,224 @@
+{
+ "title": "Why Lakshmana Never Slept for Fourteen Years",
+ "hook": "Fourteen Years Awake",
+ "one_liner": "His wife slept for him",
+ "hashtags": [
+  "#lakshmana",
+  "#rama",
+  "#sita",
+  "#urmila",
+  "#ramayana",
+  "#nidra",
+  "#ayodhya",
+  "#vanvas",
+  "#brotherlylove",
+  "#devotion",
+  "#hindumythology",
+  "#sacrifice"
+ ],
+ "summary": "Lakshmana vows to guard Rama and Sita through fourteen years of exile, refusing sleep every night. His wife Urmila quietly bears his sleep in Ayodhya, making his devotion possible.",
+ "cast": {
+  "Lakshmana": "Warm brown skin, black hair tied in a topknot, no crown, saffron and cream forest clothes with a plum sash, holding a tall golden bow",
+  "Rama": "Blue skin, black hair in a topknot, simple gold headband, cream and saffron forest clothes with coral sash, holding a tall curved bow",
+  "Sita": "Warm golden skin, long black braided hair, small gold head ornament, coral and cream sari with gold border, holding a small earthen lamp",
+  "Nidra": "Pale warm skin, long flowing black hair, crescent moon gold crown, deep plum and indigo sari with silver border, holding a closed lotus bud",
+  "Urmila": "Warm golden skin, long black hair in a low braid, small gold crown, cream and saffron sari with coral border, holding folded white cloth"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Fourteen years awake",
+   "narration": "Why would a brother refuse sleep for fourteen years? Lakshmana stands guard in the forest... while Rama and Sita sleep... and danger waits in darkness.",
+   "tone": "wonder",
+   "bg": "Vast dark forest clearing at night under a pale full moon, towering ancient trees, a small thatched hut, cold mist over black ground, deep indigo shadows, one faint fire glowing low",
+   "cam": "push",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "rama_sita_sleeping",
+     "cast": [
+      "Rama",
+      "Sita"
+     ],
+     "prompt": "Rama and Sita as one tight group lying side by side asleep on a woven mat, heads turned toward each other, peaceful grave expressions, hands resting still",
+     "w": 0.62,
+     "x": 0.38,
+     "y": 0.78,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "lakshmana_guard",
+     "cast": [
+      "Lakshmana"
+     ],
+     "prompt": "One full-body Lakshmana standing in profile gripping his bow upright, shoulders tense, weary resolute expression, eyes fixed into darkness, weight shifted forward ready to move",
+     "w": 0.38,
+     "x": 0.74,
+     "y": 0.62,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Nidra comes for him",
+   "narration": "Nidra, goddess of sleep, comes to claim him. Lakshmana begs her... let me stay awake... to protect them every single night.",
+   "tone": "tense",
+   "bg": "Moonlit forest edge before dawn, enormous silhouetted trees against deep teal sky, silver mist rolling over rocks and roots, empty clearing lit only by cold moonlight from above",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": [
+    0.78,
+    0.18
+   ],
+   "layers": [
+    {
+     "id": "nidra_arrives",
+     "cast": [
+      "Nidra"
+     ],
+     "prompt": "One full-body Nidra hovering sideways with sari flowing behind her, one hand raised in warning, calm cold expression, head turned toward Lakshmana, lotus held close",
+     "w": 0.42,
+     "x": 0.68,
+     "y": 0.52,
+     "motion": "drift",
+     "from": [
+      1.15,
+      0.48
+     ],
+     "to": [
+      0.68,
+      0.52
+     ],
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "lakshmana_begging",
+     "cast": [
+      "Lakshmana"
+     ],
+     "prompt": "One full-body Lakshmana kneeling on one knee with bow lowered, palms pressed together pleading, head bowed then lifted, exhausted resolute expression, body leaning toward Nidra",
+     "w": 0.55,
+     "x": 0.34,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Urmila takes his sleep",
+   "narration": "Nidra answers... someone must sleep in your place. Far away in Ayodhya... his wife Urmila quietly accepts his sleep... and his waiting.",
+   "tone": "sorrow",
+   "bg": "Empty palace chamber in Ayodhya at night, tall stone pillars, arched window with moonlight falling across a low bed, single oil lamp, deep plum shadows filling the grand silent room",
+   "cam": "push",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "urmila_accepts",
+     "cast": [
+      "Urmila"
+     ],
+     "prompt": "One full-body Urmila sitting on edge of a bed turning away from window, hands clasped tightly in lap, grieving restrained expression, shoulders bowed under quiet resolve",
+     "w": 0.68,
+     "x": 0.5,
+     "y": 0.64,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "He never closed his eyes",
+   "narration": "For fourteen years... Lakshmana watches through storms and battles. He never closes his eyes... never leaves Rama's side... never breaks his vow.",
+   "tone": "calm",
+   "bg": "Storm-lashed forest ridge at night, rain slanting through torchlight, wet black rocks, distant lightning over vast dark valley, wind-bent trees, deep teal and plum shadow everywhere",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "lakshmana_storm",
+     "cast": [
+      "Lakshmana"
+     ],
+     "prompt": "One full-body Lakshmana striding through rain with bow drawn halfway, wet clothes clinging, fierce weary expression, body braced against wind, gaze locked ahead into darkness",
+     "w": 0.4,
+     "x": 0.42,
+     "y": 0.64,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    },
+    {
+     "id": "rama_behind",
+     "cast": [
+      "Rama"
+     ],
+     "prompt": "One full-body Rama standing behind in profile holding bow lowered, calm grave expression, one hand raised slightly, body turned toward Lakshmana in quiet trust",
+     "w": 0.34,
+     "x": 0.72,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Love kept him awake",
+   "narration": "When exile ends... sleep finally returns to him. True devotion is not only staying awake... it is someone loving enough to wait.",
+   "tone": "triumph",
+   "bg": "Grand palace courtyard at sunrise in Ayodhya, vast golden sky, tall stone pillars and banners, warm saffron light breaking over steps, long shadows retreating across empty marble floor",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.16
+   ],
+   "layers": [
+    {
+     "id": "lakshmana_urmila_reunite",
+     "cast": [
+      "Lakshmana",
+      "Urmila"
+     ],
+     "prompt": "Lakshmana and Urmila as one tight group kneeling facing each other, foreheads nearly touching, hands clasped between them, exhausted awed expressions, bodies leaning together in relief",
+     "w": 0.72,
+     "x": 0.5,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Lakshmana never slept for fourteen years"
+}

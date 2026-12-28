@@ -1,0 +1,126 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 57.4,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A demon king conquered the three worlds...",
+   "t0": 0.6,
+   "t1": 2.9,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "yet lost everything to three tiny steps.",
+   "t0": 3.7,
+   "t1": 6.11,
+   "para": false
+  },
+  {
+   "i": 2,
+   "text": "Emperor Mahabali rules with righteous pride.",
+   "t0": 7.01,
+   "t1": 9.58,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "Even the heavens bow to him.",
+   "t0": 10.03,
+   "t1": 11.58,
+   "para": false
+  },
+  {
+   "i": 4,
+   "text": "No beggar leaves his court empty-handed.",
+   "t0": 12.03,
+   "t1": 14.21,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "Then walks in Vamana...",
+   "t0": 15.11,
+   "t1": 16.47,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "a tiny dwarf boy clutching an umbrella, asking only for three paces of land.",
+   "t0": 17.27,
+   "t1": 21.97,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "Mahabali laughs and grants it.",
+   "t0": 22.87,
+   "t1": 24.61,
+   "para": true
+  },
+  {
+   "i": 8,
+   "text": "His guru warns him, but an emperor cannot break his sacred word.",
+   "t0": 25.06,
+   "t1": 28.67,
+   "para": false
+  },
+  {
+   "i": 9,
+   "text": "With the first step, the dwarf covers the entire earth.",
+   "t0": 29.57,
+   "t1": 32.76,
+   "para": true
+  },
+  {
+   "i": 10,
+   "text": "With the second, he claims the heavens.",
+   "t0": 33.21,
+   "t1": 35.45,
+   "para": false
+  },
+  {
+   "i": 11,
+   "text": "The cosmos trembles.",
+   "t0": 35.9,
+   "t1": 37.27,
+   "para": false
+  },
+  {
+   "i": 12,
+   "text": "\"Where do I place my third step?\" Vishnu roars.",
+   "t0": 38.17,
+   "t1": 41.81,
+   "para": true
+  },
+  {
+   "i": 13,
+   "text": "King Mahabali bows low, offering his own crown.",
+   "t0": 42.71,
+   "t1": 45.83,
+   "para": true
+  },
+  {
+   "i": 14,
+   "text": "Pride ruled the universe...",
+   "t0": 46.73,
+   "t1": 48.19,
+   "para": true
+  },
+  {
+   "i": 15,
+   "text": "but surrender won the god's eternal grace.",
+   "t0": 48.99,
+   "t1": 51.23,
+   "para": false
+  },
+  {
+   "i": 16,
+   "text": "Subscribe for a new story every day.",
+   "t0": 52.13,
+   "t1": 54.4,
+   "para": true
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "group": "mythology",
+ "date": "2026-12-26",
+ "source": "Meta AI",
+ "channels": [
+  "Trainer Red"
+ ],
+ "videos": 5,
+ "works": [
+  "Kartikeya pierced a mountain led per day: 36 views, 18.0/day, about 2x Jatayu at 9.3/day",
+  "Agastya drank ocean still most total views: 41 views, 8.2/day, 7.3% like rate",
+  "Jatayu fought Ravana knowing death: 28 views, 9.3/day, 50.7% watched",
+  "Shorts feed drove 85.6% of traffic; search second at 9.6%, browse 1.8%",
+  "Data thin: Agastya 8.2/day vs Jatayu 9.3/day differ 13%, under 30%"
+ ],
+ "avoid": [
+  "Lakshmana never slept: 10 views, 1.7/day, about 5x below Agastya per day",
+  "Do not chase Lakshmana 20.0% likes or 60.0% chose to view; only 10 views, data thin",
+  "Kartikeya won views despite lowest retention 31.7% and 37.5% chose to view",
+  "Markandeya 68.4% watched did not convert: 26 views, 6.5/day, 3.8% likes"
+ ],
+ "titles": [
+  "All 5 used Why + name + impossible or fatal act; no other style tested",
+  "Best per day: Why Kartikeya pierced a mountain with one spear, 18.0/day",
+  "Most views: Why Agastya Drank the Whole Ocean in One Sip, 41 views",
+  "Weakest same style: Why Lakshmana Never Slept for Fourteen Years, 10 views"
+ ],
+ "next_topics": [
+  "Why Hanuman Carried a Mountain in One Hand",
+  "Why Krishna Lifted a Hill on One Finger",
+  "Why Shiva Drank Poison That Could End the World",
+  "Why Indra Hid Inside a Lotus Stem",
+  "Why Vishnu Slept on a Serpent in the Ocean",
+  "Why Garuda Stole Amrita From the Gods"
+ ],
+ "length": "Aim 42-49s; all 5 were 42-49s, length split data thin: under 45s median 31 vs 45-59s 28",
+ "summary": "One-weapon or one-sip feats lead per day; endurance devotion lags despite retention.",
+ "digest": {
+  "period": "2026-12-20 to 2026-12-24",
+  "has_retention": true,
+  "format": {
+   "Short 9:16": {
+    "n": 5,
+    "median_views": 28,
+    "median_like_rate": 5.6
+   }
+  },
+  "length": {
+   "under 45 s": {
+    "n": 2,
+    "median_views": 31.0,
+    "best": 36,
+    "median_like_rate": 4.7
+   },
+   "45-59 s": {
+    "n": 3,
+    "median_views": 28,
+    "best": 41,
+    "median_like_rate": 7.3
+   }
+  },
+  "pipeline": {
+   "Meta-AI mythology": {
+    "n": 5,
+    "median_views": 28,
+    "best": 41
+   }
+  },
+  "genre": {},
+  "uploads_per_day": {
+   "1-2 uploads that day": {
+    "n": 5,
+    "median_views": 28
+   }
+  }
+ },
+ "top": [
+  {
+   "title": "Why Agastya Drank the Whole Ocean in One Sip",
+   "views": 41,
+   "seconds": 47
+  },
+  {
+   "title": "Why Kartikeya pierced a mountain with one spear",
+   "views": 36,
+   "seconds": 44
+  },
+  {
+   "title": "Why Jatayu fought Ravana knowing he would die",
+   "views": 28,
+   "seconds": 46
+  },
+  {
+   "title": "Why Markandeya Clung to Shiva When Death Came",
+   "views": 26,
+   "seconds": 42
+  },
+  {
+   "title": "Why Lakshmana Never Slept for Fourteen Years",
+   "views": 10,
+   "seconds": 49
+  }
+ ],
+ "bottom": [
+  {
+   "title": "Why Lakshmana Never Slept for Fourteen Years",
+   "views": 10,
+   "seconds": 49
+  },
+  {
+   "title": "Why Markandeya Clung to Shiva When Death Came",
+   "views": 26,
+   "seconds": 42
+  },
+  {
+   "title": "Why Jatayu fought Ravana knowing he would die",
+   "views": 28,
+   "seconds": 46
+  },
+  {
+   "title": "Why Kartikeya pierced a mountain with one spear",
+   "views": 36,
+   "seconds": 44
+  },
+  {
+   "title": "Why Agastya Drank the Whole Ocean in One Sip",
+   "views": 41,
+   "seconds": 47
+  }
+ ],
+ "generated": "2026-12-26T02:29+00:00"
+}

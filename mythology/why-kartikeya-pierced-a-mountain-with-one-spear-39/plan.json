@@ -1,0 +1,193 @@
+{
+ "title": "Why Kartikeya pierced a mountain with one spear",
+ "hook": "Mountain Split Open",
+ "one_liner": "A demon hid inside stone",
+ "hashtags": [
+  "#kartikeya",
+  "#murugan",
+  "#krauncha",
+  "#skandapurana",
+  "#hindumythology",
+  "#vel",
+  "#shiva",
+  "#demon",
+  "#mountain",
+  "#devotion",
+  "#mythology",
+  "#shorts"
+ ],
+ "summary": "A demon hides inside a mountain and torments travellers from the darkness. Kartikeya listens for his heartbeat and pierces the stone with one spear.",
+ "cast": {
+  "Kartikeya": "Warm golden brown skin, black hair in a tall topknot with gold crown, saffron and coral dhoti with cream sash, holding a long golden vel spear",
+  "Sage Agastya": "Warm brown skin, grey hair and beard in a topknot, plain cream cloth over one shoulder, burnt orange lower cloth, holding a simple wooden staff",
+  "Krauncha": "Dark ash brown skin, wild black hair, heavy plum and burnt orange garments, thick gold arm bands, fierce eyes, clutching a curved dark sword"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "A silent mountain",
+   "narration": "Why would Kartikeya pierce a whole mountain? The mountain stands silent above the valley. But at night, travellers hear laughter inside the stone.",
+   "tone": "wonder",
+   "bg": "Vast dark mountain peak at night under a pale moon, deep indigo and teal shadow across jagged stone, a narrow pilgrim road winding below, cold mist in the valley, one distant torch flame",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "kartikeya_watching",
+     "cast": [
+      "Kartikeya"
+     ],
+     "prompt": "Kartikeya standing in profile on rocky ground, grave and listening, one hand gripping his golden vel upright, head turned toward the unseen mountain, saffron cloth still",
+     "w": 0.42,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "The hidden demon",
+   "narration": "Sage Agastya kneels before him. The demon Krauncha hides within that peak, striking pilgrims from darkness, then vanishing before any sword can answer.",
+   "tone": "tense",
+   "bg": "Rocky mountain path before dawn, deep plum shadows between towering stone walls, a small fire pit with low embers, abandoned pilgrim staffs and clay pots beside the road, mist moving slowly",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "agastya_kneeling",
+     "cast": [
+      "Sage Agastya"
+     ],
+     "prompt": "Sage Agastya kneeling with bowed head and palms pressed together, weary and pleading expression, wooden staff resting against his shoulder, cream cloth draped over one side",
+     "w": 0.48,
+     "x": 0.36,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "kartikeya_listening",
+     "cast": [
+      "Kartikeya"
+     ],
+     "prompt": "Kartikeya standing tall and resolute, looking down with grave attention, golden vel held firmly at his side, other hand open in calm reassurance toward the sage",
+     "w": 0.45,
+     "x": 0.68,
+     "y": 0.64,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Listening for evil",
+   "narration": "Kartikeya lifts his vel. He does not shout. He does not curse the mountain. He waits, listening for one cruel heartbeat beneath the rock.",
+   "tone": "calm",
+   "bg": "Close view of a sheer mountain face at first light, warm saffron sunlight striking one narrow crack, rest of stone in deep teal shadow, loose pebbles and dust along a ledge below",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.78,
+    0.28
+   ],
+   "layers": [
+    {
+     "id": "kartikeya_aiming",
+     "cast": [
+      "Kartikeya"
+     ],
+     "prompt": "Kartikeya in close view drawing back his golden vel, eyes narrowed in fierce concentration, body twisted with weight and intent, saffron sash pulled across his chest",
+     "w": 0.72,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "One spear flies",
+   "narration": "The spear flies like dawn breaking. Stone splits with a deep groan. Krauncha bursts out, exposed at last, and falls before the young god.",
+   "tone": "triumph",
+   "bg": "Massive mountain peak split by a long vertical crack at sunrise, coral and burnt orange light pouring from the fissure, falling dust and broken stone, dark valley far below in shadow",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.38
+   ],
+   "layers": [
+    {
+     "id": "krauncha_falling",
+     "cast": [
+      "Krauncha"
+     ],
+     "prompt": "Krauncha recoiling backward with arms thrown wide, fierce face turned in shock and defeat, curved sword slipping from his hand, plum garments billowing around his falling body",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.58,
+     "motion": "drift",
+     "from": [
+      0.5,
+      0.42
+     ],
+     "to": [
+      0.5,
+      0.78
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Truth pierces stone",
+   "narration": "Light returns to the road below. Pilgrims walk without fear again. Sometimes evil hides behind stone, and truth must pierce through.",
+   "tone": "triumph",
+   "bg": "Wide valley at golden morning, split mountain standing quiet in far distance, warm sunlight across the pilgrim road, soft mist lifting from dark teal fields, clear vast sky above the horizon",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.82,
+    0.24
+   ],
+   "layers": [
+    {
+     "id": "kartikeya_at_dawn",
+     "cast": [
+      "Kartikeya"
+     ],
+     "prompt": "Kartikeya standing calmly in profile with golden vel lowered, grave peaceful expression, gaze fixed on the distant road, saffron and coral cloth catching the morning light",
+     "w": 0.4,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Kartikeya Pierced a Mountain With One Spear"
+}

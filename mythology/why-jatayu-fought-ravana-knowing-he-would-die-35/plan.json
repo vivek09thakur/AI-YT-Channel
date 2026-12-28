@@ -1,0 +1,239 @@
+{
+ "title": "Why Jatayu fought Ravana knowing he would die",
+ "hook": "He Chose Death",
+ "one_liner": "Old wings against a demon king",
+ "hashtags": [
+  "#jatayu",
+  "#ravana",
+  "#sita",
+  "#rama",
+  "#ramayana",
+  "#hindumythology",
+  "#dharma",
+  "#sacrifice",
+  "#courage",
+  "#panchavati",
+  "#ancientindia"
+ ],
+ "summary": "Old Jatayu hears Sita's cry and rises alone against Ravana, knowing he cannot win. His final act of courage gives Rama the truth he needs to find her.",
+ "cast": {
+  "Jatayu": "Ancient giant eagle with warm brown and cream feathers, greyed head, hooked golden beak, weary amber eyes, torn wing feathers, no clothes, one bent talon signature",
+  "Ravana": "Tall demon king with warm bronze skin, black hair in topknot, gold crown, deep plum and saffron royal robes, gold armlets, cold fierce expression, curved sword",
+  "Sita": "Young woman with warm golden skin, long black braided hair, small gold crown, coral and cream sari with gold border, sorrowful expression, folded hands signature",
+  "Rama": "Young prince with pale blue skin, black hair in topknot, simple gold circlet, saffron and cream forest clothes, calm grieving expression, long wooden bow signature"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "A cry above",
+   "narration": "Why would an old bird attack a demon king alone? Jatayu hears Sita crying above the forest... and rises on wings that time has already weakened.",
+   "tone": "wonder",
+   "bg": "Vast ancient forest canopy at late afternoon, deep teal and plum shadows below, low golden sun cutting through tall sal trees, drifting dust, empty rocky clearing, distant misty hills, grand silent sky",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.78,
+    0.22
+   ],
+   "layers": [
+    {
+     "id": "jatayu_rising",
+     "cast": [
+      "Jatayu"
+     ],
+     "prompt": "One ancient giant eagle in full body, wings spread wide rising upward, head turned toward distant cry, grave resolute expression, feathers strained, talons tucked beneath body",
+     "w": 0.62,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Stop, Ravana",
+   "narration": "Ravana carries Sita through the burning sky. Jatayu begs him to stop... then strikes the chariot, knowing his strength cannot match such power.",
+   "tone": "tense",
+   "bg": "Open sunset sky above endless dark forest, burnt orange clouds, deep indigo shadow at horizon, wind torn treetops far below, empty air, one shaft of low sunlight, vast and exposed",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": [
+    0.15,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "ravana_sita",
+     "cast": [
+      "Ravana",
+      "Sita"
+     ],
+     "prompt": "One tight group, Ravana striding forward holding Sita by wrist, Sita leaning away reaching outward, both full body, Ravana cold and fierce, Sita grieving and resisting",
+     "w": 0.45,
+     "x": 0.85,
+     "y": 0.55,
+     "motion": "bob",
+     "from": [
+      0.85,
+      0.55
+     ],
+     "to": [
+      0.55,
+      0.55
+     ],
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "jatayu_charging",
+     "cast": [
+      "Jatayu"
+     ],
+     "prompt": "One ancient giant eagle flying hard from left, wings beating, beak open in warning, fierce weary eyes fixed forward, talons extended toward unseen chariot ahead",
+     "w": 0.5,
+     "x": 0.3,
+     "y": 0.6,
+     "motion": "fly",
+     "from": [
+      -0.2,
+      0.7
+     ],
+     "to": [
+      0.45,
+      0.55
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Almost free",
+   "narration": "He tears at reins and wheels with beak and talons. For one moment... Sita is almost free, and hope crosses her tearful face.",
+   "tone": "tense",
+   "bg": "Storm lit sky with swirling plum and teal clouds, broken sunlight through dark vapour, forest far below in shadow, wind scattered leaves, empty turbulent air, dramatic high altitude",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "jatayu_attacking",
+     "cast": [
+      "Jatayu"
+     ],
+     "prompt": "One ancient giant eagle lunging sideways, beak snapping, talons raking forward, wings half folded, fierce strained expression, body twisted with effort and age",
+     "w": 0.7,
+     "x": 0.42,
+     "y": 0.6,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "sita_reaching",
+     "cast": [
+      "Sita"
+     ],
+     "prompt": "One young woman leaning forward with both hands reaching out, sari streaming in wind, tearful hopeful expression, body pulled backward, full figure turned toward Jatayu",
+     "w": 0.42,
+     "x": 0.78,
+     "y": 0.58,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "The fall",
+   "narration": "Ravana turns in fury and wounds the brave old bird. Jatayu falls slowly through silent trees... still watching Sita disappear into distance.",
+   "tone": "sorrow",
+   "bg": "Dark forest interior at dusk, towering trunks in deep plum shadow, single pale shaft of evening light through canopy, fallen leaves on empty ground, still mist, heavy silence",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": [
+    0.5,
+    0.18
+   ],
+   "layers": [
+    {
+     "id": "jatayu_falling",
+     "cast": [
+      "Jatayu"
+     ],
+     "prompt": "One ancient giant eagle falling slowly, wings drooping and uneven, head lifted watching upward, grieving weary expression, talons loosening, body tilted in descent",
+     "w": 0.65,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "drift",
+     "from": [
+      0.5,
+      0.45
+     ],
+     "to": [
+      0.5,
+      0.75
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Honoured in death",
+   "narration": "Rama finds him, and Jatayu whispers where Sita was taken. He dies honoured... because dharma asks courage, not a promise of victory.",
+   "tone": "triumph",
+   "bg": "Quiet forest clearing at dawn, soft saffron light over empty earth and scattered leaves, tall trees in teal shadow, thin morning mist, distant pale horizon, peaceful grand stillness",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.82,
+    0.2
+   ],
+   "layers": [
+    {
+     "id": "rama_kneeling",
+     "cast": [
+      "Rama"
+     ],
+     "prompt": "One young prince kneeling low, bow lowered beside him, one hand reaching gently forward, head bowed, calm grieving expression, body leaning toward fallen friend",
+     "w": 0.48,
+     "x": 0.32,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "jatayu_resting",
+     "cast": [
+      "Jatayu"
+     ],
+     "prompt": "One ancient giant eagle resting on ground, wings folded loosely, head raised with effort toward Rama, peaceful weary expression, beak slightly open whispering",
+     "w": 0.68,
+     "x": 0.68,
+     "y": 0.78,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Jatayu Fought Ravana Knowing He Would Die"
+}

@@ -1,0 +1,232 @@
+{
+ "group": "nlm",
+ "date": "2026-12-24",
+ "source": "Meta AI",
+ "channels": [
+  "Crocodile Explains"
+ ],
+ "videos": 57,
+ "works": [
+  "9:16 Shorts: median 44.5 views over 50 vs 4 views over 7 landscape videos.",
+  "45-59s Shorts: median 85.5 views over 6, vs 47 at 60-69s over 13 and 40 at 70-79s over 22.",
+  "Meta-AI explainer: median 83 views over 9 vs NotebookLM fact 38 over 31 and manual 44.5 over 10.",
+  "Top hits are 70-76s: spacecraft 1157, Ditto 1011, lightning 916, Pikachu 339, tops 327 views.",
+  "Ditto 1011 views at 252.8/day and Pikachu 339; pokemon n=1, mcu median 156 over 2, data thin.",
+  "Shorts feed is 92.3% of traffic; search 5.1%, browse 0.8%, suggested 0.3%."
+ ],
+ "avoid": [
+  "16:9 landscape: median 4 views over 7; worst list includes landscape at 2 and 3 views.",
+  "80s-plus: median 38 views over 7, best 222; no advantage over 70-79s median 40 over 22.",
+  "Technology median 28 over 5 vs science 38 over 8 and space 39 over 5; gaps near 30%, data thin.",
+  "High retention did not get views: 1 view at 90.8% watched, 2 views at 99.6% and 98.5% watched.",
+  "3+ uploads/day median 48 over 26 vs 38 over 24 for 1-2; gap under 30%, data thin."
+ ],
+ "titles": [
+  "Winner: Why Does Ditto Always Keep Its Face? 1011 views, 252.8/day, 5.6% likes.",
+  "Winner: Why Do Spacecraft Need an Exact Re-Entry Angle? 1157 views, 63.4% watched.",
+  "Winner: Why Does Lightning Strike From the Ground Up? 916 views, 82.1% watched, 5.0% likes.",
+  "Same Why/How puzzle form fills worst list at 1-2 views; title form alone is not enough."
+ ],
+ "next_topics": [
+  "Why Does Gengar Hide in Your Shadow?",
+  "Why Does Hulk Get Stronger When Angrier?",
+  "Why Do Rainbows Always Curve?",
+  "How Does a Microwave Heat Food From Inside?",
+  "Why Does Wolverine's Healing Not Stop Aging?",
+  "Why Do Hot Showers Fog Mirrors?"
+ ],
+ "length": "Aim 45-59s: median 85.5 views over 6 vs 47 at 60-69s and 40 at 70-79s; under 45s thin at n=2.",
+ "summary": "Make 45-59s 9:16 Meta-AI explainers, but note the biggest hits were 70-76s pop-culture and physics puzzles.",
+ "digest": {
+  "period": "2026-11-28 to 2026-12-22",
+  "has_retention": true,
+  "format": {
+   "16:9 landscape": {
+    "n": 7,
+    "median_views": 4,
+    "median_like_rate": 7.7
+   },
+   "Short 9:16": {
+    "n": 50,
+    "median_views": 44.5,
+    "median_like_rate": 2.6
+   }
+  },
+  "length": {
+   "under 45 s": {
+    "n": 2,
+    "median_views": 62.5,
+    "best": 84,
+    "median_like_rate": 2.4
+   },
+   "45-59 s": {
+    "n": 6,
+    "median_views": 85.5,
+    "best": 262,
+    "median_like_rate": 1.9
+   },
+   "60-69 s": {
+    "n": 13,
+    "median_views": 47,
+    "best": 313,
+    "median_like_rate": 3.4
+   },
+   "70-79 s": {
+    "n": 22,
+    "median_views": 40.0,
+    "best": 1157,
+    "median_like_rate": 2.2
+   },
+   "80 s and longer": {
+    "n": 7,
+    "median_views": 38,
+    "best": 222,
+    "median_like_rate": 3.2
+   }
+  },
+  "pipeline": {
+   "Meta-AI explainer": {
+    "n": 9,
+    "median_views": 83,
+    "best": 262
+   },
+   "NotebookLM fact": {
+    "n": 31,
+    "median_views": 38,
+    "best": 1157
+   },
+   "earlier / manual upload": {
+    "n": 10,
+    "median_views": 44.5,
+    "best": 1011
+   }
+  },
+  "genre": {
+   "ai": {
+    "n": 2,
+    "median_views": 31.5,
+    "best": 62
+   },
+   "ben10": {
+    "n": 3,
+    "median_views": 36,
+    "best": 41
+   },
+   "mcu": {
+    "n": 2,
+    "median_views": 156.0,
+    "best": 262
+   },
+   "physics": {
+    "n": 9,
+    "median_views": 42,
+    "best": 916
+   },
+   "pokemon": {
+    "n": 1,
+    "median_views": 339,
+    "best": 339
+   },
+   "science": {
+    "n": 8,
+    "median_views": 38.0,
+    "best": 121
+   },
+   "space": {
+    "n": 5,
+    "median_views": 39,
+    "best": 1157
+   },
+   "technology": {
+    "n": 5,
+    "median_views": 28,
+    "best": 222
+   }
+  },
+  "uploads_per_day": {
+   "1-2 uploads that day": {
+    "n": 24,
+    "median_views": 38.0
+   },
+   "3+ uploads that day": {
+    "n": 26,
+    "median_views": 48.0
+   }
+  }
+ },
+ "top": [
+  {
+   "title": "Why Do Spacecraft Need an Exact Re-Entry Angle?",
+   "views": 1157,
+   "seconds": 71
+  },
+  {
+   "title": "Why Does Ditto Always Keep Its Face? | Explained in 60 Seconds",
+   "views": 1011,
+   "seconds": 72
+  },
+  {
+   "title": "Why Does Lightning Strike From the Ground Up?",
+   "views": 916,
+   "seconds": 70
+  },
+  {
+   "title": "Why did Ash's Pikachu refuse to evolve into Raichu?",
+   "views": 339,
+   "seconds": 72
+  },
+  {
+   "title": "Why Don't Spinning Tops Fall Over?",
+   "views": 327,
+   "seconds": 76
+  },
+  {
+   "title": "How Do Airplane Wings Deflect Air to Fly?",
+   "views": 313,
+   "seconds": 68
+  },
+  {
+   "title": "Why does Captain America's shield bounce?",
+   "views": 262,
+   "seconds": 46
+  }
+ ],
+ "bottom": [
+  {
+   "title": "How Does AI Know What You'll Type Next?",
+   "views": 1,
+   "seconds": 65
+  },
+  {
+   "title": "Why Do Heavy Steel Ships Float on Water? | Explained in 60 Seconds",
+   "views": 2,
+   "seconds": 77
+  },
+  {
+   "title": "Why do your fingers wrinkle in water?",
+   "views": 2,
+   "seconds": 61
+  },
+  {
+   "title": "Why Is Space Black If the Sun Is Shining?",
+   "views": 2,
+   "seconds": 71
+  },
+  {
+   "title": "Why Do Onions Make You Cry When You Cut Them?",
+   "views": 2,
+   "seconds": 73
+  },
+  {
+   "title": "Why Does Heatblast Melt Rocks Without Burning Himself? | Explained in 60 Seconds",
+   "views": 3,
+   "seconds": 74
+  },
+  {
+   "title": "Why do we only see one side of the Moon?",
+   "views": 3,
+   "seconds": 78
+  }
+ ],
+ "generated": "2026-12-24T02:49+00:00"
+}

@@ -1,0 +1,98 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 56.68,
+ "lines": [
+  {
+   "i": 0,
+   "text": "A sage walked straight up to the preserver of the universe and kicked him in the chest.",
+   "t0": 0.15,
+   "t1": 3.9,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "Three great gods sit on high thrones to rule the cosmic worlds.",
+   "t0": 4.8,
+   "t1": 8.13,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "A council of sages argues over which god holds the purest quality of goodness.",
+   "t0": 8.58,
+   "t1": 12.67,
+   "para": false
+  },
+  {
+   "i": 3,
+   "text": "Sage Bhrigu takes the task upon himself to test them all.",
+   "t0": 13.57,
+   "t1": 16.6,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "He visits Brahma first, but the creator ignores his proud greeting.",
+   "t0": 17.05,
+   "t1": 20.48,
+   "para": false
+  },
+  {
+   "i": 5,
+   "text": "Next, Bhrigu finds Shiva, who laughs off the sage's deliberate insults.",
+   "t0": 21.38,
+   "t1": 25.53,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "Finally, the angry sage reaches Vaikuntha where Lord Vishnu rests asleep.",
+   "t0": 25.98,
+   "t1": 29.84,
+   "para": false
+  },
+  {
+   "i": 7,
+   "text": "Bhrigu raises his foot and strikes the divine chest without warning.",
+   "t0": 30.74,
+   "t1": 33.83,
+   "para": true
+  },
+  {
+   "i": 8,
+   "text": "Vishnu wakes up immediately from his deep slumber on the cosmic serpent.",
+   "t0": 34.28,
+   "t1": 37.78,
+   "para": false
+  },
+  {
+   "i": 9,
+   "text": "Instead of burning the sage to ashes, the god kneels down softly.",
+   "t0": 38.68,
+   "t1": 42.35,
+   "para": true
+  },
+  {
+   "i": 10,
+   "text": "Vishnu massages the sage's foot and asks if his hard chest hurt him.",
+   "t0": 42.8,
+   "t1": 46.26,
+   "para": false
+  },
+  {
+   "i": 11,
+   "text": "That is why the mark of Bhrigu's foot stays on Vishnu's chest forever.",
+   "t0": 47.16,
+   "t1": 50.67,
+   "para": true
+  },
+  {
+   "i": 12,
+   "text": "Subscribe for a new story every day.",
+   "t0": 51.57,
+   "t1": 53.68,
+   "para": true
+  }
+ ]
+}

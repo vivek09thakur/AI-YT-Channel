@@ -1,0 +1,194 @@
+{
+ "title": "Why Sita asked for the golden deer in the forest",
+ "hook": "Love Became A Trap",
+ "one_liner": "She asked from love, not greed",
+ "hashtags": [
+  "#sita",
+  "#rama",
+  "#lakshmana",
+  "#maricha",
+  "#goldendeer",
+  "#ramayana",
+  "#panchavati",
+  "#dandakaforest",
+  "#ravana",
+  "#devotion",
+  "#divinelove",
+  "#hindumythology"
+ ],
+ "summary": "Sita sees a golden deer and asks Rama to bring it, not knowing it is Maricha in disguise. Her innocent wish becomes the trap that separates her from Rama.",
+ "cast": {
+  "Sita": "Warm honey-brown skin, long black braid with gold beads, small gold crown, coral saree with cream border, gold bangles, gentle pleading expression.",
+  "Rama": "Deep blue skin, short black hair, gold crown with red jewel, saffron dhoti with cream sash, gold armlets, bow in hand, calm loving eyes.",
+  "Lakshmana": "Warm tan skin, short black hair, small gold crown, orange dhoti with cream sash, gold earrings, bow on shoulder, alert protective stance.",
+  "Maricha (Golden Deer)": "Golden shimmering deer body, slender legs, large dark eyes, small antlers, graceful leaping pose, deceptive beauty."
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "A Golden Trap",
+   "narration": "Why would Sita ask for a deer she knew was a trap? She saw gold shine in the forest. Her heart whispered. This deer was not ordinary.",
+   "narration_hi": "सीता ने जानते हुए भी हिरण क्यों माँगा? उन्होंने जंगल में सोने की चमक देखी। उनका दिल बोला। यह हिरण साधारण नहीं था।",
+   "tone": "wonder",
+   "bg": "Quiet Panchavati forest clearing at golden morning, soft sunlight through tall trees, mossy ground, scattered marigolds, a small leaf hut in the distance, gentle mist.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "sita_pleading",
+     "cast": [
+      "Sita"
+     ],
+     "prompt": "One full-body Sita standing, hands joined in a gentle request, eyes wide with wonder, leaning slightly forward, coral saree flowing",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Left Gold Behind",
+   "narration": "Sita had left a palace of gold. She chose a hut of leaves. Yet beauty still called her. She longed for one gentle joy.",
+   "narration_hi": "सीता सोने का महल छोड़ आई थीं। उन्होंने पत्तों की कुटिया चुनी थी। फिर भी सुंदरता ने पुकारा। उन्हें एक कोमल खुशी चाहिए थी।",
+   "tone": "calm",
+   "bg": "Simple leaf hut courtyard at midday, warm sunlight, clay pots, woven mat, banana leaves, soft shadows, peaceful forest edge behind, no people.",
+   "cam": "pan_left",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "sita_remembering",
+     "cast": [
+      "Sita"
+     ],
+     "prompt": "One full-body Sita standing softly, hands resting together, wistful tender smile, looking toward the forest, coral saree in gentle breeze",
+     "w": 0.52,
+     "x": 0.5,
+     "y": 0.67,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Rama Pauses",
+   "narration": "Rama saw her eyes light up. He knew the forest hides demons. Still, love made him pause. He promised to bring the deer.",
+   "narration_hi": "राम ने उनकी आँखों की चमक देखी। वे जानते थे जंगल में राक्षस हैं। फिर प्रेम ने रोक लिया। उन्होंने हिरण लाने का वादा किया।",
+   "tone": "calm",
+   "bg": "Forest path near the hut in soft afternoon light, tall trees, dappled sunlight, fallen leaves, a wooden bow resting against a stone, calm warm air.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "rama_sita_together",
+     "cast": [
+      "Rama",
+      "Sita"
+     ],
+     "prompt": "One tight group of Rama and Sita standing close, Rama turning toward Sita with gentle reassurance, Sita looking up hopefully, hands almost touching",
+     "w": 0.7,
+     "x": 0.5,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "The Deer Flees",
+   "narration": "The deer was Maricha in disguise. His golden skin was a snare. He led Rama far away. Then he cried in Rama's voice.",
+   "narration_hi": "वह हिरण भेष बदले मारीच था। उसकी सुनहरी खाल एक जाल थी। वह राम को दूर ले गया। फिर वह राम की आवाज़ में चिल्लाया।",
+   "tone": "tense",
+   "bg": "Deep forest trail at dusk, long shadows, golden leaves swirling, tall dark trees, fading sunlight, mist between trunks, tense quiet air.",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": [
+    0.7,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "deer_fleeing",
+     "cast": [
+      "Maricha (Golden Deer)"
+     ],
+     "prompt": "One full-body golden deer leaping gracefully mid-air, legs extended, head turned back, elegant, alluring",
+     "w": 0.45,
+     "x": 0.5,
+     "y": 0.6,
+     "motion": "fly",
+     "from": [
+      1.2,
+      0.6
+     ],
+     "to": [
+      -0.2,
+      0.55
+     ],
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "rama_chasing",
+     "cast": [
+      "Rama"
+     ],
+     "prompt": "One full-body Rama running forward, bow raised, determined worried expression, saffron dhoti flowing, chasing after the deer",
+     "w": 0.5,
+     "x": 0.3,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Guard Love Wisely",
+   "narration": "Sita did not ask from greed. She asked from innocent love. Even pure hearts can be deceived. So guard love with wisdom.",
+   "narration_hi": "सीता ने लालच से नहीं माँगा। उन्होंने प्रेम से माँगा। पवित्र दिल भी छले जाते हैं। इसलिए प्रेम की रक्षा समझ से करो।",
+   "tone": "sorrow",
+   "bg": "Quiet forest clearing at sunset, warm orange sky, soft golden light, empty hut doorway, scattered petals on the ground, still sorrowful calm.",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "sita_alone",
+     "cast": [
+      "Sita"
+     ],
+     "prompt": "One full-body Sita standing alone, hands folded near her heart, downcast tender eyes, soft sorrowful expression, coral saree still",
+     "w": 0.55,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Sita Asked for the Golden Deer"
+}

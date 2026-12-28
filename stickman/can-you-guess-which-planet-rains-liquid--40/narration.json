@@ -1,0 +1,56 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 38.2,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Would you believe that some planets have weather far deadlier than anything in our solar system?",
+   "t0": 0.6,
+   "t1": 4.92,
+   "para": true
+  },
+  {
+   "i": 1,
+   "text": "Can you guess which distant world rains liquid glass?",
+   "t0": 5.82,
+   "t1": 8.57,
+   "para": true
+  },
+  {
+   "i": 2,
+   "text": "It is exoplanet HD 189733 b!",
+   "t0": 9.47,
+   "t1": 13.56,
+   "para": true
+  },
+  {
+   "i": 3,
+   "text": "This strange planet appears as a calm blue marble from afar, but its skies are terrifying.",
+   "t0": 14.46,
+   "t1": 19.53,
+   "para": true
+  },
+  {
+   "i": 4,
+   "text": "Fierce winds howl at seven times the speed of sound across the entire atmosphere.",
+   "t0": 20.43,
+   "t1": 24.97,
+   "para": true
+  },
+  {
+   "i": 5,
+   "text": "These supersonic storms constantly whip molten glass sideways through the scorching air.",
+   "t0": 25.87,
+   "t1": 30.55,
+   "para": true
+  },
+  {
+   "i": 6,
+   "text": "If you like knowing facts like this, subscribe and follow for more.",
+   "t0": 31.45,
+   "t1": 35.2,
+   "para": true
+  }
+ ]
+}

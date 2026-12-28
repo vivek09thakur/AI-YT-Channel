@@ -1,0 +1,321 @@
+{
+ "generated": "2026-12-27T02:00+00:00",
+ "uploads_90d": 3,
+ "channels": [
+  {
+   "account": "user1",
+   "label": "user1",
+   "channel": "IExplainHinduism",
+   "channel_id": "UCwb0C5muAcoC7zfdtV7kvGg",
+   "groups": [
+    "story"
+   ],
+   "numbers": {
+    "subscribers": 40,
+    "uploads_90d": 60,
+    "shorts_views_90d": 20379,
+    "watch_hours_365d": 1.2,
+    "window_days": 28,
+    "shorts_views_28d": 19741,
+    "watch_hours_28d": 1.17,
+    "subs_28d": 16,
+    "approx": false,
+    "method": "content_type"
+   },
+   "pace": {
+    "subs": 0.57,
+    "shorts_views": 705.0,
+    "watch_hours": 0.042
+   },
+   "tiers": [
+    {
+     "id": "fan",
+     "name": "Fan funding",
+     "from": null,
+     "subs": 500,
+     "shorts_views": 3000000,
+     "watch_hours": 3000,
+     "progress": {
+      "subs": 0.08,
+      "uploads": 1.0,
+      "shorts_views": 0.0068,
+      "watch_hours": 0.0004
+     },
+     "overall": 0.0068,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 33333,
+      "watch_hours": 8.2
+     },
+     "eta_days": {
+      "subs": 808,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    },
+    {
+     "id": "ads",
+     "name": "Ads",
+     "from": null,
+     "subs": 1000,
+     "shorts_views": 10000000,
+     "watch_hours": 4000,
+     "progress": {
+      "subs": 0.04,
+      "uploads": 1.0,
+      "shorts_views": 0.002,
+      "watch_hours": 0.0003
+     },
+     "overall": 0.002,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 111111,
+      "watch_hours": 11.0
+     },
+     "eta_days": {
+      "subs": 1685,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    },
+    {
+     "id": "ads_2027",
+     "name": "Ads from 1 Feb 2027",
+     "from": "2027-02-01",
+     "subs": 1000,
+     "shorts_views": 20000000,
+     "watch_hours": 8000,
+     "progress": {
+      "subs": 0.04,
+      "uploads": 1.0,
+      "shorts_views": 0.001,
+      "watch_hours": 0.0001
+     },
+     "overall": 0.001,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 222222,
+      "watch_hours": 21.9
+     },
+     "eta_days": {
+      "subs": 1685,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    }
+   ],
+   "next": "fan",
+   "headline": "1 % of the way to fan funding: 40 of 500 subscribers, 20,379 of 3,000,000 Shorts views in 90 days."
+  },
+  {
+   "account": "user2",
+   "label": "user2",
+   "channel": "Crocodile Explains",
+   "channel_id": "UC7cIc4aeOgFJmlh6UMY8YoA",
+   "groups": [
+    "nlm"
+   ],
+   "numbers": {
+    "subscribers": 25,
+    "uploads_90d": 60,
+    "shorts_views_90d": 7246,
+    "watch_hours_365d": 0.5,
+    "window_days": 26,
+    "shorts_views_28d": 7246,
+    "watch_hours_28d": 0.52,
+    "subs_28d": 22,
+    "approx": false,
+    "method": "content_type"
+   },
+   "pace": {
+    "subs": 0.85,
+    "shorts_views": 278.7,
+    "watch_hours": 0.02
+   },
+   "tiers": [
+    {
+     "id": "fan",
+     "name": "Fan funding",
+     "from": null,
+     "subs": 500,
+     "shorts_views": 3000000,
+     "watch_hours": 3000,
+     "progress": {
+      "subs": 0.05,
+      "uploads": 1.0,
+      "shorts_views": 0.0024,
+      "watch_hours": 0.0002
+     },
+     "overall": 0.0024,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 33333,
+      "watch_hours": 8.2
+     },
+     "eta_days": {
+      "subs": 559,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    },
+    {
+     "id": "ads",
+     "name": "Ads",
+     "from": null,
+     "subs": 1000,
+     "shorts_views": 10000000,
+     "watch_hours": 4000,
+     "progress": {
+      "subs": 0.025,
+      "uploads": 1.0,
+      "shorts_views": 0.0007,
+      "watch_hours": 0.0001
+     },
+     "overall": 0.0007,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 111111,
+      "watch_hours": 11.0
+     },
+     "eta_days": {
+      "subs": 1148,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    },
+    {
+     "id": "ads_2027",
+     "name": "Ads from 1 Feb 2027",
+     "from": "2027-02-01",
+     "subs": 1000,
+     "shorts_views": 20000000,
+     "watch_hours": 8000,
+     "progress": {
+      "subs": 0.025,
+      "uploads": 1.0,
+      "shorts_views": 0.0004,
+      "watch_hours": 0.0001
+     },
+     "overall": 0.0004,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 222222,
+      "watch_hours": 21.9
+     },
+     "eta_days": {
+      "subs": 1148,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    }
+   ],
+   "next": "fan",
+   "headline": "0 % of the way to fan funding: 25 of 500 subscribers, 7,246 of 3,000,000 Shorts views in 90 days."
+  },
+  {
+   "account": "user4",
+   "label": "VedaVibe",
+   "channel": "Veda Vibe",
+   "channel_id": "UCImliKAOB_pnwr0NiueoBZA",
+   "groups": [
+    "mythology"
+   ],
+   "numbers": {
+    "subscribers": 1,
+    "uploads_90d": 7,
+    "shorts_views_90d": 150,
+    "watch_hours_365d": 0.0,
+    "window_days": 7,
+    "shorts_views_28d": 150,
+    "watch_hours_28d": 0.0,
+    "subs_28d": 0,
+    "approx": false,
+    "method": "content_type"
+   },
+   "pace": {
+    "subs": 0.0,
+    "shorts_views": 21.4,
+    "watch_hours": 0.0
+   },
+   "tiers": [
+    {
+     "id": "fan",
+     "name": "Fan funding",
+     "from": null,
+     "subs": 500,
+     "shorts_views": 3000000,
+     "watch_hours": 3000,
+     "progress": {
+      "subs": 0.002,
+      "uploads": 1.0,
+      "shorts_views": 0.0001,
+      "watch_hours": 0.0
+     },
+     "overall": 0.0001,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 33333,
+      "watch_hours": 8.2
+     },
+     "eta_days": {
+      "subs": null,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    },
+    {
+     "id": "ads",
+     "name": "Ads",
+     "from": null,
+     "subs": 1000,
+     "shorts_views": 10000000,
+     "watch_hours": 4000,
+     "progress": {
+      "subs": 0.001,
+      "uploads": 1.0,
+      "shorts_views": 0.0,
+      "watch_hours": 0.0
+     },
+     "overall": 0.0,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 111111,
+      "watch_hours": 11.0
+     },
+     "eta_days": {
+      "subs": null,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    },
+    {
+     "id": "ads_2027",
+     "name": "Ads from 1 Feb 2027",
+     "from": "2027-02-01",
+     "subs": 1000,
+     "shorts_views": 20000000,
+     "watch_hours": 8000,
+     "progress": {
+      "subs": 0.001,
+      "uploads": 1.0,
+      "shorts_views": 0.0,
+      "watch_hours": 0.0
+     },
+     "overall": 0.0,
+     "met": false,
+     "needed_per_day": {
+      "shorts_views": 222222,
+      "watch_hours": 21.9
+     },
+     "eta_days": {
+      "subs": null,
+      "shorts_views": null,
+      "watch_hours": null
+     }
+    }
+   ],
+   "next": "fan",
+   "headline": "0 % of the way to fan funding: 1 of 500 subscribers, 150 of 3,000,000 Shorts views in 90 days."
+  }
+ ]
+}

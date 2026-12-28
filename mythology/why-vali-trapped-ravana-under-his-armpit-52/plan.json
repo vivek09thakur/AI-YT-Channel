@@ -1,0 +1,211 @@
+{
+ "title": "Why Vali trapped Ravana under his arm",
+ "hook": "Trapped Under Arm",
+ "one_liner": "Ravana challenged the wrong king today",
+ "hashtags": [
+  "#vali",
+  "#ravana",
+  "#kishkindha",
+  "#lanka",
+  "#ramayana",
+  "#hindumythology",
+  "#vanara",
+  "#pride",
+  "#humility",
+  "#ancientindia",
+  "#mythologyshorts"
+ ],
+ "summary": "Ravana comes to Kishkindha seeking another victory and tries to seize Vali from behind. Vali traps him under one arm, carries him across oceans, and releases him humbled into friendship.",
+ "cast": {
+  "Vali": "warm brown skin, dark hair in topknot, simple gold crown, saffron and cream dhoti with coral sash, powerful bare chest, long tail, calm resolute expression",
+  "Ravana": "warm brown skin, black hair and beard, tall ornate gold crown, deep plum and gold royal robes, heavy gold jewellery, curved sword at waist, proud fierce expression"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Ravana seeks victory",
+   "narration": "Why would Ravana hang trapped under Vali's arm? The proud king of Lanka comes to Kishkindha... seeking another victory to boast about.",
+   "tone": "wonder",
+   "bg": "vast rocky shore of Kishkindha at dawn, low sun over dark sea, mist above wet stone, distant forested cliffs in deep plum shadow, scattered torches unlit, empty ceremonial platform, grand scale, no people",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.78,
+    0.22
+   ],
+   "layers": [
+    {
+     "id": "ravana_arrives",
+     "cast": [
+      "Ravana"
+     ],
+     "prompt": "one full-body Ravana striding forward with chest raised, cold proud expression, hand resting on sword hilt, plum robes flowing, looking toward unseen rival",
+     "w": 0.42,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Vali does not turn",
+   "narration": "Vali sits in prayer by the sea... He does not rise. He does not turn. His silence feels like an insult Ravana cannot bear.",
+   "tone": "calm",
+   "bg": "quiet ocean edge before sunrise, smooth dark rocks, shallow reflective water, low horizon under indigo sky, single oil lamp on stone, distant mountains in shadow, still air, empty prayer space, vast silence",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "vali_praying",
+     "cast": [
+      "Vali"
+     ],
+     "prompt": "one full-body Vali seated cross-legged in prayer, eyes closed, palms joined, tail curled beside him, serene resolute expression, saffron cloth over shoulder",
+     "w": 0.55,
+     "x": 0.42,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "ravana_watching",
+     "cast": [
+      "Ravana"
+     ],
+     "prompt": "one full-body Ravana standing behind at distance, leaning forward, jaw tight with anger, fists clenched, staring at seated figure, robes still",
+     "w": 0.34,
+     "x": 0.78,
+     "y": 0.64,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 200,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "One motion traps him",
+   "narration": "Ravana creeps behind him, arms raised to seize him. In one motion, Vali catches him... and locks him tight beneath one arm.",
+   "tone": "tense",
+   "bg": "dark coastal rocks under early light, sea foam against stone, broken waves behind empty platform, deep teal shadow across foreground, distant cliff silhouettes, windblown dust, dramatic low sun from side",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.15,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "vali_traps_ravana",
+     "cast": [
+      "Vali",
+      "Ravana"
+     ],
+     "prompt": "one tight group as single unit, Vali rising and turning while gripping struggling Ravana beneath one powerful arm, Ravana reaching outward in shock, both grave and strained",
+     "w": 0.72,
+     "x": 0.5,
+     "y": 0.66,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Carried across oceans",
+   "narration": "Then Vali leaps across oceans and mountains, still praying. Ravana struggles, shouts, then falls silent... carried like a child who chose wrongly.",
+   "tone": "wonder",
+   "bg": "immense sky above layered ocean and mountain ranges at golden dawn, clouds below rocky peaks, sun low on horizon, deep plum valleys, teal sea far beneath, vast empty air, epic scale",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": [
+    0.82,
+    0.2
+   ],
+   "layers": [
+    {
+     "id": "vali_leaping",
+     "cast": [
+      "Vali",
+      "Ravana"
+     ],
+     "prompt": "one tight group as single unit, Vali leaping through air with palms joined in prayer, Ravana trapped beneath his arm looking down weary and humbled",
+     "w": 0.58,
+     "x": 0.5,
+     "y": 0.58,
+     "motion": "fly",
+     "from": [
+      -0.2,
+      0.62
+     ],
+     "to": [
+      1.2,
+      0.48
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Pride becomes friendship",
+   "narration": "At last Vali releases him, unharmed but humbled. Ravana bows and asks for friendship. Pride falls fastest before quiet strength.",
+   "tone": "triumph",
+   "bg": "sunlit stone terrace in Kishkindha at morning, carved pillars, distant forested hills, warm light across empty floor, sea glimpsed beyond cliffs, long shadows, banners in coral and cream, peaceful grand court",
+   "cam": "push",
+   "glow": false,
+   "rays": [
+    0.2,
+    0.18
+   ],
+   "layers": [
+    {
+     "id": "vali_standing",
+     "cast": [
+      "Vali"
+     ],
+     "prompt": "one full-body Vali standing calmly with open palm extended in mercy, resolute gentle expression, tail relaxed, saffron sash across chest",
+     "w": 0.45,
+     "x": 0.36,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "ravana_bowing",
+     "cast": [
+      "Ravana"
+     ],
+     "prompt": "one full-body Ravana bowing his head with palms joined, weary humbled expression, crown lowered, plum robes gathered, sword untouched at waist",
+     "w": 0.45,
+     "x": 0.68,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Vali Trapped Ravana Under His Armpit"
+}
