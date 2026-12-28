@@ -1,0 +1,10 @@
+[
+ {
+  "name": "uranus",
+  "draw": "a pale cyan-blue gas giant planet with faint dark rings encircling it horizontally and soft cloud bands"
+ },
+ {
+  "name": "asteroid",
+  "draw": "a bumpy grey rock with craters and jagged edges floating in space"
+ }
+]
