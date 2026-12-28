@@ -4,6 +4,7 @@ Newest first. Kurzgesagt-style animated explainers (video-skill + Meta AI), 1920
 
 | Date | Title | Genre | Format | Length | Video | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-28 | **Why Can Only the Worthy Lift Thor's Hammer?** | mcu | short | 0:53 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-can-only-the-worthy-lift-thor-s-hammer-short-62/final.mp4) (9 MB) | [#62](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52199599474) |
 | 2026-12-27 | **Why Is Alien X Almost Impossible To Use?** | ben10 | short | 0:54 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-is-alien-x-almost-impossible-to-use-short-58/final.mp4) (10 MB) | [#58](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52035612931) |
 | 2026-12-26 | **Why Does Gengar Hide in Your Shadow?** | pokemon | short | 0:56 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-gengar-hide-in-your-shadow-short-47/final.mp4) (10 MB) | [#47](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51875007052) |
 | 2026-12-25 | **Why Does Hulk Get Stronger When Angrier?** | mcu | short | 0:57 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-hulk-get-stronger-when-angrier-short-43/final.mp4) (15 MB) | [#43](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51698860400) |
