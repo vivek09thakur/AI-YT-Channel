@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-28 | ben10 | **Why Can Diamondhead Deflect Energy Beams?** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-diamondhead-can-deflect-energy-beams-78/reel.mp4) (5 MB) | [#78](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52203269851) |
 | 2026-12-27 | physics | **Why Does Sound Travel Faster in Water?** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-sound-travels-faster-in-water-than-i-74/reel.mp4) (5 MB) | [#74](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52051407557) |
 | 2026-12-27 | physics | **Why Do Ice Skates Glide So Smoothly?** | 1:11 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-do-ice-skates-glide-so-smoothly-on-i-73/reel.mp4) (7 MB) | [#73](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52038831455) |
 | 2026-12-26 | physics | **Why Does a Magnet Fall Slowly Through Copper?** | 1:24 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-a-magnet-falls-slowly-through-copper-69/reel.mp4) (8 MB) | [#69](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/51891198905) |
