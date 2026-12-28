@@ -1,55 +1,55 @@
 {
  "group": "nlm",
- "date": "2026-12-26",
+ "date": "2026-12-28",
  "source": "Meta AI",
  "channels": [
   "Crocodile Explains"
  ],
  "videos": 57,
  "works": [
-  "9:16 Shorts: median 43.5 views over 50 vs 5 over 7 landscape videos.",
-  "Meta-AI explainer: median 83 views over 9 vs NotebookLM 38 over 27 and manual 38.5 over 14.",
-  "45-59s: median 85.5 views over 6 vs 42 at 60-69s over 16 and 38 at 70-79s over 21.",
-  "Space: median 107.5 views over 4, best spacecraft re-entry 1158; physics median 40 over 8, best 916.",
-  "Pokemon hits: Eevee 973 at 486.5/day, Ditto 1014, Pikachu 341; genre table n=1, data thin.",
-  "Top 4 chose-to-view 59.7-67.6% and watched 54.3-82.1%; feed is 85.6% of traffic."
+  "9:16 Shorts: median 46 views over 50 vs 5 over 7 landscape videos.",
+  "Meta-AI explainer: median 83 views over 9 vs NotebookLM 39 over 23 and manual 45 over 18.",
+  "45-59s: median 85.5 views over 6 vs 46 at 60-69s over 16 and 43.5 at 70-79s over 20.",
+  "Pokemon subjects hit: Eevee 979, Ditto 1017, Pikachu 342; genre table n=1, data thin.",
+  "Space and MCU medians rest on 2 videos each, data thin despite 1158 and 262 bests.",
+  "Top 7 chose-to-view 52.8-67.6%; Shorts feed is 90.9% of traffic."
  ],
  "avoid": [
-  "16:9 landscape: median 5 views over 7 despite 7.1% like rate vs 2.6% for Shorts.",
-  "80s and longer: median 28 views over 5, best 222, below 45-59s median 85.5.",
-  "Retention alone did not get views: 1 view at 90.8% watched, 2 views at 99.6% and 98.5%.",
-  "Recent manual flops: rainbow 0, cats 1, ships 2 views, despite Eevee and Ditto hits.",
-  "3+ uploads/day median 47 over 23 vs 38 over 27 for 1-2; gap under 30%, data thin."
+  "16:9 landscape: median 5 views over 7 despite 6.7% like rate vs 2.9% for Shorts.",
+  "Technology: median 26.5 views over 4, best 225, below science median 61 over 6.",
+  "Ben 10: median 36 views over 3, best 41; Heatblast got 3 views.",
+  "Retention alone did not get views: cats 2 views at 93.8% watched, rainbow 1 view.",
+  "3+ uploads/day median 49.5 over 20 vs 39.5 over 30; gap under 30%, data thin."
  ],
  "titles": [
-  "Winner: Why Does Eevee Have So Many Evolutions? 973 views, 486.5/day, 61.8% chose to view.",
+  "Winner: Why Does Eevee Have So Many Evolutions? 979 views, 244.8/day, 62.8% chose to view.",
   "Winner: Why Do Spacecraft Need an Exact Re-Entry Angle? 1158 views, 67.6% chose to view.",
   "Winner: Why Does Lightning Strike From the Ground Up? 916 views, 82.1% watched, 5.0% likes.",
-  "Same Why form fills worst list at 0-2 views; specific counterintuitive subject matters, not form alone."
+  "Same Why form fills worst list at 1-3 views; specific counterintuitive subject matters, not form."
  ],
  "next_topics": [
   "Why Does Gengar Hide in Your Shadow?",
   "Why Does Wolverine's Healing Not Stop Aging?",
   "Why Do Black Holes Look Like Rings of Fire?",
-  "Why Does a Magnet Fall Slowly Through Copper?",
   "Why Does Snorlax Sleep Through Battles?",
-  "How Does Thor's Hammer Decide Who Is Worthy?"
+  "How Does Thor's Hammer Decide Who Is Worthy?",
+  "Why Can Spider-Man Stick to Walls Through Gloves?"
  ],
- "length": "Aim 45-59s for median views, but note all top 6 hits are 67-76s; do not stretch past 79s.",
- "summary": "Make 9:16 Meta-AI Shorts at 45-59s on specific Pokemon, space, and physics puzzles; landscape and 80s-plus lose.",
+ "length": "Aim 45-59s for median views, but note all top 7 hits are 67-76s; 80s+ median 45.5 over 6.",
+ "summary": "Make 9:16 Meta-AI Shorts, favor 45-59s, and pick specific counterintuitive pop-culture or space subjects that earn the swipe-stop.",
  "digest": {
-  "period": "2026-12-01 to 2026-12-24",
+  "period": "2026-12-02 to 2026-12-26",
   "has_retention": true,
   "format": {
    "16:9 landscape": {
     "n": 7,
     "median_views": 5,
-    "median_like_rate": 7.1
+    "median_like_rate": 6.7
    },
    "Short 9:16": {
     "n": 50,
-    "median_views": 43.5,
-    "median_like_rate": 2.6
+    "median_views": 46.0,
+    "median_like_rate": 2.9
    }
   },
   "length": {
@@ -67,20 +67,20 @@
    },
    "60-69 s": {
     "n": 16,
-    "median_views": 42.0,
-    "best": 973,
-    "median_like_rate": 3.5
+    "median_views": 46.0,
+    "best": 979,
+    "median_like_rate": 3.6
    },
    "70-79 s": {
-    "n": 21,
-    "median_views": 38,
+    "n": 20,
+    "median_views": 43.5,
     "best": 1158,
-    "median_like_rate": 2.5
+    "median_like_rate": 2.7
    },
    "80 s and longer": {
-    "n": 5,
-    "median_views": 28,
-    "best": 222,
+    "n": 6,
+    "median_views": 45.5,
+    "best": 225,
     "median_like_rate": 3.6
    }
   },
@@ -91,21 +91,21 @@
     "best": 262
    },
    "NotebookLM fact": {
-    "n": 27,
-    "median_views": 38,
+    "n": 23,
+    "median_views": 39,
     "best": 1158
    },
    "earlier / manual upload": {
-    "n": 14,
-    "median_views": 38.5,
-    "best": 1014
+    "n": 18,
+    "median_views": 45.0,
+    "best": 1017
    }
   },
   "genre": {
    "ai": {
-    "n": 2,
-    "median_views": 31.5,
-    "best": 62
+    "n": 1,
+    "median_views": 63,
+    "best": 63
    },
    "ben10": {
     "n": 3,
@@ -114,43 +114,43 @@
    },
    "mcu": {
     "n": 2,
-    "median_views": 158.0,
+    "median_views": 158.5,
     "best": 262
    },
    "physics": {
     "n": 8,
-    "median_views": 40.0,
+    "median_views": 40.5,
     "best": 916
    },
    "pokemon": {
     "n": 1,
-    "median_views": 341,
-    "best": 341
+    "median_views": 342,
+    "best": 342
    },
    "science": {
-    "n": 7,
-    "median_views": 38,
+    "n": 6,
+    "median_views": 61.0,
     "best": 121
    },
    "space": {
-    "n": 4,
-    "median_views": 107.5,
+    "n": 2,
+    "median_views": 667.0,
     "best": 1158
    },
    "technology": {
     "n": 4,
     "median_views": 26.5,
-    "best": 222
+    "best": 225
    }
   },
   "uploads_per_day": {
    "1-2 uploads that day": {
-    "n": 27,
-    "median_views": 38
+    "n": 30,
+    "median_views": 39.5
    },
    "3+ uploads that day": {
-    "n": 23,
-    "median_views": 47
+    "n": 20,
+    "median_views": 49.5
    }
   }
  },
@@ -162,12 +162,12 @@
   },
   {
    "title": "Why Does Ditto Always Keep Its Face? | Explained in 60 Seconds",
-   "views": 1014,
+   "views": 1017,
    "seconds": 72
   },
   {
    "title": "Why Does Eevee Have So Many Evolutions? | Explained in 60 Seconds",
-   "views": 973,
+   "views": 979,
    "seconds": 67
   },
   {
@@ -177,7 +177,7 @@
   },
   {
    "title": "Why did Ash's Pikachu refuse to evolve into Raichu?",
-   "views": 341,
+   "views": 342,
    "seconds": 72
   },
   {
@@ -186,31 +186,21 @@
    "seconds": 76
   },
   {
-   "title": "Why does Captain America's shield bounce?",
-   "views": 262,
-   "seconds": 46
+   "title": "Why Does Hulk Get Stronger the Angrier He Gets? | Explained in 60 Seconds",
+   "views": 319,
+   "seconds": 72
   }
  ],
  "bottom": [
   {
    "title": "Why Is Every Rainbow Actually a Full Circle? | Explained in 60 Seconds",
-   "views": 0,
+   "views": 1,
    "seconds": 65
   },
   {
    "title": "Why Do Cats Always Land on Their Feet? | Explained in 60 Seconds",
-   "views": 1,
-   "seconds": 69
-  },
-  {
-   "title": "How Does AI Know What You'll Type Next?",
-   "views": 1,
-   "seconds": 65
-  },
-  {
-   "title": "Why Do Heavy Steel Ships Float on Water? | Explained in 60 Seconds",
    "views": 2,
-   "seconds": 77
+   "seconds": 69
   },
   {
    "title": "Why do your fingers wrinkle in water?",
@@ -218,15 +208,25 @@
    "seconds": 61
   },
   {
-   "title": "Why Is Space Black If the Sun Is Shining?",
-   "views": 2,
-   "seconds": 71
+   "title": "Why Do Heavy Steel Ships Float on Water? | Explained in 60 Seconds",
+   "views": 3,
+   "seconds": 77
   },
   {
-   "title": "Why Do Onions Make You Cry When You Cut Them?",
-   "views": 2,
-   "seconds": 73
+   "title": "Why Does Heatblast Melt Rocks Without Burning Himself? | Explained in 60 Seconds",
+   "views": 3,
+   "seconds": 74
+  },
+  {
+   "title": "Why do we only see one side of the Moon?",
+   "views": 3,
+   "seconds": 78
+  },
+  {
+   "title": "How does AI clone your voice?",
+   "views": 4,
+   "seconds": 86
   }
  ],
- "generated": "2026-12-26T02:29+00:00"
+ "generated": "2026-12-28T02:16+00:00"
 }
