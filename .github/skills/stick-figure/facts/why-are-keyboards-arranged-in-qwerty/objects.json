@@ -1,0 +1,15 @@
+[
+ {
+  "name": "typewriter",
+  "draw": "a classic black vintage typewriter with round metallic letter keys, a carriage holding white paper, and visible mechanical typebars in the centre",
+  "answer": true
+ },
+ {
+  "name": "keyboard",
+  "draw": "a sleek modern computer keyboard with black square keys, white lettering showing the QWERTY layout, and a thin grey frame"
+ },
+ {
+  "name": "gears",
+  "draw": "interlocking mechanical brass gears and cogs with dark metallic teeth and central axles"
+ }
+]

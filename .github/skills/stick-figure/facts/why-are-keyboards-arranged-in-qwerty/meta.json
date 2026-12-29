@@ -1,0 +1,22 @@
+{
+ "title": "Why is your keyboard arranged in QWERTY?",
+ "description": "The QWERTY layout was invented to prevent mechanical typewriters from jamming when typists moved too fast.",
+ "question": "Why are keyboards arranged in QWERTY?",
+ "fact": "It is because of old typewriters!",
+ "category": "Technology",
+ "topic": "Why are keyboards arranged in QWERTY?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 28.77,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 3,
+ "input_tokens": 92036,
+ "output_tokens": 14061,
+ "objects": [
+  "typewriter",
+  "keyboard",
+  "gears"
+ ]
+}
