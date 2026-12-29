@@ -1,0 +1,867 @@
+{
+ "fps": 30,
+ "duration": 53.68,
+ "total_frames": 1610,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "How did young Kunti summon",
+   "t0": 0.15,
+   "t1": 1.537,
+   "f0": 4,
+   "f1": 46,
+   "words": [
+    {
+     "w": "How",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "young",
+     "f": 16
+    },
+    {
+     "w": "Kunti",
+     "f": 25
+    },
+    {
+     "w": "summon",
+     "f": 35
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the blazing sun god just",
+   "t0": 1.537,
+   "t1": 2.798,
+   "f0": 46,
+   "f1": 84,
+   "words": [
+    {
+     "w": "the",
+     "f": 46
+    },
+    {
+     "w": "blazing",
+     "f": 52
+    },
+    {
+     "w": "sun",
+     "f": 65
+    },
+    {
+     "w": "god",
+     "f": 71
+    },
+    {
+     "w": "just",
+     "f": 76
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 0,
+   "text": "to test a secret boon?",
+   "t0": 2.798,
+   "t1": 3.87,
+   "f0": 84,
+   "f1": 116,
+   "words": [
+    {
+     "w": "to",
+     "f": 84
+    },
+    {
+     "w": "test",
+     "f": 88
+    },
+    {
+     "w": "a",
+     "f": 95
+    },
+    {
+     "w": "secret",
+     "f": 97
+    },
+    {
+     "w": "boon?",
+     "f": 109
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "Sage Durvasa gifts the young princess a potent mantra.",
+   "t0": 4.77,
+   "t1": 7.68,
+   "f0": 143,
+   "f1": 230,
+   "words": [
+    {
+     "w": "Sage",
+     "f": 143
+    },
+    {
+     "w": "Durvasa",
+     "f": 151
+    },
+    {
+     "w": "gifts",
+     "f": 164
+    },
+    {
+     "w": "the",
+     "f": 174
+    },
+    {
+     "w": "young",
+     "f": 180
+    },
+    {
+     "w": "princess",
+     "f": 190
+    },
+    {
+     "w": "a",
+     "f": 205
+    },
+    {
+     "w": "potent",
+     "f": 207
+    },
+    {
+     "w": "mantra.",
+     "f": 219
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "It allows her to summon any celestial god",
+   "t0": 8.13,
+   "t1": 10.433,
+   "f0": 244,
+   "f1": 313,
+   "words": [
+    {
+     "w": "It",
+     "f": 244
+    },
+    {
+     "w": "allows",
+     "f": 248
+    },
+    {
+     "w": "her",
+     "f": 260
+    },
+    {
+     "w": "to",
+     "f": 266
+    },
+    {
+     "w": "summon",
+     "f": 270
+    },
+    {
+     "w": "any",
+     "f": 283
+    },
+    {
+     "w": "celestial",
+     "f": 289
+    },
+    {
+     "w": "god",
+     "f": 307
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "and bear a divine child.",
+   "t0": 10.433,
+   "t1": 11.72,
+   "f0": 313,
+   "f1": 352,
+   "words": [
+    {
+     "w": "and",
+     "f": 313
+    },
+    {
+     "w": "bear",
+     "f": 319
+    },
+    {
+     "w": "a",
+     "f": 327
+    },
+    {
+     "w": "divine",
+     "f": 329
+    },
+    {
+     "w": "child.",
+     "f": 341
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "Doubt fills her youthful mind.",
+   "t0": 12.62,
+   "t1": 14.2,
+   "f0": 379,
+   "f1": 426,
+   "words": [
+    {
+     "w": "Doubt",
+     "f": 379
+    },
+    {
+     "w": "fills",
+     "f": 388
+    },
+    {
+     "w": "her",
+     "f": 398
+    },
+    {
+     "w": "youthful",
+     "f": 403
+    },
+    {
+     "w": "mind.",
+     "f": 418
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "She simply wants to know if",
+   "t0": 14.65,
+   "t1": 16.015,
+   "f0": 440,
+   "f1": 480,
+   "words": [
+    {
+     "w": "She",
+     "f": 440
+    },
+    {
+     "w": "simply",
+     "f": 445
+    },
+    {
+     "w": "wants",
+     "f": 456
+    },
+    {
+     "w": "to",
+     "f": 466
+    },
+    {
+     "w": "know",
+     "f": 469
+    },
+    {
+     "w": "if",
+     "f": 477
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "the holy words actually hold",
+   "t0": 16.015,
+   "t1": 17.505,
+   "f0": 480,
+   "f1": 525,
+   "words": [
+    {
+     "w": "the",
+     "f": 480
+    },
+    {
+     "w": "holy",
+     "f": 486
+    },
+    {
+     "w": "words",
+     "f": 493
+    },
+    {
+     "w": "actually",
+     "f": 503
+    },
+    {
+     "w": "hold",
+     "f": 518
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "any real power at all.",
+   "t0": 17.505,
+   "t1": 18.56,
+   "f0": 525,
+   "f1": 557,
+   "words": [
+    {
+     "w": "any",
+     "f": 525
+    },
+    {
+     "w": "real",
+     "f": 531
+    },
+    {
+     "w": "power",
+     "f": 538
+    },
+    {
+     "w": "at",
+     "f": 547
+    },
+    {
+     "w": "all.",
+     "f": 551
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "She stands alone by the river at dawn",
+   "t0": 19.46,
+   "t1": 21.26,
+   "f0": 584,
+   "f1": 638,
+   "words": [
+    {
+     "w": "She",
+     "f": 584
+    },
+    {
+     "w": "stands",
+     "f": 589
+    },
+    {
+     "w": "alone",
+     "f": 600
+    },
+    {
+     "w": "by",
+     "f": 609
+    },
+    {
+     "w": "the",
+     "f": 613
+    },
+    {
+     "w": "river",
+     "f": 618
+    },
+    {
+     "w": "at",
+     "f": 627
+    },
+    {
+     "w": "dawn",
+     "f": 631
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "and chants the secret mantra softly into",
+   "t0": 21.26,
+   "t1": 23.3,
+   "f0": 638,
+   "f1": 699,
+   "words": [
+    {
+     "w": "and",
+     "f": 638
+    },
+    {
+     "w": "chants",
+     "f": 643
+    },
+    {
+     "w": "the",
+     "f": 654
+    },
+    {
+     "w": "secret",
+     "f": 659
+    },
+    {
+     "w": "mantra",
+     "f": 670
+    },
+    {
+     "w": "softly",
+     "f": 681
+    },
+    {
+     "w": "into",
+     "f": 692
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 5,
+   "text": "the morning air.",
+   "t0": 23.3,
+   "t1": 24.08,
+   "f0": 699,
+   "f1": 722,
+   "words": [
+    {
+     "w": "the",
+     "f": 699
+    },
+    {
+     "w": "morning",
+     "f": 704
+    },
+    {
+     "w": "air.",
+     "f": 717
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "text": "The sky suddenly splits open with intense light.",
+   "t0": 24.98,
+   "t1": 27.48,
+   "f0": 749,
+   "f1": 824,
+   "words": [
+    {
+     "w": "The",
+     "f": 749
+    },
+    {
+     "w": "sky",
+     "f": 755
+    },
+    {
+     "w": "suddenly",
+     "f": 761
+    },
+    {
+     "w": "splits",
+     "f": 776
+    },
+    {
+     "w": "open",
+     "f": 787
+    },
+    {
+     "w": "with",
+     "f": 794
+    },
+    {
+     "w": "intense",
+     "f": 802
+    },
+    {
+     "w": "light.",
+     "f": 815
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 7,
+   "text": "Surya steps forward from his golden chariot,",
+   "t0": 27.93,
+   "t1": 30.26,
+   "f0": 838,
+   "f1": 908,
+   "words": [
+    {
+     "w": "Surya",
+     "f": 838
+    },
+    {
+     "w": "steps",
+     "f": 847
+    },
+    {
+     "w": "forward",
+     "f": 857
+    },
+    {
+     "w": "from",
+     "f": 870
+    },
+    {
+     "w": "his",
+     "f": 878
+    },
+    {
+     "w": "golden",
+     "f": 883
+    },
+    {
+     "w": "chariot,",
+     "f": 895
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 7,
+   "text": "asking who summoned him.",
+   "t0": 30.26,
+   "t1": 31.52,
+   "f0": 908,
+   "f1": 946,
+   "words": [
+    {
+     "w": "asking",
+     "f": 908
+    },
+    {
+     "w": "who",
+     "f": 919
+    },
+    {
+     "w": "summoned",
+     "f": 925
+    },
+    {
+     "w": "him.",
+     "f": 940
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 8,
+   "text": "Kunti freezes in absolute terror.",
+   "t0": 32.42,
+   "t1": 34.33,
+   "f0": 973,
+   "f1": 1030,
+   "words": [
+    {
+     "w": "Kunti",
+     "f": 973
+    },
+    {
+     "w": "freezes",
+     "f": 983
+    },
+    {
+     "w": "in",
+     "f": 997
+    },
+    {
+     "w": "absolute",
+     "f": 1001
+    },
+    {
+     "w": "terror.",
+     "f": 1018
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 9,
+   "text": "She admits it was only a careless test,",
+   "t0": 34.78,
+   "t1": 36.833,
+   "f0": 1043,
+   "f1": 1105,
+   "words": [
+    {
+     "w": "She",
+     "f": 1043
+    },
+    {
+     "w": "admits",
+     "f": 1049
+    },
+    {
+     "w": "it",
+     "f": 1061
+    },
+    {
+     "w": "was",
+     "f": 1065
+    },
+    {
+     "w": "only",
+     "f": 1071
+    },
+    {
+     "w": "a",
+     "f": 1079
+    },
+    {
+     "w": "careless",
+     "f": 1081
+    },
+    {
+     "w": "test,",
+     "f": 1097
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 9,
+   "text": "and begs him to return to the heavens.",
+   "t0": 36.833,
+   "t1": 38.82,
+   "f0": 1105,
+   "f1": 1165,
+   "words": [
+    {
+     "w": "and",
+     "f": 1105
+    },
+    {
+     "w": "begs",
+     "f": 1111
+    },
+    {
+     "w": "him",
+     "f": 1119
+    },
+    {
+     "w": "to",
+     "f": 1125
+    },
+    {
+     "w": "return",
+     "f": 1129
+    },
+    {
+     "w": "to",
+     "f": 1141
+    },
+    {
+     "w": "the",
+     "f": 1145
+    },
+    {
+     "w": "heavens.",
+     "f": 1151
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 10,
+   "text": "The solar god cannot leave without granting a son.",
+   "t0": 39.72,
+   "t1": 42.38,
+   "f0": 1192,
+   "f1": 1271,
+   "words": [
+    {
+     "w": "The",
+     "f": 1192
+    },
+    {
+     "w": "solar",
+     "f": 1197
+    },
+    {
+     "w": "god",
+     "f": 1207
+    },
+    {
+     "w": "cannot",
+     "f": 1213
+    },
+    {
+     "w": "leave",
+     "f": 1225
+    },
+    {
+     "w": "without",
+     "f": 1234
+    },
+    {
+     "w": "granting",
+     "f": 1248
+    },
+    {
+     "w": "a",
+     "f": 1264
+    },
+    {
+     "w": "son.",
+     "f": 1266
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 11,
+   "text": "He gives her",
+   "t0": 42.83,
+   "t1": 43.452,
+   "f0": 1285,
+   "f1": 1304,
+   "words": [
+    {
+     "w": "He",
+     "f": 1285
+    },
+    {
+     "w": "gives",
+     "f": 1289
+    },
+    {
+     "w": "her",
+     "f": 1298
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 11,
+   "text": "a radiant infant wearing natural golden armor,",
+   "t0": 43.452,
+   "t1": 45.877,
+   "f0": 1304,
+   "f1": 1376,
+   "words": [
+    {
+     "w": "a",
+     "f": 1304
+    },
+    {
+     "w": "radiant",
+     "f": 1305
+    },
+    {
+     "w": "infant",
+     "f": 1318
+    },
+    {
+     "w": "wearing",
+     "f": 1330
+    },
+    {
+     "w": "natural",
+     "f": 1343
+    },
+    {
+     "w": "golden",
+     "f": 1356
+    },
+    {
+     "w": "armor,",
+     "f": 1367
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 11,
+   "text": "whom she hides in a floating basket.",
+   "t0": 45.877,
+   "t1": 47.68,
+   "f0": 1376,
+   "f1": 1430,
+   "words": [
+    {
+     "w": "whom",
+     "f": 1376
+    },
+    {
+     "w": "she",
+     "f": 1384
+    },
+    {
+     "w": "hides",
+     "f": 1389
+    },
+    {
+     "w": "in",
+     "f": 1399
+    },
+    {
+     "w": "a",
+     "f": 1402
+    },
+    {
+     "w": "floating",
+     "f": 1404
+    },
+    {
+     "w": "basket.",
+     "f": 1419
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 12,
+   "text": "Subscribe for a new story every day.",
+   "t0": 48.58,
+   "t1": 50.68,
+   "f0": 1457,
+   "f1": 1520,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1457
+    },
+    {
+     "w": "for",
+     "f": 1477
+    },
+    {
+     "w": "a",
+     "f": 1483
+    },
+    {
+     "w": "new",
+     "f": 1486
+    },
+    {
+     "w": "story",
+     "f": 1492
+    },
+    {
+     "w": "every",
+     "f": 1503
+    },
+    {
+     "w": "day.",
+     "f": 1514
+    }
+   ]
+  }
+ ]
+}
