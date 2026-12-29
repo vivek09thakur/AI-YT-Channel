@@ -1,0 +1,237 @@
+{
+ "title": "Why Narasimha burst out of a stone pillar",
+ "hook": "Faith Split Stone",
+ "one_liner": "A pillar answered a child's faith",
+ "hashtags": [
+  "#narasimha",
+  "#prahlada",
+  "#hiranyakashipu",
+  "#vishnu",
+  "#bhagavatapurana",
+  "#hindumythology",
+  "#dashavatara",
+  "#devotion",
+  "#faith",
+  "#ancientindia",
+  "#mythology"
+ ],
+ "summary": "A demon king who cannot be killed by man or beast tries to break his son Prahlada's faith in Vishnu. When he strikes a palace pillar at dusk, Narasimha bursts out to protect the child.",
+ "cast": {
+  "Prahlada": "Warm brown skin, black hair in topknot, simple gold circlet, cream dhoti with saffron sash, bare chest, small prayer beads held in both hands, calm resolute expression",
+  "Hiranyakashipu": "Deep warm brown skin, long black hair and beard, tall gold crown with red jewel, plum and gold royal robe, heavy gold armlets, curved sword at waist",
+  "Narasimha": "Golden lion head with dark mane, muscular blue human torso and arms, tall gold crown, saffron and coral dhoti, gold armlets, sharp claws, fierce grave expression"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "God In Stone?",
+   "narration": "Why would a god hide inside a stone pillar? A demon king rules the earth. No weapon can kill him. No man. No beast.",
+   "tone": "wonder",
+   "bg": "Vast dark palace hall at night, towering carved stone pillars receding into deep plum shadow, single row of burning torches, cold moonlight through high arches, empty marble floor",
+   "cam": "push",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "king_wide",
+     "cast": [
+      "Hiranyakashipu"
+     ],
+     "prompt": "One full-body figure striding through shadow, chin raised, cold proud expression, one hand gripping sword hilt, plum robe sweeping behind him, looking toward distant pillars",
+     "w": 0.35,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "The Boy Who Prayed",
+   "narration": "His young son Prahlada prays only to Vishnu. The king rages... He throws the boy from cliffs. Fire cannot burn him. Poison cannot touch him.",
+   "tone": "tense",
+   "bg": "High cliff edge above a dark valley at dawn, broken stone platform, cold windblown dust, low orange sun on horizon, deep indigo shadow below, scattered ritual bowls",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": [
+    0.85,
+    0.35
+   ],
+   "layers": [
+    {
+     "id": "prahlada_cliff",
+     "cast": [
+      "Prahlada"
+     ],
+     "prompt": "One full-body young figure kneeling at cliff edge, hands pressed together in prayer, eyes closed, calm resolute expression, saffron sash lifting slightly in wind",
+     "w": 0.55,
+     "x": 0.45,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "king_behind",
+     "cast": [
+      "Hiranyakashipu"
+     ],
+     "prompt": "One full-body figure standing behind, leaning forward in fury, arm raised pointing down, fierce cold expression, gold crown and plum robe heavy in shadow",
+     "w": 0.4,
+     "x": 0.75,
+     "y": 0.65,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Is He In There?",
+   "narration": "At dusk, the king drags him into the hall. He points at one pillar. Is your god in there too? Prahlada nods, calm and unafraid.",
+   "tone": "tense",
+   "bg": "Palace hall at twilight, one massive central stone pillar lit by torchlight, cracked marble steps, long shadows across empty floor, burnt orange sky through open doorway",
+   "cam": "push",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "prahlada_close",
+     "cast": [
+      "Prahlada"
+     ],
+     "prompt": "One full-body young figure standing still, head lifted toward pillar, hands holding prayer beads at chest, calm unafraid expression, cream dhoti and saffron sash",
+     "w": 0.65,
+     "x": 0.35,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "king_pointing",
+     "cast": [
+      "Hiranyakashipu"
+     ],
+     "prompt": "One full-body figure lunging sideways, arm extended pointing fiercely, other hand on sword, beard and robe swinging, contemptuous grave expression toward the boy",
+     "w": 0.5,
+     "x": 0.72,
+     "y": 0.66,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "The Pillar Split",
+   "narration": "The king strikes the stone... It splits with thunder. Narasimha bursts out. Half man. Half lion. Neither day nor night can stop him now.",
+   "tone": "wonder",
+   "bg": "Shattered palace pillar in dark hall, broken stone slabs and dust in torchlight, deep cracks across marble floor, twilight glow through doorway, fallen torches smoking",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.45
+   ],
+   "layers": [
+    {
+     "id": "narasimha_burst",
+     "cast": [
+      "Narasimha"
+     ],
+     "prompt": "One full-body figure bursting forward with arms spread wide, claws extended, lion head turned in fierce grave roar, dark mane flying, saffron dhoti whipping around legs",
+     "w": 0.7,
+     "x": 0.5,
+     "y": 0.55,
+     "motion": "bob",
+     "from": [
+      0.5,
+      0.55
+     ],
+     "to": [
+      0.55,
+      0.68
+     ],
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "king_recoiling",
+     "cast": [
+      "Hiranyakashipu"
+     ],
+     "prompt": "One full-body figure recoiling backward, arms raised to shield face, sword lowered, shocked awed expression, plum robe tangled around legs as he stumbles",
+     "w": 0.38,
+     "x": 0.82,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Even Stone Answered",
+   "narration": "On the threshold, at twilight, the tyrant falls. Prahlada kneels, safe at last. When faith is true, even stone cannot hide God.",
+   "tone": "triumph",
+   "bg": "Palace threshold at twilight, broken pillar behind, wide stone steps, last burnt orange light on horizon, deep teal shadow in hall, quiet dust settling",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.4
+   ],
+   "layers": [
+    {
+     "id": "narasimha_guardian",
+     "cast": [
+      "Narasimha"
+     ],
+     "prompt": "One full-body figure standing guard on threshold, one clawed hand lowered protectively, lion head bowed slightly, fierce expression softening into grave calm, mane still",
+     "w": 0.55,
+     "x": 0.62,
+     "y": 0.64,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "prahlada_kneeling",
+     "cast": [
+      "Prahlada"
+     ],
+     "prompt": "One full-body young figure kneeling with forehead bowed, hands pressed together, weary relieved expression, prayer beads between fingers, saffron sash pooled on stone",
+     "w": 0.45,
+     "x": 0.32,
+     "y": 0.78,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Narasimha Burst Out of a Stone Pillar"
+}
