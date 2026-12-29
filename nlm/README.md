@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-29 | space | **Why Do Spacecraft Turn Into Fireballs on Re-entry?** | 1:16 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-spacecraft-turn-into-fireballs-on-re-83/reel.mp4) (7 MB) | [#83](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52442108995) |
 | 2026-12-29 | space | **Why Do Black Holes Look Like Rings of Fire?** | 1:11 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-black-holes-look-like-rings-of-fire-82/reel.mp4) (7 MB) | [#82](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52426252154) |
 | 2026-12-28 | physics | **Why Do Birds Not Get Electrocuted on Power Lines?** | 1:10 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-birds-do-not-get-electrified-on-powe-79/reel.mp4) (5 MB) | [#79](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52217936898) |
 | 2026-12-28 | ben10 | **Why Can Diamondhead Deflect Energy Beams?** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-diamondhead-can-deflect-energy-beams-78/reel.mp4) (5 MB) | [#78](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52203269851) |
