@@ -145,10 +145,11 @@ class FandomLane(unittest.TestCase):
         self.assertGreater(n['pokemon'], n['mcu'])
         self.assertGreater(n['mcu'], 60, 'the weakest franchise still comes round')
 
-    def test_workflow_schedule_uses_it(self):
+    def test_workflow_still_offers_it(self):
+        """The schedule runs the brainrot trial since 30 Dec 2026 (test_brainrot.py); fandom is one variable away."""
         text = (ROOT / '.github' / 'workflows' / 'generate-fact-video.yml').read_text(encoding='utf-8')
-        self.assertIn("GENRE: ${{ inputs.genre || 'fandom' }}", text)
-        self.assertIn('        default: fandom\n', text.replace('\r\n', '\n'), 'the trigger dispatches with defaults')
+        self.assertIn("vars.FACT_GENRE || 'brainrot'", text)
+        self.assertIn('options: [brainrot, fandom, pokemon, ben10, mcu, science, auto]', text)
 
 
 class Repeats(unittest.TestCase):

@@ -29,6 +29,10 @@ TRENDING = {
                   '#thanos', '#infinitystones', '#doctorstrange', '#marveltrivia', '#mcufacts', '#marvelcomics', '#superhero',
                   '#superheroes', '#movies', '#moviefacts', '#didyouknow', '#facts', '#explained', '#animation', '#explainer',
                   '#explore', '#viral', '#trending', '#fyp', '#funfacts'],
+    # the brainrot lane of the fact reel (pipeline/explainer/brainrot.py): what such a reel is, not names of other people's memes
+    'brainrot':  ['#brainrot', '#brainrotmemes', '#meme', '#memes', '#funny', '#funnyvideos', '#funnymemes', '#animation', '#3danimation',
+                  '#animationmeme', '#lowpoly', '#ps1', '#cartoon', '#comedy', '#silly', '#weirdcore', '#catchy', '#earworm', '#rhyme',
+                  '#beat', '#phonk', '#genz', '#genalpha', '#relatable', '#lol', '#explore', '#explorepage', '#viral', '#trending', '#fyp'],
     'folk':      ['#folktale', '#folktales', '#indianfolktales', '#mythology', '#indianmythology', '#hindumythology', '#hinduism',
                   '#sanatandharma', '#mahabharat', '#ramayana', '#krishna', '#mahadev', '#hindugods', '#bhakti', '#moralstories',
                   '#storytime', '#indianstories', '#folklore', '#panchatantra', '#bedtimestories', '#ancientindia', '#india',

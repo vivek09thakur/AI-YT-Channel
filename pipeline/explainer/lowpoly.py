@@ -39,7 +39,8 @@ CRF = 23
 
 # ----------------------------------------------------------------------------- plan -> reel
 
-def plan_prompt(script, topic):
+def plan_prompt(script, topic, note=''):
+    """(system, user) for the stage director. `note` is what a lane adds to the contract for this video (brainrot.stage_note)."""
     lines = []
     for s in script['scenes']:
         lines.append(f'{s["id"]} ({s.get("part", "content")}): "{s["narration"]}"')
@@ -47,6 +48,7 @@ def plan_prompt(script, topic):
             lines.append(f'    the script writer pictured: {s["visual_intent"]}')
     ids = ', '.join(s['id'] for s in script['scenes'])
     user = (f'Topic: {topic}\nTitle: {script.get("title", topic)}\n\nThe script, scene by scene (what the narrator says):\n' + '\n'.join(lines)
+            + (f'\n\n{note}' if note else '')
             + f'\n\nWrite the stage plan for these {len(script["scenes"])} scenes ({ids}). Return only the JSON object.')
     return CONTRACT.read_text(encoding='utf-8'), user
 
@@ -63,18 +65,34 @@ def spoken(script, timing):
     return out
 
 
+def captions_of(scenes):
+    """The captions of a reel: the spoken words in phrases of up to 18 letters (what fits at the large size). Where the
+    voice marks the end of a line (a word with "br": the lines of a rhyme, brainrot.make_voice) no phrase runs over it."""
+    chunks = [[]]
+    for w in (w for s in scenes for w in s['words']):
+        chunks[-1].append(w)
+        if w.get('br'):
+            chunks.append([])
+    out = [p for c in chunks if c for p in speech.phrases(c, max_chars=18)]
+    if len([c for c in chunks if c]) > 1:
+        for p, nxt in zip(out, out[1:]):                   # as speech.phrases does within a chunk: on screen until the next one, or a moment
+            last = p['words'][-1]['e']
+            p['e'] = nxt['s'] if nxt['s'] - last <= 0.6 else last + 0.25
+    return out
+
+
 def make_reel(plan, script, timing):
     timing = {**timing, 'scenes': spoken(script, timing)}
     reel, notes = lowpoly_plan.normalise(plan, script, timing)
-    reel['captions'] = speech.phrases([w for s in timing['scenes'] for w in s['words']], max_chars=18)   # 18 letters fit at the large size
+    reel['captions'] = captions_of(timing['scenes'])
     return reel, notes
 
 
-def write_plan(script, timing, topic, ask, tries=2):
+def write_plan(script, timing, topic, ask, tries=2, note=''):
     """(plan, reel, notes). ask(system, user) -> the writer's JSON object. A plan that lost too much is sent back once
     with what was wrong (one prompt more is cheaper than the ten of a flat video); the plan that lost least is played,
     unless even that one is not worth it (RuntimeError)."""
-    system, user = plan_prompt(script, topic)
+    system, user = plan_prompt(script, topic, note)
     best, err = None, None
     for k in range(tries):
         u = user if not err else user + f'\n\nYour previous plan was rejected: {err}. Return the corrected JSON object only.'
