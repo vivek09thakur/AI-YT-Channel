@@ -1,0 +1,514 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 30.62,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Have you ever wondered how many hearts an ocean creature might need to survive?",
+   "t0": 0.12,
+   "t1": 3.73,
+   "para": true,
+   "words": [
+    [
+     "have",
+     0.12,
+     0.22
+    ],
+    [
+     "you",
+     0.23,
+     0.36
+    ],
+    [
+     "ever",
+     0.37,
+     0.61
+    ],
+    [
+     "wondered",
+     0.63,
+     0.93
+    ],
+    [
+     "how",
+     0.94,
+     1.1
+    ],
+    [
+     "many",
+     1.12,
+     1.32
+    ],
+    [
+     "hearts",
+     1.34,
+     1.64
+    ],
+    [
+     "an",
+     1.65,
+     1.78
+    ],
+    [
+     "ocean",
+     1.79,
+     2.12
+    ],
+    [
+     "creature",
+     2.13,
+     2.52
+    ],
+    [
+     "might",
+     2.54,
+     2.76
+    ],
+    [
+     "need",
+     2.77,
+     2.92
+    ],
+    [
+     "to",
+     2.93,
+     3.0
+    ],
+    [
+     "survive",
+     3.02,
+     3.64
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Do you know which animal pumps blue blood with three separate hearts?",
+   "t0": 4.18,
+   "t1": 7.53,
+   "para": true,
+   "words": [
+    [
+     "do",
+     4.18,
+     4.25
+    ],
+    [
+     "you",
+     4.26,
+     4.38
+    ],
+    [
+     "know",
+     4.4,
+     4.59
+    ],
+    [
+     "which",
+     4.6,
+     4.8
+    ],
+    [
+     "animal",
+     4.81,
+     5.16
+    ],
+    [
+     "pumps",
+     5.17,
+     5.5
+    ],
+    [
+     "blue",
+     5.51,
+     5.79
+    ],
+    [
+     "blood",
+     5.8,
+     6.12
+    ],
+    [
+     "with",
+     6.14,
+     6.27
+    ],
+    [
+     "three",
+     6.28,
+     6.54
+    ],
+    [
+     "separate",
+     6.55,
+     6.91
+    ],
+    [
+     "hearts",
+     6.92,
+     7.45
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "It is the octopus!",
+   "t0": 7.98,
+   "t1": 9.31,
+   "para": true,
+   "words": [
+    [
+     "it",
+     7.98,
+     8.09
+    ],
+    [
+     "is",
+     8.11,
+     8.25
+    ],
+    [
+     "the",
+     8.27,
+     8.4
+    ],
+    [
+     "octopus",
+     8.41,
+     9.25
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Two of its hearts work exclusively to move blood through the gills.",
+   "t0": 9.76,
+   "t1": 13.36,
+   "para": true,
+   "words": [
+    [
+     "two",
+     9.76,
+     10.02
+    ],
+    [
+     "of",
+     10.04,
+     10.15
+    ],
+    [
+     "its",
+     10.16,
+     10.27
+    ],
+    [
+     "hearts",
+     10.28,
+     10.61
+    ],
+    [
+     "work",
+     10.62,
+     10.88
+    ],
+    [
+     "exclusively",
+     10.89,
+     11.63
+    ],
+    [
+     "to",
+     11.64,
+     11.74
+    ],
+    [
+     "move",
+     11.75,
+     12.07
+    ],
+    [
+     "blood",
+     12.08,
+     12.39
+    ],
+    [
+     "through",
+     12.4,
+     12.6
+    ],
+    [
+     "the",
+     12.61,
+     12.71
+    ],
+    [
+     "gills",
+     12.72,
+     13.27
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "The third heart pumps blood to the rest of the body.",
+   "t0": 13.81,
+   "t1": 16.38,
+   "para": true,
+   "words": [
+    [
+     "the",
+     13.81,
+     13.91
+    ],
+    [
+     "third",
+     13.92,
+     14.21
+    ],
+    [
+     "heart",
+     14.23,
+     14.52
+    ],
+    [
+     "pumps",
+     14.53,
+     14.86
+    ],
+    [
+     "blood",
+     14.88,
+     15.19
+    ],
+    [
+     "to",
+     15.21,
+     15.29
+    ],
+    [
+     "the",
+     15.3,
+     15.42
+    ],
+    [
+     "rest",
+     15.43,
+     15.72
+    ],
+    [
+     "of",
+     15.73,
+     15.78
+    ],
+    [
+     "the",
+     15.8,
+     15.87
+    ],
+    [
+     "body",
+     15.88,
+     16.33
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Interestingly, when the octopus swims, the main heart actually stops beating.",
+   "t0": 16.83,
+   "t1": 21.2,
+   "para": true,
+   "words": [
+    [
+     "interestingly",
+     16.83,
+     17.54
+    ],
+    [
+     "when",
+     17.7,
+     17.82
+    ],
+    [
+     "the",
+     17.83,
+     17.93
+    ],
+    [
+     "octopus",
+     17.94,
+     18.47
+    ],
+    [
+     "swims",
+     18.48,
+     19.01
+    ],
+    [
+     "the",
+     19.17,
+     19.28
+    ],
+    [
+     "main",
+     19.29,
+     19.55
+    ],
+    [
+     "heart",
+     19.56,
+     19.84
+    ],
+    [
+     "actually",
+     19.85,
+     20.26
+    ],
+    [
+     "stops",
+     20.27,
+     20.69
+    ],
+    [
+     "beating",
+     20.7,
+     21.14
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "That is why they prefer crawling along the ocean floor instead.",
+   "t0": 21.65,
+   "t1": 24.93,
+   "para": true,
+   "words": [
+    [
+     "that",
+     21.65,
+     21.86
+    ],
+    [
+     "is",
+     21.87,
+     21.98
+    ],
+    [
+     "why",
+     22.0,
+     22.23
+    ],
+    [
+     "they",
+     22.24,
+     22.36
+    ],
+    [
+     "prefer",
+     22.38,
+     22.74
+    ],
+    [
+     "crawling",
+     22.76,
+     23.15
+    ],
+    [
+     "along",
+     23.16,
+     23.44
+    ],
+    [
+     "the",
+     23.45,
+     23.56
+    ],
+    [
+     "ocean",
+     23.58,
+     23.93
+    ],
+    [
+     "floor",
+     23.94,
+     24.26
+    ],
+    [
+     "instead",
+     24.27,
+     24.85
+    ]
+   ]
+  },
+  {
+   "i": 7,
+   "text": "If you like knowing facts like this, subscribe and follow for more.",
+   "t0": 25.38,
+   "t1": 29.12,
+   "para": true,
+   "words": [
+    [
+     "if",
+     25.38,
+     25.51
+    ],
+    [
+     "you",
+     25.52,
+     25.65
+    ],
+    [
+     "like",
+     25.67,
+     25.87
+    ],
+    [
+     "knowing",
+     25.89,
+     26.19
+    ],
+    [
+     "facts",
+     26.2,
+     26.61
+    ],
+    [
+     "like",
+     26.62,
+     26.81
+    ],
+    [
+     "this",
+     26.82,
+     27.15
+    ],
+    [
+     "subscribe",
+     27.37,
+     27.98
+    ],
+    [
+     "and",
+     27.99,
+     28.1
+    ],
+    [
+     "follow",
+     28.12,
+     28.5
+    ],
+    [
+     "for",
+     28.51,
+     28.64
+    ],
+    [
+     "more",
+     28.66,
+     29.07
+    ]
+   ]
+  }
+ ]
+}
