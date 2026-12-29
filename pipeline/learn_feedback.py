@@ -41,7 +41,11 @@ INDEXES = {'videos.json': 'folk-art story', 'mythology.json': 'Meta-AI mythology
            'explainer.json': 'Meta-AI explainer', 'facts.json': 'Meta-AI explainer', 'stickman.json': 'stickman fact'}
 # what the channel of a group is about, for the Meta AI prompt; a group not listed here is described from its own
 # genres and pipelines (channel_kind)
-CHANNEL_KIND = {'story': 'Indian mythology and folk-tale Shorts', 'nlm': 'pop-culture and science explainer Shorts',
+CHANNEL_KIND = {'story': 'Indian mythology and folk-tale Shorts',
+                # every short a fandom one since 30 Dec 2026 (generate-notebooklm-short.yml, genre fandom); the science
+                # shorts in the numbers are from before, so the analyst is told not to propose more of them
+                'nlm': 'fandom explainer Shorts: "why / how" questions about Pokemon, Ben 10 and the Marvel Cinematic Universe '
+                       '(it made science explainers until 29 Dec 2026 and makes none any more, so every new subject is a fandom one)',
                 'stickman': 'stick-figure "did you know" fact Shorts',
                 'mythology': 'Hindu mythology Shorts told with painted, animated scenes'}
 # the --group the generation workflows upload with; read from .github/workflows when the checkout is there (workflow_groups)

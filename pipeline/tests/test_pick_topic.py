@@ -1,5 +1,6 @@
-"""pipeline/notebooklm/pick_topic.py and pipeline/explainer/make_video.py: the fact channel's lane rule (pop culture at
-most one short in four), the Title Case rule for topics / titles, and no question asked twice on the channel.
+"""pipeline/notebooklm/pick_topic.py and pipeline/explainer/make_video.py: the fact channel's lanes (fandom = a franchise
+every time, what both workflows use; auto = pop culture at most one short in four), the Title Case rule for topics /
+titles, and no question asked twice on the channel.
 
     .venv\\Scripts\\python -m unittest pipeline.tests.test_pick_topic -v     (from the repository root)
 """
@@ -40,6 +41,82 @@ class Lane(unittest.TestCase):
             history.insert(0, {'genre': g})
         pop = sum(e['genre'] in pt.POP for e in history)
         self.assertEqual(pop, 100)
+
+
+class ChannelFandomLane(unittest.TestCase):
+    """pipeline/notebooklm/pick_topic.py --genre fandom: the fact channel's lane since 30 Dec 2026, every short a franchise one."""
+
+    def test_always_a_franchise_never_the_last_one(self):
+        rnd, history = random.Random(5), used('space', 'space', 'physics', 'ben10')
+        for _ in range(200):
+            g = pt.next_fandom(history, rnd)
+            self.assertIn(g, pt.POP)
+            self.assertNotEqual(g, next((e['genre'] for e in history if e['genre'] in pt.POP), None))
+            history.insert(0, {'genre': g})
+
+    def test_pokemon_leads_and_every_franchise_comes_round(self):
+        rnd, history = random.Random(13), []
+        for _ in range(600):
+            history.insert(0, {'genre': pt.next_fandom(history, rnd)})
+        n = {g: sum(e['genre'] == g for e in history) for g in pt.POP}
+        self.assertGreater(n['pokemon'], n['ben10'])
+        self.assertGreater(n['pokemon'], n['mcu'])
+        self.assertGreater(min(n.values()), 150, n)
+
+    def run_main(self, genre, index):
+        """main() without an LLM key: the lane it prints and the genre of the topic it takes from topics.json."""
+        import contextlib, io, json, os, tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'nlm.json').write_text(json.dumps(index), encoding='utf-8')
+            argv = ['pick_topic.py', '--topics', str(ROOT / 'pipeline' / 'notebooklm' / 'topics.json'), '--genre', genre,
+                    '--used', str(Path(d) / 'nlm.json')]
+            out = io.StringIO()
+            with mock.patch.object(sys, 'argv', argv), mock.patch.dict(os.environ, {}, clear=True), \
+                    contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                pt.main()
+        return dict(line.split(': ', 1) for line in out.getvalue().splitlines() if ': ' in line)
+
+    def test_main_picks_a_franchise_for_every_short(self):
+        index = used('space', 'physics', 'ben10')
+        for _ in range(12):
+            last = next(e['genre'] for e in index if e['genre'] in pt.POP)
+            got = self.run_main('fandom', index)
+            self.assertIn(got['genre'], pt.POP)
+            self.assertNotEqual(got['genre'], last, 'never the franchise that went out last')
+            self.assertTrue(got['lane'].startswith(got['genre'] + ' (fandom'), got['lane'])
+            index.insert(0, {'genre': got['genre'], 'slug': pt.slugify(got['topic']), 'topic': got['topic']})
+        self.assertEqual(len({e['slug'] for e in index}), len(index), 'no topic twice')
+
+    def test_auto_is_still_the_old_rule(self):
+        self.assertIn(self.run_main('auto', used('space', 'physics', 'ben10'))['genre'], pt.SCIENCE)
+
+    def test_list_fallback_skips_a_question_the_index_has_in_other_words(self):
+        topics = {'pokemon': ['Why Eevee has so many evolutions', 'Why Shedinja has only one HP']}
+        index = [{'genre': 'pokemon', 'slug': 'why-eevee-can-evolve-into-so-many-forms', 'topic': 'Why Eevee Can Evolve Into So Many Forms',
+                  'title': 'Why Does Eevee Have So Many Evolutions?'}]
+        for _ in range(10):
+            self.assertEqual(pt.pick_from_list(topics, index, 'pokemon')['topic'], 'Why Shedinja has only one HP')
+
+    def test_prompt_of_a_franchise_short_has_no_science_rules(self):
+        text = pt.POP_PROMPT.format(history='- x', feedback='', genre='pokemon', rule=pt.POP_RULES['pokemon'], common=pt.POP_COMMON)
+        self.assertIn('This one is a pokemon short', text)
+        self.assertIn('"genre": "pokemon"', text)
+        self.assertNotIn('physics', text)
+        for g in pt.POP:
+            self.assertIn(g, pt.POP_RULES)
+            self.assertIn(g, pt.FANDOM_WEIGHT)
+
+    def test_workflow_schedule_uses_it(self):
+        text = (ROOT / '.github' / 'workflows' / 'generate-notebooklm-short.yml').read_text(encoding='utf-8')
+        self.assertIn("GENRE: ${{ inputs.genre || 'fandom' }}", text)
+        self.assertIn('        default: fandom\n', text.replace('\r\n', '\n'), 'the trigger dispatches with defaults')
+
+    def test_fallback_list_has_topics_for_every_franchise(self):
+        import json
+        topics = json.loads((ROOT / 'pipeline' / 'notebooklm' / 'topics.json').read_text(encoding='utf-8'))
+        for g in pt.POP:
+            self.assertGreaterEqual(len(topics[g]), 25, g)
 
 
 class FandomLane(unittest.TestCase):

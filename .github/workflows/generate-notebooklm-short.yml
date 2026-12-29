@@ -1,9 +1,12 @@
 name: Generate - NotebookLM fact short
 
-# Fully automatic: an LLM looks at the shorts already on the videos branch (nlm.json) and picks a fresh topic, alternating
-# a science short (mostly physics / space / everyday science; technology and ai at most one in five: they got a fraction
-# of the views) with a pop-culture one (Pokemon, Ben 10 or the MCU, rotating; falls back to a random unpublished topic
-# from pipeline/notebooklm/topics.json when no LLM key is set), lets NotebookLM research
+# Fully automatic: an LLM looks at the shorts already on the videos branch (nlm.json) and picks a fresh topic, a fandom
+# one every time since 30 Dec 2026: a "why / how" question about Pokemon, Ben 10 or the MCU (by weight, never the
+# franchise that went out last; pipeline/notebooklm/pick_topic.py FANDOM_WEIGHT). The channel is a fandom channel since
+# then: up to 28 Dec its nine fandom shorts had a median of 134 views on YouTube against about 40 for the science ones.
+# Until then it was a science short (mostly physics / space / everyday science) with a fandom one at most one in four;
+# genre = auto still does that for a run by hand. Falls back to a random unpublished topic of the franchise from
+# pipeline/notebooklm/topics.json when no LLM key is set. Then it lets NotebookLM research
 # it on the web, generates a Video Overview and publishes it to the videos branch under nlm/. Default format: NotebookLM's
 # own vertical "short" (~60 s, 9:16, fixed look, uploaded as it is). The 16:9 formats (brief / explainer / cinematic)
 # are still available by hand: a brief in a hand-drawn stick-figure style is laid into a 9:16 whiteboard canvas with
@@ -39,11 +42,11 @@ on:
   workflow_dispatch:
     inputs:
       genre:
-        description: 'Topic pool for the pick (auto = alternate a science short with a pop-culture one: pokemon / ben10 / mcu in rotation)'
+        description: 'Topic pool for the pick: fandom = Pokemon / Ben 10 / MCU every time (what the schedule uses); pokemon / ben10 / mcu = that franchise; auto = a science short, a franchise at most one in four; the rest = that science genre'
         required: true
         type: choice
-        default: auto
-        options: [auto, science, technology, ai, space, physics, pokemon, ben10, mcu]
+        default: fandom
+        options: [fandom, pokemon, ben10, mcu, auto, science, technology, ai, space, physics]
       topic:
         description: 'Exact topic to use instead of letting the LLM pick one (optional)'
         required: false
@@ -115,7 +118,7 @@ permissions:
 env:
   DAILY_TARGET: '2'   # scheduled videos per day (guard job)
   DUE_UTC: '01:30 03:30'   # configured due times of the 1st and 2nd short (7:00 am and 9:00 am IST); the slot tuning in notes/slots.json may move one (guard job, --slots)
-  GENRE: ${{ inputs.genre || 'auto' }}
+  GENRE: ${{ inputs.genre || 'fandom' }}   # the channel's lane: a franchise short every time (pick_topic.py FANDOM_WEIGHT)
   TOPIC_OVERRIDE: ${{ inputs.topic || '' }}
   # LLM that picks the topic: auto = first working key, free tiers first (gemini, mistral, cerebras, ...); with no key
   # at all the pick falls back to a random unpublished topic from topics.json. Set a provider name to force one.
