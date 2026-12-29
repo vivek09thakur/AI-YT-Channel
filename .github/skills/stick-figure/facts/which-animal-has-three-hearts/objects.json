@@ -1,0 +1,11 @@
+[
+ {
+  "name": "octopus",
+  "draw": "a cute cartoon octopus with a large rounded head, big expressive black eyes, blue skin, and eight flexible curling tentacles with suction cups underneath",
+  "answer": true
+ },
+ {
+  "name": "heart-icon",
+  "draw": "a bright red cartoon heart shape with smooth rounded lobes and a pointy bottom, outlined in dark lines with a small white highlight reflection"
+ }
+]

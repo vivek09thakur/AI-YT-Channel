@@ -1,0 +1,21 @@
+{
+ "title": "Which animal has three hearts?",
+ "description": "The octopus has three hearts and blue blood, and its main heart stops beating when it swims!",
+ "question": "Which animal has three hearts?",
+ "fact": "It is the octopus!",
+ "category": "Animals",
+ "topic": "Which animal has three hearts?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 30.62,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 3,
+ "input_tokens": 90244,
+ "output_tokens": 11167,
+ "objects": [
+  "octopus",
+  "heart-icon"
+ ]
+}
