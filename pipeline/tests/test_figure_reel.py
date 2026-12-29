@@ -224,7 +224,7 @@ class SoundCues(unittest.TestCase):
 class BothEnginesAreWired(unittest.TestCase):
     def test_every_engine_step_of_the_workflow_belongs_to_one_engine(self):
         wf = (ROOT / '.github' / 'workflows' / 'generate-stickman-reel.yml').read_text(encoding='utf-8')
-        self.assertIn("ENGINE: ${{ inputs.engine || vars.STICKMAN_ENGINE || 'stick-figure' }}", wf)
+        self.assertIn("ENGINE: ${{ (github.event_name == 'schedule' || inputs.auto) && (vars.STICKMAN_ENGINE || 'stick-figure') || inputs.engine || 'stick-figure' }}", wf)
         for step in ('Prepare project assets (fonts, sfx, voice, rms)', 'Place fact files', 'Render with Remotion (headless Chrome)'):
             self.assertIn(f"- name: {step}\n        if: env.ENGINE == 'classic'\n", wf.replace('\r\n', '\n'))
         self.assertIn("- name: Render with the stick-figure engine (headless Chrome workers)\n        if: env.ENGINE != 'classic'\n", wf.replace('\r\n', '\n'))
