@@ -1,5 +1,22 @@
 [
  {
+  "dir": "stickman/why-are-keyboards-arranged-in-qwerty-70",
+  "slug": "why-are-keyboards-arranged-in-qwerty",
+  "run": "70",
+  "run_url": "https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52434216924",
+  "title": "Why is your keyboard arranged in QWERTY?",
+  "topic": "Why are keyboards arranged in QWERTY?",
+  "question": "Why are keyboards arranged in QWERTY?",
+  "intro": "Would you believe your computer keyboard was designed to make typing slower?",
+  "fact": "It is because of old typewriters!",
+  "category": "Technology",
+  "duration": 28.77,
+  "voice": "en-US-ChristopherNeural",
+  "page_name": "",
+  "date": "2026-12-29",
+  "reel_bytes": 4274499
+ },
+ {
   "dir": "stickman/did-you-know-about-the-shortest-war-in-h-67",
   "slug": "did-you-know-about-the-shortest-war-in-h",
   "run": "67",

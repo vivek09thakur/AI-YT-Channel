@@ -4,6 +4,7 @@ Newest first. 9:16, 1080x1920, 30 fps. Open `stickman/index.html` for the overvi
 
 | Date | Title | Fact | Length | Reel | Run |
 |---|---|---|---|---|---|
+| 2026-12-29 | **Why is your keyboard arranged in QWERTY?** | It is because of old typewriters! | 0:28 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/stickman/why-are-keyboards-arranged-in-qwerty-70/reel.mp4) (4 MB) | [#70](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52434216924) |
 | 2026-12-28 | **Shortest War in History** | The Anglo-Zanzibar War lasted only thirty-eight minutes. | 0:29 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/stickman/did-you-know-about-the-shortest-war-in-h-67/reel.mp4) (5 MB) | [#67](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52225228602) |
 | 2026-12-28 | **Which planet rolls on its side?** | It is Uranus! | 0:32 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/stickman/can-you-guess-which-planet-rolls-on-its--66/reel.mp4) (4 MB) | [#66](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52210571369) |
 | 2026-12-27 | **Which ocean has an underwater waterfall?** | The Denmark Strait cataract in the Atlantic Ocean drops 10,000 feet beneath the surface, making it the biggest underwater waterfall on Earth. | 0:29 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/stickman/which-ocean-has-an-underwater-waterfall-62/reel.mp4) (5 MB) | [#62](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52057531091) |

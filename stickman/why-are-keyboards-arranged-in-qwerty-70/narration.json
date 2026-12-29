@@ -1,0 +1,460 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 28.77,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Would you believe your computer keyboard was designed to make typing slower?",
+   "t0": 0.12,
+   "t1": 3.56,
+   "para": true,
+   "words": [
+    [
+     "would",
+     0.12,
+     0.24
+    ],
+    [
+     "you",
+     0.25,
+     0.35
+    ],
+    [
+     "believe",
+     0.36,
+     0.67
+    ],
+    [
+     "your",
+     0.68,
+     0.78
+    ],
+    [
+     "computer",
+     0.79,
+     1.22
+    ],
+    [
+     "keyboard",
+     1.23,
+     1.7
+    ],
+    [
+     "was",
+     1.71,
+     1.85
+    ],
+    [
+     "designed",
+     1.86,
+     2.28
+    ],
+    [
+     "to",
+     2.29,
+     2.36
+    ],
+    [
+     "make",
+     2.37,
+     2.59
+    ],
+    [
+     "typing",
+     2.61,
+     2.99
+    ],
+    [
+     "slower",
+     3.0,
+     3.5
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Do you know why the letters are scrambled in that specific order?",
+   "t0": 4.01,
+   "t1": 6.93,
+   "para": true,
+   "words": [
+    [
+     "do",
+     4.01,
+     4.07
+    ],
+    [
+     "you",
+     4.08,
+     4.21
+    ],
+    [
+     "know",
+     4.22,
+     4.42
+    ],
+    [
+     "why",
+     4.43,
+     4.62
+    ],
+    [
+     "the",
+     4.64,
+     4.76
+    ],
+    [
+     "letters",
+     4.77,
+     5.1
+    ],
+    [
+     "are",
+     5.11,
+     5.21
+    ],
+    [
+     "scrambled",
+     5.22,
+     5.71
+    ],
+    [
+     "in",
+     5.73,
+     5.79
+    ],
+    [
+     "that",
+     5.8,
+     5.96
+    ],
+    [
+     "specific",
+     5.97,
+     6.5
+    ],
+    [
+     "order",
+     6.51,
+     6.87
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "It is because of old typewriters!",
+   "t0": 7.38,
+   "t1": 9.32,
+   "para": true,
+   "words": [
+    [
+     "it",
+     7.38,
+     7.5
+    ],
+    [
+     "is",
+     7.52,
+     7.66
+    ],
+    [
+     "because",
+     7.68,
+     8.02
+    ],
+    [
+     "of",
+     8.03,
+     8.13
+    ],
+    [
+     "old",
+     8.14,
+     8.36
+    ],
+    [
+     "typewriters",
+     8.37,
+     9.23
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Early machines jammed easily when people typed too fast in alphabetical order.",
+   "t0": 9.77,
+   "t1": 14.2,
+   "para": true,
+   "words": [
+    [
+     "early",
+     9.77,
+     10.05
+    ],
+    [
+     "machines",
+     10.06,
+     10.6
+    ],
+    [
+     "jammed",
+     10.61,
+     10.97
+    ],
+    [
+     "easily",
+     10.98,
+     11.43
+    ],
+    [
+     "when",
+     11.45,
+     11.6
+    ],
+    [
+     "people",
+     11.62,
+     11.92
+    ],
+    [
+     "typed",
+     11.94,
+     12.3
+    ],
+    [
+     "too",
+     12.32,
+     12.54
+    ],
+    [
+     "fast",
+     12.55,
+     12.95
+    ],
+    [
+     "in",
+     12.97,
+     13.06
+    ],
+    [
+     "alphabetical",
+     13.08,
+     13.74
+    ],
+    [
+     "order",
+     13.75,
+     14.15
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "The inventors spread out common letter pairs to force typists to slow down.",
+   "t0": 14.65,
+   "t1": 18.67,
+   "para": true,
+   "words": [
+    [
+     "the",
+     14.65,
+     14.71
+    ],
+    [
+     "inventors",
+     14.72,
+     15.22
+    ],
+    [
+     "spread",
+     15.24,
+     15.53
+    ],
+    [
+     "out",
+     15.54,
+     15.75
+    ],
+    [
+     "common",
+     15.76,
+     16.13
+    ],
+    [
+     "letter",
+     16.14,
+     16.36
+    ],
+    [
+     "pairs",
+     16.38,
+     16.74
+    ],
+    [
+     "to",
+     16.76,
+     16.85
+    ],
+    [
+     "force",
+     16.87,
+     17.18
+    ],
+    [
+     "typists",
+     17.2,
+     17.75
+    ],
+    [
+     "to",
+     17.76,
+     17.86
+    ],
+    [
+     "slow",
+     17.87,
+     18.17
+    ],
+    [
+     "down",
+     18.18,
+     18.61
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "This awkward layout stuck around even after mechanical jams became history.",
+   "t0": 19.12,
+   "t1": 23.08,
+   "para": true,
+   "words": [
+    [
+     "this",
+     19.12,
+     19.3
+    ],
+    [
+     "awkward",
+     19.31,
+     19.72
+    ],
+    [
+     "layout",
+     19.73,
+     20.07
+    ],
+    [
+     "stuck",
+     20.09,
+     20.38
+    ],
+    [
+     "around",
+     20.39,
+     20.72
+    ],
+    [
+     "even",
+     20.74,
+     20.94
+    ],
+    [
+     "after",
+     20.96,
+     21.19
+    ],
+    [
+     "mechanical",
+     21.2,
+     21.74
+    ],
+    [
+     "jams",
+     21.75,
+     22.17
+    ],
+    [
+     "became",
+     22.18,
+     22.51
+    ],
+    [
+     "history",
+     22.52,
+     23.04
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "If you like knowing facts like this, subscribe and follow for more.",
+   "t0": 23.53,
+   "t1": 27.27,
+   "para": true,
+   "words": [
+    [
+     "if",
+     23.53,
+     23.65
+    ],
+    [
+     "you",
+     23.66,
+     23.8
+    ],
+    [
+     "like",
+     23.81,
+     24.02
+    ],
+    [
+     "knowing",
+     24.03,
+     24.34
+    ],
+    [
+     "facts",
+     24.35,
+     24.75
+    ],
+    [
+     "like",
+     24.76,
+     24.95
+    ],
+    [
+     "this",
+     24.96,
+     25.29
+    ],
+    [
+     "subscribe",
+     25.51,
+     26.12
+    ],
+    [
+     "and",
+     26.14,
+     26.25
+    ],
+    [
+     "follow",
+     26.26,
+     26.64
+    ],
+    [
+     "for",
+     26.65,
+     26.79
+    ],
+    [
+     "more",
+     26.8,
+     27.22
+    ]
+   ]
+  }
+ ]
+}
