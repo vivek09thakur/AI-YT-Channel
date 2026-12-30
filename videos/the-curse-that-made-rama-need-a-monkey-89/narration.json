@@ -1,0 +1,906 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 61.03,
+ "lines": [
+  {
+   "i": 0,
+   "text": "How did a sage curse Vishnu to lose his wife?",
+   "t0": 0.15,
+   "t1": 2.55,
+   "para": true,
+   "words": [
+    [
+     "how",
+     0.15,
+     0.29
+    ],
+    [
+     "did",
+     0.3,
+     0.41
+    ],
+    [
+     "a",
+     0.42,
+     0.48
+    ],
+    [
+     "sage",
+     0.49,
+     0.84
+    ],
+    [
+     "curse",
+     0.85,
+     1.16
+    ],
+    [
+     "vishnu",
+     1.17,
+     1.57
+    ],
+    [
+     "to",
+     1.58,
+     1.68
+    ],
+    [
+     "lose",
+     1.7,
+     1.93
+    ],
+    [
+     "his",
+     1.95,
+     2.06
+    ],
+    [
+     "wife",
+     2.07,
+     2.49
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Narada boasts that desire never touches him.",
+   "t0": 3.0,
+   "t1": 5.39,
+   "para": false,
+   "words": [
+    [
+     "narada",
+     3.0,
+     3.42
+    ],
+    [
+     "boasts",
+     3.43,
+     3.84
+    ],
+    [
+     "that",
+     3.85,
+     3.98
+    ],
+    [
+     "desire",
+     3.99,
+     4.43
+    ],
+    [
+     "never",
+     4.44,
+     4.69
+    ],
+    [
+     "touches",
+     4.71,
+     5.06
+    ],
+    [
+     "him",
+     5.07,
+     5.32
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Vishnu weaves an illusion and arranges a swayamvara for a radiant princess.",
+   "t0": 6.29,
+   "t1": 10.11,
+   "para": true,
+   "words": [
+    [
+     "vishnu",
+     6.29,
+     6.69
+    ],
+    [
+     "weaves",
+     6.7,
+     6.99
+    ],
+    [
+     "an",
+     7.0,
+     7.08
+    ],
+    [
+     "illusion",
+     7.09,
+     7.54
+    ],
+    [
+     "and",
+     7.55,
+     7.64
+    ],
+    [
+     "arranges",
+     7.66,
+     8.11
+    ],
+    [
+     "a",
+     8.12,
+     8.18
+    ],
+    [
+     "swayamvara",
+     8.19,
+     8.81
+    ],
+    [
+     "for",
+     8.83,
+     9.0
+    ],
+    [
+     "a",
+     9.01,
+     9.05
+    ],
+    [
+     "radiant",
+     9.06,
+     9.42
+    ],
+    [
+     "princess",
+     9.43,
+     10.04
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Narada asks Vishnu for Hari's own beautiful face.",
+   "t0": 10.56,
+   "t1": 13.55,
+   "para": false,
+   "words": [
+    [
+     "narada",
+     10.56,
+     11.04
+    ],
+    [
+     "asks",
+     11.05,
+     11.41
+    ],
+    [
+     "vishnu",
+     11.42,
+     11.83
+    ],
+    [
+     "for",
+     11.84,
+     12.0
+    ],
+    [
+     "hari's",
+     12.02,
+     12.36
+    ],
+    [
+     "own",
+     12.37,
+     12.56
+    ],
+    [
+     "beautiful",
+     12.57,
+     12.97
+    ],
+    [
+     "face",
+     12.98,
+     13.47
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Vishnu grants the request but gives him a monkey's mouth instead.",
+   "t0": 14.45,
+   "t1": 17.78,
+   "para": true,
+   "words": [
+    [
+     "vishnu",
+     14.45,
+     14.84
+    ],
+    [
+     "grants",
+     14.85,
+     15.22
+    ],
+    [
+     "the",
+     15.23,
+     15.31
+    ],
+    [
+     "request",
+     15.32,
+     15.87
+    ],
+    [
+     "but",
+     15.88,
+     16.0
+    ],
+    [
+     "gives",
+     16.01,
+     16.24
+    ],
+    [
+     "him",
+     16.25,
+     16.34
+    ],
+    [
+     "a",
+     16.35,
+     16.4
+    ],
+    [
+     "monkey's",
+     16.41,
+     16.82
+    ],
+    [
+     "mouth",
+     16.83,
+     17.16
+    ],
+    [
+     "instead",
+     17.17,
+     17.71
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "The princess garlands a human king, ignoring Narada completely.",
+   "t0": 18.23,
+   "t1": 21.65,
+   "para": false,
+   "words": [
+    [
+     "the",
+     18.23,
+     18.31
+    ],
+    [
+     "princess",
+     18.32,
+     18.75
+    ],
+    [
+     "garlands",
+     18.77,
+     19.14
+    ],
+    [
+     "a",
+     19.15,
+     19.2
+    ],
+    [
+     "human",
+     19.21,
+     19.56
+    ],
+    [
+     "king",
+     19.57,
+     19.9
+    ],
+    [
+     "ignoring",
+     20.14,
+     20.6
+    ],
+    [
+     "narada",
+     20.61,
+     20.97
+    ],
+    [
+     "completely",
+     20.98,
+     21.61
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Narada sees his reflection in water and flies into a rage.",
+   "t0": 22.55,
+   "t1": 25.81,
+   "para": true,
+   "words": [
+    [
+     "narada",
+     22.55,
+     22.97
+    ],
+    [
+     "sees",
+     22.98,
+     23.27
+    ],
+    [
+     "his",
+     23.28,
+     23.42
+    ],
+    [
+     "reflection",
+     23.43,
+     23.93
+    ],
+    [
+     "in",
+     23.94,
+     24.04
+    ],
+    [
+     "water",
+     24.05,
+     24.37
+    ],
+    [
+     "and",
+     24.38,
+     24.46
+    ],
+    [
+     "flies",
+     24.47,
+     24.88
+    ],
+    [
+     "into",
+     24.89,
+     25.13
+    ],
+    [
+     "a",
+     25.14,
+     25.2
+    ],
+    [
+     "rage",
+     25.21,
+     25.72
+    ]
+   ]
+  },
+  {
+   "i": 7,
+   "text": "He curses Vishnu: you will suffer separation from your wife.",
+   "t0": 26.26,
+   "t1": 29.53,
+   "para": false,
+   "words": [
+    [
+     "he",
+     26.26,
+     26.38
+    ],
+    [
+     "curses",
+     26.39,
+     26.79
+    ],
+    [
+     "vishnu",
+     26.8,
+     27.23
+    ],
+    [
+     "you",
+     27.54,
+     27.62
+    ],
+    [
+     "will",
+     27.63,
+     27.72
+    ],
+    [
+     "suffer",
+     27.73,
+     28.1
+    ],
+    [
+     "separation",
+     28.11,
+     28.73
+    ],
+    [
+     "from",
+     28.74,
+     28.88
+    ],
+    [
+     "your",
+     28.89,
+     29.03
+    ],
+    [
+     "wife",
+     29.04,
+     29.47
+    ]
+   ]
+  },
+  {
+   "i": 8,
+   "text": "You will beg a monkey's help to find her again.",
+   "t0": 29.98,
+   "t1": 32.15,
+   "para": false,
+   "words": [
+    [
+     "you",
+     29.98,
+     30.09
+    ],
+    [
+     "will",
+     30.1,
+     30.21
+    ],
+    [
+     "beg",
+     30.23,
+     30.44
+    ],
+    [
+     "a",
+     30.45,
+     30.49
+    ],
+    [
+     "monkey's",
+     30.5,
+     30.91
+    ],
+    [
+     "help",
+     30.92,
+     31.12
+    ],
+    [
+     "to",
+     31.13,
+     31.21
+    ],
+    [
+     "find",
+     31.23,
+     31.5
+    ],
+    [
+     "her",
+     31.51,
+     31.66
+    ],
+    [
+     "again",
+     31.67,
+     32.07
+    ]
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Ages later Rama stands alone in Dandaka forest, Sita vanished.",
+   "t0": 33.05,
+   "t1": 36.92,
+   "para": true,
+   "words": [
+    [
+     "ages",
+     33.05,
+     33.41
+    ],
+    [
+     "later",
+     33.42,
+     33.7
+    ],
+    [
+     "rama",
+     33.71,
+     34.02
+    ],
+    [
+     "stands",
+     34.03,
+     34.35
+    ],
+    [
+     "alone",
+     34.36,
+     34.73
+    ],
+    [
+     "in",
+     34.75,
+     34.85
+    ],
+    [
+     "dandaka",
+     34.86,
+     35.27
+    ],
+    [
+     "forest",
+     35.28,
+     35.77
+    ],
+    [
+     "sita",
+     35.97,
+     36.29
+    ],
+    [
+     "vanished",
+     36.3,
+     36.85
+    ]
+   ]
+  },
+  {
+   "i": 10,
+   "text": "The monkey army gathers at his feet, ready to serve.",
+   "t0": 37.37,
+   "t1": 40.25,
+   "para": false,
+   "words": [
+    [
+     "the",
+     37.37,
+     37.44
+    ],
+    [
+     "monkey",
+     37.45,
+     37.82
+    ],
+    [
+     "army",
+     37.83,
+     38.12
+    ],
+    [
+     "gathers",
+     38.14,
+     38.54
+    ],
+    [
+     "at",
+     38.56,
+     38.61
+    ],
+    [
+     "his",
+     38.62,
+     38.78
+    ],
+    [
+     "feet",
+     38.79,
+     39.08
+    ],
+    [
+     "ready",
+     39.34,
+     39.56
+    ],
+    [
+     "to",
+     39.57,
+     39.66
+    ],
+    [
+     "serve",
+     39.67,
+     40.15
+    ]
+   ]
+  },
+  {
+   "i": 11,
+   "text": "Rama weeps, calling Sita's name into the wind.",
+   "t0": 41.15,
+   "t1": 43.76,
+   "para": true,
+   "words": [
+    [
+     "rama",
+     41.15,
+     41.44
+    ],
+    [
+     "weeps",
+     41.46,
+     41.85
+    ],
+    [
+     "calling",
+     41.98,
+     42.32
+    ],
+    [
+     "sita's",
+     42.33,
+     42.71
+    ],
+    [
+     "name",
+     42.72,
+     42.97
+    ],
+    [
+     "into",
+     42.98,
+     43.16
+    ],
+    [
+     "the",
+     43.17,
+     43.27
+    ],
+    [
+     "wind",
+     43.29,
+     43.71
+    ]
+   ]
+  },
+  {
+   "i": 12,
+   "text": "Hanuman leaps across the ocean to Lanka's golden shore.",
+   "t0": 44.66,
+   "t1": 47.61,
+   "para": true,
+   "words": [
+    [
+     "hanuman",
+     44.66,
+     45.14
+    ],
+    [
+     "leaps",
+     45.15,
+     45.38
+    ],
+    [
+     "across",
+     45.39,
+     45.72
+    ],
+    [
+     "the",
+     45.73,
+     45.85
+    ],
+    [
+     "ocean",
+     45.86,
+     46.2
+    ],
+    [
+     "to",
+     46.21,
+     46.31
+    ],
+    [
+     "lanka's",
+     46.33,
+     46.78
+    ],
+    [
+     "golden",
+     46.79,
+     47.1
+    ],
+    [
+     "shore",
+     47.11,
+     47.58
+    ]
+   ]
+  },
+  {
+   "i": 13,
+   "text": "He carries a mountain of herbs to heal Lakshmana.",
+   "t0": 48.06,
+   "t1": 50.42,
+   "para": false,
+   "words": [
+    [
+     "he",
+     48.06,
+     48.17
+    ],
+    [
+     "carries",
+     48.19,
+     48.53
+    ],
+    [
+     "a",
+     48.54,
+     48.58
+    ],
+    [
+     "mountain",
+     48.59,
+     48.92
+    ],
+    [
+     "of",
+     48.94,
+     49.03
+    ],
+    [
+     "herbs",
+     49.04,
+     49.33
+    ],
+    [
+     "to",
+     49.34,
+     49.41
+    ],
+    [
+     "heal",
+     49.42,
+     49.7
+    ],
+    [
+     "lakshmana",
+     49.71,
+     50.31
+    ]
+   ]
+  },
+  {
+   "i": 14,
+   "text": "The ancient curse fulfills itself, spoken long before this moment.",
+   "t0": 51.32,
+   "t1": 55.02,
+   "para": true,
+   "words": [
+    [
+     "the",
+     51.32,
+     51.43
+    ],
+    [
+     "ancient",
+     51.44,
+     51.83
+    ],
+    [
+     "curse",
+     51.84,
+     52.13
+    ],
+    [
+     "fulfills",
+     52.14,
+     52.55
+    ],
+    [
+     "itself",
+     52.56,
+     53.04
+    ],
+    [
+     "spoken",
+     53.24,
+     53.68
+    ],
+    [
+     "long",
+     53.69,
+     53.96
+    ],
+    [
+     "before",
+     53.97,
+     54.3
+    ],
+    [
+     "this",
+     54.31,
+     54.48
+    ],
+    [
+     "moment",
+     54.49,
+     54.94
+    ]
+   ]
+  },
+  {
+   "i": 15,
+   "text": "Subscribe for a new story every day.",
+   "t0": 55.92,
+   "t1": 58.03,
+   "para": true,
+   "words": [
+    [
+     "subscribe",
+     55.92,
+     56.53
+    ],
+    [
+     "for",
+     56.54,
+     56.7
+    ],
+    [
+     "a",
+     56.71,
+     56.74
+    ],
+    [
+     "new",
+     56.76,
+     56.94
+    ],
+    [
+     "story",
+     56.95,
+     57.36
+    ],
+    [
+     "every",
+     57.37,
+     57.61
+    ],
+    [
+     "day",
+     57.62,
+     57.97
+    ]
+   ]
+  }
+ ]
+}
