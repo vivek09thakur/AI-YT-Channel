@@ -1,0 +1,22 @@
+{
+ "title": "Which bird can fly backwards?",
+ "description": "Hummingbirds are the only birds in the world capable of flying completely backwards and hovering like a helicopter.",
+ "question": "Did you know which bird can fly backwards?",
+ "fact": "It is the hummingbird! They beat their wings up to 80 times a second, allowing them to fly backwards and hover.",
+ "category": "nature",
+ "topic": "Did you know which bird can fly backwards?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 30.7,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 2,
+ "input_tokens": 57067,
+ "output_tokens": 7370,
+ "objects": [
+  "flower",
+  "hummingbird",
+  "helicopter"
+ ]
+}

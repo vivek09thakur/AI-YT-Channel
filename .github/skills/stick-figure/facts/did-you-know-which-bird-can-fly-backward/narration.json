@@ -1,0 +1,480 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 30.7,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know that some tiny birds possess extremely unusual aerial skills?",
+   "t0": 0.12,
+   "t1": 4.27,
+   "para": true,
+   "words": [
+    [
+     "did",
+     0.12,
+     0.24
+    ],
+    [
+     "you",
+     0.25,
+     0.37
+    ],
+    [
+     "know",
+     0.38,
+     0.59
+    ],
+    [
+     "that",
+     0.6,
+     0.76
+    ],
+    [
+     "some",
+     0.77,
+     0.98
+    ],
+    [
+     "tiny",
+     0.99,
+     1.31
+    ],
+    [
+     "birds",
+     1.32,
+     1.65
+    ],
+    [
+     "possess",
+     1.66,
+     2.09
+    ],
+    [
+     "extremely",
+     2.11,
+     2.69
+    ],
+    [
+     "unusual",
+     2.71,
+     3.29
+    ],
+    [
+     "aerial",
+     3.31,
+     3.61
+    ],
+    [
+     "skills",
+     3.62,
+     4.19
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Can you guess which specific bird can fly completely backwards?",
+   "t0": 4.72,
+   "t1": 8.16,
+   "para": true,
+   "words": [
+    [
+     "can",
+     4.72,
+     4.85
+    ],
+    [
+     "you",
+     4.86,
+     4.97
+    ],
+    [
+     "guess",
+     4.98,
+     5.3
+    ],
+    [
+     "which",
+     5.31,
+     5.53
+    ],
+    [
+     "specific",
+     5.55,
+     6.07
+    ],
+    [
+     "bird",
+     6.08,
+     6.38
+    ],
+    [
+     "can",
+     6.39,
+     6.55
+    ],
+    [
+     "fly",
+     6.56,
+     6.84
+    ],
+    [
+     "completely",
+     6.86,
+     7.4
+    ],
+    [
+     "backwards",
+     7.41,
+     8.07
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "It is the hummingbird!",
+   "t0": 8.61,
+   "t1": 9.81,
+   "para": true,
+   "words": [
+    [
+     "it",
+     8.61,
+     8.73
+    ],
+    [
+     "is",
+     8.74,
+     8.88
+    ],
+    [
+     "the",
+     8.9,
+     8.98
+    ],
+    [
+     "hummingbird",
+     8.99,
+     9.73
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "These amazing creatures beat their tiny wings up to eighty times every single second.",
+   "t0": 10.26,
+   "t1": 14.85,
+   "para": true,
+   "words": [
+    [
+     "these",
+     10.26,
+     10.5
+    ],
+    [
+     "amazing",
+     10.52,
+     11.04
+    ],
+    [
+     "creatures",
+     11.06,
+     11.52
+    ],
+    [
+     "beat",
+     11.53,
+     11.75
+    ],
+    [
+     "their",
+     11.77,
+     11.93
+    ],
+    [
+     "tiny",
+     11.94,
+     12.28
+    ],
+    [
+     "wings",
+     12.29,
+     12.62
+    ],
+    [
+     "up",
+     12.64,
+     12.8
+    ],
+    [
+     "to",
+     12.81,
+     12.93
+    ],
+    [
+     "eighty",
+     12.94,
+     13.19
+    ],
+    [
+     "times",
+     13.2,
+     13.65
+    ],
+    [
+     "every",
+     13.67,
+     13.9
+    ],
+    [
+     "single",
+     13.91,
+     14.27
+    ],
+    [
+     "second",
+     14.28,
+     14.78
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "That incredible wing speed allows them to hover effortlessly in midair like a miniature helicopter.",
+   "t0": 15.3,
+   "t1": 20.3,
+   "para": true,
+   "words": [
+    [
+     "that",
+     15.3,
+     15.5
+    ],
+    [
+     "incredible",
+     15.51,
+     16.09
+    ],
+    [
+     "wing",
+     16.1,
+     16.36
+    ],
+    [
+     "speed",
+     16.37,
+     16.69
+    ],
+    [
+     "allows",
+     16.7,
+     17.07
+    ],
+    [
+     "them",
+     17.08,
+     17.24
+    ],
+    [
+     "to",
+     17.25,
+     17.35
+    ],
+    [
+     "hover",
+     17.36,
+     17.72
+    ],
+    [
+     "effortlessly",
+     17.73,
+     18.33
+    ],
+    [
+     "in",
+     18.35,
+     18.43
+    ],
+    [
+     "midair",
+     18.44,
+     18.84
+    ],
+    [
+     "like",
+     18.85,
+     19.02
+    ],
+    [
+     "a",
+     19.03,
+     19.08
+    ],
+    [
+     "miniature",
+     19.09,
+     19.5
+    ],
+    [
+     "helicopter",
+     19.51,
+     20.26
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "They are actually the only birds in the entire world capable of moving in reverse.",
+   "t0": 20.75,
+   "t1": 25.0,
+   "para": true,
+   "words": [
+    [
+     "they",
+     20.75,
+     20.87
+    ],
+    [
+     "are",
+     20.88,
+     21.04
+    ],
+    [
+     "actually",
+     21.05,
+     21.43
+    ],
+    [
+     "the",
+     21.44,
+     21.58
+    ],
+    [
+     "only",
+     21.59,
+     21.9
+    ],
+    [
+     "birds",
+     21.91,
+     22.28
+    ],
+    [
+     "in",
+     22.29,
+     22.36
+    ],
+    [
+     "the",
+     22.37,
+     22.42
+    ],
+    [
+     "entire",
+     22.44,
+     22.99
+    ],
+    [
+     "world",
+     23.0,
+     23.27
+    ],
+    [
+     "capable",
+     23.28,
+     23.73
+    ],
+    [
+     "of",
+     23.75,
+     23.83
+    ],
+    [
+     "moving",
+     23.84,
+     24.21
+    ],
+    [
+     "in",
+     24.22,
+     24.31
+    ],
+    [
+     "reverse",
+     24.32,
+     24.94
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "If you like knowing facts like this, subscribe and follow for more.",
+   "t0": 25.45,
+   "t1": 29.2,
+   "para": true,
+   "words": [
+    [
+     "if",
+     25.45,
+     25.58
+    ],
+    [
+     "you",
+     25.59,
+     25.72
+    ],
+    [
+     "like",
+     25.74,
+     25.94
+    ],
+    [
+     "knowing",
+     25.96,
+     26.26
+    ],
+    [
+     "facts",
+     26.27,
+     26.68
+    ],
+    [
+     "like",
+     26.69,
+     26.88
+    ],
+    [
+     "this",
+     26.89,
+     27.22
+    ],
+    [
+     "subscribe",
+     27.44,
+     28.05
+    ],
+    [
+     "and",
+     28.06,
+     28.17
+    ],
+    [
+     "follow",
+     28.19,
+     28.57
+    ],
+    [
+     "for",
+     28.58,
+     28.71
+    ],
+    [
+     "more",
+     28.73,
+     29.14
+    ]
+   ]
+  }
+ ]
+}
