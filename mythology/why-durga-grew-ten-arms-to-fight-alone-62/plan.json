@@ -1,0 +1,204 @@
+{
+ "title": "Why Durga grew ten arms to fight alone",
+ "hook": "Ten Arms Alone",
+ "one_liner": "Every god gave her strength",
+ "hashtags": [
+  "#durga",
+  "#mahishasura",
+  "#devimahatmya",
+  "#markandeyapurana",
+  "#navadurga",
+  "#shakti",
+  "#goddessdurga",
+  "#hindumythology",
+  "#mahishasuramardini",
+  "#divinefeminine",
+  "#indianmythology"
+ ],
+ "summary": "No god could defeat Mahishasura, so their combined power took form as Durga. With ten arms holding every divine weapon, she faced him alone.",
+ "cast": {
+  "Durga": "Warm golden skin, long black hair flowing loose, tall gold crown, deep coral and saffron sari with gold border, ten arms holding divine weapons",
+  "Mahishasura": "Dark bronze skin, thick black hair and beard, heavy iron crown with curved horns, plum and burnt orange armour, massive curved sword in hand",
+  "Indra": "Warm brown skin, black hair in topknot, ornate gold crown, cream, saffron royal garments"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Ten arms alone",
+   "narration": "Why would one goddess need ten arms? Because no single god could stop Mahishasura... and heaven itself was falling silent.",
+   "tone": "wonder",
+   "bg": "Vast twilight battlefield beneath a bruised plum sky, cracked stone plain stretching to distant dark mountains, broken banners and abandoned chariots in deep shadow, low saffron sun on horizon",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "durga_alone",
+     "cast": [
+      "Durga"
+     ],
+     "prompt": "One full-body goddess standing in profile facing right, ten arms spread wide holding weapons, resolute fierce expression, sari billowing, weight shifted forward ready to stride",
+     "w": 0.62,
+     "x": 0.5,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "No god could win",
+   "narration": "Mahishasura had a boon. No man, no god, could kill him. He drove the gods from heaven... and took their throne.",
+   "tone": "tense",
+   "bg": "Empty celestial palace hall at night, towering carved pillars and a vacant golden throne on high steps, cold moonlight through arches, deep indigo shadows, overturned ceremonial lamps",
+   "cam": "pan_right",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "mahishasura_throne",
+     "cast": [
+      "Mahishasura"
+     ],
+     "prompt": "One full-body demon king striding forward with sword lowered, chin raised coldly, heavy armour and horned crown, one fist clenched, cape dragging behind him",
+     "w": 0.45,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 200,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Their fire became her",
+   "narration": "Then the defeated gods poured out their fire. Light upon light gathered... and from their anger, Durga was born.",
+   "tone": "wonder",
+   "bg": "Dark mountain summit before dawn, circle of ancient stone pillars around an empty altar, vast indigo sky above, single warm glow rising from horizon behind peaks, thin mist",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.38
+   ],
+   "layers": [
+    {
+     "id": "indra_offering",
+     "cast": [
+      "Indra"
+     ],
+     "prompt": "One full-body god kneeling with head bowed, both hands raising thunderbolt upward in offering, weary awed expression, royal garments pooling around knees",
+     "w": 0.38,
+     "x": 0.28,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "durga_born",
+     "cast": [
+      "Durga"
+     ],
+     "prompt": "One full-body goddess hovering with ten arms open, calm grave expression looking downward, sari flowing around legs, each hand empty and reaching outward",
+     "w": 0.55,
+     "x": 0.62,
+     "y": 0.58,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Every weapon, one hand",
+   "narration": "Each god gave her his weapon. Trident, discus, bow, sword. Ten arms... because she carried all of them into battle.",
+   "tone": "tense",
+   "bg": "Stormy battlefield at dusk, churned earth and scattered shields across wide plain, dark teal clouds overhead, distant fires burning orange through smoke, jagged rocks in foreground shadow",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "durga_advancing",
+     "cast": [
+      "Durga"
+     ],
+     "prompt": "One full-body goddess striding left to right in profile, ten arms raised holding trident discus bow and sword, fierce resolute expression, sari streaming behind",
+     "w": 0.5,
+     "x": 0.5,
+     "y": 0.66,
+     "motion": "fly",
+     "from": [
+      -0.2,
+      0.66
+     ],
+     "to": [
+      0.55,
+      0.66
+     ],
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "mahishasura_waiting",
+     "cast": [
+      "Mahishasura"
+     ],
+     "prompt": "One full-body demon king turning toward approaching threat, sword raised defensively, cold wary expression, body braced with feet planted wide apart",
+     "w": 0.4,
+     "x": 0.82,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "She fought alone",
+   "narration": "Alone, she faced what armies could not. And Mahishasura fell. Sometimes strength is not one power... but every power, together.",
+   "tone": "triumph",
+   "bg": "Quiet battlefield at sunrise, vast empty plain under pale gold sky, long shadows from broken pillars, distant mountains in soft teal haze, single shaft of warm morning light",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.78,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "durga_victorious",
+     "cast": [
+      "Durga"
+     ],
+     "prompt": "One full-body goddess standing weary and calm, ten arms slowly lowering weapons, head slightly bowed, grave peaceful expression, sari settling around her feet",
+     "w": 0.68,
+     "x": 0.5,
+     "y": 0.64,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Durga Grew Ten Arms to Fight Alone"
+}
