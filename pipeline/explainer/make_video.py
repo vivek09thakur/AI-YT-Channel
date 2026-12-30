@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """make_video.py --topic "..." [--format landscape|short] [--style flat|lowpoly] [--out DIR] [--voice en-US-ChristopherNeural] [--fps 30]
-              [--fresh] [--avoid avoid.txt] [--index explainer.json] [--genre auto|science|fandom|pokemon|ben10|mcu|brainrot] [--feedback feedback.md]
+              [--fresh] [--avoid avoid.txt] [--index explainer.json] [--genre auto|science|fandom|pokemon|ben10|mcu] [--feedback feedback.md]
 
 Kurzgesagt-style explainer video, free end to end, 60-75 s (the channel's breakout Shorts, 900-1150 views, are 60-75 s
 physics "Why ..." explainers; 80 s+ ones got a median 38). Runs the phases of the vendored video-skill
@@ -21,12 +21,6 @@ branch): science (physics and everyday mechanics first) most of the time, and po
 rotating so the same franchise is not repeated) at most one video in four, only when the three newest entries are all
 science; --genre forces a lane. --genre fandom makes every pick a pop-culture one (what the workflow uses: the video
 goes to its own Instagram page, see FANDOM_WEIGHT). The genre goes into meta.json for the index and the hashtags.
-
---genre brainrot is not an explainer at all (brainrot.py; a trial on the page since 30 Dec 2026): Meta AI invents a hero
-with a nonsense catchword, writes a rhyme of seven couplets that he tells himself, and the voice is laid line by line on a
-beat that beat.py synthesises for the reel, with the music in audio/voice.wav. The picture is made as for any other
-video. --topic is then a story idea given by hand. When Meta AI writes no usable hero or rhyme, the run makes a fandom
-video instead, so the day's video still goes out.
 
 Outputs in --out: final.mp4, thumb.jpg, meta.json (title / description / hashtags for upload-video.yml) + the design package.
 Phase outputs are cached as JSON in the output folder; --fresh redoes the LLM phases. --feedback is the audience-notes
@@ -469,9 +463,7 @@ def phase_stage(script, timing, topic, out):
         reel, notes = lowpoly.make_reel(json.loads(cache.read_text(encoding='utf-8')), script, timing)
     else:
         print('Phase 2: stage plan (low-poly)', flush=True)
-        import brainrot
-        plan, reel, notes = lowpoly.write_plan(script, timing, topic, lambda system, user: parse_json(llm(system, user, json_mode=True)),
-                                               note=brainrot.stage_note(script))
+        plan, reel, notes = lowpoly.write_plan(script, timing, topic, lambda system, user: parse_json(llm(system, user, json_mode=True)))
         cache.write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding='utf-8')
     for level, text in notes:
         print(f'    plan {level}: {text}', flush=True)
@@ -550,20 +542,6 @@ def make_voice(script, voice, out):
     raw.unlink()
     timing = {'total': round(total, 3), 'scenes': scenes, 'voice': voice}
     (out / 'timing.json').write_text(json.dumps(timing, indent=1), encoding='utf-8')
-    return timing
-
-
-def voice_of(script, voice, out):
-    """The voice of a video: a brainrot rhyme (a script with a hero) is spoken line by line on its beat, with the music
-    in the same file; anything else is read scene by scene."""
-    if isinstance(script.get('hero'), dict):
-        import brainrot
-        timing = brainrot.make_voice(script, voice, out)
-        m = timing['music']
-        print(f"  voice: {timing['total']:.1f}s, {voice}, on a beat of {m['bpm']} bpm ({m['groove']}), {len(m['hits'])} catchword hits")
-    else:
-        timing = make_voice(script, voice, out)
-        print(f"  voice: {timing['total']:.1f}s, {voice}")
     return timing
 
 
@@ -740,10 +718,9 @@ def write_meta(out, topic, script, timing, fmt, voice, genre='science', style='f
     """meta.json in the shape pipeline/notebooklm/upload_youtube.py / upload_instagram.py read: one short line + hashtags."""
     line = social.one_liner(script.get('one_liner'), script['title'])
     topic_tags = answer_tags(script, topic)
-    rot = script.get('hero') if isinstance(script.get('hero'), dict) else None      # a brainrot rhyme: the page is not asked what to explain
     meta = {'title': script['title'][:100], 'topic': topic, 'genre': genre, **social.captions(line, topic_tags, social.niche_of(genre), kind=fmt), 'summary': script_note(script, 'core_message'),
-            'comment': owner_comment(script.get('comment'), CTA, f"Say {rot['catchword']} three times in the comments." if rot else 'What should we explain next? Tell us below.'),
-            'category': 'entertainment' if rot else 'education', 'format': fmt, 'duration': timing['total'], 'voice': voice, 'style': style,
+            'comment': owner_comment(script.get('comment'), CTA, 'What should we explain next? Tell us below.'),
+            'category': 'education', 'format': fmt, 'duration': timing['total'], 'voice': voice, 'style': style,
             'generator': 'explainer (low-poly stage + Meta AI)' if style == 'lowpoly' else 'explainer (video-skill + Meta AI)',
             'scenes': [{'id': s['id'], 'title': s['title'], 'narration': s['narration']} for s in script['scenes']]}
     (out / 'meta.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding='utf-8')
@@ -809,28 +786,6 @@ def pick_topic(avoid, notes='', genre='science'):
     return o['topic'].strip()
 
 
-def choose(a, asked, lane, entries, notes):
-    """(topic, genre, hero): what the video is about. `asked` is the topic given by hand ('' = Meta AI picks), `lane` the
-    --genre. hero is the made-up hero of a brainrot rhyme (brainrot.premise), None for an explainer."""
-    if lane == 'brainrot':
-        import brainrot
-        cache = Path(a.out) / 'phase1_script.json' if a.out else None
-        if cache and cache.exists() and not a.fresh:           # a rerun on the same folder keeps its hero
-            rot = json.loads(cache.read_text(encoding='utf-8')).get('hero')
-            if isinstance(rot, dict) and rot.get('topic'):
-                return rot['topic'], 'brainrot', rot
-        rot = brainrot.premise(asked, dedupe.read_lines(a.avoid), entries, ask_json)
-        return rot['topic'], 'brainrot', rot
-    if asked.strip():
-        return asked, 'custom' if lane in ('auto', 'fandom') else lane, None
-    genre = lane
-    if lane in ('auto', 'fandom'):
-        genre = next_fandom(entries) if lane == 'fandom' else next_genre(entries)
-        newest = next((e.get('genre') or 'science' for e in entries if isinstance(e, dict)), 'none')
-        print(f'  lane: {genre} ({lane}; newest published: {newest})', flush=True)
-    return pick_topic(dedupe.read_lines(a.avoid), notes, genre), genre, None
-
-
 def flat_video(a, script, out, genre):
     """The video as flat drawings: storyboard, palette and one SVG per scene, review, voice, render."""
     t0 = time.time()
@@ -839,7 +794,8 @@ def flat_video(a, script, out, genre):
     rev = phase_review(script, sb, design, out)
     print(f"  review: {'pass' if rev.get('pass') else 'issues'}; " + '; '.join(rev.get('issues', [])[:3]))
     print(f"  design phases done in {time.time() - t0:.0f}s", flush=True)
-    timing = voice_of(script, a.voice, out)
+    timing = make_voice(script, a.voice, out)
+    print(f"  voice: {timing['total']:.1f}s, {a.voice}")
     write_progress(out, a.topic, script, design, rev, timing)
     write_meta(out, a.topic, script, timing, a.format, a.voice, genre)
     if not a.no_render:
@@ -851,7 +807,8 @@ def lowpoly_video(a, script, out, genre):
     """The video as a low-poly 3D stage. The voice comes first: the plan ties what happens on stage to the words as they
     are spoken. Raises when the plan or the picture is not fit to go out (main() then makes the flat video)."""
     import lowpoly
-    timing = voice_of(script, a.voice, out)
+    timing = make_voice(script, a.voice, out)
+    print(f"  voice: {timing['total']:.1f}s, {a.voice}")
     reel = phase_stage(script, timing, a.topic, out)
     lowpoly.stage(reel, script, timing, script['title'], out, voice=out / 'audio' / 'voice.wav', draw=not a.no_render)   # at its own 24 fps
     write_meta(out, a.topic, script, timing, a.format, a.voice, genre, style='lowpoly')
@@ -860,13 +817,12 @@ def lowpoly_video(a, script, out, genre):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--topic', default='', help='the question to explain (--genre brainrot: a story idea); empty = Meta AI picks one (see --avoid, --genre)')
+    ap.add_argument('--topic', default='', help='the question to explain; empty = Meta AI picks one (see --avoid, --genre)')
     ap.add_argument('--avoid', default=None, help='text file, one earlier title/topic per line, not to be picked again')
     ap.add_argument('--index', default=None, help='explainer.json from the videos branch (newest first); decides the lane when --genre is auto')
-    ap.add_argument('--genre', choices=['auto', 'science', 'fandom', *POP, 'brainrot'], default='auto',
+    ap.add_argument('--genre', choices=['auto', 'science', 'fandom', *POP], default='auto',
                     help='lane for the automatic pick: auto = alternate science and pop culture by the index (default), '
-                         'fandom = a franchise every time (Ben 10, Pokemon, MCU by what did best on Instagram), '
-                         'brainrot = no explainer: a made-up hero, a rhyme with a catchword and a beat (brainrot.py)')
+                         'fandom = a franchise every time (Ben 10, Pokemon, MCU by what did best on Instagram)')
     ap.add_argument('--feedback', default='', help='audience-notes file from the Maintain workflow (notes/nlm.md)')
     ap.add_argument('--out', default=None)
     ap.add_argument('--voice', default='en-US-ChristopherNeural')
@@ -883,35 +839,31 @@ def main():
         print('  the low-poly stage is 1080x1920 only: this landscape video is made in the flat style', flush=True)
         style = 'flat'
     notes = feedback.block(a.feedback, 'choosing the topic, its length and its hook', told=dedupe.read_lines(a.avoid))
-    entries = []
-    if a.index and Path(a.index).is_file():
-        try:
-            entries = json.loads(Path(a.index).read_text(encoding='utf-8'))
-        except ValueError:
-            pass
-    entries = entries if isinstance(entries, list) else []
-    asked = a.topic
-    # a brainrot rhyme that Meta AI did not get right in its tries is not the end of the day's video: a fandom one is made
-    for lane in dict.fromkeys([a.genre, 'fandom'] if a.genre == 'brainrot' and not asked.strip() else [a.genre]):
-        try:
-            a.topic, genre, rot = choose(a, asked, lane, entries, notes)
-            slug = re.sub(r'[^a-z0-9]+', '-', a.topic.lower()).strip('-')[:50] + ('-short' if a.format == 'short' else '')
-            out = Path(a.out) if a.out else Path('explainer-out') / slug
-            out.mkdir(parents=True, exist_ok=True)
-            if a.fresh:
-                for p in list(out.glob('phase*.json')) + (list((out / 'scenes').glob('*.svg')) if (out / 'scenes').exists() else []):
-                    p.unlink()
-            if rot:
-                import brainrot
-                script = brainrot.phase_script(rot, out, ask_json)
-                write_script_md(script, out)
-            else:
-                script = phase_script(a.topic, out, feedback.block(a.feedback, 'writing the hook, the pace and the length', topic_fixed=True), style)
-            break
-        except SystemExit as e:
-            if lane != 'brainrot' or 'cookies' in str(e) or 'endpoint' in str(e):      # those would stop a fandom video too
-                raise
-            print(f'::warning::no brainrot rhyme today ({e}); this video is a fandom one', flush=True)
+    genre = a.genre
+    if not a.topic.strip():
+        avoid = dedupe.read_lines(a.avoid)
+        if genre in ('auto', 'fandom'):
+            entries = []
+            if a.index and Path(a.index).is_file():
+                try:
+                    entries = json.loads(Path(a.index).read_text(encoding='utf-8'))
+                except ValueError:
+                    pass
+            entries = entries if isinstance(entries, list) else []
+            lane = genre
+            genre = next_fandom(entries) if lane == 'fandom' else next_genre(entries)
+            newest = next((e.get('genre') or 'science' for e in entries if isinstance(e, dict)), 'none')
+            print(f'  lane: {genre} ({lane}; newest published: {newest})', flush=True)
+        a.topic = pick_topic(avoid, notes, genre)
+    elif genre in ('auto', 'fandom'):
+        genre = 'custom'
+    slug = re.sub(r'[^a-z0-9]+', '-', a.topic.lower()).strip('-')[:50] + ('-short' if a.format == 'short' else '')
+    out = Path(a.out) if a.out else Path('explainer-out') / slug
+    out.mkdir(parents=True, exist_ok=True)
+    if a.fresh:
+        for p in list(out.glob('phase*.json')) + (list((out / 'scenes').glob('*.svg')) if (out / 'scenes').exists() else []):
+            p.unlink()
+    script = phase_script(a.topic, out, feedback.block(a.feedback, 'writing the hook, the pace and the length', topic_fixed=True), style)
     print(f"  title: {script['title']}  ({len(script['scenes'])} scenes, {sum(len(s['narration'].split()) for s in script['scenes'])} words)")
     print(f'  style: {style}', flush=True)
     if style == 'lowpoly':

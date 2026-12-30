@@ -1,16 +1,7 @@
 name: Generate - Fact video (Meta AI)
 
-# A brainrot reel for its own Instagram page (upload group "fact"; not the fact channel, where the NotebookLM shorts
-# go), free end to end: no LLM API key. A trial since 30 Dec 2026, to see whether the page gets more views with it than
-# with the fandom fact explainers it had until then: every scheduled video is a 30 to 40 second cartoon in which a
-# made-up hero tells an absurd little story in rhyme and chants a nonsense catchword over a beat (lane "brainrot":
-# pipeline/explainer/brainrot.py invents the hero and writes the rhyme with Meta AI, beat.py synthesises the beat, the
-# voice is laid on it line by line; nothing is taken from an existing video, song or character). The picture is the
-# low-poly stage as before. To end the trial: repository variable FACT_GENRE = fandom (a manual run: input "genre").
-# What follows describes the fact explainer, which the other lanes still make and which a brainrot run falls back to
-# when Meta AI writes no usable rhyme.
-#
-# Animated fact explainer, free end to end: no LLM API key. Companion of generate-mythology-video.yml (story channel). The prompts
+# Animated fact explainer for its own Instagram page (upload group "fact"; not the fact channel, where the
+# NotebookLM shorts go), free end to end: no LLM API key. Companion of generate-mythology-video.yml (story channel). The prompts
 # run through a temporary Meta AI endpoint started ON THIS RUNNER (pipeline/metaai/server.py:
 # a headless Chrome logged in to meta.ai with your cookies). Voice = edge-tts (deep male Christopher by default), render =
 # Playwright Chromium + ffmpeg (pipeline/explainer/make_video.py; published under explainer/ on the videos branch).
@@ -42,15 +33,15 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: 'Fact to explain, e.g. "Why doesn''t the Moon fall to Earth?"; with genre brainrot a story idea, e.g. "a penguin who freezes everything he sneezes at" (empty = Meta AI picks a fresh one)'
+        description: 'Fact to explain, e.g. "Why doesn''t the Moon fall to Earth?" (empty = Meta AI picks a fresh one)'
         required: false
         type: string
       genre:
-        description: 'Lane of a manual run: brainrot = a made-up hero, a rhyme with a catchword and a beat (the trial; a scheduled slot follows the repository variable FACT_GENRE, brainrot while it is not set); fandom = a Ben 10 / Pokemon / MCU fact; pokemon / ben10 / mcu = that franchise; science = a science fact; auto = science, a franchise at most one in four'
+        description: 'Lane for an auto-picked topic: fandom = Ben 10 / Pokemon / MCU every time (what the schedule uses); pokemon / ben10 / mcu = that franchise; science = a science fact; auto = science, a franchise at most one in four'
         required: true
         type: choice
-        default: brainrot
-        options: [brainrot, fandom, pokemon, ben10, mcu, science, auto]
+        default: fandom
+        options: [fandom, pokemon, ben10, mcu, science, auto]
       style:
         description: 'Picture of a manual run: lowpoly = a 3D stage in the look of a PlayStation 1 game (made flat when it fails), flat = Kurzgesagt-style drawings. A scheduled slot follows the repository variable FACT_STYLE'
         required: true
@@ -100,9 +91,7 @@ env:
   DAILY_TARGET: '1'   # scheduled videos per day (guard job)
   DUE_UTC: '01:00'   # configured due time (6:30 am IST); the slot tuning in notes/slots.json may move it (guard job, --slots)
   FORMAT: short   # always a 1080x1920 Short (make_video.py --format landscape still exists for local use)
-  # the page's lane (make_video.py --genre): a scheduled slot, and a run the external trigger started as one (auto),
-  # follows the repository variable; a manual run its own input. brainrot is the trial; FACT_GENRE = fandom ends it
-  GENRE: ${{ (github.event_name == 'schedule' || inputs.auto) && (vars.FACT_GENRE || 'brainrot') || inputs.genre || 'brainrot' }}
+  GENRE: ${{ inputs.genre || 'fandom' }}   # the page's lane: a franchise fact every time (make_video.py FANDOM_WEIGHT)
   # the picture (make_video.py --style; see the top of this file): a scheduled slot, and a run the external trigger
   # started as one (auto), follows the repository variable; a manual run its own input
   STYLE: ${{ (github.event_name == 'schedule' || inputs.auto) && (vars.FACT_STYLE || 'lowpoly') || inputs.style || 'lowpoly' }}
@@ -271,8 +260,7 @@ jobs:
 
       - name: Install (edge-tts, playwright chromium, metaai-sdk, agent-browser)
         run: |
-          # numpy: the beat of a brainrot reel (pipeline/explainer/beat.py)
-          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt "playwright>=1.50,<2" "Pillow>=10,<14" "numpy>=1.26,<3"
+          pip install -q -r pipeline/requirements.txt -r pipeline/metaai/requirements.txt "playwright>=1.50,<2" "Pillow>=10,<14"
           playwright install --with-deps chromium
           npm install -g --silent agent-browser@0.45.0
           agent-browser install --with-deps
@@ -322,9 +310,8 @@ jobs:
         env:
           TOPIC: ${{ inputs.topic }}
         run: |
-          # GENRE is brainrot while the trial runs (see the top of this file). The lane before it was fandom: on Instagram
-          # the fact channel's Ben 10 and Pokemon reels drew a median of 35 likes against 2 for the science ones
-          # (make_video.py FANDOM_WEIGHT). A brainrot run that gets no usable rhyme makes a fandom video itself.
+          # GENRE is fandom unless a manual run chose another lane: on Instagram the fact channel's Ben 10 and Pokemon
+          # reels drew a median of 35 likes against 2 for the science ones (make_video.py FANDOM_WEIGHT)
           python pipeline/explainer/make_video.py --topic "$TOPIC" --genre "$GENRE" --index explainer.json --avoid avoid.txt \
             --feedback feedback.md --format "$FORMAT" --style "$STYLE" --voice "$VOICE" --out work
           ls -la work
