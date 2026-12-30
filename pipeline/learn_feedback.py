@@ -44,8 +44,8 @@ INDEXES = {'videos.json': 'folk-art story', 'mythology.json': 'Meta-AI mythology
 CHANNEL_KIND = {'story': 'Indian mythology and folk-tale Shorts',
                 # every short a fandom one since 30 Dec 2026 (generate-notebooklm-short.yml, genre fandom); the science
                 # shorts in the numbers are from before, so the analyst is told not to propose more of them
-                'nlm': 'fandom explainer Shorts: "why / how" questions about Pokemon, Ben 10 and the Marvel Cinematic Universe '
-                       '(it made science explainers until 29 Dec 2026 and makes none any more, so every new subject is a fandom one)',
+                'nlm': 'fandom explainer Shorts: "why / how" questions about Pokemon and Ben 10 (it made science explainers and a few '
+                       'Marvel ones until 29 Dec 2026 and makes none of those any more, so every new subject is a Pokemon or Ben 10 one)',
                 'stickman': 'stick-figure "did you know" fact Shorts',
                 'mythology': 'Hindu mythology Shorts told with painted, animated scenes'}
 # the --group the generation workflows upload with; read from .github/workflows when the checkout is there (workflow_groups)
