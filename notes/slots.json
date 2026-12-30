@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-29T04:29:32+00:00",
- "date": "2026-12-29",
+ "generated": "2026-12-30T03:06:45+00:00",
+ "date": "2026-12-30",
  "version": 1,
  "about": "Publishing slots chosen from the channels' views by pipeline/tune_slots.py (Maintain, task slots). active = UTC due times the guard uses while this file is under 4 days old; configured = DUE_UTC of the workflow file.",
  "workflows": {
@@ -74,9 +74,13 @@
     {
      "date": "2026-12-29",
      "event": "stays at 8:30 am: the best usable hour of the last 3 days is its own (8 am, median 34 views over 3)"
+    },
+    {
+     "date": "2026-12-30",
+     "event": "stays at 8:30 am: the best usable hour of the last 3 days is its own (8 am, median 14 views over 3)"
     }
    ],
-   "summary": "stays at 8:30 am: the best usable hour of the last 3 days is its own (8 am, median 34 views over 3)"
+   "summary": "stays at 8:30 am: the best usable hour of the last 3 days is its own (8 am, median 14 views over 3)"
   },
   "nlm": {
    "configured": [
@@ -127,9 +131,13 @@
     {
      "date": "2026-12-29",
      "event": "stays at 9:00 am: the best usable hour of the last 3 days is its own (9 am, median 63 views over 3)"
+    },
+    {
+     "date": "2026-12-30",
+     "event": "stays at 7:00 am: the best usable hour of the last 3 days is its own (7 am, median 58 views over 3)"
     }
    ],
-   "summary": "stays at 9:00 am: the best usable hour of the last 3 days is its own (9 am, median 63 views over 3)"
+   "summary": "stays at 7:00 am: the best usable hour of the last 3 days is its own (7 am, median 58 views over 3)"
   },
   "stickman": {
    "configured": [
@@ -209,9 +217,13 @@
     {
      "date": "2026-12-29",
      "event": "stays at 7:30 am: the best usable hour of the last 3 days is its own (7 am, median 383.0 views over 2)"
+    },
+    {
+     "date": "2026-12-30",
+     "event": "stays at 7:30 am: only 0 of its own videos in that slot in the last 3 days, nothing to compare 8 am with yet"
     }
    ],
-   "summary": "stays at 7:30 am: the best usable hour of the last 3 days is its own (7 am, median 383.0 views over 2)"
+   "summary": "stays at 7:30 am: only 0 of its own videos in that slot in the last 3 days, nothing to compare 8 am with yet"
   }
  }
 }
