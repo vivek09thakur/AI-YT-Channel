@@ -1,0 +1,418 @@
+{
+ "generated": "2026-12-30T07:45+00:00",
+ "days": 28,
+ "accounts": [
+  {
+   "account": "user1",
+   "label": "crocodile.explains",
+   "groups": [
+    "nlm"
+   ],
+   "error": "HTTP 400 code 2500: Unknown path components: /<id>/media"
+  },
+  {
+   "account": "user2",
+   "label": "pauranik.kathaaa",
+   "groups": [
+    "story"
+   ],
+   "error": "HTTP 400 code 2500: Unknown path components: /<id>/media"
+  },
+  {
+   "account": "user3",
+   "label": "daily fact challenge",
+   "username": "daily.facts.challenge",
+   "groups": [
+    "stickman"
+   ],
+   "followers": 40,
+   "media_count": 18,
+   "start": "2026-12-02",
+   "end": "2026-12-29",
+   "insights": false,
+   "insights_error": "HTTP 400 code 10: (#10) Application does not have permission for this action",
+   "totals": {
+    "likes": 26,
+    "comments": 0,
+    "views": 0,
+    "reach": 0,
+    "saves": 0,
+    "shares": 0
+   },
+   "median": {
+    "likes": 1,
+    "views": 0
+   },
+   "hours": [
+    {
+     "hour": 8,
+     "n": 4,
+     "median_likes": 2.5,
+     "median_views": 0
+    },
+    {
+     "hour": 9,
+     "n": 1,
+     "median_likes": 1,
+     "median_views": 0
+    },
+    {
+     "hour": 10,
+     "n": 5,
+     "median_likes": 2,
+     "median_views": 0
+    }
+   ],
+   "posts": [
+    {
+     "title": "Discover the incredible secret behind how hummingbirds pull off their famous aerial stunts. These ti",
+     "url": "https://www.instagram.com/reel/Dhj0aK4hNnZ/",
+     "published": "2026-12-30",
+     "hour": 10,
+     "likes": 1,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "The human liver is the only internal organ capable of completely regenerating itself from just a sma",
+     "url": "https://www.instagram.com/reel/DhjnCmOJB-P/",
+     "published": "2026-12-30",
+     "hour": 8,
+     "likes": 1,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Discover the amazing biology of the octopus, a fascinating sea creature that relies on three separat",
+     "url": "https://www.instagram.com/reel/DhhPv0KoP3h/",
+     "published": "2026-12-29",
+     "hour": 10,
+     "likes": 1,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Ever wonder why your keyboard is arranged in the awkward QWERTY layout instead of alphabetical order",
+     "url": "https://www.instagram.com/reel/DhhDCTGzrEf/",
+     "published": "2026-12-29",
+     "hour": 8,
+     "likes": 0,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "The Anglo-Zanzibar War lasted only 38 minutes, making it the shortest recorded war in history.",
+     "url": "https://www.instagram.com/reel/DherPfRp44J/",
+     "published": "2026-12-28",
+     "hour": 10,
+     "likes": 4,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Uranus orbits the Sun tilted at 98 degrees, rolling on its side like a rolling ball.",
+     "url": "https://www.instagram.com/reel/DhedIbFsRHW/",
+     "published": "2026-12-28",
+     "hour": 8,
+     "likes": 1,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "The Denmark Strait cataract in the Atlantic Ocean drops 10,000 feet beneath the surface, making it t",
+     "url": "https://www.instagram.com/reel/DhcGFqOBhLH/",
+     "published": "2026-12-27",
+     "hour": 10,
+     "likes": 2,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Ever wonder which nation has the biggest sweet tooth in the world? Discover the surprising country w",
+     "url": "https://www.instagram.com/reel/Dhb4LbRoKpG/",
+     "published": "2026-12-27",
+     "hour": 8,
+     "likes": 3,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Ever wonder how something as massive as a cloud manages to stay afloat in the sky? Discover the surp",
+     "url": "https://www.instagram.com/reel/DhZht-9Kf0B/",
+     "published": "2026-12-26",
+     "hour": 10,
+     "likes": 1,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Horses have a special stay apparatus of tendons and ligaments that lets them lock their leg joints a",
+     "url": "https://www.instagram.com/reel/DhZZ0Q_gJx5/",
+     "published": "2026-12-26",
+     "hour": 9,
+     "likes": 1,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Exoplanet HD 189733 b features supersonic winds of 5,400 mph that whip molten glass sideways through",
+     "url": "https://www.instagram.com/reel/DhW9MBQtmNB/",
+     "published": "2026-12-25",
+     "hour": 10,
+     "likes": 1,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Did you know that France has more time zones than any other country in the world? Discover how its o",
+     "url": "https://www.instagram.com/reel/DhWvQfWivLq/",
+     "published": "2026-12-25",
+     "hour": 8,
+     "likes": 2,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Your body's blood vessels would wrap around the Earth four times if laid end to end!",
+     "url": "https://www.instagram.com/reel/DhUY7cShmcd/",
+     "published": "2026-12-24",
+     "hour": 10,
+     "likes": 5,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Discover the surprising animal that shares almost identical fingerprints with humans. Learn how and ",
+     "url": "https://www.instagram.com/reel/DhULCnYPYGK/",
+     "published": "2026-12-24",
+     "hour": 8,
+     "likes": 3,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    }
+   ]
+  },
+  {
+   "account": "user4",
+   "label": "DailyWizs",
+   "username": "tellingsomefact",
+   "groups": [
+    "fact"
+   ],
+   "followers": 5,
+   "media_count": 10,
+   "start": "2026-12-02",
+   "end": "2026-12-29",
+   "insights": false,
+   "insights_error": "HTTP 400 code 10: (#10) Application does not have permission for this action",
+   "totals": {
+    "likes": 132,
+    "comments": 3,
+    "views": 0,
+    "reach": 0,
+    "saves": 0,
+    "shares": 0
+   },
+   "median": {
+    "likes": 4.5,
+    "views": 0
+   },
+   "hours": [
+    {
+     "hour": 6,
+     "n": 8,
+     "median_likes": 10.5,
+     "median_views": 0
+    }
+   ],
+   "posts": [
+    {
+     "title": "Sleepy robots copy his shuffle",
+     "url": "https://www.instagram.com/reel/DhjcQFUOKvt/",
+     "published": "2026-12-30",
+     "hour": 6,
+     "likes": 0,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "He steals your heat instantly",
+     "url": "https://www.instagram.com/reel/Dhg3fnOKNlN/",
+     "published": "2026-12-29",
+     "hour": 6,
+     "likes": 2,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "It is not about muscles",
+     "url": "https://www.instagram.com/reel/DheSqd_yC0P/",
+     "published": "2026-12-28",
+     "hour": 6,
+     "likes": 2,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Two voices must agree first",
+     "url": "https://www.instagram.com/reel/Dhbt6dohtXJ/",
+     "published": "2026-12-27",
+     "hour": 6,
+     "likes": 14,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "It waits where you cannot see",
+     "url": "https://www.instagram.com/reel/DhZJWKmMj0W/",
+     "published": "2026-12-26",
+     "hour": 6,
+     "likes": 0,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Anger literally rewrites his muscles",
+     "url": "https://www.instagram.com/reel/DhWkgpsxTc3/",
+     "published": "2026-12-25",
+     "hour": 6,
+     "likes": 0,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "It smells the whole battlefield",
+     "url": "https://www.instagram.com/reel/DhUA4_4hsIu/",
+     "published": "2026-12-24",
+     "hour": 6,
+     "likes": 7,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "Its DNA never fully settled",
+     "url": "https://www.instagram.com/reel/DhRbBCwqvs7/",
+     "published": "2026-12-23",
+     "hour": 6,
+     "likes": 35,
+     "comments": 3,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "The armor protects from inside",
+     "url": "https://www.instagram.com/reel/DhO2OQPg26V/",
+     "published": "2026-12-22",
+     "hour": 6,
+     "likes": 25,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    },
+    {
+     "title": "The watch protects him from himself",
+     "url": "https://www.instagram.com/reel/DhMRczQTHTA/",
+     "published": "2026-12-21",
+     "hour": 6,
+     "likes": 47,
+     "comments": 0,
+     "views": 0,
+     "reach": 0,
+     "saves": 0,
+     "shares": 0,
+     "watch": 0.0
+    }
+   ]
+  }
+ ]
+}
