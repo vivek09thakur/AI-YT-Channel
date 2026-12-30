@@ -1,0 +1,886 @@
+{
+ "fps": 30,
+ "duration": 61.03,
+ "total_frames": 1831,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "How did a sage curse Vishnu",
+   "t0": 0.15,
+   "t1": 1.659,
+   "f0": 4,
+   "f1": 50,
+   "words": [
+    {
+     "w": "How",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 11
+    },
+    {
+     "w": "a",
+     "f": 17
+    },
+    {
+     "w": "sage",
+     "f": 19
+    },
+    {
+     "w": "curse",
+     "f": 27
+    },
+    {
+     "w": "Vishnu",
+     "f": 37
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "to lose his wife?",
+   "t0": 1.659,
+   "t1": 2.55,
+   "f0": 50,
+   "f1": 76,
+   "words": [
+    {
+     "w": "to",
+     "f": 50
+    },
+    {
+     "w": "lose",
+     "f": 54
+    },
+    {
+     "w": "his",
+     "f": 62
+    },
+    {
+     "w": "wife?",
+     "f": 68
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Narada boasts that desire never touches him.",
+   "t0": 3.0,
+   "t1": 5.39,
+   "f0": 90,
+   "f1": 162,
+   "words": [
+    {
+     "w": "Narada",
+     "f": 90
+    },
+    {
+     "w": "boasts",
+     "f": 102
+    },
+    {
+     "w": "that",
+     "f": 113
+    },
+    {
+     "w": "desire",
+     "f": 121
+    },
+    {
+     "w": "never",
+     "f": 133
+    },
+    {
+     "w": "touches",
+     "f": 142
+    },
+    {
+     "w": "him.",
+     "f": 156
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Vishnu weaves an illusion and arranges",
+   "t0": 6.29,
+   "t1": 8.291,
+   "f0": 189,
+   "f1": 249,
+   "words": [
+    {
+     "w": "Vishnu",
+     "f": 189
+    },
+    {
+     "w": "weaves",
+     "f": 200
+    },
+    {
+     "w": "an",
+     "f": 211
+    },
+    {
+     "w": "illusion",
+     "f": 214
+    },
+    {
+     "w": "and",
+     "f": 229
+    },
+    {
+     "w": "arranges",
+     "f": 234
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "a swayamvara for a radiant princess.",
+   "t0": 8.291,
+   "t1": 10.11,
+   "f0": 249,
+   "f1": 303,
+   "words": [
+    {
+     "w": "a",
+     "f": 249
+    },
+    {
+     "w": "swayamvara",
+     "f": 251
+    },
+    {
+     "w": "for",
+     "f": 269
+    },
+    {
+     "w": "a",
+     "f": 274
+    },
+    {
+     "w": "radiant",
+     "f": 276
+    },
+    {
+     "w": "princess.",
+     "f": 289
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "Narada asks Vishnu for Hari's own beautiful face.",
+   "t0": 10.56,
+   "t1": 13.55,
+   "f0": 317,
+   "f1": 406,
+   "words": [
+    {
+     "w": "Narada",
+     "f": 317
+    },
+    {
+     "w": "asks",
+     "f": 330
+    },
+    {
+     "w": "Vishnu",
+     "f": 339
+    },
+    {
+     "w": "for",
+     "f": 353
+    },
+    {
+     "w": "Hari's",
+     "f": 359
+    },
+    {
+     "w": "own",
+     "f": 371
+    },
+    {
+     "w": "beautiful",
+     "f": 377
+    },
+    {
+     "w": "face.",
+     "f": 398
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "Vishnu grants the request",
+   "t0": 14.45,
+   "t1": 15.832,
+   "f0": 434,
+   "f1": 475,
+   "words": [
+    {
+     "w": "Vishnu",
+     "f": 434
+    },
+    {
+     "w": "grants",
+     "f": 445
+    },
+    {
+     "w": "the",
+     "f": 456
+    },
+    {
+     "w": "request",
+     "f": 462
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 4,
+   "text": "but gives him a monkey's mouth instead.",
+   "t0": 15.832,
+   "t1": 17.78,
+   "f0": 475,
+   "f1": 533,
+   "words": [
+    {
+     "w": "but",
+     "f": 475
+    },
+    {
+     "w": "gives",
+     "f": 481
+    },
+    {
+     "w": "him",
+     "f": 490
+    },
+    {
+     "w": "a",
+     "f": 496
+    },
+    {
+     "w": "monkey's",
+     "f": 498
+    },
+    {
+     "w": "mouth",
+     "f": 511
+    },
+    {
+     "w": "instead.",
+     "f": 520
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 5,
+   "text": "The princess garlands a human king, ignoring Narada completely.",
+   "t0": 18.23,
+   "t1": 21.65,
+   "f0": 547,
+   "f1": 650,
+   "words": [
+    {
+     "w": "The",
+     "f": 547
+    },
+    {
+     "w": "princess",
+     "f": 553
+    },
+    {
+     "w": "garlands",
+     "f": 568
+    },
+    {
+     "w": "a",
+     "f": 584
+    },
+    {
+     "w": "human",
+     "f": 586
+    },
+    {
+     "w": "king,",
+     "f": 595
+    },
+    {
+     "w": "ignoring",
+     "f": 603
+    },
+    {
+     "w": "Narada",
+     "f": 619
+    },
+    {
+     "w": "completely.",
+     "f": 630
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 6,
+   "text": "Narada sees his reflection",
+   "t0": 22.55,
+   "t1": 24.145,
+   "f0": 676,
+   "f1": 724,
+   "words": [
+    {
+     "w": "Narada",
+     "f": 676
+    },
+    {
+     "w": "sees",
+     "f": 689
+    },
+    {
+     "w": "his",
+     "f": 697
+    },
+    {
+     "w": "reflection",
+     "f": 704
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 6,
+   "text": "in water and flies into a rage.",
+   "t0": 24.145,
+   "t1": 25.81,
+   "f0": 724,
+   "f1": 774,
+   "words": [
+    {
+     "w": "in",
+     "f": 724
+    },
+    {
+     "w": "water",
+     "f": 729
+    },
+    {
+     "w": "and",
+     "f": 739
+    },
+    {
+     "w": "flies",
+     "f": 745
+    },
+    {
+     "w": "into",
+     "f": 756
+    },
+    {
+     "w": "a",
+     "f": 764
+    },
+    {
+     "w": "rage.",
+     "f": 766
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 7,
+   "text": "He curses Vishnu:",
+   "t0": 26.26,
+   "t1": 27.194,
+   "f0": 788,
+   "f1": 816,
+   "words": [
+    {
+     "w": "He",
+     "f": 788
+    },
+    {
+     "w": "curses",
+     "f": 792
+    },
+    {
+     "w": "Vishnu:",
+     "f": 804
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 7,
+   "text": "you will suffer separation from your wife.",
+   "t0": 27.194,
+   "t1": 29.53,
+   "f0": 816,
+   "f1": 886,
+   "words": [
+    {
+     "w": "you",
+     "f": 816
+    },
+    {
+     "w": "will",
+     "f": 822
+    },
+    {
+     "w": "suffer",
+     "f": 830
+    },
+    {
+     "w": "separation",
+     "f": 842
+    },
+    {
+     "w": "from",
+     "f": 862
+    },
+    {
+     "w": "your",
+     "f": 870
+    },
+    {
+     "w": "wife.",
+     "f": 878
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 8,
+   "text": "You will beg a monkey's help",
+   "t0": 29.98,
+   "t1": 31.306,
+   "f0": 899,
+   "f1": 939,
+   "words": [
+    {
+     "w": "You",
+     "f": 899
+    },
+    {
+     "w": "will",
+     "f": 905
+    },
+    {
+     "w": "beg",
+     "f": 912
+    },
+    {
+     "w": "a",
+     "f": 917
+    },
+    {
+     "w": "monkey's",
+     "f": 919
+    },
+    {
+     "w": "help",
+     "f": 932
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 8,
+   "text": "to find her again.",
+   "t0": 31.306,
+   "t1": 32.15,
+   "f0": 939,
+   "f1": 964,
+   "words": [
+    {
+     "w": "to",
+     "f": 939
+    },
+    {
+     "w": "find",
+     "f": 943
+    },
+    {
+     "w": "her",
+     "f": 950
+    },
+    {
+     "w": "again.",
+     "f": 955
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 9,
+   "text": "Ages later Rama stands alone in Dandaka forest,",
+   "t0": 33.05,
+   "t1": 36.009,
+   "f0": 991,
+   "f1": 1080,
+   "words": [
+    {
+     "w": "Ages",
+     "f": 991
+    },
+    {
+     "w": "later",
+     "f": 1001
+    },
+    {
+     "w": "Rama",
+     "f": 1012
+    },
+    {
+     "w": "stands",
+     "f": 1021
+    },
+    {
+     "w": "alone",
+     "f": 1035
+    },
+    {
+     "w": "in",
+     "f": 1046
+    },
+    {
+     "w": "Dandaka",
+     "f": 1051
+    },
+    {
+     "w": "forest,",
+     "f": 1067
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 9,
+   "text": "Sita vanished.",
+   "t0": 36.009,
+   "t1": 36.92,
+   "f0": 1080,
+   "f1": 1108,
+   "words": [
+    {
+     "w": "Sita",
+     "f": 1080
+    },
+    {
+     "w": "vanished.",
+     "f": 1089
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 10,
+   "text": "The monkey army gathers at his feet,",
+   "t0": 37.37,
+   "t1": 39.407,
+   "f0": 1121,
+   "f1": 1182,
+   "words": [
+    {
+     "w": "The",
+     "f": 1121
+    },
+    {
+     "w": "monkey",
+     "f": 1127
+    },
+    {
+     "w": "army",
+     "f": 1140
+    },
+    {
+     "w": "gathers",
+     "f": 1148
+    },
+    {
+     "w": "at",
+     "f": 1163
+    },
+    {
+     "w": "his",
+     "f": 1167
+    },
+    {
+     "w": "feet,",
+     "f": 1174
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 10,
+   "text": "ready to serve.",
+   "t0": 39.407,
+   "t1": 40.25,
+   "f0": 1182,
+   "f1": 1208,
+   "words": [
+    {
+     "w": "ready",
+     "f": 1182
+    },
+    {
+     "w": "to",
+     "f": 1193
+    },
+    {
+     "w": "serve.",
+     "f": 1197
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 11,
+   "text": "Rama weeps, calling Sita's name into the wind.",
+   "t0": 41.15,
+   "t1": 43.76,
+   "f0": 1234,
+   "f1": 1313,
+   "words": [
+    {
+     "w": "Rama",
+     "f": 1234
+    },
+    {
+     "w": "weeps,",
+     "f": 1243
+    },
+    {
+     "w": "calling",
+     "f": 1254
+    },
+    {
+     "w": "Sita's",
+     "f": 1269
+    },
+    {
+     "w": "name",
+     "f": 1280
+    },
+    {
+     "w": "into",
+     "f": 1289
+    },
+    {
+     "w": "the",
+     "f": 1298
+    },
+    {
+     "w": "wind.",
+     "f": 1304
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 12,
+   "text": "Hanuman leaps across the ocean to Lanka's golden shore.",
+   "t0": 44.66,
+   "t1": 47.61,
+   "f0": 1340,
+   "f1": 1428,
+   "words": [
+    {
+     "w": "Hanuman",
+     "f": 1340
+    },
+    {
+     "w": "leaps",
+     "f": 1354
+    },
+    {
+     "w": "across",
+     "f": 1363
+    },
+    {
+     "w": "the",
+     "f": 1375
+    },
+    {
+     "w": "ocean",
+     "f": 1381
+    },
+    {
+     "w": "to",
+     "f": 1391
+    },
+    {
+     "w": "Lanka's",
+     "f": 1395
+    },
+    {
+     "w": "golden",
+     "f": 1407
+    },
+    {
+     "w": "shore.",
+     "f": 1418
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 13,
+   "text": "He carries a mountain of herbs to heal Lakshmana.",
+   "t0": 48.06,
+   "t1": 50.42,
+   "f0": 1442,
+   "f1": 1513,
+   "words": [
+    {
+     "w": "He",
+     "f": 1442
+    },
+    {
+     "w": "carries",
+     "f": 1445
+    },
+    {
+     "w": "a",
+     "f": 1458
+    },
+    {
+     "w": "mountain",
+     "f": 1460
+    },
+    {
+     "w": "of",
+     "f": 1474
+    },
+    {
+     "w": "herbs",
+     "f": 1477
+    },
+    {
+     "w": "to",
+     "f": 1486
+    },
+    {
+     "w": "heal",
+     "f": 1490
+    },
+    {
+     "w": "Lakshmana.",
+     "f": 1497
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 14,
+   "text": "The ancient curse fulfills itself,",
+   "t0": 51.32,
+   "t1": 53.271,
+   "f0": 1540,
+   "f1": 1598,
+   "words": [
+    {
+     "w": "The",
+     "f": 1540
+    },
+    {
+     "w": "ancient",
+     "f": 1546
+    },
+    {
+     "w": "curse",
+     "f": 1560
+    },
+    {
+     "w": "fulfills",
+     "f": 1570
+    },
+    {
+     "w": "itself,",
+     "f": 1586
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 14,
+   "text": "spoken long before this moment.",
+   "t0": 53.271,
+   "t1": 55.02,
+   "f0": 1598,
+   "f1": 1651,
+   "words": [
+    {
+     "w": "spoken",
+     "f": 1598
+    },
+    {
+     "w": "long",
+     "f": 1610
+    },
+    {
+     "w": "before",
+     "f": 1618
+    },
+    {
+     "w": "this",
+     "f": 1630
+    },
+    {
+     "w": "moment.",
+     "f": 1638
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 15,
+   "text": "Subscribe for a new story every day.",
+   "t0": 55.92,
+   "t1": 58.03,
+   "f0": 1678,
+   "f1": 1741,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1678
+    },
+    {
+     "w": "for",
+     "f": 1697
+    },
+    {
+     "w": "a",
+     "f": 1704
+    },
+    {
+     "w": "new",
+     "f": 1706
+    },
+    {
+     "w": "story",
+     "f": 1713
+    },
+    {
+     "w": "every",
+     "f": 1723
+    },
+    {
+     "w": "day.",
+     "f": 1734
+    }
+   ]
+  }
+ ]
+}

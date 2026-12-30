@@ -1,0 +1,10 @@
+{
+ "title": "The Curse That Made Rama Need a Monkey",
+ "description": "A sage's pride triggers a cosmic curse: Vishnu loses his wife and must beg a monkey's help. Ages later, Rama weeps in the forest while Hanuman leaps across the ocean, fulfilling the ancient word.",
+ "topic": "The Curse That Made Rama Need a Monkey",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 61.03,
+ "engine": "folk-art-video",
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+}
