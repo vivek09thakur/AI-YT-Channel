@@ -1,0 +1,913 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 58.98,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why did Sage Gautama curse his wife Ahalya to become invisible for thousands of years?",
+   "t0": 0.15,
+   "t1": 4.46,
+   "para": true,
+   "words": [
+    [
+     "why",
+     0.15,
+     0.34
+    ],
+    [
+     "did",
+     0.35,
+     0.52
+    ],
+    [
+     "sage",
+     0.54,
+     0.85
+    ],
+    [
+     "gautama",
+     0.86,
+     1.23
+    ],
+    [
+     "curse",
+     1.24,
+     1.52
+    ],
+    [
+     "his",
+     1.54,
+     1.67
+    ],
+    [
+     "wife",
+     1.68,
+     1.94
+    ],
+    [
+     "ahalya",
+     1.96,
+     2.33
+    ],
+    [
+     "to",
+     2.34,
+     2.46
+    ],
+    [
+     "become",
+     2.47,
+     2.76
+    ],
+    [
+     "invisible",
+     2.77,
+     3.23
+    ],
+    [
+     "for",
+     3.24,
+     3.38
+    ],
+    [
+     "thousands",
+     3.39,
+     3.82
+    ],
+    [
+     "of",
+     3.83,
+     3.89
+    ],
+    [
+     "years",
+     3.9,
+     4.38
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "King Indra desires Ahalya and tricks her by assuming the exact form of her husband.",
+   "t0": 5.36,
+   "t1": 9.56,
+   "para": true,
+   "words": [
+    [
+     "king",
+     5.36,
+     5.61
+    ],
+    [
+     "indra",
+     5.62,
+     5.87
+    ],
+    [
+     "desires",
+     5.89,
+     6.4
+    ],
+    [
+     "ahalya",
+     6.41,
+     6.81
+    ],
+    [
+     "and",
+     6.82,
+     6.94
+    ],
+    [
+     "tricks",
+     6.95,
+     7.25
+    ],
+    [
+     "her",
+     7.26,
+     7.36
+    ],
+    [
+     "by",
+     7.37,
+     7.52
+    ],
+    [
+     "assuming",
+     7.53,
+     7.97
+    ],
+    [
+     "the",
+     7.98,
+     8.03
+    ],
+    [
+     "exact",
+     8.05,
+     8.5
+    ],
+    [
+     "form",
+     8.51,
+     8.77
+    ],
+    [
+     "of",
+     8.78,
+     8.86
+    ],
+    [
+     "her",
+     8.87,
+     8.98
+    ],
+    [
+     "husband",
+     8.99,
+     9.49
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "The real sage returns and discovers the severe deception instantly.",
+   "t0": 10.01,
+   "t1": 13.36,
+   "para": false,
+   "words": [
+    [
+     "the",
+     10.01,
+     10.09
+    ],
+    [
+     "real",
+     10.1,
+     10.37
+    ],
+    [
+     "sage",
+     10.38,
+     10.7
+    ],
+    [
+     "returns",
+     10.71,
+     11.18
+    ],
+    [
+     "and",
+     11.19,
+     11.28
+    ],
+    [
+     "discovers",
+     11.29,
+     11.77
+    ],
+    [
+     "the",
+     11.78,
+     11.87
+    ],
+    [
+     "severe",
+     11.88,
+     12.27
+    ],
+    [
+     "deception",
+     12.28,
+     12.73
+    ],
+    [
+     "instantly",
+     12.74,
+     13.31
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Gautama curses Indra with a terrible loss of his royal and divine glory.",
+   "t0": 14.26,
+   "t1": 17.91,
+   "para": true,
+   "words": [
+    [
+     "gautama",
+     14.26,
+     14.61
+    ],
+    [
+     "curses",
+     14.62,
+     15.0
+    ],
+    [
+     "indra",
+     15.01,
+     15.34
+    ],
+    [
+     "with",
+     15.35,
+     15.48
+    ],
+    [
+     "a",
+     15.49,
+     15.55
+    ],
+    [
+     "terrible",
+     15.56,
+     15.99
+    ],
+    [
+     "loss",
+     16.0,
+     16.28
+    ],
+    [
+     "of",
+     16.3,
+     16.36
+    ],
+    [
+     "his",
+     16.37,
+     16.53
+    ],
+    [
+     "royal",
+     16.55,
+     16.94
+    ],
+    [
+     "and",
+     16.95,
+     17.02
+    ],
+    [
+     "divine",
+     17.03,
+     17.39
+    ],
+    [
+     "glory",
+     17.4,
+     17.86
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "He then turns to Ahalya and gives her a stern sentence.",
+   "t0": 18.36,
+   "t1": 21.21,
+   "para": false,
+   "words": [
+    [
+     "he",
+     18.36,
+     18.47
+    ],
+    [
+     "then",
+     18.48,
+     18.73
+    ],
+    [
+     "turns",
+     18.74,
+     19.06
+    ],
+    [
+     "to",
+     19.07,
+     19.17
+    ],
+    [
+     "ahalya",
+     19.19,
+     19.62
+    ],
+    [
+     "and",
+     19.63,
+     19.75
+    ],
+    [
+     "gives",
+     19.77,
+     20.0
+    ],
+    [
+     "her",
+     20.02,
+     20.11
+    ],
+    [
+     "a",
+     20.12,
+     20.17
+    ],
+    [
+     "stern",
+     20.19,
+     20.52
+    ],
+    [
+     "sentence",
+     20.53,
+     21.13
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "She must remain unseen by all living creatures, fasting on air alone in the empty hermitage.",
+   "t0": 21.66,
+   "t1": 26.77,
+   "para": false,
+   "words": [
+    [
+     "she",
+     21.66,
+     21.82
+    ],
+    [
+     "must",
+     21.83,
+     22.08
+    ],
+    [
+     "remain",
+     22.09,
+     22.49
+    ],
+    [
+     "unseen",
+     22.5,
+     23.0
+    ],
+    [
+     "by",
+     23.01,
+     23.16
+    ],
+    [
+     "all",
+     23.17,
+     23.4
+    ],
+    [
+     "living",
+     23.41,
+     23.65
+    ],
+    [
+     "creatures",
+     23.66,
+     24.2
+    ],
+    [
+     "fasting",
+     24.44,
+     24.87
+    ],
+    [
+     "on",
+     24.89,
+     25.05
+    ],
+    [
+     "air",
+     25.06,
+     25.24
+    ],
+    [
+     "alone",
+     25.25,
+     25.62
+    ],
+    [
+     "in",
+     25.64,
+     25.69
+    ],
+    [
+     "the",
+     25.7,
+     25.76
+    ],
+    [
+     "empty",
+     25.77,
+     26.09
+    ],
+    [
+     "hermitage",
+     26.1,
+     26.68
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Gautama declares she will be purified only when Prince Rama steps into their ruined home.",
+   "t0": 27.22,
+   "t1": 31.53,
+   "para": false,
+   "words": [
+    [
+     "gautama",
+     27.22,
+     27.6
+    ],
+    [
+     "declares",
+     27.61,
+     28.05
+    ],
+    [
+     "she",
+     28.06,
+     28.19
+    ],
+    [
+     "will",
+     28.2,
+     28.3
+    ],
+    [
+     "be",
+     28.31,
+     28.41
+    ],
+    [
+     "purified",
+     28.42,
+     29.07
+    ],
+    [
+     "only",
+     29.08,
+     29.31
+    ],
+    [
+     "when",
+     29.32,
+     29.48
+    ],
+    [
+     "prince",
+     29.49,
+     29.77
+    ],
+    [
+     "rama",
+     29.78,
+     30.06
+    ],
+    [
+     "steps",
+     30.07,
+     30.42
+    ],
+    [
+     "into",
+     30.43,
+     30.63
+    ],
+    [
+     "their",
+     30.64,
+     30.82
+    ],
+    [
+     "ruined",
+     30.83,
+     31.09
+    ],
+    [
+     "home",
+     31.1,
+     31.45
+    ]
+   ]
+  },
+  {
+   "i": 7,
+   "text": "A long age passes in total solitude.",
+   "t0": 32.43,
+   "t1": 34.76,
+   "para": true,
+   "words": [
+    [
+     "a",
+     32.43,
+     32.49
+    ],
+    [
+     "long",
+     32.5,
+     32.83
+    ],
+    [
+     "age",
+     32.84,
+     33.08
+    ],
+    [
+     "passes",
+     33.09,
+     33.54
+    ],
+    [
+     "in",
+     33.55,
+     33.67
+    ],
+    [
+     "total",
+     33.68,
+     34.01
+    ],
+    [
+     "solitude",
+     34.02,
+     34.68
+    ]
+   ]
+  },
+  {
+   "i": 8,
+   "text": "The ashram slowly turns to dust.",
+   "t0": 35.21,
+   "t1": 37.22,
+   "para": false,
+   "words": [
+    [
+     "the",
+     35.21,
+     35.32
+    ],
+    [
+     "ashram",
+     35.33,
+     35.74
+    ],
+    [
+     "slowly",
+     35.75,
+     36.18
+    ],
+    [
+     "turns",
+     36.19,
+     36.53
+    ],
+    [
+     "to",
+     36.55,
+     36.64
+    ],
+    [
+     "dust",
+     36.65,
+     37.14
+    ]
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Then Rama and Lakshmana arrive following Sage Vishwamitra.",
+   "t0": 38.12,
+   "t1": 41.46,
+   "para": true,
+   "words": [
+    [
+     "then",
+     38.12,
+     38.38
+    ],
+    [
+     "rama",
+     38.39,
+     38.74
+    ],
+    [
+     "and",
+     38.75,
+     38.87
+    ],
+    [
+     "lakshmana",
+     38.88,
+     39.48
+    ],
+    [
+     "arrive",
+     39.49,
+     39.86
+    ],
+    [
+     "following",
+     39.87,
+     40.3
+    ],
+    [
+     "sage",
+     40.31,
+     40.64
+    ],
+    [
+     "vishwamitra",
+     40.65,
+     41.38
+    ]
+   ]
+  },
+  {
+   "i": 10,
+   "text": "Rama enters the courtyard and sees her shining like a fire hidden by thick smoke.",
+   "t0": 41.91,
+   "t1": 45.95,
+   "para": false,
+   "words": [
+    [
+     "rama",
+     41.91,
+     42.24
+    ],
+    [
+     "enters",
+     42.26,
+     42.53
+    ],
+    [
+     "the",
+     42.54,
+     42.63
+    ],
+    [
+     "courtyard",
+     42.64,
+     43.14
+    ],
+    [
+     "and",
+     43.15,
+     43.29
+    ],
+    [
+     "sees",
+     43.3,
+     43.56
+    ],
+    [
+     "her",
+     43.57,
+     43.69
+    ],
+    [
+     "shining",
+     43.7,
+     44.09
+    ],
+    [
+     "like",
+     44.1,
+     44.24
+    ],
+    [
+     "a",
+     44.26,
+     44.32
+    ],
+    [
+     "fire",
+     44.34,
+     44.69
+    ],
+    [
+     "hidden",
+     44.7,
+     44.96
+    ],
+    [
+     "by",
+     44.97,
+     45.11
+    ],
+    [
+     "thick",
+     45.12,
+     45.37
+    ],
+    [
+     "smoke",
+     45.38,
+     45.85
+    ]
+   ]
+  },
+  {
+   "i": 11,
+   "text": "Ahalya welcomes the royal guests with deep reverence.",
+   "t0": 46.4,
+   "t1": 49.15,
+   "para": false,
+   "words": [
+    [
+     "ahalya",
+     46.4,
+     46.76
+    ],
+    [
+     "welcomes",
+     46.78,
+     47.2
+    ],
+    [
+     "the",
+     47.21,
+     47.3
+    ],
+    [
+     "royal",
+     47.31,
+     47.65
+    ],
+    [
+     "guests",
+     47.66,
+     48.05
+    ],
+    [
+     "with",
+     48.06,
+     48.22
+    ],
+    [
+     "deep",
+     48.23,
+     48.46
+    ],
+    [
+     "reverence",
+     48.47,
+     49.07
+    ]
+   ]
+  },
+  {
+   "i": 12,
+   "text": "Her long penance ends as she regains her visible form.",
+   "t0": 50.05,
+   "t1": 52.98,
+   "para": true,
+   "words": [
+    [
+     "her",
+     50.05,
+     50.19
+    ],
+    [
+     "long",
+     50.2,
+     50.52
+    ],
+    [
+     "penance",
+     50.53,
+     50.9
+    ],
+    [
+     "ends",
+     50.92,
+     51.25
+    ],
+    [
+     "as",
+     51.26,
+     51.36
+    ],
+    [
+     "she",
+     51.37,
+     51.53
+    ],
+    [
+     "regains",
+     51.54,
+     52.0
+    ],
+    [
+     "her",
+     52.01,
+     52.1
+    ],
+    [
+     "visible",
+     52.11,
+     52.46
+    ],
+    [
+     "form",
+     52.47,
+     52.9
+    ]
+   ]
+  },
+  {
+   "i": 13,
+   "text": "Subscribe for a new story every day.",
+   "t0": 53.88,
+   "t1": 55.98,
+   "para": true,
+   "words": [
+    [
+     "subscribe",
+     53.88,
+     54.47
+    ],
+    [
+     "for",
+     54.48,
+     54.64
+    ],
+    [
+     "a",
+     54.65,
+     54.69
+    ],
+    [
+     "new",
+     54.7,
+     54.88
+    ],
+    [
+     "story",
+     54.89,
+     55.3
+    ],
+    [
+     "every",
+     55.31,
+     55.55
+    ],
+    [
+     "day",
+     55.56,
+     55.92
+    ]
+   ]
+  }
+ ]
+}
