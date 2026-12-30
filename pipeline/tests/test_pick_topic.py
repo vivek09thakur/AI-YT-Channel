@@ -54,17 +54,14 @@ class ChannelFandomLane(unittest.TestCase):
             self.assertNotEqual(g, next((e['genre'] for e in history if e['genre'] in pt.POP), None))
             history.insert(0, {'genre': g})
 
-    def test_pokemon_and_ben10_take_turns_and_the_mcu_is_never_drawn(self):
-        """NotebookLM ends most MCU videos in GENERATION_FAILED (five of seven runs up to 30 Dec 2026), so no lane picks it."""
-        rnd, history = random.Random(13), used('space', 'mcu')
-        for _ in range(200):
+    def test_pokemon_leads_and_every_franchise_comes_round(self):
+        rnd, history = random.Random(13), []
+        for _ in range(600):
             history.insert(0, {'genre': pt.next_fandom(history, rnd)})
-        drawn = [e['genre'] for e in history[:200]]
-        self.assertEqual(set(drawn), {'pokemon', 'ben10'})
-        self.assertTrue(all(a != b for a, b in zip(drawn, drawn[1:])), 'a Pokemon and a Ben 10 short a day')
-        for seed in range(30):
-            self.assertNotEqual(pt.next_genre(used('physics', 'space', 'science', 'ben10'), random.Random(seed)), 'mcu', 'the auto lane neither')
-        self.assertIn('mcu', pt.GENRES, 'by hand it can still be asked for')
+        n = {g: sum(e['genre'] == g for e in history) for g in pt.POP}
+        self.assertGreater(n['pokemon'], n['ben10'])
+        self.assertGreater(n['pokemon'], n['mcu'])
+        self.assertGreater(min(n.values()), 150, n)
 
     def run_main(self, genre, index):
         """main() without an LLM key: the lane it prints and the genre of the topic it takes from topics.json."""
@@ -108,7 +105,7 @@ class ChannelFandomLane(unittest.TestCase):
         self.assertNotIn('physics', text)
         for g in pt.POP:
             self.assertIn(g, pt.POP_RULES)
-        self.assertTrue(set(pt.FANDOM_WEIGHT) <= set(pt.POP))
+            self.assertIn(g, pt.FANDOM_WEIGHT)
 
     def test_workflow_schedule_uses_it(self):
         text = (ROOT / '.github' / 'workflows' / 'generate-notebooklm-short.yml').read_text(encoding='utf-8')

@@ -1,11 +1,9 @@
 name: Generate - NotebookLM fact short
 
 # Fully automatic: an LLM looks at the shorts already on the videos branch (nlm.json) and picks a fresh topic, a fandom
-# one every time since 30 Dec 2026: a "why / how" question about Pokemon or Ben 10, in turns (never the franchise that
-# went out last; pipeline/notebooklm/pick_topic.py FANDOM_WEIGHT). The channel is a fandom channel since
+# one every time since 30 Dec 2026: a "why / how" question about Pokemon, Ben 10 or the MCU (by weight, never the
+# franchise that went out last; pipeline/notebooklm/pick_topic.py FANDOM_WEIGHT). The channel is a fandom channel since
 # then: up to 28 Dec its nine fandom shorts had a median of 134 views on YouTube against about 40 for the science ones.
-# The MCU is not picked by itself: NotebookLM fails to make a video of most MCU topics (five of the seven runs up to
-# 30 Dec ended in GENERATION_FAILED, and no run with another topic ever did); genre = mcu by hand still asks for one.
 # Until then it was a science short (mostly physics / space / everyday science) with a fandom one at most one in four;
 # genre = auto still does that for a run by hand. Falls back to a random unpublished topic of the franchise from
 # pipeline/notebooklm/topics.json when no LLM key is set. Then it lets NotebookLM research
@@ -44,7 +42,7 @@ on:
   workflow_dispatch:
     inputs:
       genre:
-        description: 'Topic pool for the pick: fandom = Pokemon and Ben 10 in turns (what the schedule uses); pokemon / ben10 / mcu = that franchise (NotebookLM fails most MCU videos); auto = a science short, a franchise at most one in four; the rest = that science genre'
+        description: 'Topic pool for the pick: fandom = Pokemon / Ben 10 / MCU every time (what the schedule uses); pokemon / ben10 / mcu = that franchise; auto = a science short, a franchise at most one in four; the rest = that science genre'
         required: true
         type: choice
         default: fandom
