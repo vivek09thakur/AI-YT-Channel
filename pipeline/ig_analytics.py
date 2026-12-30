@@ -8,14 +8,18 @@ and asks the Instagram Graph API, per account:
   - insights per post       : views (plays), reach, saves, shares, total interactions, average watch time of a Reel
 and writes a Markdown report (stdout + $GITHUB_STEP_SUMMARY) and a JSON file per account under --out/instagram. The
 subfolder keeps them away from the YouTube files in --out, which learn_feedback.py and tune_slots.py read as channels.
+With --digest it also writes one small file for the dashboard's Insights page (notes/instagram.json on the videos
+branch, published by the notes and slots tasks of the Maintain workflow): per account the followers, the posts of the
+period with their counts, the totals, the medians and the posting hours; an account that could not be read is in it
+with the reason.
 Standard library only. Insights need the instagram_manage_insights (Facebook Login) or instagram_business_manage_insights
 (Instagram Login) permission on the token; without it the public counts (likes, comments) are still reported. Insight
 counts are lifetime, unlike the YouTube Analytics period, so a post from yesterday is compared against older ones with
 that in mind (the hour-of-day finding only uses posts at least 2 days old).
 
-  python pipeline/ig_analytics.py --days 28 --videos 30 --out analytics
+  python pipeline/ig_analytics.py --days 28 --videos 30 --out analytics --digest notes/instagram.json
 """
-import argparse, json, os, statistics, sys, urllib.error, urllib.parse, urllib.request
+import argparse, json, os, re, statistics, sys, urllib.error, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -165,6 +169,43 @@ def findings(info):
     return out
 
 
+def scrub(message):
+    """An API message as it may be published: account ids and other long numbers taken out, cut to a line."""
+    return re.sub(r'\d{9,}', '<id>', str(message))[:200]
+
+
+def median(values):
+    """Median as a whole number where it is one, else with one decimal; 0 for no values."""
+    if not values:
+        return 0
+    m = statistics.median(values)
+    return int(m) if m == int(m) else round(m, 1)
+
+
+def summary(info, today=None):
+    """One account for the dashboard: its posts newest first with the counts that are known (the likes and comments
+    of the insights, else the public ones), their totals and medians, and the posting hours. The hours only count
+    posts at least 2 days old, like the report: the counts are lifetime, so a post of today has had no time."""
+    posts = [{'title': v['title'][:100], 'url': v['permalink'], 'published': v['published'], 'hour': v['hour_ist'],
+              'likes': v['likes'] or v['public_likes'], 'comments': v['comments'] or v['public_comments'],
+              'views': v['views'], 'reach': v['reach'], 'saves': v['saves'], 'shares': v['shares'], 'watch': v['avg_watch']}
+             for v in sorted(info['videos'], key=lambda v: v['published_at'], reverse=True)]
+    settled = ((today or date.today()) - timedelta(days=2)).isoformat()
+    hours = {}
+    for p in posts:
+        if p['published'] <= settled:
+            hours.setdefault(p['hour'], []).append(p)
+    seen = [p['views'] for p in posts if p['views']]
+    return {'account': info['account'], 'label': info['label'], 'username': info['username'], 'groups': info['groups'],
+            'followers': info['followers'], 'media_count': info['media_count'], 'start': info['start'], 'end': info['end'],
+            'insights': not info.get('insights_error'), 'insights_error': scrub(info.get('insights_error', '')),
+            'totals': {k: sum(p[k] for p in posts) for k in ('likes', 'comments', 'views', 'reach', 'saves', 'shares')},
+            'median': {'likes': median([p['likes'] for p in posts]), 'views': median(seen)},
+            'hours': [{'hour': h, 'n': len(b), 'median_likes': median([p['likes'] for p in b]),
+                       'median_views': median([p['views'] for p in b if p['views']])} for h, b in sorted(hours.items())],
+            'posts': posts}
+
+
 def markdown(info):
     lines = [f'## @{info["username"]} ({info["label"]}) - {info["start"]} to {info["end"]}',
              f'{info["followers"]} followers, {info["media_count"]} posts. Counts are lifetime per post.', '']
@@ -188,6 +229,7 @@ def main():
     ap.add_argument('--videos', type=int, default=30, help='how many of the latest posts to fetch per account')
     ap.add_argument('--group', default='', help='only accounts whose IG_USERn_FOR includes this group')
     ap.add_argument('--out', default='analytics')
+    ap.add_argument('--digest', default='', help='also write the accounts in short for the dashboard (notes/instagram.json)')
     a = ap.parse_args()
     accs = [x for x in upload_accounts.accounts()['instagram'] if upload_accounts.allowed(x, a.group)]
     if not accs:
@@ -196,16 +238,22 @@ def main():
     host = os.environ.get('IG_GRAPH_HOST', '').strip() or 'graph.facebook.com'
     out = Path(a.out) / 'instagram'
     out.mkdir(parents=True, exist_ok=True)
-    parts = []
+    parts, short = [], []
     for acc in accs:
         try:
             info = analyse(host, acc, a.days, a.videos)
         except (ApiError, urllib.error.URLError, OSError, KeyError, ValueError) as e:
             print(f"::warning::Instagram account {acc['label']} ({acc['name']}): {e}", file=sys.stderr)
             parts.append(f'## {acc["label"]} ({acc["name"]})\n\nNot reported: {e}\n')
+            short.append({'account': acc['name'], 'label': acc['label'], 'groups': sorted(acc.get('for') or []), 'error': scrub(e)})
             continue
         (out / f"{acc['name']}.json").write_text(json.dumps(info, indent=1, ensure_ascii=False), encoding='utf-8')
         parts.append(markdown(info))
+        short.append(summary(info))
+    if a.digest:
+        Path(a.digest).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.digest).write_text(json.dumps({'generated': datetime.now(timezone.utc).isoformat(timespec='minutes'), 'days': a.days, 'accounts': short},
+                                             indent=1, ensure_ascii=False), encoding='utf-8')
     text = '# Instagram\n\n' + '\n'.join(parts)
     (out / 'report.md').write_text(text, encoding='utf-8')
     print(text)
