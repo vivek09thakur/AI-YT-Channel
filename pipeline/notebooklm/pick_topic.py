@@ -8,11 +8,13 @@ Like pick_story.py / pick_fact.py: the published index (nlm.json from the videos
 LLM, which returns one fresh, specific explainer topic. Two kinds of short: a pop-culture one (POP: pokemon, ben10, mcu)
 and a science one (physics and everyday mechanics most of the time, technology / ai at most one in five and never right
 after one went out: RARE, WEIGHT). --genre says which come up:
-  fandom  every short a pop-culture one, the franchise by FANDOM_WEIGHT and never the one that went out last
+  fandom  every short a pop-culture one, a franchise of FANDOM_WEIGHT and never the one that went out last
           (next_fandom). What the workflow uses since 30 Dec 2026, when the channel became a fandom channel.
   auto    the rule until then: science, and a pop-culture short at most one in four, only when none of the three newest
           published entries is pop (next_genre).
   a genre name forces that genre (also past the lane and rare-genre rules).
+Neither lane picks the MCU by itself (see FANDOM_WEIGHT): NotebookLM fails to make a video of most MCU topics. --genre
+mcu still asks for one.
 --feedback is the audience-notes file the Maintain workflow writes from YouTube analytics; it goes
 into the prompt as is. --told is the title of every upload on the channel (notes/told-nlm.txt, pipeline/told.py): the
 index only knows this workflow's own shorts, and on 20 and 21 Dec 2026 the channel asked "Why Does a Curveball Curve
@@ -36,13 +38,17 @@ from social import title_case  # noqa: E402
 from dedupe import confirmed_match, earlier_lines, same_episode_prompt, told_entries  # noqa: E402
 
 SCIENCE = ('science', 'technology', 'ai', 'space', 'physics')
-POP = ('pokemon', 'ben10', 'mcu')   # the pop-culture genres: every short in the fandom lane, one in POP_EVERY in the auto lane
+POP = ('pokemon', 'ben10', 'mcu')   # the pop-culture genres (the lanes pick among FANDOM_WEIGHT; the MCU only by hand)
 POP_EVERY = 4                       # auto lane: pop culture only when the newest POP_EVERY - 1 published shorts were all science
-# The fandom lane (--genre fandom): how often each franchise comes up. From the channel's own shorts up to 28 Dec 2026.
-# YouTube views: Pokemon 1014 / 980 / 341, the MCU 262 / 134 / 55, Ben 10 36 / 15 / 3 (the science shorts: a median of
-# about 40). Instagram likes up to 18 Dec, the last count there is: Ben 10 80 and 56, Pokemon 14, the MCU 1. Pokemon is
-# first on YouTube and second on Instagram; Ben 10 and the MCU each lead the other on one of the two.
-FANDOM_WEIGHT = {'pokemon': 3, 'ben10': 2, 'mcu': 2}
+# The franchises a lane picks by itself, and how often each comes up when there is a choice. From the channel's own
+# shorts up to 28 Dec 2026. YouTube views: Pokemon 1014 / 980 / 341, Ben 10 36 / 15 / 3 (the science shorts: a median of
+# about 40). Instagram likes up to 18 Dec, the last count there is: Ben 10 80 and 56, Pokemon 14.
+# The MCU is not among them, although its shorts were watched (262 / 134 / 55 views): NotebookLM fails to make the
+# video. Of the seven runs with an MCU topic up to 30 Dec 2026 five ended in GENERATION_FAILED, each after a second try
+# in the same notebook (Thor's hammer three times, Iron Man's suit, Doctor Strange; only Captain America's shield and
+# the Hulk went through), and no run with any other topic ever did, Pokemon and Ben 10 included. On 30 Dec, the first
+# day of the fandom lane, the first two runs both drew the MCU and both failed. `--genre mcu` by hand still asks for one.
+FANDOM_WEIGHT = {'pokemon': 3, 'ben10': 2}
 GENRES = [*SCIENCE, *POP]
 # how often each science genre should come up when the pick is automatic. From the channel's own numbers: physics / space /
 # everyday-body science Shorts (re-entry 1150 views, lightning 916, bike gears 405, soap bubbles 405) against ai /
@@ -180,14 +186,15 @@ def next_genre(used, rnd=random):
     if not genres or any(g in POP for g in genres[:POP_EVERY - 1]):
         return ''
     last_pop = next((g for g in genres if g in POP), None)
-    return rnd.choice([g for g in POP if g != last_pop])
+    return rnd.choice([g for g in FANDOM_WEIGHT if g != last_pop])
 
 
 def next_fandom(used, rnd=random):
-    """The franchise of the next short in the fandom lane: any but the one that went out last, by FANDOM_WEIGHT."""
+    """The franchise of the next short in the fandom lane: one of FANDOM_WEIGHT, any but the one that went out last (by
+    weight when that leaves more than one). With two franchises they take turns: a Pokemon and a Ben 10 short a day."""
     last_pop = next((g for g in (str(e.get('genre', '')).lower() for e in used) if g in POP), None)
-    pool = [g for g in POP if g != last_pop]
-    return rnd.choices(pool, weights=[FANDOM_WEIGHT.get(g, 1) for g in pool])[0]
+    pool = [g for g in FANDOM_WEIGHT if g != last_pop]
+    return rnd.choices(pool, weights=[FANDOM_WEIGHT[g] for g in pool])[0]
 
 
 def check(ans, used, want_genre, told=()):
