@@ -1,0 +1,12 @@
+[
+ {
+  "name": "liver",
+  "draw": "a healthy reddish-brown cartoon human liver with two main lobes, smooth rounded edges and a glossy finish",
+  "answer": true
+ },
+ {
+  "name": "prometheus",
+  "draw": "an ancient Greek mythological man with a beard and a toga, looking up while chained to a rock",
+  "answer": false
+ }
+]

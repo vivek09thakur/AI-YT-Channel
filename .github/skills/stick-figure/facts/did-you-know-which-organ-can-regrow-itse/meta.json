@@ -1,0 +1,21 @@
+{
+ "title": "Which organ can completely regrow itself?",
+ "description": "The human liver is the only internal organ capable of completely regenerating itself from just a small portion.",
+ "question": "Did you know which organ can regrow itself?",
+ "fact": "It is the liver!",
+ "category": "Science",
+ "topic": "Did you know which organ can regrow itself?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 25.51,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 4,
+ "input_tokens": 123396,
+ "output_tokens": 12157,
+ "objects": [
+  "liver",
+  "prometheus"
+ ]
+}
