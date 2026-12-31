@@ -1,0 +1,24 @@
+[
+ {
+  "name": "golf-club",
+  "draw": "a classic six-iron golf club with a sleek silver metallic shaft, a dark textured grip handle, and an angled polished silver iron clubhead",
+  "answer": true
+ },
+ {
+  "name": "golf-ball",
+  "draw": "a bright white dimpled golf ball with clear circular crater-like pits across its round surface and soft grey shadows",
+  "answer": true
+ },
+ {
+  "name": "astronaut",
+  "draw": "a cartoon astronaut in a bulky white Apollo spacesuit, golden reflective helmet visor, life support backpack, and thick white gloves"
+ },
+ {
+  "name": "lunar-lander",
+  "draw": "the Apollo lunar module lander with a gold-foil wrapped lower stage, four extended landing legs with round pads, and a grey cabin top"
+ },
+ {
+  "name": "earth",
+  "draw": "a vibrant blue planet Earth with swirling white clouds and distinct green and brown continents, viewed from deep space"
+ }
+]
