@@ -1,0 +1,17 @@
+[
+ {
+  "name": "armadillo",
+  "draw": "a cute cartoon armadillo with a hard segmented brown bony shell, pointy snout, round ears and short legs",
+  "answer": true
+ },
+ {
+  "name": "fingernail",
+  "draw": "a close up of a neat human fingernail on a finger tip with a pink nail bed and clean white edge",
+  "answer": false
+ },
+ {
+  "name": "bullet",
+  "draw": "a shiny metallic bullet with a brass casing and a pointed silver tip",
+  "answer": false
+ }
+]

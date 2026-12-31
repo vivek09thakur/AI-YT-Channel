@@ -1,0 +1,22 @@
+{
+ "title": "Which mammal is completely bulletproof?",
+ "description": "The armadillo has a shell made of bony plates covered in keratin that is so tough it can bounce bullets.",
+ "question": "Which mammal is completely bulletproof?",
+ "fact": "The armadillo has a shell so tough it can bounce bullets.",
+ "category": "Animals",
+ "topic": "Which mammal is completely bulletproof?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 28.91,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 3,
+ "input_tokens": 88739,
+ "output_tokens": 9738,
+ "objects": [
+  "armadillo",
+  "fingernail",
+  "bullet"
+ ]
+}
