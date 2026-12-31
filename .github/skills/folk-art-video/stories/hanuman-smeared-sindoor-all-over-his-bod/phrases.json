@@ -1,0 +1,894 @@
+{
+ "fps": 30,
+ "duration": 64.91,
+ "total_frames": 1947,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Why did Hanuman cover his entire body with sindoor?",
+   "t0": 0.15,
+   "t1": 2.94,
+   "f0": 4,
+   "f1": 88,
+   "words": [
+    {
+     "w": "Why",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "Hanuman",
+     "f": 16
+    },
+    {
+     "w": "cover",
+     "f": 30
+    },
+    {
+     "w": "his",
+     "f": 40
+    },
+    {
+     "w": "entire",
+     "f": 46
+    },
+    {
+     "w": "body",
+     "f": 58
+    },
+    {
+     "w": "with",
+     "f": 66
+    },
+    {
+     "w": "sindoor?",
+     "f": 74
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 1,
+   "text": "Sita applies vermilion to",
+   "t0": 3.84,
+   "t1": 5.118,
+   "f0": 115,
+   "f1": 154,
+   "words": [
+    {
+     "w": "Sita",
+     "f": 115
+    },
+    {
+     "w": "applies",
+     "f": 122
+    },
+    {
+     "w": "vermilion",
+     "f": 134
+    },
+    {
+     "w": "to",
+     "f": 150
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "her hair parting in the palace garden.",
+   "t0": 5.118,
+   "t1": 6.92,
+   "f0": 154,
+   "f1": 208,
+   "words": [
+    {
+     "w": "her",
+     "f": 154
+    },
+    {
+     "w": "hair",
+     "f": 159
+    },
+    {
+     "w": "parting",
+     "f": 166
+    },
+    {
+     "w": "in",
+     "f": 178
+    },
+    {
+     "w": "the",
+     "f": 181
+    },
+    {
+     "w": "palace",
+     "f": 187
+    },
+    {
+     "w": "garden.",
+     "f": 197
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Hanuman watches, never having seen the ritual.",
+   "t0": 7.37,
+   "t1": 9.98,
+   "f0": 221,
+   "f1": 299,
+   "words": [
+    {
+     "w": "Hanuman",
+     "f": 221
+    },
+    {
+     "w": "watches,",
+     "f": 236
+    },
+    {
+     "w": "never",
+     "f": 250
+    },
+    {
+     "w": "having",
+     "f": 260
+    },
+    {
+     "w": "seen",
+     "f": 273
+    },
+    {
+     "w": "the",
+     "f": 281
+    },
+    {
+     "w": "ritual.",
+     "f": 287
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "The red dust catches the morning light.",
+   "t0": 10.43,
+   "t1": 12.34,
+   "f0": 313,
+   "f1": 370,
+   "words": [
+    {
+     "w": "The",
+     "f": 313
+    },
+    {
+     "w": "red",
+     "f": 318
+    },
+    {
+     "w": "dust",
+     "f": 324
+    },
+    {
+     "w": "catches",
+     "f": 331
+    },
+    {
+     "w": "the",
+     "f": 343
+    },
+    {
+     "w": "morning",
+     "f": 349
+    },
+    {
+     "w": "light.",
+     "f": 361
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "He asks why.",
+   "t0": 13.24,
+   "t1": 14.26,
+   "f0": 397,
+   "f1": 428,
+   "words": [
+    {
+     "w": "He",
+     "f": 397
+    },
+    {
+     "w": "asks",
+     "f": 404
+    },
+    {
+     "w": "why.",
+     "f": 418
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "She says a pinch of sindoor lengthens Rama's life.",
+   "t0": 14.71,
+   "t1": 17.33,
+   "f0": 441,
+   "f1": 520,
+   "words": [
+    {
+     "w": "She",
+     "f": 441
+    },
+    {
+     "w": "says",
+     "f": 447
+    },
+    {
+     "w": "a",
+     "f": 455
+    },
+    {
+     "w": "pinch",
+     "f": 457
+    },
+    {
+     "w": "of",
+     "f": 467
+    },
+    {
+     "w": "sindoor",
+     "f": 471
+    },
+    {
+     "w": "lengthens",
+     "f": 485
+    },
+    {
+     "w": "Rama's",
+     "f": 502
+    },
+    {
+     "w": "life.",
+     "f": 512
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 6,
+   "text": "Hanuman nods, thinking.",
+   "t0": 17.78,
+   "t1": 19.48,
+   "f0": 533,
+   "f1": 584,
+   "words": [
+    {
+     "w": "Hanuman",
+     "f": 533
+    },
+    {
+     "w": "nods,",
+     "f": 552
+    },
+    {
+     "w": "thinking.",
+     "f": 563
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 7,
+   "text": "He decides to test the logic.",
+   "t0": 19.93,
+   "t1": 21.73,
+   "f0": 598,
+   "f1": 652,
+   "words": [
+    {
+     "w": "He",
+     "f": 598
+    },
+    {
+     "w": "decides",
+     "f": 603
+    },
+    {
+     "w": "to",
+     "f": 619
+    },
+    {
+     "w": "test",
+     "f": 624
+    },
+    {
+     "w": "the",
+     "f": 633
+    },
+    {
+     "w": "logic.",
+     "f": 640
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 8,
+   "text": "If a pinch grants years,",
+   "t0": 22.63,
+   "t1": 23.889,
+   "f0": 679,
+   "f1": 717,
+   "words": [
+    {
+     "w": "If",
+     "f": 679
+    },
+    {
+     "w": "a",
+     "f": 683
+    },
+    {
+     "w": "pinch",
+     "f": 685
+    },
+    {
+     "w": "grants",
+     "f": 695
+    },
+    {
+     "w": "years,",
+     "f": 707
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 8,
+   "text": "the whole body grants immortality.",
+   "t0": 23.889,
+   "t1": 25.81,
+   "f0": 717,
+   "f1": 774,
+   "words": [
+    {
+     "w": "the",
+     "f": 717
+    },
+    {
+     "w": "whole",
+     "f": 723
+    },
+    {
+     "w": "body",
+     "f": 733
+    },
+    {
+     "w": "grants",
+     "f": 741
+    },
+    {
+     "w": "immortality.",
+     "f": 752
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 9,
+   "text": "He waits until she leaves the box.",
+   "t0": 26.26,
+   "t1": 28.15,
+   "f0": 788,
+   "f1": 844,
+   "words": [
+    {
+     "w": "He",
+     "f": 788
+    },
+    {
+     "w": "waits",
+     "f": 792
+    },
+    {
+     "w": "until",
+     "f": 802
+    },
+    {
+     "w": "she",
+     "f": 813
+    },
+    {
+     "w": "leaves",
+     "f": 819
+    },
+    {
+     "w": "the",
+     "f": 832
+    },
+    {
+     "w": "box.",
+     "f": 838
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 10,
+   "text": "Then he plunges his hands in.",
+   "t0": 28.6,
+   "t1": 30.24,
+   "f0": 858,
+   "f1": 907,
+   "words": [
+    {
+     "w": "Then",
+     "f": 858
+    },
+    {
+     "w": "he",
+     "f": 867
+    },
+    {
+     "w": "plunges",
+     "f": 871
+    },
+    {
+     "w": "his",
+     "f": 886
+    },
+    {
+     "w": "hands",
+     "f": 892
+    },
+    {
+     "w": "in.",
+     "f": 903
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 11,
+   "text": "He smears the powder over his face,",
+   "t0": 31.14,
+   "t1": 33.475,
+   "f0": 934,
+   "f1": 1004,
+   "words": [
+    {
+     "w": "He",
+     "f": 934
+    },
+    {
+     "w": "smears",
+     "f": 939
+    },
+    {
+     "w": "the",
+     "f": 954
+    },
+    {
+     "w": "powder",
+     "f": 962
+    },
+    {
+     "w": "over",
+     "f": 977
+    },
+    {
+     "w": "his",
+     "f": 987
+    },
+    {
+     "w": "face,",
+     "f": 994
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 11,
+   "text": "arms, chest and tail.",
+   "t0": 33.475,
+   "t1": 34.81,
+   "f0": 1004,
+   "f1": 1044,
+   "words": [
+    {
+     "w": "arms,",
+     "f": 1004
+    },
+    {
+     "w": "chest",
+     "f": 1014
+    },
+    {
+     "w": "and",
+     "f": 1027
+    },
+    {
+     "w": "tail.",
+     "f": 1034
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 12,
+   "text": "Every hair turns deep orange.",
+   "t0": 35.26,
+   "t1": 37.09,
+   "f0": 1058,
+   "f1": 1113,
+   "words": [
+    {
+     "w": "Every",
+     "f": 1058
+    },
+    {
+     "w": "hair",
+     "f": 1069
+    },
+    {
+     "w": "turns",
+     "f": 1078
+    },
+    {
+     "w": "deep",
+     "f": 1090
+    },
+    {
+     "w": "orange.",
+     "f": 1099
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 13,
+   "text": "He glows like a second sun.",
+   "t0": 37.54,
+   "t1": 39.12,
+   "f0": 1126,
+   "f1": 1174,
+   "words": [
+    {
+     "w": "He",
+     "f": 1126
+    },
+    {
+     "w": "glows",
+     "f": 1131
+    },
+    {
+     "w": "like",
+     "f": 1142
+    },
+    {
+     "w": "a",
+     "f": 1151
+    },
+    {
+     "w": "second",
+     "f": 1153
+    },
+    {
+     "w": "sun.",
+     "f": 1167
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 14,
+   "text": "Rama enters and sees his transformed servant.",
+   "t0": 40.02,
+   "t1": 42.55,
+   "f0": 1201,
+   "f1": 1276,
+   "words": [
+    {
+     "w": "Rama",
+     "f": 1201
+    },
+    {
+     "w": "enters",
+     "f": 1209
+    },
+    {
+     "w": "and",
+     "f": 1221
+    },
+    {
+     "w": "sees",
+     "f": 1227
+    },
+    {
+     "w": "his",
+     "f": 1235
+    },
+    {
+     "w": "transformed",
+     "f": 1241
+    },
+    {
+     "w": "servant.",
+     "f": 1263
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 15,
+   "text": "He laughs and embraces Hanuman.",
+   "t0": 43.0,
+   "t1": 44.82,
+   "f0": 1290,
+   "f1": 1345,
+   "words": [
+    {
+     "w": "He",
+     "f": 1290
+    },
+    {
+     "w": "laughs",
+     "f": 1294
+    },
+    {
+     "w": "and",
+     "f": 1307
+    },
+    {
+     "w": "embraces",
+     "f": 1313
+    },
+    {
+     "w": "Hanuman.",
+     "f": 1330
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 16,
+   "text": "The gesture itself secures the boon.",
+   "t0": 45.27,
+   "t1": 47.2,
+   "f0": 1358,
+   "f1": 1416,
+   "words": [
+    {
+     "w": "The",
+     "f": 1358
+    },
+    {
+     "w": "gesture",
+     "f": 1364
+    },
+    {
+     "w": "itself",
+     "f": 1377
+    },
+    {
+     "w": "secures",
+     "f": 1389
+    },
+    {
+     "w": "the",
+     "f": 1402
+    },
+    {
+     "w": "boon.",
+     "f": 1408
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 17,
+   "text": "Hanuman bows, his fur still sticky.",
+   "t0": 47.65,
+   "t1": 50.0,
+   "f0": 1430,
+   "f1": 1500,
+   "words": [
+    {
+     "w": "Hanuman",
+     "f": 1430
+    },
+    {
+     "w": "bows,",
+     "f": 1447
+    },
+    {
+     "w": "his",
+     "f": 1457
+    },
+    {
+     "w": "fur",
+     "f": 1465
+    },
+    {
+     "w": "still",
+     "f": 1472
+    },
+    {
+     "w": "sticky.",
+     "f": 1485
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 18,
+   "text": "Since then, devotees offer sindoor to Hanuman for strength.",
+   "t0": 50.9,
+   "t1": 54.31,
+   "f0": 1527,
+   "f1": 1629,
+   "words": [
+    {
+     "w": "Since",
+     "f": 1527
+    },
+    {
+     "w": "then,",
+     "f": 1537
+    },
+    {
+     "w": "devotees",
+     "f": 1546
+    },
+    {
+     "w": "offer",
+     "f": 1562
+    },
+    {
+     "w": "sindoor",
+     "f": 1573
+    },
+    {
+     "w": "to",
+     "f": 1588
+    },
+    {
+     "w": "Hanuman",
+     "f": 1592
+    },
+    {
+     "w": "for",
+     "f": 1606
+    },
+    {
+     "w": "strength.",
+     "f": 1613
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 19,
+   "text": "His orange coat marks every temple.",
+   "t0": 54.76,
+   "t1": 56.55,
+   "f0": 1643,
+   "f1": 1696,
+   "words": [
+    {
+     "w": "His",
+     "f": 1643
+    },
+    {
+     "w": "orange",
+     "f": 1648
+    },
+    {
+     "w": "coat",
+     "f": 1659
+    },
+    {
+     "w": "marks",
+     "f": 1667
+    },
+    {
+     "w": "every",
+     "f": 1676
+    },
+    {
+     "w": "temple.",
+     "f": 1685
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 20,
+   "text": "Priests smear it on his idols daily.",
+   "t0": 57.0,
+   "t1": 58.9,
+   "f0": 1710,
+   "f1": 1767,
+   "words": [
+    {
+     "w": "Priests",
+     "f": 1710
+    },
+    {
+     "w": "smear",
+     "f": 1724
+    },
+    {
+     "w": "it",
+     "f": 1734
+    },
+    {
+     "w": "on",
+     "f": 1738
+    },
+    {
+     "w": "his",
+     "f": 1741
+    },
+    {
+     "w": "idols",
+     "f": 1747
+    },
+    {
+     "w": "daily.",
+     "f": 1757
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 21,
+   "text": "Subscribe for a new story every day.",
+   "t0": 59.8,
+   "t1": 61.91,
+   "f0": 1794,
+   "f1": 1857,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1794
+    },
+    {
+     "w": "for",
+     "f": 1814
+    },
+    {
+     "w": "a",
+     "f": 1820
+    },
+    {
+     "w": "new",
+     "f": 1822
+    },
+    {
+     "w": "story",
+     "f": 1829
+    },
+    {
+     "w": "every",
+     "f": 1840
+    },
+    {
+     "w": "day.",
+     "f": 1851
+    }
+   ]
+  }
+ ]
+}
