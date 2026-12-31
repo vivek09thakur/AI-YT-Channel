@@ -6,13 +6,13 @@ name: Generate - Mythology video (Meta AI)
 # character cutouts (breathe, sway, fly, drift, hop), pans the backgrounds, turns light rays and burns the captions in.
 # Voice = edge-tts: English (Christopher, male) by default; a multilingual or hi-IN voice narrates in Hindi with English subtitles. Companion of the "fact" workflow (generate-fact-video.yml), which uses the
 # same Meta AI session for its own Instagram page; this one feeds the Instagram account of the story channel (upload group "story")
-# and its own YouTube channel (upload group "mythology": VedaVibe, YT_USER4, since 20 Dec).
+# and its own YouTube channel (upload group "mythology": Veda Vibe, YT_USER4, since 20 Dec).
 #
 # Secrets: META_AI_DATR + META_AI_ECTO_1_SESS (optional META_AI_ABRA_SESS) = the meta.ai cookies of a logged-in browser,
 # same names as MetaAI-Endpoint/.env. They expire after some weeks; "cookies expired" in the make job = refresh them.
 # Test them first with the Meta AI check (maintain.yml, task = check-metaai). Uploads go to the INSTAGRAM accounts
 # allowed for group "story" (IG_USERn_FOR; unset = every account) and to the YOUTUBE channels whose YT_USERn_FOR names
-# "mythology" (VedaVibe; never the story channel), see the note under `on:`.
+# "mythology" (Veda Vibe; never the story channel), see the note under `on:`.
 # Scheduled once a day: the make job lets Meta AI pick a story not yet in videos.json / mythology.json on the videos
 # branch nor among the YouTube channels' own titles (notes/told-story.txt, notes/told-mythology.txt), guided by the
 # audience notes the Maintain workflow writes (notes/mythology.md once the own channel has videos, notes/story.md before).
@@ -32,7 +32,7 @@ on:
     # likes: 13 to 19 Dec a median of 11 over 11 reels against 8 over 13 folk-art ones, the account's best post among
     # them), so since 20 Dec it runs again and uploads to Instagram only (`platforms: instagram` in the upload job).
     # On YouTube the video gets a channel of its own instead of the story channel: the upload_yt job posts it as a
-    # Short to every channel whose YT_USERn_FOR names "mythology" (VedaVibe, YT_USER4, added on 20 Dec). That group is
+    # Short to every channel whose YT_USERn_FOR names "mythology" (Veda Vibe, YT_USER4, added on 20 Dec). That group is
     # opt-in (upload_accounts.OPT_IN): with no channel tagged with it the job finds no account and is skipped, and
     # nothing but Instagram is posted.
     # The slot tuning of the Maintain workflow (pipeline/tune_slots.py, notes/slots.json; the
