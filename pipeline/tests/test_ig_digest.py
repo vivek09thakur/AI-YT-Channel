@@ -49,5 +49,32 @@ class Summary(unittest.TestCase):
                          'HTTP 400 code 2500: Unknown path components: /<id>/media')
 
 
+class Pages(unittest.TestCase):
+    """An account with more posts than one page holds: the second page is asked for at the address of the first."""
+
+    def media(self, version):
+        asked = []
+        first = {'data': [{'id': '1', 'timestamp': '2026-12-20T02:40:00+0000'}],
+                 'paging': {'next': f'https://graph.facebook.com{version}/123456789012/media?access_token=T&fields=id&limit=50&after=XYZ'}}
+        second = {'data': [{'id': '2', 'timestamp': '2026-12-19T02:40:00+0000'}]}
+
+        def get(host, path, params):
+            asked.append((path, params.get('after')))
+            return {'username': 'a.page'} if path == '123456789012' else second if params.get('after') else first
+
+        real, ig_analytics.get = ig_analytics.get, get
+        try:
+            info = ig_analytics.account_media('graph.facebook.com', {'user_id': '123456789012', 'access_token': 'T'}, 60)
+        finally:
+            ig_analytics.get = real
+        return asked, [v['id'] for v in info['videos']]
+
+    def test_the_second_page_is_read_whatever_version_its_link_names(self):
+        for version in ('/v21.0', '/v24.0', ''):
+            asked, ids = self.media(version)
+            self.assertEqual(asked[1:], [('123456789012/media', None), ('123456789012/media', 'XYZ')], version)
+            self.assertEqual(ids, ['1', '2'], version)
+
+
 if __name__ == '__main__':
     unittest.main()

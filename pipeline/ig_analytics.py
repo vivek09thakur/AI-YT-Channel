@@ -72,6 +72,14 @@ def hour12(h):
     return f'{(h % 12) or 12} {"am" if h < 12 else "pm"}'
 
 
+def next_page(link):
+    """The path and the parameters of a paging link, as get() takes them. The link names the API version Meta answered
+    with, which is not always the one that was asked for (a retired version is answered by a newer one), or none; a
+    path that still carried it sent the second page of an account to an address Meta does not know."""
+    u = urllib.parse.urlparse(link)
+    return re.sub(r'^/*(?:v\d+(?:\.\d+)*/+)?', '', u.path), dict(urllib.parse.parse_qsl(u.query))
+
+
 def account_media(host, acc, max_videos):
     token = acc['access_token']
     me = get(host, acc['user_id'], {'fields': 'username,name,followers_count,media_count', 'access_token': token})
@@ -84,8 +92,7 @@ def account_media(host, acc, max_videos):
         if not nxt:
             break
         # the next link carries every parameter, including the token
-        u = urllib.parse.urlparse(nxt)
-        path, params = u.path.split(f'/{API_VERSION}/', 1)[-1], dict(urllib.parse.parse_qsl(u.query))
+        path, params = next_page(nxt)
     out = []
     for m in media[:max_videos]:
         at = ist(m['timestamp'])
