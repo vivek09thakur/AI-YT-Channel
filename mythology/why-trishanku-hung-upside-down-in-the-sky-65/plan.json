@@ -1,0 +1,214 @@
+{
+ "title": "Why Trishanku hung upside down in the sky",
+ "hook": "Rejected By Heaven",
+ "one_liner": "Earth and heaven both refused him",
+ "hashtags": [
+  "#trishanku",
+  "#vishvamitra",
+  "#indra",
+  "#ramayana",
+  "#hindumythology",
+  "#trishankuswarga",
+  "#indianmythology",
+  "#ancientindia",
+  "#pride",
+  "#heaven",
+  "#sage",
+  "#mythologyshorts"
+ ],
+ "summary": "King Trishanku asks Vishvamitra to send him to heaven in his living body. Rejected by Indra and stopped mid fall, he remains upside down among new stars.",
+ "cast": {
+  "Trishanku": "Warm brown skin, black hair tied back, gold crown, saffron and cream royal robes with coral sash, gold armlets, bare feet, holding no weapon, weary kingly bearing",
+  "Vishvamitra": "Warm brown skin, long grey black hair and beard, no crown, cream and saffron ascetic cloth, rudraksha beads, wooden staff in one hand, tall lean resolute sage",
+  "Indra": "Warm golden skin, dark hair in topknot, tall gold crown, plum and gold celestial robes, cream sash, holding a golden vajra, broad shoulders, cold commanding presence"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Upside down forever",
+   "narration": "Why does a king hang upside down forever? Trishanku wants heaven in his living body. His guru refuses... and pride will not let him wait.",
+   "tone": "wonder",
+   "bg": "Vast night sky above distant dark mountains, deep indigo and teal shadow, thin clouds below, faint stars, cold moonlight from upper left, empty air, no ground visible, solemn stillness",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "trishanku_hanging",
+     "cast": [
+      "Trishanku"
+     ],
+     "prompt": "One full-body king hanging upside down in empty air, crown slipping, robes falling toward his head, arms reaching downward, face grave and weary, legs bent slightly",
+     "w": 0.42,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "A sage promises",
+   "narration": "He begs Vishvamitra for help. The sage promises... and begins a great sacrifice. Fire rises. The gods stay silent... but Vishvamitra will not be denied.",
+   "tone": "tense",
+   "bg": "Ancient forest clearing at dusk, stone sacrificial altar with tall fire, brass vessels and stacked wood, towering dark trees, deep plum shadow, warm firelight against teal gloom",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.72
+   ],
+   "layers": [
+    {
+     "id": "trishanku_kneeling",
+     "cast": [
+      "Trishanku"
+     ],
+     "prompt": "One full-body king kneeling with bowed head, palms pressed together in pleading, crown tilted, saffron robes pooled around knees, expression desperate and restrained",
+     "w": 0.38,
+     "x": 0.34,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "vishvamitra_standing",
+     "cast": [
+      "Vishvamitra"
+     ],
+     "prompt": "One full-body sage standing tall beside altar, staff planted firmly, one hand raised in solemn promise, beard and cloth stirring, gaze fierce and resolute",
+     "w": 0.4,
+     "x": 0.68,
+     "y": 0.68,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "Rising to heaven",
+   "narration": "By tapas alone, Vishvamitra lifts him upward. Trishanku rises past clouds, past stars... reaching toward Indra's shining gate. For one moment... heaven seems his.",
+   "tone": "wonder",
+   "bg": "Immense dawn sky over sea of clouds, distant golden celestial gate on horizon, deep indigo above, coral and saffron light below, scattered stars fading, vast empty height",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": [
+    0.82,
+    0.38
+   ],
+   "layers": [
+    {
+     "id": "trishanku_rising",
+     "cast": [
+      "Trishanku"
+     ],
+     "prompt": "One full-body king rising upright through air, arms reaching upward, robes streaming below, crown firm, face awed and tense, body leaning toward distant light",
+     "w": 0.36,
+     "x": 0.5,
+     "y": 0.55,
+     "motion": "fly",
+     "from": [
+      0.42,
+      0.88
+     ],
+     "to": [
+      0.58,
+      0.45
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Heaven pushes back",
+   "narration": "Indra sees a mortal entering alive. He pushes him back. Trishanku falls, headfirst... crying for help. Earth will not take him. Heaven will not keep him.",
+   "tone": "sorrow",
+   "bg": "Celestial threshold above clouds at night, massive stone pillars and closed golden gate, deep teal shadow, cold starlight, thin mist drifting across empty marble steps, distant darkness below",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "indra_rejecting",
+     "cast": [
+      "Indra"
+     ],
+     "prompt": "One full-body god standing on steps, one palm thrust outward in rejection, vajra lowered in other hand, robes billowing, expression cold and commanding",
+     "w": 0.44,
+     "x": 0.7,
+     "y": 0.64,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "trishanku_falling",
+     "cast": [
+      "Trishanku"
+     ],
+     "prompt": "One full-body king tumbling headfirst away, arms flailing then reaching back, crown falling loose, robes whipped upward, face grieving and terrified, body twisted",
+     "w": 0.4,
+     "x": 0.34,
+     "y": 0.6,
+     "motion": "drift",
+     "from": [
+      0.48,
+      0.48
+     ],
+     "to": [
+      0.26,
+      0.78
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "Between two worlds",
+   "narration": "Vishvamitra stops his fall mid sky. He builds new stars around him. Trishanku remains upside down... between worlds. Pride can lift a man... but not free him.",
+   "tone": "calm",
+   "bg": "Quiet southern night sky filled with newly bright stars, deep plum and indigo darkness, faint clouds far below, distant mountain silhouette, soft moonlight, vast lonely stillness everywhere",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.45
+   ],
+   "layers": [
+    {
+     "id": "trishanku_suspended_close",
+     "cast": [
+      "Trishanku"
+     ],
+     "prompt": "One full-body king suspended upside down close to viewer, arms hanging limp, robes draped toward head, crown held by one hand, face weary, resigned and grieving",
+     "w": 0.62,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "bob",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Trishanku Hung Upside Down in the Sky"
+}
