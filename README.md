@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2026-12-31 | **Hanuman Smeared Sindoor All Over His Body** | Hanuman Smeared Sindoor All Over His Body | 1:04 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/hanuman-smeared-sindoor-all-over-his-bod-93/shorts.mp4) (8 MB) | [#93](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52883545689) |
 | 2026-12-30 | **Why Did Gautama Curse Ahalya to Be Invisible?** | Why Did Gautama Curse Ahalya to Be Invisible? | 0:58 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-did-gautama-curse-ahalya-to-be-invis-90/shorts.mp4) (5 MB) | [#90](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52676083029) |
 | 2026-12-30 | **The Curse That Made Rama Need a Monkey** | The Curse That Made Rama Need a Monkey | 1:01 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/the-curse-that-made-rama-need-a-monkey-89/shorts.mp4) (7 MB) | [#89](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52659853255) |
 | 2026-12-29 | **Why Yudhishthira Refused Heaven Without a Dog** | Why Yudhishthira Refused Heaven Without a Dog | 0:59 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-yudhishthira-refused-heaven-without--86/shorts.mp4) (4 MB) | [#86](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52445961705) |
