@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2026-12-31 | pokemon | **How Can Every Cubone Wear Its Mother's Skull?** | 1:12 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-cubone-always-wears-its-dead-mother-96/reel.mp4) (7 MB) | [#96](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52879708983) |
 | 2026-12-30 | ben10 | **Why Can Ghostfreak Control People Without a Body?** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-ghostfreak-can-still-control-people-93/reel.mp4) (6 MB) | [#93](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52672141854) |
 | 2026-12-30 | pokemon | **Why Does Gengar Hide in Your Shadow?** | 1:21 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-does-gengar-hide-in-your-shadow-92/reel.mp4) (7 MB) | [#92](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52668030350) |
 | 2026-12-29 | space | **Why Do Spacecraft Turn Into Fireballs on Re-entry?** | 1:16 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-spacecraft-turn-into-fireballs-on-re-83/reel.mp4) (7 MB) | [#83](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52442108995) |
