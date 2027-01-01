@@ -1,0 +1,19 @@
+[
+ {
+  "name": "grand-piano",
+  "draw": "a glossy black grand piano seen in 3/4 perspective with its curved wing lid propped open, white and black keyboard keys, and elegant wooden legs",
+  "answer": true
+ },
+ {
+  "name": "piano-interior",
+  "draw": "the inside harp of a grand piano: a heavy golden-bronze cast iron plate with hundreds of tightly stretched silver steel strings spanning across bridges"
+ },
+ {
+  "name": "piano-hammer",
+  "draw": "a wooden piano hammer with thick white felt head striking a group of three parallel silver steel strings, with motion lines"
+ },
+ {
+  "name": "weight-ton",
+  "draw": "a heavy industrial cartoon iron weight painted dark charcoal grey with a silver ring handle on top and bold white lettering 20 TONS on the front"
+ }
+]

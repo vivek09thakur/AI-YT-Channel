@@ -1,0 +1,23 @@
+{
+ "title": "Which instrument has the most strings?",
+ "description": "A concert grand piano hides over 230 individual steel strings under its lid, held under 20 tons of total tension!",
+ "question": "Which instrument has the most strings?",
+ "fact": "It is the piano!",
+ "category": "music",
+ "topic": "Which instrument has the most strings?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 31.25,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 3,
+ "input_tokens": 95585,
+ "output_tokens": 18017,
+ "objects": [
+  "grand-piano",
+  "piano-interior",
+  "piano-hammer",
+  "weight-ton"
+ ]
+}
