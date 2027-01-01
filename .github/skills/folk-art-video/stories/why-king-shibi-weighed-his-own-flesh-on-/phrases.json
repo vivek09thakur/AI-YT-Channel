@@ -1,0 +1,952 @@
+{
+ "fps": 30,
+ "duration": 62.67,
+ "total_frames": 1880,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Why did a righteous king slice",
+   "t0": 0.15,
+   "t1": 1.758,
+   "f0": 4,
+   "f1": 53,
+   "words": [
+    {
+     "w": "Why",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "a",
+     "f": 16
+    },
+    {
+     "w": "righteous",
+     "f": 18
+    },
+    {
+     "w": "king",
+     "f": 35
+    },
+    {
+     "w": "slice",
+     "f": 43
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "his own flesh to save a tiny bird?",
+   "t0": 1.758,
+   "t1": 3.43,
+   "f0": 53,
+   "f1": 103,
+   "words": [
+    {
+     "w": "his",
+     "f": 53
+    },
+    {
+     "w": "own",
+     "f": 59
+    },
+    {
+     "w": "flesh",
+     "f": 64
+    },
+    {
+     "w": "to",
+     "f": 74
+    },
+    {
+     "w": "save",
+     "f": 78
+    },
+    {
+     "w": "a",
+     "f": 86
+    },
+    {
+     "w": "tiny",
+     "f": 87
+    },
+    {
+     "w": "bird?",
+     "f": 95
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "King Shishupala...",
+   "t0": 4.33,
+   "t1": 5.27,
+   "f0": 130,
+   "f1": 158,
+   "words": [
+    {
+     "w": "King",
+     "f": 130
+    },
+    {
+     "w": "Shishupala...",
+     "f": 138
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "wait, King Shibi sits peacefully in his grand hall.",
+   "t0": 6.07,
+   "t1": 8.96,
+   "f0": 182,
+   "f1": 269,
+   "words": [
+    {
+     "w": "wait,",
+     "f": 182
+    },
+    {
+     "w": "King",
+     "f": 191
+    },
+    {
+     "w": "Shibi",
+     "f": 199
+    },
+    {
+     "w": "sits",
+     "f": 210
+    },
+    {
+     "w": "peacefully",
+     "f": 218
+    },
+    {
+     "w": "in",
+     "f": 239
+    },
+    {
+     "w": "his",
+     "f": 243
+    },
+    {
+     "w": "grand",
+     "f": 250
+    },
+    {
+     "w": "hall.",
+     "f": 260
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "Suddenly, a terrified dove flies down",
+   "t0": 9.41,
+   "t1": 11.58,
+   "f0": 282,
+   "f1": 347,
+   "words": [
+    {
+     "w": "Suddenly,",
+     "f": 282
+    },
+    {
+     "w": "a",
+     "f": 299
+    },
+    {
+     "w": "terrified",
+     "f": 301
+    },
+    {
+     "w": "dove",
+     "f": 320
+    },
+    {
+     "w": "flies",
+     "f": 328
+    },
+    {
+     "w": "down",
+     "f": 339
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 3,
+   "text": "and hides beneath his royal robe.",
+   "t0": 11.58,
+   "t1": 13.47,
+   "f0": 347,
+   "f1": 404,
+   "words": [
+    {
+     "w": "and",
+     "f": 347
+    },
+    {
+     "w": "hides",
+     "f": 354
+    },
+    {
+     "w": "beneath",
+     "f": 364
+    },
+    {
+     "w": "his",
+     "f": 379
+    },
+    {
+     "w": "royal",
+     "f": 385
+    },
+    {
+     "w": "robe.",
+     "f": 396
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 4,
+   "text": "An enormous eagle lands right behind the bird.",
+   "t0": 14.37,
+   "t1": 16.7,
+   "f0": 431,
+   "f1": 501,
+   "words": [
+    {
+     "w": "An",
+     "f": 431
+    },
+    {
+     "w": "enormous",
+     "f": 435
+    },
+    {
+     "w": "eagle",
+     "f": 449
+    },
+    {
+     "w": "lands",
+     "f": 459
+    },
+    {
+     "w": "right",
+     "f": 468
+    },
+    {
+     "w": "behind",
+     "f": 477
+    },
+    {
+     "w": "the",
+     "f": 488
+    },
+    {
+     "w": "bird.",
+     "f": 494
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 5,
+   "text": "The fierce predator demands",
+   "t0": 17.15,
+   "t1": 18.447,
+   "f0": 514,
+   "f1": 553,
+   "words": [
+    {
+     "w": "The",
+     "f": 514
+    },
+    {
+     "w": "fierce",
+     "f": 519
+    },
+    {
+     "w": "predator",
+     "f": 529
+    },
+    {
+     "w": "demands",
+     "f": 542
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 5,
+   "text": "its rightful meal from the trembling monarch.",
+   "t0": 18.447,
+   "t1": 20.5,
+   "f0": 553,
+   "f1": 615,
+   "words": [
+    {
+     "w": "its",
+     "f": 553
+    },
+    {
+     "w": "rightful",
+     "f": 558
+    },
+    {
+     "w": "meal",
+     "f": 571
+    },
+    {
+     "w": "from",
+     "f": 578
+    },
+    {
+     "w": "the",
+     "f": 584
+    },
+    {
+     "w": "trembling",
+     "f": 589
+    },
+    {
+     "w": "monarch.",
+     "f": 604
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 6,
+   "text": "Shibi refuses to surrender",
+   "t0": 21.4,
+   "t1": 22.713,
+   "f0": 642,
+   "f1": 681,
+   "words": [
+    {
+     "w": "Shibi",
+     "f": 642
+    },
+    {
+     "w": "refuses",
+     "f": 651
+    },
+    {
+     "w": "to",
+     "f": 663
+    },
+    {
+     "w": "surrender",
+     "f": 666
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 6,
+   "text": "a creature that sought his protection.",
+   "t0": 22.713,
+   "t1": 24.54,
+   "f0": 681,
+   "f1": 736,
+   "words": [
+    {
+     "w": "a",
+     "f": 681
+    },
+    {
+     "w": "creature",
+     "f": 683
+    },
+    {
+     "w": "that",
+     "f": 697
+    },
+    {
+     "w": "sought",
+     "f": 704
+    },
+    {
+     "w": "his",
+     "f": 714
+    },
+    {
+     "w": "protection.",
+     "f": 719
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 7,
+   "text": "The eagle offers a heavy bargain",
+   "t0": 24.99,
+   "t1": 26.672,
+   "f0": 750,
+   "f1": 800,
+   "words": [
+    {
+     "w": "The",
+     "f": 750
+    },
+    {
+     "w": "eagle",
+     "f": 755
+    },
+    {
+     "w": "offers",
+     "f": 765
+    },
+    {
+     "w": "a",
+     "f": 776
+    },
+    {
+     "w": "heavy",
+     "f": 778
+    },
+    {
+     "w": "bargain",
+     "f": 787
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 7,
+   "text": "to test the king's resolve.",
+   "t0": 26.672,
+   "t1": 27.98,
+   "f0": 800,
+   "f1": 839,
+   "words": [
+    {
+     "w": "to",
+     "f": 800
+    },
+    {
+     "w": "test",
+     "f": 804
+    },
+    {
+     "w": "the",
+     "f": 811
+    },
+    {
+     "w": "king's",
+     "f": 817
+    },
+    {
+     "w": "resolve.",
+     "f": 826
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 8,
+   "text": "The clever bird asks",
+   "t0": 28.88,
+   "t1": 29.955,
+   "f0": 866,
+   "f1": 899,
+   "words": [
+    {
+     "w": "The",
+     "f": 866
+    },
+    {
+     "w": "clever",
+     "f": 872
+    },
+    {
+     "w": "bird",
+     "f": 883
+    },
+    {
+     "w": "asks",
+     "f": 891
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 8,
+   "text": "for flesh equal to the dove's weight.",
+   "t0": 29.955,
+   "t1": 31.79,
+   "f0": 899,
+   "f1": 954,
+   "words": [
+    {
+     "w": "for",
+     "f": 899
+    },
+    {
+     "w": "flesh",
+     "f": 904
+    },
+    {
+     "w": "equal",
+     "f": 914
+    },
+    {
+     "w": "to",
+     "f": 923
+    },
+    {
+     "w": "the",
+     "f": 927
+    },
+    {
+     "w": "dove's",
+     "f": 933
+    },
+    {
+     "w": "weight.",
+     "f": 942
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 9,
+   "text": "Shibi calmly picks up",
+   "t0": 32.24,
+   "t1": 33.42,
+   "f0": 967,
+   "f1": 1003,
+   "words": [
+    {
+     "w": "Shibi",
+     "f": 967
+    },
+    {
+     "w": "calmly",
+     "f": 977
+    },
+    {
+     "w": "picks",
+     "f": 989
+    },
+    {
+     "w": "up",
+     "f": 999
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 9,
+   "text": "a sharp blade without any fear.",
+   "t0": 33.42,
+   "t1": 35.06,
+   "f0": 1003,
+   "f1": 1052,
+   "words": [
+    {
+     "w": "a",
+     "f": 1003
+    },
+    {
+     "w": "sharp",
+     "f": 1005
+    },
+    {
+     "w": "blade",
+     "f": 1014
+    },
+    {
+     "w": "without",
+     "f": 1024
+    },
+    {
+     "w": "any",
+     "f": 1038
+    },
+    {
+     "w": "fear.",
+     "f": 1044
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 10,
+   "text": "He slices meat from his own arm",
+   "t0": 35.96,
+   "t1": 37.574,
+   "f0": 1079,
+   "f1": 1127,
+   "words": [
+    {
+     "w": "He",
+     "f": 1079
+    },
+    {
+     "w": "slices",
+     "f": 1083
+    },
+    {
+     "w": "meat",
+     "f": 1094
+    },
+    {
+     "w": "from",
+     "f": 1102
+    },
+    {
+     "w": "his",
+     "f": 1110
+    },
+    {
+     "w": "own",
+     "f": 1116
+    },
+    {
+     "w": "arm",
+     "f": 1121
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 10,
+   "text": "and places it on the scale.",
+   "t0": 37.574,
+   "t1": 38.93,
+   "f0": 1127,
+   "f1": 1168,
+   "words": [
+    {
+     "w": "and",
+     "f": 1127
+    },
+    {
+     "w": "places",
+     "f": 1133
+    },
+    {
+     "w": "it",
+     "f": 1145
+    },
+    {
+     "w": "on",
+     "f": 1149
+    },
+    {
+     "w": "the",
+     "f": 1152
+    },
+    {
+     "w": "scale.",
+     "f": 1158
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 11,
+   "text": "Yet the metal pan refuses to sink.",
+   "t0": 39.38,
+   "t1": 41.37,
+   "f0": 1181,
+   "f1": 1241,
+   "words": [
+    {
+     "w": "Yet",
+     "f": 1181
+    },
+    {
+     "w": "the",
+     "f": 1188
+    },
+    {
+     "w": "metal",
+     "f": 1195
+    },
+    {
+     "w": "pan",
+     "f": 1206
+    },
+    {
+     "w": "refuses",
+     "f": 1212
+    },
+    {
+     "w": "to",
+     "f": 1228
+    },
+    {
+     "w": "sink.",
+     "f": 1232
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 12,
+   "text": "He cuts more",
+   "t0": 42.27,
+   "t1": 42.888,
+   "f0": 1268,
+   "f1": 1287,
+   "words": [
+    {
+     "w": "He",
+     "f": 1268
+    },
+    {
+     "w": "cuts",
+     "f": 1272
+    },
+    {
+     "w": "more",
+     "f": 1279
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 12,
+   "text": "and more flesh until his body is battered.",
+   "t0": 42.888,
+   "t1": 44.99,
+   "f0": 1287,
+   "f1": 1350,
+   "words": [
+    {
+     "w": "and",
+     "f": 1287
+    },
+    {
+     "w": "more",
+     "f": 1292
+    },
+    {
+     "w": "flesh",
+     "f": 1300
+    },
+    {
+     "w": "until",
+     "f": 1309
+    },
+    {
+     "w": "his",
+     "f": 1318
+    },
+    {
+     "w": "body",
+     "f": 1324
+    },
+    {
+     "w": "is",
+     "f": 1331
+    },
+    {
+     "w": "battered.",
+     "f": 1335
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 13,
+   "text": "Still, the tiny dove outweighs the bleeding monarch entirely.",
+   "t0": 45.44,
+   "t1": 48.83,
+   "f0": 1363,
+   "f1": 1465,
+   "words": [
+    {
+     "w": "Still,",
+     "f": 1363
+    },
+    {
+     "w": "the",
+     "f": 1373
+    },
+    {
+     "w": "tiny",
+     "f": 1379
+    },
+    {
+     "w": "dove",
+     "f": 1387
+    },
+    {
+     "w": "outweighs",
+     "f": 1395
+    },
+    {
+     "w": "the",
+     "f": 1413
+    },
+    {
+     "w": "bleeding",
+     "f": 1419
+    },
+    {
+     "w": "monarch",
+     "f": 1435
+    },
+    {
+     "w": "entirely.",
+     "f": 1449
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 14,
+   "text": "Finally, Shibi steps onto the scale himself.",
+   "t0": 49.73,
+   "t1": 52.42,
+   "f0": 1492,
+   "f1": 1573,
+   "words": [
+    {
+     "w": "Finally,",
+     "f": 1492
+    },
+    {
+     "w": "Shibi",
+     "f": 1508
+    },
+    {
+     "w": "steps",
+     "f": 1519
+    },
+    {
+     "w": "onto",
+     "f": 1530
+    },
+    {
+     "w": "the",
+     "f": 1539
+    },
+    {
+     "w": "scale",
+     "f": 1546
+    },
+    {
+     "w": "himself.",
+     "f": 1557
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 15,
+   "text": "The gods reveal their true forms,",
+   "t0": 52.87,
+   "t1": 54.656,
+   "f0": 1586,
+   "f1": 1640,
+   "words": [
+    {
+     "w": "The",
+     "f": 1586
+    },
+    {
+     "w": "gods",
+     "f": 1592
+    },
+    {
+     "w": "reveal",
+     "f": 1600
+    },
+    {
+     "w": "their",
+     "f": 1612
+    },
+    {
+     "w": "true",
+     "f": 1622
+    },
+    {
+     "w": "forms,",
+     "f": 1630
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 15,
+   "text": "praising his boundless mercy...",
+   "t0": 54.656,
+   "t1": 56.31,
+   "f0": 1640,
+   "f1": 1689,
+   "words": [
+    {
+     "w": "praising",
+     "f": 1640
+    },
+    {
+     "w": "his",
+     "f": 1656
+    },
+    {
+     "w": "boundless",
+     "f": 1662
+    },
+    {
+     "w": "mercy...",
+     "f": 1679
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 16,
+   "text": "Subscribe for a new story every day.",
+   "t0": 57.56,
+   "t1": 59.67,
+   "f0": 1727,
+   "f1": 1790,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1727
+    },
+    {
+     "w": "for",
+     "f": 1746
+    },
+    {
+     "w": "a",
+     "f": 1753
+    },
+    {
+     "w": "new",
+     "f": 1755
+    },
+    {
+     "w": "story",
+     "f": 1762
+    },
+    {
+     "w": "every",
+     "f": 1773
+    },
+    {
+     "w": "day.",
+     "f": 1784
+    }
+   ]
+  }
+ ]
+}
