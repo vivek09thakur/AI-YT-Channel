@@ -1,0 +1,480 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 31.78,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know about the colorful cities found across India?",
+   "t0": 0.12,
+   "t1": 2.89,
+   "para": true,
+   "words": [
+    [
+     "did",
+     0.12,
+     0.24
+    ],
+    [
+     "you",
+     0.25,
+     0.36
+    ],
+    [
+     "know",
+     0.37,
+     0.59
+    ],
+    [
+     "about",
+     0.61,
+     0.83
+    ],
+    [
+     "the",
+     0.84,
+     0.92
+    ],
+    [
+     "colorful",
+     0.94,
+     1.35
+    ],
+    [
+     "cities",
+     1.37,
+     1.73
+    ],
+    [
+     "found",
+     1.75,
+     1.99
+    ],
+    [
+     "across",
+     2.0,
+     2.35
+    ],
+    [
+     "india",
+     2.36,
+     2.82
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Do you know which historic capital is entirely painted pink?",
+   "t0": 3.34,
+   "t1": 6.56,
+   "para": true,
+   "words": [
+    [
+     "do",
+     3.34,
+     3.41
+    ],
+    [
+     "you",
+     3.42,
+     3.55
+    ],
+    [
+     "know",
+     3.56,
+     3.77
+    ],
+    [
+     "which",
+     3.78,
+     3.97
+    ],
+    [
+     "historic",
+     3.99,
+     4.49
+    ],
+    [
+     "capital",
+     4.5,
+     4.98
+    ],
+    [
+     "is",
+     4.99,
+     5.11
+    ],
+    [
+     "entirely",
+     5.13,
+     5.68
+    ],
+    [
+     "painted",
+     5.69,
+     6.06
+    ],
+    [
+     "pink",
+     6.07,
+     6.47
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "It is Jaipur!",
+   "t0": 7.01,
+   "t1": 7.97,
+   "para": true,
+   "words": [
+    [
+     "it",
+     7.01,
+     7.12
+    ],
+    [
+     "is",
+     7.13,
+     7.29
+    ],
+    [
+     "jaipur",
+     7.3,
+     7.92
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "This stunning color was originally applied in eighteen seventy six to welcome the Prince of Wales.",
+   "t0": 8.42,
+   "t1": 13.49,
+   "para": true,
+   "words": [
+    [
+     "this",
+     8.42,
+     8.61
+    ],
+    [
+     "stunning",
+     8.62,
+     8.97
+    ],
+    [
+     "color",
+     8.99,
+     9.33
+    ],
+    [
+     "was",
+     9.34,
+     9.48
+    ],
+    [
+     "originally",
+     9.49,
+     10.0
+    ],
+    [
+     "applied",
+     10.02,
+     10.46
+    ],
+    [
+     "in",
+     10.47,
+     10.62
+    ],
+    [
+     "eighteen",
+     10.63,
+     11.08
+    ],
+    [
+     "seventy",
+     11.09,
+     11.46
+    ],
+    [
+     "six",
+     11.47,
+     11.82
+    ],
+    [
+     "to",
+     11.83,
+     11.94
+    ],
+    [
+     "welcome",
+     11.95,
+     12.33
+    ],
+    [
+     "the",
+     12.34,
+     12.43
+    ],
+    [
+     "prince",
+     12.44,
+     12.72
+    ],
+    [
+     "of",
+     12.74,
+     12.82
+    ],
+    [
+     "wales",
+     12.83,
+     13.4
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Today, strict local laws still require building owners to maintain this iconic rose hue.",
+   "t0": 13.94,
+   "t1": 19.21,
+   "para": true,
+   "words": [
+    [
+     "today",
+     13.94,
+     14.36
+    ],
+    [
+     "strict",
+     14.64,
+     15.01
+    ],
+    [
+     "local",
+     15.02,
+     15.37
+    ],
+    [
+     "laws",
+     15.38,
+     15.66
+    ],
+    [
+     "still",
+     15.67,
+     15.97
+    ],
+    [
+     "require",
+     15.98,
+     16.45
+    ],
+    [
+     "building",
+     16.46,
+     16.83
+    ],
+    [
+     "owners",
+     16.84,
+     17.18
+    ],
+    [
+     "to",
+     17.19,
+     17.29
+    ],
+    [
+     "maintain",
+     17.3,
+     17.79
+    ],
+    [
+     "this",
+     17.81,
+     17.97
+    ],
+    [
+     "iconic",
+     17.98,
+     18.49
+    ],
+    [
+     "rose",
+     18.5,
+     18.8
+    ],
+    [
+     "hue",
+     18.81,
+     19.15
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Millions of international travelers visit every single year to explore its majestic palaces and bustling local markets.",
+   "t0": 19.66,
+   "t1": 26.09,
+   "para": true,
+   "words": [
+    [
+     "millions",
+     19.66,
+     20.1
+    ],
+    [
+     "of",
+     20.11,
+     20.21
+    ],
+    [
+     "international",
+     20.22,
+     20.79
+    ],
+    [
+     "travelers",
+     20.8,
+     21.34
+    ],
+    [
+     "visit",
+     21.35,
+     21.72
+    ],
+    [
+     "every",
+     21.73,
+     21.96
+    ],
+    [
+     "single",
+     21.98,
+     22.34
+    ],
+    [
+     "year",
+     22.36,
+     22.61
+    ],
+    [
+     "to",
+     22.63,
+     22.74
+    ],
+    [
+     "explore",
+     22.75,
+     23.23
+    ],
+    [
+     "its",
+     23.24,
+     23.36
+    ],
+    [
+     "majestic",
+     23.37,
+     23.91
+    ],
+    [
+     "palaces",
+     23.93,
+     24.49
+    ],
+    [
+     "and",
+     24.5,
+     24.65
+    ],
+    [
+     "bustling",
+     24.66,
+     25.13
+    ],
+    [
+     "local",
+     25.14,
+     25.41
+    ],
+    [
+     "markets",
+     25.42,
+     26.01
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "If you like knowing facts like this, subscribe and follow for more.",
+   "t0": 26.54,
+   "t1": 30.28,
+   "para": true,
+   "words": [
+    [
+     "if",
+     26.54,
+     26.66
+    ],
+    [
+     "you",
+     26.67,
+     26.81
+    ],
+    [
+     "like",
+     26.82,
+     27.03
+    ],
+    [
+     "knowing",
+     27.04,
+     27.35
+    ],
+    [
+     "facts",
+     27.36,
+     27.76
+    ],
+    [
+     "like",
+     27.78,
+     27.96
+    ],
+    [
+     "this",
+     27.97,
+     28.3
+    ],
+    [
+     "subscribe",
+     28.52,
+     29.14
+    ],
+    [
+     "and",
+     29.15,
+     29.26
+    ],
+    [
+     "follow",
+     29.27,
+     29.65
+    ],
+    [
+     "for",
+     29.66,
+     29.8
+    ],
+    [
+     "more",
+     29.81,
+     30.23
+    ]
+   ]
+  }
+ ]
+}
