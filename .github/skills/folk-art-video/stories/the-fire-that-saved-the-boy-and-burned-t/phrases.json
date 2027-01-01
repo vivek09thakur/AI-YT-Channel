@@ -1,0 +1,843 @@
+{
+ "fps": 30,
+ "duration": 62.67,
+ "total_frames": 1880,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "How did a roaring fire spare",
+   "t0": 0.15,
+   "t1": 1.648,
+   "f0": 4,
+   "f1": 49,
+   "words": [
+    {
+     "w": "How",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 10
+    },
+    {
+     "w": "a",
+     "f": 16
+    },
+    {
+     "w": "roaring",
+     "f": 18
+    },
+    {
+     "w": "fire",
+     "f": 32
+    },
+    {
+     "w": "spare",
+     "f": 40
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "a boy and burn his aunt?",
+   "t0": 1.648,
+   "t1": 2.82,
+   "f0": 49,
+   "f1": 85,
+   "words": [
+    {
+     "w": "a",
+     "f": 49
+    },
+    {
+     "w": "boy",
+     "f": 51
+    },
+    {
+     "w": "and",
+     "f": 57
+    },
+    {
+     "w": "burn",
+     "f": 63
+    },
+    {
+     "w": "his",
+     "f": 71
+    },
+    {
+     "w": "aunt?",
+     "f": 77
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Wicked King Hiranyakashipu hates his own son.",
+   "t0": 3.72,
+   "t1": 6.42,
+   "f0": 112,
+   "f1": 193,
+   "words": [
+    {
+     "w": "Wicked",
+     "f": 112
+    },
+    {
+     "w": "King",
+     "f": 124
+    },
+    {
+     "w": "Hiranyakashipu",
+     "f": 133
+    },
+    {
+     "w": "hates",
+     "f": 163
+    },
+    {
+     "w": "his",
+     "f": 173
+    },
+    {
+     "w": "own",
+     "f": 180
+    },
+    {
+     "w": "son.",
+     "f": 186
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 2,
+   "text": "Little Prahlada constantly worships Lord Vishnu.",
+   "t0": 6.87,
+   "t1": 9.46,
+   "f0": 206,
+   "f1": 284,
+   "words": [
+    {
+     "w": "Little",
+     "f": 206
+    },
+    {
+     "w": "Prahlada",
+     "f": 217
+    },
+    {
+     "w": "constantly",
+     "f": 232
+    },
+    {
+     "w": "worships",
+     "f": 251
+    },
+    {
+     "w": "Lord",
+     "f": 265
+    },
+    {
+     "w": "Vishnu.",
+     "f": 273
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 3,
+   "text": "The angry father wants him dead.",
+   "t0": 9.91,
+   "t1": 11.54,
+   "f0": 297,
+   "f1": 346,
+   "words": [
+    {
+     "w": "The",
+     "f": 297
+    },
+    {
+     "w": "angry",
+     "f": 303
+    },
+    {
+     "w": "father",
+     "f": 312
+    },
+    {
+     "w": "wants",
+     "f": 324
+    },
+    {
+     "w": "him",
+     "f": 333
+    },
+    {
+     "w": "dead.",
+     "f": 339
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 4,
+   "text": "He commands his fierce sister Holika.",
+   "t0": 12.44,
+   "t1": 14.42,
+   "f0": 373,
+   "f1": 433,
+   "words": [
+    {
+     "w": "He",
+     "f": 373
+    },
+    {
+     "w": "commands",
+     "f": 377
+    },
+    {
+     "w": "his",
+     "f": 392
+    },
+    {
+     "w": "fierce",
+     "f": 398
+    },
+    {
+     "w": "sister",
+     "f": 410
+    },
+    {
+     "w": "Holika.",
+     "f": 421
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 5,
+   "text": "Holika holds a special divine boon.",
+   "t0": 14.87,
+   "t1": 16.97,
+   "f0": 446,
+   "f1": 509,
+   "words": [
+    {
+     "w": "Holika",
+     "f": 446
+    },
+    {
+     "w": "holds",
+     "f": 459
+    },
+    {
+     "w": "a",
+     "f": 470
+    },
+    {
+     "w": "special",
+     "f": 472
+    },
+    {
+     "w": "divine",
+     "f": 487
+    },
+    {
+     "w": "boon.",
+     "f": 500
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 6,
+   "text": "Ordinary fire cannot harm her flesh.",
+   "t0": 17.42,
+   "t1": 19.6,
+   "f0": 523,
+   "f1": 588,
+   "words": [
+    {
+     "w": "Ordinary",
+     "f": 523
+    },
+    {
+     "w": "fire",
+     "f": 540
+    },
+    {
+     "w": "cannot",
+     "f": 549
+    },
+    {
+     "w": "harm",
+     "f": 562
+    },
+    {
+     "w": "her",
+     "f": 571
+    },
+    {
+     "w": "flesh.",
+     "f": 577
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 7,
+   "text": "She agrees to help the king.",
+   "t0": 20.05,
+   "t1": 21.54,
+   "f0": 602,
+   "f1": 646,
+   "words": [
+    {
+     "w": "She",
+     "f": 602
+    },
+    {
+     "w": "agrees",
+     "f": 608
+    },
+    {
+     "w": "to",
+     "f": 620
+    },
+    {
+     "w": "help",
+     "f": 624
+    },
+    {
+     "w": "the",
+     "f": 632
+    },
+    {
+     "w": "king.",
+     "f": 638
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 8,
+   "text": "She builds a massive wooden pyre.",
+   "t0": 22.44,
+   "t1": 24.25,
+   "f0": 673,
+   "f1": 728,
+   "words": [
+    {
+     "w": "She",
+     "f": 673
+    },
+    {
+     "w": "builds",
+     "f": 679
+    },
+    {
+     "w": "a",
+     "f": 691
+    },
+    {
+     "w": "massive",
+     "f": 693
+    },
+    {
+     "w": "wooden",
+     "f": 707
+    },
+    {
+     "w": "pyre.",
+     "f": 719
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 9,
+   "text": "Holika takes the small boy.",
+   "t0": 24.7,
+   "t1": 26.35,
+   "f0": 741,
+   "f1": 790,
+   "words": [
+    {
+     "w": "Holika",
+     "f": 741
+    },
+    {
+     "w": "takes",
+     "f": 754
+    },
+    {
+     "w": "the",
+     "f": 766
+    },
+    {
+     "w": "small",
+     "f": 772
+    },
+    {
+     "w": "boy.",
+     "f": 784
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 10,
+   "text": "She sits inside the roaring flames.",
+   "t0": 26.8,
+   "t1": 28.85,
+   "f0": 804,
+   "f1": 866,
+   "words": [
+    {
+     "w": "She",
+     "f": 804
+    },
+    {
+     "w": "sits",
+     "f": 810
+    },
+    {
+     "w": "inside",
+     "f": 819
+    },
+    {
+     "w": "the",
+     "f": 832
+    },
+    {
+     "w": "roaring",
+     "f": 838
+    },
+    {
+     "w": "flames.",
+     "f": 853
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 11,
+   "text": "They wait for the fire.",
+   "t0": 29.3,
+   "t1": 30.44,
+   "f0": 879,
+   "f1": 913,
+   "words": [
+    {
+     "w": "They",
+     "f": 879
+    },
+    {
+     "w": "wait",
+     "f": 887
+    },
+    {
+     "w": "for",
+     "f": 894
+    },
+    {
+     "w": "the",
+     "f": 900
+    },
+    {
+     "w": "fire.",
+     "f": 906
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 12,
+   "text": "Blazing red tongues leap very high.",
+   "t0": 31.34,
+   "t1": 33.38,
+   "f0": 940,
+   "f1": 1001,
+   "words": [
+    {
+     "w": "Blazing",
+     "f": 940
+    },
+    {
+     "w": "red",
+     "f": 955
+    },
+    {
+     "w": "tongues",
+     "f": 961
+    },
+    {
+     "w": "leap",
+     "f": 976
+    },
+    {
+     "w": "very",
+     "f": 985
+    },
+    {
+     "w": "high.",
+     "f": 993
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 13,
+   "text": "Everyone expects the wicked aunt to live.",
+   "t0": 33.83,
+   "t1": 35.87,
+   "f0": 1015,
+   "f1": 1076,
+   "words": [
+    {
+     "w": "Everyone",
+     "f": 1015
+    },
+    {
+     "w": "expects",
+     "f": 1029
+    },
+    {
+     "w": "the",
+     "f": 1042
+    },
+    {
+     "w": "wicked",
+     "f": 1047
+    },
+    {
+     "w": "aunt",
+     "f": 1058
+    },
+    {
+     "w": "to",
+     "f": 1065
+    },
+    {
+     "w": "live.",
+     "f": 1069
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 14,
+   "text": "The dark night turns very bright.",
+   "t0": 36.32,
+   "t1": 38.12,
+   "f0": 1090,
+   "f1": 1144,
+   "words": [
+    {
+     "w": "The",
+     "f": 1090
+    },
+    {
+     "w": "dark",
+     "f": 1096
+    },
+    {
+     "w": "night",
+     "f": 1104
+    },
+    {
+     "w": "turns",
+     "f": 1114
+    },
+    {
+     "w": "very",
+     "f": 1124
+    },
+    {
+     "w": "bright.",
+     "f": 1132
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 15,
+   "text": "Yet cosmic justice quickly strikes her.",
+   "t0": 39.02,
+   "t1": 41.1,
+   "f0": 1171,
+   "f1": 1233,
+   "words": [
+    {
+     "w": "Yet",
+     "f": 1171
+    },
+    {
+     "w": "cosmic",
+     "f": 1176
+    },
+    {
+     "w": "justice",
+     "f": 1188
+    },
+    {
+     "w": "quickly",
+     "f": 1201
+    },
+    {
+     "w": "strikes",
+     "f": 1214
+    },
+    {
+     "w": "her.",
+     "f": 1227
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 16,
+   "text": "The protective magic fails completely now.",
+   "t0": 41.55,
+   "t1": 43.86,
+   "f0": 1246,
+   "f1": 1316,
+   "words": [
+    {
+     "w": "The",
+     "f": 1246
+    },
+    {
+     "w": "protective",
+     "f": 1252
+    },
+    {
+     "w": "magic",
+     "f": 1272
+    },
+    {
+     "w": "fails",
+     "f": 1281
+    },
+    {
+     "w": "completely",
+     "f": 1291
+    },
+    {
+     "w": "now.",
+     "f": 1310
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 17,
+   "text": "Terrible heat rapidly intensifies around them.",
+   "t0": 44.31,
+   "t1": 46.72,
+   "f0": 1329,
+   "f1": 1402,
+   "words": [
+    {
+     "w": "Terrible",
+     "f": 1329
+    },
+    {
+     "w": "heat",
+     "f": 1344
+    },
+    {
+     "w": "rapidly",
+     "f": 1351
+    },
+    {
+     "w": "intensifies",
+     "f": 1364
+    },
+    {
+     "w": "around",
+     "f": 1384
+    },
+    {
+     "w": "them.",
+     "f": 1394
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 18,
+   "text": "Her boon becomes totally useless.",
+   "t0": 47.17,
+   "t1": 49.15,
+   "f0": 1415,
+   "f1": 1474,
+   "words": [
+    {
+     "w": "Her",
+     "f": 1415
+    },
+    {
+     "w": "boon",
+     "f": 1421
+    },
+    {
+     "w": "becomes",
+     "f": 1430
+    },
+    {
+     "w": "totally",
+     "f": 1445
+    },
+    {
+     "w": "useless.",
+     "f": 1460
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 19,
+   "text": "Holika turns completely to black ash.",
+   "t0": 50.05,
+   "t1": 52.36,
+   "f0": 1502,
+   "f1": 1571,
+   "words": [
+    {
+     "w": "Holika",
+     "f": 1502
+    },
+    {
+     "w": "turns",
+     "f": 1515
+    },
+    {
+     "w": "completely",
+     "f": 1526
+    },
+    {
+     "w": "to",
+     "f": 1548
+    },
+    {
+     "w": "black",
+     "f": 1553
+    },
+    {
+     "w": "ash.",
+     "f": 1564
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 20,
+   "text": "Prahlada walks safely out of embers.",
+   "t0": 52.81,
+   "t1": 54.83,
+   "f0": 1584,
+   "f1": 1645,
+   "words": [
+    {
+     "w": "Prahlada",
+     "f": 1584
+    },
+    {
+     "w": "walks",
+     "f": 1600
+    },
+    {
+     "w": "safely",
+     "f": 1611
+    },
+    {
+     "w": "out",
+     "f": 1623
+    },
+    {
+     "w": "of",
+     "f": 1629
+    },
+    {
+     "w": "embers.",
+     "f": 1633
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 21,
+   "text": "He smiles at the crowd.",
+   "t0": 55.28,
+   "t1": 56.65,
+   "f0": 1658,
+   "f1": 1700,
+   "words": [
+    {
+     "w": "He",
+     "f": 1658
+    },
+    {
+     "w": "smiles",
+     "f": 1663
+    },
+    {
+     "w": "at",
+     "f": 1677
+    },
+    {
+     "w": "the",
+     "f": 1681
+    },
+    {
+     "w": "crowd.",
+     "f": 1688
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 22,
+   "text": "Subscribe for a new story every day.",
+   "t0": 57.55,
+   "t1": 59.67,
+   "f0": 1726,
+   "f1": 1790,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1726
+    },
+    {
+     "w": "for",
+     "f": 1746
+    },
+    {
+     "w": "a",
+     "f": 1753
+    },
+    {
+     "w": "new",
+     "f": 1755
+    },
+    {
+     "w": "story",
+     "f": 1762
+    },
+    {
+     "w": "every",
+     "f": 1773
+    },
+    {
+     "w": "day.",
+     "f": 1784
+    }
+   ]
+  }
+ ]
+}

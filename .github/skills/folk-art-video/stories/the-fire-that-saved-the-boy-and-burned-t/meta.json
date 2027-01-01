@@ -1,0 +1,10 @@
+{
+ "title": "The Fire That Saved the Boy and Burned the Aunt",
+ "description": "The legend of young Prahlada, evil king Hiranyakashipu, and aunt Holika whose magical boon could not protect her from divine justice.",
+ "topic": "The Fire That Saved the Boy and Burned the Aunt",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 62.67,
+ "engine": "folk-art-video",
+ "provider": "gemini",
+ "model": "gemini-3.8-flash"
+}
