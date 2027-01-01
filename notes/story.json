@@ -1,54 +1,54 @@
 {
  "group": "story",
- "date": "2026-12-30",
+ "date": "2027-01-01",
  "source": "Meta AI",
  "channels": [
   "IExplainHinduism"
  ],
  "videos": 57,
  "works": [
-  "Short 9:16 median 221 views in 48 videos vs 16:9 median 11 views in 9 videos.",
-  "Folk-art story median 954 views, best 1155, in 9 Shorts vs manual 152 and Meta-AI 180.5.",
-  "3 of top 4 Shorts are folk-art, 1029 to 1155 views, 50 to 62 seconds.",
-  "3+ uploads that day median 307.5 views in 20 videos vs 167 for 1-2/day in 28.",
-  "Yashoda/Krishna 1155 views, 82.5/day, 56.1% chose to view, fastest top Short.",
-  "Meta-AI median 180.5 and manual 152 differ under 30%; pipeline gap there is thin."
+  "Short 9:16 median 172 views in 50 videos vs 16:9 median 11 views in 7 videos.",
+  "Folk-art story median 954 views, best 1155, in 9 Shorts vs manual 138 and Meta-AI 180.5.",
+  "3 of top 4 Shorts are folk-art, 1030 to 1155 views, 50 to 62 seconds.",
+  "3+ uploads that day median 307.5 views in 20 videos vs 155.5 for 1-2/day in 30.",
+  "Yashoda/Krishna 1155 views, 72.2/day, 56.1% chose to view, fastest top Short.",
+  "Meta-AI median 180.5 and manual 138 differ about 31%; pipeline gap there is thin."
  ],
  "avoid": [
-  "16:9 median 11 views, like rate 0.0%; 5 of 7 worst are 16:9 at 1 to 11 views.",
-  "Under 45s like rate 1.2% and 70-79s 1.3% vs 60-69s 2.9%, despite similar medians.",
+  "16:9 median 11 views; 4 of 7 worst are 16:9 at 1 to 11 views.",
+  "Under 45s like rate 1.2% and 70-79s 1.6% vs 60-69s 2.9%, despite higher medians.",
   "80s+ only 1 video at 30 views; data is thin, do not infer a pattern.",
-  "Worst Shorts Bhishma 10 views and Hanuman burning Lanka 10 views despite 65.2-107.2% watched."
+  "Worst Shorts Bhishma 10 views and Hanuman burning Lanka 10 views despite 65.2-107.2% watched.",
+  "Top views came with 25.7-58.3% watched; retention alone did not separate winners."
  ],
  "titles": [
   "'Why Yashoda Saw the Universe Inside Krishna's Mouth' got 1155 views, 62s.",
   "'Why Hanuman Forgot His Own Divine Powers' got 1061 views, 49.2% chose to view.",
-  "'Why Sita Asked for the Golden Deer' got 1029 views, 50s, folk-art.",
+  "'Why Sita Asked for the Golden Deer' got 1030 views, 50s, folk-art.",
   "'Why Ganesha Circled His Parents' got 1080 views, 58.3% watched, 68s."
  ],
  "next_topics": [
   "Why Narada Cursed Vishnu to Lose His Wife",
-  "Why Ahalya Turned to Stone Waiting for Rama",
   "Why Krishna Counted Shishupala's Hundred Insults",
-  "Why Dhruva Stood on One Leg Until Vishnu Came",
   "Why Prahlada Sat in Fire and Did Not Burn",
-  "Why Markandeya Hugged the Shiva Lingam to Escape Yama"
+  "Why Markandeya Hugged the Shiva Lingam to Escape Yama",
+  "Why Sage Agastya Drank the Entire Ocean"
  ],
- "length": "Aim 50-68 seconds: top Shorts sit there; 45-79s medians 194-280, differences mostly thin.",
- "summary": "Make folk-art 9:16 Shorts at 50-68s, 3+ per day; 16:9 and non-folk-art pipelines trail far behind.",
+ "length": "Aim 50-68 seconds: 5 of top 7 sit there; 45-79s medians 147.5-342, length effect is thin.",
+ "summary": "Make folk-art 9:16 Shorts around 50-68s; format and pipeline gaps dwarf length and retention gaps.",
  "digest": {
-  "period": "2026-12-03 to 2026-12-28",
+  "period": "2026-12-05 to 2026-12-30",
   "has_retention": true,
   "format": {
    "16:9 landscape": {
-    "n": 9,
+    "n": 7,
     "median_views": 11,
-    "median_like_rate": 0.0
+    "median_like_rate": 3.7
    },
    "Short 9:16": {
-    "n": 48,
-    "median_views": 221.0,
-    "median_like_rate": 2.2
+    "n": 50,
+    "median_views": 172.0,
+    "median_like_rate": 2.3
    }
   },
   "length": {
@@ -59,22 +59,22 @@
     "median_like_rate": 1.2
    },
    "45-59 s": {
-    "n": 22,
-    "median_views": 194.0,
+    "n": 24,
+    "median_views": 192.0,
     "best": 1061,
-    "median_like_rate": 2.3
+    "median_like_rate": 2.6
    },
    "60-69 s": {
-    "n": 11,
-    "median_views": 224,
+    "n": 12,
+    "median_views": 147.5,
     "best": 1155,
     "median_like_rate": 2.9
    },
    "70-79 s": {
-    "n": 8,
-    "median_views": 280.0,
-    "best": 1004,
-    "median_like_rate": 1.3
+    "n": 7,
+    "median_views": 342,
+    "best": 1005,
+    "median_like_rate": 1.6
    },
    "80 s and longer": {
     "n": 1,
@@ -87,11 +87,11 @@
    "Meta-AI mythology": {
     "n": 8,
     "median_views": 180.5,
-    "best": 1004
+    "best": 1005
    },
    "earlier / manual upload": {
-    "n": 31,
-    "median_views": 152,
+    "n": 33,
+    "median_views": 138,
     "best": 1080
    },
    "folk-art story": {
@@ -103,8 +103,8 @@
   "genre": {},
   "uploads_per_day": {
    "1-2 uploads that day": {
-    "n": 28,
-    "median_views": 167.0
+    "n": 30,
+    "median_views": 155.5
    },
    "3+ uploads that day": {
     "n": 20,
@@ -130,17 +130,17 @@
   },
   {
    "title": "Why Sita Asked for the Golden Deer",
-   "views": 1029,
+   "views": 1030,
    "seconds": 50
   },
   {
    "title": "Why Garuda Stole the Nectar of Immortality",
-   "views": 1013,
+   "views": 1015,
    "seconds": 58
   },
   {
    "title": "Why Krishna broke his vow and picked up a weapon",
-   "views": 1004,
+   "views": 1005,
    "seconds": 72
   },
   {
@@ -156,14 +156,14 @@
    "seconds": 73
   },
   {
-   "title": "Why Rama Hid Behind a Tree to Kill Vali",
-   "views": 1,
-   "seconds": 67
-  },
-  {
    "title": "Why Shiva Cut Off Brahma's Fifth Head",
    "views": 3,
    "seconds": 56
+  },
+  {
+   "title": "The Curse That Made Rama Need a Monkey | Indian Folk Tales",
+   "views": 5,
+   "seconds": 62
   },
   {
    "title": "Why Kumbhakarna Slept for Six Months",
@@ -186,5 +186,5 @@
    "seconds": 70
   }
  ],
- "generated": "2026-12-30T03:00+00:00"
+ "generated": "2027-01-01T02:56+00:00"
 }

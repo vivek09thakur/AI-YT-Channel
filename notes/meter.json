@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T16:51+00:00",
+ "generated": "2027-01-01T02:53+00:00",
  "uploads_90d": 3,
  "channels": [
   {
@@ -13,19 +13,19 @@
    "numbers": {
     "subscribers": 42,
     "uploads_90d": 60,
-    "shorts_views_90d": 20053,
+    "shorts_views_90d": 20304,
     "watch_hours_365d": 1.0,
-    "window_days": 26,
-    "shorts_views_28d": 20053,
+    "window_days": 27,
+    "shorts_views_28d": 20304,
     "watch_hours_28d": 1.02,
     "subs_28d": 14,
     "approx": false,
     "method": "content_type"
    },
    "pace": {
-    "subs": 0.54,
-    "shorts_views": 771.3,
-    "watch_hours": 0.039
+    "subs": 0.52,
+    "shorts_views": 752.0,
+    "watch_hours": 0.038
    },
    "tiers": [
     {
@@ -38,17 +38,17 @@
      "progress": {
       "subs": 0.084,
       "uploads": 1.0,
-      "shorts_views": 0.0067,
+      "shorts_views": 0.0068,
       "watch_hours": 0.0003
      },
-     "overall": 0.0067,
+     "overall": 0.0068,
      "met": false,
      "needed_per_day": {
       "shorts_views": 33333,
       "watch_hours": 8.2
      },
      "eta_days": {
-      "subs": 849,
+      "subs": 881,
       "shorts_views": null,
       "watch_hours": null
      }
@@ -73,7 +73,7 @@
       "watch_hours": 11.0
      },
      "eta_days": {
-      "subs": 1775,
+      "subs": 1843,
       "shorts_views": null,
       "watch_hours": null
      }
@@ -98,14 +98,14 @@
       "watch_hours": 21.9
      },
      "eta_days": {
-      "subs": 1775,
+      "subs": 1843,
       "shorts_views": null,
       "watch_hours": null
      }
     }
    ],
    "next": "fan",
-   "headline": "1 % of the way to fan funding: 42 of 500 subscribers, 20,053 of 3,000,000 Shorts views in 90 days."
+   "headline": "1 % of the way to fan funding: 42 of 500 subscribers, 20,304 of 3,000,000 Shorts views in 90 days."
   },
   {
    "account": "user2",
@@ -118,19 +118,19 @@
    "numbers": {
     "subscribers": 28,
     "uploads_90d": 60,
-    "shorts_views_90d": 5751,
-    "watch_hours_365d": 0.6,
-    "window_days": 25,
-    "shorts_views_28d": 5751,
-    "watch_hours_28d": 0.63,
-    "subs_28d": 13,
+    "shorts_views_90d": 5917,
+    "watch_hours_365d": 0.7,
+    "window_days": 26,
+    "shorts_views_28d": 5917,
+    "watch_hours_28d": 0.68,
+    "subs_28d": 15,
     "approx": false,
     "method": "content_type"
    },
    "pace": {
-    "subs": 0.52,
-    "shorts_views": 230.0,
-    "watch_hours": 0.025
+    "subs": 0.58,
+    "shorts_views": 227.6,
+    "watch_hours": 0.026
    },
    "tiers": [
     {
@@ -143,17 +143,17 @@
      "progress": {
       "subs": 0.056,
       "uploads": 1.0,
-      "shorts_views": 0.0019,
+      "shorts_views": 0.002,
       "watch_hours": 0.0002
      },
-     "overall": 0.0019,
+     "overall": 0.002,
      "met": false,
      "needed_per_day": {
       "shorts_views": 33333,
       "watch_hours": 8.2
      },
      "eta_days": {
-      "subs": 908,
+      "subs": 814,
       "shorts_views": null,
       "watch_hours": null
      }
@@ -169,7 +169,7 @@
       "subs": 0.028,
       "uploads": 1.0,
       "shorts_views": 0.0006,
-      "watch_hours": 0.0001
+      "watch_hours": 0.0002
      },
      "overall": 0.0006,
      "met": false,
@@ -178,7 +178,7 @@
       "watch_hours": 11.0
      },
      "eta_days": {
-      "subs": 1870,
+      "subs": 1676,
       "shorts_views": null,
       "watch_hours": null
      }
@@ -203,14 +203,14 @@
       "watch_hours": 21.9
      },
      "eta_days": {
-      "subs": 1870,
+      "subs": 1676,
       "shorts_views": null,
       "watch_hours": null
      }
     }
    ],
    "next": "fan",
-   "headline": "0 % of the way to fan funding: 28 of 500 subscribers, 5,751 of 3,000,000 Shorts views in 90 days."
+   "headline": "0 % of the way to fan funding: 28 of 500 subscribers, 5,917 of 3,000,000 Shorts views in 90 days."
   },
   {
    "account": "user4",
@@ -223,18 +223,18 @@
    "numbers": {
     "subscribers": 1,
     "uploads_90d": 12,
-    "shorts_views_90d": 264,
+    "shorts_views_90d": 271,
     "watch_hours_365d": 0.0,
-    "window_days": 11,
-    "shorts_views_28d": 264,
+    "window_days": 12,
+    "shorts_views_28d": 271,
     "watch_hours_28d": 0.0,
     "subs_28d": 1,
     "approx": false,
     "method": "content_type"
    },
    "pace": {
-    "subs": 0.09,
-    "shorts_views": 24.0,
+    "subs": 0.08,
+    "shorts_views": 22.6,
     "watch_hours": 0.0
    },
    "tiers": [
@@ -258,7 +258,7 @@
       "watch_hours": 8.2
      },
      "eta_days": {
-      "subs": 5545,
+      "subs": 6238,
       "shorts_views": null,
       "watch_hours": null
      }
@@ -283,7 +283,7 @@
       "watch_hours": 11.0
      },
      "eta_days": {
-      "subs": 11100,
+      "subs": 12488,
       "shorts_views": null,
       "watch_hours": null
      }
@@ -308,14 +308,14 @@
       "watch_hours": 21.9
      },
      "eta_days": {
-      "subs": 11100,
+      "subs": 12488,
       "shorts_views": null,
       "watch_hours": null
      }
     }
    ],
    "next": "fan",
-   "headline": "0 % of the way to fan funding: 1 of 500 subscribers, 264 of 3,000,000 Shorts views in 90 days."
+   "headline": "0 % of the way to fan funding: 1 of 500 subscribers, 271 of 3,000,000 Shorts views in 90 days."
   }
  ]
 }

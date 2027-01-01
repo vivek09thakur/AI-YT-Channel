@@ -1,44 +1,41 @@
 {
  "group": "nlm",
- "date": "2026-12-30",
+ "date": "2027-01-01",
  "source": "Meta AI",
  "channels": [
   "Crocodile Explains"
  ],
- "videos": 58,
+ "videos": 57,
  "works": [
-  "9:16 Shorts: median 47 views over 51 vs 6 over 7 landscape videos.",
-  "Meta-AI explainer: median 83 views over 9 vs NotebookLM 42 over 20 and manual 45 over 22.",
-  "45-59s: median 85.5 views over 6 vs 46 at 60-69s over 18 and 45 at 70-79s over 19.",
-  "Pokemon hits: Eevee 984 views at 164/day, Ditto 1018 at 101.8/day, Pikachu 342; genre n=1, data thin.",
-  "MCU median 158.5 over 2 and space 667.5 over 2: data thin, do not rank genres on this.",
-  "Top 7 chose-to-view 52.9-67.6%; Shorts feed is 90.9% of traffic, search 6.1%."
+  "9:16 Shorts: median 49 views over 50 vs 6 over 7 landscape videos.",
+  "Meta-AI explainer: median 83 views over 9 vs NotebookLM 39 over 15, manual 46.5 over 26.",
+  "45-59s: median 86 views over 6 vs 45 at 60-69s over 19 and 53 at 70-79s over 17.",
+  "Pokemon hits: Ditto 1018 views, Eevee 987 at 123.4/day, Pikachu 343, Gengar 235 at 117.5/day.",
+  "Top hits chose-to-view 52.8-62.9% except Captain America 42.0%; Shorts feed 90.8% of traffic."
  ],
  "avoid": [
-  "16:9 landscape: median 6 views over 7 despite 6.7% like rate vs 3.2% for Shorts.",
-  "Ben 10: median 36 views over 3, best 41; Diamondhead 3 views, Heatblast 3 views.",
+  "16:9 landscape: median 6 views over 7 despite 6.7% like rate vs 3.3% for Shorts.",
+  "Ben 10 so far: median 37 views over 3, best 41; Heatblast 3 views, data thin at n=3.",
   "Retention alone got no views: Heatblast 3 views at 68.9% watched, cats 2 at 51.5%.",
-  "3+ uploads/day median 49.5 over 20 vs 41 over 31; gap under 30%, data thin.",
-  "80s+ median 46 over 6, best 225; no top-7 video is 80s or longer."
+  "3+ uploads/day median 49.5 over 20 vs 43 over 30; gap under 30%, data thin."
  ],
  "titles": [
-  "Winner: Why Does Eevee Have So Many Evolutions? 984 views, 63.0% chose to view.",
   "Winner: Why Does Ditto Always Keep Its Face? 1018 views, 5.6% likes, 68.8% watched.",
-  "Winner: Why Does Hulk Get Stronger the Angrier He Gets? 320 views, 80/day.",
-  "Same Why form fills worst list at 1-3 views; named fandom subject matters, not form."
+  "Winner: Why Does Eevee Have So Many Evolutions? 987 views, 62.9% chose to view.",
+  "Winner: Why Does Gengar Hide in Your Shadow? 235 views in 2 days, 117.5/day.",
+  "Same Why form fills worst list at 1-3 views; named Pokemon subject matters, not form."
  ],
  "next_topics": [
-  "Why Does Gengar Hide in Your Shadow?",
   "Why Does Snorlax Sleep Through Battles?",
-  "How Does Thor's Hammer Decide Who Is Worthy?",
-  "Why Can Spider-Man Stick to Walls Through Gloves?",
-  "Why Does Wolverine's Healing Not Stop Aging?",
-  "Why Does Charizard's Tail Flame Never Go Out?"
+  "Why Does Charizard's Tail Flame Never Go Out?",
+  "Why Can XLR8 Run on Water Without Sinking?",
+  "Why Does Four Arms Not Tear Himself Apart?",
+  "How Does Upgrade Merge With Machines?"
  ],
- "length": "Aim 45-59s for median 85.5, but note all top 7 hits are 67-76s, so do not cut a strong hook to fit.",
- "summary": "Make 9:16 fandom Shorts, favour Pokemon subjects over Ben 10, and win the swipe decision in the Shorts feed.",
+ "length": "Aim 45-59s for median 86, but top Pokemon hits are 67-82s, so do not cut a strong hook to fit.",
+ "summary": "Make 9:16 Pokemon why/how Shorts with a named character and odd trait in the title; Ben 10 is unproven at median 37 over 3.",
  "digest": {
-  "period": "2026-12-04 to 2026-12-28",
+  "period": "2026-12-06 to 2026-12-30",
   "has_retention": true,
   "format": {
    "16:9 landscape": {
@@ -47,9 +44,9 @@
     "median_like_rate": 6.7
    },
    "Short 9:16": {
-    "n": 51,
-    "median_views": 47,
-    "median_like_rate": 3.2
+    "n": 50,
+    "median_views": 49.0,
+    "median_like_rate": 3.3
    }
   },
   "length": {
@@ -61,27 +58,27 @@
    },
    "45-59 s": {
     "n": 6,
-    "median_views": 85.5,
+    "median_views": 86.0,
     "best": 262,
     "median_like_rate": 1.9
    },
    "60-69 s": {
-    "n": 18,
-    "median_views": 46.0,
-    "best": 984,
-    "median_like_rate": 3.6
-   },
-   "70-79 s": {
     "n": 19,
     "median_views": 45,
-    "best": 1159,
-    "median_like_rate": 3.0
+    "best": 987,
+    "median_like_rate": 3.9
+   },
+   "70-79 s": {
+    "n": 17,
+    "median_views": 53,
+    "best": 1018,
+    "median_like_rate": 2.8
    },
    "80 s and longer": {
     "n": 6,
-    "median_views": 46.0,
-    "best": 225,
-    "median_like_rate": 3.5
+    "median_views": 48.5,
+    "best": 235,
+    "median_like_rate": 4.0
    }
   },
   "pipeline": {
@@ -91,25 +88,20 @@
     "best": 262
    },
    "NotebookLM fact": {
-    "n": 20,
-    "median_views": 42.0,
-    "best": 1159
+    "n": 15,
+    "median_views": 39,
+    "best": 343
    },
    "earlier / manual upload": {
-    "n": 22,
-    "median_views": 45.0,
+    "n": 26,
+    "median_views": 46.5,
     "best": 1018
    }
   },
   "genre": {
-   "ai": {
-    "n": 1,
-    "median_views": 63,
-    "best": 63
-   },
    "ben10": {
     "n": 3,
-    "median_views": 36,
+    "median_views": 37,
     "best": 41
    },
    "mcu": {
@@ -118,35 +110,35 @@
     "best": 262
    },
    "physics": {
-    "n": 7,
-    "median_views": 39,
-    "best": 916
+    "n": 6,
+    "median_views": 38.5,
+    "best": 328
    },
    "pokemon": {
     "n": 1,
-    "median_views": 342,
-    "best": 342
+    "median_views": 343,
+    "best": 343
    },
    "science": {
-    "n": 5,
-    "median_views": 84,
+    "n": 4,
+    "median_views": 86.5,
     "best": 121
    },
    "space": {
-    "n": 2,
-    "median_views": 667.5,
-    "best": 1159
+    "n": 1,
+    "median_views": 176,
+    "best": 176
    },
    "technology": {
-    "n": 3,
-    "median_views": 29,
+    "n": 2,
+    "median_views": 127.0,
     "best": 225
    }
   },
   "uploads_per_day": {
    "1-2 uploads that day": {
-    "n": 31,
-    "median_views": 41
+    "n": 30,
+    "median_views": 43.0
    },
    "3+ uploads that day": {
     "n": 20,
@@ -156,28 +148,18 @@
  },
  "top": [
   {
-   "title": "Why Do Spacecraft Need an Exact Re-Entry Angle?",
-   "views": 1159,
-   "seconds": 71
-  },
-  {
    "title": "Why Does Ditto Always Keep Its Face? | Explained in 60 Seconds",
    "views": 1018,
    "seconds": 72
   },
   {
    "title": "Why Does Eevee Have So Many Evolutions? | Explained in 60 Seconds",
-   "views": 984,
+   "views": 987,
    "seconds": 67
   },
   {
-   "title": "Why Does Lightning Strike From the Ground Up?",
-   "views": 916,
-   "seconds": 70
-  },
-  {
    "title": "Why did Ash's Pikachu refuse to evolve into Raichu?",
-   "views": 342,
+   "views": 343,
    "seconds": 72
   },
   {
@@ -189,6 +171,16 @@
    "title": "Why Does Hulk Get Stronger the Angrier He Gets? | Explained in 60 Seconds",
    "views": 320,
    "seconds": 72
+  },
+  {
+   "title": "Why does Captain America's shield bounce?",
+   "views": 262,
+   "seconds": 46
+  },
+  {
+   "title": "Why Does Gengar Hide in Your Shadow? | Explained in 60 Seconds",
+   "views": 235,
+   "seconds": 82
   }
  ],
  "bottom": [
@@ -200,11 +192,6 @@
   {
    "title": "Why Do Cats Always Land on Their Feet? | Explained in 60 Seconds",
    "views": 2,
-   "seconds": 69
-  },
-  {
-   "title": "Why Can Diamondhead Deflect Energy Beams? | Explained in 60 Seconds",
-   "views": 3,
    "seconds": 69
   },
   {
@@ -226,7 +213,12 @@
    "title": "Why do we only see one side of the Moon?",
    "views": 3,
    "seconds": 78
+  },
+  {
+   "title": "How does AI clone your voice?",
+   "views": 6,
+   "seconds": 86
   }
  ],
- "generated": "2026-12-30T03:00+00:00"
+ "generated": "2027-01-01T02:56+00:00"
 }

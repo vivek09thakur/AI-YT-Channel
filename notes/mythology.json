@@ -1,30 +1,30 @@
 {
  "group": "mythology",
- "date": "2026-12-30",
+ "date": "2027-01-01",
  "source": "Meta AI",
  "channels": [
   "Veda Vibe"
  ],
- "videos": 9,
+ "videos": 11,
  "works": [
-  "Vishnu slept on serpent still leads: 65 views, 16.2/day, 43s, 66.9% watched",
-  "Vali trapped Ravana is second per day: 34 views, 11.3/day, 44s, 61.8% watched",
-  "Kartikeya pierced mountain next: 38 views, 6.3/day, 44s, 47.0% watched",
-  "Bhagiratha river: 27 views, 5.4/day, 76.8% watched, 11.1% likes, 42s",
-  "Under 45s median 34 views vs 19.0 for 45-59s, 5 vs 4 videos",
-  "Shorts feed drove 90.9% of traffic; search second at 6.1%"
+  "Vishnu slept on serpent leads: 66 views, 11.0/day, 43s, 66.9% watched, 7.6% likes",
+  "Vali trapped Ravana second per day: 34 views, 6.8/day, 44s, 59.8% watched",
+  "Kartikeya pierced mountain: 39 views, 4.9/day, 44s, 43.9% watched",
+  "Bhagiratha river retention best: 76.8% watched, 11.1% likes, 27 views, 42s",
+  "Under 45s median 32.0 views vs 15 at 45-59s, 6 vs 5 videos",
+  "Shorts feed drove 90.8% of traffic; search second at 6.3%"
  ],
  "avoid": [
-  "Varaha lifted Earth worst: 3 views, 1.5/day, 46s, 32.4% watched",
-  "Lakshmana never slept: 10 views, 1.0/day, 49s, 40.2% watched",
-  "Do not chase Varaha 33.3% likes or 100% chose to view; 3 views, data thin",
-  "Agastya drank ocean faded: 41 views but 4.6/day, 36.4% watched",
-  "Vali 25.8% chose to view and 2.9% likes despite 11.3/day; hook data thin"
+  "Varaha lifted Earth worst: 3 views, 0.8/day, 46s, 32.4% watched",
+  "Lakshmana never slept: 10 views, 0.8/day, 49s, 40.2% watched",
+  "Durga ten arms: 7 views, 3.5/day, 0.0% watched; only 2 days, data thin",
+  "Agastya drank ocean: 41 views but 36.4% watched, below 43.9% median",
+  "Do not chase Varaha 33.3% likes or Lakshmana 20.0% likes; 3 and 10 views, data thin"
  ],
  "titles": [
-  "All 9 used Why + name + impossible or fatal act; no other style tested",
-  "Best: Why Vishnu slept on a serpent in the ocean, 65 views, 16.2/day",
-  "Second per day: Why Vali trapped Ravana under his arm, 11.3/day",
+  "All 11 used Why + name + impossible or fatal act; no other style tested",
+  "Best: Why Vishnu slept on a serpent in the ocean, 66 views, 11.0/day",
+  "Second per day: Why Vali trapped Ravana under his arm, 6.8/day",
   "Weakest same style: Why Varaha lifted Earth on one tusk, 3 views"
  ],
  "next_topics": [
@@ -34,43 +34,43 @@
   "Why Indra Hid Inside a Lotus Stem",
   "Why Garuda Stole Amrita From the Gods"
  ],
- "length": "Aim 42-44s; under 45s median 34 views vs 19.0 at 45-59s",
- "summary": "Make 42-44s Why + name + impossible act videos like Vishnu and Vali; avoid 46s+ versions like Varaha and Lakshmana.",
+ "length": "Aim 42-44s; under 45s median 32.0 views vs 15 at 45-59s",
+ "summary": "Keep 42-44s Why + god + impossible act; Vishnu serpent at 11.0/day still leads, longer videos median half the views.",
  "digest": {
-  "period": "2026-12-20 to 2026-12-28",
+  "period": "2026-12-20 to 2026-12-30",
   "has_retention": true,
   "format": {
    "Short 9:16": {
-    "n": 9,
+    "n": 11,
     "median_views": 28,
-    "median_like_rate": 6.2
+    "median_like_rate": 5.1
    }
   },
   "length": {
    "under 45 s": {
-    "n": 5,
-    "median_views": 34,
-    "best": 65,
-    "median_like_rate": 5.3
+    "n": 6,
+    "median_views": 32.0,
+    "best": 66,
+    "median_like_rate": 4.2
    },
    "45-59 s": {
-    "n": 4,
-    "median_views": 19.0,
+    "n": 5,
+    "median_views": 15,
     "best": 41,
-    "median_like_rate": 13.7
+    "median_like_rate": 7.3
    }
   },
   "pipeline": {
    "Meta-AI mythology": {
-    "n": 9,
+    "n": 11,
     "median_views": 28,
-    "best": 65
+    "best": 66
    }
   },
   "genre": {},
   "uploads_per_day": {
    "1-2 uploads that day": {
-    "n": 9,
+    "n": 11,
     "median_views": 28
    }
   }
@@ -78,7 +78,7 @@
  "top": [
   {
    "title": "Why Vishnu slept on a serpent in the ocean",
-   "views": 65,
+   "views": 66,
    "seconds": 43
   },
   {
@@ -88,7 +88,7 @@
   },
   {
    "title": "Why Kartikeya pierced a mountain with one spear",
-   "views": 38,
+   "views": 39,
    "seconds": 44
   },
   {
@@ -97,17 +97,17 @@
    "seconds": 44
   },
   {
+   "title": "Why Markandeya Clung to Shiva When Death Came",
+   "views": 30,
+   "seconds": 42
+  },
+  {
    "title": "Why Jatayu fought Ravana knowing he would die",
    "views": 28,
    "seconds": 46
   },
   {
    "title": "Why Bhagiratha brought a river down from heaven",
-   "views": 27,
-   "seconds": 42
-  },
-  {
-   "title": "Why Markandeya Clung to Shiva When Death Came",
    "views": 27,
    "seconds": 42
   }
@@ -119,17 +119,22 @@
    "seconds": 46
   },
   {
+   "title": "Why Durga grew ten arms to fight alone",
+   "views": 7,
+   "seconds": 42
+  },
+  {
    "title": "Why Lakshmana Never Slept for Fourteen Years",
    "views": 10,
    "seconds": 49
   },
   {
-   "title": "Why Bhagiratha brought a river down from heaven",
-   "views": 27,
-   "seconds": 42
+   "title": "Why Narasimha burst out of a stone pillar",
+   "views": 15,
+   "seconds": 48
   },
   {
-   "title": "Why Markandeya Clung to Shiva When Death Came",
+   "title": "Why Bhagiratha brought a river down from heaven",
    "views": 27,
    "seconds": 42
   },
@@ -139,15 +144,10 @@
    "seconds": 46
   },
   {
-   "title": "Why Vali trapped Ravana under his arm",
-   "views": 34,
-   "seconds": 44
-  },
-  {
-   "title": "Why Kartikeya pierced a mountain with one spear",
-   "views": 38,
-   "seconds": 44
+   "title": "Why Markandeya Clung to Shiva When Death Came",
+   "views": 30,
+   "seconds": 42
   }
  ],
- "generated": "2026-12-30T02:59+00:00"
+ "generated": "2027-01-01T02:55+00:00"
 }
