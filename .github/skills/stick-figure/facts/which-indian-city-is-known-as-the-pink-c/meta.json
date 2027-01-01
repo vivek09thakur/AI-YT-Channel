@@ -1,0 +1,24 @@
+{
+ "title": "Which Indian city is known as the Pink City?",
+ "description": "Discover which historic Indian capital was painted completely pink in 1876 to welcome British royalty!",
+ "question": "Which Indian city is known as the Pink City?",
+ "fact": "It is Jaipur!",
+ "category": "geography",
+ "topic": "Which Indian city is known as the Pink City?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 31.78,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 2,
+ "input_tokens": 61479,
+ "output_tokens": 14515,
+ "objects": [
+  "hawa-mahal",
+  "india-map",
+  "paint-roller",
+  "royal-crown",
+  "tourist-camera"
+ ]
+}
