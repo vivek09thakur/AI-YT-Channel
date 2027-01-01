@@ -1,0 +1,234 @@
+{
+ "title": "Why Ganesha broke his own tusk to write",
+ "hook": "He Broke His Tusk",
+ "one_liner": "A broken pen. An unbroken vow",
+ "hashtags": [
+  "#ganesha",
+  "#vyasa",
+  "#mahabharata",
+  "#ganpati",
+  "#hindumythology",
+  "#ekadanta",
+  "#indianmythology",
+  "#dharma",
+  "#sacrifice",
+  "#veda",
+  "#mythology",
+  "#shorts"
+ ],
+ "summary": "Vyasa needs a scribe who can write the Mahabharata without stopping, and only Ganesha accepts the vow. When his pen breaks, Ganesha breaks his own tusk rather than break his promise.",
+ "cast": {
+  "Ganesha": "Elephant-headed god with warm grey skin, large ears, curved trunk, two white tusks, small gold crown, saffron dhoti, coral sash, holding a reed pen",
+  "Vyasa": "Elderly sage with warm brown skin, long white hair and beard, bare chest, cream dhoti, burnt orange shawl, wooden staff in one hand"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "Why break his tusk?",
+   "narration": "Why would Ganesha break his own tusk to write? Vyasa needs a scribe for the Mahabharata. No hand can keep pace with his voice. Only Ganesha agrees.",
+   "tone": "wonder",
+   "bg": "Vast Himalayan cave entrance at dawn, deep plum shadow inside, low saffron sunlight striking stone pillars, stacked palm leaves and ink pots on a flat rock, mist over distant peaks",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.85,
+    0.2
+   ],
+   "layers": [
+    {
+     "id": "vyasa_waiting",
+     "cast": [
+      "Vyasa"
+     ],
+     "prompt": "Elderly sage standing in profile, leaning on wooden staff, grave expectant expression, one hand raised in invitation, cream dhoti and burnt orange shawl flowing",
+     "w": 0.35,
+     "x": 0.3,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "ganesha_arrives",
+     "cast": [
+      "Ganesha"
+     ],
+     "prompt": "Elephant-headed god gliding in seated posture, trunk curled thoughtfully, resolute calm expression, saffron dhoti and coral sash, one hand holding a reed pen",
+     "w": 0.45,
+     "x": 0.62,
+     "y": 0.62,
+     "motion": "drift",
+     "from": [
+      1.2,
+      0.62
+     ],
+     "to": [
+      0.62,
+      0.62
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "Two impossible conditions",
+   "narration": "Ganesha sets one condition... I will not stop. Vyasa smiles and sets his own... Then understand every verse before you write it.",
+   "tone": "tense",
+   "bg": "Interior of a dark stone hermitage at dusk, single oil lamp flame on carved ledge, long shadows across palm leaf manuscripts, clay ink pot and reed pens arranged on woven mat",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "ganesha_condition",
+     "cast": [
+      "Ganesha"
+     ],
+     "prompt": "Elephant-headed god seated cross-legged leaning forward, trunk raised, grave resolute expression, one palm raised in vow, other hand gripping reed pen tightly",
+     "w": 0.65,
+     "x": 0.42,
+     "y": 0.66,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "vyasa_reply",
+     "cast": [
+      "Vyasa"
+     ],
+     "prompt": "Elderly sage seated opposite in profile, white beard, knowing restrained expression, one finger raised in warning, cream dhoti and burnt orange shawl",
+     "w": 0.5,
+     "x": 0.78,
+     "y": 0.68,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "He writes without stopping",
+   "narration": "For days, Vyasa speaks without pause. Ganesha writes on palm leaves, swift and steady. Kings rise. Wars unfold. Dharma is weighed.",
+   "tone": "calm",
+   "bg": "Wide cave chamber lit by torches on stone walls, towering stacks of inscribed palm leaves, scattered blank leaves on floor, deep indigo shadows, warm firelight pooling on central rock desk",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "vyasa_dictating",
+     "cast": [
+      "Vyasa"
+     ],
+     "prompt": "Elderly sage standing tall with arms slightly raised mid-recitation, eyes closed in concentration, white hair flowing, cream dhoti and burnt orange shawl billowing",
+     "w": 0.32,
+     "x": 0.25,
+     "y": 0.66,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "ganesha_writing",
+     "cast": [
+      "Ganesha"
+     ],
+     "prompt": "Elephant-headed god seated hunched over palm leaf, trunk curled near page, intense focused expression, hand moving swiftly with reed pen, saffron dhoti",
+     "w": 0.42,
+     "x": 0.65,
+     "y": 0.7,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "The pen snaps",
+   "narration": "Then... his pen snaps. Silence threatens the vow. Ganesha does not hesitate. He breaks his own tusk, and dips it in ink.",
+   "tone": "sorrow",
+   "bg": "Close view of empty stone desk in near darkness, single lamp guttering beside ink pot, broken reed fragments on palm leaf, deep plum shadow swallowing cave walls behind",
+   "cam": "push",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "ganesha_breaks_tusk",
+     "cast": [
+      "Ganesha"
+     ],
+     "prompt": "Elephant-headed god in close view gripping his right tusk with both hands, head bowed, eyes closed in pain and resolve, trunk tense, saffron dhoti",
+     "w": 0.75,
+     "x": 0.5,
+     "y": 0.64,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "A promise kept",
+   "narration": "He writes on, wounded but unbroken. That is why Ganesha has one tusk. A promise kept... even at the cost of yourself.",
+   "tone": "triumph",
+   "bg": "Cave mouth opening to vast dawn sky, golden light flooding across finished palm leaf manuscripts stacked high, mist lifting from valley below, stone pillars silhouetted against saffron horizon",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "ganesha_one_tusk",
+     "cast": [
+      "Ganesha"
+     ],
+     "prompt": "Elephant-headed god seated writing with broken tusk dipped in ink, one tusk remaining, calm weary expression, trunk resting gently, saffron dhoti and coral sash",
+     "w": 0.6,
+     "x": 0.45,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "vyasa_bowing",
+     "cast": [
+      "Vyasa"
+     ],
+     "prompt": "Elderly sage kneeling with head bowed in reverence, hands folded, white beard touching chest, humbled awed expression, cream dhoti and burnt orange shawl",
+     "w": 0.4,
+     "x": 0.8,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Ganesha Broke His Own Tusk to Write"
+}
