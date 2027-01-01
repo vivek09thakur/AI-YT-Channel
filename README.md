@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2027-01-01 | **Why King Shibi Weighed His Own Flesh on a Scale** | Why King Shibi Weighed His Own Flesh on a Scale | 1:02 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-king-shibi-weighed-his-own-flesh-on--97/shorts.mp4) (5 MB) | [#97](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53073368163) |
 | 2026-12-31 | **Why Dhruva Stood on One Leg Until Vishnu Came** | Why Dhruva Stood on One Leg Until Vishnu Came | 0:58 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-dhruva-stood-on-one-leg-until-vishnu-94/shorts.mp4) (4 MB) | [#94](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52898568430) |
 | 2026-12-31 | **Hanuman Smeared Sindoor All Over His Body** | Hanuman Smeared Sindoor All Over His Body | 1:04 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/hanuman-smeared-sindoor-all-over-his-bod-93/shorts.mp4) (8 MB) | [#93](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52883545689) |
 | 2026-12-30 | **Why Did Gautama Curse Ahalya to Be Invisible?** | Why Did Gautama Curse Ahalya to Be Invisible? | 0:58 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-did-gautama-curse-ahalya-to-be-invis-90/shorts.mp4) (5 MB) | [#90](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52676083029) |
