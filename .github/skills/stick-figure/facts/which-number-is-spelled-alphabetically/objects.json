@@ -1,0 +1,17 @@
+[
+ {
+  "name": "alphabet-chart",
+  "draw": "a paper poster with the alphabet letters A to Z written in rows in bold black cartoon font on a light cream background with a blue border",
+  "answer": false
+ },
+ {
+  "name": "mystery-block",
+  "draw": "a bright yellow wooden toy block shaped like a square cube with thick black outlines and a soft shadow",
+  "answer": true
+ },
+ {
+  "name": "scrambled-box",
+  "draw": "a cardboard box with colorful question marks and floating letters swirling around it in a cartoon style",
+  "answer": false
+ }
+]

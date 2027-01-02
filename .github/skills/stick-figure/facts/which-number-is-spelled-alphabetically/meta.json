@@ -1,0 +1,22 @@
+{
+ "title": "Which Number Is Spelled Alphabetically?",
+ "description": "Forty is the only number in the English language whose letters are in alphabetical order, while one is in reverse alphabetical order.",
+ "question": "Which Number Is Spelled Alphabetically?",
+ "fact": "Forty is the only number spelled in alphabetical order, and one is the only number in reverse alphabetical order.",
+ "category": "Language",
+ "topic": "Which Number Is Spelled Alphabetically?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 31.53,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 4,
+ "input_tokens": 126757,
+ "output_tokens": 13245,
+ "objects": [
+  "alphabet-chart",
+  "mystery-block",
+  "scrambled-box"
+ ]
+}
