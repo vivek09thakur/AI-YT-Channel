@@ -1,0 +1,23 @@
+{
+ "title": "How Long Is Pablo Picasso's Full Name?",
+ "description": "Pablo Picasso's full baptismal name is an astonishing 23 words long, including a massive string of family names and saint honors.",
+ "question": "How Long Is Pablo Picasso's Full Name?",
+ "fact": "It contains 23 words!",
+ "category": "History",
+ "topic": "How Long Is Pablo Picasso's Full Name?",
+ "page_name": "",
+ "voice": "en-US-ChristopherNeural",
+ "duration": 38.34,
+ "engine": "stick-figure",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "attempts": 3,
+ "input_tokens": 90729,
+ "output_tokens": 12306,
+ "objects": [
+  "palette",
+  "scroll",
+  "easel",
+  "paint-brush"
+ ]
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "name": "palette",
+  "draw": "a wooden artist's palette with holes for fingers and colorful blobs of red, blue, yellow, and green paint on it",
+  "answer": false
+ },
+ {
+  "name": "scroll",
+  "draw": "a very long, rolled-up ancient paper scroll made of beige parchment tied with a red ribbon",
+  "answer": true
+ },
+ {
+  "name": "easel",
+  "draw": "a wooden artist easel holding a blank white canvas with a wooden tray at the bottom containing paintbrushes",
+  "answer": false
+ },
+ {
+  "name": "paint-brush",
+  "draw": "a long wooden paintbrush with a silver ferrule and bright red bristles covered in wet paint",
+  "answer": false
+ }
+]
