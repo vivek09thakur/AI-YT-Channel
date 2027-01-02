@@ -1,0 +1,218 @@
+{
+ "title": "Why Vishnu plucked out his own eye for Shiva",
+ "hook": "His Own Eye",
+ "one_liner": "One lotus short, he gave more",
+ "hashtags": [
+  "#vishnu",
+  "#shiva",
+  "#sudarshanachakra",
+  "#shivapurana",
+  "#hindumythology",
+  "#lotusoffering",
+  "#devotion",
+  "#mahadev",
+  "#narayana",
+  "#dharma",
+  "#puranas"
+ ],
+ "summary": "Vishnu offers one thousand lotuses to Shiva, but one flower is missing. He offers his own lotus-like eye instead, and Shiva grants him the Sudarshana Chakra.",
+ "cast": {
+  "Vishnu": "Deep blue skin, long black hair in topknot, tall gold crown, saffron dhoti, coral sash, gold armlets, holding one pink lotus flower",
+  "Shiva": "Ash grey skin, matted black hair with crescent moon, tiger skin garment, rudraksha beads, coiled serpent necklace, holding tall trident beside him"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "caption": "One lotus missing",
+   "narration": "Why would Vishnu pluck out his own eye? He kneels before Shiva... He needs one thousand lotuses. He counts again... One is missing.",
+   "tone": "wonder",
+   "bg": "Vast dark stone shrine before dawn, rows of pink lotuses arranged on cold steps, single oil lamp flame, deep plum shadows, tall pillars fading into blackness, still sacred air",
+   "cam": "push",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "vishnu_kneeling",
+     "cast": [
+      "Vishnu"
+     ],
+     "prompt": "Vishnu kneeling in profile, head bowed in grave prayer, hands counting lotuses before him, expression resolute and troubled, saffron cloth pooling on stone",
+     "w": 0.65,
+     "x": 0.5,
+     "y": 0.68,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "caption": "A hidden test",
+   "narration": "Shiva hides one lotus to test him. The prayer cannot remain unfinished. Vishnu looks at his reflection... His eyes are called lotus eyes.",
+   "tone": "calm",
+   "bg": "Empty mountain shrine terrace at night, still dark water basin reflecting moonlight, scattered lotus petals on wet stone, distant Himalayan peaks, cold teal shadow, one torch burning low",
+   "cam": "pan_left",
+   "glow": true,
+   "rays": null,
+   "layers": [
+    {
+     "id": "shiva_meditating",
+     "cast": [
+      "Shiva"
+     ],
+     "prompt": "Shiva seated in deep meditation, eyes closed, spine straight, hands resting calmly, expression distant and testing, trident planted beside his knee",
+     "w": 0.4,
+     "x": 0.35,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "vishnu_reflecting",
+     "cast": [
+      "Vishnu"
+     ],
+     "prompt": "Vishnu leaning over still water, one hand touching his cheek, gaze fixed downward, expression dawning with quiet understanding, lotus held loosely",
+     "w": 0.45,
+     "x": 0.68,
+     "y": 0.68,
+     "motion": "sway",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "caption": "The impossible offering",
+   "narration": "He lifts a sharp arrow to his face. His hand does not tremble. He offers his own eye... in place of the missing flower.",
+   "tone": "tense",
+   "bg": "Close empty altar of black stone under a single shaft of moonlight, nine hundred ninety nine lotuses in shadowed rows, one empty space, incense smoke curling through darkness",
+   "cam": "push",
+   "glow": false,
+   "rays": null,
+   "layers": [
+    {
+     "id": "vishnu_offering",
+     "cast": [
+      "Vishnu"
+     ],
+     "prompt": "Vishnu in close profile, eyes closed, one hand raised near his face holding slender arrow, other hand extended in offering, expression utterly resolute",
+     "w": 0.75,
+     "x": 0.5,
+     "y": 0.62,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "caption": "Shiva awakens",
+   "narration": "Shiva opens his eyes at once. Light fills the dark shrine. He stops Vishnu and restores his sight. No prayer has moved him more.",
+   "tone": "wonder",
+   "bg": "Grand empty shrine hall flooded with warm dawn light through tall doorway, lotus rows glowing coral and gold, dust in light beams, deep shadows retreating behind pillars",
+   "cam": "pan_right",
+   "glow": true,
+   "rays": [
+    0.5,
+    0.25
+   ],
+   "layers": [
+    {
+     "id": "shiva_rising",
+     "cast": [
+      "Shiva"
+     ],
+     "prompt": "Shiva rising and reaching forward urgently, eyes open wide with awe, one palm raised to stop, expression moved and commanding, beads swinging",
+     "w": 0.55,
+     "x": 0.38,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 250,
+     "tilt": 0
+    },
+    {
+     "id": "vishnu_bowing",
+     "cast": [
+      "Vishnu"
+     ],
+     "prompt": "Vishnu kneeling with head bowed low, hands joined in reverence, expression humbled and peaceful, lotus resting before his knees on stone",
+     "w": 0.45,
+     "x": 0.68,
+     "y": 0.72,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "caption": "The Chakra granted",
+   "narration": "Shiva gives Vishnu the Sudarshana Chakra. Its light will guard dharma forever. True devotion gives what it holds dearest.",
+   "tone": "triumph",
+   "bg": "Vast empty cosmic terrace above clouds at sunrise, endless sky in coral and deep indigo, distant ocean horizon below, stone platform edge, warm light breaking through darkness",
+   "cam": "push",
+   "glow": true,
+   "rays": [
+    0.72,
+    0.3
+   ],
+   "layers": [
+    {
+     "id": "shiva_blessing",
+     "cast": [
+      "Shiva"
+     ],
+     "prompt": "Shiva standing tall with one hand raised in blessing, expression grave and pleased, trident held firmly, gaze fixed on Vishnu before him",
+     "w": 0.4,
+     "x": 0.3,
+     "y": 0.65,
+     "motion": "breathe",
+     "from": null,
+     "to": null,
+     "enter": 0,
+     "tilt": 0
+    },
+    {
+     "id": "vishnu_receiving",
+     "cast": [
+      "Vishnu"
+     ],
+     "prompt": "Vishnu hovering slightly with palms open upward receiving spinning golden chakra above his hands, head bowed, expression awed and grateful, sash flowing",
+     "w": 0.5,
+     "x": 0.55,
+     "y": 0.62,
+     "motion": "bob",
+     "from": [
+      0.55,
+      0.62
+     ],
+     "to": [
+      0.7,
+      0.55
+     ],
+     "enter": 0,
+     "tilt": 0
+    }
+   ]
+  }
+ ],
+ "topic": "Why Vishnu Plucked Out His Own Eye for Shiva"
+}

@@ -4,6 +4,7 @@ Newest first. 2D animated cutout retellings (Meta AI plan + paintings, ffmpeg ri
 
 | Date | Title | Story | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2027-01-02 | **Why Vishnu plucked out his own eye for Shiva** | Why Vishnu Plucked Out His Own Eye for Shiva | 0:43 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-vishnu-plucked-out-his-own-eye-for-shiva-75/final.mp4) (23 MB) | [#75](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53251887783) |
 | 2027-01-01 | **Why Ganesha broke his own tusk to write** | Why Ganesha Broke His Own Tusk to Write | 0:47 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-ganesha-broke-his-own-tusk-to-write-68/final.mp4) (26 MB) | [#68](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53079834652) |
 | 2026-12-31 | **Why Trishanku hung upside down in the sky** | Why Trishanku Hung Upside Down in the Sky | 0:56 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-trishanku-hung-upside-down-in-the-sky-65/final.mp4) (28 MB) | [#65](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52891143746) |
 | 2026-12-30 | **Why Durga grew ten arms to fight alone** | Why Durga Grew Ten Arms to Fight Alone | 0:41 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/mythology/why-durga-grew-ten-arms-to-fight-alone-62/final.mp4) (21 MB) | [#62](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52668037929) |
