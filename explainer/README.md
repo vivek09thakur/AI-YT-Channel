@@ -4,6 +4,7 @@ Newest first. Kurzgesagt-style animated explainers (video-skill + Meta AI), 1920
 
 | Date | Title | Genre | Format | Length | Video | Run |
 |---|---|---|---|---|---|---|
+| 2027-01-02 | **Why Does Charizard's Tail Flame Never Go Out?** | pokemon | short | 0:51 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-charizard-s-tail-flame-never-go-out-short-81/final.mp4) (12 MB) | [#81](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53227037790) |
 | 2027-01-01 | **Why Does Cannonbolt Roll Into a Perfect Ball?** | ben10 | short | 0:59 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-cannonbolt-roll-into-a-perfect-ball-short-78/final.mp4) (14 MB) | [#78](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53066597854) |
 | 2026-12-31 | **Why Does Snorlax Sleep Through Battles?** | pokemon | short | 0:53 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/why-does-snorlax-sleep-through-battles-short-75/final.mp4) (14 MB) | [#75](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52875726492) |
 | 2026-12-30 | **Snorpo: Snorp Snorp Snorp!** | brainrot | short | 0:33 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/explainer/snorpo-snorp-nobody-lets-snorpo-join-the-robot-dan-short-72/final.mp4) (7 MB) | [#72](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/52651446171) |
