@@ -1,31 +1,31 @@
 {
  "group": "mythology",
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "source": "Meta AI",
  "channels": [
   "Veda Vibe"
  ],
- "videos": 11,
+ "videos": 12,
  "works": [
-  "Vishnu slept on serpent leads: 66 views, 11.0/day, 43s, 66.9% watched, 7.6% likes",
-  "Vali trapped Ravana second per day: 34 views, 6.8/day, 44s, 59.8% watched",
-  "Kartikeya pierced mountain: 39 views, 4.9/day, 44s, 43.9% watched",
-  "Bhagiratha river retention best: 76.8% watched, 11.1% likes, 27 views, 42s",
-  "Under 45s median 32.0 views vs 15 at 45-59s, 6 vs 5 videos",
+  "Vishnu slept on serpent leads: 66 views, 9.4/day, 43s, 65.0% watched, 7.6% likes",
+  "Under 45s median 32.0 views vs 15.5 at 45-59s, 6 vs 6 videos",
+  "Kartikeya pierced mountain: 41 views, 4.6/day, 44s, 36.8% chose to view",
+  "Vali trapped Ravana: 34 views, 5.7/day, 44s, 59.8% watched",
+  "Bhagiratha river: 28 views, 42s, 76.8% watched, 10.7% likes",
   "Shorts feed drove 90.8% of traffic; search second at 6.3%"
  ],
  "avoid": [
-  "Varaha lifted Earth worst: 3 views, 0.8/day, 46s, 32.4% watched",
+  "Varaha lifted Earth worst: 4 views, 0.8/day, 46s, 32.4% watched",
   "Lakshmana never slept: 10 views, 0.8/day, 49s, 40.2% watched",
-  "Durga ten arms: 7 views, 3.5/day, 0.0% watched; only 2 days, data thin",
-  "Agastya drank ocean: 41 views but 36.4% watched, below 43.9% median",
-  "Do not chase Varaha 33.3% likes or Lakshmana 20.0% likes; 3 and 10 views, data thin"
+  "Durga ten arms: 7 views, 2.3/day, 42s; only 3 days, data thin",
+  "Agastya drank ocean: 41 views but 36.4% watched, below 52.9% median",
+  "Ignore Trishanku 2445.3% watched and Varaha 25.0% likes; 13 and 4 views, data thin"
  ],
  "titles": [
-  "All 11 used Why + name + impossible or fatal act; no other style tested",
-  "Best: Why Vishnu slept on a serpent in the ocean, 66 views, 11.0/day",
-  "Second per day: Why Vali trapped Ravana under his arm, 6.8/day",
-  "Weakest same style: Why Varaha lifted Earth on one tusk, 3 views"
+  "All 12 used Why + name + impossible or fatal act; no other style tested",
+  "Best: Why Vishnu slept on a serpent in the ocean, 66 views, 9.4/day",
+  "Weakest same style: Why Varaha lifted Earth on one tusk, 4 views",
+  "Chose-to-view range 26.5-60.0% did not track views; pattern data thin"
  ],
  "next_topics": [
   "Why Hanuman Carried a Mountain in One Hand",
@@ -34,16 +34,16 @@
   "Why Indra Hid Inside a Lotus Stem",
   "Why Garuda Stole Amrita From the Gods"
  ],
- "length": "Aim 42-44s; under 45s median 32.0 views vs 15 at 45-59s",
- "summary": "Keep 42-44s Why + god + impossible act; Vishnu serpent at 11.0/day still leads, longer videos median half the views.",
+ "length": "Aim 42-44s; under 45s median 32.0 views vs 15.5 at 45-59s, 6 vs 6 videos",
+ "summary": "Keep 42-44s Why-plus-impossible-act stories; longer cuts and Varaha/Lakshmana subjects got under 1 view/day.",
  "digest": {
-  "period": "2026-12-20 to 2026-12-30",
+  "period": "2026-12-20 to 2026-12-31",
   "has_retention": true,
   "format": {
    "Short 9:16": {
-    "n": 11,
-    "median_views": 28,
-    "median_like_rate": 5.1
+    "n": 12,
+    "median_views": 28.0,
+    "median_like_rate": 4.2
    }
   },
   "length": {
@@ -51,27 +51,27 @@
     "n": 6,
     "median_views": 32.0,
     "best": 66,
-    "median_like_rate": 4.2
+    "median_like_rate": 4.1
    },
    "45-59 s": {
-    "n": 5,
-    "median_views": 15,
+    "n": 6,
+    "median_views": 15.5,
     "best": 41,
-    "median_like_rate": 7.3
+    "median_like_rate": 5.5
    }
   },
   "pipeline": {
    "Meta-AI mythology": {
-    "n": 11,
-    "median_views": 28,
+    "n": 12,
+    "median_views": 28.0,
     "best": 66
    }
   },
   "genre": {},
   "uploads_per_day": {
    "1-2 uploads that day": {
-    "n": 11,
-    "median_views": 28
+    "n": 12,
+    "median_views": 28.0
    }
   }
  },
@@ -82,14 +82,14 @@
    "seconds": 43
   },
   {
+   "title": "Why Kartikeya pierced a mountain with one spear",
+   "views": 41,
+   "seconds": 44
+  },
+  {
    "title": "Why Agastya Drank the Whole Ocean in One Sip",
    "views": 41,
    "seconds": 47
-  },
-  {
-   "title": "Why Kartikeya pierced a mountain with one spear",
-   "views": 39,
-   "seconds": 44
   },
   {
    "title": "Why Vali trapped Ravana under his arm",
@@ -102,20 +102,20 @@
    "seconds": 42
   },
   {
+   "title": "Why Bhagiratha brought a river down from heaven",
+   "views": 28,
+   "seconds": 42
+  },
+  {
    "title": "Why Jatayu fought Ravana knowing he would die",
    "views": 28,
    "seconds": 46
-  },
-  {
-   "title": "Why Bhagiratha brought a river down from heaven",
-   "views": 27,
-   "seconds": 42
   }
  ],
  "bottom": [
   {
    "title": "Why Varaha lifted Earth on one tusk",
-   "views": 3,
+   "views": 4,
    "seconds": 46
   },
   {
@@ -129,25 +129,25 @@
    "seconds": 49
   },
   {
+   "title": "Why Trishanku hung upside down in the sky",
+   "views": 13,
+   "seconds": 57
+  },
+  {
    "title": "Why Narasimha burst out of a stone pillar",
-   "views": 15,
+   "views": 18,
    "seconds": 48
   },
   {
    "title": "Why Bhagiratha brought a river down from heaven",
-   "views": 27,
+   "views": 28,
    "seconds": 42
   },
   {
    "title": "Why Jatayu fought Ravana knowing he would die",
    "views": 28,
    "seconds": 46
-  },
-  {
-   "title": "Why Markandeya Clung to Shiva When Death Came",
-   "views": 30,
-   "seconds": 42
   }
  ],
- "generated": "2027-01-01T02:55+00:00"
+ "generated": "2027-01-02T02:47+00:00"
 }

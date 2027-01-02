@@ -1,41 +1,43 @@
 {
  "group": "nlm",
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "source": "Meta AI",
  "channels": [
   "Crocodile Explains"
  ],
  "videos": 57,
  "works": [
-  "9:16 Shorts: median 49 views over 50 vs 6 over 7 landscape videos.",
-  "Meta-AI explainer: median 83 views over 9 vs NotebookLM 39 over 15, manual 46.5 over 26.",
-  "45-59s: median 86 views over 6 vs 45 at 60-69s over 19 and 53 at 70-79s over 17.",
-  "Pokemon hits: Ditto 1018 views, Eevee 987 at 123.4/day, Pikachu 343, Gengar 235 at 117.5/day.",
-  "Top hits chose-to-view 52.8-62.9% except Captain America 42.0%; Shorts feed 90.8% of traffic."
+  "9:16 Shorts: median 48.5 views over 50 vs 6 over 7 landscape videos.",
+  "Pokemon hits: Cubone 1116 views, Ditto 1019, Eevee 991, Pikachu 344.",
+  "Meta-AI explainer: median 83 views over 9 vs NotebookLM 38 over 13, manual 47 over 28.",
+  "45-59s: median 86 views over 6 vs 44 at 60-69s over 18 and 53 at 70-79s over 19.",
+  "Top Pokemon hits chose-to-view 48.9-62.8%; Shorts feed is 90.8% of traffic."
  ],
  "avoid": [
   "16:9 landscape: median 6 views over 7 despite 6.7% like rate vs 3.3% for Shorts.",
-  "Ben 10 so far: median 37 views over 3, best 41; Heatblast 3 views, data thin at n=3.",
-  "Retention alone got no views: Heatblast 3 views at 68.9% watched, cats 2 at 51.5%.",
-  "3+ uploads/day median 49.5 over 20 vs 43 over 30; gap under 30%, data thin."
+  "Ben 10 so far: median 38 views over 3, best 41; Heatblast 4 views, data thin at n=3.",
+  "Retention alone got no views: Heatblast 4 views at 68.9% watched, cats 3 at 51.5%.",
+  "80s and longer: median 30 views over 5, best 237, despite 4.2% like rate.",
+  "3+ uploads/day median 49.5 over 20 vs 40 over 30; gap under 30%, data thin."
  ],
  "titles": [
-  "Winner: Why Does Ditto Always Keep Its Face? 1018 views, 5.6% likes, 68.8% watched.",
-  "Winner: Why Does Eevee Have So Many Evolutions? 987 views, 62.9% chose to view.",
-  "Winner: Why Does Gengar Hide in Your Shadow? 235 views in 2 days, 117.5/day.",
-  "Same Why form fills worst list at 1-3 views; named Pokemon subject matters, not form."
+  "Winner: How Can Every Cubone Wear Its Mother's Skull? 1116 views, 80.0% watched.",
+  "Winner: Why Does Ditto Always Keep Its Face? 1019 views, 5.6% likes, 68.8% watched.",
+  "Winner: Why Does Eevee Have So Many Evolutions? 991 views, 62.8% chose to view.",
+  "Same Why form fills worst list at 2-4 views; named Pokemon subject matters, not form."
  ],
  "next_topics": [
-  "Why Does Snorlax Sleep Through Battles?",
   "Why Does Charizard's Tail Flame Never Go Out?",
   "Why Can XLR8 Run on Water Without Sinking?",
   "Why Does Four Arms Not Tear Himself Apart?",
-  "How Does Upgrade Merge With Machines?"
+  "Why Does Magikarp Survive Almost Anything?",
+  "Why Can Cannonbolt Roll Without Getting Dizzy?",
+  "Why Does Wobbuffet Never Attack First?"
  ],
- "length": "Aim 45-59s for median 86, but top Pokemon hits are 67-82s, so do not cut a strong hook to fit.",
- "summary": "Make 9:16 Pokemon why/how Shorts with a named character and odd trait in the title; Ben 10 is unproven at median 37 over 3.",
+ "length": "Aim 45-59s for median 86, but top Pokemon hits are 67-73s, so do not cut a strong hook to fit.",
+ "summary": "Named Pokemon paradoxes in 9:16 drive views; Ben 10 is unproven at n=3 and landscape is dead.",
  "digest": {
-  "period": "2026-12-06 to 2026-12-30",
+  "period": "2026-12-07 to 2026-12-31",
   "has_retention": true,
   "format": {
    "16:9 landscape": {
@@ -45,7 +47,7 @@
    },
    "Short 9:16": {
     "n": 50,
-    "median_views": 49.0,
+    "median_views": 48.5,
     "median_like_rate": 3.3
    }
   },
@@ -63,22 +65,22 @@
     "median_like_rate": 1.9
    },
    "60-69 s": {
-    "n": 19,
-    "median_views": 45,
-    "best": 987,
-    "median_like_rate": 3.9
+    "n": 18,
+    "median_views": 44.0,
+    "best": 991,
+    "median_like_rate": 3.6
    },
    "70-79 s": {
-    "n": 17,
+    "n": 19,
     "median_views": 53,
-    "best": 1018,
-    "median_like_rate": 2.8
+    "best": 1116,
+    "median_like_rate": 3.5
    },
    "80 s and longer": {
-    "n": 6,
-    "median_views": 48.5,
-    "best": 235,
-    "median_like_rate": 4.0
+    "n": 5,
+    "median_views": 30,
+    "best": 237,
+    "median_like_rate": 4.2
    }
   },
   "pipeline": {
@@ -88,20 +90,20 @@
     "best": 262
    },
    "NotebookLM fact": {
-    "n": 15,
-    "median_views": 39,
-    "best": 343
+    "n": 13,
+    "median_views": 38,
+    "best": 344
    },
    "earlier / manual upload": {
-    "n": 26,
-    "median_views": 46.5,
-    "best": 1018
+    "n": 28,
+    "median_views": 47.0,
+    "best": 1116
    }
   },
   "genre": {
    "ben10": {
     "n": 3,
-    "median_views": 37,
+    "median_views": 38,
     "best": 41
    },
    "mcu": {
@@ -116,13 +118,13 @@
    },
    "pokemon": {
     "n": 1,
-    "median_views": 343,
-    "best": 343
+    "median_views": 344,
+    "best": 344
    },
    "science": {
-    "n": 4,
-    "median_views": 86.5,
-    "best": 121
+    "n": 3,
+    "median_views": 84,
+    "best": 89
    },
    "space": {
     "n": 1,
@@ -130,15 +132,15 @@
     "best": 176
    },
    "technology": {
-    "n": 2,
-    "median_views": 127.0,
-    "best": 225
+    "n": 1,
+    "median_views": 30,
+    "best": 30
    }
   },
   "uploads_per_day": {
    "1-2 uploads that day": {
     "n": 30,
-    "median_views": 43.0
+    "median_views": 40.0
    },
    "3+ uploads that day": {
     "n": 20,
@@ -148,18 +150,23 @@
  },
  "top": [
   {
+   "title": "How Can Every Cubone Wear Its Mother's Skull? | Explained in 60 Seconds",
+   "views": 1116,
+   "seconds": 73
+  },
+  {
    "title": "Why Does Ditto Always Keep Its Face? | Explained in 60 Seconds",
-   "views": 1018,
+   "views": 1019,
    "seconds": 72
   },
   {
    "title": "Why Does Eevee Have So Many Evolutions? | Explained in 60 Seconds",
-   "views": 987,
+   "views": 991,
    "seconds": 67
   },
   {
    "title": "Why did Ash's Pikachu refuse to evolve into Raichu?",
-   "views": 343,
+   "views": 344,
    "seconds": 72
   },
   {
@@ -169,40 +176,25 @@
   },
   {
    "title": "Why Does Hulk Get Stronger the Angrier He Gets? | Explained in 60 Seconds",
-   "views": 320,
+   "views": 322,
    "seconds": 72
   },
   {
    "title": "Why does Captain America's shield bounce?",
    "views": 262,
    "seconds": 46
-  },
-  {
-   "title": "Why Does Gengar Hide in Your Shadow? | Explained in 60 Seconds",
-   "views": 235,
-   "seconds": 82
   }
  ],
  "bottom": [
   {
    "title": "Why Is Every Rainbow Actually a Full Circle? | Explained in 60 Seconds",
-   "views": 1,
+   "views": 2,
    "seconds": 65
   },
   {
    "title": "Why Do Cats Always Land on Their Feet? | Explained in 60 Seconds",
-   "views": 2,
+   "views": 3,
    "seconds": 69
-  },
-  {
-   "title": "Why Do Heavy Steel Ships Float on Water? | Explained in 60 Seconds",
-   "views": 3,
-   "seconds": 77
-  },
-  {
-   "title": "Why Does Heatblast Melt Rocks Without Burning Himself? | Explained in 60 Seconds",
-   "views": 3,
-   "seconds": 74
   },
   {
    "title": "Why do your fingers wrinkle in water?",
@@ -215,10 +207,20 @@
    "seconds": 78
   },
   {
+   "title": "Why Do Heavy Steel Ships Float on Water? | Explained in 60 Seconds",
+   "views": 4,
+   "seconds": 77
+  },
+  {
+   "title": "Why Does Heatblast Melt Rocks Without Burning Himself? | Explained in 60 Seconds",
+   "views": 4,
+   "seconds": 74
+  },
+  {
    "title": "How does AI clone your voice?",
    "views": 6,
    "seconds": 86
   }
  ],
- "generated": "2027-01-01T02:56+00:00"
+ "generated": "2027-01-02T02:48+00:00"
 }

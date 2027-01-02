@@ -1,0 +1,226 @@
+{
+ "group": "nlm",
+ "date": "2027-01-02",
+ "source": "Meta AI",
+ "channels": [
+  "Crocodile Explains"
+ ],
+ "videos": 57,
+ "works": [
+  "9:16 Shorts: median 48.5 views over 50 vs 6 over 7 landscape videos.",
+  "Pokemon hits: Cubone 1116 views, Ditto 1019, Eevee 991, Pikachu 344.",
+  "Meta-AI explainer: median 83 views over 9 vs NotebookLM 38 over 13, manual 47 over 28.",
+  "45-59s: median 86 views over 6 vs 44 at 60-69s over 18 and 53 at 70-79s over 19.",
+  "Top Pokemon hits chose-to-view 48.9-62.8%; Shorts feed is 90.8% of traffic."
+ ],
+ "avoid": [
+  "16:9 landscape: median 6 views over 7 despite 6.7% like rate vs 3.3% for Shorts.",
+  "Ben 10 so far: median 38 views over 3, best 41; Heatblast 4 views, data thin at n=3.",
+  "Retention alone got no views: Heatblast 4 views at 68.9% watched, cats 3 at 51.5%.",
+  "80s and longer: median 30 views over 5, best 237, despite 4.2% like rate.",
+  "3+ uploads/day median 49.5 over 20 vs 40 over 30; gap under 30%, data thin."
+ ],
+ "titles": [
+  "Winner: How Can Every Cubone Wear Its Mother's Skull? 1116 views, 80.0% watched.",
+  "Winner: Why Does Ditto Always Keep Its Face? 1019 views, 5.6% likes, 68.8% watched.",
+  "Winner: Why Does Eevee Have So Many Evolutions? 991 views, 62.8% chose to view.",
+  "Same Why form fills worst list at 2-4 views; named Pokemon subject matters, not form."
+ ],
+ "next_topics": [
+  "Why Does Charizard's Tail Flame Never Go Out?",
+  "Why Can XLR8 Run on Water Without Sinking?",
+  "Why Does Four Arms Not Tear Himself Apart?",
+  "Why Does Magikarp Survive Almost Anything?",
+  "Why Can Cannonbolt Roll Without Getting Dizzy?",
+  "Why Does Wobbuffet Never Attack First?"
+ ],
+ "length": "Aim 45-59s for median 86, but top Pokemon hits are 67-73s, so do not cut a strong hook to fit.",
+ "summary": "Named Pokemon paradoxes in 9:16 drive views; Ben 10 is unproven at n=3 and landscape is dead.",
+ "digest": {
+  "period": "2026-12-07 to 2026-12-31",
+  "has_retention": true,
+  "format": {
+   "16:9 landscape": {
+    "n": 7,
+    "median_views": 6,
+    "median_like_rate": 6.7
+   },
+   "Short 9:16": {
+    "n": 50,
+    "median_views": 48.5,
+    "median_like_rate": 3.3
+   }
+  },
+  "length": {
+   "under 45 s": {
+    "n": 2,
+    "median_views": 62.5,
+    "best": 84,
+    "median_like_rate": 2.4
+   },
+   "45-59 s": {
+    "n": 6,
+    "median_views": 86.0,
+    "best": 262,
+    "median_like_rate": 1.9
+   },
+   "60-69 s": {
+    "n": 18,
+    "median_views": 44.0,
+    "best": 991,
+    "median_like_rate": 3.6
+   },
+   "70-79 s": {
+    "n": 19,
+    "median_views": 53,
+    "best": 1116,
+    "median_like_rate": 3.5
+   },
+   "80 s and longer": {
+    "n": 5,
+    "median_views": 30,
+    "best": 237,
+    "median_like_rate": 4.2
+   }
+  },
+  "pipeline": {
+   "Meta-AI explainer": {
+    "n": 9,
+    "median_views": 83,
+    "best": 262
+   },
+   "NotebookLM fact": {
+    "n": 13,
+    "median_views": 38,
+    "best": 344
+   },
+   "earlier / manual upload": {
+    "n": 28,
+    "median_views": 47.0,
+    "best": 1116
+   }
+  },
+  "genre": {
+   "ben10": {
+    "n": 3,
+    "median_views": 38,
+    "best": 41
+   },
+   "mcu": {
+    "n": 2,
+    "median_views": 158.5,
+    "best": 262
+   },
+   "physics": {
+    "n": 6,
+    "median_views": 38.5,
+    "best": 328
+   },
+   "pokemon": {
+    "n": 1,
+    "median_views": 344,
+    "best": 344
+   },
+   "science": {
+    "n": 3,
+    "median_views": 84,
+    "best": 89
+   },
+   "space": {
+    "n": 1,
+    "median_views": 176,
+    "best": 176
+   },
+   "technology": {
+    "n": 1,
+    "median_views": 30,
+    "best": 30
+   }
+  },
+  "uploads_per_day": {
+   "1-2 uploads that day": {
+    "n": 30,
+    "median_views": 40.0
+   },
+   "3+ uploads that day": {
+    "n": 20,
+    "median_views": 49.5
+   }
+  }
+ },
+ "top": [
+  {
+   "title": "How Can Every Cubone Wear Its Mother's Skull? | Explained in 60 Seconds",
+   "views": 1116,
+   "seconds": 73
+  },
+  {
+   "title": "Why Does Ditto Always Keep Its Face? | Explained in 60 Seconds",
+   "views": 1019,
+   "seconds": 72
+  },
+  {
+   "title": "Why Does Eevee Have So Many Evolutions? | Explained in 60 Seconds",
+   "views": 991,
+   "seconds": 67
+  },
+  {
+   "title": "Why did Ash's Pikachu refuse to evolve into Raichu?",
+   "views": 344,
+   "seconds": 72
+  },
+  {
+   "title": "Why Don't Spinning Tops Fall Over?",
+   "views": 328,
+   "seconds": 76
+  },
+  {
+   "title": "Why Does Hulk Get Stronger the Angrier He Gets? | Explained in 60 Seconds",
+   "views": 322,
+   "seconds": 72
+  },
+  {
+   "title": "Why does Captain America's shield bounce?",
+   "views": 262,
+   "seconds": 46
+  }
+ ],
+ "bottom": [
+  {
+   "title": "Why Is Every Rainbow Actually a Full Circle? | Explained in 60 Seconds",
+   "views": 2,
+   "seconds": 65
+  },
+  {
+   "title": "Why Do Cats Always Land on Their Feet? | Explained in 60 Seconds",
+   "views": 3,
+   "seconds": 69
+  },
+  {
+   "title": "Why do your fingers wrinkle in water?",
+   "views": 3,
+   "seconds": 61
+  },
+  {
+   "title": "Why do we only see one side of the Moon?",
+   "views": 3,
+   "seconds": 78
+  },
+  {
+   "title": "Why Do Heavy Steel Ships Float on Water? | Explained in 60 Seconds",
+   "views": 4,
+   "seconds": 77
+  },
+  {
+   "title": "Why Does Heatblast Melt Rocks Without Burning Himself? | Explained in 60 Seconds",
+   "views": 4,
+   "seconds": 74
+  },
+  {
+   "title": "How does AI clone your voice?",
+   "views": 6,
+   "seconds": 86
+  }
+ ],
+ "generated": "2027-01-02T02:48+00:00"
+}
