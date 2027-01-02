@@ -1,0 +1,901 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 58.52,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why did an angry sage curse Indra because of a fallen flower garland?",
+   "t0": 0.15,
+   "t1": 3.68,
+   "para": true,
+   "words": [
+    [
+     "why",
+     0.15,
+     0.34
+    ],
+    [
+     "did",
+     0.35,
+     0.46
+    ],
+    [
+     "an",
+     0.48,
+     0.6
+    ],
+    [
+     "angry",
+     0.61,
+     0.93
+    ],
+    [
+     "sage",
+     0.94,
+     1.28
+    ],
+    [
+     "curse",
+     1.29,
+     1.59
+    ],
+    [
+     "indra",
+     1.6,
+     1.92
+    ],
+    [
+     "because",
+     1.93,
+     2.23
+    ],
+    [
+     "of",
+     2.24,
+     2.28
+    ],
+    [
+     "a",
+     2.29,
+     2.36
+    ],
+    [
+     "fallen",
+     2.37,
+     2.74
+    ],
+    [
+     "flower",
+     2.75,
+     3.12
+    ],
+    [
+     "garland",
+     3.13,
+     3.61
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Sage Durvasa wandered the earth with a divine garland of flowers.",
+   "t0": 4.58,
+   "t1": 8.08,
+   "para": true,
+   "words": [
+    [
+     "sage",
+     4.58,
+     4.95
+    ],
+    [
+     "durvasa",
+     4.96,
+     5.41
+    ],
+    [
+     "wandered",
+     5.42,
+     5.8
+    ],
+    [
+     "the",
+     5.81,
+     5.91
+    ],
+    [
+     "earth",
+     5.92,
+     6.23
+    ],
+    [
+     "with",
+     6.25,
+     6.39
+    ],
+    [
+     "a",
+     6.41,
+     6.45
+    ],
+    [
+     "divine",
+     6.46,
+     6.87
+    ],
+    [
+     "garland",
+     6.88,
+     7.27
+    ],
+    [
+     "of",
+     7.28,
+     7.36
+    ],
+    [
+     "flowers",
+     7.37,
+     8.0
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "He met Indra riding his great white elephant.",
+   "t0": 8.53,
+   "t1": 10.86,
+   "para": false,
+   "words": [
+    [
+     "he",
+     8.53,
+     8.63
+    ],
+    [
+     "met",
+     8.64,
+     8.86
+    ],
+    [
+     "indra",
+     8.87,
+     9.18
+    ],
+    [
+     "riding",
+     9.19,
+     9.53
+    ],
+    [
+     "his",
+     9.54,
+     9.68
+    ],
+    [
+     "great",
+     9.69,
+     9.97
+    ],
+    [
+     "white",
+     9.99,
+     10.25
+    ],
+    [
+     "elephant",
+     10.26,
+     10.77
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Durvasa offered the fragrant garland to the king of gods.",
+   "t0": 11.31,
+   "t1": 14.23,
+   "para": false,
+   "words": [
+    [
+     "durvasa",
+     11.31,
+     11.79
+    ],
+    [
+     "offered",
+     11.8,
+     12.13
+    ],
+    [
+     "the",
+     12.15,
+     12.21
+    ],
+    [
+     "fragrant",
+     12.23,
+     12.65
+    ],
+    [
+     "garland",
+     12.66,
+     13.03
+    ],
+    [
+     "to",
+     13.04,
+     13.11
+    ],
+    [
+     "the",
+     13.12,
+     13.23
+    ],
+    [
+     "king",
+     13.24,
+     13.49
+    ],
+    [
+     "of",
+     13.5,
+     13.59
+    ],
+    [
+     "gods",
+     13.6,
+     14.13
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Indra accepted the gift with careless pride.",
+   "t0": 15.13,
+   "t1": 17.42,
+   "para": true,
+   "words": [
+    [
+     "indra",
+     15.13,
+     15.46
+    ],
+    [
+     "accepted",
+     15.47,
+     15.92
+    ],
+    [
+     "the",
+     15.93,
+     16.02
+    ],
+    [
+     "gift",
+     16.03,
+     16.35
+    ],
+    [
+     "with",
+     16.36,
+     16.47
+    ],
+    [
+     "careless",
+     16.49,
+     16.87
+    ],
+    [
+     "pride",
+     16.88,
+     17.35
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "He placed the heavy garland upon the head of his elephant, Airavata.",
+   "t0": 17.87,
+   "t1": 21.14,
+   "para": false,
+   "words": [
+    [
+     "he",
+     17.87,
+     17.96
+    ],
+    [
+     "placed",
+     17.97,
+     18.34
+    ],
+    [
+     "the",
+     18.35,
+     18.43
+    ],
+    [
+     "heavy",
+     18.44,
+     18.71
+    ],
+    [
+     "garland",
+     18.72,
+     19.09
+    ],
+    [
+     "upon",
+     19.1,
+     19.34
+    ],
+    [
+     "the",
+     19.35,
+     19.4
+    ],
+    [
+     "head",
+     19.42,
+     19.61
+    ],
+    [
+     "of",
+     19.62,
+     19.68
+    ],
+    [
+     "his",
+     19.69,
+     19.85
+    ],
+    [
+     "elephant",
+     19.86,
+     20.28
+    ],
+    [
+     "airavata",
+     20.5,
+     21.1
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "The royal animal grew annoyed by the buzzing bees.",
+   "t0": 22.04,
+   "t1": 24.66,
+   "para": true,
+   "words": [
+    [
+     "the",
+     22.04,
+     22.13
+    ],
+    [
+     "royal",
+     22.14,
+     22.53
+    ],
+    [
+     "animal",
+     22.54,
+     22.86
+    ],
+    [
+     "grew",
+     22.87,
+     23.08
+    ],
+    [
+     "annoyed",
+     23.1,
+     23.48
+    ],
+    [
+     "by",
+     23.49,
+     23.62
+    ],
+    [
+     "the",
+     23.63,
+     23.73
+    ],
+    [
+     "buzzing",
+     23.74,
+     24.08
+    ],
+    [
+     "bees",
+     24.1,
+     24.58
+    ]
+   ]
+  },
+  {
+   "i": 7,
+   "text": "The elephant shook its massive head violently.",
+   "t0": 25.11,
+   "t1": 27.28,
+   "para": false,
+   "words": [
+    [
+     "the",
+     25.11,
+     25.18
+    ],
+    [
+     "elephant",
+     25.19,
+     25.61
+    ],
+    [
+     "shook",
+     25.63,
+     25.88
+    ],
+    [
+     "its",
+     25.89,
+     26.01
+    ],
+    [
+     "massive",
+     26.02,
+     26.43
+    ],
+    [
+     "head",
+     26.44,
+     26.65
+    ],
+    [
+     "violently",
+     26.66,
+     27.25
+    ]
+   ]
+  },
+  {
+   "i": 8,
+   "text": "It threw the sacred garland down onto the hard stone floor.",
+   "t0": 27.73,
+   "t1": 30.64,
+   "para": false,
+   "words": [
+    [
+     "it",
+     27.73,
+     27.84
+    ],
+    [
+     "threw",
+     27.85,
+     28.04
+    ],
+    [
+     "the",
+     28.05,
+     28.14
+    ],
+    [
+     "sacred",
+     28.15,
+     28.53
+    ],
+    [
+     "garland",
+     28.54,
+     28.91
+    ],
+    [
+     "down",
+     28.93,
+     29.2
+    ],
+    [
+     "onto",
+     29.21,
+     29.41
+    ],
+    [
+     "the",
+     29.43,
+     29.51
+    ],
+    [
+     "hard",
+     29.52,
+     29.8
+    ],
+    [
+     "stone",
+     29.81,
+     30.14
+    ],
+    [
+     "floor",
+     30.15,
+     30.6
+    ]
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Durvasa watched the fallen flowers with blazing eyes.",
+   "t0": 31.54,
+   "t1": 34.43,
+   "para": true,
+   "words": [
+    [
+     "durvasa",
+     31.54,
+     32.0
+    ],
+    [
+     "watched",
+     32.01,
+     32.37
+    ],
+    [
+     "the",
+     32.38,
+     32.46
+    ],
+    [
+     "fallen",
+     32.47,
+     32.82
+    ],
+    [
+     "flowers",
+     32.83,
+     33.29
+    ],
+    [
+     "with",
+     33.3,
+     33.45
+    ],
+    [
+     "blazing",
+     33.46,
+     33.89
+    ],
+    [
+     "eyes",
+     33.9,
+     34.37
+    ]
+   ]
+  },
+  {
+   "i": 10,
+   "text": "The volatile sage exploded into fierce rage at once.",
+   "t0": 34.88,
+   "t1": 37.81,
+   "para": false,
+   "words": [
+    [
+     "the",
+     34.88,
+     34.96
+    ],
+    [
+     "volatile",
+     34.97,
+     35.38
+    ],
+    [
+     "sage",
+     35.39,
+     35.72
+    ],
+    [
+     "exploded",
+     35.73,
+     36.27
+    ],
+    [
+     "into",
+     36.28,
+     36.47
+    ],
+    [
+     "fierce",
+     36.48,
+     36.85
+    ],
+    [
+     "rage",
+     36.86,
+     37.15
+    ],
+    [
+     "at",
+     37.17,
+     37.24
+    ],
+    [
+     "once",
+     37.26,
+     37.73
+    ]
+   ]
+  },
+  {
+   "i": 11,
+   "text": "He cursed Indra and all the gods to lose their divine strength.",
+   "t0": 38.71,
+   "t1": 41.85,
+   "para": true,
+   "words": [
+    [
+     "he",
+     38.71,
+     38.83
+    ],
+    [
+     "cursed",
+     38.84,
+     39.16
+    ],
+    [
+     "indra",
+     39.17,
+     39.59
+    ],
+    [
+     "and",
+     39.61,
+     39.75
+    ],
+    [
+     "all",
+     39.76,
+     39.92
+    ],
+    [
+     "the",
+     39.94,
+     40.04
+    ],
+    [
+     "gods",
+     40.05,
+     40.41
+    ],
+    [
+     "to",
+     40.42,
+     40.51
+    ],
+    [
+     "lose",
+     40.53,
+     40.8
+    ],
+    [
+     "their",
+     40.81,
+     40.92
+    ],
+    [
+     "divine",
+     40.94,
+     41.3
+    ],
+    [
+     "strength",
+     41.31,
+     41.8
+    ]
+   ]
+  },
+  {
+   "i": 12,
+   "text": "Prosperity and wealth immediately abandoned the three worlds.",
+   "t0": 42.3,
+   "t1": 45.32,
+   "para": false,
+   "words": [
+    [
+     "prosperity",
+     42.3,
+     42.94
+    ],
+    [
+     "and",
+     42.95,
+     43.06
+    ],
+    [
+     "wealth",
+     43.07,
+     43.31
+    ],
+    [
+     "immediately",
+     43.32,
+     43.81
+    ],
+    [
+     "abandoned",
+     43.82,
+     44.32
+    ],
+    [
+     "the",
+     44.33,
+     44.4
+    ],
+    [
+     "three",
+     44.41,
+     44.67
+    ],
+    [
+     "worlds",
+     44.68,
+     45.24
+    ]
+   ]
+  },
+  {
+   "i": 13,
+   "text": "Demons quickly conquered the helpless heavens.",
+   "t0": 46.22,
+   "t1": 48.47,
+   "para": true,
+   "words": [
+    [
+     "demons",
+     46.22,
+     46.58
+    ],
+    [
+     "quickly",
+     46.59,
+     46.96
+    ],
+    [
+     "conquered",
+     46.97,
+     47.38
+    ],
+    [
+     "the",
+     47.39,
+     47.43
+    ],
+    [
+     "helpless",
+     47.45,
+     47.85
+    ],
+    [
+     "heavens",
+     47.87,
+     48.39
+    ]
+   ]
+  },
+  {
+   "i": 14,
+   "text": "The gods begged Vishnu for help, learning a hard lesson about pride.",
+   "t0": 48.92,
+   "t1": 52.51,
+   "para": false,
+   "words": [
+    [
+     "the",
+     48.92,
+     49.02
+    ],
+    [
+     "gods",
+     49.03,
+     49.37
+    ],
+    [
+     "begged",
+     49.38,
+     49.69
+    ],
+    [
+     "vishnu",
+     49.7,
+     50.08
+    ],
+    [
+     "for",
+     50.1,
+     50.25
+    ],
+    [
+     "help",
+     50.27,
+     50.56
+    ],
+    [
+     "learning",
+     50.8,
+     51.08
+    ],
+    [
+     "a",
+     51.1,
+     51.13
+    ],
+    [
+     "hard",
+     51.14,
+     51.44
+    ],
+    [
+     "lesson",
+     51.45,
+     51.73
+    ],
+    [
+     "about",
+     51.74,
+     51.99
+    ],
+    [
+     "pride",
+     52.0,
+     52.46
+    ]
+   ]
+  },
+  {
+   "i": 15,
+   "text": "Subscribe for a new story every day.",
+   "t0": 53.41,
+   "t1": 55.52,
+   "para": true,
+   "words": [
+    [
+     "subscribe",
+     53.41,
+     54.02
+    ],
+    [
+     "for",
+     54.03,
+     54.19
+    ],
+    [
+     "a",
+     54.2,
+     54.23
+    ],
+    [
+     "new",
+     54.24,
+     54.42
+    ],
+    [
+     "story",
+     54.44,
+     54.85
+    ],
+    [
+     "every",
+     54.86,
+     55.1
+    ],
+    [
+     "day",
+     55.11,
+     55.46
+    ]
+   ]
+  }
+ ]
+}
