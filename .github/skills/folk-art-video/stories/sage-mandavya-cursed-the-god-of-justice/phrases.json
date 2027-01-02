@@ -1,0 +1,896 @@
+{
+ "fps": 30,
+ "duration": 56.82,
+ "total_frames": 1705,
+ "phrases": [
+  {
+   "i": 0,
+   "line": 0,
+   "text": "Why did an angry sage curse",
+   "t0": 0.15,
+   "t1": 1.66,
+   "f0": 4,
+   "f1": 50,
+   "words": [
+    {
+     "w": "Why",
+     "f": 4
+    },
+    {
+     "w": "did",
+     "f": 11
+    },
+    {
+     "w": "an",
+     "f": 17
+    },
+    {
+     "w": "angry",
+     "f": 21
+    },
+    {
+     "w": "sage",
+     "f": 31
+    },
+    {
+     "w": "curse",
+     "f": 40
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "line": 0,
+   "text": "the god of justice?",
+   "t0": 1.66,
+   "t1": 2.69,
+   "f0": 50,
+   "f1": 81,
+   "words": [
+    {
+     "w": "the",
+     "f": 50
+    },
+    {
+     "w": "god",
+     "f": 56
+    },
+    {
+     "w": "of",
+     "f": 62
+    },
+    {
+     "w": "justice?",
+     "f": 66
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "line": 1,
+   "text": "Royal guards arrest innocent sage Mandavya",
+   "t0": 3.59,
+   "t1": 6.086,
+   "f0": 108,
+   "f1": 183,
+   "words": [
+    {
+     "w": "Royal",
+     "f": 108
+    },
+    {
+     "w": "guards",
+     "f": 118
+    },
+    {
+     "w": "arrest",
+     "f": 130
+    },
+    {
+     "w": "innocent",
+     "f": 142
+    },
+    {
+     "w": "sage",
+     "f": 158
+    },
+    {
+     "w": "Mandavya",
+     "f": 166
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "line": 1,
+   "text": "for a false theft.",
+   "t0": 6.086,
+   "t1": 7.03,
+   "f0": 183,
+   "f1": 211,
+   "words": [
+    {
+     "w": "for",
+     "f": 183
+    },
+    {
+     "w": "a",
+     "f": 189
+    },
+    {
+     "w": "false",
+     "f": 191
+    },
+    {
+     "w": "theft.",
+     "f": 201
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "line": 2,
+   "text": "The wicked king quickly orders soldiers",
+   "t0": 7.48,
+   "t1": 9.605,
+   "f0": 224,
+   "f1": 288,
+   "words": [
+    {
+     "w": "The",
+     "f": 224
+    },
+    {
+     "w": "wicked",
+     "f": 230
+    },
+    {
+     "w": "king",
+     "f": 241
+    },
+    {
+     "w": "quickly",
+     "f": 249
+    },
+    {
+     "w": "orders",
+     "f": 262
+    },
+    {
+     "w": "soldiers",
+     "f": 273
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "line": 2,
+   "text": "to impale the holy man.",
+   "t0": 9.605,
+   "t1": 10.73,
+   "f0": 288,
+   "f1": 322,
+   "words": [
+    {
+     "w": "to",
+     "f": 288
+    },
+    {
+     "w": "impale",
+     "f": 292
+    },
+    {
+     "w": "the",
+     "f": 303
+    },
+    {
+     "w": "holy",
+     "f": 309
+    },
+    {
+     "w": "man.",
+     "f": 316
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "line": 3,
+   "text": "Mandavya hangs alive upon",
+   "t0": 11.63,
+   "t1": 13.104,
+   "f0": 349,
+   "f1": 393,
+   "words": [
+    {
+     "w": "Mandavya",
+     "f": 349
+    },
+    {
+     "w": "hangs",
+     "f": 365
+    },
+    {
+     "w": "alive",
+     "f": 375
+    },
+    {
+     "w": "upon",
+     "f": 385
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "line": 3,
+   "text": "a sharp wooden stake for many days.",
+   "t0": 13.104,
+   "t1": 14.98,
+   "f0": 393,
+   "f1": 449,
+   "words": [
+    {
+     "w": "a",
+     "f": 393
+    },
+    {
+     "w": "sharp",
+     "f": 395
+    },
+    {
+     "w": "wooden",
+     "f": 405
+    },
+    {
+     "w": "stake",
+     "f": 417
+    },
+    {
+     "w": "for",
+     "f": 427
+    },
+    {
+     "w": "many",
+     "f": 433
+    },
+    {
+     "w": "days.",
+     "f": 441
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "line": 4,
+   "text": "Other forest sages take bird forms",
+   "t0": 15.43,
+   "t1": 17.337,
+   "f0": 463,
+   "f1": 520,
+   "words": [
+    {
+     "w": "Other",
+     "f": 463
+    },
+    {
+     "w": "forest",
+     "f": 473
+    },
+    {
+     "w": "sages",
+     "f": 485
+    },
+    {
+     "w": "take",
+     "f": 494
+    },
+    {
+     "w": "bird",
+     "f": 502
+    },
+    {
+     "w": "forms",
+     "f": 510
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "line": 4,
+   "text": "and quietly visit him there.",
+   "t0": 17.337,
+   "t1": 18.85,
+   "f0": 520,
+   "f1": 566,
+   "words": [
+    {
+     "w": "and",
+     "f": 520
+    },
+    {
+     "w": "quietly",
+     "f": 526
+    },
+    {
+     "w": "visit",
+     "f": 540
+    },
+    {
+     "w": "him",
+     "f": 550
+    },
+    {
+     "w": "there.",
+     "f": 556
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "line": 5,
+   "text": "They softly ask whose bad",
+   "t0": 19.75,
+   "t1": 21.076,
+   "f0": 592,
+   "f1": 632,
+   "words": [
+    {
+     "w": "They",
+     "f": 592
+    },
+    {
+     "w": "softly",
+     "f": 600
+    },
+    {
+     "w": "ask",
+     "f": 611
+    },
+    {
+     "w": "whose",
+     "f": 617
+    },
+    {
+     "w": "bad",
+     "f": 627
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "line": 5,
+   "text": "karma brought this cruel physical pain.",
+   "t0": 21.076,
+   "t1": 23.16,
+   "f0": 632,
+   "f1": 695,
+   "words": [
+    {
+     "w": "karma",
+     "f": 632
+    },
+    {
+     "w": "brought",
+     "f": 642
+    },
+    {
+     "w": "this",
+     "f": 655
+    },
+    {
+     "w": "cruel",
+     "f": 663
+    },
+    {
+     "w": "physical",
+     "f": 672
+    },
+    {
+     "w": "pain.",
+     "f": 687
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "line": 6,
+   "text": "Mandavya calmly replies that he",
+   "t0": 23.61,
+   "t1": 25.249,
+   "f0": 708,
+   "f1": 757,
+   "words": [
+    {
+     "w": "Mandavya",
+     "f": 708
+    },
+    {
+     "w": "calmly",
+     "f": 723
+    },
+    {
+     "w": "replies",
+     "f": 734
+    },
+    {
+     "w": "that",
+     "f": 747
+    },
+    {
+     "w": "he",
+     "f": 754
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "line": 6,
+   "text": "knows no personal sin committed here.",
+   "t0": 25.249,
+   "t1": 27.13,
+   "f0": 757,
+   "f1": 814,
+   "words": [
+    {
+     "w": "knows",
+     "f": 757
+    },
+    {
+     "w": "no",
+     "f": 767
+    },
+    {
+     "w": "personal",
+     "f": 770
+    },
+    {
+     "w": "sin",
+     "f": 785
+    },
+    {
+     "w": "committed",
+     "f": 790
+    },
+    {
+     "w": "here.",
+     "f": 807
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "line": 7,
+   "text": "He uses his great mystic powers",
+   "t0": 28.03,
+   "t1": 29.712,
+   "f0": 841,
+   "f1": 891,
+   "words": [
+    {
+     "w": "He",
+     "f": 841
+    },
+    {
+     "w": "uses",
+     "f": 845
+    },
+    {
+     "w": "his",
+     "f": 853
+    },
+    {
+     "w": "great",
+     "f": 858
+    },
+    {
+     "w": "mystic",
+     "f": 868
+    },
+    {
+     "w": "powers",
+     "f": 880
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "line": 7,
+   "text": "to summon Lord Dharma forward.",
+   "t0": 29.712,
+   "t1": 31.33,
+   "f0": 891,
+   "f1": 940,
+   "words": [
+    {
+     "w": "to",
+     "f": 891
+    },
+    {
+     "w": "summon",
+     "f": 895
+    },
+    {
+     "w": "Lord",
+     "f": 907
+    },
+    {
+     "w": "Dharma",
+     "f": 915
+    },
+    {
+     "w": "forward.",
+     "f": 926
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "line": 8,
+   "text": "The god admits",
+   "t0": 31.78,
+   "t1": 32.538,
+   "f0": 953,
+   "f1": 976,
+   "words": [
+    {
+     "w": "The",
+     "f": 953
+    },
+    {
+     "w": "god",
+     "f": 959
+    },
+    {
+     "w": "admits",
+     "f": 965
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "line": 8,
+   "text": "the brutal stake punishes a tiny childhood prank.",
+   "t0": 32.538,
+   "t1": 35.13,
+   "f0": 976,
+   "f1": 1054,
+   "words": [
+    {
+     "w": "the",
+     "f": 976
+    },
+    {
+     "w": "brutal",
+     "f": 982
+    },
+    {
+     "w": "stake",
+     "f": 993
+    },
+    {
+     "w": "punishes",
+     "f": 1003
+    },
+    {
+     "w": "a",
+     "f": 1018
+    },
+    {
+     "w": "tiny",
+     "f": 1020
+    },
+    {
+     "w": "childhood",
+     "f": 1027
+    },
+    {
+     "w": "prank.",
+     "f": 1044
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "line": 9,
+   "text": "Mandavya is furious that",
+   "t0": 36.03,
+   "t1": 37.46,
+   "f0": 1081,
+   "f1": 1124,
+   "words": [
+    {
+     "w": "Mandavya",
+     "f": 1081
+    },
+    {
+     "w": "is",
+     "f": 1097
+    },
+    {
+     "w": "furious",
+     "f": 1101
+    },
+    {
+     "w": "that",
+     "f": 1116
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "line": 9,
+   "text": "a small insect brings such heavy agony.",
+   "t0": 37.46,
+   "t1": 39.64,
+   "f0": 1124,
+   "f1": 1189,
+   "words": [
+    {
+     "w": "a",
+     "f": 1124
+    },
+    {
+     "w": "small",
+     "f": 1126
+    },
+    {
+     "w": "insect",
+     "f": 1136
+    },
+    {
+     "w": "brings",
+     "f": 1148
+    },
+    {
+     "w": "such",
+     "f": 1161
+    },
+    {
+     "w": "heavy",
+     "f": 1169
+    },
+    {
+     "w": "agony.",
+     "f": 1179
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "line": 10,
+   "text": "He bitterly curses the judge",
+   "t0": 40.09,
+   "t1": 41.568,
+   "f0": 1203,
+   "f1": 1247,
+   "words": [
+    {
+     "w": "He",
+     "f": 1203
+    },
+    {
+     "w": "bitterly",
+     "f": 1206
+    },
+    {
+     "w": "curses",
+     "f": 1221
+    },
+    {
+     "w": "the",
+     "f": 1232
+    },
+    {
+     "w": "judge",
+     "f": 1238
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "line": 10,
+   "text": "of justice to take earthly birth.",
+   "t0": 41.568,
+   "t1": 43.23,
+   "f0": 1247,
+   "f1": 1297,
+   "words": [
+    {
+     "w": "of",
+     "f": 1247
+    },
+    {
+     "w": "justice",
+     "f": 1251
+    },
+    {
+     "w": "to",
+     "f": 1264
+    },
+    {
+     "w": "take",
+     "f": 1267
+    },
+    {
+     "w": "earthly",
+     "f": 1275
+    },
+    {
+     "w": "birth.",
+     "f": 1288
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "line": 11,
+   "text": "A portion of",
+   "t0": 44.13,
+   "t1": 44.784,
+   "f0": 1324,
+   "f1": 1344,
+   "words": [
+    {
+     "w": "A",
+     "f": 1324
+    },
+    {
+     "w": "portion",
+     "f": 1326
+    },
+    {
+     "w": "of",
+     "f": 1340
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "line": 11,
+   "text": "the celestial god must assume a mortal form.",
+   "t0": 44.784,
+   "t1": 47.14,
+   "f0": 1344,
+   "f1": 1414,
+   "words": [
+    {
+     "w": "the",
+     "f": 1344
+    },
+    {
+     "w": "celestial",
+     "f": 1349
+    },
+    {
+     "w": "god",
+     "f": 1367
+    },
+    {
+     "w": "must",
+     "f": 1373
+    },
+    {
+     "w": "assume",
+     "f": 1381
+    },
+    {
+     "w": "a",
+     "f": 1393
+    },
+    {
+     "w": "mortal",
+     "f": 1395
+    },
+    {
+     "w": "form.",
+     "f": 1406
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "line": 12,
+   "text": "The divine ruler is finally born",
+   "t0": 47.59,
+   "t1": 49.486,
+   "f0": 1428,
+   "f1": 1485,
+   "words": [
+    {
+     "w": "The",
+     "f": 1428
+    },
+    {
+     "w": "divine",
+     "f": 1434
+    },
+    {
+     "w": "ruler",
+     "f": 1447
+    },
+    {
+     "w": "is",
+     "f": 1457
+    },
+    {
+     "w": "finally",
+     "f": 1461
+    },
+    {
+     "w": "born",
+     "f": 1476
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "line": 12,
+   "text": "as wise Vidura on earth.",
+   "t0": 49.486,
+   "t1": 50.82,
+   "f0": 1485,
+   "f1": 1525,
+   "words": [
+    {
+     "w": "as",
+     "f": 1485
+    },
+    {
+     "w": "wise",
+     "f": 1489
+    },
+    {
+     "w": "Vidura",
+     "f": 1497
+    },
+    {
+     "w": "on",
+     "f": 1510
+    },
+    {
+     "w": "earth.",
+     "f": 1514
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "line": 13,
+   "text": "Subscribe for a new story every day.",
+   "t0": 51.72,
+   "t1": 53.82,
+   "f0": 1552,
+   "f1": 1615,
+   "words": [
+    {
+     "w": "Subscribe",
+     "f": 1552
+    },
+    {
+     "w": "for",
+     "f": 1571
+    },
+    {
+     "w": "a",
+     "f": 1578
+    },
+    {
+     "w": "new",
+     "f": 1580
+    },
+    {
+     "w": "story",
+     "f": 1586
+    },
+    {
+     "w": "every",
+     "f": 1597
+    },
+    {
+     "w": "day.",
+     "f": 1608
+    }
+   ]
+  }
+ ]
+}
