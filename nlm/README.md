@@ -4,6 +4,7 @@ Newest first. Auto-researched Video Overviews (9:16 NotebookLM shorts; 16:9 form
 
 | Date | Genre | Title | Length | Video | Run |
 |---|---|---|---|---|---|
+| 2027-01-02 | ben10 | **Why Can XLR8 Run on Water Without Sinking?** | 1:11 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-can-xlr8-run-on-water-without-sinkin-105/reel.mp4) (5 MB) | [#105](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53242834078) |
 | 2027-01-02 | pokemon | **Why Does Snorlax Sleep Through Battles?** | 1:10 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-does-snorlax-sleep-through-battles-104/reel.mp4) (5 MB) | [#104](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53230282341) |
 | 2027-01-01 | ben10 | **Why Can Upgrade Control Any Technology Instantly?** | 1:04 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-upgrade-can-control-any-technology-i-101/reel.mp4) (6 MB) | [#101](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53083012729) |
 | 2027-01-01 | pokemon | **Why Does Slowpoke Take So Long to Feel Pain?** | 1:08 | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/nlm/why-slowpoke-does-not-feel-pain-when-bit-100/reel.mp4) (5 MB) | [#100](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53070036276) |
