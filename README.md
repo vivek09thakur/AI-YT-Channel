@@ -4,6 +4,7 @@ Newest first. Landscape = YouTube 16:9, Shorts = 9:16. Open `index.html` (or ena
 
 | Date | Title | Topic | Length | Landscape | Shorts | Run |
 |---|---|---|---|---|---|---|
+| 2027-01-02 | **Sage Mandavya Cursed the God of Justice** | Sage Mandavya Cursed the God of Justice | 0:56 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/sage-mandavya-cursed-the-god-of-justice-102/shorts.mp4) (4 MB) | [#102](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53245853163) |
 | 2027-01-02 | **The Flower Garland That Broke Indra's Kingdom** | The Flower Garland That Broke Indra's Kingdom | 0:58 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/the-flower-garland-that-broke-indra-s-ki-101/shorts.mp4) (4 MB) | [#101](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53233443781) |
 | 2027-01-01 | **The Fire That Saved the Boy and Burned the Aunt** | The Fire That Saved the Boy and Burned the Aunt | 1:02 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/the-fire-that-saved-the-boy-and-burned-t-98/shorts.mp4) (6 MB) | [#98](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53086080239) |
 | 2027-01-01 | **Why King Shibi Weighed His Own Flesh on a Scale** | Why King Shibi Weighed His Own Flesh on a Scale | 1:02 | - | [download](https://github.com/vivek09thakur/AI-YT-Channel/raw/videos/videos/why-king-shibi-weighed-his-own-flesh-on--97/shorts.mp4) (5 MB) | [#97](https://github.com/vivek09thakur/AI-YT-Channel/actions/runs/53073368163) |

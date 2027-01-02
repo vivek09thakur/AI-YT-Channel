@@ -1,0 +1,873 @@
+{
+ "voice": "en-US-ChristopherNeural",
+ "engine": "edge",
+ "duration": 56.82,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Why did an angry sage curse the god of justice?",
+   "t0": 0.15,
+   "t1": 2.69,
+   "para": true,
+   "words": [
+    [
+     "why",
+     0.15,
+     0.34
+    ],
+    [
+     "did",
+     0.35,
+     0.46
+    ],
+    [
+     "an",
+     0.47,
+     0.6
+    ],
+    [
+     "angry",
+     0.61,
+     0.91
+    ],
+    [
+     "sage",
+     0.93,
+     1.28
+    ],
+    [
+     "curse",
+     1.29,
+     1.56
+    ],
+    [
+     "the",
+     1.57,
+     1.68
+    ],
+    [
+     "god",
+     1.69,
+     1.94
+    ],
+    [
+     "of",
+     1.95,
+     2.03
+    ],
+    [
+     "justice",
+     2.04,
+     2.63
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "text": "Royal guards arrest innocent sage Mandavya for a false theft.",
+   "t0": 3.59,
+   "t1": 7.03,
+   "para": true,
+   "words": [
+    [
+     "royal",
+     3.59,
+     3.94
+    ],
+    [
+     "guards",
+     3.95,
+     4.24
+    ],
+    [
+     "arrest",
+     4.25,
+     4.6
+    ],
+    [
+     "innocent",
+     4.61,
+     5.04
+    ],
+    [
+     "sage",
+     5.05,
+     5.37
+    ],
+    [
+     "mandavya",
+     5.38,
+     5.96
+    ],
+    [
+     "for",
+     5.98,
+     6.13
+    ],
+    [
+     "a",
+     6.15,
+     6.19
+    ],
+    [
+     "false",
+     6.2,
+     6.52
+    ],
+    [
+     "theft",
+     6.53,
+     6.95
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "text": "The wicked king quickly orders soldiers to impale the holy man.",
+   "t0": 7.48,
+   "t1": 10.73,
+   "para": false,
+   "words": [
+    [
+     "the",
+     7.48,
+     7.56
+    ],
+    [
+     "wicked",
+     7.58,
+     7.89
+    ],
+    [
+     "king",
+     7.9,
+     8.18
+    ],
+    [
+     "quickly",
+     8.19,
+     8.55
+    ],
+    [
+     "orders",
+     8.56,
+     8.89
+    ],
+    [
+     "soldiers",
+     8.9,
+     9.34
+    ],
+    [
+     "to",
+     9.35,
+     9.44
+    ],
+    [
+     "impale",
+     9.45,
+     9.89
+    ],
+    [
+     "the",
+     9.9,
+     9.98
+    ],
+    [
+     "holy",
+     10.0,
+     10.23
+    ],
+    [
+     "man",
+     10.25,
+     10.63
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Mandavya hangs alive upon a sharp wooden stake for many days.",
+   "t0": 11.63,
+   "t1": 14.98,
+   "para": true,
+   "words": [
+    [
+     "mandavya",
+     11.63,
+     12.14
+    ],
+    [
+     "hangs",
+     12.15,
+     12.45
+    ],
+    [
+     "alive",
+     12.46,
+     12.8
+    ],
+    [
+     "upon",
+     12.81,
+     13.08
+    ],
+    [
+     "a",
+     13.09,
+     13.13
+    ],
+    [
+     "sharp",
+     13.14,
+     13.48
+    ],
+    [
+     "wooden",
+     13.49,
+     13.73
+    ],
+    [
+     "stake",
+     13.74,
+     14.05
+    ],
+    [
+     "for",
+     14.06,
+     14.16
+    ],
+    [
+     "many",
+     14.17,
+     14.4
+    ],
+    [
+     "days",
+     14.41,
+     14.9
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Other forest sages take bird forms and quietly visit him there.",
+   "t0": 15.43,
+   "t1": 18.85,
+   "para": false,
+   "words": [
+    [
+     "other",
+     15.43,
+     15.66
+    ],
+    [
+     "forest",
+     15.68,
+     16.1
+    ],
+    [
+     "sages",
+     16.11,
+     16.53
+    ],
+    [
+     "take",
+     16.54,
+     16.79
+    ],
+    [
+     "bird",
+     16.8,
+     17.05
+    ],
+    [
+     "forms",
+     17.06,
+     17.45
+    ],
+    [
+     "and",
+     17.46,
+     17.56
+    ],
+    [
+     "quietly",
+     17.57,
+     18.02
+    ],
+    [
+     "visit",
+     18.03,
+     18.31
+    ],
+    [
+     "him",
+     18.32,
+     18.48
+    ],
+    [
+     "there",
+     18.49,
+     18.8
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "text": "They softly ask whose bad karma brought this cruel physical pain.",
+   "t0": 19.75,
+   "t1": 23.16,
+   "para": true,
+   "words": [
+    [
+     "they",
+     19.75,
+     19.84
+    ],
+    [
+     "softly",
+     19.85,
+     20.35
+    ],
+    [
+     "ask",
+     20.36,
+     20.66
+    ],
+    [
+     "whose",
+     20.67,
+     20.87
+    ],
+    [
+     "bad",
+     20.88,
+     21.17
+    ],
+    [
+     "karma",
+     21.18,
+     21.54
+    ],
+    [
+     "brought",
+     21.55,
+     21.78
+    ],
+    [
+     "this",
+     21.79,
+     21.96
+    ],
+    [
+     "cruel",
+     21.97,
+     22.27
+    ],
+    [
+     "physical",
+     22.28,
+     22.67
+    ],
+    [
+     "pain",
+     22.68,
+     23.09
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Mandavya calmly replies that he knows no personal sin committed here.",
+   "t0": 23.61,
+   "t1": 27.13,
+   "para": false,
+   "words": [
+    [
+     "mandavya",
+     23.61,
+     24.16
+    ],
+    [
+     "calmly",
+     24.17,
+     24.54
+    ],
+    [
+     "replies",
+     24.56,
+     25.03
+    ],
+    [
+     "that",
+     25.04,
+     25.14
+    ],
+    [
+     "he",
+     25.15,
+     25.25
+    ],
+    [
+     "knows",
+     25.26,
+     25.56
+    ],
+    [
+     "no",
+     25.57,
+     25.73
+    ],
+    [
+     "personal",
+     25.74,
+     26.16
+    ],
+    [
+     "sin",
+     26.17,
+     26.4
+    ],
+    [
+     "committed",
+     26.41,
+     26.74
+    ],
+    [
+     "here",
+     26.75,
+     27.08
+    ]
+   ]
+  },
+  {
+   "i": 7,
+   "text": "He uses his great mystic powers to summon Lord Dharma forward.",
+   "t0": 28.03,
+   "t1": 31.33,
+   "para": true,
+   "words": [
+    [
+     "he",
+     28.03,
+     28.14
+    ],
+    [
+     "uses",
+     28.15,
+     28.49
+    ],
+    [
+     "his",
+     28.5,
+     28.65
+    ],
+    [
+     "great",
+     28.66,
+     28.91
+    ],
+    [
+     "mystic",
+     28.92,
+     29.29
+    ],
+    [
+     "powers",
+     29.3,
+     29.71
+    ],
+    [
+     "to",
+     29.72,
+     29.81
+    ],
+    [
+     "summon",
+     29.82,
+     30.18
+    ],
+    [
+     "lord",
+     30.2,
+     30.43
+    ],
+    [
+     "dharma",
+     30.45,
+     30.75
+    ],
+    [
+     "forward",
+     30.76,
+     31.25
+    ]
+   ]
+  },
+  {
+   "i": 8,
+   "text": "The god admits the brutal stake punishes a tiny childhood prank.",
+   "t0": 31.78,
+   "t1": 35.13,
+   "para": false,
+   "words": [
+    [
+     "the",
+     31.78,
+     31.86
+    ],
+    [
+     "god",
+     31.87,
+     32.14
+    ],
+    [
+     "admits",
+     32.16,
+     32.52
+    ],
+    [
+     "the",
+     32.53,
+     32.63
+    ],
+    [
+     "brutal",
+     32.64,
+     32.94
+    ],
+    [
+     "stake",
+     32.95,
+     33.25
+    ],
+    [
+     "punishes",
+     33.26,
+     33.67
+    ],
+    [
+     "a",
+     33.68,
+     33.75
+    ],
+    [
+     "tiny",
+     33.76,
+     34.1
+    ],
+    [
+     "childhood",
+     34.11,
+     34.59
+    ],
+    [
+     "prank",
+     34.6,
+     35.04
+    ]
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Mandavya is furious that a small insect brings such heavy agony.",
+   "t0": 36.03,
+   "t1": 39.64,
+   "para": true,
+   "words": [
+    [
+     "mandavya",
+     36.03,
+     36.62
+    ],
+    [
+     "is",
+     36.64,
+     36.79
+    ],
+    [
+     "furious",
+     36.81,
+     37.29
+    ],
+    [
+     "that",
+     37.31,
+     37.41
+    ],
+    [
+     "a",
+     37.42,
+     37.46
+    ],
+    [
+     "small",
+     37.48,
+     37.79
+    ],
+    [
+     "insect",
+     37.81,
+     38.27
+    ],
+    [
+     "brings",
+     38.28,
+     38.56
+    ],
+    [
+     "such",
+     38.57,
+     38.79
+    ],
+    [
+     "heavy",
+     38.81,
+     39.09
+    ],
+    [
+     "agony",
+     39.1,
+     39.59
+    ]
+   ]
+  },
+  {
+   "i": 10,
+   "text": "He bitterly curses the judge of justice to take earthly birth.",
+   "t0": 40.09,
+   "t1": 43.23,
+   "para": false,
+   "words": [
+    [
+     "he",
+     40.09,
+     40.22
+    ],
+    [
+     "bitterly",
+     40.23,
+     40.62
+    ],
+    [
+     "curses",
+     40.63,
+     41.04
+    ],
+    [
+     "the",
+     41.05,
+     41.15
+    ],
+    [
+     "judge",
+     41.16,
+     41.48
+    ],
+    [
+     "of",
+     41.49,
+     41.59
+    ],
+    [
+     "justice",
+     41.61,
+     42.06
+    ],
+    [
+     "to",
+     42.07,
+     42.15
+    ],
+    [
+     "take",
+     42.16,
+     42.41
+    ],
+    [
+     "earthly",
+     42.42,
+     42.75
+    ],
+    [
+     "birth",
+     42.77,
+     43.16
+    ]
+   ]
+  },
+  {
+   "i": 11,
+   "text": "A portion of the celestial god must assume a mortal form.",
+   "t0": 44.13,
+   "t1": 47.14,
+   "para": true,
+   "words": [
+    [
+     "a",
+     44.13,
+     44.21
+    ],
+    [
+     "portion",
+     44.22,
+     44.61
+    ],
+    [
+     "of",
+     44.62,
+     44.71
+    ],
+    [
+     "the",
+     44.72,
+     44.8
+    ],
+    [
+     "celestial",
+     44.81,
+     45.39
+    ],
+    [
+     "god",
+     45.41,
+     45.72
+    ],
+    [
+     "must",
+     45.73,
+     45.95
+    ],
+    [
+     "assume",
+     45.96,
+     46.29
+    ],
+    [
+     "a",
+     46.3,
+     46.35
+    ],
+    [
+     "mortal",
+     46.36,
+     46.64
+    ],
+    [
+     "form",
+     46.66,
+     47.08
+    ]
+   ]
+  },
+  {
+   "i": 12,
+   "text": "The divine ruler is finally born as wise Vidura on earth.",
+   "t0": 47.59,
+   "t1": 50.82,
+   "para": false,
+   "words": [
+    [
+     "the",
+     47.59,
+     47.67
+    ],
+    [
+     "divine",
+     47.68,
+     48.09
+    ],
+    [
+     "ruler",
+     48.1,
+     48.41
+    ],
+    [
+     "is",
+     48.42,
+     48.56
+    ],
+    [
+     "finally",
+     48.57,
+     48.95
+    ],
+    [
+     "born",
+     48.96,
+     49.25
+    ],
+    [
+     "as",
+     49.26,
+     49.4
+    ],
+    [
+     "wise",
+     49.41,
+     49.74
+    ],
+    [
+     "vidura",
+     49.75,
+     50.19
+    ],
+    [
+     "on",
+     50.2,
+     50.36
+    ],
+    [
+     "earth",
+     50.37,
+     50.75
+    ]
+   ]
+  },
+  {
+   "i": 13,
+   "text": "Subscribe for a new story every day.",
+   "t0": 51.72,
+   "t1": 53.82,
+   "para": true,
+   "words": [
+    [
+     "subscribe",
+     51.72,
+     52.32
+    ],
+    [
+     "for",
+     52.33,
+     52.49
+    ],
+    [
+     "a",
+     52.5,
+     52.53
+    ],
+    [
+     "new",
+     52.54,
+     52.73
+    ],
+    [
+     "story",
+     52.74,
+     53.15
+    ],
+    [
+     "every",
+     53.16,
+     53.4
+    ],
+    [
+     "day",
+     53.41,
+     53.76
+    ]
+   ]
+  }
+ ]
+}
